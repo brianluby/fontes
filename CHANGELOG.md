@@ -2,6 +2,21 @@
 
 Plain-language notes for each release. Newest first.
 
+## Unreleased
+
+**Fixed**
+
+- `get_law_on_date` now compares Dutch articles numbered below 100 with the official page. Record
+  paths such as `art-005` were sent to wetten.overheid.nl as article "005", which does not exist,
+  so the comparison failed.
+- When `get_law_on_date` does not compare today's text with the official page, the answer now says
+  so and gives the reason in a few words (for example, a path that maps to no single official
+  provision, or text over the size limit). Before, some answers said nothing.
+- UK legislation: a subsection with more than one paragraph on legislation.gov.uk lost every
+  paragraph after the first. That dropped sentences from `get_legislation_provision`, and made
+  `get_law_on_date` report differences that were not there. The comparison also no longer counts
+  the section number of a section quoted inside an amendment.
+
 ## 0.1.4 (2026-11-27)
 
 **New**

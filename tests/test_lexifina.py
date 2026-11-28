@@ -461,6 +461,40 @@ def test_live_path_shapes():
     assert f(r.match("united-kingdom/uk/legislation/ukpga/2006/46/section/172.md")) == ("ukpga/2006/46", "section/172")
     r, f = shapes["us"]
     assert f(r.match("united-states/federal/usc/title-11/1182.md")) == ("11 USC", "1182")
+    r, f = shapes["nl"]
+    base = "netherlands/national/acts/wet/2001/625-BWBR0013061/"
+    assert f(r.match(base + "art-005.md")) == ("BWBR0013061", "5")
+    assert f(r.match(base + "art-043h.md")) == ("BWBR0013061", "43h")
+    assert f(r.match(base + "art-128.md")) == ("BWBR0013061", "128")
+    assert f(r.match(base + "art-000.md")) == ("BWBR0013061", "0")
+
+
+@pytest.mark.parametrize("path, why", [
+    ("netherlands/national/acts/wet/2001/180-BWBR0012398/art-001-4.md", "does not map to one official provision"),
+    ("netherlands/national/acts/wet/1983/328/art-039.md", "does not map to one official provision"),
+    (NL_PATH, "the answer holds only part of the provision"),
+])
+async def test_not_compared_says_why(calls, monkeypatch, path, why):
+    _, script = calls
+    script["read_law"] = _text(NL_BODY + ("\n\nFor the next part, call again" if "part of" in why else ""))
+    _live(monkeypatch, "x")
+    out = await server.get_law_on_date(path)
+    assert out.startswith("Fontes: this text was not compared with the live official source (") and why in out
+
+
+async def test_not_compared_says_why_fetch_and_size(calls, monkeypatch):
+    _, script = calls
+    script["read_law"] = _text(NL_BODY)
+    _live(monkeypatch, "Not found (nl): x")
+    assert "(the official page could not be fetched)" in await server.get_law_on_date(NL_PATH)
+    _live(monkeypatch, "word " * 13000)
+    assert "(the text is over the 60,000-character limit of the check)" in await server.get_law_on_date(NL_PATH)
+
+
+def test_bold_number_line_is_not_a_word():
+    official = "**92**\n\n(1) After section 51 there is inserted—\n\n**51A**\n\n(1) A water undertaker may agree."
+    record = "(1) After section 51 there is inserted—\n\n(1) A water undertaker may agree."
+    assert server._differences(record, official) == ""
 
 
 # ---- strict comparison, notes, tool names, escaping, dates ----

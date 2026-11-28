@@ -565,11 +565,9 @@ def _emit(el, out: list[str]) -> None:
     elif tag in _PARA:
         num = text(el.find(f"{_LEG}Pnumber"))
         label = f"**{num}**" if tag == "P1" and num else (f"({num})" if num else "")
-        body = el.find(f"{_LEG}{tag}para")
-        if body is None:
-            body = el
+        bodies = el.findall(f"{_LEG}{tag}para") or [el]
         first = True
-        for ch in body:
+        for ch in (c for b in bodies for c in b):
             ctag = localname(ch)
             if ctag == "Text":
                 t = text(ch)

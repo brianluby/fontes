@@ -538,7 +538,7 @@ def _before_record(body: str, date: str) -> str:
 
 # Lexifina record path -> the live adapter's (code, law id, provision). Only shapes that map cleanly.
 _LIVE_PATHS = (
-    ("nl", re.compile(r"^netherlands/.*-(BWBR\d+)/art-(\d+[a-z]*)\.md$"), lambda m: (m[1], m[2])),
+    ("nl", re.compile(r"^netherlands/.*-(BWBR\d+)/art-(\d+[a-z]*)\.md$"), lambda m: (m[1], m[2].lstrip("0") or "0")),
     ("gb", re.compile(r"^united-kingdom/uk/legislation/([a-z]+/\d{4}/\d+)/((?:section|regulation|rule|article|schedule)/.+)\.md$"),
      lambda m: (m[1], m[2])),
     ("us", re.compile(r"^united-states/federal/usc/title-(\d+[a-z]?)/([^/]+)\.md$"), lambda m: (f"{m[1]} USC", m[2])),
@@ -561,7 +561,7 @@ def _trim(t: str) -> str:
     return re.sub(r"\A\s*\**(?:(?:section|sec|article|art|s|§)\.?\s*)?\d+[a-z]*\.?\**\s+", "", t, count=1, flags=re.I)
 
 
-_LIST_NO = re.compile(r"(?m)^[\s>*#_-]*(?:\(\w{1,4}\)|\w{1,4}[°.)]+)\s+")
+_LIST_NO = re.compile(r"(?m)^[\s>*#_-]*(?:(?:\(\w{1,4}\)|\w{1,4}[°.)]+)\s+|\d{1,4}[A-Za-z]{0,2}\*\*[ \t]*$)")
 
 
 def _words(t: str) -> list[tuple[str, int, int]]:
@@ -602,6 +602,9 @@ def _differences(lex: str, live: str) -> str:
     return "\n".join(out + ([f"- ({len(diffs) - 3} more differing passages)"] if len(diffs) > 3 else []))
 
 
+# first folder of a Lexifina record path -> live adapter code, for paths the check does not map
+_LIVE_COUNTRY = {"netherlands": "nl", "united-kingdom": "gb", "united-states": "us"}
+
 # what the adapter's date means, per live adapter
 _LIVE_DATE = {"nl": "current official version, in force since {}", "gb": "current official version, in force since {}",
               "us": "current official text, U.S. Code current through {}"}
@@ -625,23 +628,30 @@ async def _live_check(path: str, date: str, body: str) -> str:
     if date != "today" and not (end and date > end.group(1)):
         return ""
     target = next(((c, f(m)) for c, r, f in _LIVE_PATHS if (m := r.match(path))), None)
-    j = registry.get(target[0] if target else path.split("/", 1)[0])
+    country = path.split("/", 1)[0]
+    j = registry.get(target[0] if target else _LIVE_COUNTRY.get(country, country))
     if j is None or getattr(j, "lexifina_legislation", False):
         return ""
     live_ok = j.supports("get_legislation_provision") and not blocked_sources(j, "get_legislation_provision")
-    skipped = ("Fontes: this text was not compared with the live official source; for today's official text "
-               f"use get_legislation_provision with jurisdiction {j.code}.\n\n" if live_ok else
-               f"Fontes: there is no active live official source for {j.name} in Fontes, so this text was not "
-               "compared with one; check the official page it links.\n\n")
-    if not target or "For the next part, call again" in body or "\n\n" not in body:
-        return skipped
+    def skipped(why: str) -> str:
+        return ("Fontes: this text was not compared with the live official source "
+                f"({why}); for today's official text use get_legislation_provision with jurisdiction {j.code}.\n\n"
+                if live_ok else
+                f"Fontes: there is no active live official source for {j.name} in Fontes, so this text was not "
+                "compared with one; check the official page it links.\n\n")
+    if not target:
+        return skipped("this record path does not map to one official provision")
+    if "For the next part, call again" in body or "\n\n" not in body:
+        return skipped("the answer holds only part of the provision")
     try:
         p = await _fetch(j, "get_legislation_provision", *target[1])
     except Exception:
-        return skipped
+        return skipped("the official page could not be fetched")
     lex = body.split("\n\n", 1)[1]
-    if isinstance(p, str) or len(lex) + len(p.text) > 60000:
-        return skipped
+    if isinstance(p, str):
+        return skipped("the official page could not be fetched")
+    if len(lex) + len(p.text) > 60000:
+        return skipped("the text is over the 60,000-character limit of the check")
     diff = _differences(lex, p.text)
     when = _LIVE_DATE.get(j.code, "text as of {}").format(p.as_of or "today")
     notes = _applies_notes(p.text, p.url)

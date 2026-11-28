@@ -27,6 +27,9 @@ class Leg:
             return httpx.Response(200, content=(FIX / "search_legal_services_act.feed").read_bytes())
         if path == "/ukpga/1988/48/section/9/data.xml":
             return httpx.Response(200, content=(FIX / "cdpa_section_9.xml").read_bytes())
+        for name in ("ukpga_2003_37_s92", "ukpga_2015_2_s85", "ukpga_1977_37_s58"):
+            if path == "/" + name.replace("_s", "/section/", 1).replace("_", "/") + "/data.xml":
+                return httpx.Response(200, content=(FIX / f"{name}.xml").read_bytes())
         return httpx.Response(404)
 
 
@@ -197,3 +200,13 @@ def test_eu_retained_body_is_rendered():
         '</P1group></EUChapter></EUBody></EURetained></Legislation>')
     out = gb._render_document(root)
     assert "Processing shall be lawful only if consent is given." in out and "Lawfulness" in out
+
+
+@pytest.mark.parametrize("doc, prov, sentence", [
+    # a second <P2para> in the same subsection used to be dropped
+    ("ukpga/2015/2", "section/85", "This subsection does not apply to rules that specify information described in subsection (3A)(b)."),
+    ("ukpga/2003/37", "section/92", "after “subsection (1)” there is inserted “ or (1A) ”."),
+    ("ukpga/1977/37", "section/58", "in that event the court may grant relief in respect of that part of the patent which is valid"),
+])
+async def test_provision_keeps_every_paragraph_of_a_subsection(leg, doc, prov, sentence):
+    assert sentence in (await gb._get_provision(doc, prov)).text
