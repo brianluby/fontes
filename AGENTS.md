@@ -12,6 +12,7 @@ official sources, one adapter per jurisdiction. The package is `fontes-mcp`, the
 - `_http.py`: the only way to reach a source (own User-Agent, per-host throttle, TLS bundle).
 - `installer/`: macOS, Windows and `.mcpb` installers. `relay/`: the opt-in usage-count relay.
 - `scripts/`: generators and checks, run by hand or by `.github/workflows/`.
+  `scripts/install_metrics.py` appends a weekly row to `research/install-metrics.csv` (by hand).
 
 ## Tests
 

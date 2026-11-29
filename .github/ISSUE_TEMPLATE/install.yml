@@ -1,0 +1,57 @@
+name: Install report
+description: Tell us whether installing Fontes worked, and what you saw if it did not.
+title: "Install: "
+labels: ["install"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public: do not include client details or API keys.
+  - type: dropdown
+    id: app
+    attributes:
+      label: Your AI app
+      options:
+        - Claude Desktop
+        - Claude Code
+        - Codex
+        - Cursor
+        - VS Code
+        - Windsurf
+        - Gemini CLI
+        - Zed
+        - LM Studio
+        - Cline
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: method
+    attributes:
+      label: How you installed Fontes
+      options:
+        - Claude Desktop extension (.mcpb)
+        - Mac installer
+        - Windows installer
+        - uvx / manual setup
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: e.g. macOS 15, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Did it work? If not, which step stopped and what did you see?
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error text (optional)
+      render: text
