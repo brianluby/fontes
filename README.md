@@ -103,6 +103,8 @@ those apps before you run it. Details:
 [docs/INSTALL.md](docs/INSTALL.md#one-click-installer-mac-and-windows).
 Some sources need a free key: see [docs/KEYS.md](docs/KEYS.md).
 
+To hear about new versions: on GitHub choose **Watch**, then **Custom**, then tick **Releases**.
+
 <!-- map:start -->
 <p align="center"><a href="https://ykarapazar.github.io/fontes/#map"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/coverage-map-dark.svg"><img src="docs/assets/coverage-map.svg" alt="Map of the 125 live jurisdictions Fontes searches, 72 of them covered completely." width="880"></picture></a></p>
 <!-- map:end -->
