@@ -98,7 +98,7 @@ claude mcp add fontes -- uvx fontes-mcp
 }
 ```
 
-**Cline:** የ **MCP Servers** አዶን ጠቅ ያድርጉ፣ **Configure** ትርን ይክፈቱ፣ **Configure MCP Servers** ን ጠቅ ያድርጉ፣
+**Cline:** የ **MCP Servers** አዶን (በአዳዲስ ስሪቶች፡ **Customize**፣ ከዚያም **MCP** ትር) ጠቅ ያድርጉ፣ **Configure** ትርን ይክፈቱ፣ **Configure MCP Servers** (በአዳዲስ ስሪቶች፡ **Edit Configuration**) ን ጠቅ ያድርጉ፣
 እና ለ LM Studio የተጠቀሙበትን ተመሳሳይ የ `mcpServers` ግቤት ያክሉ።
 
 **Claude Desktop፣ በእጅ** (ከ `.mcpb` ፋይሉ ይልቅ): ተመሳሳዩን የ `mcpServers` ግቤት በ `claude_desktop_config.json`

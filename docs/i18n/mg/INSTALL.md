@@ -100,8 +100,8 @@ indrindra `servers` fa tsy `mcpServers`.
 }
 ```
 
-**Cline:** tsindrio ny kisary **MCP Servers**, sokafy ny tabilao **Configure**, tsindrio ny **Configure MCP
-Servers**, ary ampio ilay fidirana `mcpServers` mitovy amin'ny an'ny LM Studio.
+**Cline:** tsindrio ny kisary **MCP Servers** (amin'ny dikan-tsoratra vaovao: **Customize**, avy eo ny tabilao **MCP**), sokafy ny tabilao **Configure**, tsindrio ny **Configure MCP
+Servers** (amin'ny dikan-tsoratra vaovao: **Edit Configuration**), ary ampio ilay fidirana `mcpServers` mitovy amin'ny an'ny LM Studio.
 
 **Claude Desktop, amin'ny tanana** (fa tsy ny rakitra `.mcpb`): ampio ilay fidirana `mcpServers` mitovy ao
 amin'ny `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

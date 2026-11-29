@@ -101,8 +101,8 @@ mcp.json** dhe shtoni:
 }
 ```
 
-**Cline:** klikoni ikonën **MCP Servers**, hapni skedën **Configure**, klikoni **Configure MCP
-Servers** dhe shtoni të njëjtën hyrje `mcpServers` si për LM Studio.
+**Cline:** klikoni ikonën **MCP Servers** (në versionet më të reja: **Customize**, pastaj skedën **MCP**), hapni skedën **Configure**, klikoni **Configure MCP
+Servers** (në versionet më të reja: **Edit Configuration**) dhe shtoni të njëjtën hyrje `mcpServers` si për LM Studio.
 
 **Claude Desktop, me dorë** (në vend të skedarit `.mcpb`): shtoni të njëjtën hyrje `mcpServers` në
 `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

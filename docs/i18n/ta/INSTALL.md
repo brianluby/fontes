@@ -98,8 +98,8 @@ mcp.json**-ஐச் சொடுக்கி, இதைச் சேர்க�
 }
 ```
 
-**Cline:** **MCP Servers** சின்னத்தைச் சொடுக்கி, **Configure** தாவலைத் திறந்து, **Configure MCP
-Servers**-ஐச் சொடுக்கி, LM Studio-க்குச் சேர்த்த அதே `mcpServers` பதிவைச் சேர்க்கவும்.
+**Cline:** **MCP Servers** சின்னத்தைச் சொடுக்கி (புதிய பதிப்புகளில்: **Customize**, பின்னர் **MCP** தாவல்), **Configure** தாவலைத் திறந்து, **Configure MCP
+Servers**-ஐச் (புதிய பதிப்புகளில்: **Edit Configuration**) சொடுக்கி, LM Studio-க்குச் சேர்த்த அதே `mcpServers` பதிவைச் சேர்க்கவும்.
 
 **Claude Desktop, கையால்** (`.mcpb` கோப்புக்குப் பதிலாக): அதே `mcpServers` பதிவை
 `claude_desktop_config.json`-இல் சேர்க்கவும் (macOS: `~/Library/Application Support/Claude/`, Windows:

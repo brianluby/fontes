@@ -98,8 +98,8 @@ mcp.json** ja lisage:
 }
 ```
 
-**Cline:** klõpsake ikooni **MCP Servers**, avage vahekaart **Configure**, klõpsake **Configure MCP
-Servers** ja lisage sama `mcpServers`-kirje nagu LM Studio puhul.
+**Cline:** klõpsake ikooni **MCP Servers** (uuemates versioonides: **Customize**, seejärel vahekaart **MCP**), avage vahekaart **Configure**, klõpsake **Configure MCP
+Servers** (uuemates versioonides: **Edit Configuration**) ja lisage sama `mcpServers`-kirje nagu LM Studio puhul.
 
 **Claude Desktop, käsitsi** (`.mcpb`-faili asemel): lisage sama `mcpServers`-kirje faili
 `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

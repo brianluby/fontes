@@ -100,8 +100,8 @@ mcp.json** en voeg toe:
 }
 ```
 
-**Cline:** klik op het pictogram **MCP Servers**, open het tabblad **Configure**, klik op
-**Configure MCP Servers** en voeg dezelfde `mcpServers`-vermelding toe als bij LM Studio.
+**Cline:** klik op het pictogram **MCP Servers** (in nieuwere versies: **Customize**, dan het tabblad **MCP**), open het tabblad **Configure**, klik op
+**Configure MCP Servers** (in nieuwere versies: **Edit Configuration**) en voeg dezelfde `mcpServers`-vermelding toe als bij LM Studio.
 
 **Claude Desktop, met de hand** (in plaats van het `.mcpb`-bestand): voeg dezelfde
 `mcpServers`-vermelding toe aan `claude_desktop_config.json` (macOS:

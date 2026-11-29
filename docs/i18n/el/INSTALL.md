@@ -101,8 +101,8 @@ Server**, επιλέξτε **Command (stdio)**, πληκτρολογήστε `uv
 }
 ```
 
-**Cline:** κάντε κλικ στο εικονίδιο **MCP Servers**, ανοίξτε την καρτέλα **Configure**, κάντε
-κλικ στο **Configure MCP Servers** και προσθέστε την ίδια καταχώριση `mcpServers` με το
+**Cline:** κάντε κλικ στο εικονίδιο **MCP Servers** (σε νεότερες εκδόσεις: **Customize**, και μετά την καρτέλα **MCP**), ανοίξτε την καρτέλα **Configure**, κάντε
+κλικ στο **Configure MCP Servers** (σε νεότερες εκδόσεις: **Edit Configuration**) και προσθέστε την ίδια καταχώριση `mcpServers` με το
 LM Studio.
 
 **Claude Desktop με το χέρι** (αντί για το αρχείο `.mcpb`): προσθέστε την ίδια καταχώριση

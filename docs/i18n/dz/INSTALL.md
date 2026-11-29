@@ -98,8 +98,8 @@ mcp.json** ཨེབ་ཞིནམ་ལས་ ཁ་སྐོང་རྐྱ�
 }
 ```
 
-**Cline:** **MCP Servers** རྟགས་པར་ལུ་ ཨེབ་ **Configure** ཤོག་མཆན་ ཁ་ཕྱེ་ **Configure MCP
-Servers** ཨེབ་ཞིནམ་ལས་ LM Studio གི་དོན་ལུ་ བཟུམ་སྦེ་ `mcpServers` ཐོ་བཀོད་ཅོག་འཐདཔ་ ཁ་སྐོང་རྐྱབ།
+**Cline:** **MCP Servers** རྟགས་པར་ལུ་ (གསར་པའི་ཐོན་རིམ་ནང་: **Customize**, དེ་ནས་ **MCP** ཤོག་མཆན་) ཨེབ་ **Configure** ཤོག་མཆན་ ཁ་ཕྱེ་ **Configure MCP
+Servers** (གསར་པའི་ཐོན་རིམ་ནང་: **Edit Configuration**) ཨེབ་ཞིནམ་ལས་ LM Studio གི་དོན་ལུ་ བཟུམ་སྦེ་ `mcpServers` ཐོ་བཀོད་ཅོག་འཐདཔ་ ཁ་སྐོང་རྐྱབ།
 
 **Claude Desktop, ལག་པའི་ཐོག་ལས** (`.mcpb` ཡིག་སྣོད་ཀྱི་ཚབ་ལུ): `mcpServers` ཐོ་བཀོད་ཅོག་འཐདཔ་འདི་
 `claude_desktop_config.json` ལུ་ ཁ་སྐོང་རྐྱབ (macOS: `~/Library/Application Support/Claude/`, Windows:

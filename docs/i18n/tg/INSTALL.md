@@ -101,8 +101,8 @@ mcp.json**-ро пахш кунед ва илова кунед:
 }
 ```
 
-**Cline:** нишонаи **MCP Servers**-ро пахш кунед, ҷадвалаки **Configure**-ро кушоед,
-**Configure MCP Servers**-ро пахш кунед ва ҳамон сабти `mcpServers`-ро, ки барои LM Studio
+**Cline:** нишонаи **MCP Servers**-ро пахш кунед (дар версияҳои нав: **Customize**, сипас ҷадвалаки **MCP**), ҷадвалаки **Configure**-ро кушоед,
+**Configure MCP Servers**-ро пахш кунед (дар версияҳои нав: **Edit Configuration**) ва ҳамон сабти `mcpServers`-ро, ки барои LM Studio
 буд, илова кунед.
 
 **Claude Desktop, дастӣ** (ба ҷои файли `.mcpb`): ҳамон сабти `mcpServers`-ро ба

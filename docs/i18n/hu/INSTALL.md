@@ -102,8 +102,8 @@ mcp.json** elemre, és adja hozzá:
 }
 ```
 
-**Cline:** kattintson az **MCP Servers** ikonra, nyissa meg a **Configure** fület, kattintson a
-**Configure MCP Servers** elemre, és adja hozzá ugyanazt az `mcpServers` bejegyzést, mint az LM
+**Cline:** kattintson az **MCP Servers** ikonra (újabb verziókban: **Customize**, majd az **MCP** fület), nyissa meg a **Configure** fület, kattintson a
+**Configure MCP Servers** (újabb verziókban: **Edit Configuration**) elemre, és adja hozzá ugyanazt az `mcpServers` bejegyzést, mint az LM
 Studio esetében.
 
 **Claude Desktop, kézzel** (a `.mcpb` fájl helyett): adja hozzá ugyanazt az `mcpServers`

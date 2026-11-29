@@ -102,8 +102,8 @@ basyň we goşuň:
 }
 ```
 
-**Cline:** **MCP Servers** nyşanyna basyň, **Configure** goýmasyny açyň, **Configure MCP
-Servers** basyň we LM Studio üçin bolşy ýaly şol bir `mcpServers` ýazgysyny goşuň.
+**Cline:** **MCP Servers** nyşanyna (täze wersiýalarda: **Customize**, soňra **MCP** goýmasy) basyň, **Configure** goýmasyny açyň, **Configure MCP
+Servers** (täze wersiýalarda: **Edit Configuration**) basyň we LM Studio üçin bolşy ýaly şol bir `mcpServers` ýazgysyny goşuň.
 
 **Claude Desktop, el bilen** (`.mcpb` faýlynyň ýerine): şol bir `mcpServers` ýazgysyny
 `claude_desktop_config.json` faýlyna goşuň (macOS: `~/Library/Application Support/Claude/`,

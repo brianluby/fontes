@@ -98,8 +98,8 @@ mcp.json** پر کلک کریں اور یہ شامل کریں:
 }
 ```
 
-**Cline:** **MCP Servers** آئیکن پر کلک کریں، **Configure** ٹیب کھولیں، **Configure MCP
-Servers** پر کلک کریں اور LM Studio والا وہی `mcpServers` اندراج شامل کریں۔
+**Cline:** **MCP Servers** آئیکن (نئے ورژنز میں: **Customize**، پھر **MCP** ٹیب) پر کلک کریں، **Configure** ٹیب کھولیں، **Configure MCP
+Servers** (نئے ورژنز میں: **Edit Configuration**) پر کلک کریں اور LM Studio والا وہی `mcpServers` اندراج شامل کریں۔
 
 **Claude Desktop، ہاتھ سے** (`.mcpb` فائل کے بجائے): وہی `mcpServers` اندراج
 `claude_desktop_config.json` میں شامل کریں (macOS: `~/Library/Application Support/Claude/`، Windows:

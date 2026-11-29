@@ -100,8 +100,8 @@ mcp.json**, agus cuir leis:
 }
 ```
 
-**Cline:** cliceáil an deilbhín **MCP Servers**, oscail an cluaisín **Configure**, cliceáil
-**Configure MCP Servers**, agus cuir leis an iontráil `mcpServers` chéanna agus a bhí do LM Studio.
+**Cline:** cliceáil an deilbhín **MCP Servers** (i leaganacha nua: **Customize**, ansin an cluaisín **MCP**), oscail an cluaisín **Configure**, cliceáil
+**Configure MCP Servers** (i leaganacha nua: **Edit Configuration**), agus cuir leis an iontráil `mcpServers` chéanna agus a bhí do LM Studio.
 
 **Claude Desktop, de láimh** (in ionad an chomhaid `.mcpb`): cuir an iontráil `mcpServers` chéanna
 le `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

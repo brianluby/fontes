@@ -100,8 +100,8 @@ mcp.json**, te yokk:
 }
 ```
 
-**Cline:** cuqal ikoŋ **MCP Servers**, ubbi onglet **Configure**, cuq **Configure MCP
-Servers**, te yokk xaaju `mcpServers` bi ni ci LM Studio.
+**Cline:** cuqal ikoŋ **MCP Servers** (ci versioŋ yu bees: **Customize**, ba noppi onglet **MCP**), ubbi onglet **Configure**, cuq **Configure MCP
+Servers** (ci versioŋ yu bees: **Edit Configuration**), te yokk xaaju `mcpServers` bi ni ci LM Studio.
 
 **Claude Desktop, ak loxo** (te du ak fichier `.mcpb` bi): yokkal xaaju `mcpServers` bi ci
 `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

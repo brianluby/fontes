@@ -100,8 +100,8 @@ mcp.json** ukar click lurtam, ukat yapxatam:
 }
 ```
 
-**Cline:** **MCP Servers** ícono ukar click lurtam, **Configure** pestaña jist'aram,
-**Configure MCP Servers** ukar click lurtam, ukat LM Studio ukan pachpa `mcpServers` qillqat
+**Cline:** **MCP Servers** ícono (machaq uñacht'ayañanakanxa: **Customize**, ukat **MCP** pestaña) ukar click lurtam, **Configure** pestaña jist'aram,
+**Configure MCP Servers** (machaq uñacht'ayañanakanxa: **Edit Configuration**) ukar click lurtam, ukat LM Studio ukan pachpa `mcpServers` qillqat
 yapxatam.
 
 **Claude Desktop, amparampi** (`.mcpb` archivo lanti): pachpa `mcpServers` qillqat

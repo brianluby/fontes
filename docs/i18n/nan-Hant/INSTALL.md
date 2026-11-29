@@ -95,7 +95,7 @@ claude mcp add fontes -- uvx fontes-mcp
 }
 ```
 
-**Cline：** 揤 **MCP Servers** 圖示，拍開 **Configure** 分頁，揤 **Configure MCP Servers**，加入佮
+**Cline：** 揤 **MCP Servers** 圖示（較新个版本：**Customize**，然後 **MCP** 分頁），拍開 **Configure** 分頁，揤 **Configure MCP Servers**（較新个版本：**Edit Configuration**），加入佮
 LM Studio 仝款的 `mcpServers` 項目。
 
 **Claude Desktop，用手設定**（代替 `.mcpb` 檔案）：共仝款的 `mcpServers` 項目加到

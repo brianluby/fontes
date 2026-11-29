@@ -100,8 +100,8 @@ nisqapi click ruway, hinaspa yapay:
 }
 ```
 
-**Cline:** **MCP Servers** iconopi click ruway, **Configure** pestañata kichay, **Configure MCP
-Servers** nisqapi click ruway, hinaspa LM Studiopaq hina kaq `mcpServers` qillqata yapay.
+**Cline:** **MCP Servers** iconopi (musuq versionkunapi: **Customize**, hinaspa **MCP** pestaña) click ruway, **Configure** pestañata kichay, **Configure MCP
+Servers** (musuq versionkunapi: **Edit Configuration**) nisqapi click ruway, hinaspa LM Studiopaq hina kaq `mcpServers` qillqata yapay.
 
 **Claude Desktop, makiwan** (`.mcpb` archivop rantinpi): kaq `mcpServers` qillqata
 `claude_desktop_config.json` nisqaman yapay (macOS: `~/Library/Application Support/Claude/`,

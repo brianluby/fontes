@@ -102,8 +102,8 @@ VS Code-ის ძველი კონფიგურაციები იყ
 }
 ```
 
-**Cline:** დააწკაპუნეთ **MCP Servers** ხატულაზე, გახსენით **Configure** ჩანართი, დააწკაპუნეთ
-**Configure MCP Servers**-ზე და დაამატეთ იგივე `mcpServers` ჩანაწერი, რაც LM Studio-სთვის.
+**Cline:** დააწკაპუნეთ **MCP Servers** ხატულაზე (ახალ ვერსიებში: **Customize**, შემდეგ **MCP** ჩანართი), გახსენით **Configure** ჩანართი, დააწკაპუნეთ
+**Configure MCP Servers**-ზე (ახალ ვერსიებში: **Edit Configuration**) და დაამატეთ იგივე `mcpServers` ჩანაწერი, რაც LM Studio-სთვის.
 
 **Claude Desktop, ხელით** (`.mcpb` ფაილის ნაცვლად): დაამატეთ იგივე `mcpServers` ჩანაწერი
 `claude_desktop_config.json`-ში (macOS: `~/Library/Application Support/Claude/`, Windows:

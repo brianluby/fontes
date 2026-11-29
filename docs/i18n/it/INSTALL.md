@@ -99,8 +99,8 @@ Le configurazioni più vecchie di VS Code usano `.vscode/mcp.json`, dove la chia
 }
 ```
 
-**Cline:** faccia clic sull'icona **MCP Servers**, apra la scheda **Configure**, faccia clic su
-**Configure MCP Servers** e aggiunga la stessa voce `mcpServers` di LM Studio.
+**Cline:** faccia clic sull'icona **MCP Servers** (nelle versioni più recenti: **Customize**, poi la scheda **MCP**), apra la scheda **Configure**, faccia clic su
+**Configure MCP Servers** (nelle versioni più recenti: **Edit Configuration**) e aggiunga la stessa voce `mcpServers` di LM Studio.
 
 **Claude Desktop, manualmente** (invece del file `.mcpb`): aggiunga la stessa voce `mcpServers` a
 `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

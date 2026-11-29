@@ -102,8 +102,8 @@ Senesnėse VS Code sąrankose naudojamas `.vscode/mcp.json`, kuriame aukščiaus
 }
 ```
 
-**Cline:** spustelėkite piktogramą **MCP Servers**, atidarykite skirtuką **Configure**,
-spustelėkite **Configure MCP Servers** ir pridėkite tą patį `mcpServers` įrašą kaip LM Studio.
+**Cline:** spustelėkite piktogramą **MCP Servers** (naujesnėse versijose: **Customize**, tada skirtuką **MCP**), atidarykite skirtuką **Configure**,
+spustelėkite **Configure MCP Servers** (naujesnėse versijose: **Edit Configuration**) ir pridėkite tą patį `mcpServers` įrašą kaip LM Studio.
 
 **Claude Desktop rankiniu būdu** (vietoj `.mcpb` failo): pridėkite tą patį `mcpServers` įrašą į
 `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

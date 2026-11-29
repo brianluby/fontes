@@ -100,8 +100,8 @@ zu `~/.copilot/mcp-config.json` hinzu:
 }
 ```
 
-**Cline:** Klicken Sie auf das Symbol **MCP Servers**, öffnen Sie den Reiter **Configure**, klicken Sie
-auf **Configure MCP Servers** und fügen Sie denselben `mcpServers`-Eintrag wie bei LM Studio hinzu.
+**Cline:** Klicken Sie auf das Symbol **MCP Servers** (in neueren Versionen: **Customize**, dann der Reiter **MCP**), öffnen Sie den Reiter **Configure**, klicken Sie
+auf **Configure MCP Servers** (in neueren Versionen: **Edit Configuration**) und fügen Sie denselben `mcpServers`-Eintrag wie bei LM Studio hinzu.
 
 **Claude Desktop, von Hand** (statt mit der `.mcpb`-Datei): Fügen Sie denselben `mcpServers`-Eintrag
 zu `claude_desktop_config.json` hinzu (macOS: `~/Library/Application Support/Claude/`, Windows:

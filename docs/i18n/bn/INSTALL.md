@@ -98,7 +98,7 @@ claude mcp add fontes -- uvx fontes-mcp
 }
 ```
 
-**Cline:** **MCP Servers** আইকনে ক্লিক করুন, **Configure** ট্যাব খুলুন, **Configure MCP Servers**-এ ক্লিক
+**Cline:** **MCP Servers** আইকনে (নতুন সংস্করণে: **Customize**, তারপর **MCP** ট্যাব) ক্লিক করুন, **Configure** ট্যাব খুলুন, **Configure MCP Servers**-এ (নতুন সংস্করণে: **Edit Configuration**) ক্লিক
 করুন, এবং LM Studio-র মতো একই `mcpServers` এন্ট্রি যোগ করুন।
 
 **Claude Desktop, হাতে** (`.mcpb` ফাইলের পরিবর্তে): একই `mcpServers` এন্ট্রি

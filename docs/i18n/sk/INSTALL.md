@@ -101,8 +101,8 @@ mcp.json** a pridajte:
 }
 ```
 
-**Cline:** kliknite na ikonu **MCP Servers**, otvorte kartu **Configure**, kliknite na
-**Configure MCP Servers** a pridajte rovnaký záznam `mcpServers` ako pri LM Studio.
+**Cline:** kliknite na ikonu **MCP Servers** (v novších verziách: **Customize**, potom kartu **MCP**), otvorte kartu **Configure**, kliknite na
+**Configure MCP Servers** (v novších verziách: **Edit Configuration**) a pridajte rovnaký záznam `mcpServers` ako pri LM Studio.
 
 **Claude Desktop, ručne** (namiesto súboru `.mcpb`): pridajte rovnaký záznam `mcpServers` do
 `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

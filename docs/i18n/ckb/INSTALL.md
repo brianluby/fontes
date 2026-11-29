@@ -97,8 +97,8 @@ mcp.json** بکەن، و ئەمە زیاد بکەن:
 }
 ```
 
-**Cline:** کلیک لەسەر ئایکۆنی **MCP Servers** بکەن، تابی **Configure** بکەنەوە، کلیک لەسەر **Configure MCP
-Servers** بکەن، و هەمان تۆماری `mcpServers` زیاد بکەن کە بۆ LM Studio بوو.
+**Cline:** کلیک لەسەر ئایکۆنی **MCP Servers** (لە وەشانە نوێکاندا: **Customize**، پاشان تابی **MCP**) بکەن، تابی **Configure** بکەنەوە، کلیک لەسەر **Configure MCP
+Servers** (لە وەشانە نوێکاندا: **Edit Configuration**) بکەن، و هەمان تۆماری `mcpServers` زیاد بکەن کە بۆ LM Studio بوو.
 
 **Claude Desktop، بە دەست** (لە جیاتی فایلی `.mcpb`): هەمان تۆماری `mcpServers` زیاد بکەن بۆ
 `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`، Windows:

@@ -102,8 +102,8 @@ mcp.json** un pievienojiet:
 }
 ```
 
-**Cline:** noklikšķiniet uz ikonas **MCP Servers**, atveriet cilni **Configure**, noklikšķiniet uz
-**Configure MCP Servers** un pievienojiet to pašu `mcpServers` ierakstu kā LM Studio.
+**Cline:** noklikšķiniet uz ikonas **MCP Servers** (jaunākajās versijās: **Customize**, pēc tam cilni **MCP**), atveriet cilni **Configure**, noklikšķiniet uz
+**Configure MCP Servers** (jaunākajās versijās: **Edit Configuration**) un pievienojiet to pašu `mcpServers` ierakstu kā LM Studio.
 
 **Claude Desktop manuāli** (`.mcpb` faila vietā): pievienojiet to pašu `mcpServers` ierakstu
 failam `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

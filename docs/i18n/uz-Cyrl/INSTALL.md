@@ -100,8 +100,8 @@ VS Code'нинг эски созламаларида `.vscode/mcp.json` ишла
 }
 ```
 
-**Cline:** **MCP Servers** белгисини босинг, **Configure** ёрлиғини очинг, **Configure MCP
-Servers** ни босинг ва LM Studio'дагидек `mcpServers` ёзувини қўшинг.
+**Cline:** **MCP Servers** белгисини (янги версияларда: **Customize**, кейин **MCP** ёрлиғи) босинг, **Configure** ёрлиғини очинг, **Configure MCP
+Servers** ни (янги версияларда: **Edit Configuration**) босинг ва LM Studio'дагидек `mcpServers` ёзувини қўшинг.
 
 **Claude Desktop, қўлда** (`.mcpb` файли ўрнига): худди шу `mcpServers` ёзувини
 `claude_desktop_config.json` га қўшинг (macOS: `~/Library/Application Support/Claude/`, Windows:

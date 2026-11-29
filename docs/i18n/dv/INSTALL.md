@@ -100,7 +100,7 @@ VS Code ގެ ކުރީގެ ސެޓަޕްތަކުގައި ބޭނުންކުރަނީ 
 }
 ```
 
-**Cline:** **MCP Servers** އައިކަނަށް ކްލިކްކޮށް، **Configure** ޓެބް ހުޅުވައި، **Configure MCP Servers** އަށް
+**Cline:** **MCP Servers** އައިކަނަށް (އާ ވާރުތަތަކުގައި: **Customize**، ފަހުން **MCP** ޓެބް) ކްލިކްކޮށް، **Configure** ޓެބް ހުޅުވައި، **Configure MCP Servers** (އާ ވާރުތަތަކުގައި: **Edit Configuration**) އަށް
 ކްލިކްކޮށް، LM Studio އަށް އިތުރުކުރި ހަމަ އެ `mcpServers` އެންޓްރީ އިތުރުކުރައްވާ.
 
 **Claude Desktop، އަތުން** (`.mcpb` ފައިލުގެ ބަދަލުގައި): ހަމަ އެ `mcpServers` އެންޓްރީ

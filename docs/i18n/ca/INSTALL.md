@@ -101,8 +101,8 @@ mcp.json** i afegiu:
 }
 ```
 
-**Cline:** feu clic a la icona **MCP Servers**, obriu la pestanya **Configure**, feu clic a
-**Configure MCP Servers** i afegiu la mateixa entrada `mcpServers` que a LM Studio.
+**Cline:** feu clic a la icona **MCP Servers** (en versions més recents: **Customize**, i després la pestanya **MCP**), obriu la pestanya **Configure**, feu clic a
+**Configure MCP Servers** (en versions més recents: **Edit Configuration**) i afegiu la mateixa entrada `mcpServers` que a LM Studio.
 
 **Claude Desktop, manualment** (en lloc del fitxer `.mcpb`): afegiu la mateixa entrada `mcpServers` a
 `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

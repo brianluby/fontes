@@ -100,8 +100,8 @@ mcp.json**, u żid:
 }
 ```
 
-**Cline:** agħfas l-ikona **MCP Servers**, iftaħ it-tab **Configure**, agħfas **Configure MCP
-Servers**, u żid l-istess entrata `mcpServers` bħal għal LM Studio.
+**Cline:** agħfas l-ikona **MCP Servers** (f'verżjonijiet aktar ġodda: **Customize**, imbagħad it-tab **MCP**), iftaħ it-tab **Configure**, agħfas **Configure MCP
+Servers** (f'verżjonijiet aktar ġodda: **Edit Configuration**), u żid l-istess entrata `mcpServers` bħal għal LM Studio.
 
 **Claude Desktop, bl-idejn** (minflok il-fajl `.mcpb`): żid l-istess entrata `mcpServers` ma'
 `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

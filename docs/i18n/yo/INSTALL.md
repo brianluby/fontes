@@ -96,7 +96,7 @@ kún un:
 }
 ```
 
-**Cline:** tẹ àmì **MCP Servers**, ṣí táàbù **Configure**, tẹ **Configure MCP Servers**, kí o sì fi ìtẹ̀sí
+**Cline:** tẹ àmì **MCP Servers** (ní àwọn ẹ̀yà tuntun: **Customize**, lẹ́yìn náà táàbù **MCP**), ṣí táàbù **Configure**, tẹ **Configure MCP Servers** (ní àwọn ẹ̀yà tuntun: **Edit Configuration**), kí o sì fi ìtẹ̀sí
 `mcpServers` kan náà bí ti LM Studio kún un.
 
 **Claude Desktop, pẹ̀lú ọwọ́** (dípò fáìlì `.mcpb`): fi ìtẹ̀sí `mcpServers` kan náà kún

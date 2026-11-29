@@ -99,8 +99,8 @@ epi ajoute:
 }
 ```
 
-**Cline:** klike sou ikòn **MCP Servers** la, louvri onglè **Configure** la, klike sou **Configure MCP
-Servers**, epi ajoute menm antre `mcpServers` la tankou pou LM Studio.
+**Cline:** klike sou ikòn **MCP Servers** la (nan vèsyon ki pi resan yo: **Customize**, apre sa onglè **MCP**), louvri onglè **Configure** la, klike sou **Configure MCP
+Servers** (nan vèsyon ki pi resan yo: **Edit Configuration**), epi ajoute menm antre `mcpServers` la tankou pou LM Studio.
 
 **Claude Desktop, alamen** (olye de fichye `.mcpb` la): ajoute menm antre `mcpServers` la nan
 `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

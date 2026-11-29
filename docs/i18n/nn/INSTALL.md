@@ -98,8 +98,8 @@ mcp.json**, og legg til:
 }
 ```
 
-**Cline:** klikk på ikonet **MCP Servers**, opne fana **Configure**, klikk **Configure MCP
-Servers**, og legg til den same `mcpServers`-oppføringa som for LM Studio.
+**Cline:** klikk på ikonet **MCP Servers** (i nyare versjonar: **Customize**, deretter fana **MCP**), opne fana **Configure**, klikk **Configure MCP
+Servers** (i nyare versjonar: **Edit Configuration**), og legg til den same `mcpServers`-oppføringa som for LM Studio.
 
 **Claude Desktop, for hand** (i staden for `.mcpb`-fila): legg den same `mcpServers`-oppføringa til i
 `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

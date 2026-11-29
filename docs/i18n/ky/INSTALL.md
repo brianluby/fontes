@@ -102,8 +102,8 @@ mcp.json** басыңыз жана кошуңуз:
 }
 ```
 
-**Cline:** **MCP Servers** сүрөтчөсүн басыңыз, **Configure** өтмөгүн ачыңыз, **Configure MCP
-Servers** басыңыз жана LM Studio үчүн болгон ошол эле `mcpServers` жазуусун кошуңуз.
+**Cline:** **MCP Servers** сүрөтчөсүн (жаңы версияларда: **Customize**, анан **MCP** өтмөгү) басыңыз, **Configure** өтмөгүн ачыңыз, **Configure MCP
+Servers** (жаңы версияларда: **Edit Configuration**) басыңыз жана LM Studio үчүн болгон ошол эле `mcpServers` жазуусун кошуңуз.
 
 **Claude Desktop, кол менен** (`.mcpb` файлынын ордуна): ошол эле `mcpServers` жазуусун
 `claude_desktop_config.json` файлына кошуңуз (macOS: `~/Library/Application Support/Claude/`,

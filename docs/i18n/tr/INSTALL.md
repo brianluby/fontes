@@ -100,8 +100,8 @@ tıklayın ve şunu ekleyin:
 }
 ```
 
-**Cline:** **MCP Servers** simgesine tıklayın, **Configure** sekmesini açın, **Configure MCP
-Servers**'a tıklayın ve LM Studio'dakiyle aynı `mcpServers` girdisini ekleyin.
+**Cline:** **MCP Servers** simgesine (yeni sürümlerde: **Customize**, ardından **MCP** sekmesi) tıklayın, **Configure** sekmesini açın, **Configure MCP
+Servers**'a (yeni sürümlerde: **Edit Configuration**) tıklayın ve LM Studio'dakiyle aynı `mcpServers` girdisini ekleyin.
 
 **Claude Desktop, elle** (`.mcpb` dosyası yerine): aynı `mcpServers` girdisini
 `claude_desktop_config.json` dosyasına ekleyin (macOS: `~/Library/Application Support/Claude/`,

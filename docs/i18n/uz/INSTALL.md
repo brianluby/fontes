@@ -102,8 +102,8 @@ bosing va qoʻshing:
 }
 ```
 
-**Cline:** **MCP Servers** belgisini bosing, **Configure** yorligʻini oching, **Configure MCP
-Servers** ni bosing va LM Studio uchun boʻlgan `mcpServers` yozuvining xuddi oʻzini qoʻshing.
+**Cline:** **MCP Servers** belgisini (yangi versiyalarda: **Customize**, keyin **MCP** yorligʻi) bosing, **Configure** yorligʻini oching, **Configure MCP
+Servers** ni (yangi versiyalarda: **Edit Configuration**) bosing va LM Studio uchun boʻlgan `mcpServers` yozuvining xuddi oʻzini qoʻshing.
 
 **Claude Desktop, qoʻlda** (`.mcpb` fayli oʻrniga): xuddi shu `mcpServers` yozuvini
 `claude_desktop_config.json` ga qoʻshing (macOS: `~/Library/Application Support/Claude/`,

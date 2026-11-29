@@ -98,8 +98,8 @@ mcp.json**, và thêm:
 }
 ```
 
-**Cline:** nhấp biểu tượng **MCP Servers**, mở thẻ **Configure**, nhấp **Configure MCP
-Servers**, và thêm cùng mục `mcpServers` như với LM Studio.
+**Cline:** nhấp biểu tượng **MCP Servers** (trong phiên bản mới hơn: **Customize**, sau đó thẻ **MCP**), mở thẻ **Configure**, nhấp **Configure MCP
+Servers** (trong phiên bản mới hơn: **Edit Configuration**), và thêm cùng mục `mcpServers` như với LM Studio.
 
 **Claude Desktop, thủ công** (thay cho tệp `.mcpb`): thêm cùng mục `mcpServers` vào
 `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

@@ -101,8 +101,8 @@ mcp.json** a setzt derbäi:
 }
 ```
 
-**Cline:** Klickt op d'Symbol **MCP Servers**, maacht den Tab **Configure** op, klickt op
-**Configure MCP Servers** a setzt déi selwecht `mcpServers`-Entrée derbäi wéi bei LM Studio.
+**Cline:** Klickt op d'Symbol **MCP Servers** (an neiere Versiounen: **Customize**, dann den Tab **MCP**), maacht den Tab **Configure** op, klickt op
+**Configure MCP Servers** (an neiere Versiounen: **Edit Configuration**) a setzt déi selwecht `mcpServers`-Entrée derbäi wéi bei LM Studio.
 
 **Claude Desktop, mat der Hand** (amplaz vum `.mcpb`-Fichier): Setzt déi selwecht
 `mcpServers`-Entrée an `claude_desktop_config.json` derbäi (macOS:

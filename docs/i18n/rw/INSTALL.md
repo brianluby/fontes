@@ -100,8 +100,8 @@ mcp.json**, wongeremo:
 }
 ```
 
-**Cline:** kanda ikimenyetso **MCP Servers**, fungura tab **Configure**, ukande **Configure MCP
-Servers**, wongeremo icyanditswe cya `mcpServers` kimwe n'icya LM Studio.
+**Cline:** kanda ikimenyetso **MCP Servers** (mu verisiyo nshya: **Customize**, hanyuma tab **MCP**), fungura tab **Configure**, ukande **Configure MCP
+Servers** (mu verisiyo nshya: **Edit Configuration**), wongeremo icyanditswe cya `mcpServers` kimwe n'icya LM Studio.
 
 **Claude Desktop, n'intoki** (aho gukoresha dosiye `.mcpb`): ongeraho icyanditswe cya `mcpServers`
 kimwe muri `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows:

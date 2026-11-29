@@ -100,8 +100,8 @@ mcp.json**, ha embojoapy:
 }
 ```
 
-**Cline:** ejopy ícono **MCP Servers**, eipe'a pestaña **Configure**, ejopy **Configure MCP
-Servers**, ha embojoapy pe entrada `mcpServers` peteĩchagua LM Studio-pe g̃uaráicha.
+**Cline:** ejopy ícono **MCP Servers** (ñemoambue versiónpe: **Customize**, upégui pestaña **MCP**), eipe'a pestaña **Configure**, ejopy **Configure MCP
+Servers** (ñemoambue versiónpe: **Edit Configuration**), ha embojoapy pe entrada `mcpServers` peteĩchagua LM Studio-pe g̃uaráicha.
 
 **Claude Desktop, nde pópe** (archivo `.mcpb` rendaguépe): embojoapy pe entrada `mcpServers`
 peteĩchagua `claude_desktop_config.json`-pe (macOS: `~/Library/Application Support/Claude/`,
