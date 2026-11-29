@@ -157,9 +157,9 @@ Claude Code: докато работи, той презаписва `~/.claude.j
 
 **Windows**
 
+Windows показва предупреждение за този инсталатор, защото още не е подписан с код. Когато щракнете два пъти върху него, Windows казва "Windows protected your PC": щракнете **More info**, след това **Run anyway**. Ако използвате само Claude Desktop, [файлът `.mcpb`](#claude-desktop) избягва този екран.
+
 1. Изтеглете инсталатора за Windows (`Fontes-Setup-….exe`) от [последната версия](https://github.com/ykarapazar/fontes/releases/latest) и щракнете двукратно върху него.
-   - Ако Windows покаже „Windows protected your PC“: щракнете **More info**, след това
-     **Run anyway**.
 2. Щракнете **Инсталиране**. Отваря се прозорец и настройва Fontes.
 3. Когато ви попита дали да се изпращат анонимни броячи за използването, натиснете Enter, за да
    откажете.

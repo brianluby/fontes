@@ -150,9 +150,9 @@ Claude Code、Cursor、VS Code（GitHub Copilot）、Windsurf、Gemini CLI、Zed
 
 **Windows**
 
+このインストーラーはまだコード署名されていないため、Windows は警告を表示します。ダブルクリックすると「Windows によって PC が保護されました」と表示されます。**詳細情報** をクリックし、次に **実行** をクリックしてください。Claude Desktop だけを使う場合は、[`.mcpb` ファイル](#claude-desktop) を使うとこの画面は表示されません。
+
 1. [最新リリース](https://github.com/ykarapazar/fontes/releases/latest) から Windows 用インストーラー（`Fontes-Setup-….exe`）をダウンロードし、ダブルクリックします。
-   - 「Windows によって PC が保護されました」と表示された場合: **詳細情報** をクリックし、
-     **実行** をクリックします。
 2. **インストール** をクリックします。ウィンドウが開き、Fontes を設定します。
 3. 匿名の利用回数を送信するかどうかを尋ねられたら、送信しない場合は Enter を押します。
 4. 今すぐキーを追加するかどうかを尋ねます。スキップするには Enter を押します。

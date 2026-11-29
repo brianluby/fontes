@@ -21,6 +21,12 @@ standardni Model Context Protocol (MCP) server, pa radi u svakoj aplikaciji koja
 MCP server: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio i drugim.
 
+**Instalacija:**
+
+- **Claude Desktop (Mac ili Windows):** [preuzmite Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), dvaput kliknite na njega, pa kliknite **Install**.
+- **Mac ili Windows, sve vaše AI aplikacije odjednom:** [Mac instalater](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ili [Windows instalater](https://github.com/ykarapazar/fontes/releases/latest). Windows prikazuje upozorenje za instalater; `.mcpb` fajl iznad to izbjegava ([detalji](#brzi-početak)).
+- **Programeri:** `claude mcp add fontes -- uvx fontes-mcp`, ili pogledajte [Brzi početak](#brzi-početak).
+
 - **Za pravnike i istraživače:** pitajte običnim jezikom. Vaša AI aplikacija pretražuje zvanični
   izvor i citira ono što pronađe, uz link na izvor.
 - **Za programere:** jedan MCP server sa devet fiksnih alata za istraživanje (plus `report_bug`);
@@ -83,7 +89,7 @@ Stanje izvora (provjerava se svakodnevno): [ykarapazar.github.io/fontes/status/]
 
 ## Brzi početak
 
-1. **Dodajte Fontes u svoju aplikaciju.**
+1. **Dodajte Fontes u svoju aplikaciju.** Sve aplikacije ispod, osim Claude Desktop, trebaju [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` dolazi uz njega). Provjerite pomoću `uv --version`. Ako to ne uspije, instalirajte uv: na macOS ili Linux, `curl -LsSf https://astral.sh/uv/install.sh | sh`; na Windows (PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** preuzmite Fontes datoteku `.mcpb` iz
      [najnovijeg izdanja](https://github.com/ykarapazar/fontes/releases/latest), dvaput kliknite na nju,
      zatim kliknite **Install**.
@@ -92,9 +98,6 @@ Stanje izvora (provjerava se svakodnevno): [ykarapazar.github.io/fontes/status/]
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline i druge aplikacije:** zalijepite isječak
      za svoju aplikaciju iz [INSTALL.md](INSTALL.md#ostale-aplikacije).
 
-   `uvx` dolazi uz [uv](https://docs.astral.sh/uv/getting-started/installation/). Da instalirate
-   uv na macOS ili Linuxu: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Na Windowsu
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Ponovo pokrenite aplikaciju.** Potpuno je zatvorite i ponovo otvorite.
 3. **Pitajte:** *„Koje jurisdikcije Fontes može pretraživati?“* Trebala bi navesti države.
 
@@ -102,6 +105,9 @@ Stanje izvora (provjerava se svakodnevno): [ykarapazar.github.io/fontes/status/]
 Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio i Cline, u svaku od njih koja je na
 vašem računaru, a zatim nudi da dodate svoje ključeve. Preuzmite instalacijski program za svoj računar iz [najnovijeg izdanja](https://github.com/ykarapazar/fontes/releases/latest)
 i zatvorite te aplikacije prije nego što ga pokrenete. Detalji: [INSTALL.md](INSTALL.md#instalacijski-program-jednim-klikom-mac-i-windows).
+
+**Windows:** instalater još nije potpisan kodom, pa Windows prikazuje "Windows protected your PC" prije pokretanja. Kliknite **More info**, pa **Run anyway** ([zašto](../../CODE_SIGNING.md)). Ako koristite samo Claude Desktop, `.mcpb` fajl izbjegava ovaj ekran.
+
 Nekim izvorima je potreban besplatan ključ: pogledajte [KEYS.md](KEYS.md).
 
 <!-- map:start -->

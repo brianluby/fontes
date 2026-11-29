@@ -151,8 +151,9 @@ lokað Claude Code, bættu Fontes frekar við það með `claude mcp add` (sjá 
 
 **Windows**
 
+Windows sýnir viðvörun fyrir þetta uppsetningarforrit, því það er ekki enn undirritað með kóða. Þegar þú tvísmellir á það sýnir Windows „Windows protected your PC“: smelltu á **More info** og svo á **Run anyway**. Ef þú notar aðeins Claude Desktop, forðast [`.mcpb`-skráin](#claude-desktop) þennan skjá.
+
 1. Sæktu Windows-uppsetningarforritið (`Fontes-Setup-….exe`) úr [nýjustu útgáfunni](https://github.com/ykarapazar/fontes/releases/latest) og tvísmelltu á það.
-   - Ef Windows sýnir „Windows protected your PC“: smelltu á **More info** og svo **Run anyway**.
 2. Smelltu á **Setja upp**. Gluggi opnast og setur upp Fontes.
 3. Þegar spurt er hvort senda eigi nafnlausar notkunartölur, ýttu á Enter fyrir nei.
 4. Það spyr hvort bæta eigi við lyklum núna. Ýttu á Enter til að sleppa því; sjá [Lyklaskrefið](#lyklaskrefið).

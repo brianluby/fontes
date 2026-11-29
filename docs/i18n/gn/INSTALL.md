@@ -156,8 +156,9 @@ Ndaikatúiramo remboty Claude Code, embojoapy Fontes hese `claude mcp add` rehev
 
 **Windows**
 
+Windows ohechaukave mbohovái instalador ko'ápe, ndojeheja'ỹi kódigo. Ejopy jey hese, Windows omoĩ "Windows protected your PC": ejopy **More info**, upéi **Run anyway**. Claude Desktop añoite ndehejái, [`.mcpb` archivo](#claude-desktop) ohejáva upe pantalla.
+
 1. Emboguejy instalador Windows-pe (`Fontes-Setup-….exe`) [ñemosẽ ipyahuvévagui](https://github.com/ykarapazar/fontes/releases/latest) ha ejopy mokõi jey hi'ári.
-   - Windows ohechaukáramo "Windows protected your PC": ejopy **More info**, upéi **Run anyway**.
 2. Eiporavo **Mohenda**. Ojejapo jey peteĩ ventana ha omohenda Fontes.
 3. Ndeporandúvo omondótapa papapy jeporu rehegua réra'ỹre, ejopy Enter nahániri hag̃ua.
 4. Ndeporandu rembojoapysépa clave ko'ág̃a. Ejopy Enter rehasa hag̃ua; ehecha

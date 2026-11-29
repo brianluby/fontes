@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Süni intellekt proqramınız üçün məhkəmə təcrübəsi və qanunvericilik, məhkəmə və dövlət saytlarından canlı oxunur.</p>
 <p class="note"><b>Beta</b> · pulsuz · açıq mənbəli · <a href="../../status/?lang=az">mənbələr hər gün yoxlanılır</a></p>
 <p>Fontes pulsuz, açıq mənbəli MCP serveridir. O, yerli Model Context Protocol serverini işə sala bilən istənilən proqramda işləyir: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio və digərləri. Hüquqi sualı sadə dildə verin: süni intellekt proqramınız 125 yurisdiksiyada və beynəlxalq məhkəmədə məhkəmə qərarlarını və qanunvericiliyi dövlət və məhkəmə saytlarında canlı olaraq axtarır və hər nəticəni orijinala bağlayır. Bundan əlavə, qanunun keçmiş bir tarixdə necə olduğunu göstərə bilir və 91 digər ölkənin qanunvericiliyini Lexifina-nın qeydindən oxuya bilir (rəsmi nəşriyyatçı deyil). O, hüquqşünaslar və hüquq tədqiqatçıları, həmçinin hüququ mənbəyindən oxumaq istəyən hər kəs üçün yaradılıb.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Claude Desktop üçün Fontes.mcpb yükləyin</a></p>
+<p class="mute">Faylı açın və Mac və ya Windows-da <strong>Install</strong> düyməsinə klikləyin. Bütün AI proqramlarınızı bir dəfəyə qurmaq üçün <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac quraşdırıcısından</a> və ya <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows quraşdırıcısından</a> istifadə edin (Windows quraşdırıcı üçün xəbərdarlıq göstərir; <code>.mcpb</code> faylı bundan yan keçir). Tərtibatçılar üçün: <a href="#install">Quraşdırma</a> bölməsinə baxın.</p>
 <nav aria-label="Əsas keçidlər"><ul>
 <li><a href="../../status/?lang=az">Mənbələrin vəziyyəti</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/az/README.md#əhatə">Əhatə cədvəli</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes hüquqi məsləhət deyil, tədqiqat vasitəsidir və ondan istifadə vəkil–müştəri münasibəti yaratmır. O, heç bir zəmanət olmadan olduğu kimi təqdim olunur (bax <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Apache 2.0 lisenziyası</a>). Bəzi mənbələr açıq şəkildə qeyri-rəsmi versiyalardır və hər birinin öz istifadə şərtləri var; Fontes bunu cavablarında bildirir. Qərara və ya müddəaya etibar etməzdən əvvəl onun tam mətnini oxuyun. Fontes müstəqildir və heç bir məhkəmə, hökumət və ya naşirlə əlaqəli deyil.</p>
 
-<h2>Quraşdırma</h2>
+<h2 id="install">Quraşdırma</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> Fontes <code>.mcpb</code> faylını <a href="https://github.com/ykarapazar/fontes/releases/latest">son buraxılışdan</a> yükləyin, üzərinə iki dəfə klikləyin, sonra <strong>Install</strong> düyməsini klikləyin.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,9 +188,10 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
+<p class="mute">Bu yazı Cursor, Windsurf, Gemini CLI, LM Studio və Cline-da işləyir. Köhnə VS Code quraşdırmaları (<code>.vscode/mcp.json</code>) <code>mcpServers</code> əvəzinə <code>servers</code> istifadə edir, Zed isə <code>context_servers</code> istifadə edir; yuxarıdakı bələdçi hər birini göstərir.</p>
 <p><code>uvx</code> <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> ilə birlikdə gəlir. macOS və ya Linux-da: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows-da (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Sonra proqramı yenidən başladın və soruşun: <em>"Fontes hansı yurisdiksiyalarda axtarış apara bilər?"</em></p>
-<p class="mute">Mac və ya Windows kompüterdə bir kliklə quraşdırıcı Fontes-i Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio və Cline-da, kompüterinizdə olan hər birində quraşdırır, sonra açarlarınızı əlavə etməyi təklif edir. Kompüterinizə uyğun quraşdırıcını <a href="https://github.com/ykarapazar/fontes/releases/latest">son buraxılışdan</a> yükləyin və işə salmazdan əvvəl həmin proqramları bağlayın. Təfərrüatlar <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/az/INSTALL.md#bir-kliklə-quraşdırıcı-mac-və-windows">quraşdırma bələdçisindədir</a>. Bəzi mənbələr pulsuz açar tələb edir: bax <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/az/KEYS.md">KEYS.md</a>.</p>
+<p class="mute">Mac və ya Windows kompüterdə bir kliklə quraşdırıcı Fontes-i Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio və Cline-da, kompüterinizdə olan hər birində quraşdırır, sonra açarlarınızı əlavə etməyi təklif edir. Kompüterinizə uyğun quraşdırıcını <a href="https://github.com/ykarapazar/fontes/releases/latest">son buraxılışdan</a> yükləyin və işə salmazdan əvvəl həmin proqramları bağlayın. Təfərrüatlar <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/az/INSTALL.md#bir-kliklə-quraşdırıcı-mac-və-windows">quraşdırma bələdçisindədir</a>. <code>uv --version</code> əmri ilə yoxlayın; alınmasa, uv quraşdırın. Bəzi mənbələr pulsuz açar tələb edir: bax <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/az/KEYS.md">KEYS.md</a>.</p>
 
 <footer>
 <p>Fontes Apache 2.0 lisenziyası altında açıq mənbəlidir. Hüquqi mətnlər hər naşirin öz lisenziyası altında qalır.</p>

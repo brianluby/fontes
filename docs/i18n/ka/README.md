@@ -15,6 +15,12 @@
 
 Fontes არის უფასო, ღია კოდის MCP სერვერი. ის თქვენს AI აპს საშუალებას აძლევს, **მოიძიოს სასამართლო გადაწყვეტილებები და კანონმდებლობა რეალურ დროში, სახელმწიფო და სასამართლო ვებსაიტებზე**, 125 იურისდიქციასა და საერთაშორისო სასამართლოში. ყოველი შედეგი ორიგინალზე მიუთითებს ბმულით. მას ასევე შეუძლია აჩვენოს კანონი ისე, როგორც ის მოქმედებდა წარსულ თარიღზე, და წაიკითხოს კანონმდებლობა 91 სხვა ქვეყნიდან, Lexifina-ს ჩანაწერიდან (არა ოფიციალური გამომცემლისგან). ეს არის სტანდარტული Model Context Protocol (MCP) სერვერი, ამიტომ ის მუშაობს ნებისმიერ აპში, რომელსაც ლოკალური MCP სერვერის გაშვება შეუძლია: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio და სხვა.
 
+**დაყენება:**
+
+- **Claude Desktop (Mac ან Windows):** ჩამოტვირთეთ [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), ორჯერ დააწკაპუნეთ მასზე და შემდეგ დააწკაპუნეთ **Install**-ზე.
+- **Mac ან Windows, ყველა AI აპი ერთად:** [Mac-ის ინსტალერი](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ან [Windows-ის ინსტალერი](https://github.com/ykarapazar/fontes/releases/latest). Windows აჩვენებს გაფრთხილებას ინსტალერისთვის; ზემოთ მოცემული `.mcpb` ფაილი ამას გვერდს უვლის ([დეტალები](#სწრაფი-დაწყება)).
+- **დეველოპერები:** `claude mcp add fontes -- uvx fontes-mcp`, ან იხილეთ [სწრაფი დაწყება](#სწრაფი-დაწყება).
+
 - **იურისტებისა და მკვლევრებისთვის:** იკითხეთ ჩვეულებრივი ენით. თქვენი AI აპი ეძებს ოფიციალურ წყაროში და ციტირებს ნაპოვნს, წყაროს ბმულით.
 - **დეველოპერებისთვის:** ერთი MCP სერვერი ცხრა ფიქსირებული კვლევითი ხელსაწყოთი (პლუს `report_bug`); იურისდიქცია პარამეტრია, ამიტომ ქვეყნების დამატება ხელსაწყოებს არ ამატებს. Python, Apache 2.0.
 - **ოფიციალურ ტექსტთან შედარებული:** დღევანდელი ტექსტისთვის ნიდერლანდების და გაერთიანებული სამეფოს კანონმდებლობისა და აშშ-ის კოდექსის (US Code) მუხლებზე `get_law_on_date` ასევე იღებს ოფიციალურ გვერდს და გეუბნებათ, ემთხვევა თუ არა მას Lexifina-ს ჩანაწერი, და ციტირებს განსხვავებულ პასაჟებს. სხვა ქვეყნები არ მოწმდება.
@@ -69,7 +75,7 @@ Fontes არის უფასო, ღია კოდის MCP სერვ�
 
 ## სწრაფი დაწყება
 
-1. **დაამატეთ Fontes თქვენს აპს.**
+1. **დაამატეთ Fontes თქვენს აპს.** ყველა ქვემოთ ჩამოთვლილი აპი, გარდა Claude Desktop-ისა, საჭიროებს [uv](https://docs.astral.sh/uv/getting-started/installation/)-ს (`uvx` მოყვება uv-ს). შეამოწმეთ `uv --version`-ით. თუ ეს არ მუშაობს, დააინსტალირეთ uv: macOS-ზე ან Linux-ზე `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows-ზე (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** ჩამოტვირთეთ Fontes-ის `.mcpb` ფაილი
      [უახლესი რელიზიდან](https://github.com/ykarapazar/fontes/releases/latest), ორჯერ
      დააწკაპუნეთ მასზე, შემდეგ დააწკაპუნეთ **Install**-ზე.
@@ -78,9 +84,6 @@ Fontes არის უფასო, ღია კოდის MCP სერვ�
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline და სხვა აპები:** ჩასვით თქვენი აპის
      კონფიგურაციის ფრაგმენტი [INSTALL.md](INSTALL.md#სხვა-აპები)-დან.
 
-   `uvx` მოყვება [uv](https://docs.astral.sh/uv/getting-started/installation/)-ს. uv-ის
-   დასაყენებლად macOS-ზე ან Linux-ზე: `curl -LsSf https://astral.sh/uv/install.sh | sh`.
-   Windows-ზე (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **გადატვირთეთ აპი.** მთლიანად დახურეთ და ხელახლა გახსენით.
 3. **იკითხეთ:** *„რომელ იურისდიქციებში შეუძლია Fontes-ს ძიება?“* აპმა უნდა აჩვენოს ქვეყნების
    სია.
@@ -91,6 +94,9 @@ Cursor-ში, VS Code-ში, Windsurf-ში, Gemini CLI-ში, Zed-ში, L
 თქვენი კომპიუტერის ინსტალერი [უახლესი რელიზიდან](https://github.com/ykarapazar/fontes/releases/latest) და
 გაშვებამდე დახურეთ ეს აპები. დეტალები:
 [INSTALL.md](INSTALL.md#ერთი-დაწკაპუნებით-ინსტალერი-mac-და-windows).
+
+**Windows:** ინსტალერი ჯერ არ არის კოდით ხელმოწერილი, ამიტომ Windows გაშვებამდე აჩვენებს „Windows protected your PC“-ს. დააწკაპუნეთ **More info**-ზე, შემდეგ **Run anyway**-ზე ([რატომ](../../CODE_SIGNING.md)). თუ მხოლოდ Claude Desktop-ს იყენებთ, `.mcpb` ფაილი ამ ეკრანს გვერდს უვლის.
+
 ზოგიერთ წყაროს უფასო გასაღები სჭირდება: იხილეთ [KEYS.md](KEYS.md).
 
 <!-- map:start -->

@@ -160,9 +160,9 @@ Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Stu
 
 **Windows**
 
+Windows барои ин насбкунанда огоҳӣ нишон медиҳад, зеро он ҳанӯз бо имзои рамзӣ имзо нашудааст. Вақте ки ба он ду бор пахш мекунед, Windows "Windows protected your PC"-ро нишон медиҳад: **More info**-ро, сипас **Run anyway**-ро пахш кунед. Агар шумо танҳо Claude Desktop-ро истифода баред, [файли `.mcpb`](#claude-desktop) ин экранро мегузаронад.
+
 1. Насбкунандаи Windows (`Fontes-Setup-….exe`)-ро аз [нашри охирин](https://github.com/ykarapazar/fontes/releases/latest) боргирӣ кунед ва ду бор пахш кунед.
-   - Агар Windows "Windows protected your PC"-ро нишон диҳад: **More info**-ро, сипас
-     **Run anyway**-ро пахш кунед.
 2. **Насб кардан**-ро пахш кунед. Тиреза кушода мешавад ва Fontes-ро танзим мекунад.
 3. Вақте ки мепурсад, ки оё шумораи беноми истифодаро фиристад, барои "не" Enter-ро пахш
    кунед.

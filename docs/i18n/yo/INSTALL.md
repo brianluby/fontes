@@ -146,8 +146,9 @@ lè pa Claude Code dé, fi Fontes kún un pẹ̀lú `claude mcp add` (wo [Claude
 
 **Windows**
 
+Windows ń fi ìkìlọ̀ hàn fún ẹ̀rọ ìfisílẹ̀ yìí, nítorí pé kò ì tíì fọwọ́ sí kóòdù. Nígbà tí o bá tẹ ẹ́ lẹ́ẹ̀mejì, Windows ń sọ "Windows protected your PC": tẹ **More info**, lẹ́yìn náà **Run anyway**. Tí o bá ń lo Claude Desktop nìkan, [fáìlì `.mcpb`](#claude-desktop) yóò yẹra fún ojú-ìwé yìí.
+
 1. Gba ẹ̀rọ ìfisílẹ̀ Windows (`Fontes-Setup-….exe`) sílẹ̀ láti inú [ìtújáde tuntun jùlọ](https://github.com/ykarapazar/fontes/releases/latest), kí o sì tẹ ẹ́ lẹ́ẹ̀mejì.
-   - Bí Windows bá fi "Windows protected your PC" hàn: tẹ **More info**, lẹ́yìn náà **Run anyway**.
 2. Tẹ **Fi sí i**. Fèrèsé kan yóò ṣí, yóò sì ṣètò Fontes.
 3. Nígbà tí a bá béèrè bóyá kí ó fi iye ìlò aláìlórúkọ ránṣẹ́, tẹ Enter fún "bẹ́ẹ̀kọ́".
 4. Ó máa béèrè bóyá kí o fi àwọn kọ́kọ́rọ́ kún un báyìí. Tẹ Enter láti fò ó; wo

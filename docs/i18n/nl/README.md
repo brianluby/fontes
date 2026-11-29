@@ -21,6 +21,12 @@ Lexifina (niet de officiële uitgever). Het is een standaard Model Context Proto
 werkt dus in elke app die een lokale MCP-server kan draaien: Claude Desktop, Claude Code, OpenAI
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio en meer.
 
+**Installeren:**
+
+- **Claude Desktop (Mac of Windows):** [download Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), dubbelklik erop en klik dan op **Install**.
+- **Mac of Windows, al uw AI-apps tegelijk:** het [Mac-installatieprogramma](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) of het [Windows-installatieprogramma](https://github.com/ykarapazar/fontes/releases/latest). Windows toont een waarschuwing voor het installatieprogramma; het `.mcpb`-bestand hierboven vermijdt die ([details](#snel-aan-de-slag)).
+- **Ontwikkelaars:** `claude mcp add fontes -- uvx fontes-mcp`, of zie [Snel aan de slag](#snel-aan-de-slag).
+
 - **Voor juristen en onderzoekers:** stel uw vraag in gewone taal. Uw AI-app zoekt in de officiële
   bron en citeert uit wat hij vindt, met de link naar de bron.
 - **Voor ontwikkelaars:** één MCP-server met negen vaste onderzoekstools (plus `report_bug`); het
@@ -84,7 +90,8 @@ Status van de bronnen (dagelijks gecontroleerd): [ykarapazar.github.io/fontes/st
 
 ## Snel aan de slag
 
-1. **Voeg Fontes toe aan uw app.**
+1. **Voeg Fontes toe aan uw app.** Elke app hieronder behalve Claude Desktop heeft [uv](https://docs.astral.sh/uv/getting-started/installation/) nodig (`uvx` zit erin). Controleer dat met `uv --version`. Als dat mislukt, installeert u uv: op macOS of Linux `curl -LsSf https://astral.sh/uv/install.sh | sh`;
+   op Windows (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** download het Fontes-bestand `.mcpb` uit de
      [nieuwste release](https://github.com/ykarapazar/fontes/releases/latest), dubbelklik erop en
      klik dan op **Install**.
@@ -93,9 +100,6 @@ Status van de bronnen (dagelijks gecontroleerd): [ykarapazar.github.io/fontes/st
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline en andere apps:** plak het fragment voor
      uw app uit [INSTALL.md](INSTALL.md#andere-apps).
 
-   `uvx` wordt meegeleverd met [uv](https://docs.astral.sh/uv/getting-started/installation/). Zo
-   installeert u uv op macOS of Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Op Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Start de app opnieuw.** Sluit hem volledig af en open hem opnieuw.
 3. **Vraag:** *"Welke rechtsstelsels kan Fontes doorzoeken?"* De app hoort dan de landen op te sommen.
 
@@ -104,6 +108,9 @@ Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio en Cline, in 
 uw computer, en biedt daarna aan uw sleutels toe te voegen. Download het installatieprogramma voor uw computer uit de [nieuwste release](https://github.com/ykarapazar/fontes/releases/latest) en sluit
 die apps af voordat u het uitvoert. Details:
 [INSTALL.md](INSTALL.md#installatieprogramma-met-één-klik-mac-en-windows).
+
+**Windows:** het installatieprogramma is nog niet met een codehandtekening ondertekend, dus Windows toont "Windows heeft uw pc beschermd" voordat het start. Klik op **Meer informatie** en daarna op **Toch uitvoeren** ([waarom](../../CODE_SIGNING.md)). Als u alleen Claude Desktop gebruikt, vermijdt het `.mcpb`-bestand dit scherm.
+
 Sommige bronnen hebben een gratis sleutel nodig: zie [KEYS.md](KEYS.md).
 
 <!-- map:start -->

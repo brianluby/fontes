@@ -15,6 +15,12 @@
 
 Fontes འདི་ རིན་མེད་ open source MCP སར་བར་ཅིག་ཨིན། དེ་གིས་ ཁྱོད་ཀྱི་ AI གློག་རིམ་ལུ་ ཁྲིམས་ཀྱི་དབང་ཁོངས་ 125 དང་ རྒྱལ་སྤྱིའི་ཁྲིམས་ཁང་ནང་ **གཞུང་དང་ ཁྲིམས་ཁང་གི་ ཡོངས་འབྲེལ་ས་ཁོངས་གུ་ ཁྲིམས་ཁང་གི་ཁྲིམས་ཐག་དང་ ཁྲིམས་ཡིག་ཚུ་ ཐད་ཀར་དུ་ འཚོལ་ཚུགས་པ་** བཟོཝ་ཨིན། གྲུབ་འབྲས་རེ་རེ་ མ་ཡིག་ལུ་ འབྲེལ་མཐུད་ཡོདཔ་ཨིན། དེ་ལས་ ལོ་རྒྱུས་ཀྱི་ཚེས་གྲངས་ཅིག་ལུ་ ཁྲིམས་ཡིག་ག་དེ་སྦེ་ཡོད་མི་ ཡང་ ཁ་ཕྱེ་ཚུགས་པ་ཨིན། དེ་ལས་ རྒྱལ་ཁབ་ 91 ཁ་སྐོང་ལས་ཀྱང་ ཁྲིམས་ཡིག་ ལྷགཔ་ཨིན། ཁྲིམས་ཡིག་འདི་ Lexifina གི་ཐོ་བཀོད་ (གཞུང་འབྲེལ་དཔར་བསྐྲུནཔ་མེན།) ལས་ཨིན། འདི་ ཚད་ལྡན་ Model Context Protocol (MCP) སར་བར་ཅིག་ཨིནམ་ལས་ ས་གནས་ཀྱི་ MCP སར་བར་ཅིག་ གཡོག་བཀོལ་ཚུགས་པའི་ གློག་རིམ་ག་ཅི་རང་ཨིན་རུང་ནང་ ལཱ་འབདཝ་ཨིན: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio དང་ གཞན་ཚུ།
 
+**གཞི་བཙུགས:**
+
+- **Claude Desktop (Mac ཡང་ན་ Windows):** [Fontes.mcpb ཕབ་ལེན་འབད](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)། ཚར་གཉིས་ཨེབ་ཞིནམ་ལས་ **Install** ཨེབ།
+- **Mac ཡང་ན་ Windows, AI གློག་རིམ་ཚང་མ་ཅིག་ཁར་:** [Mac གཞི་བཙུགས་ལས་རིམ](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ཡང་ན་ [Windows གཞི་བཙུགས་ལས་རིམ](https://github.com/ykarapazar/fontes/releases/latest)། Windows གིས་ གཞི་བཙུགས་ལས་རིམ་ལུ་ ཉེན་བརྡ་སྟོནམ་ཨིན།; གོང་ལུ་ `.mcpb` ཡིག་སྣོད་ཀྱིས་ དེ་ བཀག་སྡོམ་འབདཝ་ཨིན་ ([རྒྱས་བཤད](#མགྱོགསདྲགསའགོབཙུགས)).
+- **ཁྱབ་སྤེལ་པ་ཚུ:** `claude mcp add fontes -- uvx fontes-mcp`, ཡང་ན་ [མགྱོགས་དྲགས་འགོ་བཙུགས](#མགྱོགསདྲགསའགོབཙུགས) ལུ་ བལྟ།
+
 - **ཁྲིམས་རྩོད་པ་དང་ ཞིབ་འཚོལ་པ་ཚུ་གི་དོན་ལུ:** ཁ་སྐད་སྤྱིར་བཏང་གི་ཐོག་ལས་ འདྲི། ཁྱོད་ཀྱི་ AI གློག་རིམ་གྱིས་ གཞུང་འབྲེལ་
   འབྱུང་ཁུངས་ནང་ འཚོལ་ཞིབ་འབད་དེ་ དེ་གིས་ ཐོབ་མི་ལས་ ལུང་འདྲེན་འབདཝ་ཨིན་ འབྱུང་ཁུངས་ཀྱི་འབྲེལ་མཐུད་དང་གཅིག་ཁར།
 - **གོང་འཕེལ་པ་ཚུ་གི་དོན་ལུ:** ཞིབ་འཚོལ་ལག་ཆས་གཏན་འཇགས་ དགུ་ (`report_bug` ཁ་སྐོང་ཅན) ཡོད་པའི་ MCP སར་བར་གཅིག། ཁྲིམས་ཀྱི་
@@ -75,17 +81,13 @@ Fontes གིས་ ཁྲིམས་ཀྱི་དབང་ཁོངས་ག
 
 ## མགྱོགས་དྲགས་འགོ་བཙུགས
 
-1. **Fontes ཁྱོད་ཀྱི་གློག་རིམ་ལུ་ ཁ་སྐོང་རྐྱབ།**
+1. **Fontes ཁྱོད་ཀྱི་གློག་རིམ་ལུ་ ཁ་སྐོང་རྐྱབ།** Claude Desktop ལས་ གཞན་ གློག་རིམ་ཚུ་ལུ་ [uv](https://docs.astral.sh/uv/getting-started/installation/) དགོས་ (`uvx` དེ་དང་གཅིག་ཁར་ འོངམ་ཨིན།). `uv --version` གིས་ ལྟོ། ཕམ་ཁ་ཐོངམ་ཅིན་ uv གཞི་བཙུགས་འབད: macOS ཡང་ན་ Linux གུ `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows (PowerShell) གུ `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** [འགྲེམ་སྤེལ་གསར་ཤོས](https://github.com/ykarapazar/fontes/releases/latest) ལས་
      Fontes གི་ `.mcpb` ཡིག་སྣོད་ ཕབ་ལེན་འབད་ དེ་ལུ་ ཚར་གཉིས་ཨེབ་ཞིནམ་ལས་ **Install** ཨེབ།
    - **Codex:** `codex mcp add fontes -- uvx fontes-mcp`
    - **Claude Code:** `claude mcp add fontes -- uvx fontes-mcp`
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline དང་ གློག་རིམ་གཞན་ཚུ:** ཁྱོད་ཀྱི་གློག་རིམ་གྱི་དོན་ལུ་
      [INSTALL.md](INSTALL.md#གློགརིམགཞན) ལས་ ཚིག་ཡིག་དུམ་བུ་ (snippet) སྦྱར།
-
-   `uvx` འདི་ [uv](https://docs.astral.sh/uv/getting-started/installation/) དང་གཅིག་ཁར་ འོངམ་ཨིན། macOS ཡང་ན་ Linux གུ་
-   uv གཞི་བཙུགས་འབད་ནིའི་དོན་ལུ: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Windows གུ
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **གློག་རིམ་ ལོག་འགོ་བཙུགས།** དེ་ ཆ་ཚང་སྦེ་ ཁ་བསྡམས་ཞིནམ་ལས་ ལོག་ཁ་ཕྱེ།
 3. **འདྲི:** *"Fontes གིས་ ཁྲིམས་ཀྱི་དབང་ཁོངས་ག་ཅི་ཚུ་ནང་ འཚོལ་ཞིབ་འབད་ཚུགས་ག?"* དེ་གིས་ རྒྱལ་ཁབ་ཚུ་གི་ཐོ་ སྟོན་དགོ།
 
@@ -94,6 +96,9 @@ Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio དང
 ཁྱོད་ཀྱི་ལྡེ་མིག་ཚུ་ ཁ་སྐོང་རྐྱབ་ནི་ ཞུཝ་ཨིན། ཁྱོད་ཀྱི་གློག་རིམ་གི་ གཞི་བཙུགས་ལས་རིམ་འདི་ [འགྲེམ་སྤེལ་གསར་ཤོས](https://github.com/ykarapazar/fontes/releases/latest) ལས་
 ཕབ་ལེན་འབད་ཞིནམ་ལས་ དེ་ མ་གཡོག་བཀོལ་བའི་ཧེ་མ་ གློག་རིམ་དེ་ཚུ་ ཁ་བསྡམས། རྒྱས་བཤད:
 [INSTALL.md](INSTALL.md#ཨེབཐེངསགཅིགགི-གཞིབཙུགསལསརིམ-mac-དང-windows)།
+
+**Windows:** གཞི་བཙུགས་ལས་རིམ་འདི་ད་ལྟོ་ཡང་ ཀོཌ་ སའིན་ མ་ཚུལ་ ཡོདཔ་ལས་ Windows གིས་ གཡོག་བཀོལ་མ་ཐོངས་ཧེ་མ་ "Windows protected your PC" སྟོནམ་ཨིན། **More info** ཨེབ་ཞིནམ་ལས་ **Run anyway** ཨེབ་ ([ཆ་འཕྲིན](../../CODE_SIGNING.md))། Claude Desktop ཁོ་ན་བེད་སྤྱོད་ཨིན་ན་ `.mcpb` ཡིག་སྣོད་ཀྱིས་ ཤོག་ངོས་འདི་ བཀག་སྡོམ་འབདཝ་ཨིན།
+
 འབྱུང་ཁུངས་ལ་ལོ་ཅིག་ལུ་ རིན་མེད་ལྡེ་མིག་ཅིག་ དགོ: [KEYS.md](KEYS.md) ལུ་ བལྟ།
 
 <!-- map:start -->

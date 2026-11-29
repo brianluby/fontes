@@ -13,6 +13,12 @@
 
 Fontes pulsuz, açıq mənbəli MCP serveridir. O, süni intellekt proqramınıza **məhkəmə qərarlarını və qanunvericiliyi dövlət və məhkəmə saytlarında canlı olaraq axtarmağa** imkan verir: 125 yurisdiksiyada və beynəlxalq məhkəmədə. Hər nəticə orijinala keçid verir. O, qanunun keçmiş bir tarixdəki vəziyyətini də göstərə bilir və Lexifina-nın qeydindən (rəsmi naşir deyil) 91 digər ölkənin qanunvericiliyini oxuya bilir. Bu, standart Model Context Protocol (MCP) serveridir, buna görə yerli MCP serverini işə sala bilən istənilən proqramda işləyir: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio və digərləri.
 
+**Quraşdırma:**
+
+- **Claude Desktop (Mac və ya Windows):** [Fontes.mcpb faylını yükləyin](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), üzərinə iki dəfə klikləyin, sonra **Install** düyməsinə klikləyin.
+- **Mac və ya Windows, bütün AI proqramlarınız bir dəfəyə:** [Mac quraşdırıcısı](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) və ya [Windows quraşdırıcısı](https://github.com/ykarapazar/fontes/releases/latest). Windows quraşdırıcı üçün xəbərdarlıq göstərir; yuxarıdakı `.mcpb` faylı bundan yan keçir ([ətraflı](#sürətli-başlanğıc)).
+- **Tərtibatçılar:** `claude mcp add fontes -- uvx fontes-mcp`, və ya [Sürətli başlanğıc](#sürətli-başlanğıc) bölməsinə baxın.
+
 - **Hüquqşünaslar və tədqiqatçılar üçün:** sadə dildə soruşun. Süni intellekt proqramınız rəsmi mənbədə axtarır və tapdıqlarından mənbə keçidi ilə sitat gətirir.
 - **Tərtibatçılar üçün:** doqquz sabit tədqiqat aləti olan bir MCP serveri (üstəlik `report_bug`); yurisdiksiya bir parametrdir, buna görə ölkələr əlavə etmək alətlər əlavə etmir. Python, Apache 2.0.
 - **Rəsmi mətnlə yoxlanılır:** Niderland və Böyük Britaniya qanunvericiliyinin və ABŞ Kodunun (US Code) bölmələrinin bugünkü mətni üçün `get_law_on_date` rəsmi səhifəni də gətirir və Lexifina-nın qeydinin ona uyğun olub-olmadığını deyir, fərqli olan hissələri sitat gətirir. Digər ölkələr müqayisə edilmir.
@@ -71,7 +77,7 @@ Mənbələrin vəziyyəti (hər gün yoxlanılır): [ykarapazar.github.io/fontes
 
 ## Sürətli başlanğıc
 
-1. **Fontes-i proqramınıza əlavə edin.**
+1. **Fontes-i proqramınıza əlavə edin.** Claude Desktop-dan başqa aşağıdakı bütün proqramlar [uv](https://docs.astral.sh/uv/getting-started/installation/) tələb edir (`uvx` onunla birlikdə gəlir). `uv --version` əmri ilə yoxlayın. Alınmasa, uv quraşdırın: macOS və ya Linux-da `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows (PowerShell)-də `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** Fontes `.mcpb` faylını
      [son buraxılışdan](https://github.com/ykarapazar/fontes/releases/latest) yükləyin, üzərinə
      iki dəfə klikləyin, sonra **Install** düyməsini klikləyin.
@@ -80,9 +86,6 @@ Mənbələrin vəziyyəti (hər gün yoxlanılır): [ykarapazar.github.io/fontes
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline və digər proqramlar:** proqramınız üçün
      olan fraqmenti [INSTALL.md](INSTALL.md#digər-proqramlar) faylından yapışdırın.
 
-   `uvx` [uv](https://docs.astral.sh/uv/getting-started/installation/) ilə birlikdə gəlir. uv-ni
-   macOS və ya Linux-da quraşdırmaq üçün: `curl -LsSf https://astral.sh/uv/install.sh | sh`.
-   Windows-da (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Proqramı yenidən başladın.** Onu tamamilə bağlayın və yenidən açın.
 3. **Soruşun:** *"Fontes hansı yurisdiksiyalarda axtarış apara bilər?"* O, ölkələri sadalamalıdır.
 
@@ -92,6 +95,9 @@ açarlarınızı əlavə etməyi təklif edir. Kompüterinizə uyğun quraşdır
 buraxılışdan](https://github.com/ykarapazar/fontes/releases/latest) yükləyin və onu işə salmazdan
 əvvəl həmin proqramları bağlayın. Təfərrüatlar:
 [INSTALL.md](INSTALL.md#bir-kliklə-quraşdırıcı-mac-və-windows).
+
+**Windows:** quraşdırıcı hələ kod imzası ilə imzalanmayıb, ona görə Windows işə salmazdan əvvəl "Windows protected your PC" xəbərdarlığı göstərir. **More info**, sonra **Run anyway** düyməsinə klikləyin ([niyə](../../CODE_SIGNING.md)). Yalnız Claude Desktop istifadə edirsinizsə, `.mcpb` faylı bu ekrandan yan keçir.
+
 Bəzi mənbələr pulsuz açar tələb edir: bax [KEYS.md](KEYS.md).
 
 <!-- map:start -->

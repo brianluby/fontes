@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-inline-start:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">ތިބާގެ AI އެޕަށް ކޯޓު ޙުކުމްތަކާއި ޤާނޫނުތައް، ކޯޓުތަކާއި ސަރުކާރުތަކުގެ ވެބްސައިޓްތަކުން ލައިވްކޮށް ގެނެސްދެނީ.</p>
 <p class="note"><b>ބީޓާ</b> · ހިލޭ · އޯޕަން ސޯސް · <a href="../../status/?lang=dv">މަސްދަރުތައް ކޮންމެ ދުވަހަކު ޗެކްކުރެވޭ</a></p>
 <p>Fontes އަކީ ހިލޭ، އޯޕަން ސޯސް MCP ސަރވަރެކެވެ. ލޯކަލް Model Context Protocol ސަރވަރެއް ރަންކުރެވޭ ކޮންމެ އެޕެއްގައި މިއީ މަސައްކަތްކުރެއެވެ: Claude Desktop، Claude Code، Codex، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio އަދި އެހެނިހެން. ސާދާ ބަހުން ޤާނޫނީ ސުވާލެއް ކުރައްވާ: ތިބާގެ AI އެޕުން 125 ޖުރިސްޑިކްޝަންތަކާއި ބައިނަލްއަޤްވާމީ ކޯޓުތަކުގެ ސަރުކާރުތަކާއި ކޯޓުތަކުގެ ވެބްސައިޓްތަކުގައި ކޯޓު ޙުކުމްތަކާއި ޤާނޫނުތައް ލައިވްކޮށް ހޯދައި، ކޮންމެ ނަތީޖާއެއް އަސްލަށް ލިންކްކުރެއެވެ. ފާއިތުވި ތާރީޚަކަށް ޤާނޫނެއް ކިހިނެއް ހުރި ގޮތް ދައްކައިދޭނެއެވެ، އަދި Lexifina ގެ ރެކޯޑުން 91 އިތުރު ޤައުމުގެ ޤާނޫނު ކިޔައިދެނީ (ރަސްމީ ޝާއިޢުކުރާ ފަރާތް ނޫން). ހަދާފައިވަނީ ވަކީލުންނާއި ޤާނޫނީ ދިރާސާކުރާ މީހުންނަށާއި، ޤާނޫނު އޭގެ މަސްދަރުން ކިޔަން ބޭނުންވާ ކޮންމެ މީހަކަށެވެ.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Fontes.mcpb ޑައުންލޯޑްކުރައްވާ Claude Desktop އަށް</a></p>
+<p class="mute">ފައިލު ހުޅުވައި Mac ނުވަތަ Windows ގައި **Install** އަށް ކްލިކްކުރައްވާ. ހުރިހާ AI އެޕެއް އެކުގައި ސެޓަޕް ކުރުމަށް <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac އިންސްޓޯލަރ</a> ނުވަތަ <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows އިންސްޓޯލަރ</a> ބޭނުންކުރައްވާ (Windows އިން އިންސްޓޯލަރަށް އިންޒާރު ދެއެވެ؛ <code>.mcpb</code> ފައިލު އެކަން ދުރުކުރެއެވެ). ޑެވެލޮޕަރުން: <a href="#install">އިންސްޓޯލްކުރުން</a> ބައްލަވާ.</p>
 <nav aria-label="މައި ލިންކްތައް"><ul>
 <li><a href="../../status/?lang=dv">މަސްދަރުތަކުގެ ހާލަތު</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/dv/README.md#ކަވަރޭޖް">ކަވަރޭޖް ތާވަލު</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes އަކީ ދިރާސާއަށް އެހީތެރިވާ ޓޫލެކެވެ، ޤާނޫނީ ލަފައެއް ނޫނެވެ، އަދި މިއީ ބޭނުންކުރުމުން ވަކީލާއި ކްލަޔަންޓުގެ ގުޅުމެއް ނުއުފެދެއެވެ. މިއީ ދެނީ "as is"، ވޮރަންޓީއަކާ ނުލައެވެ (<a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Apache 2.0 ލައިސަންސް</a> ބައްލަވާ). ބައެއް މަސްދަރުތަކަކީ ސާފުކޮށް ބަޔާންކޮށްފައިވާ ގޮތުން ރަސްމީ ނޫން ނުސްޚާތަކެވެ، އަދި ކޮންމެ މަސްދަރެއްގެ އަމިއްލަ ޝަރުޠުތަކެއް ހުރެއެވެ؛ Fontes އިން އޭގެ ޖަވާބުތަކުގައި އެކަން ފާހަގަކުރެއެވެ. ބަރޯސާވުމުގެ ކުރިން ފުރިހަމަ ޙުކުމް ނުވަތަ މާއްދާ ކިޔުއްވާ. Fontes އަކީ މިނިވަން އެއްޗެކެވެ، އަދި އެއްވެސް ކޯޓަކާ، ސަރުކާރަކާ ނުވަތަ ޝާއިޢުކުރާ ފަރާތަކާ ގުޅިފައެއް ނުވެއެވެ.</p>
 
-<h2>އިންސްޓޯލްކުރުން</h2>
+<h2 id="install">އިންސްޓޯލްކުރުން</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> Fontes ގެ <code dir="ltr">.mcpb</code> ފައިލު <a href="https://github.com/ykarapazar/fontes/releases/latest">އެންމެ ފަހުގެ ރިލީސް</a> އިން ޑައުންލޯޑްކޮށް، އޭގެ މަތީގައި ޑަބަލް-ކްލިކްކޮށް، ދެން <strong>Install</strong> އަށް ކްލިކްކުރައްވާ.</li>
 <li><strong>Codex:</strong> <code dir="ltr">codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code dir="ltr">uvx</code> ލިބެނީ <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> އާއެކުގައެވެ. macOS ނުވަތަ Linux ގައި: <code dir="ltr">curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows (PowerShell) ގައި: <code dir="ltr">powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">މި އެންޓްރީ Cursor، Windsurf، Gemini CLI، LM Studio އަދި Cline ގައި މަސައްކަތްކުރެއެވެ. ފުރާނա VS Code ސެޓިންގްސް (<code dir="ltr">.vscode/mcp.json</code>) އިން <code dir="ltr">mcpServers</code> ގެ ބަދަލުގައި <code dir="ltr">servers</code> ބޭނުންކުރެއެވެ، އަދި Zed އިން <code dir="ltr">context_servers</code> ބޭނުންކުރެއެވެ؛ މަތީގައިވާ އިންސްޓޯލް ގައިޑްގައި ކޮންމެ އެކެއްގެ ތަފްޞީލު ހުރެއެވެ.</p>
+<p><code dir="ltr">uvx</code> ލިބެނީ <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> އާއެކުގައެވެ. <code dir="ltr">uv --version</code> އިން ޗެކްކުރައްވާ؛ ފަސްވާއިރު uv އިންސްޓޯލްކުރައްވާ. macOS ނުވަތަ Linux ގައި: <code dir="ltr">curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows (PowerShell) ގައި: <code dir="ltr">powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>ދެން އެޕް އަލުން ފައްޓަވައި ސުވާލުކުރައްވާ: <em>"Fontes އަށް ސާޗްކުރެވޭނީ ކޮން ޖުރިސްޑިކްޝަންތަކެއްގައި؟"</em></p>
 <p class="mute">Mac ނުވަތަ Windows PC ގައި، އެއް ކްލިކުން އިންސްޓޯލްކުރާ އިންސްޓޯލަރަކުން Fontes ސެޓަޕްކުރާނީ Claude Desktop، Codex، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio އަދި Cline ގައެވެ، ތިބާގެ ކޮމްޕިއުޓަރުގައި ހުރި ކޮންމެ އެޕެއްގައި، ދެން ތިބާގެ ކީތައް އިތުރުކުރަން ހުށަހަޅާނެއެވެ. ތިބާގެ ކޮމްޕިއުޓަރަށް ހުރި އިންސްޓޯލަރ <a href="https://github.com/ykarapazar/fontes/releases/latest">އެންމެ ފަހުގެ ރިލީސް</a> އިން ޑައުންލޯޑްކޮށް، ރަންކުރުމުގެ ކުރިން އެ އެޕްތައް ނިއްމާލައްވާ. ތަފްޞީލު <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/dv/INSTALL.md#އެއް-ކްލިކުން-އިންސްޓޯލްކުރާ-އިންސްޓޯލަރ-mac-އާއި-windows">އިންސްޓޯލް ގައިޑް</a> ގައި. ބައެއް މަސްދަރުތަކަށް ހިލޭ ކީއެއް ބޭނުންވެއެވެ: <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/dv/KEYS.md">KEYS.md</a> ބައްލަވާ.</p>
 

@@ -150,8 +150,9 @@ Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Stu
 
 **Windows**
 
+ဤတပ်ဆင်ရေးပရိုဂရမ်အတွက် Windows က သတိပေးချက် ပြသသည်၊ ၎င်းသည် ကုဒ်လက်မှတ် မထိုးရသေးသောကြောင့်ဖြစ်သည်။ နှစ်ချက်နှိပ်သောအခါ Windows က "Windows protected your PC" ဟု ပြသသည်: **More info** ကို နှိပ်ပါ၊ ထို့နောက် **Run anyway** ကို နှိပ်ပါ။ Claude Desktop ကိုသာ သုံးပါက [`.mcpb` ဖိုင်](#claude-desktop) က ဤမျက်နှာပြင်ကို ရှောင်ပေးသည်။
+
 1. Windows တပ်ဆင်ရေးပရိုဂရမ် (`Fontes-Setup-….exe`) ကို [နောက်ဆုံးထုတ်ဝေမှု](https://github.com/ykarapazar/fontes/releases/latest) မှ ဒေါင်းလုဒ်လုပ်ပြီး နှစ်ချက်နှိပ်ပါ။
-   - Windows က "Windows protected your PC" ဟု ပြပါက: **More info** ကို နှိပ်ပါ၊ ထို့နောက် **Run anyway** ကို နှိပ်ပါ။
 2. **တပ်ဆင်ရန်** ကို နှိပ်ပါ။ ဝင်းဒိုးတစ်ခု ဖွင့်ပြီး Fontes ကို စနစ်ထည့်သွင်းပေးသည်။
 3. အမည်မဖော်သော အသုံးပြုမှုအရေအတွက်များ ပေးပို့မလား မေးသည့်အခါ မပို့လိုပါက Enter ကို နှိပ်ပါ။
 4. ၎င်းသည် ကီးများကို ယခု ထည့်မလား မေးသည်။ ကျော်ရန် Enter ကို နှိပ်ပါ၊ [ကီးထည့်သည့်အဆင့်](#ကီးထည့်သည့်အဆင့်) ကို ကြည့်ပါ။

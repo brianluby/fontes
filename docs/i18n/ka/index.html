@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">AI აპისთვის სასამართლო გადაწყვეტილებები და კანონმდებლობა, რეალურ დროში სასამართლო და სახელმწიფო ვებსაიტებიდან წაკითხული.</p>
 <p class="note"><b>Beta</b> · უფასო · ღია კოდი · <a href="../../status/?lang=ka">წყაროები მოწმდება ყოველდღიურად</a></p>
 <p>Fontes არის უფასო, ღია კოდის MCP სერვერი. ის მუშაობს ნებისმიერ აპში, რომელსაც ლოკალური Model Context Protocol სერვერის გაშვება შეუძლია: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio და სხვა. დასვით სამართლებრივი კითხვა ჩვეულებრივი ენით: თქვენი AI აპი რეალურ დროში ეძებს სასამართლო გადაწყვეტილებებსა და კანონმდებლობას სახელმწიფო და სასამართლო ვებსაიტებზე, 125 იურისდიქციასა და საერთაშორისო სასამართლოში, და ყოველ შედეგს ურთავს ორიგინალის ბმულს. ის ასევე შეუძლია აჩვენოს კანონი ისე, როგორც ის ძველ თარიღზე მოქმედებდა, და წაიკითხოს კანონმდებლობა კიდევ 91 ქვეყნიდან Lexifina-ს ჩანაწერიდან (არა ოფიციალური გამომცემელი). ის შექმნილია იურისტებისა და სამართლის მკვლევრებისთვის, ასევე ყველასთვის, ვისაც სურს სამართლის წაკითხვა უშუალოდ წყაროდან.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">ჩამოტვირთეთ Fontes.mcpb Claude Desktop-ისთვის</a></p>
+<p class="mute">გახსენით ფაილი და დააწკაპუნეთ Install-ზე, Mac-ზე ან Windows-ზე. ყველა AI აპის ერთდროულად დასაყენებლად გამოიყენეთ <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac-ის ინსტალერი</a> ან <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows-ის ინსტალერი</a> (Windows აჩვენებს გაფრთხილებას ინსტალერისთვის; <code>.mcpb</code> ფაილი ამას გვერდს უვლის). დეველოპერები: იხილეთ <a href="#install">ინსტალაცია</a>.</p>
 <nav aria-label="მთავარი ბმულები"><ul>
 <li><a href="../../status/?lang=ka">წყაროების მდგომარეობა</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ka/README.md#დაფარვა">დაფარვის ცხრილი</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes კვლევის დამხმარე საშუალებაა და არა იურიდიული კონსულტაცია, და მისი გამოყენება არ ქმნის ადვოკატისა და კლიენტის ურთიერთობას. ის მოწოდებულია „როგორც არის“, გარანტიის გარეშე (იხილეთ <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Apache 2.0 ლიცენზია</a>). ზოგიერთი წყარო პირდაპირ არაოფიციალური ვერსიაა და თითოეულს გამოყენების საკუთარი პირობები აქვს; Fontes ამას თავის პასუხებში აღნიშნავს. გადაწყვეტილებას ან დებულებას რომ დაეყრდნოთ, მანამდე სრულად წაიკითხეთ. Fontes დამოუკიდებელია და არ არის დაკავშირებული რომელიმე სასამართლოსთან, სახელმწიფო ორგანოსთან ან გამომცემელთან.</p>
 
-<h2>ინსტალაცია</h2>
+<h2 id="install">ინსტალაცია</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> ჩამოტვირთეთ Fontes-ის <code>.mcpb</code> ფაილი <a href="https://github.com/ykarapazar/fontes/releases/latest">უახლესი რელიზიდან</a>, ორჯერ დააწკაპუნეთ მასზე, შემდეგ დააწკაპუნეთ <strong>Install</strong>-ზე.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> მოყვება <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>-ს. macOS-ზე ან Linux-ზე: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows-ზე (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">ეს ჩანაწერი მუშაობს Cursor-ში, Windsurf-ში, Gemini CLI-ში, LM Studio-სა და Cline-ში. VS Code-ის ძველი კონფიგურაციები (<code>.vscode/mcp.json</code>) იყენებენ <code>servers</code>-ს <code>mcpServers</code>-ის ნაცვლად, ხოლო Zed იყენებს <code>context_servers</code>-ს; ზემოთ მოცემულ სახელმძღვანელოში თითოეული წერია.</p>
+<p><code>uvx</code> მოყვება <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>-ს. შეამოწმეთ <code>uv --version</code>-ით; თუ ეს არ მუშაობს, დააინსტალირეთ. macOS-ზე ან Linux-ზე: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows-ზე (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>შემდეგ გადატვირთეთ აპი და იკითხეთ: <em>„რომელ იურისდიქციებში შეუძლია Fontes-ს ძიება?“</em></p>
 <p class="mute">Mac-ზე ან Windows-ის კომპიუტერზე ერთი დაწკაპუნებით ინსტალერი აყენებს Fontes-ს Claude Desktop-ში, Codex-ში, Claude Code-ში, Cursor-ში, VS Code-ში, Windsurf-ში, Gemini CLI-ში, Zed-ში, LM Studio-სა და Cline-ში, თითოეულ მათგანში, რომელიც თქვენს კომპიუტერზეა, შემდეგ კი გთავაზობთ თქვენი გასაღებების დამატებას. ჩამოტვირთეთ თქვენი კომპიუტერისთვის განკუთვნილი ინსტალერი <a href="https://github.com/ykarapazar/fontes/releases/latest">უახლესი რელიზიდან</a> და გაშვებამდე დახურეთ ეს აპები. დეტალები <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ka/INSTALL.md#ერთი-დაწკაპუნებით-ინსტალერი-mac-და-windows">ინსტალაციის სახელმძღვანელოშია</a>. ზოგიერთ წყაროს უფასო გასაღები სჭირდება: იხილეთ <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ka/KEYS.md">KEYS.md</a>.</p>
 

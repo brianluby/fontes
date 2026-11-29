@@ -149,8 +149,9 @@ Claude Code'i sulgeda, lisage Fontes sellesse hoopis käsuga `claude mcp add` (v
 
 **Windows**
 
+Windows näitab selle paigaldaja puhul hoiatust, sest seda pole veel koodiga allkirjastatud. Kui sellel topeltklõpsate, näitab Windows teadet „Windows protected your PC“: klõpsake **More info** ja seejärel **Run anyway**. Kui kasutate ainult Claude Desktopi, väldib [`.mcpb`-fail](#claude-desktop) seda ekraani.
+
 1. Laadige Windowsi paigaldaja (`Fontes-Setup-….exe`) alla [viimasest väljalaskest](https://github.com/ykarapazar/fontes/releases/latest) ja tehke sellel topeltklõps.
-   - Kui Windows näitab teadet „Windows protected your PC“: klõpsake **More info** ja seejärel **Run anyway**.
 2. Klõpsake **Paigalda**. Avaneb aken, mis seadistab Fontese.
 3. Kui teilt küsitakse, kas saata anonüümseid kasutuskordade arve, vajutage Enter, et vastata ei.
 4. See küsib, kas lisada võtmed kohe. Vahelejätmiseks vajutage Enter; vt [Võtmete samm](#võtmete-samm).

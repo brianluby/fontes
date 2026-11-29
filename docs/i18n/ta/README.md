@@ -15,6 +15,12 @@
 
 Fontes இலவசமான, திறந்த மூல (open-source) MCP server. இது உங்கள் AI செயலியை **அரசு மற்றும் நீதிமன்ற இணையதளங்களில் நீதிமன்றத் தீர்ப்புகளையும் சட்டவாக்கத்தையும் நேரடியாகத் தேட** அனுமதிக்கிறது; 125 அதிகார வரம்புகளிலும் சர்வதேச நீதிமன்றங்களிலும். ஒவ்வொரு முடிவும் மூல ஆவணத்துக்கான இணைப்பைத் தருகிறது. ஒரு சட்டம் கடந்த ஒரு தேதியில் நடைமுறையில் இருந்தவாறு காட்டவும் இது முடியும்; மேலும் Lexifina-வின் பதிவிலிருந்து (அதிகாரப்பூர்வ வெளியீட்டாளர் அல்ல) 91 கூடுதல் நாடுகளின் சட்டவாக்கத்தையும் படிக்க முடியும். இது ஒரு நிலையான Model Context Protocol (MCP) server, எனவே உள்ளூர் MCP server-ஐ இயக்கக்கூடிய எந்தச் செயலியிலும் இது வேலை செய்கிறது: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio மற்றும் பிற.
 
+**நிறுவல்:**
+
+- **Claude Desktop (Mac அல்லது Windows):** [Fontes.mcpb-ஐப் பதிவிறக்கவும்](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), அதை இருமுறை சொடுக்கி, பின்னர் **Install**-ஐச் சொடுக்கவும்.
+- **Mac அல்லது Windows, உங்கள் எல்லா AI செயலிகளும் ஒரே நேரத்தில்:** [Mac நிறுவி](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) அல்லது [Windows நிறுவி](https://github.com/ykarapazar/fontes/releases/latest). Windows நிறுவிக்கு ஓர் எச்சரிக்கை காட்டுகிறது; மேலே உள்ள `.mcpb` கோப்பு அதைத் தவிர்க்கிறது ([விவரங்கள்](#விரைவுத்-தொடக்கம்)).
+- **உருவாக்குநர்கள்:** `claude mcp add fontes -- uvx fontes-mcp`, அல்லது [விரைவுத் தொடக்கம்](#விரைவுத்-தொடக்கம்) பார்க்கவும்.
+
 - **வழக்கறிஞர்களுக்கும் ஆய்வாளர்களுக்கும்:** எளிய மொழியில் கேளுங்கள். உங்கள் AI செயலி அதிகாரப்பூர்வ மூலத்தில்
   தேடி, கண்டதிலிருந்து மூல இணைப்புடன் மேற்கோள் காட்டுகிறது.
 - **உருவாக்குநர்களுக்கு (developers):** ஒன்பது நிலையான ஆய்வுக் கருவிகளைக் கொண்ட ஒரு MCP server (கூடவே `report_bug`);
@@ -77,7 +83,7 @@ Fontes எந்த அதிகார வரம்புகளில் தே�
 
 ## விரைவுத் தொடக்கம்
 
-1. **உங்கள் செயலியில் Fontes-ஐச் சேர்க்கவும்.**
+1. **உங்கள் செயலியில் Fontes-ஐச் சேர்க்கவும்.** Claude Desktop தவிர்த்து கீழே உள்ள ஒவ்வொரு செயலிக்கும் [uv](https://docs.astral.sh/uv/getting-started/installation/) தேவை (`uvx` அதனுடன் வருகிறது). `uv --version` மூலம் சரிபார்க்கவும். அது தோல்வியுற்றால், uv-ஐ நிறுவவும்: macOS அல்லது Linux-இல் `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows-இல் (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** [சமீபத்திய வெளியீட்டிலிருந்து](https://github.com/ykarapazar/fontes/releases/latest) Fontes
      `.mcpb` கோப்பைப் பதிவிறக்கி, அதை இருமுறை சொடுக்கி, பின்னர் **Install**-ஐச் சொடுக்கவும்.
    - **Codex:** `codex mcp add fontes -- uvx fontes-mcp`
@@ -85,9 +91,6 @@ Fontes எந்த அதிகார வரம்புகளில் தே�
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline மற்றும் பிற செயலிகள்:** உங்கள் செயலிக்கான துணுக்கை
      (snippet) [INSTALL.md](INSTALL.md#பிற-செயலிகள்)-இலிருந்து ஒட்டவும்.
 
-   `uvx` [uv](https://docs.astral.sh/uv/getting-started/installation/)-உடன் வருகிறது. macOS அல்லது Linux-இல்
-   uv-ஐ நிறுவ: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Windows-இல்
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **செயலியை மறுதொடக்கம் செய்யவும்.** அதை முழுமையாக மூடி மீண்டும் திறக்கவும்.
 3. **கேளுங்கள்:** *"Fontes எந்த அதிகார வரம்புகளில் தேட முடியும்?"* அது நாடுகளைப் பட்டியலிட வேண்டும்.
 
@@ -96,6 +99,8 @@ Zed, LM Studio மற்றும் Cline ஆகியவற்றில், �
 விசைகளைச் சேர்க்க முன்வருகிறது. உங்கள் கணினிக்கான நிறுவியைச் [சமீபத்திய வெளியீட்டிலிருந்து](https://github.com/ykarapazar/fontes/releases/latest) பதிவிறக்கி, அதை இயக்குவதற்கு முன் அந்தச்
 செயலிகளை மூடவும். விவரங்கள்:
 [INSTALL.md](INSTALL.md#ஒரே-சொடுக்கு-நிறுவி-mac-மற்றும்-windows).
+**Windows:** நிறுவி இன்னும் குறியீட்டால் கையொப்பமிடப்படவில்லை, எனவே இயங்குவதற்கு முன் Windows "Windows protected your PC" எச்சரிக்கையைக் காட்டுகிறது. **More info**-ஐச் சொடுக்கி, பின்னர் **Run anyway**-ஐச் சொடுக்கவும் ([ஏன்](../../CODE_SIGNING.md)). Claude Desktop மட்டும் பயன்படுத்தினால், `.mcpb` கோப்பு இந்தத் திரையைத் தவிர்க்கிறது.
+
 சில மூலங்களுக்கு இலவச விசை தேவை: [KEYS.md](KEYS.md) பார்க்கவும்.
 
 <!-- map:start -->

@@ -21,6 +21,12 @@ degişli görnüşini hem görkezip biler, we Lexifina-nyň ýazgysyndan (resmi 
 serweri işledip bilýän islendik programmada işleýär: Claude Desktop, Claude Code, OpenAI Codex,
 Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio we beýlekiler.
 
+**Gurnamak:**
+
+- **Claude Desktop (Mac ýa-da Windows):** Fontes.mcpb faýlyny [ýükläň](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), oňa iki gezek basyň, soňra **Install** basyň.
+- **Mac ýa-da Windows, ähli AI programmalaryňyz birwagtda:** [Mac gurnaýjysy](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ýa-da [Windows gurnaýjysy](https://github.com/ykarapazar/fontes/releases/latest). Windows gurnaýjy üçin duýduryş görkezýär; ýokarky `.mcpb` faýly ony geçýär ([jikme-jik](#çalt-başlamak)).
+- **Programmistler:** `claude mcp add fontes -- uvx fontes-mcp`, ýa-da [Çalt başlamak](#çalt-başlamak) serediň.
+
 - **Hukukçylar we barlagçylar üçin:** adaty dilde soraň. AI programmaňyz resmi çeşmede gözleýär
   we tapan zadyndan çeşme salgylanmasy bilen sitata getirýär.
 - **Işläp düzüjiler üçin:** dokuz sany hemişelik barlag guraly (üstesine `report_bug`) bolan bir
@@ -85,7 +91,7 @@ Diller: **türkmen dili** · [English](../../../README.md) · [简体中文](../
 
 ## Çalt başlamak
 
-1. **Fontes-i programmaňyza goşuň.**
+1. **Fontes-i programmaňyza goşuň.** Claude Desktop-dan başga aşakdaky her programma [uv](https://docs.astral.sh/uv/getting-started/installation/) talap edýär (`uvx` onuň bilen gelýär). `uv --version` bilen barlaň. Şol şowsuz bolsa, uv-ni gurnaň: macOS ýa-da Linux-da `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows-da (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** Fontes `.mcpb` faýlyny
      [iň soňky çykarylyşdan](https://github.com/ykarapazar/fontes/releases/latest) ýükläň,
      oňa iki gezek basyň, soňra **Install** basyň.
@@ -94,9 +100,6 @@ Diller: **türkmen dili** · [English](../../../README.md) · [简体中文](../
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline we beýleki programmalar:**
      programmaňyz üçin bölegi [INSTALL.md](INSTALL.md#beýleki-programmalar) faýlyndan goýuň.
 
-   `uvx` [uv](https://docs.astral.sh/uv/getting-started/installation/) bilen bile gelýär. uv-ni
-   macOS ýa-da Linux-da gurnamak üçin: `curl -LsSf https://astral.sh/uv/install.sh | sh`.
-   Windows-da (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Programmany täzeden açyň.** Ony doly ýapyň we täzeden açyň.
 3. **Soraň:** *“Fontes haýsy ýurisdiksiýalarda gözläp bilýär?”* Ol ýurtlaryň sanawyny bermeli.
 
@@ -106,6 +109,8 @@ sazlaýar, soňra açarlaryňyzy goşmagy teklip edýär. Kompýuteriňiz üçin
 [iň soňky neşirden](https://github.com/ykarapazar/fontes/releases/latest) ýükläň we ony işletmezden
 öň şol programmalary ýapyň. Jikme-jiklikler:
 [INSTALL.md](INSTALL.md#bir-basyşda-gurnaýjy-mac-we-windows).
+**Windows:** gurnaýjy entek kod bilen gol çekilmedi, şonuň üçin Windows işledilmezden ozal “Windows protected your PC” duýduryşyny görkezýär. **More info** basyň, soňra **Run anyway** basyň ([sebäbi](../../CODE_SIGNING.md)). Diňe Claude Desktop ulanýan bolsaňyz, `.mcpb` faýly bu ekrany geçýär.
+
 Käbir çeşmelere mugt açar gerek: [KEYS.md](KEYS.md) serediň.
 
 <!-- map:start -->

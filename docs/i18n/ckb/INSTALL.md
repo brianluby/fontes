@@ -147,8 +147,9 @@ Cursor، VS Code (GitHub Copilot)، Windsurf، Gemini CLI، Zed، LM Studio و C
 
 **Windows**
 
+Windows ئاگاداری بۆ ئەم دامەزرێنەرە پیشان دەدات، چونکە هێشتا بە واژووی کۆد واژوو نەکراوە. کاتێک دوو جار کلیکی لێ دەکەن، Windows دەڵێت "Windows protected your PC": کلیک لەسەر **More info** و پاشان **Run anyway** بکەن. ئەگەر تەنها Claude Desktop بەکاردەهێنن، [فایلی `.mcpb`](#claude-desktop) ئەم پەڕەیە نیشان نادات.
+
 1. دامەزرێنەری Windows (`Fontes-Setup-….exe`) لە [دوایین وەشان](https://github.com/ykarapazar/fontes/releases/latest) دابگرن و دوو جار کلیکی لەسەر بکەن.
-   - ئەگەر Windows "Windows protected your PC"ی پیشان دا: کلیک لەسەر **More info** بکەن، پاشان **Run anyway**.
 2. **دامەزراندن** هەڵبژێرن. پەنجەرەیەک دەکرێتەوە و Fontes ڕێک دەخات.
 3. کاتێک پرسیاری لێ کرا ئایا ژمارەی بێناوی بەکارهێنان بنێرێت، بۆ نەخێر Enter دابگرن.
 4. دەپرسێت ئایا ئێستا کلیلەکان زیاد بکات. بۆ تێپەڕاندن Enter دابگرن؛ سەیری [هەنگاوی کلیلەکان](#هەنگاوی-کلیلەکان) بکەن.

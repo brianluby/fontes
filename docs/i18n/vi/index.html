@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Án lệ và văn bản quy phạm pháp luật cho ứng dụng AI của bạn, đọc trực tiếp từ các trang web của tòa án và cơ quan nhà nước.</p>
 <p class="note"><b>Beta</b> · miễn phí · mã nguồn mở · <a href="../../status/?lang=vi">các nguồn được kiểm tra hằng ngày</a></p>
 <p>Fontes là một máy chủ MCP miễn phí, mã nguồn mở. Fontes hoạt động trong mọi ứng dụng có thể chạy máy chủ Model Context Protocol cục bộ: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio và nhiều ứng dụng khác. Hãy đặt một câu hỏi pháp lý bằng ngôn ngữ thông thường: ứng dụng AI của bạn tìm kiếm bản án và văn bản quy phạm pháp luật trực tiếp trên các trang web của cơ quan nhà nước và tòa án, ở 125 phạm vi tài phán và tòa án quốc tế, và dẫn liên kết từng kết quả tới bản gốc. Fontes cũng có thể hiển thị một đạo luật như đã có hiệu lực vào một ngày trong quá khứ, và đọc văn bản pháp luật của 91 quốc gia khác từ hồ sơ của Lexifina (không phải bên công bố chính thức). Fontes được làm cho luật sư và nhà nghiên cứu pháp lý, và cho bất kỳ ai muốn đọc pháp luật tại nguồn của nó.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Tải Fontes.mcpb cho Claude Desktop</a></p>
+<p class="mute">Mở tệp, rồi nhấp <strong>Install</strong> trên Mac hoặc Windows. Để thiết lập tất cả ứng dụng AI cùng lúc, dùng <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">trình cài đặt cho Mac</a> hoặc <a href="https://github.com/ykarapazar/fontes/releases/latest">trình cài đặt cho Windows</a> (trình cài đặt Windows hiển thị cảnh báo; tệp <code>.mcpb</code> thì không). Nhà phát triển: xem <a href="#install">Cài đặt</a>.</p>
 <nav aria-label="Liên kết chính"><ul>
 <li><a href="../../status/?lang=vi">Trạng thái nguồn</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/vi/README.md#phạm-vi-bao-quát">Bảng phạm vi bao quát</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes là công cụ hỗ trợ nghiên cứu, không phải tư vấn pháp lý, và việc sử dụng Fontes không tạo ra quan hệ luật sư – khách hàng. Fontes được cung cấp nguyên trạng, không có bảo đảm (xem <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">giấy phép Apache 2.0</a>). Một số nguồn được nêu rõ là phiên bản không chính thức, và mỗi nguồn có điều khoản sử dụng riêng; Fontes nêu rõ điều này trong câu trả lời. Hãy đọc toàn văn bản án hoặc điều khoản trước khi dựa vào. Fontes là dự án độc lập và không liên kết với bất kỳ tòa án, chính phủ hay bên công bố nào.</p>
 
-<h2>Cài đặt</h2>
+<h2 id="install">Cài đặt</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> tải tệp <code>.mcpb</code> của Fontes từ <a href="https://github.com/ykarapazar/fontes/releases/latest">bản phát hành mới nhất</a>, nhấp đúp vào tệp, rồi nhấp <strong>Install</strong>.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> đi kèm với <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Trên macOS hoặc Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Trên Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">Mục này hoạt động trong Cursor, Windsurf, Gemini CLI, LM Studio và Cline. Các thiết lập VS Code cũ (<code>.vscode/mcp.json</code>) dùng <code>servers</code> thay cho <code>mcpServers</code>, còn Zed dùng <code>context_servers</code>; hướng dẫn phía trên có từng mục.</p>
+<p><code>uvx</code> đi kèm với <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Kiểm tra bằng <code>uv --version</code>; nếu lỗi, hãy cài đặt uv. Trên macOS hoặc Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Trên Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Sau đó khởi động lại ứng dụng và hỏi: <em>"Fontes có thể tìm kiếm ở những phạm vi tài phán nào?"</em></p>
 <p class="mute">Trên máy Mac hoặc PC Windows, một trình cài đặt một lần nhấp thiết lập Fontes trong Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio và Cline, trong từng ứng dụng có trên máy tính của bạn, rồi đề nghị thêm khóa của bạn. Hãy tải trình cài đặt cho máy tính của bạn từ <a href="https://github.com/ykarapazar/fontes/releases/latest">bản phát hành mới nhất</a> và thoát các ứng dụng đó trước khi chạy. Chi tiết trong <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/vi/INSTALL.md#trình-cài-đặt-một-lần-nhấp-mac-và-windows">hướng dẫn cài đặt</a>. Một số nguồn cần khóa miễn phí: xem <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/vi/KEYS.md">KEYS.md</a>.</p>
 

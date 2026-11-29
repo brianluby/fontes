@@ -155,8 +155,9 @@ utyo (reba [Claude Code](#claude-code)).
 
 **Windows**
 
+Windows yerekana umuburo kuri iyi porogaramu yo gushyiraho, kuko itaragira umukono wa code. Iyo uyikandeho kabiri, Windows yandika "Windows protected your PC": kanda **More info**, hanyuma **Run anyway**. Niba ukoresha Claude Desktop gusa, [dosiye ya `.mcpb`](#claude-desktop) irinda iyi ecran.
+
 1. Kuramo porogaramu yo gushyiraho ya Windows (`Fontes-Setup-….exe`) muri [verisiyo iheruka gusohoka](https://github.com/ykarapazar/fontes/releases/latest) hanyuma uyikandeho kabiri.
-   - Niba Windows yerekanye "Windows protected your PC": kanda **More info**, hanyuma **Run anyway**.
 2. Kanda **Shyiraho**. Hazagaragara idirishya rishyiraho Fontes.
 3. Nibakubaza niba yakohereza imibare y'ikoreshwa itagaragaza nyirayo, kanda Enter kugira ngo uvuge oya.
 4. Irabaza niba yakongeraho imfunguzo ubu. Kanda Enter kugira ngo usimbuke; reba

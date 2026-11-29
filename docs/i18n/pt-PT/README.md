@@ -21,6 +21,12 @@ Lexifina (não do editor oficial). É um servidor normal do Model Context Protoc
 funciona em qualquer aplicação capaz de executar um servidor MCP local: Claude Desktop, Claude Code,
 OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio e outras.
 
+**Instalar:**
+
+- **Claude Desktop (Mac ou Windows):** [transfira o Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), faça duplo clique e clique depois em **Install**.
+- **Mac ou Windows, todas as aplicações de IA de uma vez:** o [instalador para Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ou o [instalador para Windows](https://github.com/ykarapazar/fontes/releases/latest). O Windows mostra um aviso para o instalador; o ficheiro `.mcpb` acima evita-o ([detalhes](#início-rápido)).
+- **Para programadores:** `claude mcp add fontes -- uvx fontes-mcp`, ou veja o [Início rápido](#início-rápido).
+
 - **Para advogados e investigadores:** pergunte em linguagem corrente. A sua aplicação de IA pesquisa
   na fonte oficial e cita o que encontra, com a ligação para a fonte.
 - **Para programadores:** um único servidor MCP com nove ferramentas de pesquisa fixas (mais
@@ -84,7 +90,8 @@ Estado das fontes (verificado diariamente): [ykarapazar.github.io/fontes/status/
 
 ## Início rápido
 
-1. **Adicione o Fontes à sua aplicação.**
+1. **Adicione o Fontes à sua aplicação.** Todas as aplicações abaixo, exceto o Claude Desktop, precisam do [uv](https://docs.astral.sh/uv/getting-started/installation/) (o `uvx` vem com ele). Verifique com `uv --version`. Se falhar, instale o uv: em macOS ou Linux, `curl -LsSf https://astral.sh/uv/install.sh | sh`;
+   em Windows (PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** transfira o ficheiro `.mcpb` do Fontes a partir da
      [versão mais recente](https://github.com/ykarapazar/fontes/releases/latest), faça duplo clique
      nele e depois clique em **Install**.
@@ -93,9 +100,6 @@ Estado das fontes (verificado diariamente): [ykarapazar.github.io/fontes/status/
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline e outras aplicações:** cole o excerto da
      sua aplicação indicado em [INSTALL.md](INSTALL.md#outras-aplicações).
 
-   O `uvx` vem com o [uv](https://docs.astral.sh/uv/getting-started/installation/). Para instalar o
-   uv em macOS ou Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Em Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Reinicie a aplicação.** Feche-a completamente e volte a abri-la.
 3. **Pergunte:** *"Em que jurisdições pode o Fontes pesquisar?"* Deverá listar os países.
 
@@ -105,6 +109,8 @@ exista no seu computador, e depois propõe-lhe adicionar as suas chaves. Transfi
 [versão mais recente](https://github.com/ykarapazar/fontes/releases/latest) e feche essas aplicações antes
 de o executar. Pormenores:
 [INSTALL.md](INSTALL.md#instalador-de-um-clique-mac-e-windows).
+**Windows:** o instalador ainda não está assinado com um certificado de código, por isso o Windows mostra "Windows protected your PC" antes de o executar. Clique em **More info** e depois em **Run anyway** ([porquê](../../CODE_SIGNING.md)). Se usar apenas o Claude Desktop, o ficheiro `.mcpb` evita este ecrã.
+
 Algumas fontes precisam de uma chave gratuita: consulte [KEYS.md](KEYS.md).
 
 <!-- map:start -->

@@ -22,6 +22,12 @@ záznamu Lexifina (nie oficiálneho vydavateľa). Je to štandardný server Mode
 Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio
 a ďalšie.
 
+**Inštalácia:**
+
+- **Claude Desktop (Mac alebo Windows):** [stiahnite Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), dvakrát naň kliknite a potom kliknite na **Install**.
+- **Mac alebo Windows, všetky vaše AI aplikácie naraz:** [inštalátor pre Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) alebo [inštalátor pre Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows pri inštalátore zobrazí upozornenie; súbor `.mcpb` vyššie ho obíde ([podrobnosti](#rýchly-štart)).
+- **Vývojári:** `claude mcp add fontes -- uvx fontes-mcp`, alebo pozri [Rýchly štart](#rýchly-štart).
+
 - **Pre právnikov a výskumníkov:** pýtajte sa bežným jazykom. Vaša AI aplikácia prehľadá
   oficiálny zdroj a cituje z toho, čo nájde, spolu s odkazom na zdroj.
 - **Pre vývojárov:** jeden MCP server s deviatimi pevnými výskumnými nástrojmi (plus
@@ -86,7 +92,11 @@ Stav zdrojov (kontrolovaný denne): [ykarapazar.github.io/fontes/status/](https:
 
 ## Rýchly štart
 
-1. **Pridajte Fontes do svojej aplikácie.**
+1. **Pridajte Fontes do svojej aplikácie.** Každá aplikácia nižšie okrem Claude Desktopu potrebuje
+   [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` sa dodáva s ním). Skontrolujte to
+   príkazom `uv --version`. Ak to zlyhá, nainštalujte uv: na macOS alebo Linuxe
+   `curl -LsSf https://astral.sh/uv/install.sh | sh`; na Windows (PowerShell)
+   `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** stiahnite si súbor Fontes `.mcpb` z
      [najnovšieho vydania](https://github.com/ykarapazar/fontes/releases/latest), dvakrát naň
      kliknite a potom kliknite na **Install**.
@@ -95,9 +105,6 @@ Stav zdrojov (kontrolovaný denne): [ykarapazar.github.io/fontes/status/](https:
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline a ďalšie aplikácie:** vložte úryvok
      pre svoju aplikáciu z [INSTALL.md](INSTALL.md#ďalšie-aplikácie).
 
-   `uvx` sa dodáva s [uv](https://docs.astral.sh/uv/getting-started/installation/). Inštalácia
-   uv na macOS alebo Linuxe: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Na Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Reštartujte aplikáciu.** Úplne ju ukončite a znova otvorte.
 3. **Opýtajte sa:** *„V ktorých jurisdikciách dokáže Fontes vyhľadávať?“* Mala by vypísať
    zoznam krajín.
@@ -108,6 +115,9 @@ vo vašom počítači, a potom ponúkne pridanie vašich kľúčov. Stiahnite si
 z [najnovšieho vydania](https://github.com/ykarapazar/fontes/releases/latest) a pred jeho spustením
 tieto aplikácie ukončite. Podrobnosti:
 [INSTALL.md](INSTALL.md#inštalátor-na-jedno-kliknutie-mac-a-windows).
+
+**Windows:** inštalátor zatiaľ nie je podpísaný kódom, preto Windows pred spustením zobrazí hlásenie „Windows protected your PC“. Kliknite na **More info** a potom na **Run anyway** ([prečo](../../CODE_SIGNING.md)). Ak používate iba Claude Desktop, súbor `.mcpb` túto obrazovku obíde.
+
 Niektoré zdroje vyžadujú bezplatný kľúč: pozri [KEYS.md](KEYS.md).
 
 <!-- map:start -->

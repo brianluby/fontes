@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Teismų praktika ir teisės aktai jūsų DI programai, skaitomi tiesiogiai iš teismų ir valstybės institucijų svetainių.</p>
 <p class="note"><b>Beta</b> · nemokamas · atvirasis kodas · <a href="../../status/?lang=lt">šaltiniai tikrinami kasdien</a></p>
 <p>Fontes yra nemokamas atvirojo kodo MCP serveris. Jis veikia bet kurioje programoje, galinčioje paleisti vietinį Model Context Protocol serverį: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ir kitose. Užduokite teisinį klausimą paprasta kalba: jūsų DI programa tiesiogiai ieško teismų sprendimų ir teisės aktų valstybės institucijų ir teismų svetainėse 125 jurisdikcijų ir tarptautinių teismų bei pateikia kiekvieno rezultato originalo nuorodą. Jis taip pat gali parodyti įstatymo redakciją, galiojusią praeities datai, ir skaityti teisės aktus dar iš 91 valstybės iš Lexifina duomenų rinkinio (ne oficialaus leidėjo). Jis sukurtas teisininkams ir teisės tyrėjams bei visiems, kurie nori skaityti teisę iš jos šaltinio.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Atsisiųsti Fontes.mcpb, skirtą Claude Desktop</a></p>
+<p class="mute">Atidarykite failą ir spustelėkite Install, Mac arba Windows kompiuteryje. Norėdami vienu kartu nustatyti visas DI programas, naudokite <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac diegimo programą</a> arba <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows diegimo programą</a> (Windows rodo įspėjimą dėl diegimo programos; <code>.mcpb</code> failas to išvengia). Kūrėjams: žr. <a href="#install">Diegimas</a>.</p>
 <nav aria-label="Pagrindinės nuorodos"><ul>
 <li><a href="../../status/?lang=lt">Šaltinių būsena</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/lt/README.md#aprėptis">Aprėpties lentelė</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes yra tyrimų pagalbininkas, o ne teisinė konsultacija, ir jo naudojimas nesukuria advokato ir kliento santykių. Jis teikiamas „tokia, kokia yra“ („as is“), be garantijų (žr. <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Apache 2.0 licenciją</a>). Kai kurie šaltiniai yra aiškiai neoficialios versijos, ir kiekvienas turi savo naudojimo sąlygas; Fontes tai nurodo savo atsakymuose. Prieš remdamiesi perskaitykite visą sprendimą ar nuostatą. Fontes yra nepriklausomas ir nesusijęs su jokiu teismu, vyriausybe ar leidėju.</p>
 
-<h2>Diegimas</h2>
+<h2 id="install">Diegimas</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> atsisiųskite Fontes <code>.mcpb</code> failą iš <a href="https://github.com/ykarapazar/fontes/releases/latest">naujausios versijos</a>, dukart jį spustelėkite, tada spustelėkite <strong>Install</strong>.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> pateikiamas kartu su <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. macOS arba Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">Šis įrašas veikia Cursor, Windsurf, Gemini CLI, LM Studio ir Cline. Senesnės VS Code nustatymų versijos (<code>.vscode/mcp.json</code>) naudoja <code>servers</code>, o ne <code>mcpServers</code>, o Zed naudoja <code>context_servers</code>; aukščiau esantis vadovas nurodo kiekvieną.</p>
+<p><code>uvx</code> pateikiamas kartu su <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Patikrinkite su <code>uv --version</code>; jei tai nepavyksta, įdiekite jį. macOS arba Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Tada paleiskite programą iš naujo ir paklauskite: <em>„Kuriose jurisdikcijose gali ieškoti Fontes?“</em></p>
 <p class="mute">Mac arba Windows kompiuteryje diegimo programa vienu spustelėjimu nustato Fontes programose Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ir Cline – kiekvienoje, kuri yra jūsų kompiuteryje, – ir pasiūlo pridėti jūsų raktus. Atsisiųskite diegimo programą savo kompiuteriui iš <a href="https://github.com/ykarapazar/fontes/releases/latest">naujausios laidos</a> ir, prieš ją paleisdami, uždarykite tas programas. Išsamiau – <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/lt/INSTALL.md#diegimo-programa-vienu-spustelėjimu-mac-ir-windows">diegimo vadove</a>. Kai kuriems šaltiniams reikia nemokamo rakto: žr. <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/lt/KEYS.md">KEYS.md</a>.</p>
 

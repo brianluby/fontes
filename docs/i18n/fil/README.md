@@ -15,6 +15,12 @@
 
 Ang Fontes ay isang libre at open-source na MCP server. Binibigyang-daan nito ang iyong AI app na **maghanap ng mga desisyon ng korte at lehislasyon nang live sa mga website ng pamahalaan at ng mga korte** sa 125 hurisdiksyon at internasyonal na korte. Bawat resulta ay may link sa orihinal na dokumento. Maaari rin nitong ipakita ang isang batas gaya ng pagkakatayo nito sa isang nakaraang petsa, at magbasa ng lehislasyon mula sa 91 pang bansa, mula sa record ng Lexifina (hindi ang opisyal na tagapaglathala). Ito ay isang karaniwang Model Context Protocol (MCP) server, kaya gumagana ito sa anumang app na kayang magpatakbo ng lokal na MCP server: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio at marami pang iba.
 
+**I-install:**
+
+- **Claude Desktop (Mac o Windows):** [i-download ang Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), i-double click ito, at saka i-click ang **Install**.
+- **Mac o Windows, lahat ng iyong AI app nang sabay-sabay:** ang [Mac installer](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) o ang [Windows installer](https://github.com/ykarapazar/fontes/releases/latest). Nagpapakita ang Windows ng babala para sa installer; iniiwasan ito ng `.mcpb` file sa itaas ([mga detalye](#mabilisang-pagsisimula)).
+- **Mga developer:** `claude mcp add fontes -- uvx fontes-mcp`, o tingnan ang [Mabilisang pagsisimula](#mabilisang-pagsisimula).
+
 - **Para sa mga abogado at mananaliksik:** magtanong sa karaniwang wika. Hinahanap ng iyong AI app ang opisyal na sanggunian at sumisipi mula sa nakita nito, kasama ang link ng sanggunian.
 - **Para sa mga developer:** iisang MCP server na may siyam na nakapirming tool sa pananaliksik (dagdag pa ang `report_bug`); ang hurisdiksyon ay isang parameter, kaya hindi nadaragdagan ang mga tool kapag nagdagdag ng mga bansa. Python, Apache 2.0.
 - **Sinusuri laban sa opisyal na teksto:** para sa kasalukuyang teksto ng lehislasyon ng Netherlands at UK at ng mga seksyon ng US Code, ang `get_law_on_date` ay kumukuha rin ng opisyal na pahina at sinasabi kung tugma dito ang record ng Lexifina, na sinisipi ang anumang talatang nagkakaiba. Hindi inihahambing ang ibang bansa.
@@ -73,7 +79,7 @@ Kalagayan ng mga sanggunian (sinusuri araw-araw): [ykarapazar.github.io/fontes/s
 
 ## Mabilisang pagsisimula
 
-1. **Idagdag ang Fontes sa iyong app.**
+1. **Idagdag ang Fontes sa iyong app.** Kailangan ng bawat app sa ibaba maliban sa Claude Desktop ang [uv](https://docs.astral.sh/uv/getting-started/installation/) (kasama nito ang `uvx`). Suriin gamit ang `uv --version`. Kung pumalya iyon, i-install ang uv: sa macOS o Linux, `curl -LsSf https://astral.sh/uv/install.sh | sh`; sa Windows (PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** i-download ang `.mcpb` file ng Fontes mula sa
      [pinakabagong release](https://github.com/ykarapazar/fontes/releases/latest), i-double click ito,
      at saka i-click ang **Install**.
@@ -82,9 +88,6 @@ Kalagayan ng mga sanggunian (sinusuri araw-araw): [ykarapazar.github.io/fontes/s
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline at iba pang app:** i-paste ang snippet para sa
      iyong app mula sa [INSTALL.md](INSTALL.md#iba-pang-mga-app).
 
-   Kasama ang `uvx` sa [uv](https://docs.astral.sh/uv/getting-started/installation/). Para i-install ang uv
-   sa macOS o Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Sa Windows (PowerShell):
-   `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **I-restart ang app.** Isara nang tuluyan ang app at buksan itong muli.
 3. **Itanong:** *"Aling mga hurisdiksyon ang kayang hanapan ng Fontes?"* Dapat nitong ilista ang mga bansa.
 
@@ -94,6 +97,9 @@ nag-aalok na idagdag ang iyong mga key. I-download ang installer para sa iyong c
 [pinakabagong release](https://github.com/ykarapazar/fontes/releases/latest) at isara ang mga app na iyon
 bago mo ito patakbuhin.
 Mga detalye: [INSTALL.md](INSTALL.md#one-click-installer-mac-at-windows).
+
+**Windows:** hindi pa naka-code-sign ang installer, kaya nagpapakita ang Windows ng babalang "Windows protected your PC" bago ito tumakbo. I-click ang **More info**, at saka ang **Run anyway** ([bakit](../../CODE_SIGNING.md)). Kung Claude Desktop lang ang gamit mo, iniiwasan ng `.mcpb` file ang screen na ito.
+
 Kailangan ng ilang sanggunian ng libreng key: tingnan ang [KEYS.md](KEYS.md).
 
 <!-- map:start -->

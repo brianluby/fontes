@@ -22,6 +22,12 @@ Context Protocol (MCP) é, mar sin oibríonn sé in aon aip ar féidir léi frea
 rith: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio agus tuilleadh.
 
+**Suiteáil:**
+
+- **Claude Desktop (Mac nó Windows):** [íoslódáil Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), déchliceáil é, ansin cliceáil **Install**.
+- **Mac nó Windows, gach aip IS ag an am céanna:** an [suiteálaí Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) nó an [suiteálaí Windows](https://github.com/ykarapazar/fontes/releases/latest). Taispeánann Windows rabhadh don suiteálaí; seachnaíonn an comhad `.mcpb` thuas é ([sonraí](#mearthosú)).
+- **Forbróirí:** `claude mcp add fontes -- uvx fontes-mcp`, nó féach ar [Mearthosú](#mearthosú).
+
 - **Do dhlíodóirí agus do thaighdeoirí:** cuir ceist i ngnáthchaint. Cuardaíonn d'aip IS an
   fhoinse oifigiúil agus déanann sí athfhriotail as an méid a aimsíonn sí, le nasc na foinse.
 - **D'fhorbróirí:** freastalaí MCP amháin le naoi n-uirlis taighde sheasta (móide `report_bug`);
@@ -86,7 +92,7 @@ Stádas na bhfoinsí (seiceáilte go laethúil): [ykarapazar.github.io/fontes/st
 
 ## Mearthosú
 
-1. **Cuir Fontes le d'aip.**
+1. **Cuir Fontes le d'aip.** Teastaíonn [uv](https://docs.astral.sh/uv/getting-started/installation/) ó gach aip thíos ach Claude Desktop (tagann `uvx` leis). Seiceáil le `uv --version`. Mura n-éiríonn leis sin, suiteáil uv: ar macOS nó Linux, `curl -LsSf https://astral.sh/uv/install.sh | sh`; ar Windows (PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** íoslódáil an comhad Fontes `.mcpb` ón
      [eisiúint is déanaí](https://github.com/ykarapazar/fontes/releases/latest), déchliceáil é,
      ansin cliceáil **Install**.
@@ -95,9 +101,6 @@ Stádas na bhfoinsí (seiceáilte go laethúil): [ykarapazar.github.io/fontes/st
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline agus aipeanna eile:** greamaigh an
      sliocht do d'aip ó [INSTALL.md](INSTALL.md#aipeanna-eile).
 
-   Tagann `uvx` le [uv](https://docs.astral.sh/uv/getting-started/installation/). Chun uv a
-   shuiteáil ar macOS nó Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Ar Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Atosaigh an aip.** Scoir di go hiomlán agus oscail arís í.
 3. **Fiafraigh:** *"Cé na dlínsí ar féidir le Fontes a chuardach?"* Ba cheart di na tíortha a liostú.
 
@@ -107,6 +110,9 @@ agus ansin tairgeann sé d'eochracha a chur leis. Íoslódáil suiteálaí do r�
 [eisiúint is déanaí](https://github.com/ykarapazar/fontes/releases/latest) agus scoir de na haipeanna sin sula
 ritheann tú é. Sonraí:
 [INSTALL.md](INSTALL.md#suiteálaí-aon-chliceáil-mac-agus-windows).
+
+**Windows:** níl an suiteálaí sínithe ag cód go fóill, mar sin taispeánann Windows "Windows protected your PC" sula rithfidh sé. Cliceáil **More info**, ansin **Run anyway** ([cén fáth](../../CODE_SIGNING.md)). Mura n-úsáideann tú ach Claude Desktop, seachnaíonn an comhad `.mcpb` an scáileán seo.
+
 Teastaíonn eochair saor in aisce ó roinnt foinsí: féach [KEYS.md](KEYS.md).
 
 <!-- map:start -->

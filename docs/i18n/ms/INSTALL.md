@@ -155,9 +155,10 @@ pemasang. Jika anda tidak dapat menutup Claude Code, tambah Fontes kepadanya den
 
 **Windows**
 
+Windows memaparkan amaran untuk pemasang ini kerana ia belum ditandatangani kod. Apabila anda klik dua kali padanya, Windows memaparkan "Windows protected your PC": klik **More info**, kemudian **Run anyway**. Jika anda hanya menggunakan Claude Desktop, [fail `.mcpb`](#claude-desktop) mengelakkan skrin ini.
+
 1. Muat turun pemasang Windows (`Fontes-Setup-….exe`) daripada
    [keluaran terkini](https://github.com/ykarapazar/fontes/releases/latest) dan klik dua kali padanya.
-   - Jika Windows memaparkan "Windows protected your PC": klik **More info**, kemudian **Run anyway**.
 2. Klik **Pasang**. Tetingkap dibuka dan menyediakan Fontes.
 3. Apabila ditanya sama ada hendak menghantar kiraan penggunaan tanpa nama, tekan Enter untuk tidak.
 4. Ia bertanya sama ada hendak menambah kunci sekarang. Tekan Enter untuk melangkau; lihat

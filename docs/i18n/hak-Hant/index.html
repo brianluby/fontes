@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">分你个 AI 應用程式，即時讀法院同政府網站頂个法院裁判同法規。</p>
 <p class="note"><b>Beta</b> · 免費 · 開放原始碼 · <a href="../../status/?lang=hak-Hant">來源逐日檢查</a></p>
 <p>Fontes 係免費、開放原始碼个 MCP 伺服器。佢在任何做得執行本機 Model Context Protocol 伺服器个應用程式肚項都做得用：Claude Desktop、Claude Code、Codex、Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、LM Studio 等等。用平常講話个方式問法律問題：你个 AI 應用程式會在政府同法院个網站頂即時檢索 125 个法域同國際法院个法院裁判同法規，為每一筆結果附原文个連結。佢也做得顯示一條法律過去某一日个樣子，同讀另外 91 个國家个法規，係從 Lexifina 个法律記錄來（毋係官方發布者）。佢係為律師同法律研究人員做个，也為任何想愛從源頭讀法律个人做个。</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">下載 Fontes.mcpb 給 Claude Desktop 用</a></p>
+<p class="mute">打開檔案，撳 Install，Mac 或者 Windows 都得。若要一下子設定所有 AI 應用程式，請用 <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac 安裝程式</a> 或者 <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows 安裝程式</a>（Windows 會對安裝程式顯示警告；<code>.mcpb</code> 檔案會避開）。開發者：請看 <a href="#install">安裝</a>。</p>
 <nav aria-label="主要連結"><ul>
 <li><a href="../../status/?lang=hak-Hant">來源狀態</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/hak-Hant/README.md#涵蓋範圍">涵蓋範圍表</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes 係研究輔助工具，毋係法律意見，用佢也毋會成立律師同當事人个委任關係。佢照現狀提供，無附任何擔保（請看 <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Apache 2.0 授權條款</a>）。有兜來源明確係非官方版本，而且每一个來源都有自家个使用條款；Fontes 會在回答肚項講明這點。愛靠某一則裁判或者條文以前，請讀佢个全文。Fontes 係獨立个，同任何法院、政府或者發布者都無隸屬關係。</p>
 
-<h2>安裝</h2>
+<h2 id="install">安裝</h2>
 <ul>
 <li><strong>Claude Desktop：</strong>從<a href="https://github.com/ykarapazar/fontes/releases/latest">最新版本</a>下載 Fontes 个 <code>.mcpb</code> 檔案，撳兩下，再撳 <strong>Install</strong>。</li>
 <li><strong>Codex：</strong><code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> 係同 <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> 做一下來个。在 macOS 或者 Linux 頂：<code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>。在 Windows（PowerShell）頂：<code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>。</p>
+<p class="mute">呢个設定可以用在 Cursor、Windsurf、Gemini CLI、LM Studio 同 Cline 頂。舊个 VS Code 設定（<code>.vscode/mcp.json</code>）用 <code>servers</code>，唔係 <code>mcpServers</code>；Zed 用 <code>context_servers</code>；上面个指南都有講。</p>
+<p><code>uvx</code> 係同 <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> 做一下來个。請用 <code>uv --version</code> 檢查；若係失敗，就安裝佢。在 macOS 或者 Linux 頂：<code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>。在 Windows（PowerShell）頂：<code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>。</p>
 <p>再重新啟動應用程式，問：<em>「Fontes 做得檢索哪兜法域？」</em></p>
 <p class="mute">在 Mac 或者 Windows 電腦頂，一鍵安裝程式會在 Claude Desktop、Codex、Claude Code、Cursor、VS Code、Windsurf、Gemini CLI、Zed、LM Studio 同 Cline 肚項設定 Fontes（你電腦頂有个每一个），再問你愛毋愛加金鑰。請從<a href="https://github.com/ykarapazar/fontes/releases/latest">最新版本</a>下載適合你電腦个安裝程式，執行以前請先關忒這兜應用程式。詳細請看<a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/hak-Hant/INSTALL.md#一鍵安裝程式mac-同-windows">安裝說明</a>。有兜來源需要免費个金鑰：請看 <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/hak-Hant/KEYS.md">KEYS.md</a>。</p>
 

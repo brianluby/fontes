@@ -22,6 +22,12 @@ Model Context Protocol (MCP) estándar, upévare oiko oimeraẽ aplicación ikat
 peteĩ servidor MCP local: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub
 Copilot), Gemini CLI, Windsurf, Zed, LM Studio ha hetave.
 
+**Ñemoĩ:**
+
+- **Claude Desktop (Mac térã Windows):** [emboguejy Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), ejopy mokõi jey hese, upéi ejopy **Install**.
+- **Mac térã Windows, opaite aplicación IA peteĩ jeyhápe:** [Mac instalador](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) térã [Windows instalador](https://github.com/ykarapazar/fontes/releases/latest). Windows ohechaukave peteĩ mbohovái instalador-pe; upe `.mcpb` archivo ohejáva upe ([mba'emimi](#ñepyrũ-pyae)).
+- **Desarrollador-kuérape:** `claude mcp add fontes -- uvx fontes-mcp`, térã ehecha [Ñepyrũ pya'e](#ñepyrũ-pyae).
+
 - **Abogado ha investigador-kuérape g̃uarã:** eporandu ñe'ẽ ko'ẽko'ẽguápe. Nde aplicación
   IA oheka ypykue oficial-pe ha ohai ojuhúvagui, ypykue joaju reheve.
 - **Desarrollador-kuérape g̃uarã:** peteĩ servidor MCP añoite, 9 tembiporu jeheka
@@ -86,7 +92,7 @@ Ypykue mba'éichapa oĩ (ojehechajey ára ha ára): [ykarapazar.github.io/fontes
 
 ## Ñepyrũ pya'e
 
-1. **Embojoapy Fontes nde aplicación-pe.**
+1. **Embojoapy Fontes nde aplicación-pe.** Claude Desktop-pe ndaha'éi, opaite aplicación ohekáva [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` upépe oĩ). Ehecha `uv --version`. Ndojejapói upe, emoinstala uv: macOS térã Linux-pe, `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows-pe (PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** emboguejy Fontes archivo `.mcpb`
      [ñemosẽ ipyahuvévagui](https://github.com/ykarapazar/fontes/releases/latest), ejopy
      mokõi jey hese, upéi ejopy **Install**.
@@ -95,9 +101,6 @@ Ypykue mba'éichapa oĩ (ojehechajey ára ha ára): [ykarapazar.github.io/fontes
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline ha ambue aplicación:** emboja
      pe pehẽngue nde aplicación mba'éva [INSTALL.md](INSTALL.md#ambue-aplicación)-gui.
 
-   `uvx` ou [uv](https://docs.astral.sh/uv/getting-started/installation/) ndive. Remohenda
-   hag̃ua uv macOS térã Linux-pe: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Windows-pe
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Emoñepyrũ jey aplicación.** Emboty opaite ha eipe'a jey.
 3. **Eporandu:** *"Mba'e jurisdicción-pepa ikatu oheka Fontes?"* Ohechaukava'erã tetã lista.
 
@@ -106,6 +109,9 @@ Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ha Cline-pe, peteĩteĩ o�
 computadora-pe, upéi ndeporandu rembojoapysépa nde clave-kuéra. Emboguejy instalador nde computadora-pe [ñemosẽ ipyahuvévagui](https://github.com/ykarapazar/fontes/releases/latest)
 ha emboty umi aplicación remboguata mboyve. Mba'emimi:
 [INSTALL.md](INSTALL.md#instalador-peteĩ-click-pe-mac-ha-windows).
+
+**Windows:** instalador ndojeheja'ỹi kódigo, upévare Windows ohechaukave "Windows protected your PC" omoñepyrũ mboyve. Ejopy **More info**, upéi **Run anyway** ([mba'éichapa](../../CODE_SIGNING.md)). Claude Desktop añoite ndehejái, `.mcpb` archivo ohejáva upe pantalla.
+
 Oĩ ypykue oikotevẽva peteĩ clave reigua: ehecha [KEYS.md](KEYS.md).
 
 <!-- map:start -->

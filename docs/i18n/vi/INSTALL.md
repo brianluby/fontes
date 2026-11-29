@@ -148,8 +148,9 @@ thoát Claude Code, hãy thêm Fontes vào đó bằng `claude mcp add` (xem [Cl
 
 **Windows**
 
+Windows hiển thị cảnh báo cho trình cài đặt này, vì nó chưa được ký mã. Khi bạn nhấp đúp, Windows hiện "Windows protected your PC": nhấp **More info**, rồi **Run anyway**. Nếu bạn chỉ dùng Claude Desktop, [tệp `.mcpb`](#claude-desktop) tránh được màn hình này.
+
 1. Tải trình cài đặt Windows (`Fontes-Setup-….exe`) từ [bản phát hành mới nhất](https://github.com/ykarapazar/fontes/releases/latest) và nhấp đúp vào tệp.
-   - Nếu Windows hiện "Windows protected your PC": nhấp **More info**, rồi **Run anyway**.
 2. Nhấp **Install**. Một cửa sổ mở ra và thiết lập Fontes.
 3. Khi được hỏi có gửi số liệu sử dụng ẩn danh hay không, nhấn Enter để chọn không.
 4. Trình cài đặt hỏi có thêm khóa ngay bây giờ hay không. Nhấn Enter để bỏ qua; xem [Bước thêm khóa](#bước-thêm-khóa).

@@ -151,9 +151,10 @@ Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio боло�
 
 **Windows**
 
+Windows энэ суулгагчид анхааруулга харуулдаг, учир нь энэ нь одоогоор кодын гарын үсэггүй байна. Давхар товшмогц Windows "Windows protected your PC" гэж харуулна: **More info**-г дараад, **Run anyway**-г дарна уу. Хэрэв та зөвхөн Claude Desktop ашигладаг бол [`.mcpb` файл](#claude-desktop) энэ дэлгэцээс зайлсхийдэг.
+
 1. Windows-ийн суулгагчийг (`Fontes-Setup-….exe`) [хамгийн сүүлийн
    хувилбараас](https://github.com/ykarapazar/fontes/releases/latest) татаж аваад давхар товшино уу.
-   - Хэрэв Windows "Windows protected your PC" гэж харуулбал: **More info**-г дараад, **Run anyway**-г дарна уу.
 2. **Суулгах**-ыг товшино уу. Цонх нээгдэж Fontes-ийг тохируулна.
 3. Нэргүй ашиглалтын тоо илгээх эсэхийг асуухад үгүй бол Enter дарна уу.
 4. Түлхүүрүүдийг одоо нэмэх эсэхийг асууна. Алгасахын тулд Enter дарна уу; [Түлхүүрийн алхам](#түлхүүрийн-алхам)-ыг үзнэ үү.

@@ -21,6 +21,12 @@ il-pubblikatur uffiċjali). Huwa server standard tal-Model Context Protocol (MCP
 app li tista' tħaddem server MCP lokali: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub
 Copilot), Gemini CLI, Windsurf, Zed, LM Studio u oħrajn.
 
+**Installazzjoni:**
+
+- **Claude Desktop (Mac jew Windows):** [niżżel Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), agħfas darbtejn, imbagħad agħfas **Install**.
+- **Mac jew Windows, l-apps AI kollha tiegħek f'daqqa:** [installer għal Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) jew [installer għal Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows juri twissija għall-installer; il-fajl `.mcpb` hawn fuq jevita dan ([dettalji](#bidu-malajr)).
+- **Żviluppaturi:** `claude mcp add fontes -- uvx fontes-mcp`, jew ara [Bidu malajr](#bidu-malajr).
+
 - **Għall-avukati u r-riċerkaturi:** staqsi b'lingwaġġ sempliċi. L-app tal-AI tiegħek tfittex
   fis-sors uffiċjali u tikkwota minn dak li ssib, bil-link tas-sors.
 - **Għall-iżviluppaturi:** server MCP wieħed b'disa' għodod fissi tar-riċerka (flimkien ma'
@@ -84,7 +90,7 @@ Status tas-sorsi (iċċekkjat kuljum): [ykarapazar.github.io/fontes/status/](htt
 
 ## Bidu malajr
 
-1. **Żid Fontes mal-app tiegħek.**
+1. **Żid Fontes mal-app tiegħek.** Kull app hawn taħt għajr Claude Desktop teħtieġ [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` jiġi miegħu). Iċċekkja b'`uv --version`. Jekk dan ma jaħdimx, installa uv: fuq macOS jew Linux, `curl -LsSf https://astral.sh/uv/install.sh | sh`; fuq Windows (PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** niżżel il-fajl `.mcpb` ta' Fontes mill-
      [aħħar verżjoni (latest release)](https://github.com/ykarapazar/fontes/releases/latest),
      agħfas darbtejn fuqu, imbagħad agħfas **Install**.
@@ -93,9 +99,6 @@ Status tas-sorsi (iċċekkjat kuljum): [ykarapazar.github.io/fontes/status/](htt
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline u apps oħra:** waħħal is-silta għall-app
      tiegħek minn [INSTALL.md](INSTALL.md#apps-oħra).
 
-   `uvx` jiġi ma' [uv](https://docs.astral.sh/uv/getting-started/installation/). Biex tinstalla
-   uv fuq macOS jew Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Fuq Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Erġa' ibda l-app.** Agħlaqha għal kollox u erġa' iftaħha.
 3. **Staqsi:** *"F'liema ġurisdizzjonijiet jista' jfittex Fontes?"* Għandha telenka l-pajjiżi.
 
@@ -105,6 +108,9 @@ tiegħek, imbagħad joffri li jżid iċ-ċwievet tiegħek. Niżżel l-installer 
 mill-[aħħar release](https://github.com/ykarapazar/fontes/releases/latest) u agħlaq dawk l-apps qabel ma tħaddmu.
 Dettalji:
 [INSTALL.md](INSTALL.md#installer-bi-klikk-waħda-mac-u-windows).
+
+**Windows:** l-installer għadu mhux iffirmat bil-kodiċi, għalhekk Windows juri "Windows protected your PC" qabel ma jaħdem. Agħfas **More info**, imbagħad **Run anyway** ([għaliex](../../CODE_SIGNING.md)). Jekk tuża biss Claude Desktop, il-fajl `.mcpb` jevita dan l-iskrin.
+
 Xi sorsi jeħtieġu ċavetta b'xejn: ara [KEYS.md](KEYS.md).
 
 <!-- map:start -->

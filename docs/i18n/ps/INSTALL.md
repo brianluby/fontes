@@ -149,8 +149,9 @@ Claude Code نشئ تړلای، نو پر ځای یې Fontes د `claude mcp add`
 
 **Windows**
 
+د دې نصبوونکي لپاره Windows خبرداری ښيي، ځکه چې لا تر اوسه د کوډ لاسلیک نه لري. کله چې پرې دوه ځله کلیک کوئ، Windows وايي «Windows protected your PC»: پر **More info** کلیک وکړئ، بیا پر **Run anyway**. که تاسو یوازې Claude Desktop کاروئ، [`.mcpb` فایل](#claude-desktop) دا سکرین مخنیوی کوي.
+
 1. د Windows نصبوونکی (`Fontes-Setup-….exe`) له [وروستۍ خپرونې](https://github.com/ykarapazar/fontes/releases/latest) څخه ښکته کړئ او پرې دوه ځله کلیک وکړئ.
-   - که Windows "Windows protected your PC" وښيي: پر **More info** کلیک وکړئ، بیا پر **Run anyway**.
 2. پر **نصب** کلیک وکړئ. یوه کړکۍ پرانیزي او Fontes جوړوي.
 3. کله چې وپوښتل شي چې ایا بې نومه د کارونې شمېرې ولېږي، د نه لپاره Enter کېکاږئ.
 4. پوښتي چې ایا اوس کیلي ور زیاتې کړي. د تېرېدو لپاره Enter کېکاږئ؛ [د کیلي ګام](#د-کیلي-ګام) وګورئ.

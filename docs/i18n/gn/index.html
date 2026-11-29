@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Jurisprudencia ha léikuéra nde aplicación IA-pe, gobierno ha tribunal sitio web-gui ko'ẽ ko'ẽ-pe jeheka.</p>
 <p class="note"><b>Beta</b> · reigua · código abierto · <a href="../../status/?lang=gn">ypykue ojehechajey ára ha ára</a></p>
 <p>Fontes ha'e peteĩ servidor MCP reigua ha código abierto. Oiko oimeraẽ aplicación ikatúvape omboguata peteĩ servidor Model Context Protocol local: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ha ambue. Eporandu peteĩ porandu derecho rehegua nde ñe'ẽ ára ha ára guápe: nde aplicación IA oheka tribunalkuéra sentencia ha léikuéra ko'ag̃aite gobierno ha tribunal sitio web-pe, 125 jurisdicción ha tribunal internacional-pe, ha ojoaju opaite mbohovái pe original rehe. Ojehechauka avei mba'éichapa léi oiko peteĩ ára ymaguare-pe, ha oheka léi 91 ambue tetãgui, Lexifina rehegua registro-gui (ndaha'éi ypykue oficial). Ojejapo abogado, derecho jeheka apohára ha oimeraẽva omoñe'ẽséva derecho hypykuégui g̃uarã.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Emboguejy Fontes.mcpb Claude Desktop-pe</a></p>
+<p class="mute">Eipe'a archivo ha ejopy Install, Mac térã Windows-pe. Opaite aplicación IA peteĩ jeyhápe ndive emboheñói hag̃ua, emboguejy <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac instalador</a> térã <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows instalador</a> (Windows ohechaukave mbohovái instalador-pe; <code>.mcpb</code> archivo ohejáva upe). Desarrollador-kuérape: ehecha <a href="#install">Ñemohenda</a>.</p>
 <nav aria-label="Joaju tenondegua"><ul>
 <li><a href="../../status/?lang=gn">Ypykue rekotee</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/gn/README.md#ñemohupyty">Ñemohupyty tabla</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes ha'e peteĩ tembiporu jeheka rehegua, ndaha'éi asesoramiento jurídico, ha ojepuru ramo ndojapói relación abogado–cliente. Oñeme'ẽ "oĩháicha" (as is), garantía'ỹre (ehecha <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">licencia Apache 2.0</a>). Oĩ ypykue ha'éva versión hesakã porã ndaha'éiva oficial, ha peteĩteĩ oguereko icondicionkuéra jeporu rehegua; Fontes he'i upéva imbohováipe. Emoñe'ẽ sentencia térã disposición opaite rejerovia mboyve hese. Fontes ha'e ijeheguaite ha ndojoajúi mba'eveichagua tribunal, gobierno térã omoherakuãvape.</p>
 
-<h2>Ñemohenda</h2>
+<h2 id="install">Ñemohenda</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> Emboguejy Fontes archivo <code>.mcpb</code> <a href="https://github.com/ykarapazar/fontes/releases/latest">ñemosẽ ipyahuvévagui</a>, ejopy mokõi jey hese, upéi ejopy <strong>Install</strong>.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> ou <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> ndive. macOS térã Linux-pe: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows-pe (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">Ko entrada oĩ Cursor, Windsurf, Gemini CLI, LM Studio ha Cline-pe. Ymaguare VS Code (<code>.vscode/mcp.json</code>) ojeporu <code>servers</code> <code>mcpServers</code> rehe, ha Zed ojeporu <code>context_servers</code>; peteĩteĩ oĩ ñemboguata ndive upe ehecha.</p>
+<p><code>uvx</code> ou <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> ndive. Ehecha <code>uv --version</code>; ndojejapói upe, emoinstala. macOS térã Linux-pe: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows-pe (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Upéi eipe'a jey aplicación ha eporandu: <em>"Mba'e jurisdicción-pepa ikatu oheka Fontes?"</em></p>
 <p class="mute">Mac térã Windows-pe, peteĩ instalador peteĩ click-pe omoĩ Fontes Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ha Cline-pe, peteĩteĩ oĩvape nde computadora-pe, ha ndeporandu rembojoapysépa nde clave-kuéra. Emboguejy instalador nde computadora-pe <a href="https://github.com/ykarapazar/fontes/releases/latest">ñemosẽ ipyahuvévagui</a> ha emboty ko'ã aplicación remboguata mboyve. Mba'emimi <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/gn/INSTALL.md#instalador-peteĩ-click-pe-mac-ha-windows">ñemohenda kuatiápe</a>. Oĩ ypykue oikotevẽva peteĩ clave reigua: ehecha <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/gn/KEYS.md">KEYS.md</a>.</p>
 

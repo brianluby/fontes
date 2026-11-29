@@ -151,9 +151,10 @@ avslutte Claude Code, legg heller Fontes til i han med `claude mcp add` (sjå [C
 
 **Windows**
 
+Windows viser ei åtvaring for dette installasjonsprogrammet, fordi det ikkje er kodesignert enno. Når du dobbeltklikkar på det, seier Windows «Windows protected your PC»: klikk **More info**, og så **Run anyway**. Viser du berre Claude Desktop, unngår [`.mcpb`-fila](#claude-desktop) denne skjermen.
+
 1. Last ned Windows-installasjonsprogrammet (`Fontes-Setup-….exe`) frå den
    [nyaste utgjevinga](https://github.com/ykarapazar/fontes/releases/latest) og dobbeltklikk på det.
-   - Om Windows viser «Windows protected your PC»: klikk **More info**, og så **Run anyway**.
 2. Klikk på **Installer**. Eit vindauge opnar seg og set opp Fontes.
 3. Når du blir spurd om du vil sende anonyme brukstal, trykk Enter for nei.
 4. Det spør om du vil leggje til nøklar no. Trykk Enter for å hoppe over; sjå [Nøkkelsteget](#nøkkelsteget).

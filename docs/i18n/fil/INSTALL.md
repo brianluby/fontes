@@ -156,10 +156,10 @@ installer. Kung hindi mo maisara ang Claude Code, idagdag ang Fontes dito gamit 
 
 **Windows**
 
+Nagpapakita ang Windows ng babala para sa installer na ito, dahil hindi pa ito naka-code-sign. Kapag dinoble-click mo ito, sasabihin ng Windows ang "Windows protected your PC": i-click ang **More info**, at saka ang **Run anyway**. Kung Claude Desktop lang ang gamit mo, iniiwasan ng [`.mcpb` file](#claude-desktop) ang screen na ito.
+
 1. I-download ang Windows installer (`Fontes-Setup-….exe`) mula sa
    [pinakabagong release](https://github.com/ykarapazar/fontes/releases/latest) at i-double click ito.
-   - Kung ipinapakita ng Windows ang "Windows protected your PC": i-click ang **More info**, at saka
-     **Run anyway**.
 2. I-click ang **I-install**. Magbubukas ang isang window at ise-set up nito ang Fontes.
 3. Kapag tinanong kung magpapadala ng anonymous na bilang ng paggamit, pindutin ang Enter para sa hindi.
 4. Magtatanong ito kung idaragdag na ang mga key ngayon. Pindutin ang Enter para laktawan; tingnan ang

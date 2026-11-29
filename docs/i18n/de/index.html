@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Rechtsprechung und Gesetzgebung für Ihre KI-App, live von Websites der Gerichte und Behörden abgerufen.</p>
 <p class="note"><b>Beta</b> · kostenlos · Open Source · <a href="../../status/?lang=de">Quellen täglich geprüft</a></p>
 <p>Fontes ist ein kostenloser Open-Source-MCP-Server. Er funktioniert in jeder App, die einen lokalen Model-Context-Protocol-Server ausführen kann: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio und weiteren. Stellen Sie eine juristische Frage in natürlicher Sprache: Ihre KI-App durchsucht Gerichtsentscheidungen und Rechtsvorschriften live auf Websites von Behörden und Gerichten, in 125 Rechtsordnungen und internationalen Gerichten, und verlinkt jedes Ergebnis auf das Original. Er kann außerdem ein Gesetz so zeigen, wie es an einem früheren Datum galt, und Rechtsvorschriften aus 91 weiteren Ländern lesen, aus Lexifinas Rechtsbestand (nicht dem amtlichen Herausgeber). Fontes ist für Juristinnen und Juristen und für die juristische Forschung gemacht, und für alle, die das Recht an seiner Quelle lesen wollen.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Fontes.mcpb für Claude Desktop herunterladen</a></p>
+<p class="mute">Datei öffnen und auf Install klicken, auf Mac oder Windows. Um alle Ihre KI-Apps auf einmal einzurichten, verwenden Sie das <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac-Installationsprogramm</a> oder das <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows-Installationsprogramm</a> (Windows zeigt bei dem Installationsprogramm eine Warnung; die Datei <code>.mcpb</code> vermeidet sie). Entwickler: siehe <a href="#install">Installation</a>.</p>
 <nav aria-label="Hauptlinks"><ul>
 <li><a href="../../status/?lang=de">Status der Quellen</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/de/README.md#abdeckung">Abdeckungstabelle</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes ist eine Recherchehilfe, keine Rechtsberatung, und seine Nutzung begründet kein Mandatsverhältnis. Es wird wie besehen bereitgestellt, ohne Gewährleistung (siehe die <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Lizenz Apache 2.0</a>). Manche Quellen sind ausdrücklich nichtamtliche Fassungen, und jede hat ihre eigenen Nutzungsbedingungen; Fontes weist in seinen Antworten darauf hin. Lesen Sie die vollständige Entscheidung oder Vorschrift, bevor Sie sich darauf verlassen. Fontes ist unabhängig und mit keinem Gericht, keinem Staat und keinem Herausgeber verbunden.</p>
 
-<h2>Installation</h2>
+<h2 id="install">Installation</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> Laden Sie die Fontes-Datei <code>.mcpb</code> aus dem <a href="https://github.com/ykarapazar/fontes/releases/latest">neuesten Release</a> herunter, doppelklicken Sie darauf und klicken Sie dann auf <strong>Install</strong>.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> gehört zu <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Unter macOS oder Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Unter Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">Dieser Eintrag funktioniert in Cursor, Windsurf, Gemini CLI, LM Studio und Cline. Ältere VS-Code-Einstellungen (<code>.vscode/mcp.json</code>) verwenden <code>servers</code> statt <code>mcpServers</code>, und Zed verwendet <code>context_servers</code>; die Installationsanleitung oben enthält jede dieser Varianten.</p>
+<p><code>uvx</code> gehört zu <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Prüfen Sie das mit <code>uv --version</code>; wenn das fehlschlägt, installieren Sie uv. Unter macOS oder Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Unter Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Starten Sie dann die App neu und fragen Sie: <em>„Welche Rechtsordnungen kann Fontes durchsuchen?“</em></p>
 <p class="mute">Auf einem Mac oder einem Windows-PC richtet ein Ein-Klick-Installationsprogramm Fontes in Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio und Cline ein, in jeder dieser Apps auf Ihrem Computer, und bietet dann an, Ihre Schlüssel hinzuzufügen. Laden Sie das Installationsprogramm für Ihren Computer aus dem <a href="https://github.com/ykarapazar/fontes/releases/latest">neuesten Release</a> herunter und beenden Sie diese Apps, bevor Sie es ausführen. Einzelheiten in der <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/de/INSTALL.md#ein-klick-installationsprogramm-mac-und-windows">Installationsanleitung</a>. Einige Quellen benötigen einen kostenlosen Schlüssel: siehe <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/de/KEYS.md">KEYS.md</a>.</p>
 

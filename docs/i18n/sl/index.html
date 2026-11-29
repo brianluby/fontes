@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Sodna praksa in predpisi za vašo aplikacijo AI, prebrani v živo s spletnih strani sodišč in državnih organov.</p>
 <p class="note"><b>Beta</b> · brezplačno · odprtokodno · <a href="../../status/?lang=sl">viri preverjeni vsak dan</a></p>
 <p>Fontes je brezplačen odprtokodni strežnik MCP. Deluje v vsaki aplikaciji, ki lahko zažene lokalni strežnik Model Context Protocol: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio in drugih. Pravno vprašanje postavite v običajnem jeziku: vaša aplikacija AI v živo išče sodne odločbe in predpise na spletnih straneh državnih organov in sodišč, v 125 jurisdikcijah in mednarodnih sodiščih, in ob vsakem rezultatu poda povezavo do izvirnika. Pokaže lahko tudi, kakšen je bil zakon na preteklem datumu, in prebere predpise iz 91 dodatnih držav iz zapisa Lexifine (ne uradnega izdajatelja). Namenjen je pravnikom in pravnim raziskovalcem ter vsem, ki želijo pravo brati pri njegovem viru.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Prenesite Fontes.mcpb za Claude Desktop</a></p>
+<p class="mute">Odprite datoteko in kliknite Install, na Macu ali Windows. Če želite hkrati nastaviti vse svoje aplikacije AI, uporabite <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">namestitveni program za Mac</a> ali <a href="https://github.com/ykarapazar/fontes/releases/latest">namestitveni program za Windows</a> (Windows pri namestitvenem programu prikaže opozorilo; datoteka <code>.mcpb</code> se mu izogne). Razvijalci: glejte <a href="#install">Namestitev</a>.</p>
 <nav aria-label="Glavne povezave"><ul>
 <li><a href="../../status/?lang=sl">Stanje virov</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/sl/README.md#pokritost">Tabela pokritosti</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes je pripomoček za raziskovanje, ne pravni nasvet, njegova uporaba pa ne vzpostavi razmerja med odvetnikom in stranko. Zagotavlja se tak, kot je, brez jamstva (glejte <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">licenco Apache 2.0</a>). Nekateri viri so izrecno neuradne različice, vsak pa ima svoje pogoje uporabe; Fontes to navede v svojih odgovorih. Preden se zanesete na odločbo ali določbo, jo preberite v celoti. Fontes je neodvisen in ni povezan z nobenim sodiščem, državnim organom ali izdajateljem.</p>
 
-<h2>Namestitev</h2>
+<h2 id="install">Namestitev</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> prenesite datoteko Fontes <code>.mcpb</code> iz <a href="https://github.com/ykarapazar/fontes/releases/latest">najnovejše izdaje</a>, jo dvakrat kliknite in nato kliknite <strong>Install</strong>.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> je del orodja <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. V sistemu macOS ali Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. V sistemu Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">Ta vnos deluje v Cursor, Windsurf, Gemini CLI, LM Studio in Cline. Starejše nastavitve VS Code (<code>.vscode/mcp.json</code>) uporabljajo <code>servers</code> namesto <code>mcpServers</code>, Zed pa <code>context_servers</code>; vsaka je opisana v zgornjem vodniku.</p>
+<p><code>uvx</code> je del orodja <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Preverite z <code>uv --version</code>; če to ne uspe, ga namestite. V sistemu macOS ali Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. V sistemu Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Nato znova zaženite aplikacijo in vprašajte: <em>»Katere jurisdikcije lahko preišče Fontes?«</em></p>
 <p class="mute">Na Macu ali računalniku z Windows namestitveni program z enim klikom nastavi Fontes v Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio in Cline, v vsako od teh aplikacij, ki je v vašem računalniku, nato pa ponudi, da dodate svoje ključe. Prenesite namestitveni program za svoj računalnik iz <a href="https://github.com/ykarapazar/fontes/releases/latest">najnovejše izdaje</a> in te aplikacije zaprite, preden ga zaženete. Podrobnosti so v <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/sl/INSTALL.md#namestitveni-program-z-enim-klikom-mac-in-windows">navodilih za namestitev</a>. Nekateri viri potrebujejo brezplačen ključ: glejte <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/sl/KEYS.md">KEYS.md</a>.</p>
 

@@ -16,6 +16,12 @@ Fontes 係免費、開放原始碼个 MCP 伺服器。佢分你个 AI 應用程�
 來自 Lexifina 个記錄（毋係官方發布者）。佢係標準个 Model Context Protocol（MCP）伺服器，所以在任何做得執行本機 MCP 伺服器个應用程式肚項都做得用：
 Claude Desktop、Claude Code、OpenAI Codex、Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、LM Studio 等等。
 
+**安裝：**
+
+- **Claude Desktop（Mac 或者 Windows）：** [下載 Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)，撳兩下，再撳 **Install**。
+- **Mac 或者 Windows，一下子裝好所有 AI 應用程式：** [Mac 安裝程式](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip)或者 [Windows 安裝程式](https://github.com/ykarapazar/fontes/releases/latest)。Windows 會顯示警告；上面个 `.mcpb` 檔案可以避開（[詳細](#快速入門)）。
+- **開發者：** `claude mcp add fontes -- uvx fontes-mcp`，或者看 [快速入門](#快速入門)。
+
 - **分律師同研究人員：** 用平常講話个方式問就做得。你个 AI 應用程式會檢索官方來源，引用佢尋著个內容，
   附來源个連結。
 - **分開發者：** 一个 MCP 伺服器，九个固定个研究工具（另外還有 `report_bug`）；法域係一个參數，
@@ -75,7 +81,7 @@ Fontes 做得檢索哪兜法域？
 
 ## 快速入門
 
-1. **將 Fontes 加入你个應用程式。**
+1. **將 Fontes 加入你个應用程式。** 除了 Claude Desktop，下面每一个應用程式都需要 [uv](https://docs.astral.sh/uv/getting-started/installation/)（`uvx` 係同佢做一下來个）。請用 `uv --version` 檢查。若係檢查失敗，就安裝 uv：在 macOS 或者 Linux 頂，`curl -LsSf https://astral.sh/uv/install.sh | sh`；在 Windows（PowerShell）頂，`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`。
    - **Claude Desktop：** 從[最新版本](https://github.com/ykarapazar/fontes/releases/latest)下載
      Fontes 个 `.mcpb` 檔案，撳兩下，再撳 **Install**。
    - **Codex：** `codex mcp add fontes -- uvx fontes-mcp`
@@ -83,9 +89,6 @@ Fontes 做得檢索哪兜法域？
    - **Cursor、VS Code、Gemini CLI、Zed、LM Studio、Cline 同其他應用程式：** 從
      [INSTALL.md](INSTALL.md#其他應用程式) 複製適合你應用程式个設定片段貼上去。
 
-   `uvx` 係同 [uv](https://docs.astral.sh/uv/getting-started/installation/) 做一下來个。在 macOS 或者
-   Linux 頂安裝 uv：`curl -LsSf https://astral.sh/uv/install.sh | sh`。在 Windows
-   （PowerShell）頂：`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`。
 2. **重新啟動應用程式。** 將佢完全關忒，再打開。
 3. **問：** *「Fontes 做得檢索哪兜法域？」* 佢應該會列出這兜國家。
 
@@ -94,6 +97,9 @@ VS Code、Windsurf、Gemini CLI、Zed、LM Studio 同 Cline 肚項設定 Fontes�
 再問你愛毋愛加金鑰。請從[最新版本](https://github.com/ykarapazar/fontes/releases/latest)下載適合你電腦个安裝程式，
 執行以前請先關忒這兜應用程式。詳細：
 [INSTALL.md](INSTALL.md#一鍵安裝程式mac-同-windows)。
+
+**Windows：** 安裝程式還冇做程式碼簽署，所以 Windows 會先顯示「Windows 已保護您的電腦」，才會執行。撳 **其他資訊**，再撳 **仍要執行**（[原因](../../CODE_SIGNING.md)）。若你只用 Claude Desktop，上面个 `.mcpb` 檔案會避開這個畫面。
+
 有兜來源需要免費个金鑰：請看 [KEYS.md](KEYS.md)。
 
 <!-- map:start -->

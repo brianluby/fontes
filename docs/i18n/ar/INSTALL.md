@@ -149,8 +149,9 @@ Servers**، وأضِف إدخال `mcpServers` نفسه كما في LM Studio.
 
 **Windows**
 
+يعرض Windows تحذيرًا لهذا المثبِّت، لأنه غير موقَّع بشهادة توقيع الكود بعد. عند النقر المزدوج عليه، يقول Windows "Windows protected your PC": انقر **More info** ثم **Run anyway**. إذا كنت تستخدم Claude Desktop فقط، فإن [ملف `.mcpb`](#claude-desktop) يتجنب هذه الشاشة.
+
 1. نزّل أداة التثبيت لنظام Windows (`Fontes-Setup-….exe`) من [أحدث إصدار](https://github.com/ykarapazar/fontes/releases/latest) وانقر عليها نقرًا مزدوجًا.
-   - إذا عرض Windows "Windows protected your PC": انقر **More info**، ثم **Run anyway**.
 2. انقر **تثبيت**. تفتح نافذة وتُعدّ Fontes.
 3. عندما تُسأل هل تريد إرسال أعداد استخدام مجهولة الهوية، اضغط Enter للرفض.
 4. تسألك هل تريد إضافة المفاتيح الآن. اضغط Enter للتخطي؛ راجع [خطوة المفاتيح](#خطوة-المفاتيح).

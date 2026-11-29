@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Retspraksis og lovgivning til din AI-app, læst live fra domstoles og myndigheders websteder.</p>
 <p class="note"><b>Beta</b> · gratis · open source · <a href="../../status/?lang=da">kilder tjekket dagligt</a></p>
 <p>Fontes er en gratis open source-MCP-server. Den virker i enhver app, der kan køre en lokal Model Context Protocol-server: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio og flere. Stil et juridisk spørgsmål i almindeligt sprog: din AI-app søger live i retsafgørelser og lovgivning på myndigheders og domstoles websteder i 125 jurisdiktioner og internationale domstole og linker hvert resultat til originalen. Den kan også vise en lov, sådan som den stod på en tidligere dato, og læse lovgivning fra 91 flere lande, fra Lexifinas register (ikke den officielle udgiver). Den er lavet til jurister og juridiske forskere og til alle, der vil læse retten ved kilden.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Hent Fontes.mcpb til Claude Desktop</a></p>
+<p class="mute">Åbn filen og klik på Install, på Mac eller Windows. Vil du opsætte alle dine AI-apps på én gang, så brug <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac-installationsprogrammet</a> eller <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows-installationsprogrammet</a> (Windows viser en advarsel for installationsprogrammet; <code>.mcpb</code>-filen undgår den). Udviklere: se <a href="#install">Installation</a>.</p>
 <nav aria-label="Hovedlinks"><ul>
 <li><a href="../../status/?lang=da">Kildernes status</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/da/README.md#dækning">Dækningstabel</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes er et hjælpemiddel til research, ikke juridisk rådgivning, og brugen af det skaber ikke et advokat-klient-forhold. Det leveres som det er, uden garanti (se <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">licensen Apache 2.0</a>). Nogle kilder er udtrykkeligt uofficielle versioner, og hver kilde har sine egne brugsvilkår; Fontes oplyser det i sine svar. Læs hele afgørelsen eller bestemmelsen, før du stoler på den. Fontes er uafhængigt og ikke tilknyttet nogen domstol, regering eller udgiver.</p>
 
-<h2>Installation</h2>
+<h2 id="install">Installation</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> Hent Fontes-filen <code>.mcpb</code> fra den <a href="https://github.com/ykarapazar/fontes/releases/latest">seneste udgivelse</a>, dobbeltklik på den, og klik derefter på <strong>Install</strong>.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> følger med <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. På macOS eller Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. På Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">Denne post virker i Cursor, Windsurf, Gemini CLI, LM Studio og Cline. Ældre VS Code-opsætninger (<code>.vscode/mcp.json</code>) bruger <code>servers</code> i stedet for <code>mcpServers</code>, og Zed bruger <code>context_servers</code>; installationsvejledningen ovenfor har hver af dem.</p>
+<p><code>uvx</code> følger med <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Tjek med <code>uv --version</code>; hvis det fejler, installer den. På macOS eller Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. På Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Genstart derefter appen, og spørg: <em>»Hvilke jurisdiktioner kan Fontes søge i?«</em></p>
 <p class="mute">På en Mac eller en Windows-pc sætter et installationsprogram med ét klik Fontes op i Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio og Cline, i hver af dem, der findes på din computer, og tilbyder derefter at tilføje dine nøgler. Hent installationsprogrammet til din computer fra den <a href="https://github.com/ykarapazar/fontes/releases/latest">seneste udgivelse</a>, og afslut de apps, før du kører det. Detaljer i <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/da/INSTALL.md#installationsprogram-med-ét-klik-mac-og-windows">installationsvejledningen</a>. Nogle kilder kræver en gratis nøgle: se <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/da/KEYS.md">KEYS.md</a>.</p>
 

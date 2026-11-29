@@ -15,6 +15,12 @@
 
 Fontes — бепул, очиқ кодли MCP сервер. У сизнинг AI иловангизга 125 юрисдикция ва халқаро судларда **суд қарорлари ва қонунчиликни давлат ва суд сайтларидан жонли қидириш** имконини беради. Ҳар бир натижа асл нусхага ҳавола беради. У шунингдек қонунни ўтмишдаги санада қандай кучда бўлганини кўрсата олади ва Lexifina ёзувидан (расмий нашриёт эмас) яна 91 мамлакат қонунчилигини ўқий олади. Бу стандарт Model Context Protocol (MCP) сервери, шунинг учун у маҳаллий MCP серверни ишга тушира оладиган ҳар қандай иловада ишлайди: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ва бошқалар.
 
+**Ўрнатиш:**
+
+- **Claude Desktop (Mac ёки Windows):** [Fontes.mcpb файлини юклаб олинг](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), уни икки марта босинг, сўнг **Install** тугмасини босинг.
+- **Mac ёки Windows, барча AI иловаларингиз бир вақтда:** [Mac ўрнатувчиси](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ёки [Windows ўрнатувчиси](https://github.com/ykarapazar/fontes/releases/latest). Windows ўрнатувчи учун огоҳлантириш кўрсатади; юқоридаги `.mcpb` файли бу огоҳлантиришдан сақлайди ([батафсил](#тезкор-бошлаш)).
+- **Дастурчилар:** `claude mcp add fontes -- uvx fontes-mcp`, ёки [Тезкор бошлаш](#тезкор-бошлаш) га қаранг.
+
 - **Ҳуқуқшунослар ва тадқиқотчилар учун:** оддий тилда сўранг. AI иловангиз расмий манбадан қидиради ва топганидан манба ҳаволаси билан иқтибос келтиради.
 - **Дастурчилар учун:** тўққизта қатъий тадқиқот воситасига (ҳамда `report_bug`) эга битта MCP сервер; юрисдикция параметр ҳисобланади, шунинг учун мамлакатлар қўшилганда воситалар қўшилмайди. Python, Apache 2.0.
 - **Расмий матн билан солиштирилган:** Голландия ва Буюк Британия қонунчилиги ҳамда АҚШ Кодекси бўлимларининг бугунги матни учун `get_law_on_date` расмий саҳифани ҳам олади ва Lexifina ёзуви унга мос келишини айтади, фарқли жойларни иқтибос келтириб. Бошқа мамлакатлар солиштирилмайди.
@@ -72,7 +78,7 @@ AI иловангиз юрисдикция ва воситани танлайд�
 
 ## Тезкор бошлаш
 
-1. **Fontes'ни иловангизга қўшинг.**
+1. **Fontes'ни иловангизга қўшинг.** Claude Desktop'dан бошқа пастдаги барча иловаларга [uv](https://docs.astral.sh/uv/getting-started/installation/) керак (`uvx` у билан бирга келади). `uv --version` орқали текширинг. Агар бу ишламаса, uv'ни ўрнатинг: macOS ёки Linux'да `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows'да (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** Fontes `.mcpb` файлини
      [охирги релиз](https://github.com/ykarapazar/fontes/releases/latest) саҳифасидан юклаб олинг,
      уни икки марта босинг, сўнг **Install** тугмасини босинг.
@@ -80,10 +86,6 @@ AI иловангиз юрисдикция ва воситани танлайд�
    - **Claude Code:** `claude mcp add fontes -- uvx fontes-mcp`
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline ва бошқа иловалар:** иловангиз учун
      парчани [INSTALL.md](INSTALL.md#бошқа-иловалар) файлидан нусхалаб қўйинг.
-
-   `uvx` [uv](https://docs.astral.sh/uv/getting-started/installation/) билан бирга келади. uv'ни
-   macOS ёки Linux'да ўрнатиш учун: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Windows'да
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Иловани қайта ишга туширинг.** Уни бутунлай ёпинг ва қайта очинг.
 3. **Сўранг:** *“Fontes қайси юрисдикцияларда қидира олади?”* У мамлакатлар рўйхатини бериши керак.
 
@@ -92,6 +94,9 @@ Windsurf, Gemini CLI, Zed, LM Studio ва Cline иловаларида, комп
 сўнг калитларингизни қўшишни таклиф қилади. Компьютерингиз учун ўрнатувчини [охирги релиз](https://github.com/ykarapazar/fontes/releases/latest) саҳифасидан юклаб олинг
 ва уни ишга туширишдан олдин бу иловаларни ёпинг. Батафсил:
 [INSTALL.md](INSTALL.md#бир-босишда-ўрнатувчи-mac-ва-windows).
+
+**Windows:** ўрнатувчи ҳали код билан имзоланмаган, шу сабабли ишга тушишдан олдин Windows “Windows protected your PC” деб кўрсатади. **More info** ни, сўнг **Run anyway** ни босинг ([сабаби](../../CODE_SIGNING.md)). Агар фақат Claude Desktop ишлатсангиз, `.mcpb` файли бу экранни чиқармайди.
+
 Баъзи манбалар учун бепул калит керак: қаранг [KEYS.md](KEYS.md).
 
 <!-- map:start -->

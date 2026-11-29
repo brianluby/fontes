@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Қарорҳои судӣ ва қонунгузорӣ барои барномаи зеҳни сунъии шумо, ки мустақиман аз сомонаҳои судӣ ва давлатӣ хонда мешаванд.</p>
 <p class="note"><b>Beta</b> · ройгон · манбаъкушод · <a href="../../status/?lang=tg">манбаъҳо ҳар рӯз санҷида мешаванд</a></p>
 <p>Fontes сервери ройгон ва манбаъкушоди MCP аст. Он дар ҳар барномае, ки сервери маҳаллии Model Context Protocol-ро иҷро карда метавонад, кор мекунад: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ва дигарон. Саволи ҳуқуқиро бо забони оддӣ диҳед: барномаи зеҳни сунъии шумо қарорҳои судӣ ва қонунгузориро мустақиман дар сомонаҳои давлатӣ ва судӣ дар 125 юрисдиксия ва судҳои байналмилалӣ ҷустуҷӯ мекунад ва ҳар натиҷаро ба матни аслӣ пайванд медиҳад. Он инчунин метавонад қонунро чунон нишон диҳад, ки дар санаи гузашта буд, ва қонунгузориро аз 91 кишвари дигар аз сабти Lexifina (на аз нашри расмӣ) хонад. Он барои ҳуқуқшиносон ва муҳаққиқони ҳуқуқ ва барои ҳар касе, ки мехоҳад қонунро аз манбаи худаш хонад, сохта шудааст.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Fontes.mcpb-ро барои Claude Desktop боргирӣ кунед</a></p>
+<p class="mute">Файлро кушоед ва дар Mac ё Windows **Install**-ро пахш кунед. Барои танзими ҳамаи барномаҳои AI-и шумо якбора, <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">насбкунандаи Mac</a> ё <a href="https://github.com/ykarapazar/fontes/releases/latest">насбкунандаи Windows</a>-ро истифода баред (Windows барои насбкунанда огоҳӣ нишон медиҳад; файли <code>.mcpb</code> онро мегузаронад). Таҳиягарон: <a href="#install">Насб</a>-ро бинед.</p>
 <nav aria-label="Пайвандҳои асосӣ"><ul>
 <li><a href="../../status/?lang=tg">Вазъи манбаъҳо</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/tg/README.md#фарогирӣ">Ҷадвали фарогирӣ</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes маслиҳати ҳуқуқӣ нест, балки абзори ёрирасон барои таҳқиқот аст ва истифодаи он муносибати адвокат ва мизоҷро ба вуҷуд намеорад. Он "чунон ки ҳаст" ("as is"), бе ягон кафолат пешниҳод мешавад (<a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">иҷозатномаи Apache 2.0</a>-ро бинед). Баъзе манбаъҳо версияҳои ошкоро ғайрирасмӣ мебошанд ва ҳар кадом шартҳои истифодаи худро дорад; Fontes инро дар ҷавобҳояш мегӯяд. Пеш аз такя кардан қарор ё моддаро пурра хонед. Fontes мустақил аст ва бо ягон суд, ҳукумат ё нашркунанда вобаста нест.</p>
 
-<h2>Насб</h2>
+<h2 id="install">Насб</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> файли <code>.mcpb</code>-и Fontes-ро аз <a href="https://github.com/ykarapazar/fontes/releases/latest">нашри охирин</a> боргирӣ кунед, ба он ду бор пахш кунед, сипас <strong>Install</strong>-ро пахш кунед.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> бо <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> меояд. Дар macOS ё Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Дар Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">Ин вуруд дар Cursor, Windsurf, Gemini CLI, LM Studio ва Cline кор мекунад. Танзимоти кӯҳнаи VS Code (<code>.vscode/mcp.json</code>) ба ҷои <code>mcpServers</code> аз <code>servers</code> истифода мебарад, ва Zed аз <code>context_servers</code>; роҳнамои боло ҳар яки онҳоро тавсиф мекунад.</p>
+<p><code>uvx</code> бо <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> меояд. Бо <code>uv --version</code> санҷед; агар ин ношуд шавад, онро насб кунед. Дар macOS ё Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Дар Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Сипас барномаро аз нав оғоз кунед ва пурсед: <em>"Fontes дар кадом юрисдиксияҳо ҷустуҷӯ карда метавонад?"</em></p>
 <p class="mute">Дар Mac ё компютери Windows насбкунанда бо як пахш Fontes-ро дар Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ва Cline, дар ҳар кадоме, ки дар компютери шумост, танзим мекунад, сипас пешниҳод мекунад, ки калидҳои шуморо илова кунад. Насбкунандаи компютери худро аз <a href="https://github.com/ykarapazar/fontes/releases/latest">нашри охирин</a> боргирӣ кунед ва пеш аз иҷро кардани он ин барномаҳоро пӯшед. Тафсилот дар <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/tg/INSTALL.md#насбкунанда-бо-як-пахш-mac-ва-windows">дастури насб</a>. Баъзе манбаъҳо калиди ройгон талаб мекунанд: <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/tg/KEYS.md">KEYS.md</a>-ро бинед.</p>
 

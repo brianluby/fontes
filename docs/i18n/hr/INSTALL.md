@@ -155,9 +155,10 @@ programa. Ako ne možete zatvoriti Claude Code, dodajte Fontes u njega naredbom 
 
 **Windows**
 
+Windows prikazuje upozorenje za ovaj instalacijski program jer još nije potpisan kodom. Kad ga dvaput kliknete, Windows kaže "Windows protected your PC": kliknite **More info**, zatim **Run anyway**. Ako koristite samo Claude Desktop, [datoteka `.mcpb`](#claude-desktop) izbjegava taj zaslon.
+
 1. Preuzmite instalacijski program za Windows (`Fontes-Setup-….exe`) iz [najnovijeg
    izdanja](https://github.com/ykarapazar/fontes/releases/latest) i dvaput kliknite na njega.
-   - Ako Windows prikaže "Windows protected your PC": kliknite **More info**, zatim **Run anyway**.
 2. Kliknite **Instaliraj**. Otvorit će se prozor i postaviti Fontes.
 3. Kada vas pita želite li slati anonimne brojeve korištenja, pritisnite Enter za ne.
 4. Pita želite li sada dodati ključeve. Pritisnite Enter da biste preskočili; pogledajte

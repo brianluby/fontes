@@ -13,6 +13,12 @@
 
 Fontes އަކީ ހިލޭ، އޯޕަން ސޯސް MCP ސަރވަރެކެވެ. މިއިން ތިބާގެ AI އެޕަށް **ސަރުކާރުތަކާއި ކޯޓުތަކުގެ ވެބްސައިޓްތަކުން ކޯޓު ޙުކުމްތަކާއި ޤާނޫނުތައް ލައިވްކޮށް ހޯދުމުގެ ފުރުޞަތު** ލިބިދެއެވެ. މިއީ ޖުރިސްޑިކްޝަން 125 ގައި އަދި ބައިނަލްއަޤްވާމީ ކޯޓުތަކުގައެވެ. ކޮންމެ ނަތީޖާއެއްގައި އަސްލަށް ލިންކެއް ހުންނާނެއެވެ. ފާއިތުވި ތާރީޚަކަށް ޤާނޫނެއް ކިހިނެއް ހުރި ގޮތް ދައްކައިދޭނެއެވެ، އަދި Lexifina ގެ ރެކޯޑުން 91 އިތުރު ޤައުމުގެ ޤާނޫނު ކިޔައިދެނީ (ރަސްމީ ޝާއިޢުކުރާ ފަރާތް ނޫން). މިއީ ސްޓޭންޑަޑް Model Context Protocol (MCP) ސަރވަރެއް ކަމުން، ލޯކަލް MCP ސަރވަރެއް ރަންކުރެވޭ ކޮންމެ އެޕެއްގައި މަސައްކަތްކުރެއެވެ: Claude Desktop، Claude Code، OpenAI Codex، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio އަދި އެހެނިހެން.
 
+**އިންސްޓޯލްކުރުން:**
+
+- **Claude Desktop (Mac ނުވަތަ Windows):** [Fontes.mcpb ޑައުންލޯޑްކުރައްވާ](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)، އޭގެ މަތީގައި ޑަބަލް-ކްލިކްކޮށް، ދެން **Install** އަށް ކްލިކްކުރައްވާ.
+- **Mac ނުވަތަ Windows، ހުރިހާ AI އެޕެއް އެކުގައި:** [Mac އިންސްޓޯލަރ](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ނުވަތަ [Windows އިންސްޓޯލަރ](https://github.com/ykarapazar/fontes/releases/latest). Windows އިން އިންސްޓޯލަރަށް އިންޒާރު ދެއެވެ؛ މަތީގައިވާ `.mcpb` ފައިލު އެކަން ދުރުކުރެއެވެ ([ތަފްޞީލު](#އަވަސް-ފެށުން)).
+- **ޑެވެލޮޕަރުން:** `claude mcp add fontes -- uvx fontes-mcp`، ނުވަތަ [އަވަސް ފެށުން](#އަވަސް-ފެށުން) ބައްލަވާ.
+
 - **ވަކީލުންނާއި ދިރާސާކުރާ މީހުންނަށް:** ސާދާ ބަހުން ސުވާލުކުރައްވާ. ތިބާގެ AI އެޕުން ރަސްމީ މަސްދަރުގައި ހޯދައި،
   ފެންނަ ލިޔުމުން ނަގައިދެނީ މަސްދަރުގެ ލިންކާއެކުގައެވެ.
 - **ޑިވެލޮޕަރުންނަށް:** ނުވަ ދިރާސާ ޓޫލް ހަމަޖެހިފައިވާ އެއް MCP ސަރވަރެވެ (އިތުރަށް `report_bug`)؛ ޖުރިސްޑިކްޝަނަކީ
@@ -73,7 +79,7 @@ Fontes އަށް ސާޗްކުރެވޭނީ ކޮން ޖުރިސްޑިކްޝަންތ
 
 ## އަވަސް ފެށުން
 
-1. **ތިބާގެ އެޕަށް Fontes އިތުރުކުރައްވާ.**
+1. **ތިބާގެ އެޕަށް Fontes އިތުރުކުރައްވާ.** Claude Desktop ފިޔަވައި ހުރި ހުރިހާ އެޕެއްގައި [uv](https://docs.astral.sh/uv/getting-started/installation/) ބޭނުންވެއެވެ (`uvx` އެއާއެކު އެބަހުއްޓެވެ). `uv --version` އިން ޗެކްކުރައްވާ. ފަސްވާއިރު uv އިންސްޓޯލްކުރައްވާ: macOS ނުވަތަ Linux ގައި `curl -LsSf https://astral.sh/uv/install.sh | sh`؛ Windows (PowerShell) ގައި `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** Fontes ގެ `.mcpb` ފައިލު
      [އެންމެ ފަހުގެ ރިލީސް](https://github.com/ykarapazar/fontes/releases/latest) އިން ޑައުންލޯޑްކޮށް، އޭގެ މަތީގައި
      ޑަބަލް-ކްލިކްކޮށް، ދެން **Install** އަށް ކްލިކްކުރައްވާ.
@@ -81,10 +87,6 @@ Fontes އަށް ސާޗްކުރެވޭނީ ކޮން ޖުރިސްޑިކްޝަންތ
    - **Claude Code:** `claude mcp add fontes -- uvx fontes-mcp`
    - **Cursor، VS Code، Gemini CLI، Zed، LM Studio، Cline އަދި އެހެން އެޕްތައް:** ތިބާގެ އެޕަށް ހާއްސަ ސްނިޕެޓް
      [INSTALL.md](INSTALL.md#އެހެން-އެޕްތައް) އިން ޕޭސްޓްކުރައްވާ.
-
-   `uvx` ލިބެނީ [uv](https://docs.astral.sh/uv/getting-started/installation/) އާއެކުގައެވެ. macOS ނުވަތަ Linux ގައި
-   uv އިންސްޓޯލްކުރުމަށް: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Windows (PowerShell) ގައި:
-   `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **އެޕް އަލުން ފައްޓަވާ.** އެޕް މުޅިން ނިއްމާލައްވާފައި އަލުން ހުޅުއްވާ.
 3. **ސުވާލުކުރައްވާ:** *"Fontes އަށް ސާޗްކުރެވޭނީ ކޮން ޖުރިސްޑިކްޝަންތަކެއްގައި؟"* އޭރުން ޤައުމުތަކުގެ ލިސްޓު ދައްކާނެއެވެ.
 
@@ -93,6 +95,9 @@ Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio އަދި Cline ގައ
 އެޕެއްގައި، ދެން ތިބާގެ ކީތައް އިތުރުކުރަން ހުށަހަޅައެވެ. ތިބާގެ ކޮމްޕިއުޓަރަށް ހުރި އިންސްޓޯލަރ [އެންމެ ފަހުގެ ރިލީސް](https://github.com/ykarapazar/fontes/releases/latest)
 އިން ޑައުންލޯޑްކޮށް، އެ ރަންކުރުމުގެ ކުރިން އެ އެޕްތައް ނިއްމާލައްވާ.
 ތަފްޞީލު: [INSTALL.md](INSTALL.md#އެއް-ކްލިކުން-އިންސްޓޯލްކުރާ-އިންސްޓޯލަރ-mac-އާއި-windows).
+
+**Windows:** އިންސްޓޯލަރަކީ އަދިވެސް ކޯޑް ސައިން ނުކުރެވިފައިވާ އެއް ކަމުން، Windows އިން ރަން ކުރުމުގެ ކުރިން "Windows protected your PC" ދައްކައެވެ. **More info** އަށް ކްލިކްކޮށް، ދެން **Run anyway** އަށް ކްލިކްކުރައްވާ ([ސަބަބު](../../CODE_SIGNING.md)). Claude Desktop ކަމަށް ބޭނުންވާނަމަ، `.mcpb` ފައިލު މި ސްކްރީން ދުރުކުރެއެވެ.
+
 ބައެއް މަސްދަރުތަކަށް ހިލޭ ކީއެއް ބޭނުންވެއެވެ: [KEYS.md](KEYS.md) ބައްލަވާ.
 
 <!-- map:start -->

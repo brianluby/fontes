@@ -154,10 +154,10 @@ programme d'installation. Si vous ne pouvez pas quitter Claude Code, ajoutez-y p
 
 **Windows**
 
+Windows affiche un avertissement pour ce programme d'installation, car il n'est pas encore signé. Lorsque vous double-cliquez dessus, Windows indique « Windows a protégé votre ordinateur » : cliquez sur **Informations complémentaires**, puis sur **Exécuter quand même**. Si vous n'utilisez que Claude Desktop, le [fichier `.mcpb`](#claude-desktop) évite cet écran.
+
 1. Téléchargez le programme d'installation pour Windows (`Fontes-Setup-….exe`) depuis la
    [dernière version](https://github.com/ykarapazar/fontes/releases/latest) et double-cliquez dessus.
-   - Si Windows affiche « Windows a protégé votre ordinateur » : cliquez sur **Informations
-     complémentaires**, puis sur **Exécuter quand même**.
 2. Cliquez sur **Installer**. Une fenêtre s'ouvre et configure Fontes.
 3. Lorsqu'on vous demande s'il faut envoyer des comptages d'utilisation anonymes, appuyez sur Entrée pour non.
 4. Il vous demande s'il faut ajouter des clés maintenant. Appuyez sur Entrée pour passer ; voir

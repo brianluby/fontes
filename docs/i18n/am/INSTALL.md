@@ -148,8 +148,9 @@ Code (GitHub Copilot)፣ Windsurf፣ Gemini CLI፣ Zed፣ LM Studio እና Cline
 
 **Windows**
 
+Windows ለዚህ መጫኛ ማስጠንቀቂያ ያሳያል፣ ምክንያቱም ገና ኮድ አልተፈረመም። ሁለት ጊዜ ሲጠቁሙት Windows "Windows protected your PC" ይላል፦ **More info** ን፣ ከዚያም **Run anyway** ን ጠቅ ያድርጉ። Claude Desktopን ብቻ የሚጠቀሙ ከሆነ፣ [`.mcpb` ፋይሉ](#claude-desktop) ይህን ማያ ያስቀራል።
+
 1. የ Windows መጫኛውን (`Fontes-Setup-….exe`) ከ[የቅርብ ጊዜው ልቀት](https://github.com/ykarapazar/fontes/releases/latest) ያውርዱ፣ ሁለት ጊዜ ጠቅ ያድርጉት።
-   - Windows "Windows protected your PC" ካሳየ፦ **More info** ን፣ ከዚያም **Run anyway** ን ጠቅ ያድርጉ።
 2. **ጫን** ን ይምረጡ። መስኮት ይከፈታል እና Fontesን ያዘጋጃል።
 3. ማንነትን የማይገልጹ የአጠቃቀም ቆጠራዎችን ለመላክ ሲጠየቁ፣ ለ"አይ" Enter ን ይጫኑ።
 4. ቁልፎችን አሁን ለመጨመር ይጠይቃል። ለመዝለል Enter ን ይጫኑ፤ [የቁልፎች ደረጃ](#የቁልፎች-ደረጃ) ን ይመልከቱ።

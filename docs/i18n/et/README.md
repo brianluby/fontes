@@ -15,6 +15,12 @@
 
 Fontes on tasuta, avatud lähtekoodiga MCP-server. Selle abil saab teie tehisintellekti rakendus **otsida kohtulahendeid ja õigusakte reaalajas valitsuste ja kohtute veebisaitidelt** 125 jurisdiktsioonis ja rahvusvahelistes kohtutes. Iga tulemus sisaldab linki originaalile. Samuti saab see näidata seadust sellisena, nagu see kehtis varasemal kuupäeval, ja lugeda õigusakte veel 91 riigist Lexifina registrist (see ei ole ametlik avaldaja). See on tavaline Model Context Protocoli (MCP) server, nii et see töötab igas rakenduses, mis suudab käivitada kohalikku MCP-serverit: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ja teised.
 
+**Paigaldamine:**
+
+- **Claude Desktop (Mac või Windows):** [laadige Fontes.mcpb alla](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), tehke sellel topeltklõps ja klõpsake seejärel **Install**.
+- **Mac või Windows, kõik teie tehisintellekti rakendused korraga:** [Maci paigaldaja](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) või [Windowsi paigaldaja](https://github.com/ykarapazar/fontes/releases/latest). Windows näitab paigaldajale hoiatust; ülal olev `.mcpb`-fail väldib seda ([üksikasjad](#kiirjuhend)).
+- **Arendajatele:** `claude mcp add fontes -- uvx fontes-mcp`, või vt [Kiirjuhend](#kiirjuhend).
+
 - **Juristidele ja teadlastele:** küsige tavakeeles. Teie tehisintellekti rakendus otsib ametlikust allikast ja tsiteerib leitut koos lingiga allikale.
 - **Arendajatele:** üks MCP-server üheksa kindla uurimistööriistaga (lisaks `report_bug`); jurisdiktsioon on parameeter, nii et uued riigid ei lisa tööriistu. Python, Apache 2.0.
 - **Kontrollitud ametliku tekstiga:** Hollandi ja Ühendkuningriigi õigusaktide ning USA Code'i paragrahvide tänase teksti puhul toob `get_law_on_date` ka ametliku lehe ja ütleb, kas Lexifina register sellega klapib, tsiteerides erinevaid lõike. Teisi riike ei võrrelda.
@@ -73,7 +79,11 @@ Allikate seisund (kontrollitakse iga päev): [ykarapazar.github.io/fontes/status
 
 ## Kiirjuhend
 
-1. **Lisage Fontes oma rakendusse.**
+1. **Lisage Fontes oma rakendusse.** Kõik allpool olevad rakendused, välja arvatud Claude Desktop, vajavad
+   [uv](https://docs.astral.sh/uv/getting-started/installation/)-tööriista (`uvx` tuleb selle kaasas). Kontrollige
+   käsuga `uv --version`. Kui see ebaõnnestub, paigaldage uv: macOS-is või Linuxis
+   `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windowsis (PowerShell)
+   `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** laadige Fontese `.mcpb`-fail alla
      [viimasest väljalaskest](https://github.com/ykarapazar/fontes/releases/latest), tehke sellel topeltklõps
      ja klõpsake seejärel **Install**.
@@ -81,10 +91,6 @@ Allikate seisund (kontrollitakse iga päev): [ykarapazar.github.io/fontes/status
    - **Claude Code:** `claude mcp add fontes -- uvx fontes-mcp`
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline ja muud rakendused:** kleepige oma rakenduse
      koodilõik failist [INSTALL.md](INSTALL.md#muud-rakendused).
-
-   `uvx` tuleb koos tööriistaga [uv](https://docs.astral.sh/uv/getting-started/installation/). uv
-   paigaldamiseks macOS-is või Linuxis: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Windowsis
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Taaskäivitage rakendus.** Sulgege see täielikult ja avage uuesti.
 3. **Küsige:** *„Millistes jurisdiktsioonides saab Fontes otsida?“* See peaks loetlema riigid.
 
@@ -93,6 +99,9 @@ VS Code, Windsurf, Gemini CLI, Zed, LM Studio ja Cline, igaühes neist, mis teie
 seejärel teie võtmete lisamist. Laadige paigaldaja oma arvutile alla [viimasest väljalaskest](https://github.com/ykarapazar/fontes/releases/latest) ja sulgege
 need rakendused enne selle käivitamist. Üksikasjad:
 [INSTALL.md](INSTALL.md#ühe-klõpsuga-paigaldaja-mac-ja-windows).
+
+**Windows:** paigaldajat pole veel koodiga allkirjastatud, seetõttu näitab Windows enne selle käivitamist teadet „Windows protected your PC“. Klõpsake **More info** ja seejärel **Run anyway** ([miks](../../CODE_SIGNING.md)). Kui kasutate ainult Claude Desktopi, väldib `.mcpb`-fail seda ekraani.
+
 Mõni allikas vajab tasuta võtit: vt [KEYS.md](KEYS.md).
 
 <!-- map:start -->

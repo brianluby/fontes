@@ -15,6 +15,12 @@
 
 Fontes ni seriveri MCP y'ubuntu ifite kode ifunguye. Ituma porogaramu yawe ya AI **ishakisha ibyemezo by'inkiko n'amategeko ako kanya ku mbuga za Leta n'iz'inkiko** mu mafasi y'ubutabera 125 no mu nkiko mpuzamahanga. Buri gisubizo gifite ihuza rijya ku nyandiko y'umwimerere. Inashobora kwerekana itegeko uko ryari rimeze ku itariki yo mu gihe cyashize, kandi igasoma amategeko y'ibihugu 91 by'inyongera biva mu ibaruramakuru rya Lexifina (si utangaza wemewe). Ni seriveri isanzwe ya Model Context Protocol (MCP), bityo ikora muri porogaramu iyo ari yo yose ishobora gukoresha seriveri MCP iri kuri mudasobwa: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio n'izindi.
 
+**Kwishyiriraho:**
+
+- **Claude Desktop (Mac cyangwa Windows):** [kuramo Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), uyikandeho kabiri, hanyuma ukande **Install**.
+- **Mac cyangwa Windows, porogaramu zawe zose z'AI icyarimwe:** [porogaramu yo gushyiraho ya Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) cyangwa [iya Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows yerekana umuburo ku porogaramu yo gushyiraho; dosiye ya `.mcpb` iri hejuru irawirinda ([ibisobanuro](#gutangira-vuba)).
+- **Ku bakora porogaramu:** `claude mcp add fontes -- uvx fontes-mcp`, cyangwa reba [Gutangira vuba](#gutangira-vuba).
+
 - **Ku banyamategeko n'abashakashatsi:** baza mu rurimi rusanzwe. Porogaramu yawe ya AI ishakisha ku nkomoko ya Leta kandi igasubiramo ibyo ibonye, hamwe n'ihuza ry'inkomoko.
 - **Ku bakora porogaramu (developers):** seriveri MCP imwe ifite ibikoresho icyenda by'ubushakashatsi bidahinduka (wongeyeho `report_bug`); ifasi y'ubutabera ni parameter, bityo kongeraho ibihugu ntibyongera ibikoresho. Python, Apache 2.0.
 - **Bigenzurwa ku nyandiko y'umwimerere:** ku nyandiko y'uyu munsi y'amategeko y'Ubuholandi n'Ubwongereza, n'ingingo za US Code, `get_law_on_date` ijya no ku rubuga rwa Leta ikareba niba ibaruramakuru rya Lexifina rihuye na rwo, igasubiramo ibice byose bitandukanye. Ibindi bihugu ntibigereranywa.
@@ -75,7 +81,8 @@ Uko inkomoko zihagaze (bigenzurwa buri munsi): [ykarapazar.github.io/fontes/stat
 
 ## Gutangira vuba
 
-1. **Ongera Fontes muri porogaramu yawe.**
+1. **Ongera Fontes muri porogaramu yawe.** Porogaramu zose ziri hasi, usibye Claude Desktop, zikeneye [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` iza hamwe nayo). Reba ukoresheje `uv --version`. Niba bitagenze neza, shyiraho uv: kuri macOS cyangwa Linux `curl -LsSf https://astral.sh/uv/install.sh | sh`;
+   kuri Windows (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** kuramo dosiye `.mcpb` ya Fontes muri
      [verisiyo iheruka](https://github.com/ykarapazar/fontes/releases/latest), uyikandeho kabiri,
      hanyuma ukande **Install**.
@@ -84,9 +91,6 @@ Uko inkomoko zihagaze (bigenzurwa buri munsi): [ykarapazar.github.io/fontes/stat
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline n'izindi porogaramu:** omeka agace ka kode
      kagenewe porogaramu yawe kari muri [INSTALL.md](INSTALL.md#izindi-porogaramu).
 
-   `uvx` iza hamwe na [uv](https://docs.astral.sh/uv/getting-started/installation/). Gushyiraho uv kuri
-   macOS cyangwa Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Kuri Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Ongera utangize porogaramu.** Yifunge burundu hanyuma wongere uyifungure.
 3. **Baza:** *"Ni ayahe mafasi y'ubutabera Fontes ishobora gushakishamo?"* Igomba gutanga urutonde
    rw'ibihugu.
@@ -96,6 +100,8 @@ Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio na Cline, mur
 mudasobwa yawe, hanyuma ikagusaba niba yakongeraho imfunguzo zawe. Kuramo porogaramu yo gushyiraho
 ya mudasobwa yawe muri [verisiyo iheruka gusohoka](https://github.com/ykarapazar/fontes/releases/latest) kandi
 ufunge izo porogaramu mbere yo kuyikoresha.Ibisobanuro: [INSTALL.md](INSTALL.md#porogaramu-yo-gushyiraho-ukanze-rimwe-mac-na-windows).
+**Windows:** porogaramu yo gushyiraho ntiragira umukono wa code, bityo Windows yerekana "Windows protected your PC" mbere yo kuyikoresha. Kanda **More info**, hanyuma **Run anyway** ([impamvu](../../CODE_SIGNING.md)). Niba ukoresha Claude Desktop gusa, dosiye ya `.mcpb` irinda iyi ecran.
+
 Inkomoko zimwe zikenera urufunguzo rw'ubuntu: reba [KEYS.md](KEYS.md).
 
 <!-- map:start -->

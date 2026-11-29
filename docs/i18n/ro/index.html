@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Jurisprudență și legislație pentru aplicația dumneavoastră de IA, citite în timp real de pe site-urile instanțelor și ale autorităților publice.</p>
 <p class="note"><b>Beta</b> · gratuit · open source · <a href="../../status/?lang=ro">surse verificate zilnic</a></p>
 <p>Fontes este un server MCP gratuit, cu sursă deschisă. Funcționează în orice aplicație care poate rula un server Model Context Protocol local: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio și altele. Puneți o întrebare juridică în limbaj obișnuit: aplicația dumneavoastră de IA caută hotărâri judecătorești și legislație în timp real pe site-urile autorităților publice și ale instanțelor, în 125 de jurisdicții și la instanțe internaționale, și oferă pentru fiecare rezultat un link către original. Poate, de asemenea, să arate o lege așa cum era la o dată din trecut și să citească legislația din alte 91 de țări, din registrul Lexifina (nu este editorul oficial). Este creat pentru juriști și cercetători în drept, precum și pentru oricine dorește să citească dreptul la sursă.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Descărcați Fontes.mcpb pentru Claude Desktop</a></p>
+<p class="mute">Deschideți fișierul și faceți clic pe Install, pe Mac sau Windows. Pentru a configura toate aplicațiile AI deodată, folosiți <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">programul de instalare pentru Mac</a> sau <a href="https://github.com/ykarapazar/fontes/releases/latest">programul de instalare pentru Windows</a> (Windows afișează un avertisment pentru programul de instalare; fișierul `.mcpb` îl evită). Dezvoltatori: vedeți <a href="#install">Instalare</a>.</p>
 <nav aria-label="Linkuri principale"><ul>
 <li><a href="../../status/?lang=ro">Starea surselor</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ro/README.md#acoperire">Tabelul de acoperire</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes este un instrument de sprijin pentru cercetare, nu consultanță juridică, iar folosirea lui nu creează o relație avocat–client. Este furnizat „ca atare”, fără garanție (vedeți <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">licența Apache 2.0</a>). Unele surse sunt versiuni declarate expres neoficiale și fiecare are propriile condiții de utilizare; Fontes precizează acest lucru în răspunsurile sale. Citiți hotărârea sau dispoziția integrală înainte de a vă baza pe ea. Fontes este independent și nu este afiliat niciunei instanțe, niciunui guvern și niciunui editor.</p>
 
-<h2>Instalare</h2>
+<h2 id="install">Instalare</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> descărcați fișierul <code>.mcpb</code> al Fontes din <a href="https://github.com/ykarapazar/fontes/releases/latest">cea mai recentă versiune</a>, faceți dublu clic pe el, apoi faceți clic pe <strong>Install</strong>.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> vine împreună cu <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Pe macOS sau Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Pe Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">Această intrare funcționează în Cursor, Windsurf, Gemini CLI, LM Studio și Cline. Configurațiile mai vechi de VS Code (<code>.vscode/mcp.json</code>) folosesc <code>servers</code> în loc de <code>mcpServers</code>, iar Zed folosește <code>context_servers</code>; ghidul de mai sus le acoperă pe fiecare.</p>
+<p><code>uvx</code> vine împreună cu <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Verificați cu <code>uv --version</code>; dacă nu reușește, instalați uv. Pe macOS sau Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Pe Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Apoi reporniți aplicația și întrebați: <em>„În ce jurisdicții poate căuta Fontes?”</em></p>
 <p class="mute">Pe Mac sau PC Windows, un program de instalare cu un clic configurează Fontes în Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio și Cline, în fiecare dintre ele care se află pe computerul dumneavoastră, apoi se oferă să vă adauge cheile. Descărcați programul de instalare pentru computerul dumneavoastră din <a href="https://github.com/ykarapazar/fontes/releases/latest">cea mai recentă versiune</a> și închideți aceste aplicații înainte de a-l rula. Detalii în <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ro/INSTALL.md#program-de-instalare-cu-un-clic-mac-și-windows">ghidul de instalare</a>. Unele surse necesită o cheie gratuită: vedeți <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ro/KEYS.md">KEYS.md</a>.</p>
 

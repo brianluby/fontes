@@ -159,9 +159,9 @@ qoʻshing ([Claude Code](#claude-code) ga qarang).
 
 **Windows**
 
+Windows bu oʻrnatuvchi uchun ogohlantirish koʻrsatadi, chunki u hali kod bilan imzolanmagan. Uni ikki marta bosganingizda Windows “Windows protected your PC” deb yozadi: **More info** ni, soʻng **Run anyway** ni bosing. Agar faqat Claude Desktop ishlatsangiz, [`.mcpb` fayli](#claude-desktop) bu ekrandan saqlaydi.
+
 1. Windows oʻrnatuvchisini (`Fontes-Setup-….exe`) [soʻnggi relizdan](https://github.com/ykarapazar/fontes/releases/latest) yuklab oling va uni ikki marta bosing.
-   - Agar Windows “Windows protected your PC” deb koʻrsatsa: **More info** ni, soʻng
-     **Run anyway** ni bosing.
 2. **Oʻrnatish** ni bosing. Oyna ochiladi va Fontes’ni sozlaydi.
 3. Anonim foydalanish hisoblarini yuborish-yubormaslikni soʻraganda, “yoʻq” deb javob berish
    uchun Enter tugmasini bosing.

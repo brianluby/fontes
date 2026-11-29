@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Kohtulahendid ja õigusaktid teie tehisintellekti rakendusele, loetud reaalajas kohtute ja valitsuste veebisaitidelt.</p>
 <p class="note"><b>Beta</b> · tasuta · avatud lähtekood · <a href="../../status/?lang=et">allikaid kontrollitakse iga päev</a></p>
 <p>Fontes on tasuta avatud lähtekoodiga MCP-server. See töötab igas rakenduses, mis suudab käivitada kohalikku Model Context Protocoli serverit: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ja teised. Esitage õigusküsimus tavakeeles: teie tehisintellekti rakendus otsib kohtulahendeid ja õigusakte reaalajas valitsuste ja kohtute veebisaitidelt 125 jurisdiktsioonis ja rahvusvahelistes kohtutes ning lingib iga tulemuse originaalile. Samuti saab see näidata seadust sellisena, nagu see kehtis varasemal kuupäeval, ja lugeda õigusakte veel 91 riigist Lexifina registrist (see ei ole ametlik avaldaja). See on loodud juristidele ja õigusteadlastele ning kõigile, kes soovivad lugeda õigust selle allikast.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Laadige Fontes.mcpb alla Claude Desktopi jaoks</a></p>
+<p class="mute">Avage fail ja klõpsake Macis või Windowsis nuppu Install. Kui soovite kõik oma tehisintellekti rakendused korraga seadistada, kasutage <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Maci paigaldajat</a> või <a href="https://github.com/ykarapazar/fontes/releases/latest">Windowsi paigaldajat</a> (Windows näitab paigaldajale hoiatust; <code>.mcpb</code>-fail väldib seda). Arendajad: vt <a href="#install">Paigaldamine</a>.</p>
 <nav aria-label="Peamised lingid"><ul>
 <li><a href="../../status/?lang=et">Allikate seisund</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/et/README.md#katvus">Katvuse tabel</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes on uurimistöö abivahend, mitte õigusnõu, ja selle kasutamine ei loo advokaadi ja kliendi suhet. See antakse nagu on, ilma garantiita (vt <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Apache 2.0 litsentsi</a>). Mõned allikad on sõnaselgelt mitteametlikud versioonid ja igaühel on oma kasutustingimused; Fontes ütleb seda oma vastustes. Lugege kogu lahendit või sätet, enne kui sellele tuginete. Fontes on sõltumatu ega ole seotud ühegi kohtu, valitsuse ega avaldajaga.</p>
 
-<h2>Paigaldamine</h2>
+<h2 id="install">Paigaldamine</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> laadige Fontese <code>.mcpb</code>-fail alla <a href="https://github.com/ykarapazar/fontes/releases/latest">viimasest väljalaskest</a>, tehke sellel topeltklõps ja klõpsake seejärel <strong>Install</strong>.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> tuleb koos tööriistaga <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. macOS-is või Linuxis: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windowsis (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">See kirje töötab rakendustes Cursor, Windsurf, Gemini CLI, LM Studio ja Cline. Vanemad VS Code seadistused (<code>.vscode/mcp.json</code>) kasutavad <code>mcpServers</code> asemel <code>servers</code>, ja Zed kasutab <code>context_servers</code>; ülal olevas paigaldusjuhendis on kumbagi kohta info.</p>
+<p><code>uvx</code> tuleb koos tööriistaga <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Kontrollige käsuga <code>uv --version</code>; kui see ebaõnnestub, paigaldage uv. macOS-is või Linuxis: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windowsis (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Seejärel taaskäivitage rakendus ja küsige: <em>„Millistes jurisdiktsioonides saab Fontes otsida?“</em></p>
 <p class="mute">Macis või Windowsi arvutis seadistab ühe klõpsuga paigaldaja Fontese rakendustes Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ja Cline, igaühes neist, mis teie arvutis on, ja pakub seejärel teie võtmete lisamist. Laadige paigaldaja oma arvutile alla <a href="https://github.com/ykarapazar/fontes/releases/latest">viimasest väljalaskest</a> ja sulgege need rakendused enne selle käivitamist. Üksikasjad <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/et/INSTALL.md#ühe-klõpsuga-paigaldaja-mac-ja-windows">paigaldusjuhendis</a>. Mõni allikas vajab tasuta võtit: vt <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/et/KEYS.md">KEYS.md</a>.</p>
 

@@ -155,10 +155,10 @@ plaats daarvan aan toe met `claude mcp add` (zie [Claude Code](#claude-code)).
 
 **Windows**
 
+Windows toont een waarschuwing voor dit installatieprogramma, omdat het nog niet met een codehandtekening is ondertekend. Wanneer u erop dubbelklikt, zegt Windows "Windows heeft uw pc beschermd": klik op **Meer informatie** en daarna op **Toch uitvoeren**. Als u alleen Claude Desktop gebruikt, vermijdt het [`.mcpb`-bestand](#claude-desktop) dit scherm.
+
 1. Download het Windows-installatieprogramma (`Fontes-Setup-….exe`) uit de
    [nieuwste release](https://github.com/ykarapazar/fontes/releases/latest) en dubbelklik erop.
-   - Als Windows "Windows heeft uw pc beschermd" toont: klik op **Meer informatie** en daarna op
-     **Toch uitvoeren**.
 2. Klik op **Installeren**. Er opent een venster dat Fontes instelt.
 3. Wanneer gevraagd wordt of u anonieme gebruiksaantallen wilt verzenden, druk op Enter voor nee.
 4. Het vraagt of u nu sleutels wilt toevoegen. Druk op Enter om over te slaan; zie

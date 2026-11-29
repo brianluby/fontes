@@ -22,6 +22,12 @@ serveris, todėl jis veikia bet kurioje programoje, galinčioje paleisti vietin�
 Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio ir kitose.
 
+**Diegimas:**
+
+- **Claude Desktop (Mac arba Windows):** [atsisiųskite Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), dukart spustelėkite, tada spustelėkite **Install**.
+- **Mac arba Windows, visos DI programos vienu kartu:** [Mac diegimo programa](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) arba [Windows diegimo programa](https://github.com/ykarapazar/fontes/releases/latest). Windows rodo įspėjimą dėl diegimo programos; aukščiau esantis `.mcpb` failas to išvengia ([išsamiau](#greita-pradžia)).
+- **Kūrėjams:** `claude mcp add fontes -- uvx fontes-mcp`, arba žr. [Greitą pradžią](#greita-pradžia).
+
 - **Teisininkams ir tyrėjams:** klauskite paprasta kalba. DI programa ieško oficialiame
   šaltinyje ir cituoja tai, ką randa, pateikdama šaltinio nuorodą.
 - **Kūrėjams:** vienas MCP serveris su devyniais fiksuotais tyrimų įrankiais (ir `report_bug`);
@@ -85,7 +91,7 @@ Kalbos: **lietuvių** · [English](../../../README.md) · [简体中文](../zh-H
 
 ## Greita pradžia
 
-1. **Pridėkite Fontes prie savo programos.**
+1. **Pridėkite Fontes prie savo programos.** Visoms toliau nurodytoms programoms, išskyrus Claude Desktop, reikia [uv](https://docs.astral.sh/uv/getting-started/installation/) (su juo ateina `uvx`). Patikrinkite su `uv --version`. Jei tai nepavyksta, įdiekite uv: macOS arba Linux sistemoje `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** atsisiųskite Fontes `.mcpb` failą iš
      [naujausios versijos](https://github.com/ykarapazar/fontes/releases/latest), dukart jį
      spustelėkite, tada spustelėkite **Install**.
@@ -94,9 +100,6 @@ Kalbos: **lietuvių** · [English](../../../README.md) · [简体中文](../zh-H
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline ir kitos programos:** įklijuokite savo
      programai skirtą fragmentą iš [INSTALL.md](INSTALL.md#kitos-programos).
 
-   `uvx` pateikiamas kartu su [uv](https://docs.astral.sh/uv/getting-started/installation/).
-   Norėdami įdiegti uv macOS arba Linux sistemoje: `curl -LsSf https://astral.sh/uv/install.sh | sh`.
-   Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Paleiskite programą iš naujo.** Visiškai ją uždarykite ir vėl atidarykite.
 3. **Paklauskite:** *„Kuriose jurisdikcijose gali ieškoti Fontes?“* Turėtumėte gauti šalių
    sąrašą.
@@ -108,6 +111,9 @@ Atsisiųskite diegimo programą savo kompiuteriui iš
 [naujausios laidos](https://github.com/ykarapazar/fontes/releases/latest) ir, prieš ją paleisdami, uždarykite tas
 programas. Išsamiau:
 [INSTALL.md](INSTALL.md#diegimo-programa-vienu-spustelėjimu-mac-ir-windows).
+
+**Windows:** instaliavimo programa dar nepasirašyta kodo parašu, todėl prieš ją paleidžiant Windows rodo „Windows protected your PC“. Spustelėkite **More info**, tada **Run anyway** ([kodėl](../../CODE_SIGNING.md)). Jei naudojate tik Claude Desktop, `.mcpb` failas to ekrano išvengia.
+
 Kai kuriems šaltiniams reikia nemokamo rakto: žr. [KEYS.md](KEYS.md).
 
 <!-- map:start -->

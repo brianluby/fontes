@@ -154,9 +154,9 @@ yaptığı değişikliği geri alabilir. Claude Code'u kapatamıyorsanız, Fonte
 
 **Windows**
 
+Windows, bu kurulum programı için bir uyarı gösterir, çünkü henüz kod imzasıyla imzalanmadı. Üzerine çift tıkladığınızda Windows "Windows protected your PC" uyarısını gösterir: **More info**'ya, ardından **Run anyway**'e tıklayın. Yalnızca Claude Desktop kullanıyorsanız, [`.mcpb` dosyası](#claude-desktop) bu ekranı atlar.
+
 1. Windows kurulum programını (`Fontes-Setup-….exe`) [son sürümden](https://github.com/ykarapazar/fontes/releases/latest) indirin ve çift tıklayın.
-   - Windows "Windows protected your PC" uyarısını gösterirse: **More info**'ya, ardından
-     **Run anyway**'e tıklayın.
 2. **Kur**'a tıklayın. Bir pencere açılır ve Fontes'i kurar.
 3. Anonim kullanım sayılarının gönderilip gönderilmeyeceği sorulduğunda, hayır için Enter'a basın.
 4. Anahtarların şimdi eklenip eklenmeyeceğini sorar. Atlamak için Enter'a basın; bkz.

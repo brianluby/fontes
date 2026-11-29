@@ -150,8 +150,9 @@ Claude Code, ⵔⵏⵓ Fontes ⵖⵔⵙ ⵙ `claude mcp add` ⴳ ⵓⵎⴽⴰⵏ
 
 **Windows**
 
+Windows ⵉⵙⵖⵍ ⵙ ⵓⴳⴳⴰⵔ ⵏ ⵓⵎⵙⵔⵙ ⴰ ⵉⵙⵙⴽⴰⵏⵏ ⵓⵔ ⵉⵜⵜⵓⵙⵏⴼⵍ ⴽⵓⴷ ⴰⵙⵙⵓⵏⴰⵏ. ⴳ ⵓⵙⴽⵍⵉⴽⵉ, Windows ⵉⵙⵖⵍ ⵙ "Windows protected your PC": ⴽⵍⵉⴽⵉ ⴼ **More info**, ⵙⴳ ⵎⴰⵏ ⴼ **Run anyway**. ⵎⴽ ⵜⵙⵙⵎⵔⵙⴷ Claude Desktop ⴰⴽⴽⵉ, [ⴰⴼⴰⵢⵍⵓ `.mcpb`](#claude-desktop) ⵉⵙⵙⵓⴼⵖ ⵢⴰⴹⵏ ⵏ ⵓⴳⴳⴰⵔ ⴰⴷ.
+
 1. ⴰⴳⵎ ⴰⵎⵙⵔⵙ ⵏ Windows (`Fontes-Setup-….exe`) ⵙⴳ [ⴰⵙⵙⵓⴼⵖ ⴰⵏⴳⴳⴰⵔⵓ](https://github.com/ykarapazar/fontes/releases/latest), ⵜⴽⵍⵉⴽⵉⴷ ⴼⵍⵍⴰⵙ ⵙⵉⵏ ⵏ ⵜⵉⴽⴽⴰⵍ.
-   - ⵎⴽ ⵢⵓⵙⵎⴰⵍ Windows "Windows protected your PC": ⴽⵍⵉⴽⵉ ⴼ **More info**, ⵙⴳ ⵎⴰⵏ ⴼ **Run anyway**.
 2. ⴽⵍⵉⴽⵉ ⴼ **ⵙⵔⵙ**. ⴰⵙⵔⵙ ⵉⵜⵜⴰⵡⵉ ⵎⴰ ⵢⵇⵔⴱⵏ ⵉ ⵢⴰⵜ ⵜⵓⵙⴷⵉⴷⵜ, ⵉⵙⵔⵙ Fontes.
 3. ⵎⴽ ⴽ ⵉⵙⵇⵙⴰ ⵎⴰ ⵜⵔⵉⴷ ⴰⴷ ⵜⴰⵣⵏⴷ ⵉⵎⵉⴹⴰⵏ ⵏ ⵓⵙⵙⵎⵔⵙ ⵓⵔ ⵉⵙⵙⴽⴰⵏⵏ ⵉⵙⵎ, ⴷⴼⵄ Enter ⵉ ⵓⵀⵓ.
 4. ⴰⴷ ⴽ ⵉⵙⵇⵙⴰ ⵎⴰ ⵜⵔⵉⴷ ⴰⴷ ⵜⵔⵏⵓⴷ ⵜⵉⵙⴰⵔⵓⵜⵉⵏ ⴷⵖⵉ. ⴷⴼⵄ Enter ⵃⵎⴰ ⴰⴷ ⵜⵣⵔⵉⴷ; ⵥⵕ [ⴰⴼⵓⵍ ⵏ ⵜⵙⴰⵔⵓⵜⵉⵏ](#ⴰⴼⵓⵍ-ⵏ-ⵜⵙⴰⵔⵓⵜⵉⵏ).

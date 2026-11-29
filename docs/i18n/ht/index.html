@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Jirisprudans ak lejislasyon pou aplikasyon IA ou a, li an dirèk sou sit entènèt tribinal ak gouvènman yo.</p>
 <p class="note"><b>Beta</b> · gratis · sous louvri · <a href="../../status/?lang=ht">sous yo verifye chak jou</a></p>
 <p>Fontes se yon sèvè MCP gratis ak sous louvri. Li mache nan nenpòt aplikasyon ki ka fè yon sèvè Model Context Protocol lokal mache: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ak lòt ankò. Poze yon kesyon jiridik nan langaj tou senp: aplikasyon IA ou a chèche desizyon tribinal ak lejislasyon an dirèk sou sit entènèt gouvènman ak tribinal yo, nan 125 jiridiksyon ak tribinal entènasyonal, epi li bay chak rezilta ak yon lyen ki mennen nan orijinal la. Li ka montre tou yon lwa jan li te ye nan yon dat ki pase, epi li ka li lejislasyon nan 91 lòt peyi ankò, soti nan dosye Lexifina a (se pa piblikatè ofisyèl la). Li fèt pou avoka ak chèchè an dwa, ak pou nenpòt moun ki vle li lalwa nan sous li.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Telechaje Fontes.mcpb pou Claude Desktop</a></p>
+<p class="mute">Louvri fichye a epi klike sou Install, sou Mac oswa Windows. Pou konfigure tout aplikasyon IA ou yo an menm tan, sèvi ak <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">enstalatè Mac</a> oswa <a href="https://github.com/ykarapazar/fontes/releases/latest">enstalatè Windows</a> (Windows montre yon avètisman pou enstalatè a; fichye <code>.mcpb</code> evite li). Devlopè: gade <a href="#install">Enstalasyon</a>.</p>
 <nav aria-label="Lyen prensipal yo"><ul>
 <li><a href="../../status/?lang=ht">Eta sous yo</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ht/README.md#kouvèti">Tablo kouvèti</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes se yon èd pou rechèch, se pa konsèy jiridik, e lè w sèvi avè l sa pa kreye yon relasyon avoka–kliyan. Li bay "jan li ye a", san garanti (gade <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">lisans Apache 2.0 la</a>). Kèk sous se vèsyon ki deklare klèman yo pa ofisyèl, e chak sous gen pwòp kondisyon itilizasyon li; Fontes di sa nan repons li yo. Li tout desizyon an oswa tout dispozisyon an anvan ou konte sou li. Fontes endepandan e li pa afilye ak okenn tribinal, gouvènman oswa piblikatè.</p>
 
-<h2>Enstalasyon</h2>
+<h2 id="install">Enstalasyon</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> telechaje fichye <code>.mcpb</code> Fontes la nan <a href="https://github.com/ykarapazar/fontes/releases/latest">dènye vèsyon an</a>, klike de fwa sou li, epi klike sou <strong>Install</strong>.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> vini ak <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Sou macOS oswa Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Sou Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">Entre sa a mache nan Cursor, Windsurf, Gemini CLI, LM Studio ak Cline. Ansyen konfigirasyon VS Code (<code>.vscode/mcp.json</code>) itilize <code>servers</code> olye <code>mcpServers</code>, epi Zed itilize <code>context_servers</code>; gid ki anwo a dekri chak sa yo.</p>
+<p><code>uvx</code> vini ak <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Tcheke ak <code>uv --version</code>; si sa echwe, enstale li. Sou macOS oswa Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Sou Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Apre sa, relanse aplikasyon an epi mande: <em>"Nan ki jiridiksyon Fontes ka fè rechèch?"</em></p>
 <p class="mute">Sou Mac oswa PC Windows, yon enstalatè an yon sèl klik mete Fontes nan Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ak Cline, nan chak ladan yo ki sou òdinatè ou, epi apre sa li ofri w pou ajoute kle ou yo. Telechaje enstalatè pou òdinatè ou nan <a href="https://github.com/ykarapazar/fontes/releases/latest">dènye vèsyon an</a> epi fèmen aplikasyon sa yo anvan ou lanse l. Detay nan <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ht/INSTALL.md#enstalatè-an-yon-sèl-klik-mac-ak-windows">gid enstalasyon an</a>. Kèk sous bezwen yon kle gratis: gade <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ht/KEYS.md">KEYS.md</a>.</p>
 

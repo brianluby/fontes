@@ -157,9 +157,9 @@ Claude Code-ի համար. աշխատելու ընթացքում այն վերա
 
 **Windows**
 
+Windows-ը այս տեղադրիչի համար զգուշացում է ցույց տալիս, քանի որ այն դեռ կոդով ստորագրված չէ։ Երբ կրկնակի սեղմում եք դրա վրա, Windows-ը ցույց է տալիս «Windows protected your PC»․ սեղմեք **More info**, ապա **Run anyway**։ Եթե օգտագործում եք միայն Claude Desktop, [`.mcpb` ֆայլը](#claude-desktop) այս էկրանից խուսափում է։
+
 1. Ներբեռնեք Windows-ի տեղադրիչը (`Fontes-Setup-….exe`) [վերջին թողարկումից](https://github.com/ykarapazar/fontes/releases/latest) և կրկնակի սեղմեք դրա վրա։
-   - Եթե Windows-ը ցույց տա «Windows protected your PC»՝ սեղմեք **More info**, ապա
-     **Run anyway**։
 2. Սեղմեք **Տեղադրել**։ Բացվում է պատուհան, որը տեղադրում է Fontes-ը։
 3. Երբ հարցնի՝ արդյոք ուղարկել օգտագործման անանուն հաշվարկներ, «ոչ» պատասխանելու համար սեղմեք
    Enter։

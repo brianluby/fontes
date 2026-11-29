@@ -155,9 +155,9 @@ réckgängeg maachen. Wann Dir Claude Code net zoumaache kënnt, setzt Fontes am
 
 **Windows**
 
+Windows weist eng Warnung fir dësen Installatiounsprogramm, well en nach net mat engem Code-Signatur ënnerschriwwen ass. Wann Dir en duebel klickt, weist Windows “Windows protected your PC”: klickt op **More info** an dann op **Run anyway**. Wann Dir nëmme Claude Desktop benotzt, vermeit d'[`.mcpb`-Datei](#claude-desktop) dës Fënster.
+
 1. Luet den Windows-Installatiounsprogramm (`Fontes-Setup-….exe`) vun der [neister Versioun](https://github.com/ykarapazar/fontes/releases/latest) erof a klickt duebel drop.
-   - Wann Windows "Windows protected your PC" weist: Klickt op **More info**, an dann op
-     **Run anyway**.
 2. Klickt op **Installéieren**. Et mécht sech e Fenster op, dat Fontes ageriicht.
 3. Wann et freet, ob Dir anonym Notzungszuele schécke wëllt, dréckt Enter fir nee.
 4. Et freet, ob Dir elo Schlësselen derbäisetze wëllt. Dréckt Enter fir ze iwwersprangen; kuckt

@@ -20,6 +20,12 @@ Fontes একটি বিনামূল্যের, ওপেন-সোর্
 অ্যাপ স্থানীয় MCP সার্ভার চালাতে পারে তার যেকোনোটিতে এটি কাজ করে: Claude Desktop, Claude Code, OpenAI Codex,
 Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio এবং আরও অনেক।
 
+**ইনস্টল করুন:**
+
+- **Claude Desktop (Mac বা Windows):** [Fontes.mcpb ডাউনলোড করুন](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), ফাইলটিতে ডাবল-ক্লিক করুন, তারপর **Install**-এ ক্লিক করুন।
+- **Mac বা Windows, আপনার সব AI অ্যাপ একসঙ্গে:** [Mac ইনস্টলার](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) বা [Windows ইনস্টলার](https://github.com/ykarapazar/fontes/releases/latest)। Windows ইনস্টলারের জন্য একটি সতর্কবার্তা দেখায়; উপরের `.mcpb` ফাইলটি এটি এড়িয়ে যায় ([বিস্তারিত](#দ্রুত-শুরু))।
+- **ডেভেলপার:** `claude mcp add fontes -- uvx fontes-mcp`, অথবা [দ্রুত শুরু](#দ্রুত-শুরু) দেখুন।
+
 - **আইনজীবী ও গবেষকদের জন্য:** সাধারণ ভাষায় জিজ্ঞাসা করুন। আপনার AI অ্যাপ দাপ্তরিক উৎসে অনুসন্ধান করে এবং যা
   পায় তা থেকে, উৎসের লিংকসহ, উদ্ধৃতি দেয়।
 - **ডেভেলপারদের জন্য:** নয়টি নির্দিষ্ট গবেষণা টুলসহ (সঙ্গে `report_bug`) একটি MCP সার্ভার; এখতিয়ার একটি
@@ -82,7 +88,7 @@ Fontes কোন কোন এখতিয়ারে অনুসন্ধা�
 
 ## দ্রুত শুরু
 
-1. **আপনার অ্যাপে Fontes যোগ করুন।**
+1. **আপনার অ্যাপে Fontes যোগ করুন।** Claude Desktop ছাড়া নিচের সব অ্যাপের জন্য [uv](https://docs.astral.sh/uv/getting-started/installation/) প্রয়োজন (`uvx` এর সঙ্গে আসে)। `uv --version` চালিয়ে যাচাই করুন। ব্যর্থ হলে uv ইনস্টল করুন: macOS বা Linux-এ `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows (PowerShell)-এ `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`।
    - **Claude Desktop:** [সর্বশেষ রিলিজ](https://github.com/ykarapazar/fontes/releases/latest) থেকে Fontes-এর
      `.mcpb` ফাইলটি ডাউনলোড করুন, এতে ডাবল-ক্লিক করুন, তারপর **Install**-এ ক্লিক করুন।
    - **Codex:** `codex mcp add fontes -- uvx fontes-mcp`
@@ -90,9 +96,6 @@ Fontes কোন কোন এখতিয়ারে অনুসন্ধা�
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline ও অন্যান্য অ্যাপ:** আপনার অ্যাপের স্নিপেটটি
      [INSTALL.md](INSTALL.md#অন্যান্য-অ্যাপ) থেকে পেস্ট করুন।
 
-   `uvx` আসে [uv](https://docs.astral.sh/uv/getting-started/installation/)-এর সঙ্গে। macOS বা Linux-এ uv
-   ইনস্টল করতে: `curl -LsSf https://astral.sh/uv/install.sh | sh`। Windows-এ
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`।
 2. **অ্যাপটি রিস্টার্ট করুন।** এটি পুরোপুরি বন্ধ করে আবার খুলুন।
 3. **জিজ্ঞাসা করুন:** *"Fontes কোন কোন এখতিয়ারে অনুসন্ধান করতে পারে?"* এটি দেশগুলোর তালিকা দেবে।
 
@@ -101,6 +104,9 @@ VS Code, Windsurf, Gemini CLI, Zed, LM Studio ও Cline-এর প্রতি�
 করার প্রস্তাব দেয়। [সর্বশেষ রিলিজ](https://github.com/ykarapazar/fontes/releases/latest) থেকে আপনার কম্পিউটারের ইনস্টলারটি ডাউনলোড করুন
 এবং এটি চালানোর আগে ওই অ্যাপগুলো বন্ধ করুন। বিস্তারিত:
 [INSTALL.md](INSTALL.md#এক-ক্লিকের-ইনস্টলার-mac-ও-windows)।
+
+**Windows:** ইনস্টলারটিতে এখনো কোড সাইন করা হয়নি, তাই চালানোর আগে Windows "Windows protected your PC" দেখায়। **More info**, তারপর **Run anyway**-এ ক্লিক করুন ([কেন](../../CODE_SIGNING.md))। শুধু Claude Desktop ব্যবহার করলে `.mcpb` ফাইল এই পর্দা এড়িয়ে যায়।
+
 কিছু উৎসের জন্য বিনামূল্যের একটি কী প্রয়োজন: দেখুন [KEYS.md](KEYS.md)।
 
 <!-- map:start -->

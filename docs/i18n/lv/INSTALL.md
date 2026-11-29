@@ -156,10 +156,10 @@ nevarat aizvērt Claude Code, labāk pievienojiet tai Fontes ar `claude mcp add`
 
 **Windows**
 
+Windows brīdina par šo instalētāju, jo tas vēl nav parakstīts ar koda parakstu. Kad divreiz noklikšķiniet uz tā, Windows parāda “Windows protected your PC”: noklikšķiniet uz **More info**, pēc tam uz **Run anyway**. Ja izmantojat tikai Claude Desktop, [`.mcpb` fails](#claude-desktop) šo ekrānu apiet.
+
 1. Lejupielādējiet Windows instalētāju (`Fontes-Setup-….exe`) no
    [jaunākās versijas](https://github.com/ykarapazar/fontes/releases/latest) un veiciet uz tā dubultklikšķi.
-   - Ja Windows parāda “Windows protected your PC”: noklikšķiniet uz **More info**, pēc tam uz
-     **Run anyway**.
 2. Noklikšķiniet uz **Instalēt**. Atveras logs, kas iestata Fontes.
 3. Kad tiek jautāts, vai sūtīt anonīmus lietojuma skaitļus, lai atbildētu “nē”, nospiediet
    Enter.

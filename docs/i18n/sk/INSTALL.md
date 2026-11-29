@@ -155,10 +155,10 @@ nemôžete ukončiť, pridajte doň Fontes radšej pomocou `claude mcp add` (poz
 
 **Windows**
 
+Windows pri tomto inštalátore zobrazí upozornenie, pretože zatiaľ nie je podpísaný kódom. Pri dvojkliku Windows zobrazí „Windows protected your PC“: kliknite na **More info** a potom na **Run anyway**. Ak používate iba Claude Desktop, [súbor `.mcpb`](#claude-desktop) túto obrazovku obíde.
+
 1. Stiahnite si inštalátor pre Windows (`Fontes-Setup-….exe`) z
    [najnovšieho vydania](https://github.com/ykarapazar/fontes/releases/latest) a dvakrát naň kliknite.
-   - Ak Windows zobrazí „Windows protected your PC“: kliknite na **More info** a potom na
-     **Run anyway**.
 2. Kliknite na **Inštalovať**. Otvorí sa okno a nastaví Fontes.
 3. Keď sa opýta, či odosielať anonymné počty použití, stlačením Enter odpoviete nie.
 4. Opýta sa, či pridať kľúče teraz. Stlačením Enter to preskočíte; pozri

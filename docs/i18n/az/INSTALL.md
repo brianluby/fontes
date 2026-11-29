@@ -157,8 +157,9 @@ ilə əlavə edin (bax [Claude Code](#claude-code)).
 
 **Windows**
 
+Windows bu quraşdırıcı üçün xəbərdarlıq göstərir, çünki o hələ kod imzası ilə imzalanmayıb. Üzərinə iki dəfə klikləyəndə Windows "Windows protected your PC" deyir: **More info**, sonra **Run anyway** düyməsinə klikləyin. Yalnız Claude Desktop istifadə edirsinizsə, [`.mcpb` faylı](#claude-desktop) bu ekrandan yan keçir.
+
 1. Windows quraşdırıcısını (`Fontes-Setup-….exe`) [son buraxılışdan](https://github.com/ykarapazar/fontes/releases/latest) yükləyin və ona iki dəfə klikləyin.
-   - Windows "Windows protected your PC" göstərsə: **More info**, sonra **Run anyway** klikləyin.
 2. **Quraşdır** klikləyin. Pəncərə açılır və Fontes-i quraşdırır.
 3. Anonim istifadə saylarının göndərilib-göndərilməməsi soruşulduqda "xeyr" üçün Enter basın.
 4. Açarların indi əlavə edilib-edilməməsini soruşur. Ötürmək üçün Enter basın; bax

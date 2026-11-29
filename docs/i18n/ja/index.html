@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">AI アプリのための判例と法令。裁判所や政府のウェブサイトからリアルタイムで読み取ります。</p>
 <p class="note"><b>Beta</b> · 無料 · オープンソース · <a href="../../status/?lang=ja">情報源を毎日確認</a></p>
 <p>Fontes は無料のオープンソース MCP サーバーです。ローカルの Model Context Protocol サーバーを実行できるアプリならどれでも動作します: Claude Desktop、Claude Code、Codex、Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、LM Studio など。普段の言葉で法律の質問をすると、AI アプリが 125 の法域と国際裁判所について、政府や裁判所のウェブサイトから裁判例と法令をリアルタイムで検索し、すべての結果に原文へのリンクを付けます。過去の日付時点での法律の姿を表示することもでき、91 の他国の法令を、Lexifina の記録（公式の発行元ではありません）から読み取ることもできます。弁護士や法律研究者のために、そして法律を原典で読みたいすべての人のために作られています。</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Fontes.mcpb をダウンロード（Claude Desktop 用）</a></p>
+<p class="mute">ファイルを開いて、Mac または Windows で Install をクリックします。すべての AI アプリをまとめてセットアップするには、<a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac 用インストーラー</a> または <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows 用インストーラー</a> を使ってください（Windows はインストーラーに警告を表示します。<code>.mcpb</code> ファイルはこれを回避します）。開発者の方は <a href="#install">インストール</a> をご覧ください。</p>
 <nav aria-label="主なリンク"><ul>
 <li><a href="../../status/?lang=ja">情報源の稼働状況</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ja/README.md#収録範囲">収録範囲の表</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes は調査の補助であり、法的助言ではありません。利用しても弁護士・依頼者関係は生じません。「現状のまま」、いかなる保証もなく提供されます（<a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Apache 2.0 ライセンス</a>を参照）。一部の情報源は明示的に非公式であり、情報源ごとに独自の利用条件があります。Fontes は回答の中でそのことを示します。裁判例や条文に依拠する前に、その全文を読んでください。Fontes は独立しており、いずれの裁判所、政府、発行元とも提携していません。</p>
 
-<h2>インストール</h2>
+<h2 id="install">インストール</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> <a href="https://github.com/ykarapazar/fontes/releases/latest">最新リリース</a>から Fontes の <code>.mcpb</code> ファイルをダウンロードしてダブルクリックし、<strong>Install</strong> をクリックします。</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> は <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> に含まれています。macOS または Linux では: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>。Windows（PowerShell）では: <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>。</p>
+<p class="mute">このエントリーは Cursor、Windsurf、Gemini CLI、LM Studio、Cline で動作します。古い VS Code の設定（<code>.vscode/mcp.json</code>）は <code>mcpServers</code> の代わりに <code>servers</code> を使い、Zed は <code>context_servers</code> を使います。上のガイドにそれぞれ記載があります。</p>
+<p><code>uvx</code> は <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> に含まれています。<code>uv --version</code> で確認してください。失敗する場合は uv をインストールします。macOS または Linux では: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>。Windows（PowerShell）では: <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>。</p>
 <p>その後アプリを再起動して、<em>「Fontes はどの法域を検索できますか？」</em>と質問してください。</p>
 <p class="mute">Mac または Windows PC では、ワンクリックインストーラーが Claude Desktop、Codex、Claude Code、Cursor、VS Code、Windsurf、Gemini CLI、Zed、LM Studio、Cline のうち、お使いのコンピューターにあるものすべてに Fontes を設定し、キーを追加するかどうかを尋ねます。お使いのコンピューター用のインストーラーを<a href="https://github.com/ykarapazar/fontes/releases/latest">最新リリース</a>からダウンロードし、実行する前にこれらのアプリを終了してください。詳細は<a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ja/INSTALL.md#ワンクリックインストーラーmac-および-windows">インストールガイド</a>をご覧ください。一部の情報源には無料のキーが必要です: <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ja/KEYS.md">KEYS.md</a> をご覧ください。</p>
 

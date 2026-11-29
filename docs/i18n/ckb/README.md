@@ -44,6 +44,12 @@ Fontes ڕاژەکارێکی MCPی خۆڕایی و سەرچاوەکراوەیە (
 بۆیە لە هەر بەرنامەیەکدا کار دەکات کە بتوانێت ڕاژەکارێکی MCPی ناوخۆیی کار پێ بکات: Claude Desktop، Claude Code،
 OpenAI Codex، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio و ئەوانی تر.
 
+**دامەزراندن:**
+
+- **Claude Desktop (Mac یان Windows):** [Fontes.mcpb دابگرن](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)، دوو جار کلیک لەسەر بکەن، پاشان کلیک لەسەر **Install** بکەن.
+- **Mac یان Windows، هەموو ئەپە AI کانت بە یەکجار:** [دامەزرێنەری Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) یان [دامەزرێنەری Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows ئاگاداری بۆ دامەزرێنەرەکە پیشان دەدات؛ فایلی `.mcpb` لە سەرەوە ئەم ئاگادارییە نیشان نادات ([وردەکاری](#دەستپێکی-خێرا)).
+- **گەشەپێدەران:** `claude mcp add fontes -- uvx fontes-mcp`، یان سەیری [دەستپێکی خێرا](#دەستپێکی-خێرا) بکەن.
+
 - **بۆ پارێزەران و توێژەران:** بە زمانێکی سادە بپرسن. بەرنامەی AIەکەتان لە سەرچاوە فەرمییەکەدا دەگەڕێت
   و لەوەی دەیدۆزێتەوە، لەگەڵ بەستەری سەرچاوەکە، وەردەگرێت (quote).
 - **بۆ گەشەپێدەران (developers):** یەک ڕاژەکاری MCP لەگەڵ نۆ ئامرازی توێژینەوەی جێگیر (لەگەڵ `report_bug`)؛
@@ -85,7 +91,7 @@ Fontes لە کام ناوچە دادوەرییەکاندا دەتوانێت بگ
 
 ## دەستپێکی خێرا
 
-1. **Fontes زیاد بکەن بۆ بەرنامەکەتان.**
+1. **Fontes زیاد بکەن بۆ بەرنامەکەتان.** هەموو ئەپەکانی خوارەوە جگە لە Claude Desktop پێویستیان بە [uv](https://docs.astral.sh/uv/getting-started/installation/) هەیە (`uvx` لەگەڵیدا دێت). بە `uv --version` پشکنین بکەن. ئەگەر شکستی هێنا، uv دابمەزرێنن: لەسەر macOS یان Linux، `curl -LsSf https://astral.sh/uv/install.sh | sh`؛ لەسەر Windows (PowerShell)، `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** فایلی `.mcpb`ی Fontes لە
      [دوایین وەشان](https://github.com/ykarapazar/fontes/releases/latest) دابگرن، دوو جار کلیکی لەسەر بکەن،
      پاشان کلیک لەسەر **Install** بکەن.
@@ -94,9 +100,6 @@ Fontes لە کام ناوچە دادوەرییەکاندا دەتوانێت بگ
    - **Cursor، VS Code، Gemini CLI، Zed، LM Studio، Cline و بەرنامەکانی تر:** پارچەکۆدی (snippet) بەرنامەکەتان
      لە [INSTALL.md](INSTALL.md#بەرنامەکانی-تر) بلکێنن.
 
-   `uvx` لەگەڵ [uv](https://docs.astral.sh/uv/getting-started/installation/) دێت. بۆ دامەزراندنی uv لە
-   macOS یان Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. لە Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **بەرنامەکە دووبارە دەست پێ بکەنەوە.** بە تەواوی دایبخەن و دووبارە بیکەنەوە.
 3. **بپرسن:** *«Fontes لە کام ناوچە دادوەرییەکاندا دەتوانێت بگەڕێت؟»* دەبێت لیستێکی وڵاتان بداتەوە.
 
@@ -105,6 +108,9 @@ VS Code، Windsurf، Gemini CLI، Zed، LM Studio و Cline ڕێکدەخات، ل
 پێشنیاری زیادکردنی کلیلەکانتان دەکات. دامەزرێنەرەکەی کۆمپیوتەرەکەتان لە [دوایین وەشان](https://github.com/ykarapazar/fontes/releases/latest) دابگرن و
 پێش کارپێکردنی ئەو بەرنامانە دابخەن. وردەکاری:
 [INSTALL.md](INSTALL.md#دامەزرێنەری-یەک-کلیک-mac-و-windows).
+
+**Windows:** دامەزرێنەرەکە هێشتا بە واژووی کۆد واژوو نەکراوە، بۆیە Windows پێش ئەوەی کاری پێ بکات "Windows protected your PC" پیشان دەدات. کلیک لەسەر **More info** بکەن، پاشان **Run anyway** ([بۆچی](../../CODE_SIGNING.md)). ئەگەر تەنها Claude Desktop بەکاردەهێنن، فایلی `.mcpb` ئەم پەڕەیە نیشان نادات.
+
 هەندێک سەرچاوە پێویستیان بە کلیلێکی (key) خۆڕایی هەیە: سەیری [KEYS.md](KEYS.md) بکەن.
 
 <!-- map:start -->

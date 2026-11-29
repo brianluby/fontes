@@ -145,8 +145,9 @@ VS Code（GitHub Copilot）、Windsurf、Gemini CLI、Zed、LM Studio 佮 Cline�
 
 **Windows**
 
+Windows 會對這个安裝程式顯示警告，因為伊猶無用程式碼簽章。揤兩下了後，Windows 會顯示「Windows 已保護您的電腦」：揤 **其他資訊**，閣揤 **仍要執行**。若是你只用 Claude Desktop，[`.mcpb` 檔案](#claude-desktop)會避開這个畫面。
+
 1. 對[最新版本](https://github.com/ykarapazar/fontes/releases/latest)下載 Windows 安裝程式（`Fontes-Setup-….exe`），揤兩下伊。
-   - 若是 Windows 顯示「Windows 已保護您的電腦」：揤 **其他資訊**，閣揤 **仍要執行**。
 2. 揤 **安裝**。會拍開一个視窗，設定好 Fontes。
 3. 問你欲傳送匿名的使用次數統計無的時，揤 Enter 就是無愛。
 4. 伊會問你這馬欲加金鑰無。揤 Enter 跳過；請看[金鑰步驟](#金鑰步驟)。

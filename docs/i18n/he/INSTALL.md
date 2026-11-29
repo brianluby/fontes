@@ -150,8 +150,9 @@ Codex, ‏Claude Code והיישומים האחרים מפעילים את Fontes
 
 **Windows**
 
+Windows מציג אזהרה לתוכנית ההתקנה הזו, כי היא עדיין לא חתומה בקוד. כשלוחצים עליה לחיצה כפולה, Windows אומר "Windows protected your PC": לחצו על **More info**, ואז על **Run anyway**. אם אתם משתמשים רק ב-Claude Desktop, [קובץ ה-`.mcpb`](#claude-desktop) נמנע מהמסך הזה.
+
 1. הורידו את תוכנית ההתקנה ל-Windows (`Fontes-Setup-….exe`) מ[הגרסה האחרונה](https://github.com/ykarapazar/fontes/releases/latest) ולחצו עליה לחיצה כפולה.
-   - אם Windows מציג "Windows protected your PC": לחצו על **More info**, ואז על **Run anyway**.
 2. לחצו **התקנה**. ייפתח חלון ויגדיר את Fontes.
 3. כשנשאלים אם לשלוח ספירות שימוש אנונימיות, הקישו Enter עבור "לא".
 4. הוא שואל אם להוסיף מפתחות עכשיו. הקישו Enter כדי לדלג; ראו [שלב המפתחות](#שלב-המפתחות).

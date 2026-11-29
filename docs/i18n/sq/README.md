@@ -20,6 +20,12 @@ zyrtar). Është një server standard Model Context Protocol (MCP), prandaj funk
 aplikacion që mund të nisë një server MCP lokal: Claude Desktop, Claude Code, OpenAI Codex,
 Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio dhe të tjerë.
 
+**Instalimi:**
+
+- **Claude Desktop (Mac ose Windows):** [shkarkoni Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), klikojeni dy herë dhe pastaj klikoni **Install**.
+- **Mac ose Windows, të gjitha aplikacionet tuaja të AI njëherësh:** [instaluesi për Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ose [instaluesi për Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows shfaq një paralajmërim për instaluesin; skedari `.mcpb` më lart e shmang atë ([detaje](#nisja-e-shpejtë)).
+- **Zhvilluesit:** `claude mcp add fontes -- uvx fontes-mcp`, ose shihni [Nisja e shpejtë](#nisja-e-shpejtë).
+
 - **Për juristët dhe studiuesit:** pyesni në gjuhë të thjeshtë. Aplikacioni juaj i AI-së kërkon
   në burimin zyrtar dhe citon nga ajo që gjen, me lidhjen e burimit.
 - **Për zhvilluesit:** një server MCP me nëntë mjete kërkimi fikse (plus `report_bug`);
@@ -83,7 +89,11 @@ Gjendja e burimeve (kontrollohet çdo ditë): [ykarapazar.github.io/fontes/statu
 
 ## Nisja e shpejtë
 
-1. **Shtoni Fontes në aplikacionin tuaj.**
+1. **Shtoni Fontes në aplikacionin tuaj.** Çdo aplikacion më poshtë, përveç Claude Desktop, kërkon
+   [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` vjen me të). Kontrolloni me
+   `uv --version`. Nëse kjo dështon, instaloni uv: në macOS ose Linux,
+   `curl -LsSf https://astral.sh/uv/install.sh | sh`; në Windows (PowerShell),
+   `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** shkarkoni skedarin `.mcpb` të Fontes nga
      [versioni më i fundit](https://github.com/ykarapazar/fontes/releases/latest), klikojeni dy
      herë, pastaj klikoni **Install**.
@@ -92,9 +102,6 @@ Gjendja e burimeve (kontrollohet çdo ditë): [ykarapazar.github.io/fontes/statu
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline dhe aplikacione të tjera:** ngjitni
      fragmentin për aplikacionin tuaj nga [INSTALL.md](INSTALL.md#aplikacione-të-tjera).
 
-   `uvx` vjen me [uv](https://docs.astral.sh/uv/getting-started/installation/). Për të instaluar
-   uv në macOS ose Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Në Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Rinisni aplikacionin.** Mbylleni plotësisht dhe hapeni sërish.
 3. **Pyesni:** *"Në cilat juridiksione mund të kërkojë Fontes?"* Duhet të listojë vendet.
 
@@ -104,6 +111,9 @@ kompjuterin tuaj, pastaj ofron të shtojë çelësat tuaj. Shkarkoni instaluesin
 [versioni më i fundit](https://github.com/ykarapazar/fontes/releases/latest) dhe mbyllini këto aplikacione para
 se ta ekzekutoni. Hollësi:
 [INSTALL.md](INSTALL.md#instaluesi-me-një-klik-mac-dhe-windows).
+
+**Windows:** instaluesi nuk është nënshkruar ende me kod, ndaj Windows shfaq paralajmërimin "Windows protected your PC" para se të nisë. Klikoni **More info**, pastaj **Run anyway** ([pse](../../CODE_SIGNING.md)). Nëse përdorni vetëm Claude Desktop, skedari `.mcpb` e shmang këtë ekran.
+
 Disa burime kërkojnë një çelës falas: shihni [KEYS.md](KEYS.md).
 
 <!-- map:start -->

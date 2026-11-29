@@ -15,6 +15,12 @@
 
 Fontes ir bezmaksas, atvērtā pirmkoda MCP serveris. Tas ļauj jūsu MI lietotnei **meklēt tiesu nolēmumus un tiesību aktus tiešsaistē tieši valsts iestāžu un tiesu tīmekļa vietnēs** 125 jurisdikcijās un starptautiskajās tiesās. Katrs rezultāts sniedz saiti uz oriģinālu. Tas var arī parādīt likumu tādu, kāds tas bija spēkā pagātnes datumā, un lasīt tiesību aktus no vēl 91 valsts – no Lexifina ieraksta (nevis oficiālā izdevēja). Tas ir standarta Model Context Protocol (MCP) serveris, tāpēc tas darbojas jebkurā lietotnē, kas var palaist lokālu MCP serveri: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio un citās.
 
+**Instalēšana:**
+
+- **Claude Desktop (Mac vai Windows):** [lejupielādējiet Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), veiciet dubultklikšķi, pēc tam noklikšķiniet uz **Install**.
+- **Mac vai Windows, visas jūsu MI lietotnes uzreiz:** [Mac instalētājs](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) vai [Windows instalētājs](https://github.com/ykarapazar/fontes/releases/latest). Windows parāda brīdinājumu par instalētāju; augstāk minētais `.mcpb` fails no tā izvairās ([sīkāk](#ātrais-sākums)).
+- **Izstrādātājiem:** `claude mcp add fontes -- uvx fontes-mcp`, vai skatiet [Ātro sākumu](#ātrais-sākums).
+
 - **Juristiem un pētniekiem:** jautājiet vienkāršā valodā. MI lietotne meklē oficiālajā avotā un
   citē atrasto, sniedzot saiti uz avotu.
 - **Izstrādātājiem:** viens MCP serveris ar deviņiem fiksētiem izpētes rīkiem (un `report_bug`);
@@ -77,7 +83,7 @@ Avotu statuss (pārbauda katru dienu): [ykarapazar.github.io/fontes/status/](htt
 
 ## Ātrais sākums
 
-1. **Pievienojiet Fontes savai lietotnei.**
+1. **Pievienojiet Fontes savai lietotnei.** Visām tālāk minētajām lietotnēm, izņemot Claude Desktop, nepieciešams [uv](https://docs.astral.sh/uv/getting-started/installation/) (kopā ar to ir `uvx`). Pārbaudiet ar `uv --version`. Ja tas nedarbojas, instalējiet uv: macOS vai Linux `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** lejupielādējiet Fontes `.mcpb` failu no
      [jaunākās versijas](https://github.com/ykarapazar/fontes/releases/latest), veiciet uz tā
      dubultklikšķi, pēc tam noklikšķiniet uz **Install**.
@@ -86,9 +92,6 @@ Avotu statuss (pārbauda katru dienu): [ykarapazar.github.io/fontes/status/](htt
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline un citas lietotnes:** ielīmējiet savai
      lietotnei paredzēto fragmentu no [INSTALL.md](INSTALL.md#citas-lietotnes).
 
-   `uvx` ir iekļauts [uv](https://docs.astral.sh/uv/getting-started/installation/). Lai
-   instalētu uv macOS vai Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Restartējiet lietotni.** Pilnībā aizveriet to un atveriet vēlreiz.
 3. **Pajautājiet:** *“Kurās jurisdikcijās Fontes var meklēt?”* Jums vajadzētu saņemt valstu
    sarakstu.
@@ -98,6 +101,9 @@ Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio un Cline – katrā, kas i
 piedāvā pievienot jūsu atslēgas. Lejupielādējiet instalētāju savam datoram no [jaunākās versijas](https://github.com/ykarapazar/fontes/releases/latest)
 un pirms tā palaišanas aizveriet šīs lietotnes. Sīkāk:
 [INSTALL.md](INSTALL.md#instalētājs-ar-vienu-klikšķi-mac-un-windows).
+
+**Windows:** instalētājs vēl nav parakstīts ar koda parakstu, tāpēc Windows pirms tā palaišanas parāda “Windows protected your PC”. Noklikšķiniet uz **More info**, pēc tam uz **Run anyway** ([kāpēc](../../CODE_SIGNING.md)). Ja izmantojat tikai Claude Desktop, `.mcpb` fails šo ekrānu apiet.
+
 Dažiem avotiem nepieciešama bezmaksas atslēga: skatiet [KEYS.md](KEYS.md).
 
 <!-- map:start -->

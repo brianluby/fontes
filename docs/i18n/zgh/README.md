@@ -15,6 +15,12 @@
 
 Fontes ⴷ ⴰⵎⵥⵍⴰ MCP ⴰⵍⴰⵡⴰⵏ ⴷ ⵓⵎⵍⵉⵍ (open source). ⵉⵜⵜⴰⵡⵉ ⴰⵙⵏⵙ ⵏⵏⴽ ⵏ AI **ⴰⴷ ⵉⵙⵓⴼⴽⵓⵍ ⵜⵉⴳⵜⵜⴰⵡⵉⵏ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⴷ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵜⵓⵔⴷⵉⵜ ⴳ ⵓⵙⴰⵢ ⵏ ⵉⵙⴰⴳⵎⵏ ⵏ ⵜⵏⴱⴰⴹⵉⵏ ⴷ ⵜⵎⵃⴽⵎⵉⵏ** ⴳ 125 ⵜⴰⵣⵔⴼⴰⵏⵉⵏ ⴷ ⵜⵎⵃⴽⵎⵉⵏ ⵜⵉⵏⴰⵎⵓⵔⴰⵏⵉⵏ. ⴽⵓ ⵜⴰⵢⴰⴼⵓⵜ ⵜⵇⵇⵏ ⵖⵔ ⵓⵙⴰⴳⵎ ⵏⵏⵙ. ⵉⵙⵙⵎⵔⵙ ⴰⴷ ⵉⴳⵔ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵏ ⵓⵙⵏⵙ ⵉⵎⴰⴹⵏⵏ ⴳ ⵡⴰⵡⴰⵔ, ⴷ ⴰⴷ ⵉⵔⵣⵓ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵏ 91 ⵜⵙⴳⴰ ⵓⵏⵥⵉⵏ ⵙ ⵜⵓⵔⵏⴰ ⵏ Lexifina (ⵓⵔ ⴷ ⵓⵙⴰⴳⵎ ⵏ ⵜⵏⴱⴰⴹⵉⵏ ⵉⵏⵚⵉⴱⵏ). ⴰⵢⴰ ⴷ ⴰⵎⵥⵍⴰ Model Context Protocol (MCP) ⴰⵏⴰⵡⴰⵍⴰⵏ, ⴰⵔ ⵉⵙⵡⵓⵔⵉ ⴳ ⴽⵓ ⴰⵙⵏⵙ ⵉⵣⵎⵔⵏ ⴰⴷ ⵉⵙⵙⵡⵓⵔⵉ ⴰⵎⵥⵍⴰ MCP ⴰⴷⵖⵔⴰⵏ: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ⴷ ⵡⵉⵢⵢⴰⴹ.
 
+**ⴰⵙⵔⵙ:**
+
+- **Claude Desktop:** ⴰⴳⵎ ⴰⴼⴰⵢⵍⵓ [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), ⴽⵍⵉⴽⵉ ⴼⵍⵍⴰⵙ ⵙⵉⵏ ⵏ ⵜⵉⴽⴽⴰⵍ, ⵙⴳ ⵎⴰⵏ ⴽⵍⵉⴽⵉ ⴼ **Install**.
+- **Mac ⵏⵖ Windows, ⵙ ⵓⵙⵏⵙ ⵉⵎⵔⴰ ⵏ AI:** [ⴰⵎⵙⵔⵙ ⵏ Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ⵏⵖ [ⴰⵎⵙⵔⵙ ⵏ Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows ⵉⵙⵖⵍ ⵙ ⵓⴳⴳⴰⵔ ⵏ ⵓⵙⵔⵙ; ⴰⴼⴰⵢⵍⵓ `.mcpb` ⵉⵙⵙⵉⵏⵓ ⴰⴷ ⴰⵏⴳⴳⴰⵔ ([ⵜⴰⵙⵏⴰ](#ⴰⵙⵏⵜⵉ-ⴰⵎⵖⵏⴰⵙ)).
+- **ⵉ ⵉⵎⵙⵏⴼⵍⵓⵍⵏ:** `claude mcp add fontes -- uvx fontes-mcp`, ⵏⵖ ⵓⵙⵏ [ⴰⵙⵏⵜⵉ ⴰⵎⵖⵏⴰⵙ](#ⴰⵙⵏⵜⵉ-ⴰⵎⵖⵏⴰⵙ).
+
 - **ⵉ ⵉⵎⵙⵙⵓⵔⴰⵙⵏ ⴷ ⵉⵎⵔⵣⵣⵓⵜⵏ:** ⵙⵇⵙⴰ ⵙ ⵜⵓⵜⵜⵔⴰ ⵜⴰⴼⵔⴰⵔⵜ. ⴰⵙⵏⵙ ⵏⵏⴽ ⵏ AI ⵉⵔⵣⵣⵓ ⴳ ⵓⵙⴰⴳⵎ ⴰⵏⵚⵉⴱ, ⵉⵙⵙⵓⵖⵓⵍ ⵙⴳ ⵎⴰⴷ ⵢⵓⴼⴰ, ⵙ ⵓⵣⴷⴰⵢ ⵏ ⵓⵙⴰⴳⵎ.
 - **ⵉ ⵉⵎⵙⵏⴼⵍⵓⵍⵏ:** ⵢⴰⵏ ⵓⵎⵥⵍⴰ MCP ⵙ ⵜⵙⵄ ⵉⵎⴰⵙⵙⵏ ⵏ ⵓⵔⵣⵣⵓ ⵓⵔ ⵉⵜⵜⴱⴷⴷⴰⵍⵏ (ⴷ `report_bug`); ⵜⴰⵙⴳⴰ ⵜⴰⵣⵔⴼⴰⵏⵜ ⴷ ⴰⵙⵖⵜⵉ (parameter), ⵙ ⵓⵢⴰ ⴰⵔⵏⵓ ⵏ ⵜⵎⵓⵔⴰ ⵓⵔ ⵉⵔⵏⵏⵓ ⵉⵎⴰⵙⵙⵏ. Python, Apache 2.0.
 - **ⵜⵥⵕⴰⵏ ⴳ ⵓⵙⴰⴳⵎ ⵓⵏⴳⵍ:** ⴳ ⵜⵉⵙⵙⵓⵜⵔⴰⵏ ⵏ ⵓⵙⵏⵙ ⴷ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵜⵓⵔⴷⵉⵜ ⵏ ⵜⵔⵜⴰⵔⵜ ⵏ ⵓⵙⵏⵙ ⵏ ⵜⵏⴱⴰⴹⵉⵏ ⴷ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵏ US Code, `get_law_on_date` ⵉⵙⵙⵓⵔⵔⴰ ⴰⵙⴰⵢ ⵏ ⵓⵙⴰⴳⵎ ⵓⵏⴳⵍ ⴷ ⵉⵙⵎⵔⴰ ⴰⴷ ⵜⵙⵎⵔⴰⵙⴷ ⴰⵔ ⵜⵓⵔⵏⴰ ⵏ Lexifina ⵜⵙⵎⵓⵔⴰ ⵏ ⵓⵙⴰⴳⵎ, ⵉⵙⴼⴽⴰ ⵜⵉⵏⴰ ⵜⵉⵜⵜⵓⵙⵙⵏⵙⴰⵏ. ⵉⵏⵉ ⴰⴽⴽ ⵜⵉⴷⴷⵉ ⵓⵔ ⵜⵜⵓⵙⵎⵓⵏ.
@@ -73,7 +79,7 @@ Fontes ⴷ ⴰⵎⵥⵍⴰ MCP ⴰⵍⴰⵡⴰⵏ ⴷ ⵓⵎⵍⵉⵍ (open sour
 
 ## ⴰⵙⵏⵜⵉ ⴰⵎⵖⵏⴰⵙ
 
-1. **ⵔⵏⵓ Fontes ⵖⵔ ⵓⵙⵏⵙ ⵏⵏⴽ.**
+1. **ⵔⵏⵓ Fontes ⵖⵔ ⵓⵙⵏⵙ ⵏⵏⴽ.** ⴰⵙⵏⵙ ⵉⵎⵔⴰ ⵉⵍⵍⵉⵏ ⴷⴷⵓⵏ ⵙⴳ ⵡⴰⴷⴷⴰⴷ ⵓⵔ ⵉⵍⵍⵉⵏ ⴳ Claude Desktop ⵉⵙⵖⵍⵓⵏ ⵉⵙⵙⴽⵔⴰⵏ [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` ⵉⵙⵙⵓⴷⵓ ⴷ). ⵙⵙⵏⴼⵍ `uv --version`. ⵎⵓⵏ ⵉⴼⴼⵔ, ⵉ ⵓⵙⵔⵙ ⵏ uv: ⴳ macOS ⵏⵖ Linux `curl -LsSf https://astral.sh/uv/install.sh | sh`; ⴳ Windows (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** ⴰⴳⵎ ⴰⴼⴰⵢⵍⵓ `.mcpb` ⵏ Fontes ⵙⴳ
      [ⵓⵙⵓⴼⵖ ⴰⵏⴳⴳⴰⵔⵓ](https://github.com/ykarapazar/fontes/releases/latest), ⴽⵍⵉⴽⵉ ⴼⵍⵍⴰⵙ ⵙⵉⵏ ⵏ
      ⵜⵉⴽⴽⴰⵍ, ⵙⴳ ⵎⴰⵏ ⴽⵍⵉⴽⵉ ⴼ **Install**.
@@ -82,9 +88,6 @@ Fontes ⴷ ⴰⵎⵥⵍⴰ MCP ⴰⵍⴰⵡⴰⵏ ⴷ ⵓⵎⵍⵉⵍ (open sour
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline ⴷ ⵉⵙⵏⵙⵏ ⵢⴰⴹⵏ:** ⵙⵏⴽⵛⵎ ⴰⵃⵔⵉⴼ ⵏ
      ⵓⵙⵏⵙ ⵏⵏⴽ ⵙⴳ [INSTALL.md](INSTALL.md#ⵉⵙⵏⵙⵏ-ⵢⴰⴹⵏ).
 
-   `uvx` ⵉⵙⵙⵓⴷⵓ ⴷ [uv](https://docs.astral.sh/uv/getting-started/installation/). ⵉ ⵓⵙⵔⵙ ⵏ uv
-   ⴳ macOS ⵏⵖ Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. ⴳ Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **ⴰⵍⵙ ⴰⵙⵏⵜⵉ ⵏ ⵓⵙⵏⵙ.** ⴼⴼⵖ ⵙⴳⵙ ⵙ ⵜⵎⴰⵎⵜ, ⵜⵕⵥⵎⴷ ⵜ ⵜⵉⴽⴽⵍⵜ ⵢⴰⴹⵏ.
 3. **ⵙⵇⵙⴰ:** *"ⵎⴰⵜⵜⴰ ⵜⵉⵙⴳⴰⵡⵉⵏ ⵜⵉⵣⵔⴼⴰⵏⵉⵏ ⵙ ⵉⵣⵎⵔ Fontes ⴰⴷ ⵉⵔⵣⵓ?"* ⵉⵇⵇⴰⵏ ⴰⴷ ⵉⵙⵎⴷⵢⴰ ⵜⵉⵎⵓⵔⴰ.
 
@@ -94,6 +97,8 @@ Windsurf, Gemini CLI, Zed, LM Studio ⴷ Cline, ⴳ ⴽⵓ ⵢⴰⵏ ⵍⵍⵉ �
 [ⴰⵙⵙⵓⴼⵖ ⴰⵏⴳⴳⴰⵔⵓ](https://github.com/ykarapazar/fontes/releases/latest), ⵜⴼⴼⵖⴷ ⵙⴳ ⵉⵙⵏⵙⵏ ⴰⴷ ⵇⴱⵍ ⴰⴷ ⵜ
 ⵜⵙⵙⵡⵓⵔⵉⴷ. ⵜⵉⴼⵔⵓⵙⵉⵏ:
 [INSTALL.md](INSTALL.md#ⴰⵎⵙⵔⵙ-ⵙ-ⵢⴰⵏ-ⵓⴽⵍⵉⴽ-mac-ⴷ-windows).
+**Windows:** ⵎⴽ ⵢⵓⵙⵎⴰⵍ Windows "Windows protected your PC": ⴽⵍⵉⴽⵉ ⴼ **More info**, ⵙⴳ ⵎⴰⵏ ⴼ **Run anyway** ([ⴰⵎⵙⵍⵉ](../../CODE_SIGNING.md)).
+
 ⴽⵔⴰ ⵏ ⵉⵙⴰⴳⵎⵏ ⵔⴰⵏ ⵢⴰⵜ ⵜⵙⴰⵔⵓⵜ ⵜⴰⵍⴰⵡⴰⵏⵜ: ⵥⵕ [KEYS.md](KEYS.md).
 
 <!-- map:start -->

@@ -15,6 +15,12 @@
 
 O Fontes é um servidor MCP gratuito e de código aberto. Ele permite que o seu app de IA **consulte decisões judiciais e legislação ao vivo nos sites de governos e tribunais** em 125 jurisdições e tribunais internacionais. Cada resultado traz o link para o original. Ele também pode mostrar uma lei como estava em vigor numa data passada, e ler a legislação de 91 outros países, do registro da Lexifina (não o publicador oficial). É um servidor padrão do Model Context Protocol (MCP), então funciona em qualquer app capaz de executar um servidor MCP local: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio e outros.
 
+**Instalar:**
+
+- **Claude Desktop (Mac ou Windows):** [baixe o Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), clique duas vezes nele e depois clique em **Install**.
+- **Mac ou Windows, todos os seus apps de IA de uma vez:** o [instalador para Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ou o [instalador para Windows](https://github.com/ykarapazar/fontes/releases/latest). O Windows mostra um aviso para o instalador; o arquivo `.mcpb` acima evita isso ([detalhes](#início-rápido)).
+- **Para desenvolvedores:** `claude mcp add fontes -- uvx fontes-mcp`, ou veja o [Início rápido](#início-rápido).
+
 - **Para advogados e pesquisadores:** pergunte em linguagem comum. O seu app de IA pesquisa na fonte oficial e cita o que encontra, com o link da fonte.
 - **Para desenvolvedores:** um único servidor MCP com nove ferramentas de pesquisa fixas (mais `report_bug`); a jurisdição é um parâmetro, então adicionar países não adiciona ferramentas. Python, Apache 2.0.
 - **Conferido com o texto oficial:** para o texto atual da legislação holandesa e britânica e das seções do US Code, `get_law_on_date` também busca a página oficial e informa se o registro da Lexifina corresponde a ela, citando as passagens que diferem. Outros países não são comparados.
@@ -73,7 +79,8 @@ Status das fontes (verificado diariamente): [ykarapazar.github.io/fontes/status/
 
 ## Início rápido
 
-1. **Adicione o Fontes ao seu app.**
+1. **Adicione o Fontes ao seu app.** Todos os apps abaixo, exceto o Claude Desktop, precisam do [uv](https://docs.astral.sh/uv/getting-started/installation/) (o `uvx` vem com ele). Verifique com `uv --version`. Se não funcionar, instale o uv: no macOS ou no Linux, `curl -LsSf https://astral.sh/uv/install.sh | sh`;
+   no Windows (PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** baixe o arquivo `.mcpb` do Fontes na
      [versão mais recente](https://github.com/ykarapazar/fontes/releases/latest), clique duas vezes
      nele e depois clique em **Install**.
@@ -82,9 +89,6 @@ Status das fontes (verificado diariamente): [ykarapazar.github.io/fontes/status/
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline e outros apps:** cole o trecho do seu app
      indicado em [INSTALL.md](INSTALL.md#outros-apps).
 
-   O `uvx` vem com o [uv](https://docs.astral.sh/uv/getting-started/installation/). Para instalar o
-   uv no macOS ou no Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. No Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Reinicie o app.** Feche-o completamente e abra-o de novo.
 3. **Pergunte:** *"Em quais jurisdições o Fontes pode pesquisar?"* Ele deve listar os países.
 
@@ -93,6 +97,8 @@ Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio e Cline, em cada um deles 
 computador, e depois oferece adicionar as suas chaves. Baixe o instalador para o seu computador da [versão mais recente](https://github.com/ykarapazar/fontes/releases/latest) e
 feche esses apps antes de executá-lo. Detalhes:
 [INSTALL.md](INSTALL.md#instalador-de-um-clique-mac-e-windows).
+**Windows:** o instalador ainda não tem assinatura de código, então o Windows mostra "Windows protected your PC" antes de executá-lo. Clique em **More info** e depois em **Run anyway** ([por quê](../../CODE_SIGNING.md)). Se você usa só o Claude Desktop, o arquivo `.mcpb` evita essa tela.
+
 Algumas fontes precisam de uma chave gratuita: veja [KEYS.md](KEYS.md).
 
 <!-- map:start -->

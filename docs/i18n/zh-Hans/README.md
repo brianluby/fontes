@@ -13,6 +13,12 @@
 
 Fontes 是一个免费、开源的 MCP 服务器。它让您的 AI 应用**在政府和法院网站上实时查询裁判文书和法律法规**，覆盖 125 个法域和国际法院。每条结果都附有原文链接。它还可以显示某部法律在过去某一日期时的样子，并读取另外 91 个国家的法律法规，这些内容取自 Lexifina 的记录（并非官方发布者）。它是一个标准的 Model Context Protocol（MCP）服务器，因此可在任何能够运行本地 MCP 服务器的应用中使用：Claude Desktop、Claude Code、OpenAI Codex、Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、LM Studio 等。
 
+**安装：**
+
+- **Claude Desktop（Mac 或 Windows）：** [下载 Fontes.mcpb 文件](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)，双击它，然后点击 **Install**。
+- **Mac 或 Windows，一次为所有 AI 应用安装：** [Mac 安装程序](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip)或 [Windows 安装程序](https://github.com/ykarapazar/fontes/releases/latest)。Windows 会对安装程序显示警告；上面的 `.mcpb` 文件可以避开此警告（[详情](#快速入门)）。
+- **开发者：** `claude mcp add fontes -- uvx fontes-mcp`，或参见[快速入门](#快速入门)。
+
 - **面向律师和研究人员：** 用日常语言提问即可。您的 AI 应用会检索官方来源，并引用其找到的内容，附上来源链接。
 - **面向开发者：** 一个 MCP 服务器，九个固定的研究工具（另加 `report_bug`）；法域是一个参数，因此增加国家不会增加工具。Python，Apache 2.0。
 - **已与官方文本核对：** 对于荷兰和英国的现行法律以及美国法典的各节，`get_law_on_date` 还会获取官方页面，并告诉您 Lexifina 的记录是否与之相符，同时引用任何存在差异的段落。其他国家不做比对。
@@ -70,17 +76,13 @@ Fontes 可以检索哪些法域？
 
 ## 快速入门
 
-1. **将 Fontes 添加到您的应用。**
+1. **将 Fontes 添加到您的应用。** 除 Claude Desktop 外，下面列出的每个应用都需要 [uv](https://docs.astral.sh/uv/getting-started/installation/)（`uvx` 随其一起提供）。使用 `uv --version` 检查。如果失败，请安装 uv：在 macOS 或 Linux 上，`curl -LsSf https://astral.sh/uv/install.sh | sh`；在 Windows（PowerShell）上，`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`。
    - **Claude Desktop：** 从[最新版本](https://github.com/ykarapazar/fontes/releases/latest)下载
      Fontes 的 `.mcpb` 文件，双击它，然后点击 **Install**。
    - **Codex：** `codex mcp add fontes -- uvx fontes-mcp`
    - **Claude Code：** `claude mcp add fontes -- uvx fontes-mcp`
    - **Cursor、VS Code、Gemini CLI、Zed、LM Studio、Cline 及其他应用：** 从
      [INSTALL.md](INSTALL.md#其他应用) 中复制适用于您的应用的配置片段并粘贴。
-
-   `uvx` 随 [uv](https://docs.astral.sh/uv/getting-started/installation/) 一起提供。在 macOS 或
-   Linux 上安装 uv：`curl -LsSf https://astral.sh/uv/install.sh | sh`。在 Windows
-   （PowerShell）上：`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`。
 2. **重新启动应用。** 完全退出应用，然后重新打开。
 3. **提问：** *“Fontes 可以检索哪些法域？”* 它应当列出这些国家。
 
@@ -88,6 +90,9 @@ Fontes 可以检索哪些法域？
 Gemini CLI、Zed、LM Studio 和 Cline 中设置 Fontes（您电脑上有的每一个），然后提示您添加密钥。请从
 [最新版本](https://github.com/ykarapazar/fontes/releases/latest)下载适合您电脑的安装程序，并在运行前先退出这些应用。
 详情：[INSTALL.md](INSTALL.md#一键安装程序mac-和-windows)。
+
+**Windows：** 该安装程序尚未经过代码签名，因此 Windows 会在运行前显示“Windows 已保护你的电脑”。点击 **更多信息**，然后点击 **仍要运行**（[原因](../../CODE_SIGNING.md)）。如果您只使用 Claude Desktop，`.mcpb` 文件可以避开这个界面。
+
 有些来源需要免费密钥：参见 [KEYS.md](KEYS.md)。
 
 <!-- map:start -->

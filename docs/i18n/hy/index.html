@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Դատական ակտեր և օրենսդրություն ձեր AI հավելվածի համար՝ կարդացված անմիջապես դատարանների և կառավարական կայքերից։</p>
 <p class="note"><b>Բետա</b> · անվճար · բաց կոդ · <a href="../../status/?lang=hy">աղբյուրները ստուգվում են ամեն օր</a></p>
 <p>Fontes-ը անվճար, բաց կոդով MCP սերվեր է։ Այն աշխատում է ցանկացած հավելվածում, որը կարող է գործարկել տեղային Model Context Protocol սերվեր՝ Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio և այլն։ Տվեք իրավական հարց սովորական լեզվով. ձեր AI հավելվածը դատական ակտեր և օրենսդրություն է որոնում անմիջապես պետական և դատական կայքերում՝ 125 իրավազորություններում և միջազգային դատարաններում, և յուրաքանչյուր արդյունքին կցում է բնօրինակի հղումը։ Այն կարող է նաև ցույց տալ օրենքը այնպիսին, ինչպիսին այն եղել է անցյալի որևէ ամսաթվին, և կարդալ օրենսդրությունը ևս 91 երկրից՝ Lexifina-ի գրանցամատյանից (պաշտոնական հրապարակողը չէ)։ Այն նախատեսված է իրավաբանների և իրավունքի հետազոտողների, ինչպես նաև բոլոր նրանց համար, ովքեր ցանկանում են իրավունքը կարդալ անմիջապես աղբյուրից։</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Ներբեռնել Fontes.mcpb Claude Desktop-ի համար</a></p>
+<p class="mute">Բացեք ֆայլը և սեղմեք Install, Mac-ում կամ Windows-ում։ Բոլոր AI հավելվածները միանգամից կարգավորելու համար օգտագործեք <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac տեղադրիչը</a> կամ <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows տեղադրիչը</a> (Windows-ը տեղադրիչի համար զգուշացում է ցույց տալիս. <code>.mcpb</code> ֆայլը դրանից խուսափում է)։ Մշակողներ. տե՛ս <a href="#install">Տեղադրում</a>։</p>
 <nav aria-label="Հիմնական հղումներ"><ul>
 <li><a href="../../status/?lang=hy">Աղբյուրների վիճակը</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/hy/README.md#ընդգրկում">Ընդգրկման աղյուսակ</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes-ը հետազոտական օժանդակ միջոց է, ոչ թե իրավաբանական խորհրդատվություն, և դրա օգտագործումը փաստաբան–հաճախորդ հարաբերություն չի ստեղծում։ Այն տրամադրվում է ինչպես կա՝ առանց երաշխիքի (տե՛ս <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Apache 2.0 լիցենզիան</a>)։ Որոշ աղբյուրներ հստակորեն ոչ պաշտոնական տարբերակներ են, և յուրաքանչյուրն ունի օգտագործման իր պայմանները. Fontes-ը դա նշում է իր պատասխաններում։ Որոշման կամ դրույթի վրա հենվելուց առաջ կարդացեք այն ամբողջությամբ։ Fontes-ն անկախ է և կապված չէ որևէ դատարանի, պետական մարմնի կամ հրապարակողի հետ։</p>
 
-<h2>Տեղադրում</h2>
+<h2 id="install">Տեղադրում</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> ներբեռնեք Fontes-ի <code>.mcpb</code> ֆայլը <a href="https://github.com/ykarapazar/fontes/releases/latest">վերջին թողարկումից</a>, կրկնակի սեղմեք դրա վրա, ապա սեղմեք <strong>Install</strong>։</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code>-ը գալիս է <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>-ի հետ։ macOS-ում կամ Linux-ում՝ <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>։ Windows-ում (PowerShell)՝ <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>։</p>
+<p class="mute">Այս գրառումը աշխատում է Cursor, Windsurf, Gemini CLI, LM Studio և Cline հավելվածներում։ VS Code-ի հին կարգավորումները (<code>.vscode/mcp.json</code>) օգտագործում են <code>servers</code>՝ <code>mcpServers</code>-ի փոխարեն, իսկ Zed-ը՝ <code>context_servers</code>. վերևի ուղեցույցում յուրաքանչյուրը կա։</p>
+<p><code>uvx</code>-ը գալիս է <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>-ի հետ։ Ստուգեք <code>uv --version</code>-ով. եթե դա չի աշխատում, տեղադրեք այն։ macOS-ում կամ Linux-ում՝ <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>։ Windows-ում (PowerShell)՝ <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>։</p>
 <p>Այնուհետև վերագործարկեք հավելվածը և հարցրեք. <em>«Ո՞ր իրավազորություններում կարող է որոնել Fontes-ը»։</em></p>
 <p class="mute">Mac-ում կամ Windows PC-ում մեկ սեղմումով տեղադրիչը կարգավորում է Fontes-ը Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio և Cline հավելվածներում՝ դրանցից յուրաքանչյուրում, որը կա ձեր համակարգչում, ապա առաջարկում է ավելացնել ձեր բանալիները։ Ներբեռնեք ձեր համակարգչի տեղադրիչը <a href="https://github.com/ykarapazar/fontes/releases/latest">վերջին թողարկումից</a> և գործարկելուց առաջ փակեք այդ հավելվածները։ Մանրամասները՝ <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/hy/INSTALL.md#մեկ-սեղմումով-տեղադրիչ-mac-և-windows">տեղադրման ուղեցույցում</a>։ Որոշ աղբյուրներ պահանջում են անվճար բանալի. տե՛ս <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/hy/KEYS.md">KEYS.md</a>։</p>
 

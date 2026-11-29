@@ -152,8 +152,9 @@ sulkea Claude Codea, lisää Fontes siihen sen sijaan komennolla `claude mcp add
 
 **Windows**
 
+Windows näyttää tälle asennusohjelmalle varoituksen, koska sitä ei ole vielä allekirjoitettu koodilla. Kun kaksoisnapsautat sitä, Windows näyttää ilmoituksen ”Windows protected your PC”: napsauta **More info** ja sitten **Run anyway**. Jos käytät vain Claude Desktopia, [`.mcpb`-tiedosto](#claude-desktop) ohittaa tämän näytön.
+
 1. Lataa Windowsin asennusohjelma (`Fontes-Setup-….exe`) [uusimmasta julkaisusta](https://github.com/ykarapazar/fontes/releases/latest) ja kaksoisnapsauta sitä.
-   - Jos Windows näyttää ilmoituksen ”Windows protected your PC”: napsauta **More info** ja sitten **Run anyway**.
 2. Napsauta **Asenna**. Ikkuna avautuu ja asentaa Fontesin.
 3. Kun sinulta kysytään, lähetetäänkö nimettömiä käyttömääriä, paina Enter vastataksesi ei.
 4. Se kysyy, lisätäänkö avaimet nyt. Paina Enter ohittaaksesi; katso [Avainvaihe](#avainvaihe).

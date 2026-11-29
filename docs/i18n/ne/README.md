@@ -15,6 +15,12 @@
 
 Fontes एउटा निःशुल्क, open-source MCP सर्भर हो। यसले तपाईंको AI एपलाई **सरकारी र अदालतका वेबसाइटहरूमा अदालतका फैसला र कानुन लाइभ खोज्न** दिन्छ, १२५ क्षेत्राधिकार र अन्तर्राष्ट्रिय अदालतहरूमा। हरेक नतिजाले मूल स्रोतको लिंक दिन्छ। यसले कुनै कानुन त्यो विगतको कुनै मितिमा कस्तो थियो भनी पनि देखाउन सक्छ, र Lexifina को अभिलेख (आधिकारिक प्रकाशक होइन) बाट ९१ थप देशका कानुन पढ्न सक्छ। यो एउटा मानक Model Context Protocol (MCP) सर्भर हो, त्यसैले स्थानीय MCP सर्भर चलाउन सक्ने कुनै पनि एपमा काम गर्छ: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio र अन्य।
 
+**इन्स्टल:**
+
+- **Claude Desktop (Mac वा Windows):** [Fontes.mcpb डाउनलोड गर्नुहोस्](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), डबल-क्लिक गर्नुहोस्, अनि **Install** मा क्लिक गर्नुहोस्।
+- **Mac वा Windows, तपाईंका सबै AI एपहरू एकैचोटी:** [Mac इन्स्टलर](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) वा [Windows इन्स्टलर](https://github.com/ykarapazar/fontes/releases/latest)। Windows ले इन्स्टलरका लागि चेतावनी देखाउँछ; माथिको `.mcpb` फाइलले त्यसलाई छल्छ ([विवरण](#छिटो-सुरुवात))।
+- **विकासकर्ताहरू:** `claude mcp add fontes -- uvx fontes-mcp`, वा [छिटो सुरुवात](#छिटो-सुरुवात) हेर्नुहोस्।
+
 - **कानुन व्यवसायी र अनुसन्धानकर्ताहरूका लागि:** सामान्य भाषामा सोध्नुहोस्। तपाईंको AI एपले आधिकारिक स्रोतमा
   खोज्छ र जे भेट्छ त्यसबाट स्रोतको लिंकसहित उद्धरण गर्छ।
 - **डेभलपरहरूका लागि:** नौ निश्चित अनुसन्धान टुल (र `report_bug`) भएको एउटा MCP सर्भर; क्षेत्राधिकार एउटा
@@ -77,7 +83,7 @@ Fontes ले कुन-कुन क्षेत्राधिकारमा 
 
 ## छिटो सुरुवात
 
-1. **Fontes लाई आफ्नो एपमा थप्नुहोस्।**
+1. **Fontes लाई आफ्नो एपमा थप्नुहोस्।** Claude Desktop बाहेक तलका सबै एपहरूलाई [uv](https://docs.astral.sh/uv/getting-started/installation/) चाहिन्छ (`uvx` सँगै आउँछ)। `uv --version` बाट जाँच गर्नुहोस्। यदि त्यो काम गरेन भने uv इन्स्टल गर्नुहोस्: macOS वा Linux मा `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows (PowerShell) मा `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`।
    - **Claude Desktop:** [पछिल्लो रिलिज](https://github.com/ykarapazar/fontes/releases/latest) बाट Fontes
      को `.mcpb` फाइल डाउनलोड गर्नुहोस्, त्यसमा डबल-क्लिक गर्नुहोस्, अनि **Install** मा क्लिक गर्नुहोस्।
    - **Codex:** `codex mcp add fontes -- uvx fontes-mcp`
@@ -85,9 +91,6 @@ Fontes ले कुन-कुन क्षेत्राधिकारमा 
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline र अन्य एपहरू:** [INSTALL.md](INSTALL.md#अन्य-एपहरू)
      बाट आफ्नो एपको snippet टाँस्नुहोस्।
 
-   `uvx` [uv](https://docs.astral.sh/uv/getting-started/installation/) सँगै आउँछ। macOS वा Linux मा uv
-   इन्स्टल गर्न: `curl -LsSf https://astral.sh/uv/install.sh | sh`। Windows (PowerShell) मा:
-   `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`।
 2. **एप फेरि सुरु गर्नुहोस्।** यसलाई पूर्ण रूपमा बन्द गरी फेरि खोल्नुहोस्।
 3. **सोध्नुहोस्:** *"Fontes ले कुन-कुन क्षेत्राधिकारमा खोज्न सक्छ?"* यसले देशहरूको सूची दिनुपर्छ।
 
@@ -96,6 +99,9 @@ VS Code, Windsurf, Gemini CLI, Zed, LM Studio र Cline मध्ये प्�
 कुञ्जी (keys) थप्न प्रस्ताव गर्छ। तपाईंको कम्प्युटरका लागि इन्स्टलर [पछिल्लो रिलिज](https://github.com/ykarapazar/fontes/releases/latest) बाट डाउनलोड गर्नुहोस् र यसलाई
 चलाउनुअघि ती एपहरू बन्द गर्नुहोस्। विवरण:
 [INSTALL.md](INSTALL.md#एक-क्लिक-इन्स्टलर-mac-र-windows)।
+
+**Windows:** इन्स्टलर अहिलेसम्म कोड-साइन गरिएको छैन, त्यसैले चल्नुअघि Windows ले "Windows protected your PC" देखाउँछ। **More info** मा, अनि **Run anyway** मा क्लिक गर्नुहोस् ([किन](../../CODE_SIGNING.md))। यदि तपाईं Claude Desktop मात्र प्रयोग गर्नुहुन्छ भने, `.mcpb` फाइलले यो स्क्रिन छल्छ।
+
 केही स्रोतहरूलाई निःशुल्क कुञ्जी चाहिन्छ: [KEYS.md](KEYS.md) हेर्नुहोस्।
 
 <!-- map:start -->

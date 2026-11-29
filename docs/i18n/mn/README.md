@@ -15,6 +15,12 @@
 
 Fontes бол үнэгүй, нээлттэй эхийн MCP сервер юм. Энэ нь таны AI аппад **төрийн болон шүүхийн вэбсайтаас шүүхийн шийдвэр, хууль тогтоомжийг шууд хайх** боломж олгодог, 125 харьяалал болон олон улсын шүүхэд. Үр дүн бүр эх хувь руу холбоостой. Мөн хуулийг өнгөрсөн тодорхой огноонд хүчин төгөлдөр байсан хэлбэрээр нь харуулж чаддаг бөгөөд Lexifina-ийн бүртгэлээс (албан ёсны нийтлэгч биш) 91 бусад улсын хууль тогтоомжийг уншдаг. Энэ нь стандарт Model Context Protocol (MCP) сервер тул локал MCP сервер ажиллуулж чаддаг аливаа аппад ажилладаг: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio болон бусад.
 
+**Суулгах:**
+
+- **Claude Desktop (Mac эсвэл Windows):** [Fontes.mcpb-г татах](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), давхар товшоод, **Install**-ийг дарна уу.
+- **Mac эсвэл Windows, бүх AI аппаа нэг дор:** [Mac суулгагч](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) эсвэл [Windows суулгагч](https://github.com/ykarapazar/fontes/releases/latest). Windows суулгагчид анхааруулга харуулдаг; дээрх `.mcpb` файл үүнээс зайлсхийдэг ([дэлгэрэнгүй](#хурдан-эхлэх)).
+- **Хөгжүүлэгчдэд:** `claude mcp add fontes -- uvx fontes-mcp`, эсвэл [Хурдан эхлэх](#хурдан-эхлэх)-ыг үзнэ үү.
+
 - **Хуульч, судлаачдад:** энгийн хэлээр асуу. Таны AI апп албан ёсны эх сурвалжаас
   хайж, олсон зүйлээсээ эх сурвалжийн холбоостойгоор иш татна.
 - **Хөгжүүлэгчдэд:** судалгааны тогтмол есөн хэрэгсэл (мөн `report_bug`) бүхий нэг MCP сервер; харьяалал
@@ -77,7 +83,7 @@ Fontes ямар харьяаллуудаас хайж чадах вэ?
 
 ## Хурдан эхлэх
 
-1. **Fontes-ийг аппдаа нэмнэ үү.**
+1. **Fontes-ийг аппдаа нэмнэ үү.** Claude Desktop-аас бусад доорх бүх аппад [uv](https://docs.astral.sh/uv/getting-started/installation/) шаардлагатай (`uvx` нь түүнтэй хамт ирдэг). <code>uv --version</code>-оор шалгана уу. Хэрэв амжилтгүй бол uv суулгана уу: macOS эсвэл Linux дээр `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows (PowerShell) дээр `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** Fontes-ийн `.mcpb` файлыг
      [сүүлийн хувилбараас](https://github.com/ykarapazar/fontes/releases/latest) татаж, давхар товшоод,
      **Install**-ийг дарна уу.
@@ -86,9 +92,6 @@ Fontes ямар харьяаллуудаас хайж чадах вэ?
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline болон бусад:** аппынхаа хэсгийг
      [INSTALL.md](INSTALL.md#бусад-аппууд)-ээс хуулна уу.
 
-   `uvx` нь [uv](https://docs.astral.sh/uv/getting-started/installation/)-тай хамт ирдэг. macOS эсвэл Linux дээр
-   uv суулгах: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Windows
-   (PowerShell) дээр: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Аппыг дахин эхлүүлнэ үү.** Бүрэн хаагаад дахин нээнэ үү.
 3. **Асуу:** *"Fontes ямар харьяаллуудаас хайж чадах вэ?"* Энэ нь улсуудын жагсаалт гаргах ёстой.
 
@@ -98,6 +101,9 @@ Windsurf, Gemini CLI, Zed, LM Studio болон Cline-д — таны компь
 хувилбараас](https://github.com/ykarapazar/fontes/releases/latest) татаж аваад, ажиллуулахаасаа өмнө
 эдгээр аппыг хаана уу. Дэлгэрэнгүй:
 [INSTALL.md](INSTALL.md#нэг-товшилтын-суулгагч-mac-ба-windows).
+
+**Windows:** суулгагч одоогоор кодын гарын үсэггүй тул ажиллахаас өмнө Windows "Windows protected your PC" гэж харуулна. **More info**-г дараад, дараа нь **Run anyway**-г дарна уу ([яагаад](../../CODE_SIGNING.md)). Зөвхөн Claude Desktop ашигладаг бол `.mcpb` файл энэ дэлгэцээс зайлсхийдэг.
+
 Зарим эх сурвалжид үнэгүй түлхүүр хэрэгтэй: [KEYS.md](KEYS.md)-г үзнэ үү.
 
 <!-- map:start -->

@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">یاسا و بڕیاری دادگا بۆ بەرنامەی AIەکەتان، بە زیندوویی لە ماڵپەڕەکانی دادگا و حکومەتەوە.</p>
 <p class="note"><b>Beta</b> · خۆڕایی · سەرچاوەکراوە · <a href="../../status/?lang=ckb">سەرچاوەکان ڕۆژانە دەپشکنرێن</a></p>
 <p>Fontes ڕاژەکارێکی MCPی خۆڕایی و سەرچاوەکراوەیە. لە هەر بەرنامەیەکدا کار دەکات کە بتوانێت ڕاژەکارێکی Model Context Protocolی ناوخۆیی کار پێ بکات: Claude Desktop، Claude Code، Codex، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio و ئەوانی تر. پرسیارێکی یاسایی بە زمانێکی سادە بکەن: بەرنامەی AI بڕیارەکانی دادگا و یاسا و ڕێساکان بە زیندوویی لە ماڵپەڕەکانی حکومەت و دادگاکاندا لە 125 ناوچەی دادوەری و دادگای نێودەوڵەتیدا دەگەڕێت، و هەر ئەنجامێک بە دەقە ڕەسەنەکەوە دەبەستێتەوە. هەروەها دەتوانێت یاسایەک پیشان بدات وەک لە بەرواریەکی ڕابردوودا بووە، و یاسای 91 وڵاتی تر لە تۆمارەکەی Lexifina بخوێنێتەوە (نەک بڵاوکەرەوەی فەرمی). بۆ پارێزەران و توێژەرانی یاسایی دروستکراوە، و بۆ هەر کەسێک کە دەیەوێت یاسا لە سەرچاوەکەیەوە بخوێنێتەوە.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Fontes.mcpb بۆ Claude Desktop دابگرن</a></p>
+<p class="mute">فایلەکە بکەرەوە و کلیک لەسەر <strong>Install</strong> بکەن، لەسەر Mac یان Windows. بۆ ڕێکخستنی هەموو ئەپە AI کانت بە یەکجار، <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">دامەزرێنەری Mac</a> یان <a href="https://github.com/ykarapazar/fontes/releases/latest">دامەزرێنەری Windows</a> بەکاربهێنن (Windows ئاگاداری بۆ دامەزرێنەرەکە پیشان دەدات؛ فایلی <code>.mcpb</code> ئەمە نیشان نادات). بۆ گەشەپێدەران: سەیری <a href="#install">دامەزراندن</a> بکەن.</p>
 <nav aria-label="بەستەرە سەرەکییەکان"><ul>
 <li><a href="../../status/?lang=ckb">دۆخی سەرچاوەکان</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ckb/README.md#داپۆشین">خشتەی داپۆشین</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes ئامرازێکی یارمەتیدەری توێژینەوەیە، نەک ئامۆژگاریی یاسایی، و بەکارهێنانی پەیوەندیی پارێزەر و موەکیل دروست ناکات. «وەک خۆی» (as is)، بەبێ هیچ گەرەنتییەک پێشکەش دەکرێت (سەیری <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">مۆڵەتی Apache 2.0</a> بکەن). هەندێک سەرچاوە بە ڕوونی کۆپیی نافەرمین، و هەر یەکێکیان مەرجی بەکارهێنانی خۆی هەیە؛ Fontes ئەمە لە وەڵامەکانیدا دەڵێت. پێش ئەوەی پشت بە بڕیارێک یان ماددەیەک ببەستن، دەقە تەواوەکەی بخوێننەوە. Fontes سەربەخۆیە و پەیوەندیی بە هیچ دادگا، حکومەت یان بڵاوکەرەوەیەکەوە نییە.</p>
 
-<h2>دامەزراندن</h2>
+<h2 id="install">دامەزراندن</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> فایلی <code dir="ltr">.mcpb</code>ی Fontes لە <a href="https://github.com/ykarapazar/fontes/releases/latest">دوایین وەشان</a> دابگرن، دوو جار کلیکی لەسەر بکەن، پاشان کلیک لەسەر <strong>Install</strong> بکەن.</li>
 <li><strong>Codex:</strong> <code dir="ltr">codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,9 +188,10 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
+<p class="mute">ئەم تۆمارە لە Cursor، Windsurf، Gemini CLI، LM Studio و Cline کار دەکات. ڕێکخستنە کۆنەکانی VS Code (<code>.vscode/mcp.json</code>) بەجیاتی <code>mcpServers</code>، <code>servers</code> بەکاردەهێنن، و Zed <code>context_servers</code> بەکاردەهێنێت؛ ڕێنماییەکەی سەرەوە هەریەکەیان ڕوون دەکاتەوە.</p>
 <p><code dir="ltr">uvx</code> لەگەڵ <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> دێت. لە macOS یان Linux: <code dir="ltr">curl -LsSf https://astral.sh/uv/install.sh | sh</code>. لە Windows (PowerShell): <code dir="ltr">powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>پاشان بەرنامەکە دووبارە دەست پێ بکەنەوە و بپرسن: <em>«Fontes لە کام ناوچە دادوەرییەکاندا دەتوانێت بگەڕێت؟»</em></p>
-<p class="mute">لەسەر Mac یان کۆمپیوتەری Windows، دامەزرێنەرێکی یەک-کلیک Fontes لە Claude Desktop، Codex، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio و Cline ڕێکدەخات، لە هەر یەکێکیان کە لە کۆمپیوتەرەکەتاندا هەبێت، پاشان پێشنیاری زیادکردنی کلیلەکانتان دەکات. لە <a href="https://github.com/ykarapazar/fontes/releases/latest">دوایین وەشان</a> دایبگرن و پێش کارپێکردنی ئەو بەرنامانە دابخەن. وردەکاری: <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ckb/INSTALL.md#دامەزرێنەری-یەک-کلیک-mac-و-windows">ڕێنماییی دامەزراندن</a>. هەندێک سەرچاوە پێویستیان بە کلیلێکی (key) خۆڕایی هەیە: سەیری <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ckb/KEYS.md">KEYS.md</a> بکەن.</p>
+<p class="mute">لەسەر Mac یان کۆمپیوتەری Windows، دامەزرێنەرێکی یەک-کلیک Fontes لە Claude Desktop، Codex، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio و Cline ڕێکدەخات، لە هەر یەکێکیان کە لە کۆمپیوتەرەکەتاندا هەبێت، پاشان پێشنیاری زیادکردنی کلیلەکانتان دەکات. لە <a href="https://github.com/ykarapazar/fontes/releases/latest">دوایین وەشان</a> دایبگرن و پێش کارپێکردنی ئەو بەرنامانە دابخەن. وردەکاری: <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ckb/INSTALL.md#دامەزرێنەری-یەک-کلیک-mac-و-windows">ڕێنماییی دامەزراندن</a>. بە <code>uv --version</code> پشکنین بکەن؛ ئەگەر شکستی هێنا، uv دابمەزرێنن. هەندێک سەرچاوە پێویستیان بە کلیلێکی (key) خۆڕایی هەیە: سەیری <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ckb/KEYS.md">KEYS.md</a> بکەن.</p>
 
 <footer>
 <p>Fontes لە ژێر مۆڵەتی Apache 2.0 سەرچاوەکراوەیە. دەقە یاساییەکان لە ژێر مۆڵەتی هەر بڵاوکەرەوەیەکدا دەمێننەوە.</p>

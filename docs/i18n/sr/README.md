@@ -13,6 +13,12 @@
 
 Fontes је бесплатан MCP сервер отвореног кода. Он омогућава вашој AI апликацији да **претражује судске одлуке и прописе уживо на сајтовима државних органа и судова** у 125 јурисдикција и међународних судова. Сваки резултат садржи везу ка оригиналу. Може и да прикаже закон онако како је гласио на неки прошли датум, и да чита прописе из још 91 државе из записа Lexifina (не званични издавач). То је стандардни сервер за Model Context Protocol (MCP), па ради у свакој апликацији која може да покрене локални MCP сервер: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio и другима.
 
+**Инсталација:**
+
+- **Claude Desktop (Mac или Windows):** [преузмите Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), двапут кликните на њега, па кликните на **Install**.
+- **Mac или Windows, све ваше AI апликације одједном:** [инсталациони програм за Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) или [инсталациони програм за Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows приказује упозорење за инсталациони програм; горе наведена датотека `.mcpb` га избегава ([детаљи](#брзи-почетак)).
+- **Програмери:** `claude mcp add fontes -- uvx fontes-mcp`, или погледајте [Брзи почетак](#брзи-почетак).
+
 - **За правнике и истраживаче:** постављајте питања обичним језиком. Ваша AI апликација претражује званични извор и цитира оно што пронађе, уз везу ка извору.
 - **За програмере:** један MCP сервер са девет фиксних алата за истраживање (плус `report_bug`); јурисдикција је параметар, па додавање држава не додаје алате. Python, Apache 2.0.
 - **Проверено са званичним текстом:** за данашњи текст холандских и британских прописа и одељака US Code, `get_law_on_date` такође преузима званичну страницу и каже да ли се запис Lexifina с њом подудара, наводећи пасусе који се разликују. Остале државе се не упоређују.
@@ -71,7 +77,11 @@ Fontes је бесплатан MCP сервер отвореног кода. О�
 
 ## Брзи почетак
 
-1. **Додајте Fontes у своју апликацију.**
+1. **Додајте Fontes у своју апликацију.** Свака апликација испод, осим Claude Desktop-а, захтева
+   [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` долази уз њега). Проверите
+   командом `uv --version`. Ако то не успе, инсталирајте uv: на macOS-у или Linux-у
+   `curl -LsSf https://astral.sh/uv/install.sh | sh`; на Windows-у (PowerShell)
+   `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** преузмите Fontes датотеку `.mcpb` из
      [најновијег издања](https://github.com/ykarapazar/fontes/releases/latest), двапут кликните
      на њу, па кликните **Install**.
@@ -80,9 +90,6 @@ Fontes је бесплатан MCP сервер отвореног кода. О�
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline и друге апликације:** налепите исечак
      за своју апликацију из [INSTALL.md](INSTALL.md#друге-апликације).
 
-   `uvx` долази уз [uv](https://docs.astral.sh/uv/getting-started/installation/). Да бисте
-   инсталирали uv на macOS-у или Linux-у: `curl -LsSf https://astral.sh/uv/install.sh | sh`. На
-   Windows-у (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Поново покрените апликацију.** Потпуно је затворите и поново отворите.
 3. **Питајте:** *„У којим јурисдикцијама Fontes може да претражује?“* Апликација треба да
    наброји државе.
@@ -93,6 +100,9 @@ Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Stud
 [најновијег издања](https://github.com/ykarapazar/fontes/releases/latest) и затворите те апликације пре него што га
 покренете. Детаљи:
 [INSTALL.md](INSTALL.md#инсталациони-програм-на-један-клик-mac-и-windows).
+
+**Windows:** инсталациони програм још није потписан кодом, па Windows пре покретања приказује упозорење „Windows protected your PC“. Кликните на **More info**, па на **Run anyway** ([зашто](../../CODE_SIGNING.md)). Ако користите само Claude Desktop, датотека `.mcpb` избегава овај екран.
+
 Неким изворима је потребан бесплатан кључ: погледајте [KEYS.md](KEYS.md).
 
 <!-- map:start -->

@@ -155,8 +155,9 @@ penginstal. Jika Anda tidak dapat menutup Claude Code, tambahkan Fontes ke dalam
 
 **Windows**
 
+Windows menampilkan peringatan untuk penginstal ini karena belum ditandatangani kode. Saat Anda mengklik dua kali, Windows menampilkan "Windows protected your PC": klik **More info**, lalu **Run anyway**. Jika Anda hanya menggunakan Claude Desktop, [berkas `.mcpb`](#claude-desktop) menghindari layar ini.
+
 1. Unduh penginstal Windows (`Fontes-Setup-….exe`) dari [rilis terbaru](https://github.com/ykarapazar/fontes/releases/latest) lalu klik dua kali.
-   - Jika Windows menampilkan "Windows protected your PC": klik **More info**, lalu **Run anyway**.
 2. Klik **Instal**. Jendela terbuka dan menyiapkan Fontes.
 3. Ketika ditanya apakah akan mengirim jumlah penggunaan anonim, tekan Enter untuk tidak.
 4. Penginstal menanyakan apakah akan menambahkan kunci sekarang. Tekan Enter untuk melewati; lihat

@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Ibyemezo by'inkiko n'amategeko ku porogaramu yawe ya AI, bisomwa ako kanya ku mbuga z'inkiko n'iza Leta.</p>
 <p class="note"><b>Beta</b> · ubuntu · kode ifunguye · <a href="../../status/?lang=rw">inkomoko zigenzurwa buri munsi</a></p>
 <p>Fontes ni seriveri MCP y'ubuntu ifite kode ifunguye. Ikora muri porogaramu iyo ari yo yose ishobora gukoresha seriveri ya Model Context Protocol iri kuri mudasobwa: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio n'izindi. Baza ikibazo cy'amategeko mu rurimi rusanzwe: porogaramu yawe ya AI ishakisha ibyemezo by'inkiko n'amategeko ako kanya ku mbuga za Leta n'iz'inkiko, mu mafasi y'ubutabera 125 no mu nkiko mpuzamahanga, kandi igaha buri gisubizo ihuza rijya ku nyandiko y'umwimerere. Inashobora kwerekana itegeko uko ryari rimeze ku itariki yo mu gihe cyashize, kandi igasoma amategeko y'ibihugu 91 by'inyongera biva mu ibaruramakuru rya Lexifina (si utangaza wemewe). Yakorewe abanyamategeko n'abashakashatsi mu mategeko, n'umuntu wese ushaka gusoma amategeko aho akomoka.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Kuramo Fontes.mcpb ya Claude Desktop</a></p>
+<p class="mute">Fungura dosiye, hanyuma ukande Install, kuri Mac cyangwa Windows. Kugira ngo ushyireho porogaramu zawe zose z'AI icyarimwe, koresha <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">porogaramu yo gushyiraho ya Mac</a> cyangwa <a href="https://github.com/ykarapazar/fontes/releases/latest">iya Windows</a> (Windows yerekana umuburo ku porogaramu yo gushyiraho; dosiye ya `.mcpb` irawirinda). Ku bakora porogaramu: reba <a href="#install">Kuyishyiraho</a>.</p>
 <nav aria-label="Amahuza y'ingenzi"><ul>
 <li><a href="../../status/?lang=rw">Uko inkomoko zihagaze</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/rw/README.md#ibyo-igeraho">Imbonerahamwe y'ibyo igeraho</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes ni ubufasha mu bushakashatsi, si inama mu by'amategeko, kandi kuyikoresha ntibitera umubano w'umunyamategeko n'umukiliya. Itangwa "uko iri", nta garanti (reba <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">uruhushya rwa Apache 2.0</a>). Inkomoko zimwe ni verisiyo zivuga ku mugaragaro ko atari iza Leta, kandi buri nkomoko ifite amabwiriza yayo y'ikoreshwa; Fontes ibivuga mu bisubizo byayo. Soma icyemezo cyose cyangwa ingingo yose mbere yo kuyishingiraho. Fontes irigenga kandi ntifitanye isano n'urukiko, Leta cyangwa utangaza uwo ari we wese.</p>
 
-<h2>Kuyishyiraho</h2>
+<h2 id="install">Kuyishyiraho</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> kuramo dosiye <code>.mcpb</code> ya Fontes muri <a href="https://github.com/ykarapazar/fontes/releases/latest">verisiyo iheruka</a>, uyikandeho kabiri, hanyuma ukande <strong>Install</strong>.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> iza hamwe na <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Kuri macOS cyangwa Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Kuri Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">Iyi nyandiko ikora muri Cursor, Windsurf, Gemini CLI, LM Studio na Cline. Ibikoresho bya kera bya VS Code (<code>.vscode/mcp.json</code>) bikoresha <code>servers</code> aho gukoresha <code>mcpServers</code>, naho Zed ikoresha <code>context_servers</code>; igitabo cy'hejuru kirimo buri kimwe.</p>
+<p><code>uvx</code> iza hamwe na <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Reba ukoresheje <code>uv --version</code>; niba bitagenze neza, shyiraho uv. Kuri macOS cyangwa Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Kuri Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Hanyuma ongera utangize porogaramu ubaze: <em>"Ni ayahe mafasi y'ubutabera Fontes ishobora gushakishamo?"</em></p>
 <p class="mute">Kuri Mac cyangwa PC ya Windows, porogaramu yo gushyiraho ukanze rimwe ishyira Fontes muri Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio na Cline, muri buri imwe iri kuri mudasobwa yawe, hanyuma ikagusaba niba yakongeraho imfunguzo zawe. Kuramo porogaramu yo gushyiraho ya mudasobwa yawe muri <a href="https://github.com/ykarapazar/fontes/releases/latest">verisiyo iheruka gusohoka</a> kandi ufunge izo porogaramu mbere yo kuyikoresha. Ibisobanuro biri mu <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/rw/INSTALL.md#porogaramu-yo-gushyiraho-ukanze-rimwe-mac-na-windows">buyobozi bwo kuyishyiraho</a>. Inkomoko zimwe zikenera urufunguzo rw'ubuntu: reba <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/rw/KEYS.md">KEYS.md</a>.</p>
 

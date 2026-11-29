@@ -17,6 +17,12 @@ Fontes 是免費、開放原始碼的 MCP 伺服器。伊予你的 AI 應用程�
 伺服器，所以佇任何會當執行本機 MCP 伺服器的應用程式內底攏會當用：Claude Desktop、Claude Code、
 OpenAI Codex、Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、LM Studio 等等。
 
+**安裝：**
+
+- **Claude Desktop（Mac 抑是 Windows）：** 對[Fontes.mcpb 下載](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)，揤兩下，閣揤 **Install**。
+- **Mac 抑是 Windows，你的 AI 應用程式全部一擺設定：** 對[Mac 安裝程式](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip)抑是[Windows 安裝程式](https://github.com/ykarapazar/fontes/releases/latest)。Windows 會對安裝程式顯示警告；上面的 `.mcpb` 檔案會避開這个（[詳細](#快速開始)）。
+- **開發者：** `claude mcp add fontes -- uvx fontes-mcp`，抑是看[快速開始](#快速開始)。
+
 - **予律師佮研究人員：** 用平常講話的方式問就會使。你的 AI 應用程式會檢索官方來源，引用伊揣著的內容，
   附來源的連結。
 - **予開發者：** 一个 MCP 伺服器，九个固定的研究工具（另外閣有 `report_bug`）；法域是一个參數，
@@ -77,7 +83,7 @@ Fontes 會當檢索佗一寡法域？
 
 ## 快速開始
 
-1. **共 Fontes 加入你的應用程式。**
+1. **共 Fontes 加入你的應用程式。** 除了 Claude Desktop 以外，下面的每一个應用程式攏需要 [uv](https://docs.astral.sh/uv/getting-started/installation/)（`uvx` 是佮伊做伙來的）。用 `uv --version` 檢查。若是失敗，就安裝 uv：佇 macOS 抑是 Linux 頂：`curl -LsSf https://astral.sh/uv/install.sh | sh`；佇 Windows（PowerShell）頂：`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`。
    - **Claude Desktop：** 對[最新版本](https://github.com/ykarapazar/fontes/releases/latest)下載
      Fontes 的 `.mcpb` 檔案，揤兩下，閣揤 **Install**。
    - **Codex：** `codex mcp add fontes -- uvx fontes-mcp`
@@ -85,9 +91,6 @@ Fontes 會當檢索佗一寡法域？
    - **Cursor、VS Code、Gemini CLI、Zed、LM Studio、Cline 佮其他的應用程式：** 對
      [INSTALL.md](INSTALL.md#其他的應用程式) 複製適合你應用程式的設定片段貼起去。
 
-   `uvx` 是佮 [uv](https://docs.astral.sh/uv/getting-started/installation/) 做伙來的。佇 macOS 抑是
-   Linux 頂安裝 uv：`curl -LsSf https://astral.sh/uv/install.sh | sh`。佇 Windows
-   （PowerShell）頂：`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`。
 2. **重新啟動應用程式。** 共伊完全關掉，閣再拍開。
 3. **問：** *「Fontes 會當檢索佗一寡法域？」* 伊應該會列出這寡國家。
 
@@ -95,6 +98,9 @@ Fontes 會當檢索佗一寡法域？
 Gemini CLI、Zed、LM Studio 佮 Cline 內底設定 Fontes（你電腦頂有的逐个），閣問你欲加金鑰無。
 請對[最新版本](https://github.com/ykarapazar/fontes/releases/latest)下載你電腦用的安裝程式，執行進前請先關掉這寡應用程式。
 詳細：[INSTALL.md](INSTALL.md#一鍵安裝程式mac-佮-windows)。
+
+**Windows：** 安裝程式猶無用程式碼簽章，所以 Windows 佇伊執行進前會顯示「Windows 已保護您的電腦」。揤 **其他資訊**，閣揤 **仍要執行**（[原因](../../CODE_SIGNING.md)）。若是你只用 Claude Desktop，`.mcpb` 檔案會避開這个畫面。
+
 有一寡來源需要免費的金鑰：請看 [KEYS.md](KEYS.md)。
 
 <!-- map:start -->

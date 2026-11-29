@@ -22,6 +22,12 @@ Context Protocol (MCP), οπότε λειτουργεί σε κάθε εφαρμ
 MCP: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio και άλλες.
 
+**Εγκατάσταση:**
+
+- **Claude Desktop (Mac ή Windows):** [κατεβάστε το Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), κάντε διπλό κλικ σε αυτό και έπειτα κάντε κλικ στο **Install**.
+- **Mac ή Windows, όλες οι εφαρμογές ΤΝ σας μαζί:** το [πρόγραμμα εγκατάστασης για Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ή το [πρόγραμμα εγκατάστασης για Windows](https://github.com/ykarapazar/fontes/releases/latest). Τα Windows εμφανίζουν προειδοποίηση για το πρόγραμμα εγκατάστασης· το αρχείο `.mcpb` παραπάνω την αποφεύγει ([λεπτομέρειες](#γρήγορο-ξεκίνημα)).
+- **Προγραμματιστές:** `claude mcp add fontes -- uvx fontes-mcp`, ή δείτε το [Γρήγορο ξεκίνημα](#γρήγορο-ξεκίνημα).
+
 - **Για νομικούς και ερευνητές:** ρωτήστε σε απλή γλώσσα. Η εφαρμογή ΤΝ αναζητά στην επίσημη
   πηγή και παραθέτει ό,τι βρίσκει, με σύνδεσμο προς την πηγή.
 - **Για προγραμματιστές:** ένας διακομιστής MCP με εννέα σταθερά εργαλεία έρευνας (και
@@ -86,7 +92,11 @@ Windsurf, Zed, LM Studio και άλλες.
 
 ## Γρήγορο ξεκίνημα
 
-1. **Προσθέστε το Fontes στην εφαρμογή σας.**
+1. **Προσθέστε το Fontes στην εφαρμογή σας.** Όλες οι εφαρμογές παρακάτω εκτός από το Claude Desktop χρειάζονται
+   [uv](https://docs.astral.sh/uv/getting-started/installation/) (το `uvx` περιλαμβάνεται σε αυτό). Ελέγξτε με
+   `uv --version`. Αν αποτύχει, εγκαταστήστε το uv: σε macOS ή Linux
+   `curl -LsSf https://astral.sh/uv/install.sh | sh`· σε Windows (PowerShell)
+   `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** κατεβάστε το αρχείο `.mcpb` του Fontes από την
      [τελευταία έκδοση](https://github.com/ykarapazar/fontes/releases/latest), κάντε διπλό
      κλικ σε αυτό και έπειτα κάντε κλικ στο **Install**.
@@ -94,10 +104,6 @@ Windsurf, Zed, LM Studio και άλλες.
    - **Claude Code:** `claude mcp add fontes -- uvx fontes-mcp`
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline και άλλες εφαρμογές:** επικολλήστε το
      απόσπασμα για την εφαρμογή σας από το [INSTALL.md](INSTALL.md#άλλες-εφαρμογές).
-
-   Το `uvx` περιλαμβάνεται στο [uv](https://docs.astral.sh/uv/getting-started/installation/).
-   Για να εγκαταστήσετε το uv σε macOS ή Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`.
-   Σε Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Επανεκκινήστε την εφαρμογή.** Κλείστε την εντελώς και ανοίξτε την ξανά.
 3. **Ρωτήστε:** *«Σε ποιες δικαιοδοσίες μπορεί να αναζητήσει το Fontes;»* Θα πρέπει να λάβετε
    μια λίστα χωρών.
@@ -106,6 +112,9 @@ Windsurf, Zed, LM Studio και άλλες.
 Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio και Cline, σε καθένα που υπάρχει
 στον υπολογιστή σας, και προσφέρεται να προσθέσει τα κλειδιά σας. Κατεβάστε το πρόγραμμα εγκατάστασης για τον υπολογιστή σας από την [τελευταία έκδοση](https://github.com/ykarapazar/fontes/releases/latest)
 και κλείστε αυτές τις εφαρμογές πριν το εκτελέσετε. Λεπτομέρειες: [INSTALL.md](INSTALL.md#πρόγραμμα-εγκατάστασης-με-ένα-κλικ-mac-και-windows).
+
+**Windows:** το πρόγραμμα εγκατάστασης δεν είναι ακόμη υπογεγραμμένο με κώδικα, οπότε τα Windows εμφανίζουν «Windows protected your PC» πριν από την εκτέλεση. Κάντε κλικ στο **More info** και έπειτα στο **Run anyway** ([γιατί](../../CODE_SIGNING.md)). Αν χρησιμοποιείτε μόνο το Claude Desktop, το αρχείο `.mcpb` αποφεύγει αυτή την οθόνη.
+
 Ορισμένες πηγές χρειάζονται δωρεάν κλειδί: δείτε το [KEYS.md](KEYS.md).
 
 <!-- map:start -->

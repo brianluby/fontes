@@ -21,6 +21,12 @@ ofisyèl la). Se yon sèvè Model Context Protocol (MCP) estanda, kidonk li mach
 yon sèvè MCP lokal mache: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio ak lòt ankò.
 
+**Enstalasyon:**
+
+- **Claude Desktop (Mac oswa Windows):** [telechaje Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), klike de fwa sou li, epi klike sou **Install**.
+- **Mac oswa Windows, tout aplikasyon IA ou yo an menm tan:** [enstalatè Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) oswa [enstalatè Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows montre yon avètisman pou enstalatè a; fichye `.mcpb` ki anwo a evite li ([detay](#kòmanse-rapid)).
+- **Devlopè:** `claude mcp add fontes -- uvx fontes-mcp`, oswa gade [Kòmanse rapid](#kòmanse-rapid).
+
 - **Pou avoka ak chèchè:** poze kesyon ou nan langaj tou senp. Aplikasyon IA ou a fè rechèch nan sous
   ofisyèl la epi li site sa li jwenn, ak lyen sous la.
 - **Pou devlopè:** yon sèl sèvè MCP ak nèf zouti rechèch fiks (plis `report_bug`); jiridiksyon an se yon
@@ -83,7 +89,7 @@ Eta sous yo (verifye chak jou): [ykarapazar.github.io/fontes/status/](https://yk
 
 ## Kòmanse rapid
 
-1. **Ajoute Fontes nan aplikasyon ou.**
+1. **Ajoute Fontes nan aplikasyon ou.** Chak aplikasyon ki anba a, eksepte Claude Desktop, bezwen [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` vini ak li). Tcheke ak `uv --version`. Si sa echwe, enstale uv: sou macOS oswa Linux, `curl -LsSf https://astral.sh/uv/install.sh | sh`; sou Windows (PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** telechaje fichye `.mcpb` Fontes la nan
      [dènye vèsyon an](https://github.com/ykarapazar/fontes/releases/latest), klike de fwa sou li, epi
      klike sou **Install**.
@@ -92,9 +98,6 @@ Eta sous yo (verifye chak jou): [ykarapazar.github.io/fontes/status/](https://yk
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline ak lòt aplikasyon:** kole moso kòd pou
      aplikasyon ou a ki nan [INSTALL.md](INSTALL.md#lòt-aplikasyon).
 
-   `uvx` vini ak [uv](https://docs.astral.sh/uv/getting-started/installation/). Pou enstale uv sou macOS
-   oswa Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Sou Windows (PowerShell):
-   `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Relanse aplikasyon an.** Fèmen l nèt epi louvri l ankò.
 3. **Mande:** *"Nan ki jiridiksyon Fontes ka fè rechèch?"* Li ta dwe bay lis peyi yo.
 
@@ -104,6 +107,9 @@ li ofri w pou ajoute kle ou yo. Telechaje enstalatè pou òdinatè ou nan
 [dènye vèsyon an](https://github.com/ykarapazar/fontes/releases/latest) epi fèmen aplikasyon sa yo anvan
 ou lanse l. Detay:
 [INSTALL.md](INSTALL.md#enstalatè-an-yon-sèl-klik-mac-ak-windows).
+
+**Windows:** enstalatè a poko siyen ak kòd, kidonk Windows montre "Windows protected your PC" anvan li kouri. Klike sou **More info**, epi sou **Run anyway** ([poukisa](../../CODE_SIGNING.md)). Si ou sèlman itilize Claude Desktop, fichye `.mcpb` la evite ekran sa a.
+
 Kèk sous bezwen yon kle gratis: gade [KEYS.md](KEYS.md).
 
 <!-- map:start -->

@@ -158,9 +158,9 @@ Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Stu
 
 **Windows**
 
+Windows бул орнотуучу үчүн эскертүү көрсөтөт, анткени ал азырынча коддук кол тамга менен кол коюлган эмес. Эки жолу басканда Windows “Windows protected your PC” деп көрсөтөт: **More info**, андан кийин **Run anyway** басыңыз. Эгер Claude Desktop гана колдонсоңуз, [`.mcpb` файлы](#claude-desktop) бул экранды көрсөтпөйт.
+
 1. Windows орнотуучусун (`Fontes-Setup-….exe`) [акыркы релизден](https://github.com/ykarapazar/fontes/releases/latest) жүктөп алыңыз жана эки жолу басыңыз.
-   - Эгер Windows “Windows protected your PC” деп көрсөтсө: **More info**, андан кийин
-     **Run anyway** басыңыз.
 2. **Орнотуу** басыңыз. Терезе ачылып, Fontes'ти орнотот.
 3. Анонимдүү колдонуу сандарын жөнөтүү керекпи деп суралганда, “жок” үчүн Enter басыңыз.
 4. Ал ачкычтарды азыр кошуу керекпи деп сурайт. Өткөрүп жиберүү үчүн Enter басыңыз;

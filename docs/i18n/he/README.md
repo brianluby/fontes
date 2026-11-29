@@ -18,6 +18,12 @@ Fontes הוא שרת MCP חינמי בקוד פתוח. הוא מאפשר ליי�
 ולכן הוא עובד בכל יישום שיכול להפעיל שרת MCP מקומי: Claude Desktop, ‏Claude Code, ‏OpenAI Codex,
 ‏Cursor, ‏VS Code (GitHub Copilot), ‏Gemini CLI, ‏Windsurf, ‏Zed, ‏LM Studio ועוד.
 
+**התקנה:**
+
+- **Claude Desktop (Mac או Windows):** [הורידו את Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), לחצו עליו לחיצה כפולה, ואז לחצו על **Install**.
+- **Mac או Windows, כל יישומי ה-AI שלכם בבת אחת:** [תוכנית ההתקנה ל-Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) או [תוכנית ההתקנה ל-Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows מציג אזהרה לתוכנית ההתקנה; קובץ ה-`.mcpb` שלמעלה נמנע ממנה ([פרטים](#התחלה-מהירה)).
+- **מפתחים:** `claude mcp add fontes -- uvx fontes-mcp`, או ראו את [התחלה מהירה](#התחלה-מהירה).
+
 - **לעורכי דין ולחוקרים:** שאלו בשפה פשוטה. יישום ה-AI שלכם מחפש במקור הרשמי ומצטט ממה
   שהוא מוצא, עם הקישור למקור.
 - **למפתחים:** שרת MCP אחד עם תשעה כלי מחקר קבועים (ובנוסף `report_bug`); תחום השיפוט הוא
@@ -81,7 +87,7 @@ Fontes הוא שרת MCP חינמי בקוד פתוח. הוא מאפשר ליי�
 
 ## התחלה מהירה
 
-1. **הוסיפו את Fontes ליישום שלכם.**
+1. **הוסיפו את Fontes ליישום שלכם.** כל יישום שלמטה, מלבד Claude Desktop, צריך את [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` מגיע איתו). בדקו עם `uv --version`. אם זה נכשל, התקינו את uv: ב-macOS או ב-Linux, `curl -LsSf https://astral.sh/uv/install.sh | sh`; ב-Windows ‏(PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** הורידו את קובץ ה-`.mcpb` של Fontes
      [מהגרסה האחרונה](https://github.com/ykarapazar/fontes/releases/latest), לחצו עליו לחיצה
      כפולה, ואז לחצו על **Install**.
@@ -90,9 +96,6 @@ Fontes הוא שרת MCP חינמי בקוד פתוח. הוא מאפשר ליי�
    - **Cursor, ‏VS Code, ‏Gemini CLI, ‏Zed, ‏LM Studio, ‏Cline ויישומים אחרים:** הדביקו את קטע
      ההגדרות של היישום שלכם מתוך [INSTALL.md](INSTALL.md#יישומים-אחרים).
 
-   `uvx` מגיע עם [uv](https://docs.astral.sh/uv/getting-started/installation/). כדי להתקין את
-   uv ב-macOS או ב-Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. ב-Windows
-   ‏(PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **הפעילו מחדש את היישום.** צאו ממנו לגמרי ופתחו אותו שוב.
 3. **שאלו:** *"באילו תחומי שיפוט Fontes יכול לחפש?"* הוא אמור להציג את רשימת המדינות.
 
@@ -101,6 +104,9 @@ Fontes הוא שרת MCP חינמי בקוד פתוח. הוא מאפשר ליי�
 מציעה להוסיף את המפתחות שלכם. הורידו את תוכנית ההתקנה למחשב שלכם מ[הגרסה האחרונה](https://github.com/ykarapazar/fontes/releases/latest) וצאו
 מיישומים אלה לפני שאתם מפעילים אותה.
 פרטים: [INSTALL.md](INSTALL.md#תוכנית-התקנה-בלחיצה-אחת-mac-ו-windows).
+
+**Windows:** תוכנית ההתקנה עדיין לא חתומה בקוד, ולכן Windows מציג "Windows protected your PC" לפני שהיא פועלת. לחצו על **More info**, ואז על **Run anyway** ([למה](../../CODE_SIGNING.md)). אם אתם משתמשים רק ב-Claude Desktop, קובץ ה-`.mcpb` נמנע מהמסך הזה.
+
 חלק מהמקורות דורשים מפתח חינמי: ראו [KEYS.md](KEYS.md).
 
 <!-- map:start -->

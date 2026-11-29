@@ -22,6 +22,12 @@ Protocol (MCP) սերվեր է, ուստի աշխատում է ցանկացած 
 MCP սերվեր՝ Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio և այլն։
 
+**Տեղադրում։**
+
+- **Claude Desktop (Mac կամ Windows).** ներբեռնեք [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), կրկնակի սեղմեք դրա վրա, ապա սեղմեք **Install**։
+- **Mac կամ Windows, բոլոր AI հավելվածները միանգամից.** [Mac տեղադրիչը](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) կամ [Windows տեղադրիչը](https://github.com/ykarapazar/fontes/releases/latest)։ Windows-ը տեղադրիչի համար զգուշացում է ցույց տալիս. վերևի `.mcpb` ֆայլը դրանից խուսափում է ([մանրամասն](#արագ-մեկնարկ))։
+- **Մշակողներ.** `claude mcp add fontes -- uvx fontes-mcp`, կամ տե՛ս [Արագ մեկնարկը](#արագ-մեկնարկ)։
+
 - **Իրավաբանների և հետազոտողների համար.** հարցրեք սովորական լեզվով։ Ձեր AI հավելվածը որոնում է
   պաշտոնական աղբյուրում և մեջբերում է գտածը՝ աղբյուրի հղումով։
 - **Մշակողների համար.** մեկ MCP սերվեր՝ ինը կայուն հետազոտական գործիքներով (գումարած
@@ -86,7 +92,11 @@ Windsurf, Zed, LM Studio և այլն։
 
 ## Արագ մեկնարկ
 
-1. **Ավելացրեք Fontes-ը ձեր հավելվածին։**
+1. **Ավելացրեք Fontes-ը ձեր հավելվածին։** Բոլոր հավելվածները, բացի Claude Desktop-ից, պահանջում են
+   [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx`-ը գալիս է դրա հետ)։ Ստուգեք
+   `uv --version`-ով։ Եթե դա չի աշխատում, տեղադրեք uv-ն. macOS-ում կամ Linux-ում՝
+   `curl -LsSf https://astral.sh/uv/install.sh | sh`. Windows-ում (PowerShell)՝
+   `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`։
    - **Claude Desktop.** ներբեռնեք Fontes-ի `.mcpb` ֆայլը
      [վերջին թողարկումից](https://github.com/ykarapazar/fontes/releases/latest), կրկնակի սեղմեք
      դրա վրա, ապա սեղմեք **Install**։
@@ -95,9 +105,6 @@ Windsurf, Zed, LM Studio և այլն։
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline և այլ հավելվածներ.** տեղադրեք ձեր
      հավելվածի կարգավորման հատվածը [INSTALL.md](INSTALL.md#այլ-հավելվածներ)-ից։
 
-   `uvx`-ը գալիս է [uv](https://docs.astral.sh/uv/getting-started/installation/)-ի հետ։ uv-ն
-   macOS-ում կամ Linux-ում տեղադրելու համար՝ `curl -LsSf https://astral.sh/uv/install.sh | sh`։
-   Windows-ում (PowerShell)՝ `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`։
 2. **Վերագործարկեք հավելվածը։** Ամբողջությամբ փակեք այն և նորից բացեք։
 3. **Հարցրեք.** *«Ո՞ր իրավազորություններում կարող է որոնել Fontes-ը»։* Հավելվածը պետք է ցույց տա
    երկրների ցանկ։
@@ -108,6 +115,9 @@ Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio և Cline հավելված�
 ձեր համակարգչի տեղադրիչը [վերջին թողարկումից](https://github.com/ykarapazar/fontes/releases/latest) և գործարկելուց առաջ
 փակեք այդ հավելվածները։ Մանրամասները՝
 [INSTALL.md](INSTALL.md#մեկ-սեղմումով-տեղադրիչ-mac-և-windows)։
+
+**Windows.** տեղադրիչը դեռ կոդով ստորագրված չէ, ուստի Windows-ը գործարկելուց առաջ ցույց է տալիս «Windows protected your PC»։ Սեղմեք **More info**, ապա **Run anyway** ([ինչու](../../CODE_SIGNING.md))։ Եթե օգտագործում եք միայն Claude Desktop, `.mcpb` ֆայլը այս էկրանից խուսափում է։
+
 Որոշ աղբյուրներ պահանջում են անվճար բանալի. տե՛ս [KEYS.md](KEYS.md)։
 
 <!-- map:start -->

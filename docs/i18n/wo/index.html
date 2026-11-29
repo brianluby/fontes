@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Àtte yi ak yoon yi ci sa aplikasioŋ AI, ñu jàng leen ci sit internet yu àttekaay yi ak yu Nguur gi ci saa si.</p>
 <p class="note"><b>Beta</b> · ci neen · open source · <a href="../../status/?lang=wo">cosaan yi, ñu saytu leen bés bu nekk</a></p>
 <p>Fontes ab serwëer MCP la bu ñu joxe ci neen te seen kood ubbiku na. Dafay dox ci bépp aplikasioŋ bu mën a doxal ab serwëer Model Context Protocol ci ordinatëer bi: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ak yeneen. Laajal ab laaj ci yoon ci làkk wu yomb: sa aplikasioŋ AI dafay wut ci saa si àtte yi àttekaay yi def ak yoon yi ci sit internet yu Nguur gi ak yu àttekaay yi, ci 125 juridiction ak àttekaay yu adduna, te dafay boole bépp njeexital ak lëkkalekaay bu jëm ci mbind mu njëkk mi. Mën na it wone benn yoon ni mu tegoon ci benn bés bu njëkk, te mu jàng yoonu 91 réew yeneen ci mbind mu Lexifina (du cosaan bu Nguur gi). Ñu defar ko ngir layookat yi ak gëstukat yi ci yoon, ak ngir ku bëgg a jàng yoon bi ci cosaanam.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Yebal Fontes.mcpb ngir Claude Desktop</a></p>
+<p class="mute">Ubbil fichier bi, te nga cuq <strong>Install</strong> ci Mac walla Windows. Ngir samp ñépp say aplikasioŋ AI ci benn waxtu, jëfandikoo <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">programu samp bu Mac</a> walla <a href="https://github.com/ykarapazar/fontes/releases/latest">programu samp bu Windows</a> (programu samp bu Windows dafay wone xaatim; fichier <code>.mcpb</code> bi du ko wone). Defarkat yi: xool <a href="#install">Samp</a>.</p>
 <nav aria-label="Lëkkalekaay yu mag yi"><ul>
 <li><a href="../../status/?lang=wo">Mbiru cosaan yi</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/wo/README.md#li-mu-laal">Tablo li mu laal</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes dimbalinu gëstu la, du ndigal ci yoon, te jëfandikoo ko du sos diggante layookat ak kiliyaan. Ni mu mel lañu koy joxe ("as is"), te amul benn garanti (xoolal <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">licence Apache 2.0</a>). Am na ay cosaan yu wax ci lu leer ne duñu sumb yu Nguur gi, te cosaan bu nekk am na ay sàrtam ci jëfandikoo; Fontes dafay ko wax ci ay tontoom. Jàngal àtte bi walla xaaju yoon bi bépp balaa ngay ko wóolu. Fontes dafa moom boppam te bokkul ci benn àttekaay, Nguur walla ki siiwal.</p>
 
-<h2>Samp</h2>
+<h2 id="install">Samp</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> yebal fichier <code>.mcpb</code> bu Fontes ci <a href="https://github.com/ykarapazar/fontes/releases/latest">sumb bu mujj bi</a>, cuqal ko ñaari yoon, te nga cuq <strong>Install</strong>.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> ak <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> lañuy ànd. Ci macOS walla Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Ci Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">Lii dafay liggéey ci Cursor, Windsurf, Gemini CLI, LM Studio ak Cline. Réglage VS Code yu yaatu (<code>.vscode/mcp.json</code>) dañuy jëfandikoo <code>servers</code> ci kaw <code>mcpServers</code>, te Zed dafay jëfandikoo <code>context_servers</code>; gidu bi ci kaw dafay joxe ci benn-benn.</p>
+<p><code>uvx</code> ak <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> lañuy ànd. Seetal ko ak <code>uv --version</code>; su dee, samp ko. Ci macOS walla Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Ci Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Ginnaaw loolu, tàmbaliwaatal aplikasioŋ bi te laaj: <em>"Ci ban juridiction la Fontes mën a wut?"</em></p>
 <p class="mute">Ci Mac walla PC Windows, programu samp ci benn klig dafay samp Fontes ci Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ak Cline, ci bu nekk ci yu nekk ci sa ordinatëer, te ginnaaw loolu dafay la laaj ndax mu yokk say caabi. Yebal ko ci <a href="https://github.com/ykarapazar/fontes/releases/latest">sumb bu mujj bi</a> te tëjal aplikasioŋ yooyu balaa ngay ko doxal. Leeral yi ci <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/wo/INSTALL.md#programu-samp-ci-benn-klig-mac-ak-windows">gidu samp bi</a>. Am na ay cosaan yu soxla caabi bu ñu joxe ci neen: xoolal <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/wo/KEYS.md">KEYS.md</a>.</p>
 

@@ -157,10 +157,10 @@ stattdessen mit `claude mcp add` hinzu (siehe [Claude Code](#claude-code)).
 
 **Windows**
 
+Windows zeigt bei diesem Installationsprogramm eine Warnung, weil es noch nicht code-signiert ist. Wenn Sie darauf doppelklicken, zeigt Windows „Der Computer wurde durch Windows geschützt“: Klicken Sie auf **Weitere Informationen** und dann auf **Trotzdem ausführen**. Wenn Sie nur Claude Desktop nutzen, vermeidet die [`.mcpb`-Datei](#claude-desktop) diese Anzeige.
+
 1. Laden Sie das Windows-Installationsprogramm (`Fontes-Setup-….exe`) aus dem
    [neuesten Release](https://github.com/ykarapazar/fontes/releases/latest) herunter und doppelklicken Sie darauf.
-   - Wenn Windows „Der Computer wurde durch Windows geschützt“ anzeigt: Klicken Sie auf **Weitere
-     Informationen** und dann auf **Trotzdem ausführen**.
 2. Klicken Sie auf **Installieren**. Ein Fenster öffnet sich und richtet Fontes ein.
 3. Wenn Sie gefragt werden, ob anonyme Nutzungszahlen gesendet werden sollen, drücken Sie Enter für
    Nein.

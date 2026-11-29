@@ -149,8 +149,9 @@ VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio ও Cline।
 
 **Windows**
 
+এই ইনস্টলারের জন্য Windows একটি সতর্কবার্তা দেখায়, কারণ এতে এখনো কোড সাইন করা হয়নি। ডাবল-ক্লিক করলে Windows বলে "Windows protected your PC": **More info**, তারপর **Run anyway**-এ ক্লিক করুন। শুধু Claude Desktop ব্যবহার করলে [`.mcpb` ফাইল](#claude-desktop) এই পর্দা এড়িয়ে যায়।
+
 1. Windows ইনস্টলার (`Fontes-Setup-….exe`) [সর্বশেষ রিলিজ](https://github.com/ykarapazar/fontes/releases/latest) থেকে ডাউনলোড করুন এবং ডাবল-ক্লিক করুন।
-   - Windows যদি "Windows protected your PC" দেখায়: **More info**-তে ক্লিক করুন, তারপর **Run anyway**-তে।
 2. **ইনস্টল করুন**-এ ক্লিক করুন। একটি উইন্ডো খুলে Fontes সেট আপ করবে।
 3. বেনামি ব্যবহার-গণনা পাঠানো হবে কি না জিজ্ঞাসা করা হলে "না"-র জন্য Enter চাপুন।
 4. এটি জিজ্ঞাসা করবে এখনই কী যোগ করবেন কি না। বাদ দিতে Enter চাপুন; দেখুন [কী যোগ করার ধাপ](#কী-যোগ-করার-ধাপ)।

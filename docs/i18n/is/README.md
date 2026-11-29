@@ -15,6 +15,12 @@
 
 Fontes er ókeypis MCP-þjónn með opnum hugbúnaði. Hann gerir gervigreindarforritinu þínu kleift að **fletta upp dómum og löggjöf í rauntíma á vefsíðum stjórnvalda og dómstóla** í 125 lögsögum og alþjóðlegum dómstólum. Hver niðurstaða tengir á frumritið. Hann getur einnig sýnt lög eins og þau voru á liðinni dagsetningu og lesið löggjöf frá 91 landi til viðbótar, úr skrá Lexifina (ekki opinber útgefandi). Þetta er staðlaður þjónn fyrir Model Context Protocol (MCP), svo hann virkar í hvaða forriti sem getur keyrt staðbundinn MCP-þjón: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio og fleirum.
 
+**Uppsetning:**
+
+- **Claude Desktop (Mac eða Windows):** sæktu [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), tvísmelltu á hana og smelltu svo á **Install**.
+- **Mac eða Windows, öll gervigreindarforritin þín í einu:** [Mac-uppsetningarforritið](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) eða [Windows-uppsetningarforritið](https://github.com/ykarapazar/fontes/releases/latest). Windows sýnir viðvörun fyrir uppsetningarforritið; `.mcpb`-skráin hér að ofan forðar henni ([nánar](#fljótleg-byrjun)).
+- **Forritarar:** `claude mcp add fontes -- uvx fontes-mcp`, eða sjá [Fljótlega byrjun](#fljótleg-byrjun).
+
 - **Fyrir lögfræðinga og fræðimenn:** spyrðu á venjulegu máli. Gervigreindarforritið þitt leitar í opinberu heimildinni og vitnar í það sem það finnur, með tengli á heimildina.
 - **Fyrir forritara:** einn MCP-þjónn með níu föstum verkfærum til heimildaleitar (auk `report_bug`); lögsagan er færibreyta, svo fleiri lönd bæta ekki við verkfærum. Python, Apache 2.0.
 - **Athugað gegn opinberum texta:** fyrir núgildandi texta hollenskrar og breskrar löggjafar og kafla í bandaríska lagasafninu (US Code) sækir `get_law_on_date` einnig opinberu síðuna og segir þér hvort skrá Lexifina stemmi við hana, og vitnar í þau atriði sem eru ólík. Önnur lönd eru ekki borin saman.
@@ -73,7 +79,7 @@ Tungumál: **íslenska** · [English](../../../README.md) · [简体中文](../z
 
 ## Fljótleg byrjun
 
-1. **Bættu Fontes við forritið þitt.**
+1. **Bættu Fontes við forritið þitt.** Öll forrit hér að neðan nema Claude Desktop þurfa [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` fylgir uv). Athugaðu með `uv --version`. Ef það bilar, settu uv upp: á macOS eða Linux, `curl -LsSf https://astral.sh/uv/install.sh | sh`; á Windows (PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** sæktu `.mcpb`-skrá Fontes úr
      [nýjustu útgáfunni](https://github.com/ykarapazar/fontes/releases/latest), tvísmelltu á hana
      og smelltu svo á **Install**.
@@ -82,9 +88,6 @@ Tungumál: **íslenska** · [English](../../../README.md) · [简体中文](../z
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline og önnur forrit:** límdu inn kóðabútinn
      fyrir forritið þitt úr [INSTALL.md](INSTALL.md#önnur-forrit).
 
-   `uvx` fylgir [uv](https://docs.astral.sh/uv/getting-started/installation/). Til að setja upp
-   uv á macOS eða Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Á Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Endurræstu forritið.** Lokaðu því alveg og opnaðu það aftur.
 3. **Spyrðu:** *„Í hvaða lögsögum getur Fontes leitað?“* Það ætti að telja upp löndin.
 
@@ -94,6 +97,9 @@ sem er á tölvunni þinni, og býðst síðan til að bæta við lyklunum þín
 [nýjustu útgáfunni](https://github.com/ykarapazar/fontes/releases/latest) og lokaðu þessum forritum áður en þú keyrir það.
 Nánar:
 [INSTALL.md](INSTALL.md#uppsetningarforrit-með-einum-smelli-mac-og-windows).
+
+**Windows:** uppsetningarforritið er ekki enn undirritað með kóða, svo Windows sýnir „Windows protected your PC“ áður en það keyrir. Smelltu á **More info** og svo **Run anyway** ([hvers vegna](../../CODE_SIGNING.md)). Ef þú notar aðeins Claude Desktop, forðast `.mcpb`-skráin þennan skjá.
+
 Sumar heimildir þurfa ókeypis lykil: sjá [KEYS.md](KEYS.md).
 
 <!-- map:start -->

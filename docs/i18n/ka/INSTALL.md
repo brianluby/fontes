@@ -159,9 +159,9 @@ Cline-ში.
 
 **Windows**
 
+Windows-ი ამ ინსტალერისთვის გაფრთხილებას აჩვენებს, რადგან ის ჯერ კოდით არ არის ხელმოწერილი. ორჯერ დაწკაპუნებისას Windows აჩვენებს „Windows protected your PC“-ს: დააწკაპუნეთ **More info**-ზე, შემდეგ **Run anyway**-ზე. თუ მხოლოდ Claude Desktop-ს იყენებთ, [`.mcpb` ფაილი](#claude-desktop) ამ ეკრანს გვერდს უვლის.
+
 1. ჩამოტვირთეთ Windows-ის ინსტალერი (`Fontes-Setup-….exe`) [უახლესი რელიზიდან](https://github.com/ykarapazar/fontes/releases/latest) და ორჯერ დააწკაპუნეთ მასზე.
-   - თუ Windows აჩვენებს „Windows protected your PC“: დააწკაპუნეთ **More info**-ზე, შემდეგ
-     **Run anyway**-ზე.
 2. დააწკაპუნეთ **დაყენება**-ზე. გაიხსნება ფანჯარა, რომელიც აყენებს Fontes-ს.
 3. როცა გკითხავთ, გაგზავნოს თუ არა გამოყენების ანონიმური სტატისტიკა, „არა“-ს საპასუხოდ
    დააჭირეთ Enter-ს.

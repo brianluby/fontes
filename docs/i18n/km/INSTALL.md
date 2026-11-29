@@ -149,8 +149,9 @@ Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Stu
 
 **Windows**
 
+កម្មវិធីដំឡើងនេះមានការព្រមានពី Windows ព្រោះវាមិនទាន់ត្រូវបានចុះហត្ថលេខាកូដនៅឡើយ។ នៅពេលចុចពីរដង Windows និយាយថា "Windows protected your PC"៖ ចុច **More info** បន្ទាប់មក **Run anyway**។ ប្រសិនបើអ្នកប្រើតែ Claude Desktop [ឯកសារ `.mcpb`](#claude-desktop) ជៀសវាងអេក្រង់នេះ។
+
 1. ទាញយកកម្មវិធីដំឡើងសម្រាប់ Windows (`Fontes-Setup-….exe`) ពី[កំណែចេញផ្សាយចុងក្រោយ](https://github.com/ykarapazar/fontes/releases/latest) ហើយចុចពីរដងលើវា។
-   - ប្រសិនបើ Windows បង្ហាញ "Windows protected your PC"៖ ចុច **More info** បន្ទាប់មក **Run anyway**។
 2. ចុច **ដំឡើង**។ បង្អួចមួយនឹងបើក ហើយដំឡើង Fontes។
 3. នៅពេលត្រូវបានសួរថាតើត្រូវផ្ញើចំនួននៃការប្រើប្រាស់អនាមិកឬទេ សូមចុច Enter ដើម្បីបដិសេធ។
 4. វាសួរថាតើត្រូវបន្ថែមកូនសោឥឡូវនេះឬទេ។ ចុច Enter ដើម្បីរំលង; សូមមើល [ជំហានកូនសោ](#ជំហានកូនសោ)។

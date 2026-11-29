@@ -159,9 +159,9 @@ bilen goşuň ([Claude Code](#claude-code) serediň).
 
 **Windows**
 
+Windows bu gurnaýjy üçin duýduryş görkezýär, sebäbi ol entek kod bilen gol çekilmedi. Oňa iki gezek basanyňyzda, Windows “Windows protected your PC” diýip görkezýär: **More info** basyň, soňra **Run anyway** basyň. Diňe Claude Desktop ulanýan bolsaňyz, [`.mcpb` faýly](#claude-desktop) bu ekrany geçýär.
+
 1. Windows gurnaýjysyny (`Fontes-Setup-….exe`) [iň soňky neşirden](https://github.com/ykarapazar/fontes/releases/latest) ýükläp, iki gezek basyň.
-   - Eger Windows “Windows protected your PC” diýip görkezse: **More info**, soňra
-     **Run anyway** basyň.
 2. **Gurnamak** basyň. Penjire açylyp, Fontes-i sazlaýar.
 3. Anonim ulanyş sanlaryny ibermelidigi soralanda, “ýok” üçin Enter düwmesine basyň.
 4. Ol açarlary häzir goşmalydygyny soraýar. Geçmek üçin Enter düwmesine basyň;

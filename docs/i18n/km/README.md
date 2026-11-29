@@ -15,6 +15,12 @@
 
 Fontes គឺជាម៉ាស៊ីនមេ MCP ឥតគិតថ្លៃ និងជាកូដចំហ។ វាអនុញ្ញាតឱ្យកម្មវិធី AI របស់អ្នក **ស្វែងរកសេចក្ដីសម្រេចរបស់តុលាការ និងលិខិតបទដ្ឋានគតិយុត្តដោយផ្ទាល់នៅលើគេហទំព័ររបស់រដ្ឋាភិបាល និងតុលាការ** នៅក្នុង 125 យុត្តាធិការ និងតុលាការអន្តរជាតិ។ លទ្ធផលនីមួយៗមានតំណភ្ជាប់ទៅកាន់ឯកសារដើម។ វាក៏អាចបង្ហាញច្បាប់ដូចដែលវាមាននៅកាលបរិច្ឆេទមួយក្នុងអតីតកាល ហើយអានលិខិតបទដ្ឋានគតិយុត្តពីប្រទេសចំនួន 91 ទៀត ពីកំណត់ត្រារបស់ Lexifina (មិនមែនជាអ្នកបោះពុម្ពផ្សាយផ្លូវការ)។ វាគឺជាម៉ាស៊ីនមេ Model Context Protocol (MCP) ស្តង់ដារ ដូច្នេះវាដំណើរការក្នុងកម្មវិធីណាក៏ដោយដែលអាចដំណើរការម៉ាស៊ីនមេ MCP មូលដ្ឋានបាន៖ Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio និងកម្មវិធីផ្សេងទៀត។
 
+**ដំឡើង៖**
+
+- **Claude Desktop (Mac ឬ Windows)៖** ទាញយក [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb) ចុចពីរដងលើវា បន្ទាប់មកចុច **Install**។
+- **Mac ឬ Windows, កម្មវិធី AI ទាំងអស់របស់អ្នកក្នុងពេលតែមួយ៖** [កម្មវិធីដំឡើង Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ឬ [កម្មវិធីដំឡើង Windows](https://github.com/ykarapazar/fontes/releases/latest)។ Windows បង្ហាញការព្រមានសម្រាប់កម្មវិធីដំឡើង; ឯកសារ `.mcpb` ខាងលើជៀសវាងវា ([ព័ត៌មានលម្អិត](#ចាប់ផ្ដើមរហ័ស))។
+- **អ្នកអភិវឌ្ឍន៍៖** `claude mcp add fontes -- uvx fontes-mcp` ឬមើល [ចាប់ផ្ដើមរហ័ស](#ចាប់ផ្ដើមរហ័ស)។
+
 - **សម្រាប់មេធាវី និងអ្នកស្រាវជ្រាវ៖** សួរជាភាសាធម្មតា។ កម្មវិធី AI របស់អ្នកស្វែងរកនៅក្នុងប្រភព
   ផ្លូវការ ហើយដកស្រង់ពីអ្វីដែលវារកឃើញ ជាមួយតំណភ្ជាប់ប្រភព។
 - **សម្រាប់អ្នកអភិវឌ្ឍ៖** ម៉ាស៊ីនមេ MCP មួយដែលមានឧបករណ៍ស្រាវជ្រាវថេរចំនួនប្រាំបួន (បូកនឹង `report_bug`); យុត្តាធិការ
@@ -76,7 +82,7 @@ Fontes គឺជាម៉ាស៊ីនមេ MCP ឥតគិតថ្លៃ �
 
 ## ចាប់ផ្ដើមរហ័ស
 
-1. **បន្ថែម Fontes ទៅក្នុងកម្មវិធីរបស់អ្នក។**
+1. **បន្ថែម Fontes ទៅក្នុងកម្មវិធីរបស់អ្នក។** កម្មវិធីទាំងអស់ខាងក្រោម លើកលែង Claude Desktop ត្រូវការ [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` មកជាមួយ uv)។ ពិនិត្យដោយ `uv --version`។ ប្រសិនបើវាបរាជ័យ សូមដំឡើង uv៖ នៅលើ macOS ឬ Linux `curl -LsSf https://astral.sh/uv/install.sh | sh`; នៅលើ Windows (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`។
    - **Claude Desktop៖** ទាញយកឯកសារ `.mcpb` របស់ Fontes ពី
      [ការចេញផ្សាយចុងក្រោយបំផុត](https://github.com/ykarapazar/fontes/releases/latest) ចុចពីរដងលើវា
      បន្ទាប់មកចុច **Install**។
@@ -85,9 +91,6 @@ Fontes គឺជាម៉ាស៊ីនមេ MCP ឥតគិតថ្លៃ �
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline និងកម្មវិធីផ្សេងទៀត៖** បិទភ្ជាប់កូដខ្លី
      សម្រាប់កម្មវិធីរបស់អ្នកពី [INSTALL.md](INSTALL.md#កម្មវិធីផ្សេងទៀត)។
 
-   `uvx` មកជាមួយ [uv](https://docs.astral.sh/uv/getting-started/installation/)។ ដើម្បីដំឡើង
-   uv នៅលើ macOS ឬ Linux៖ `curl -LsSf https://astral.sh/uv/install.sh | sh`។ នៅលើ Windows
-   (PowerShell)៖ `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`។
 2. **ចាប់ផ្ដើមកម្មវិធីឡើងវិញ។** បិទវាទាំងស្រុង ហើយបើកវាម្ដងទៀត។
 3. **សួរ៖** *"តើ Fontes អាចស្វែងរកនៅក្នុងយុត្តាធិការណាខ្លះ?"* វាគួរតែរាយឈ្មោះប្រទេសនានា។
 
@@ -97,6 +100,9 @@ VS Code, Windsurf, Gemini CLI, Zed, LM Studio និង Cline នៅក្នុ
 [កំណែចេញផ្សាយចុងក្រោយ](https://github.com/ykarapazar/fontes/releases/latest) ហើយបិទកម្មវិធីទាំងនោះ
 មុនពេលអ្នកដំណើរការវា។ ព័ត៌មានលម្អិត៖
 [INSTALL.md](INSTALL.md#កម្មវិធីដំឡើងចុចតែម្ដង-mac-និង-windows)។
+
+**Windows៖** កម្មវិធីដំឡើងមិនទាន់ត្រូវបានចុះហត្ថលេខាកូដនៅឡើយទេ ដូច្នេះ Windows បង្ហាញ "Windows protected your PC" មុនពេលវាដំណើរការ។ ចុច **More info** បន្ទាប់មក **Run anyway** ([ហេតុអ្វី](../../CODE_SIGNING.md))។ ប្រសិនបើអ្នកប្រើតែ Claude Desktop ឯកសារ `.mcpb` ជៀសវាងអេក្រង់នេះ។
+
 ប្រភពមួយចំនួនត្រូវការកូនសោឥតគិតថ្លៃ៖ សូមមើល [KEYS.md](KEYS.md)។
 
 <!-- map:start -->

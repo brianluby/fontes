@@ -15,6 +15,12 @@
 
 Fontes — акысыз, ачык булак коддуу MCP сервери. Ал сиздин AI тиркемеңизге **сот чечимдерин жана мыйзамдарды мамлекеттик жана сот сайттарында түз издөөгө** мүмкүндүк берет: 125 юрисдикцияда жана эл аралык соттордо. Ар бир натыйжа түп нускага шилтеме берет. Ал мыйзамды өткөн датада кандай турганын да көрсөтө алат жана Lexifina'нын жазуусунан (расмий басылма эмес) дагы 91 өлкөнүн мыйзамдарын окуй алат. Бул стандарттуу Model Context Protocol (MCP) сервери, ошондуктан ал жергиликтүү MCP серверин иштете алган ар кандай тиркемеде иштейт: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio жана башкалар.
 
+**Орнотуу:**
+
+- **Claude Desktop (Mac же Windows):** [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb) файлын жүктөп алып, эки жолу басыңыз, андан кийин **Install** басыңыз.
+- **Mac же Windows, бардык AI тиркемелериңизди бир убакта:** [Mac орнотуучусу](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) же [Windows орнотуучусу](https://github.com/ykarapazar/fontes/releases/latest). Windows орнотуучу үчүн эскертүү көрсөтөт; жогорудагы `.mcpb` файлы аны айланып өтөт ([толук](#тез-баштоо)).
+- **Иштеп чыгуучулар:** `claude mcp add fontes -- uvx fontes-mcp`, же [Тез баштоо](#тез-баштоо) караңыз.
+
 - **Юристтер жана изилдөөчүлөр үчүн:** жөнөкөй тилде сураңыз. AI тиркемеңиз расмий булактан издейт жана тапканынан булактын шилтемеси менен цитата келтирет.
 - **Иштеп чыгуучулар үчүн:** тогуз туруктуу изилдөө куралы (жана `report_bug`) бар бир MCP сервери; юрисдикция параметр болуп саналат, ошондуктан өлкөлөрдү кошуу куралдарды кошпойт. Python, Apache 2.0.
 - **Расмий текст менен текшерилет:** Нидерланд жана Улуу Британия мыйзамдарынын жана АКШ Кодексинин бөлүмдөрүнүн бүгүнкү тексти үчүн `get_law_on_date` расмий баракты да алып, Lexifina'нын жазуусу аны дал келеби же жокпу айтат, айырмаланган жерлерин цитата кылып берет. Башка өлкөлөр салыштырылбайт.
@@ -73,7 +79,7 @@ AI тиркемеңиз юрисдикцияны жана куралды тан�
 
 ## Тез баштоо
 
-1. **Fontes'ти тиркемеңизге кошуңуз.**
+1. **Fontes'ти тиркемеңизге кошуңуз.** Төмөндөгү бардык тиркемелер, Claude Desktop'тон башка, [uv](https://docs.astral.sh/uv/getting-started/installation/) талап кылат (`uvx` uv менен бирге келет). `uv --version` менен текшериңиз. Эгер иштебесе, uv орнотуңуз: macOS же Linux'та `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows'та (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** Fontes `.mcpb` файлын
      [акыркы релизден](https://github.com/ykarapazar/fontes/releases/latest) жүктөп алып,
      аны эки жолу басыңыз, андан кийин **Install** басыңыз.
@@ -82,9 +88,6 @@ AI тиркемеңиз юрисдикцияны жана куралды тан�
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline жана башка тиркемелер:**
      тиркемеңиз үчүн үзүндүнү [INSTALL.md](INSTALL.md#башка-тиркемелер) файлынан чаптаңыз.
 
-   `uvx` [uv](https://docs.astral.sh/uv/getting-started/installation/) менен бирге келет.
-   uv'ди macOS же Linux'ка орнотуу үчүн: `curl -LsSf https://astral.sh/uv/install.sh | sh`.
-   Windows'то (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Тиркемени кайра иштетиңиз.** Аны толугу менен жаап, кайра ачыңыз.
 3. **Сураңыз:** *“Fontes кайсы юрисдикцияларда издей алат?”* Ал өлкөлөрдүн тизмесин бериши
    керек.
@@ -95,6 +98,9 @@ Windsurf, Gemini CLI, Zed, LM Studio жана Cline'да, компьютериң
 [акыркы релизден](https://github.com/ykarapazar/fontes/releases/latest) жүктөп алыңыз жана аны иштетүүдөн
 мурун ошол тиркемелерди жабыңыз. Толук маалымат:
 [INSTALL.md](INSTALL.md#бир-басуу-менен-орнотуучу-mac-жана-windows).
+
+**Windows:** орнотуучу азырынча коддук кол тамга менен кол коюлган эмес, ошондуктан Windows иштетүүдөн мурун “Windows protected your PC” деп көрсөтөт. **More info** басыңыз, андан кийин **Run anyway** ([эмне үчүн](../../CODE_SIGNING.md)). Эгер Claude Desktop гана колдонсоңуз, `.mcpb` файлы бул экранды көрсөтпөйт.
+
 Айрым булактарга акысыз ачкыч керек: [KEYS.md](KEYS.md) караңыз.
 
 <!-- map:start -->

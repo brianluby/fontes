@@ -13,6 +13,12 @@
 
 Fontes ነፃና ክፍት ምንጭ (open-source) የሆነ የ MCP አገልጋይ ነው። የ AI መተግበሪያዎ በ125 የሕግ ክልሎችና በዓለም አቀፍ ፍርድ ቤቶች **የፍርድ ቤት ውሳኔዎችንና ሕጎችን በመንግሥትና በፍርድ ቤት ድረ ገጾች ላይ በቀጥታ እንዲፈልግ** ያስችለዋል። እያንዳንዱ ውጤት ከዋናው ጋር ያገናኛል። እንዲሁም ሕግ በአንድ ያለፈ ቀን ምን እንደነበረ ማሳየት ይችላል፣ ከ91 ተጨማሪ አገሮችም ሕግን ከ Lexifina መዝገብ (ይፋዊ አሳታሚ አይደለም) ያነባል። መደበኛ የ Model Context Protocol (MCP) አገልጋይ ስለሆነ፣ አካባቢያዊ (local) የ MCP አገልጋይ ማስኬድ በሚችል በማንኛውም መተግበሪያ ውስጥ ይሠራል፦ Claude Desktop፣ Claude Code፣ OpenAI Codex፣ Cursor፣ VS Code (GitHub Copilot)፣ Gemini CLI፣ Windsurf፣ Zed፣ LM Studio እና ሌሎችም።
 
+**ጫን:**
+
+- **Claude Desktop (Mac ወይም Windows):** [Fontes.mcpb ን ያውርዱ](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)፣ ሁለት ጊዜ ጠቅ ያድርጉበት፣ ከዚያም **Install** ን ጠቅ ያድርጉ።
+- **Mac ወይም Windows፣ ሁሉም የ AI መተግበሪያዎችዎ በአንድ ጊዜ:** [Mac መጫኛው](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ወይም [Windows መጫኛው](https://github.com/ykarapazar/fontes/releases/latest)። Windows ለመጫኛው ማስጠንቀቂያ ያሳያል፤ ከላይ ያለው `.mcpb` ፋይል ይህን ያስቀራል ([ዝርዝር](#ፈጣን-ጅምር))።
+- **ለአልሚዎች (developers):** `claude mcp add fontes -- uvx fontes-mcp`፣ ወይም [ፈጣን ጅምርን](#ፈጣን-ጅምር) ይመልከቱ።
+
 - **ለጠበቆችና ለተመራማሪዎች:** በተራ ቋንቋ ይጠይቁ። የ AI መተግበሪያዎ ይፋዊውን ምንጭ ይፈልጋል፣ ካገኘውም ከምንጩ ሊንክ
   ጋር ይጠቅሳል።
 - **ለአልሚዎች (developers):** ዘጠኝ ቋሚ የጥናት መሣሪያዎች ያሉት አንድ የ MCP አገልጋይ (በተጨማሪ `report_bug`)፤ የሕግ
@@ -75,7 +81,7 @@ Fontes በየትኞቹ የሕግ ክልሎች መፈለግ ይችላል?
 
 ## ፈጣን ጅምር
 
-1. **Fontesን ወደ መተግበሪያዎ ያክሉ።**
+1. **Fontesን ወደ መተግበሪያዎ ያክሉ።** ከ Claude Desktop በስተቀር ከታች ያሉት መተግበሪያዎች ሁሉ [uv](https://docs.astral.sh/uv/getting-started/installation/) ያስፈልጋቸዋል (`uvx` ከእሱ ጋር አብሮ ይመጣል)። `uv --version` በማስኬድ ያረጋግጡ። ካልሠራ uvን ይጫኑ፦ macOS ወይም Linux ላይ `curl -LsSf https://astral.sh/uv/install.sh | sh`፤ Windows (PowerShell) ላይ `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`።
    - **Claude Desktop:** የ Fontes `.mcpb` ፋይልን ከ
      [የቅርብ ጊዜው ልቀት](https://github.com/ykarapazar/fontes/releases/latest) ያውርዱ፣ ሁለት ጊዜ ጠቅ ያድርጉበት፣
      ከዚያም **Install** ን ጠቅ ያድርጉ።
@@ -84,9 +90,6 @@ Fontes በየትኞቹ የሕግ ክልሎች መፈለግ ይችላል?
    - **Cursor፣ VS Code፣ Gemini CLI፣ Zed፣ LM Studio፣ Cline እና ሌሎች መተግበሪያዎች:** ለመተግበሪያዎ የሚሆነውን ቅንጣቢ
      (snippet) ከ [INSTALL.md](INSTALL.md#ሌሎች-መተግበሪያዎች) ይለጥፉ።
 
-   `uvx` ከ [uv](https://docs.astral.sh/uv/getting-started/installation/) ጋር አብሮ ይመጣል። uvን በ macOS ወይም
-   Linux ላይ ለመጫን: `curl -LsSf https://astral.sh/uv/install.sh | sh`። በ Windows (PowerShell) ላይ:
-   `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`።
 2. **መተግበሪያውን እንደገና ያስጀምሩ።** ሙሉ በሙሉ ዘግተው እንደገና ይክፈቱት።
 3. **ይጠይቁ:** *"Fontes በየትኞቹ የሕግ ክልሎች መፈለግ ይችላል?"* የአገሮቹን ዝርዝር ማሳየት አለበት።
 
@@ -95,6 +98,8 @@ Claude Code፣ Cursor፣ VS Code፣ Windsurf፣ Gemini CLI፣ Zed፣ LM Studio �
 በእያንዳንዱ ውስጥ ያዘጋጃል፣ ከዚያም ቁልፎችዎን (keys) ለመጨመር ያቀርብልዎታል። ለኮምፒውተርዎ የሚሆነውን መጫኛ
 ከ[የቅርብ ጊዜው ልቀት](https://github.com/ykarapazar/fontes/releases/latest) ያውርዱ፣ ከማስኬድዎ በፊትም እነዚያን መተግበሪያዎች ይዝጉ።
 ዝርዝሩ: [INSTALL.md](INSTALL.md#በአንድ-ጠቅታ-የሚጭን-መጫኛ-mac-እና-windows)።
+**Windows፦** መጫኛው ገና ኮድ ያልተፈረመበት በመሆኑ Windows ከማስኬዱ በፊት "Windows protected your PC" ያሳያል። **More info** ን፣ ከዚያም **Run anyway** ን ጠቅ ያድርጉ ([ለምን](../../CODE_SIGNING.md))። Claude Desktopን ብቻ የሚጠቀሙ ከሆነ `.mcpb` ፋይሉ ይህን ማያ ያስቀራል።
+
 አንዳንድ ምንጮች ነፃ ቁልፍ ያስፈልጋቸዋል: [KEYS.md](KEYS.md) ን ይመልከቱ።
 
 <!-- map:start -->

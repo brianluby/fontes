@@ -159,9 +159,9 @@ Fontestaqa `claude mcp add` nisqawan yapay ([Claude Code](#claude-code) qhaway).
 
 **Windows**
 
+Windows instalador ruwakunanpaq willakuyta rikuchin, mana code-signed kasqanrayku. Iskay kuti click ruwaspa, Windows nin: "Windows protected your PC": **More info** nisqapi click ruway, hinaspa **Run anyway**. Claude Desktopllatan kuspa, [`.mcpb` fallu](#claude-desktop) chay pantallata mana rikuchinchu.
+
 1. Windows instaladorta (`Fontes-Setup-….exe`) [qhipa kaq lluqsiymanta](https://github.com/ykarapazar/fontes/releases/latest) uraykuchiy, hinaspa iskay kuti click ruway.
-   - Windows "Windows protected your PC" nispa rikuchiptinqa: **More info** nisqapi click
-     ruway, chaymanta **Run anyway**.
 2. **Instalay** nisqapi click ruway. Huk ventana kichakun, Fontesta churanqa.
 3. Sutinnaq llamk'achiy yupaykunata kachananmanta tapusuptinki, mana nispaqa Enter ñit'iy.
 4. Kunanpacha llavekunata yapananmanta tapusunki. Saltanaykipaq Enter ñit'iy;

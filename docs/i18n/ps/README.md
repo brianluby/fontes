@@ -15,6 +15,12 @@
 
 Fontes یو وړیا، خلاصې سرچینې (open-source) MCP سرور دی. ستاسو د مصنوعي ځیرکتیا (AI) اپ ته اجازه ورکوي چې **د محکمو فیصلې او قوانین او مقررې په ژوندۍ بڼه د حکومتونو او محکمو په وېبپاڼو کې ولټوي**، په 125 قضايي حوزو او نړیوالو محکمو کې. هره پایله له اصلي متن سره لینک لري. دا کولای شي قانون هغسې هم وښيي لکه څنګه چې د یوې تېرې نېټې پر مهال و، او له 91 نورو هېوادونو څخه قوانین هم ولولي، د Lexifina د ریکارډ له مخې (Lexifina رسمي خپرونکی نه دی). دا یو معیاري Model Context Protocol (MCP) سرور دی، نو په هر هغه اپ کې کار کوي چې محلي MCP سرور چلولای شي: Claude Desktop، Claude Code، OpenAI Codex، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio او نور.
 
+**نصب:**
+
+- **Claude Desktop (Mac یا Windows):** [Fontes.mcpb ښکته کړئ](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb) او پر دوه ځله کلیک وکړئ، بیا پر **Install** کلیک وکړئ.
+- **Mac یا Windows، ستاسو ټول AI اپونه په یو ځل:** [Mac نصبوونکی](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) یا [Windows نصبوونکی](https://github.com/ykarapazar/fontes/releases/latest). Windows د نصبوونکي لپاره خبرداری ښيي؛ پورتنی `.mcpb` فایل دا مخنیوی کوي ([جزئیات](#چټک-پیل)).
+- **د پراختیا کوونکو لپاره:** `claude mcp add fontes -- uvx fontes-mcp`، یا [چټک پیل](#چټک-پیل) وګورئ.
+
 - **د وکیلانو او څېړونکو لپاره:** په ساده ژبه وپوښتئ. ستاسو AI اپ په رسمي سرچینه کې لټون کوي او له هغه څه چې مومي یې، د سرچینې له لینک سره، نقل راوړي.
 - **د پراختیا کوونکو (developers) لپاره:** یو MCP سرور له نهو ټاکلو څېړنیزو وسایلو سره (او سربېره پر دې `report_bug`)؛ قضايي حوزه یو پارامټر دی، نو د هېوادونو زیاتول نوي وسایل نه زیاتوي. Python، Apache 2.0.
 - **د رسمي متن سره پرتله:** د هالنډ او د بریتانیا د قوانینو او د متحده ایالاتو د کوډ د برخو د نن ورځې متن لپاره، `get_law_on_date` رسمي پاڼه هم راوړي او وایي چې ایا د Lexifina ریکارډ ورسره سمون لري، او هغه برخې نقل کوي چې توپیر لري. نور هېوادونه نه پرتلېږي.
@@ -73,7 +79,8 @@ Fontes په کومو قضايي حوزو کې لټون کولای شي؟
 
 ## چټک پیل
 
-1. **Fontes خپل اپ ته ور زیات کړئ.**
+1. **Fontes خپل اپ ته ور زیات کړئ.** د Claude Desktop پرته، د پورته هر اپ لپاره [uv](https://docs.astral.sh/uv/getting-started/installation/) ته اړتیا ده (`uvx` ورسره راځي). `uv --version` سره وګورئ. که دا ونه شي، uv نصب کړئ: په macOS یا Linux کې `curl -LsSf https://astral.sh/uv/install.sh | sh`؛
+   په Windows (PowerShell) کې `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** د Fontes `.mcpb` فایل له
      [وروستۍ خپرونې](https://github.com/ykarapazar/fontes/releases/latest) څخه ښکته کړئ، پرې دوه ځله کلیک وکړئ،
      بیا پر **Install** کلیک وکړئ.
@@ -82,9 +89,6 @@ Fontes په کومو قضايي حوزو کې لټون کولای شي؟
    - **Cursor، VS Code، Gemini CLI، Zed، LM Studio، Cline او نور اپونه:** د خپل اپ ټوټه (snippet)
      له [INSTALL.md](INSTALL.md#نور-اپونه) څخه ونښلوئ.
 
-   `uvx` له [uv](https://docs.astral.sh/uv/getting-started/installation/) سره راځي. په macOS یا Linux کې د
-   uv د نصبولو لپاره: `curl -LsSf https://astral.sh/uv/install.sh | sh`. په Windows
-   (PowerShell) کې: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **اپ بیا پیل کړئ.** په بشپړه توګه یې وتړئ او بیا یې پرانیزئ.
 3. **وپوښتئ:** *«Fontes په کومو قضايي حوزو کې لټون کولای شي؟»* باید د هېوادونو لېست درکړي.
 
@@ -93,6 +97,8 @@ Windsurf، Gemini CLI، Zed، LM Studio او Cline کې، په هر هغه یو�
 وړاندیز کوي چې ستاسو کیلي ور زیاتې کړي. د ستاسو کمپیوټر لپاره نصبوونکی له [وروستۍ خپرونې](https://github.com/ykarapazar/fontes/releases/latest)
 څخه ښکته کړئ او د چلولو مخکې هغه اپونه وتړئ. جزئیات:
 [INSTALL.md](INSTALL.md#یو-کلیک-نصبوونکی-mac-او-windows).
+**Windows:** نصبوونکی لا تر اوسه د کوډ لاسلیک نه لري، نو Windows له چلولو مخکې «Windows protected your PC» ښيي. پر **More info** کلیک وکړئ، بیا پر **Run anyway** ([ولې](../../CODE_SIGNING.md)). که تاسو یوازې Claude Desktop کاروئ، `.mcpb` فایل دا سکرین مخنیوی کوي.
+
 ځینې سرچینې یوې وړیا کیلي (key) ته اړتیا لري: [KEYS.md](KEYS.md) وګورئ.
 
 <!-- map:start -->

@@ -159,9 +159,9 @@ ukar `claude mcp add` ukamp yapxatam ([Claude Code](#claude-code) uñjam).
 
 **Windows**
 
+Windows uka instaladorataki uñacht'ayi, janïr Code signing ukan qillqatänukiti. Doble click sapa, Windows sasa "Windows protected your PC": **More info** ukar click lurtam, ukat **Run anyway**. Claude Desktop sapa apnaqäta, [`.mcpb` archivo](#claude-desktop) ukax uka pantalla jan uñjaraki.
+
 1. Windows instalador (`Fontes-Setup-….exe`) [qhipa apsuwita](https://github.com/ykarapazar/fontes/releases/latest) ukat apaqam, ukat pä kuti click lurtam.
-   - Windows "Windows protected your PC" uñacht'ayi ukhaxa: **More info** ukar click lurtam,
-     ukat **Run anyway**.
 2. **Instalaña** ajllim. Mä wintana uñacht'ayi, ukat Fontes wakicht'i.
 3. Jan sutin apnaqat jakhunak apayañ munasmati sasin jiskt'kätam ukhaxa, jan sañatakix
    Enter limt'am.

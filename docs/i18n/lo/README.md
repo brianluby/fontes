@@ -17,6 +17,12 @@ Fontes ແມ່ນເຊີບເວີ MCP ທີ່ໃຊ້ຟຣີ ແລ�
 ທຸກຜົນລັບມີລິ້ງໄປຫາຕົ້ນສະບັບ. ມັນຍັງສາມາດສະແດງກົດໝາຍໃນສະພາບທີ່ມັນເປັນໃນວັນທີໜຶ່ງໃນອະດີດ, ແລະ ອ່ານນິຕິກຳຈາກອີກ 91 ປະເທດ, ຈາກບັນທຶກຂອງ Lexifina (ບໍ່ແມ່ນຜູ້ເຜີຍແຜ່ທາງການ). ມັນເປັນເຊີບເວີ Model Context Protocol (MCP)
 ມາດຕະຖານ, ສະນັ້ນ ມັນເຮັດວຽກໄດ້ໃນແອັບໃດກໍຕາມທີ່ສາມາດແລ່ນເຊີບເວີ MCP ໃນເຄື່ອງໄດ້: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ແລະ ອື່ນໆ.
 
+**ການຕິດຕັ້ງ:**
+
+- **Claude Desktop (Mac ຫຼື Windows):** ດາວໂຫຼດ [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), ຄລິກສອງເທື່ອໃສ່ມັນ, ແລ້ວຄລິກ **Install**.
+- **Mac ຫຼື Windows, ແອັບ AI ທັງໝົດຂອງທ່ານພ້ອມກັນ:** [ໂປຣແກຣມຕິດຕັ້ງ Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ຫຼື [ໂປຣແກຣມຕິດຕັ້ງ Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows ສະແດງຄຳເຕືອນສຳລັບໂປຣແກຣມຕິດຕັ້ງ; ໄຟລ໌ `.mcpb` ຂ້າງເທິງຫຼີກເວັ້ນມັນ ([ລາຍລະອຽດ](#ເລີ່ມຕົ້ນຢ່າງວ່ອງໄວ)).
+- **ນັກພັດທະນາ:** `claude mcp add fontes -- uvx fontes-mcp`, ຫຼື ເບິ່ງ [ເລີ່ມຕົ້ນຢ່າງວ່ອງໄວ](#ເລີ່ມຕົ້ນຢ່າງວ່ອງໄວ).
+
 - **ສຳລັບນັກກົດໝາຍ ແລະ ນັກຄົ້ນຄວ້າ:** ຖາມເປັນພາສາທຳມະດາ. ແອັບ AI ຂອງທ່ານຄົ້ນຫາໃນແຫຼ່ງ
   ທາງການ ແລະ ອ້າງອີງຈາກສິ່ງທີ່ມັນພົບ, ພ້ອມລິ້ງແຫຼ່ງທີ່ມາ.
 - **ສຳລັບນັກພັດທະນາ:** ເຊີບເວີ MCP ໜຶ່ງດຽວ ທີ່ມີເຄື່ອງມືຄົ້ນຄວ້າຄົງທີ່ເກົ້າຢ່າງ (ບວກກັບ `report_bug`); ເຂດອຳນາດ
@@ -77,7 +83,7 @@ Fontes ສາມາດຄົ້ນຫາໃນເຂດອຳນາດໃດແ�
 
 ## ເລີ່ມຕົ້ນຢ່າງວ່ອງໄວ
 
-1. **ເພີ່ມ Fontes ເຂົ້າໃນແອັບຂອງທ່ານ.**
+1. **ເພີ່ມ Fontes ເຂົ້າໃນແອັບຂອງທ່ານ.** ແອັບທັງໝົດຂ້າງລຸ່ມນີ້ ຍົກເວັ້ນ Claude Desktop ຕ້ອງການ [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` ມາພ້ອມກັບ uv). ກວດສອບດ້ວຍ `uv --version`. ຖ້າມັນບໍ່ສຳເລັດ ໃຫ້ຕິດຕັ້ງ uv: ໃນ macOS ຫຼື Linux `curl -LsSf https://astral.sh/uv/install.sh | sh`; ໃນ Windows (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** ດາວໂຫຼດໄຟລ໌ `.mcpb` ຂອງ Fontes ຈາກ
      [ການເປີດຕົວລ່າສຸດ](https://github.com/ykarapazar/fontes/releases/latest), ຄລິກສອງເທື່ອໃສ່ມັນ,
      ແລ້ວຄລິກ **Install**.
@@ -86,9 +92,6 @@ Fontes ສາມາດຄົ້ນຫາໃນເຂດອຳນາດໃດແ�
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline ແລະ ອື່ນໆ:** ວາງຂໍ້ຄວາມສັ້ນ
      ສຳລັບແອັບຂອງທ່ານຈາກ [INSTALL.md](INSTALL.md#ແອັບອື່ນໆ).
 
-   `uvx` ມາພ້ອມກັບ [uv](https://docs.astral.sh/uv/getting-started/installation/). ເພື່ອຕິດຕັ້ງ
-   uv ໃນ macOS ຫຼື Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. ໃນ Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **ເລີ່ມແອັບຄືນໃໝ່.** ປິດມັນໃຫ້ໝົດ ແລ້ວເປີດມັນອີກຄັ້ງ.
 3. **ຖາມ:** *"Fontes ສາມາດຄົ້ນຫາໃນເຂດອຳນາດໃດແດ່?"* ມັນຄວນຈະລາຍຊື່ປະເທດຕ່າງໆ.
 
@@ -97,6 +100,9 @@ VS Code, Windsurf, Gemini CLI, Zed, LM Studio ແລະ Cline, ໃນແຕ່�
 ແລ້ວສະເໜີໃຫ້ເພີ່ມກະແຈຂອງທ່ານ. ດາວໂຫຼດໂປຣແກຣມຕິດຕັ້ງສຳລັບຄອມພິວເຕີຂອງທ່ານຈາກ [ການເປີດຕົວລ່າສຸດ](https://github.com/ykarapazar/fontes/releases/latest) ແລະ
 ປິດແອັບເຫຼົ່ານັ້ນ ກ່ອນທີ່ທ່ານຈະແລ່ນມັນ. ລາຍລະອຽດ:
 [INSTALL.md](INSTALL.md#ໂປຣແກຣມຕິດຕັ້ງແບບຄລິກດຽວ-mac-ແລະ-windows).
+
+**Windows:** ໂປຣແກຣມຕິດຕັ້ງຍັງບໍ່ໄດ້ຖືກເຊັນລາຍເຊັນໂຄດ ສະນັ້ນ Windows ສະແດງ "Windows protected your PC" ກ່ອນມັນຈະແລ່ນ. ຄລິກ **More info** ແລ້ວ **Run anyway** ([ເປັນຫຍັງ](../../CODE_SIGNING.md)). ຖ້າທ່ານໃຊ້ແຕ່ Claude Desktop, ໄຟລ໌ `.mcpb` ຫຼີກເວັ້ນໜ້າຈໍນີ້.
+
 ບາງແຫຼ່ງຕ້ອງການກະແຈຟຣີ: ເບິ່ງ [KEYS.md](KEYS.md).
 
 <!-- map:start -->

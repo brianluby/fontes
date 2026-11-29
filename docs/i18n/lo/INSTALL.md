@@ -149,8 +149,9 @@ Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Stu
 
 **Windows**
 
+Windows ສະແດງຄຳເຕືອນສຳລັບໂປຣແກຣມຕິດຕັ້ງນີ້ ເພາະມັນຍັງບໍ່ໄດ້ຖືກເຊັນລາຍເຊັນໂຄດ. ເມື່ອທ່ານຄລິກສອງເທື່ອ Windows ຈະສະແດງ "Windows protected your PC": ຄລິກ **More info** ແລ້ວ **Run anyway**. ຖ້າທ່ານໃຊ້ແຕ່ Claude Desktop, [ໄຟລ໌ `.mcpb`](#claude-desktop) ຫຼີກເວັ້ນໜ້າຈໍນີ້.
+
 1. ດາວໂຫຼດໂປຣແກຣມຕິດຕັ້ງສຳລັບ Windows (`Fontes-Setup-….exe`) ຈາກ [ການເປີດຕົວລ່າສຸດ](https://github.com/ykarapazar/fontes/releases/latest) ແລ້ວຄລິກສອງເທື່ອໃສ່ມັນ.
-   - ຖ້າ Windows ສະແດງ "Windows protected your PC": ຄລິກ **More info**, ແລ້ວ **Run anyway**.
 2. ຄລິກ **ຕິດຕັ້ງ**. ໜ້າຕ່າງຈະເປີດ ແລະ ຕິດຕັ້ງ Fontes.
 3. ເມື່ອຖືກຖາມວ່າຈະສົ່ງຈຳນວນການນຳໃຊ້ແບບບໍ່ລະບຸຕົວຕົນຫຼືບໍ່, ກົດ Enter ສຳລັບ ບໍ່.
 4. ມັນຖາມວ່າຈະເພີ່ມກະແຈດຽວນີ້ຫຼືບໍ່. ກົດ Enter ເພື່ອຂ້າມ; ເບິ່ງ [ຂັ້ນຕອນກະແຈ](#ຂັ້ນຕອນກະແຈ).

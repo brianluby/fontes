@@ -154,10 +154,10 @@ cambio del instalador. Si no puede cerrar Claude Code, añada Fontes con `claude
 
 **Windows**
 
+Windows muestra una advertencia con este instalador, porque todavía no está firmado digitalmente (code-signing). Al hacer doble clic en él, Windows muestra "Windows protected your PC": haga clic en **More info** y luego en **Run anyway**. Si solo usa Claude Desktop, el [archivo `.mcpb`](#claude-desktop) evita esta pantalla.
+
 1. Descargue el instalador para Windows (`Fontes-Setup-….exe`) de la [última
    versión](https://github.com/ykarapazar/fontes/releases/latest) y haga doble clic en él.
-   - Si Windows muestra "Windows protected your PC": haga clic en **More info** y luego en
-     **Run anyway**.
 2. Haga clic en **Instalar**. Se abre una ventana y configura Fontes.
 3. Cuando le pregunte si desea enviar recuentos de uso anónimos, pulse Intro para responder que no.
 4. Le pregunta si desea añadir claves ahora. Pulse Intro para omitirlo; consulte

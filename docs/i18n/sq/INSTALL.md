@@ -155,9 +155,10 @@ instaluesit. Nëse nuk mund ta mbyllni Claude Code, shtojeni Fontes në të me `
 
 **Windows**
 
+Windows shfaq një paralajmërim për këtë instalues, sepse nuk është nënshkruar ende me kod. Kur e klikoni dy herë, Windows shfaq "Windows protected your PC": klikoni **More info**, pastaj **Run anyway**. Nëse përdorni vetëm Claude Desktop, [skedari `.mcpb`](#claude-desktop) e shmang këtë ekran.
+
 1. Shkarkoni instaluesin për Windows (`Fontes-Setup-….exe`) nga
    [versioni më i fundit](https://github.com/ykarapazar/fontes/releases/latest) dhe klikoni dy herë mbi të.
-   - Nëse Windows shfaq "Windows protected your PC": klikoni **More info**, pastaj **Run anyway**.
 2. Klikoni **Instalo**. Hapet një dritare dhe konfiguron Fontes.
 3. Kur pyetet nëse të dërgohen numërime anonime të përdorimit, shtypni Enter për jo.
 4. Pyet nëse të shtohen çelësat tani. Shtypni Enter për ta anashkaluar; shihni

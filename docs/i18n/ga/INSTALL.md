@@ -155,9 +155,10 @@ ionad sin (féach [Claude Code](#claude-code)).
 
 **Windows**
 
+Taispeánann Windows rabhadh don suiteálaí seo, toisc nach bhfuil sé sínithe ag cód go fóill. Nuair a dhéchliceálann tú air, deir Windows "Windows protected your PC": cliceáil **More info**, ansin **Run anyway**. Mura n-úsáideann tú ach Claude Desktop, seachnaíonn an [comhad `.mcpb`](#claude-desktop) an scáileán seo.
+
 1. Íoslódáil suiteálaí Windows (`Fontes-Setup-….exe`) ón
    [eisiúint is déanaí](https://github.com/ykarapazar/fontes/releases/latest) agus déchliceáil é.
-   - Má thaispeánann Windows "Windows protected your PC": cliceáil **More info**, ansin **Run anyway**.
 2. Cliceáil **Suiteáil**. Osclaítear fuinneog agus socraíonn sí Fontes.
 3. Nuair a fhiafraítear díot ar cheart comhairimh úsáide gan ainm a sheoladh, brúigh Enter le
    haghaidh "ní hea".

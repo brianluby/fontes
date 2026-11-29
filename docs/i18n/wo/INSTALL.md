@@ -151,8 +151,9 @@ Claude Code, yokkal ci Fontes ak `claude mcp add` (xoolal [Claude Code](#claude-
 
 **Windows**
 
+Windows dafay wone xaatim ci programu samp bii, ndax amul kood bu ñu seede ba tey. Bu nga ko dóore ñaari yoon, Windows dafay wax "Windows protected your PC": cuqal **More info**, te **Run anyway**. Su nga jëfandikoo Claude Desktop rekk, [fichier `.mcpb` bi](#claude-desktop) dafay tëj ekran bii.
+
 1. Yebal programu samp bu Windows bi (`Fontes-Setup-….exe`) ci [sumb bu mujj bi](https://github.com/ykarapazar/fontes/releases/latest) te cuqal ñaari yoon.
-   - Su Windows wonee "Windows protected your PC": cuqal **More info**, te **Run anyway**.
 2. Cuqal **Samp**. Ab fenêtre dina ubbiwaat, te Fontes dina samp.
 3. Bu ñu la laajee ndax mu yónne limu jëfandikoo yu amul tur, bësal Enter ngir wax déedéet.
 4. Dafay laaj ndax mu yokk caabi yi léegi. Bësal Enter ngir bàyyi ko; xoolal [Tànk bu caabi yi](#tànk-bu-caabi-yi).

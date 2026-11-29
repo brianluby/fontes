@@ -13,6 +13,12 @@
 
 Fontes ücretsiz ve açık kaynaklı bir MCP sunucusudur. Yapay zekâ uygulamanızın, 125 yargı alanında ve uluslararası mahkemelerde, devlet ve mahkeme internet sitelerinde **mahkeme kararlarını ve mevzuatı canlı olarak aramasını** sağlar. Her sonuç asıl metne bağlantı verir. Bir yasanın geçmiş bir tarihte yürürlükte olan hâlini de gösterebilir ve Lexifina'nın kaydından (resmî yayıncı değil) 91 ülkenin daha mevzuatını okuyabilir. Standart bir Model Context Protocol (MCP) sunucusu olduğundan, yerel bir MCP sunucusu çalıştırabilen her uygulamada çalışır: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ve diğerleri.
 
+**Kurulum:**
+
+- **Claude Desktop (Mac veya Windows):** [Fontes.mcpb dosyasını indirin](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), üzerine çift tıklayın, ardından **Install**'a tıklayın.
+- **Mac veya Windows, tüm yapay zekâ uygulamalarınız bir arada:** [Mac kurulum programı](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) veya [Windows kurulum programı](https://github.com/ykarapazar/fontes/releases/latest). Windows kurulum programı için bir uyarı gösterir; yukarıdaki `.mcpb` dosyası bunu atlar ([ayrıntılar](#hızlı-başlangıç)).
+- **Geliştiriciler:** `claude mcp add fontes -- uvx fontes-mcp`, ya da [Hızlı başlangıç](#hızlı-başlangıç) bölümüne bakın.
+
 - **Hukukçular ve araştırmacılar için:** sade bir dille sorun. Yapay zekâ uygulamanız resmî kaynakta arar ve bulduklarından kaynak bağlantısıyla birlikte alıntı yapar.
 - **Geliştiriciler için:** dokuz sabit araştırma aracına sahip tek bir MCP sunucusu (artı `report_bug`); yargı alanı bir parametredir, bu yüzden ülke eklemek araç eklemez. Python, Apache 2.0.
 - **Resmî metinle karşılaştırma:** Hollanda ve Birleşik Krallık mevzuatının ve US Code bölümlerinin bugünkü metni için `get_law_on_date`, resmî sayfayı da getirir ve Lexifina'nın kaydının onunla eşleşip eşleşmediğini söyler; farklı olan pasajları alıntılar. Diğer ülkeler karşılaştırılmaz.
@@ -72,7 +78,7 @@ Kaynak durumu (her gün kontrol edilir): [ykarapazar.github.io/fontes/status/](h
 
 ## Hızlı başlangıç
 
-1. **Fontes'i uygulamanıza ekleyin.**
+1. **Fontes'i uygulamanıza ekleyin.** Claude Desktop dışında aşağıdaki her uygulama [uv](https://docs.astral.sh/uv/getting-started/installation/) gerektirir (`uvx`, onunla birlikte gelir). `uv --version` ile kontrol edin. Bu başarısız olursa uv'yi kurun: macOS veya Linux'ta `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows'ta (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** Fontes `.mcpb` dosyasını
      [en son sürümden](https://github.com/ykarapazar/fontes/releases/latest) indirin, üzerine çift
      tıklayın, ardından **Install**'a tıklayın.
@@ -81,9 +87,6 @@ Kaynak durumu (her gün kontrol edilir): [ykarapazar.github.io/fontes/status/](h
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline ve diğer uygulamalar:** uygulamanıza ait
      parçacığı [INSTALL.md](INSTALL.md#diğer-uygulamalar) dosyasından yapıştırın.
 
-   `uvx`, [uv](https://docs.astral.sh/uv/getting-started/installation/) ile birlikte gelir. uv'yi
-   macOS veya Linux'ta kurmak için: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Windows'ta
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Uygulamayı yeniden başlatın.** Tamamen kapatıp yeniden açın.
 3. **Sorun:** *"Fontes hangi yargı alanlarında arama yapabilir?"* Ülkeleri listelemesi gerekir.
 
@@ -92,6 +95,8 @@ Windsurf, Gemini CLI, Zed, LM Studio ve Cline'da, bilgisayarınızda bulunan her
 anahtarlarınızı eklemeyi önerir. Bilgisayarınız için kurulum programını [son sürümden](https://github.com/ykarapazar/fontes/releases/latest) indirin
 ve çalıştırmadan önce bu uygulamaları kapatın. Ayrıntılar:
 [INSTALL.md](INSTALL.md#tek-tıkla-kurulum-programı-mac-ve-windows).
+**Windows:** kurulum programı henüz kod imzasıyla imzalanmadı, bu yüzden Windows çalışmadan önce "Windows protected your PC" uyarısını gösterir. **More info**'ya, ardından **Run anyway**'e tıklayın ([neden](../../CODE_SIGNING.md)). Yalnızca Claude Desktop kullanıyorsanız, `.mcpb` dosyası bu ekranı atlar.
+
 Bazı kaynaklar ücretsiz bir anahtar gerektirir: bkz. [KEYS.md](KEYS.md).
 
 <!-- map:start -->

@@ -15,6 +15,12 @@
 
 Fontes jẹ́ sáfà MCP ọ̀fẹ́ àti open source. Ó ń jẹ́ kí áàpù AI rẹ **wá àwọn ìdájọ́ ilé-ẹjọ́ àti òfin láàyè lórí ojú-ìwé ayélujára ti ìjọba àti ti ilé-ẹjọ́** ní agbègbè ìdájọ́ 125 àti ilé-ẹjọ́ àgbáyé. Gbogbo èsì ní ìjápọ̀ sí ìwé ojúlówó. Ó tún lè fi òfin hàn bí ó ti wà ní ọjọ́ àtijọ́ kan, ó sì lè ka òfin láti orílẹ̀-èdè 91 mìíràn, láti ìwé-ìforúkọsílẹ̀ Lexifina (kì í ṣe olùtẹ̀jáde ìjọba). Sáfà Model Context Protocol (MCP) àbọ̀dé ni, nítorí náà ó ń ṣiṣẹ́ nínú áàpù èyíkéyìí tí ó lè ṣe ìfilọ́lẹ̀ sáfà MCP lórí kọ̀ǹpútà rẹ: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio àti ọ̀pọ̀lọpọ̀ mìíràn.
 
+**Ìfisílẹ̀:**
+
+- **Claude Desktop (Mac tàbí Windows):** [gba fáìlì Fontes.mcpb sílẹ̀](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), tẹ ẹ́ lẹ́ẹ̀mejì, lẹ́yìn náà tẹ **Install**.
+- **Mac tàbí Windows, gbogbo àwọn áàpù AI rẹ ní ìgbà kan náà:** [ẹ̀rọ ìfisílẹ̀ fún Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) tàbí [ẹ̀rọ ìfisílẹ̀ fún Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows ń fi ìkìlọ̀ hàn fún ẹ̀rọ ìfisílẹ̀ náà; fáìlì `.mcpb` tó wà lókè yìí yóò yẹra fún un ([àlàyé](#ìbẹ̀rẹ̀-kíákíá)).
+- **Àwọn olùdàgbàsókè:** `claude mcp add fontes -- uvx fontes-mcp`, tàbí wo [Ìbẹ̀rẹ̀ kíákíá](#ìbẹ̀rẹ̀-kíákíá).
+
 - **Fún àwọn agbẹjọ́rò àti olùwádìí:** béèrè ní èdè tí o máa ń sọ. Áàpù AI rẹ yóò wá inú orísun ìjọba, yóò sì fa ọ̀rọ̀ yọ láti inú ohun tí ó rí, pẹ̀lú ìjápọ̀ orísun.
 - **Fún àwọn olùgbéejáde:** sáfà MCP kan pẹ̀lú irinṣẹ́ ìwádìí mẹ́sàn-án tí kò yí padà (pẹ̀lú `report_bug`); agbègbè ìdájọ́ jẹ́ pàrámítà, nítorí náà fífi orílẹ̀-èdè kún un kò fi irinṣẹ́ kún un. Python, Apache 2.0.
 - **A ṣàyẹ̀wò ẹ̀ pẹ̀lú ọ̀rọ̀ ojúlówó:** fún ọ̀rọ̀ lọ́wọ́lọ́wọ́ ti òfin Netherlands àti UK àti àwọn abala US Code, `get_law_on_date` tún ń gbé ojú-ìwé ìjọba wá, ó sì ń sọ fún ọ bóyá ìwé-ìforúkọsílẹ̀ Lexifina bá a mu, ó ń fa àwọn ìpínrọ̀ tí ó yàtọ̀ yọ. Àwọn orílẹ̀-èdè mìíràn kò ní ìfiwéra.
@@ -73,7 +79,7 @@ Ipò àwọn orísun (a ń ṣàyẹ̀wò rẹ̀ lójoojúmọ́): [ykarapazar.g
 
 ## Ìbẹ̀rẹ̀ kíákíá
 
-1. **Fi Fontes kún áàpù rẹ.**
+1. **Fi Fontes kún áàpù rẹ.** Gbogbo áàpù tí ó wà nísàlẹ̀, àyàfi Claude Desktop, nílò [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` wá pẹ̀lú rẹ̀). Ṣàyẹ̀wò pẹ̀lú `uv --version`. Tí èyí bá kùnà, fi uv sílẹ̀: lórí macOS tàbí Linux, `curl -LsSf https://astral.sh/uv/install.sh | sh`; lórí Windows (PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** gba fáìlì `.mcpb` ti Fontes sílẹ̀ láti inú
      [ẹ̀dà tuntun jùlọ](https://github.com/ykarapazar/fontes/releases/latest), tẹ̀ ẹ́ lẹ́ẹ̀mejì, lẹ́yìn náà tẹ
      **Install**.
@@ -81,10 +87,6 @@ Ipò àwọn orísun (a ń ṣàyẹ̀wò rẹ̀ lójoojúmọ́): [ykarapazar.g
    - **Claude Code:** `claude mcp add fontes -- uvx fontes-mcp`
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline àti àwọn áàpù mìíràn:** lẹ ẹ̀ka kóòdù fún áàpù rẹ
      láti inú [INSTALL.md](INSTALL.md#àwọn-áàpù-mìíràn).
-
-   `uvx` wá pẹ̀lú [uv](https://docs.astral.sh/uv/getting-started/installation/). Láti fi uv sílẹ̀ lórí
-   macOS tàbí Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Lórí Windows (PowerShell):
-   `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Tún áàpù náà bẹ̀rẹ̀.** Pa áàpù náà dé pátápátá, lẹ́yìn náà tún un ṣí.
 3. **Béèrè:** *"Àwọn agbègbè ìdájọ́ wo ni Fontes lè wá nínú wọn?"* Ó yẹ kí ó ka àwọn orílẹ̀-èdè náà.
 
@@ -94,6 +96,9 @@ rẹ, lẹ́yìn náà ó ń fún ọ ní àǹfààní láti fi àwọn kọ́k�
 láti inú [ìtújáde tuntun jùlọ](https://github.com/ykarapazar/fontes/releases/latest), kí o sì pa
 àwọn áàpù wọ̀nyẹn dé kí o tó ṣe ìfilọ́lẹ̀ rẹ̀. Àlàyé:
 [INSTALL.md](INSTALL.md#ẹ̀rọ-ìfisílẹ̀-onítẹ̀-ẹ̀ẹ̀kan-mac-àti-windows).
+
+**Windows:** ẹ̀rọ ìfisílẹ̀ náà kò ì tíì fọwọ́ sí kóòdù rẹ̀, nítorí náà Windows ń fi "Windows protected your PC" hàn kí ó tó ṣiṣẹ́. Tẹ **More info**, lẹ́yìn náà **Run anyway** ([ìdí rẹ̀](../../CODE_SIGNING.md)). Tí o bá ń lo Claude Desktop nìkan, fáìlì `.mcpb` kì í fi ojú-ìwé yìí hàn.
+
 Àwọn orísun kan nílò kọ́kọ́rọ́ ọ̀fẹ́: wo [KEYS.md](KEYS.md).
 
 <!-- map:start -->

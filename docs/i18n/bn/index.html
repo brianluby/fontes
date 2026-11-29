@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">আপনার AI অ্যাপের জন্য আদালতের রায় ও আইন, আদালত ও সরকারের ওয়েবসাইট থেকে সরাসরি পড়া।</p>
 <p class="note"><b>বেটা</b> · বিনামূল্যে · ওপেন-সোর্স · <a href="../../status/?lang=bn">উৎস প্রতিদিন পরীক্ষিত</a></p>
 <p>Fontes একটি বিনামূল্যের, ওপেন-সোর্স MCP সার্ভার। যে অ্যাপ স্থানীয় Model Context Protocol সার্ভার চালাতে পারে তার যেকোনোটিতে এটি কাজ করে: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio এবং আরও অনেক। সাধারণ ভাষায় একটি আইনি প্রশ্ন করুন: আপনার AI অ্যাপ ১২৫টি এখতিয়ার ও আন্তর্জাতিক আদালতের জন্য সরকার ও আদালতের ওয়েবসাইটে সরাসরি আদালতের রায় ও আইন অনুসন্ধান করে, এবং প্রতিটি ফলাফলকে মূল উৎসের সঙ্গে লিংক করে। এটি একটি আইন অতীতের কোনো তারিখে যেমন ছিল তা দেখাতে পারে, এবং ৯১টি অন্য দেশের আইন Lexifina-র রেকর্ড থেকে পড়তে পারে (দাপ্তরিক প্রকাশক নয়)। এটি তৈরি আইনজীবী ও আইন গবেষকদের জন্য, এবং যে কেউ আইনকে তার উৎসেই পড়তে চান তাদের জন্য।</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Claude Desktop-এর জন্য Fontes.mcpb ডাউনলোড করুন</a></p>
+<p class="mute">ফাইলটি খুলে Mac বা Windows-এ <strong>Install</strong>-এ ক্লিক করুন। আপনার সব AI অ্যাপ একসঙ্গে সেট আপ করতে <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac ইনস্টলার</a> বা <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows ইনস্টলার</a> ব্যবহার করুন (Windows ইনস্টলারের জন্য সতর্কবার্তা দেখায়; <code>.mcpb</code> ফাইল এটি এড়িয়ে যায়)। ডেভেলপারদের জন্য: <a href="#install">ইনস্টল</a> দেখুন।</p>
 <nav aria-label="প্রধান লিংক"><ul>
 <li><a href="../../status/?lang=bn">উৎসের অবস্থা</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/bn/README.md#কভারেজ">কভারেজ সারণি</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes গবেষণার সহায়ক, আইনি পরামর্শ নয়, এবং এটি ব্যবহার করলে আইনজীবী–মক্কেল সম্পর্ক তৈরি হয় না। এটি "যেমন আছে" ভিত্তিতে, কোনো ওয়ারেন্টি ছাড়াই দেওয়া হয় (দেখুন <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Apache 2.0 লাইসেন্স</a>)। কিছু উৎস স্পষ্টভাবে অদাপ্তরিক সংস্করণ, এবং প্রতিটির নিজস্ব ব্যবহারের শর্ত আছে; Fontes তার উত্তরে তা জানায়। কোনো রায় বা বিধানের ওপর নির্ভর করার আগে পুরোটা পড়ুন। Fontes স্বাধীন এবং কোনো আদালত, সরকার বা প্রকাশকের সঙ্গে সংশ্লিষ্ট নয়।</p>
 
-<h2>ইনস্টল</h2>
+<h2 id="install">ইনস্টল</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> <a href="https://github.com/ykarapazar/fontes/releases/latest">সর্বশেষ রিলিজ</a> থেকে Fontes-এর <code>.mcpb</code> ফাইলটি ডাউনলোড করুন, এতে ডাবল-ক্লিক করুন, তারপর <strong>Install</strong>-এ ক্লিক করুন।</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> আসে <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>-এর সঙ্গে। macOS বা Linux-এ: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>। Windows-এ (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>।</p>
+<p class="mute">এই এন্ট্রি Cursor, Windsurf, Gemini CLI, LM Studio ও Cline-এ কাজ করে। পুরোনো VS Code সেটআপ (<code>.vscode/mcp.json</code>) <code>mcpServers</code>-এর পরিবর্তে <code>servers</code> ব্যবহার করে, এবং Zed ব্যবহার করে <code>context_servers</code>; উপরের গাইডে প্রতিটির বিবরণ আছে।</p>
+<p><code>uvx</code> আসে <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>-এর সঙ্গে। <code>uv --version</code> চালিয়ে দেখুন; ব্যর্থ হলে uv ইনস্টল করুন। macOS বা Linux-এ: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>। Windows-এ (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>।</p>
 <p>তারপর অ্যাপটি রিস্টার্ট করুন এবং জিজ্ঞাসা করুন: <em>"Fontes কোন কোন এখতিয়ারে অনুসন্ধান করতে পারে?"</em></p>
 <p class="mute">Mac বা Windows-এ, এক-ক্লিকের একটি ইনস্টলার আপনার কম্পিউটারে থাকা Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ও Cline-এর প্রতিটিতে Fontes সেট আপ করে, তারপর আপনার কী (key) যোগ করার প্রস্তাব দেয়। <a href="https://github.com/ykarapazar/fontes/releases/latest">সর্বশেষ রিলিজ</a> থেকে আপনার কম্পিউটারের ইনস্টলারটি ডাউনলোড করুন এবং এটি চালানোর আগে ওই অ্যাপগুলো বন্ধ করুন। বিস্তারিত <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/bn/INSTALL.md#এক-ক্লিকের-ইনস্টলার-mac-ও-windows">ইনস্টলেশন নির্দেশিকায়</a>। কিছু উৎসের জন্য বিনামূল্যের একটি কী প্রয়োজন: দেখুন <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/bn/KEYS.md">KEYS.md</a>।</p>
 

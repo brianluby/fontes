@@ -15,6 +15,12 @@
 
 Fontes خادم MCP مجاني ومفتوح المصدر. يتيح لتطبيق الذكاء الاصطناعي الذي تستخدمه **البحث في الأحكام القضائية والتشريعات مباشرةً على المواقع الإلكترونية للحكومات والمحاكم** في 125 ولاية قضائية ومحكمة دولية. كل نتيجة تتضمن رابطًا إلى الأصل. ويمكنه أيضًا عرض قانون كما كان ساريًا في تاريخ ماضٍ، وقراءة تشريعات من 91 دولة أخرى، من سجل Lexifina (وليس الناشر الرسمي). وهو خادم Model Context Protocol (MCP) قياسي، لذا يعمل في أي تطبيق يستطيع تشغيل خادم MCP محلي: Claude Desktop وClaude Code وOpenAI Codex وCursor وVS Code (GitHub Copilot) وGemini CLI وWindsurf وZed وLM Studio وغيرها.
 
+**التثبيت:**
+
+- **Claude Desktop (Mac أو Windows):** [نزّل Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)، وانقر عليه نقرًا مزدوجًا، ثم انقر **Install**.
+- **Mac أو Windows، جميع تطبيقات الذكاء الاصطناعي معًا:** [أداة تثبيت Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) أو [أداة تثبيت Windows](https://github.com/ykarapazar/fontes/releases/latest). يعرض Windows تحذيرًا لأداة التثبيت؛ وملف `.mcpb` أعلاه يتجنب ذلك ([التفاصيل](#البدء-السريع)).
+- **المطورون:** `claude mcp add fontes -- uvx fontes-mcp`، أو راجع [البدء السريع](#البدء-السريع).
+
 - **للمحامين والباحثين:** اسأل بلغة عادية. يبحث تطبيق الذكاء الاصطناعي في المصدر الرسمي ويقتبس مما يجده، مع رابط المصدر.
 - **للمطوّرين:** خادم MCP واحد بتسع أدوات بحث ثابتة (إضافةً إلى `report_bug`)؛ الولاية القضائية مُعامِل، لذا فإن إضافة دول لا تضيف أدوات. Python، Apache 2.0.
 - **مُراجَع على النص الرسمي:** بالنسبة إلى نص اليوم من التشريعات الهولندية والبريطانية ومقاطع US Code، تجلب `get_law_on_date` الصفحة الرسمية أيضًا، وتخبرك إن كان سجل Lexifina يطابقها، مع اقتباس أي فقرات تختلف. لا تُقارَن الدول الأخرى.
@@ -73,7 +79,7 @@ Fontes خادم MCP مجاني ومفتوح المصدر. يتيح لتطبيق 
 
 ## البدء السريع
 
-1. **أضِف Fontes إلى تطبيقك.**
+1. **أضِف Fontes إلى تطبيقك.** جميع التطبيقات أدناه عدا Claude Desktop تحتاج إلى [uv](https://docs.astral.sh/uv/getting-started/installation/) (يأتي `uvx` معه). تحقق بتشغيل `uv --version`. إذا فشل ذلك، ثبّت uv: على macOS أو Linux، `curl -LsSf https://astral.sh/uv/install.sh | sh`؛ وعلى Windows (PowerShell)، `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** نزّل ملف Fontes بصيغة `.mcpb` من
      [أحدث إصدار](https://github.com/ykarapazar/fontes/releases/latest)، وانقر عليه نقرًا مزدوجًا،
      ثم انقر **Install**.
@@ -82,9 +88,6 @@ Fontes خادم MCP مجاني ومفتوح المصدر. يتيح لتطبيق 
    - **Cursor وVS Code وGemini CLI وZed وLM Studio وCline وتطبيقات أخرى:** الصق المقطع
      الخاص بتطبيقك من [INSTALL.md](INSTALL.md#تطبيقات-أخرى).
 
-   يأتي `uvx` مع [uv](https://docs.astral.sh/uv/getting-started/installation/). لتثبيت
-   uv على macOS أو Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. وعلى Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **أعِد تشغيل التطبيق.** أغلقه تمامًا ثم افتحه من جديد.
 3. **اسأل:** *"ما الولايات القضائية التي يستطيع Fontes البحث فيها؟"* ينبغي أن يسرد الدول.
 
@@ -93,6 +96,9 @@ Fontes خادم MCP مجاني ومفتوح المصدر. يتيح لتطبيق 
 تعرض إضافة مفاتيحك. نزّل أداة التثبيت المناسبة لجهازك من [أحدث إصدار](https://github.com/ykarapazar/fontes/releases/latest) وأغلق
 تلك التطبيقات قبل تشغيلها. التفاصيل:
 [INSTALL.md](INSTALL.md#أداة-التثبيت-بنقرة-واحدة-mac-وwindows).
+
+**Windows:** المثبِّت غير موقَّع بشهادة توقيع الكود بعد، لذلك يعرض Windows تحذير "Windows protected your PC" قبل تشغيله. انقر **More info** ثم **Run anyway** ([لماذا](../../CODE_SIGNING.md)). إذا كنت تستخدم Claude Desktop فقط، فإن ملف `.mcpb` يتجنب هذه الشاشة.
+
 بعض المصادر تحتاج إلى مفتاح مجاني: راجع [KEYS.md](KEYS.md).
 
 <!-- map:start -->

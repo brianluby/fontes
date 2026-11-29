@@ -18,6 +18,12 @@ Fontes は無料のオープンソース MCP サーバーです。AI アプリ�
 サーバーなので、ローカルの MCP サーバーを実行できるアプリならどれでも動作します: Claude Desktop、Claude Code、
 OpenAI Codex、Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、LM Studio など。
 
+**インストール:**
+
+- **Claude Desktop（Mac または Windows）:** [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb) をダウンロードしてダブルクリックし、**Install** をクリックします。
+- **Mac または Windows、すべての AI アプリを一度に:** [Mac 用インストーラー](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) または [Windows 用インストーラー](https://github.com/ykarapazar/fontes/releases/latest)。Windows はインストーラーに警告を表示します。上の `.mcpb` ファイルはこれを回避します（[詳細](#クイックスタート)）。
+- **開発者:** `claude mcp add fontes -- uvx fontes-mcp`、または [クイックスタート](#クイックスタート) をご覧ください。
+
 - **弁護士・研究者の方へ:** 普段の言葉で質問してください。AI アプリが公式の情報源を検索し、見つけた内容を
   情報源へのリンク付きで引用します。
 - **開発者の方へ:** 1 つの MCP サーバーに 9 つの固定の調査ツール（加えて `report_bug`）。法域はパラメーター
@@ -79,7 +85,7 @@ AI アプリが法域とツールを選び、公式の情報源を検索して�
 
 ## クイックスタート
 
-1. **Fontes をアプリに追加します。**
+1. **Fontes をアプリに追加します。** 下記のアプリのうち Claude Desktop 以外はすべて [uv](https://docs.astral.sh/uv/getting-started/installation/) が必要です（`uvx` は uv に含まれています）。`uv --version` で確認してください。失敗する場合は uv をインストールします。macOS または Linux では `curl -LsSf https://astral.sh/uv/install.sh | sh`、Windows（PowerShell）では `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`。
    - **Claude Desktop:** [最新リリース](https://github.com/ykarapazar/fontes/releases/latest)から
      Fontes の `.mcpb` ファイルをダウンロードしてダブルクリックし、**Install** をクリックします。
    - **Codex:** `codex mcp add fontes -- uvx fontes-mcp`
@@ -87,9 +93,6 @@ AI アプリが法域とツールを選び、公式の情報源を検索して�
    - **Cursor、VS Code、Gemini CLI、Zed、LM Studio、Cline、その他のアプリ:**
      [INSTALL.md](INSTALL.md#その他のアプリ) からお使いのアプリ用のスニペットを貼り付けます。
 
-   `uvx` は [uv](https://docs.astral.sh/uv/getting-started/installation/) に含まれています。macOS または
-   Linux で uv をインストールするには: `curl -LsSf https://astral.sh/uv/install.sh | sh`。Windows
-   （PowerShell）では: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`。
 2. **アプリを再起動します。** 完全に終了してから、もう一度開きます。
 3. **質問します:** *「Fontes はどの法域を検索できますか？」* 国の一覧が表示されるはずです。
 
@@ -98,6 +101,9 @@ Windsurf、Gemini CLI、Zed、LM Studio、Cline のうち、お使いのコン�
 設定し、その後キーの追加を案内します。お使いのコンピューター用のインストーラーを[最新リリース](https://github.com/ykarapazar/fontes/releases/latest)からダウンロードし、
 実行する前にこれらのアプリを終了してください。詳細:
 [INSTALL.md](INSTALL.md#ワンクリックインストーラーmac-および-windows)。
+
+**Windows:** インストーラーはまだコード署名されていないため、実行前に Windows に「Windows によって PC が保護されました」と表示されます。**詳細情報** をクリックし、次に **実行** をクリックします（[理由](../../CODE_SIGNING.md)）。Claude Desktop だけを使う場合、`.mcpb` ファイルならこの画面は表示されません。
+
 一部の情報源には無料のキーが必要です: [KEYS.md](KEYS.md) をご覧ください。
 
 <!-- map:start -->

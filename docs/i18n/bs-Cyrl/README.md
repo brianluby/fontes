@@ -15,6 +15,12 @@
 
 Fontes је бесплатан MCP сервер отвореног кода. Омогућава вашој AI апликацији да **претражује судске одлуке и прописе уживо на страницама државних органа и судова** у 125 јурисдикција и међународних судова. Сваки резултат садржи линк на оригинал. Може и да прикаже закон онаквим какав је стајао на прошли датум и да чита прописе из 91 додатне државе, из записа Lexifina (није званични издавач). То је стандардни Model Context Protocol (MCP) сервер, па ради у свакој апликацији која може покренути локални MCP сервер: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio и другим.
 
+**Инсталација:**
+
+- **Claude Desktop (Mac или Windows):** [преузмите Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), двокликните на њега, па кликните **Install**.
+- **Mac или Windows, све ваше AI апликације одједном:** [Mac инсталатер](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) или [Windows инсталатер](https://github.com/ykarapazar/fontes/releases/latest). Windows приказује упозорење за инсталатер; `.mcpb` фајл горе то избјегава ([детаљи](#брзи-почетак)).
+- **Програмери:** `claude mcp add fontes -- uvx fontes-mcp`, или погледајте [Брзи почетак](#брзи-почетак).
+
 - **За правнике и истраживаче:** питајте обичним језиком. Ваша AI апликација претражује званични извор и цитира оно што пронађе, уз линк на извор.
 - **За програмере:** један MCP сервер са девет фиксних алата за истраживање (плус `report_bug`); јурисдикција је параметар, па додавање држава не додаје алате. Python, Apache 2.0.
 - **Провјерено према званичном тексту:** за данашњи текст холандских и британских прописа и одјељака US Code-а, `get_law_on_date` такође преузима званичну страницу и каже вам да ли се запис Lexifina с њом слаже, наводећи пасусе који се разликују. Друге државе се не упоређују.
@@ -73,7 +79,7 @@ Fontes је бесплатан MCP сервер отвореног кода. О�
 
 ## Брзи почетак
 
-1. **Додајте Fontes у своју апликацију.**
+1. **Додајте Fontes у своју апликацију.** Све апликације испод, осим Claude Desktop, требају [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` долази уз њега). Провјерите помоћу `uv --version`. Ако то не успије, инсталирајте uv: на macOS или Linux, `curl -LsSf https://astral.sh/uv/install.sh | sh`; на Windows (PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** преузмите Fontes датотеку `.mcpb` из
      [најновијег издања](https://github.com/ykarapazar/fontes/releases/latest), двапут кликните на њу,
      затим кликните **Install**.
@@ -82,9 +88,6 @@ Fontes је бесплатан MCP сервер отвореног кода. О�
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline и друге апликације:** залијепите исјечак
      за своју апликацију из [INSTALL.md](INSTALL.md#остале-апликације).
 
-   `uvx` долази уз [uv](https://docs.astral.sh/uv/getting-started/installation/). Да инсталирате
-   uv на macOS или Linux-у: `curl -LsSf https://astral.sh/uv/install.sh | sh`. На Windows-у
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Поново покрените апликацију.** Потпуно је затворите и поново отворите.
 3. **Питајте:** *„Које јурисдикције Fontes може претраживати?“* Требала би навести државе.
 
@@ -94,6 +97,9 @@ Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio и Cline, у сва�
 [најновијег издања](https://github.com/ykarapazar/fontes/releases/latest) и затворите те апликације прије него
 што га покренете. Детаљи:
 [INSTALL.md](INSTALL.md#инсталацијски-програм-једним-кликом-mac-и-windows).
+
+**Windows:** инсталатер још није потписан кодом, па Windows приказује "Windows protected your PC" прије покретања. Кликните **More info**, па **Run anyway** ([зашто](../../CODE_SIGNING.md)). Ако користите само Claude Desktop, `.mcpb` фајл избјегава овај екран.
+
 Неким изворима је потребан бесплатан кључ: погледајте [KEYS.md](KEYS.md).
 
 <!-- map:start -->

@@ -160,9 +160,9 @@ hozzá a Fontest (lásd [Claude Code](#claude-code)).
 
 **Windows**
 
+A Windows figyelmeztetést jelenít meg ehhez a telepítőhöz, mert még nincs kódaláírással ellátva. Duplán kattintva a Windows ezt írja ki: „Windows protected your PC”. Kattintson a **More info** gombra, majd a **Run anyway** gombra. Ha csak a Claude Desktopot használja, a [`.mcpb` fájl](#claude-desktop) elkerüli ezt a képernyőt.
+
 1. Töltse le a Windows-telepítőt (`Fontes-Setup-….exe`) a [legújabb kiadásból](https://github.com/ykarapazar/fontes/releases/latest), és kattintson rá duplán.
-   - Ha a Windows azt írja ki, hogy „Windows protected your PC”: kattintson a **More info**,
-     majd a **Run anyway** gombra.
 2. Kattintson a **Telepítés** gombra. Megnyílik egy ablak, amely beállítja a Fontest.
 3. Amikor megkérdezi, küldjön-e névtelen használati számadatokat, a „nem” válaszhoz nyomja meg
    az Entert.

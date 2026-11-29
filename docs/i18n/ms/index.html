@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Kes mahkamah dan perundangan untuk aplikasi AI anda, dibaca secara langsung daripada laman web mahkamah dan kerajaan.</p>
 <p class="note"><b>Beta</b> · percuma · sumber terbuka · <a href="../../status/?lang=ms">sumber disemak setiap hari</a></p>
 <p>Fontes ialah pelayan MCP percuma dan sumber terbuka. Ia berfungsi dalam mana-mana aplikasi yang boleh menjalankan pelayan Model Context Protocol setempat: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio dan banyak lagi. Tanya soalan undang-undang dalam bahasa biasa: aplikasi AI anda mencari keputusan mahkamah dan perundangan secara langsung di laman web kerajaan dan mahkamah, di 125 bidang kuasa dan mahkamah antarabangsa, dan memautkan setiap hasil kepada dokumen asal. Ia juga boleh memaparkan undang-undang seperti yang berkuat kuasa pada tarikh lampau, dan membaca perundangan bagi 91 lagi negara daripada rekod Lexifina (bukan penerbit rasmi). Fontes dibina untuk peguam dan penyelidik undang-undang, dan untuk sesiapa sahaja yang mahu membaca undang-undang terus daripada sumbernya.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Muat turun Fontes.mcpb untuk Claude Desktop</a></p>
+<p class="mute">Buka fail dan klik Install, pada Mac atau PC Windows. Untuk menyediakan semua aplikasi AI anda sekaligus, gunakan <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">pemasang Mac</a> atau <a href="https://github.com/ykarapazar/fontes/releases/latest">pemasang Windows</a> (Windows memaparkan amaran untuk pemasang; fail <code>.mcpb</code> mengelakkannya). Pembangun: lihat <a href="#install">Pemasangan</a>.</p>
 <nav aria-label="Pautan utama"><ul>
 <li><a href="../../status/?lang=ms">Status sumber</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ms/README.md#liputan">Jadual liputan</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes ialah alat bantu penyelidikan, bukan nasihat undang-undang, dan menggunakannya tidak mewujudkan hubungan peguam–anak guam. Ia disediakan sebagaimana adanya, tanpa waranti (lihat <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">lesen Apache 2.0</a>). Sesetengah sumber dinyatakan dengan jelas sebagai versi tidak rasmi, dan setiap sumber mempunyai syarat penggunaannya sendiri; Fontes menyatakannya dalam jawapannya. Baca keputusan atau peruntukan itu sepenuhnya sebelum anda bergantung padanya. Fontes adalah bebas dan tidak bergabung dengan mana-mana mahkamah, kerajaan atau penerbit.</p>
 
-<h2>Pemasangan</h2>
+<h2 id="install">Pemasangan</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> muat turun fail <code>.mcpb</code> Fontes daripada <a href="https://github.com/ykarapazar/fontes/releases/latest">keluaran terkini</a>, klik dua kali padanya, kemudian klik <strong>Install</strong>.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> disertakan dengan <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Pada macOS atau Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Pada Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">Entri ini berfungsi dalam Cursor, Windsurf, Gemini CLI, LM Studio dan Cline. Persediaan VS Code yang lebih lama (<code>.vscode/mcp.json</code>) menggunakan <code>servers</code> dan bukannya <code>mcpServers</code>, dan Zed menggunakan <code>context_servers</code>; panduan di atas memberikan setiap satu.</p>
+<p><code>uvx</code> disertakan dengan <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Semak dengan <code>uv --version</code>; jika itu gagal, pasang uv. Pada macOS atau Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Pada Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Kemudian mulakan semula aplikasi dan tanya: <em>"Bidang kuasa manakah yang boleh dicari oleh Fontes?"</em></p>
 <p class="mute">Pada Mac atau PC Windows, pemasang satu klik menyediakan Fontes dalam Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio dan Cline, dalam setiap satu yang ada pada komputer anda, kemudian menawarkan untuk menambah kunci anda. Muat turun pemasang untuk komputer anda daripada <a href="https://github.com/ykarapazar/fontes/releases/latest">keluaran terkini</a> dan tutup aplikasi-aplikasi itu sebelum anda menjalankannya. Butiran dalam <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ms/INSTALL.md#pemasang-satu-klik-mac-dan-windows">panduan pemasangan</a>. Sesetengah sumber memerlukan kunci percuma: lihat <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ms/KEYS.md">KEYS.md</a>.</p>
 

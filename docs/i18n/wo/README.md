@@ -22,6 +22,12 @@ Context Protocol (MCP) bu ñépp mën a jëfandikoo la, kon dafay dox ci bépp a
 MCP ci ordinatëer bi: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio ak yeneen.
 
+**Samp:**
+
+- **Claude Desktop (Mac walla Windows):** [yebal fichier Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), cuqal ko ñaari yoon, te nga cuq **Install**.
+- **Mac walla Windows, ñépp say aplikasioŋ AI ci benn waxtu:** [programu samp bu Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) walla [programu samp bu Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows dafay wone xaatim ci programu samp bi; fichier `.mcpb` bi ci kaw dafay tëj xaatim loolu ([leeral](#tàmbali-gaaw)).
+- **Defarkat yi:** `claude mcp add fontes -- uvx fontes-mcp`, walla xool [Tàmbali gaaw](#tàmbali-gaaw).
+
 - **Ngir layookat yi (avocats) ak gëstukat yi:** laajal ci làkk wu yomb. Sa aplikasioŋ AI dafay wut ci
   cosaan bu Nguur gi (source officielle) te dafay jukkee ci li mu gis, ak lëkkalekaay bu cosaan bi.
 - **Ngir defarkat yi (développeurs):** benn serwëer MCP ak juróom-ñent jumtukaayu gëstu yu dëgër (ak
@@ -84,7 +90,7 @@ Mbiru cosaan yi (ñu saytu ko bés bu nekk): [ykarapazar.github.io/fontes/status
 
 ## Tàmbali gaaw
 
-1. **Yokkal Fontes ci sa aplikasioŋ.**
+1. **Yokkal Fontes ci sa aplikasioŋ.** Aplikasioŋ yi ci suuf yépp, bës Claude Desktop, soxla [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` dafay ñëw ak moom). Seetal ko ak `uv --version`. Su dee, samp uv: ci macOS walla Linux, `curl -LsSf https://astral.sh/uv/install.sh | sh`; ci Windows (PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** yebal fichier `.mcpb` bu Fontes ci
      [sumb bu mujj bi](https://github.com/ykarapazar/fontes/releases/latest), cuqal ko ñaari yoon, te nga
      cuq **Install**.
@@ -92,10 +98,6 @@ Mbiru cosaan yi (ñu saytu ko bés bu nekk): [ykarapazar.github.io/fontes/status
    - **Claude Code:** `claude mcp add fontes -- uvx fontes-mcp`
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline ak yeneen aplikasioŋ:** tafal xaaju kood bu sa
      aplikasioŋ ci [INSTALL.md](INSTALL.md#yeneen-aplikasioŋ).
-
-   `uvx` ak [uv](https://docs.astral.sh/uv/getting-started/installation/) lañuy ànd. Ngir samp uv ci macOS
-   walla Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Ci Windows (PowerShell):
-   `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Tàmbaliwaatal aplikasioŋ bi.** Tëjal ko ba mu jeex te nga ubbiwaat ko.
 3. **Laajal:** *"Ci ban juridiction la Fontes mën a wut?"* Dafa war a joxe limu réew yi.
 
@@ -104,6 +106,9 @@ Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ak Cline, ci bu nekk ci yu
 ginnaaw loolu dafay la laaj ndax mu yokk say caabi. Yebal programu samp bi ci [sumb bu mujj bi](https://github.com/ykarapazar/fontes/releases/latest) te
 tëjal aplikasioŋ yooyu balaa ngay ko doxal. Leeral yi:
 [INSTALL.md](INSTALL.md#programu-samp-ci-benn-klig-mac-ak-windows).
+
+**Windows:** programu samp bi amul kood bu ñu seede ba tey, looloo tax Windows dafay wone "Windows protected your PC" laata ñu door koy doxal. Cuqal **More info**, te **Run anyway** ([lu tax](../../CODE_SIGNING.md)). Su nga jëfandikoo Claude Desktop rekk, fichier `.mcpb` bi du wone ekran bii.
+
 Am na ay cosaan yu soxla caabi bu ñu joxe ci neen: xoolal [KEYS.md](KEYS.md).
 
 <!-- map:start -->

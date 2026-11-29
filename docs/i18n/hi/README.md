@@ -15,6 +15,12 @@
 
 Fontes एक मुफ़्त, ओपन-सोर्स MCP सर्वर है। यह आपके AI ऐप को **सरकारी और न्यायालयों की वेबसाइटों पर न्यायालयों के निर्णय और विधान लाइव खोजने** देता है, 125 क्षेत्राधिकारों और अंतरराष्ट्रीय न्यायालयों में। हर परिणाम मूल का लिंक देता है। यह किसी कानून की वह स्थिति भी दिखा सकता है जो किसी बीती तारीख को थी, और Lexifina के रिकॉर्ड से (आधिकारिक प्रकाशक नहीं) 91 और देशों का विधान पढ़ सकता है। यह एक मानक Model Context Protocol (MCP) सर्वर है, इसलिए यह किसी भी ऐसे ऐप में काम करता है जो स्थानीय MCP सर्वर चला सकता है: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio और अन्य।
 
+**इंस्टॉल:**
+
+- **Claude Desktop (Mac या Windows):** [Fontes.mcpb डाउनलोड करें](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), उस पर डबल-क्लिक करें, फिर **Install** पर क्लिक करें।
+- **Mac या Windows, सभी AI ऐप एक साथ:** [Mac इंस्टॉलर](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) या [Windows इंस्टॉलर](https://github.com/ykarapazar/fontes/releases/latest)। Windows इंस्टॉलर के लिए चेतावनी दिखाता है; ऊपर की `.mcpb` फ़ाइल उससे बचाती है ([विवरण](#त्वरित-शुरुआत))।
+- **डेवलपर्स:** `claude mcp add fontes -- uvx fontes-mcp`, या [त्वरित शुरुआत](#त्वरित-शुरुआत) देखें।
+
 - **वकीलों और शोधकर्ताओं के लिए:** सामान्य भाषा में पूछें। आपका AI ऐप आधिकारिक स्रोत में खोजता है और जो मिलता है उससे, स्रोत के लिंक के साथ, उद्धरण देता है।
 - **डेवलपर्स के लिए:** नौ निश्चित शोध टूल (और `report_bug`) वाला एक MCP सर्वर; क्षेत्राधिकार एक पैरामीटर है, इसलिए देश जोड़ने से टूल नहीं बढ़ते। Python, Apache 2.0।
 - **आधिकारिक पाठ से जाँच:** नीदरलैंड और UK के विधान और US Code की धाराओं के आज के पाठ के लिए, `get_law_on_date` आधिकारिक पृष्ठ भी लाता है और बताता है कि क्या Lexifina का रिकॉर्ड उससे मेल खाता है, और जो अंश अलग हैं उन्हें उद्धृत करता है। अन्य देशों की तुलना नहीं की जाती।
@@ -73,7 +79,7 @@ Fontes किन क्षेत्राधिकारों में खो�
 
 ## त्वरित शुरुआत
 
-1. **Fontes को अपने ऐप में जोड़ें।**
+1. **Fontes को अपने ऐप में जोड़ें।** Claude Desktop को छोड़कर नीचे का हर ऐप [uv](https://docs.astral.sh/uv/getting-started/installation/) माँगता है (`uvx` उसी के साथ आता है)। `uv --version` से जाँचें। विफल हो तो uv इंस्टॉल करें: macOS या Linux पर, `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows (PowerShell) पर, `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`।
    - **Claude Desktop:** [नवीनतम रिलीज़](https://github.com/ykarapazar/fontes/releases/latest) से Fontes
      की `.mcpb` फ़ाइल डाउनलोड करें, उस पर डबल-क्लिक करें, फिर **Install** पर क्लिक करें।
    - **Codex:** `codex mcp add fontes -- uvx fontes-mcp`
@@ -81,9 +87,6 @@ Fontes किन क्षेत्राधिकारों में खो�
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline और अन्य ऐप:** अपने ऐप का स्निपेट
      [INSTALL.md](INSTALL.md#अन्य-ऐप) से चिपकाएँ।
 
-   `uvx`, [uv](https://docs.astral.sh/uv/getting-started/installation/) के साथ आता है। macOS या Linux पर uv
-   इंस्टॉल करने के लिए: `curl -LsSf https://astral.sh/uv/install.sh | sh`। Windows (PowerShell) पर:
-   `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`।
 2. **ऐप को पुनः आरंभ करें।** उसे पूरी तरह बंद करें और फिर से खोलें।
 3. **पूछें:** *"Fontes किन क्षेत्राधिकारों में खोज सकता है?"* उसे देशों की सूची देनी चाहिए।
 
@@ -92,6 +95,9 @@ VS Code, Windsurf, Gemini CLI, Zed, LM Studio और Cline, हर एक मे
 जोड़ने की पेशकश करता है। अपने कंप्यूटर के लिए इंस्टॉलर [नवीनतम रिलीज़](https://github.com/ykarapazar/fontes/releases/latest) से डाउनलोड करें और इसे चलाने से पहले उन ऐप को
 बंद करें। विवरण:
 [INSTALL.md](INSTALL.md#एक-क्लिक-इंस्टॉलर-mac-और-windows)।
+
+**Windows:** इंस्टॉलर अभी कोड-साइन्ड नहीं है, इसलिए चलने से पहले Windows "Windows protected your PC" दिखाता है। **More info** पर क्लिक करें, फिर **Run anyway** ([क्यों](../../CODE_SIGNING.md))। यदि आप केवल Claude Desktop इस्तेमाल करते हैं, तो `.mcpb` फ़ाइल इस स्क्रीन से बचाती है।
+
 कुछ स्रोतों के लिए मुफ़्त कुंजी चाहिए: देखें [KEYS.md](KEYS.md)।
 
 <!-- map:start -->

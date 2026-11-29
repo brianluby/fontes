@@ -21,6 +21,12 @@ Record vu Lexifina (net dem offiziellen Editeur). Et ass e Standard-Model-Contex
 Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf,
 Zed, LM Studio a méi.
 
+**Installatioun:**
+
+- **Claude Desktop (Mac oder Windows):** Luet [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb) erof, klickt duebel drop an klickt dann op **Install**.
+- **Mac oder Windows, all Är KI-Appen op eng Kéier:** de [Mac-Installatiounsprogramm](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) oder de [Windows-Installatiounsprogramm](https://github.com/ykarapazar/fontes/releases/latest). Windows weist eng Warnung fir de Installatiounsprogramm; d'`.mcpb`-Datei hei uewen vermeit se ([Detailer](#séier-ufänken)).
+- **Entwéckler:** `claude mcp add fontes -- uvx fontes-mcp`, oder kuckt [Séier ufänken](#séier-ufänken).
+
 - **Fir Juristen a Fuerscher:** Frot an einfacher Sprooch. Är KI-App sicht an der offizieller Quell a
 zitéiert aus deem, wat se fënnt, mam Link op d'Quell.
 - **Fir Entwéckler:** ee MCP-Server mat néng feste Recherche-Tools (plus `report_bug`);
@@ -84,7 +90,7 @@ Status vun de Quellen (all Dag kontrolléiert): [ykarapazar.github.io/fontes/sta
 
 ## Séier ufänken
 
-1. **Fontes an Är App derbäisetzen.**
+1. **Fontes an Är App derbäisetzen.** All Apps hei ënnendrënner ausser Claude Desktop brauchen [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` kënnt mat uv). Kontrolléiert mat `uv --version`. Wann dat net funktionéiert, installéiert uv: op macOS oder Linux `curl -LsSf https://astral.sh/uv/install.sh | sh`; op Windows (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** Luet de Fontes-Fichier `.mcpb` aus der
      [neister Release](https://github.com/ykarapazar/fontes/releases/latest) erof, klickt duebel
      drop a klickt dann op **Install**.
@@ -93,9 +99,6 @@ Status vun de Quellen (all Dag kontrolléiert): [ykarapazar.github.io/fontes/sta
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline an aner Apps:** Fügt den Ausschnëtt fir Är
      App aus [INSTALL.md](INSTALL.md#aner-apps) an.
 
-   `uvx` kënnt mat [uv](https://docs.astral.sh/uv/getting-started/installation/). Fir uv op macOS
-   oder Linux z'installéieren: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Op Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Start d'App nei.** Maacht se komplett zou a maacht se nees op.
 3. **Frot:** *„Wéi eng Rechtsuerdnunge kann Fontes duerchsichen?“* D'App sollt d'Länner opzielen.
 
@@ -104,6 +107,9 @@ Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio a Cline an, a
 dësen Apps op Ärem Computer, a proposéiert Iech dann, Är Schlësselen derbäizesetzen. Luet den
 Installatiounsprogramm fir Äre Computer vun der [neister Versioun](https://github.com/ykarapazar/fontes/releases/latest)
 erof a maacht dës Apps zou, ier Dir en ausféiert. Detailer: [INSTALL.md](INSTALL.md#installatiounsprogramm-mat-engem-klick-mac-an-windows).
+
+**Windows:** de Installatiounsprogramm ass nach net mat engem Code-Signatur ënnerschriwwen, dofir weist Windows ier en leeft “Windows protected your PC”. Klickt op **More info** an dann op **Run anyway** ([firwat](../../CODE_SIGNING.md)). Wann Dir nëmme Claude Desktop benotzt, vermeit d'`.mcpb`-Datei dës Fënster.
+
 E puer Quelle brauchen e gratis Schlëssel: kuckt [KEYS.md](KEYS.md).
 
 <!-- map:start -->

@@ -15,6 +15,12 @@
 
 Fontes သည် အခမဲ့ open-source MCP server တစ်ခု ဖြစ်သည်။ ၎င်းသည် သင်၏ AI အက်ပ်အား စီရင်ပိုင်ခွင့်နယ်မြေ 125 ခုနှင့် နိုင်ငံတကာ တရားရုံးများရှိ **အစိုးရနှင့် တရားရုံး ဝက်ဘ်ဆိုက်များပေါ်တွင် တရားရုံးစီရင်ချက်များနှင့် ဥပဒေများကို တိုက်ရိုက် ရှာဖွေနိုင်စေသည်**။ ရလဒ်တိုင်းတွင် မူရင်းသို့ လင့်ခ် ပါရှိသည်။ ၎င်းသည် ဥပဒေတစ်ခုကို အတိတ်ရက်စွဲတစ်ခုတွင် ရှိခဲ့သည့်အတိုင်း ပြသနိုင်ပြီး၊ Lexifina ၏ record (တရားဝင်ထုတ်ဝေသူ မဟုတ်) မှ နိုင်ငံ 91 ခုထပ်မှ ဥပဒေများကိုလည်း ဖတ်နိုင်သည်။ ၎င်းသည် စံ Model Context Protocol (MCP) server ဖြစ်သောကြောင့် local MCP server ကို run နိုင်သော မည်သည့်အက်ပ်တွင်မဆို အလုပ်လုပ်သည်: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio နှင့် အခြားအက်ပ်များ။
 
+**တပ်ဆင်ခြင်း:**
+
+- **Claude Desktop (Mac သို့မဟုတ် Windows):** [Fontes.mcpb ကို ဒေါင်းလုဒ်လုပ်ပါ](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), နှစ်ချက်နှိပ်ပြီး **Install** ကို နှိပ်ပါ။
+- **Mac သို့မဟုတ် Windows, AI အက်ပ်အားလုံးကို တစ်ပြိုင်နက်:** [Mac တပ်ဆင်ရေးပရိုဂရမ်](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) သို့မဟုတ် [Windows တပ်ဆင်ရေးပရိုဂရမ်](https://github.com/ykarapazar/fontes/releases/latest)။ Windows က တပ်ဆင်ရေးပရိုဂရမ်အတွက် သတိပေးချက် ပြသသည်; အပေါ်ရှိ `.mcpb` ဖိုင်က ၎င်းကို ရှောင်ပေးသည် ([အသေးစိတ်](#အမြန်စတင်ရန်))။
+- **ဆော့ဖ်ဝဲရေးသူများ:** `claude mcp add fontes -- uvx fontes-mcp`၊ သို့မဟုတ် [အမြန်စတင်ရန်](#အမြန်စတင်ရန်) ကို ကြည့်ပါ။
+
 - **ရှေ့နေများနှင့် သုတေသီများအတွက်:** သာမန်ဘာသာစကားဖြင့် မေးပါ။ သင်၏ AI အက်ပ်သည် တရားဝင်ရင်းမြစ်တွင် ရှာဖွေပြီး တွေ့ရှိသည့်အရာမှ ရင်းမြစ်လင့်ခ်နှင့်အတူ ကိုးကားဖော်ပြသည်။
 - **Developer များအတွက်:** ပုံသေ သုတေသနကိရိယာ ကိုးခု (နှင့် `report_bug`) ပါသော MCP server တစ်ခု၊ စီရင်ပိုင်ခွင့်နယ်မြေသည် parameter တစ်ခု ဖြစ်သောကြောင့် နိုင်ငံများ ထပ်ထည့်ခြင်းက ကိရိယာများကို မတိုးစေပါ။ Python, Apache 2.0။
 - **တရားဝင်စာသားနှင့် နှိုင်းယှဉ်ထားသည်:** နယ်သာလန်နှင့် UK ဥပဒေများ၊ US Code ပုဒ်မများ၏ ယနေ့စာသားအတွက် `get_law_on_date` သည် တရားဝင်စာမျက်နှာကိုလည်း ယူပြီး Lexifina ၏ record သည် ၎င်းနှင့် ကိုက်ညီမကိုက်ညီ ပြောပြသည်၊ ကွဲပြားသော စာပိုဒ်များကိုလည်း ကိုးကားသည်။ အခြားနိုင်ငံများကို နှိုင်းယှဉ်ခြင်း မပြုပါ။
@@ -73,7 +79,7 @@ Fontes က မည်သည့် စီရင်ပိုင်ခွင့်�
 
 ## အမြန်စတင်ရန်
 
-1. **Fontes ကို သင့်အက်ပ်သို့ ထည့်ပါ။**
+1. **Fontes ကို သင့်အက်ပ်သို့ ထည့်ပါ။** Claude Desktop မှလွဲ၍ အောက်ပါအက်ပ်အားလုံးသည် [uv](https://docs.astral.sh/uv/getting-started/installation/) လိုအပ်သည် (`uvx` သည် ၎င်းနှင့်အတူ ပါလာသည်)။ `uv --version` ဖြင့် စစ်ဆေးပါ။ မအောင်မြင်ပါက uv ကို တပ်ဆင်ပါ: macOS သို့မဟုတ် Linux တွင် `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows (PowerShell) တွင် `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`။
    - **Claude Desktop:** Fontes `.mcpb` ဖိုင်ကို
      [နောက်ဆုံးထုတ်ဝေမှု](https://github.com/ykarapazar/fontes/releases/latest) မှ ဒေါင်းလုဒ်လုပ်ပါ၊ ၎င်းကို နှစ်ချက်နှိပ်ပါ၊
      ထို့နောက် **Install** ကို နှိပ်ပါ။
@@ -82,9 +88,6 @@ Fontes က မည်သည့် စီရင်ပိုင်ခွင့်�
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline နှင့် အခြားအက်ပ်များ:** သင့်အက်ပ်အတွက် snippet ကို
      [INSTALL.md](INSTALL.md#အခြားအက်ပ်များ) မှ ကူးထည့်ပါ။
 
-   `uvx` သည် [uv](https://docs.astral.sh/uv/getting-started/installation/) နှင့်အတူ ပါလာသည်။ macOS သို့မဟုတ် Linux တွင်
-   uv ကို တပ်ဆင်ရန်: `curl -LsSf https://astral.sh/uv/install.sh | sh`။ Windows
-   (PowerShell) တွင်: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`။
 2. **အက်ပ်ကို ပြန်စတင်ပါ။** ၎င်းကို လုံးဝပိတ်ပြီး ပြန်ဖွင့်ပါ။
 3. **မေးပါ:** *"Fontes က မည်သည့် စီရင်ပိုင်ခွင့်နယ်မြေများတွင် ရှာဖွေနိုင်သနည်း။"* ၎င်းသည် နိုင်ငံများကို စာရင်းပြသင့်သည်။
 
@@ -93,6 +96,9 @@ Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio နှ
 တစ်ခုချင်းစီတွင် — စနစ်ထည့်သွင်းပေးပြီး ထို့နောက် သင့်ကီးများကို ထည့်ရန် ကမ်းလှမ်းသည်။ သင့်ကွန်ပျူတာအတွက် တပ်ဆင်ရေးပရိုဂရမ်ကို
 [နောက်ဆုံးထုတ်ဝေမှု](https://github.com/ykarapazar/fontes/releases/latest) မှ ဒေါင်းလုဒ်လုပ်ပြီး ၎င်းကို run မီ ထိုအက်ပ်များကို ပိတ်ပါ။
 အသေးစိတ်: [INSTALL.md](INSTALL.md#တစ်ချက်နှိပ်-တပ်ဆင်ရေးပရိုဂရမ်-mac-နှင့်-windows)။
+
+**Windows:** ဤတပ်ဆင်ရေးပရိုဂရမ်သည် ကုဒ်လက်မှတ် မထိုးရသေးပါ၊ ထို့ကြောင့် မ run မီ Windows က "Windows protected your PC" ကို ပြသသည်။ **More info** ကို နှိပ်ပါ၊ ထို့နောက် **Run anyway** ကို နှိပ်ပါ ([အကြောင်းရင်း](../../CODE_SIGNING.md))။ Claude Desktop ကိုသာ သုံးပါက `.mcpb` ဖိုင်က ဤမျက်နှာပြင်ကို ရှောင်ပေးသည်။
+
 ရင်းမြစ်အချို့သည် အခမဲ့ကီး လိုအပ်သည်: [KEYS.md](KEYS.md) ကို ကြည့်ပါ။
 
 <!-- map:start -->

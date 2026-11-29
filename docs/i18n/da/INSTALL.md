@@ -155,10 +155,10 @@ ikke kan afslutte Claude Code, så tilføj Fontes til den med `claude mcp add` i
 
 **Windows**
 
+Windows viser en advarsel for dette installationsprogram, fordi det endnu ikke er code-signeret. Når du dobbeltklikker på det, viser Windows "Windows beskyttede din pc": klik på **Flere oplysninger** og derefter på **Kør alligevel**. Hvis du kun bruger Claude Desktop, undgår [`.mcpb`-filen](#claude-desktop) denne skærm.
+
 1. Hent Windows-installationsprogrammet (`Fontes-Setup-….exe`) fra den [seneste
    udgivelse](https://github.com/ykarapazar/fontes/releases/latest), og dobbeltklik på det.
-   - Hvis Windows viser "Windows beskyttede din pc": klik på **Flere oplysninger** og derefter
-     på **Kør alligevel**.
 2. Klik på **Installér**. Et vindue åbner sig og opsætter Fontes.
 3. Når du bliver spurgt, om der skal sendes anonyme brugstal, så tryk Enter for nej.
 4. Det spørger, om du vil tilføje nøgler nu. Tryk Enter for at springe over; se

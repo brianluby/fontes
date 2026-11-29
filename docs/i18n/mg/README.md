@@ -22,6 +22,12 @@ mpamoaka ofisialy). Mpizara Model Context Protocol (MCP) mahazatra izy, ka mande
 rindranasa rehetra afaka mandefa mpizara MCP eo an-toerana: Claude Desktop, Claude Code, OpenAI Codex,
 Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio sy maro hafa.
 
+**Fametrahana:**
+
+- **Claude Desktop (Mac na Windows):** [alaivo ny Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), tsindrio indroa izy, dia tsindrio ny **Install**.
+- **Mac na Windows, ny mpampiasa AI rehetra indray mandeha:** [mpametraka Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) na [mpametraka Windows](https://github.com/ykarapazar/fontes/releases/latest). Mampiseho fampitandremana ho an'ny mpametraka ny Windows; ny rakitra `.mcpb` etsy ambony dia manavaka amin'izany ([antsipiriany](#fanombohana-haingana)).
+- **Mpamorona:** `claude mcp add fontes -- uvx fontes-mcp`, na jereo ny [Fanombohana haingana](#fanombohana-haingana).
+
 - **Ho an'ny mpahay lalàna sy ny mpikaroka:** manontania amin'ny fiteny andavanandro. Mikaroka ao amin'ny
   loharano ofisialy ny rindranasa AI-nao ary mitanisa izay hitany, miaraka amin'ny rohin'ny loharano.
 - **Ho an'ny mpamorona rindrambaiko:** mpizara MCP iray misy fitaovana fikarohana raikitra sivy (miampy ny
@@ -86,7 +92,7 @@ Toetry ny loharano (hamarinina isan'andro): [ykarapazar.github.io/fontes/status/
 
 ## Fanombohana haingana
 
-1. **Ampidiro ao amin'ny rindranasanao ny Fontes.**
+1. **Ampidiro ao amin'ny rindranasanao ny Fontes.** Ny rindranasa rehetra etsy ambany afa-tsy ny Claude Desktop dia mila [uv](https://docs.astral.sh/uv/getting-started/installation/) (ao aminy ny `uvx`). Jereo amin'ny `uv --version`. Raha tsy mandeha izany, apetraho ny uv: amin'ny macOS na Linux `curl -LsSf https://astral.sh/uv/install.sh | sh`; amin'ny Windows (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** alaivo ny rakitra `.mcpb` an'ny Fontes avy amin'ny
      [famoahana farany](https://github.com/ykarapazar/fontes/releases/latest), tsindrio indroa izy, dia
      tsindrio ny **Install**.
@@ -95,9 +101,6 @@ Toetry ny loharano (hamarinina isan'andro): [ykarapazar.github.io/fontes/status/
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline sy rindranasa hafa:** apetaho ny sombin-kaody ho
      an'ny rindranasanao avy ao amin'ny [INSTALL.md](INSTALL.md#rindranasa-hafa).
 
-   Miaraka amin'ny [uv](https://docs.astral.sh/uv/getting-started/installation/) ny `uvx`. Raha hametraka ny
-   uv amin'ny macOS na Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Amin'ny Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Avereno alefa ny rindranasa.** Akatony tanteraka ilay rindranasa dia sokafy indray.
 3. **Anontanio:** *"Faritra ara-pitsarana inona avy no azon'ny Fontes karohina?"* Tokony hitanisa ireo
    firenena izy.
@@ -107,6 +110,9 @@ Windsurf, Gemini CLI, Zed, LM Studio ary Cline ny mpametraka tsindry iray, ao am
 izay ao amin'ny solosainao, ary avy eo manolotra ny hanampy ny fanalahidinao. Alaivo avy amin'ny [famoahana farany](https://github.com/ykarapazar/fontes/releases/latest) ny mpametraka
 ho ny solosainao ary akatony ireo rindranasa ireo alohan'ny handefasanao azy. Antsipiriany:
 [INSTALL.md](INSTALL.md#mpametraka-tsindry-iray-mac-sy-windows).
+
+**Windows:** ny mpametraka dia mbola tsy voasonia kaody, ka Windows mampiseho "Windows protected your PC" alohan'ny hanatanterahana azy. Tsindrio ny **More info**, dia ny **Run anyway** ([antony](../../CODE_SIGNING.md)). Raha ny Claude Desktop ihany no ampiasainao, ny rakitra `.mcpb` dia manala ity skirina ity.
+
 Mila fanalahidy maimaim-poana ny loharano sasany: jereo ny [KEYS.md](KEYS.md).
 
 <!-- map:start -->

@@ -16,6 +16,12 @@
 Fontes сервери ройгон ва манбаъкушодаи MCP аст. Он ба барномаи зеҳни сунъии шумо имкон
 медиҳад, ки **қарорҳои судӣ ва қонунгузориро мустақиман дар сомонаҳои давлатӣ ва судӣ ҷустуҷӯ кунад** дар 125 юрисдиксия ва судҳои байналмилалӣ. Ҳар натиҷа ба матни аслӣ пайванд медиҳад. Он инчунин метавонад қонунро чунон нишон диҳад, ки дар санаи гузашта буд, ва қонунгузориро аз 91 кишвари дигар аз сабти Lexifina (на аз нашри расмӣ) хонад. Ин сервери стандартии Model Context Protocol (MCP) аст, бинобар ин дар ҳар барномае, ки сервери маҳаллии MCP-ро иҷро карда метавонад, кор мекунад: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ва дигарон.
 
+**Насб:**
+
+- **Claude Desktop (Mac ё Windows):** файли `.mcpb`-и [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)-ро боргирӣ кунед, ба он ду бор пахш кунед, сипас **Install**-ро пахш кунед.
+- **Mac ё Windows, ҳамаи барномаҳои AI-и шумо якбора:** [насбкунандаи Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ё [насбкунандаи Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows барои насбкунанда огоҳӣ нишон медиҳад; файли `.mcpb`-и боло онро мегузаронад ([тафсилот](#оғози-зуд)).
+- **Таҳиягарон:** `claude mcp add fontes -- uvx fontes-mcp`, ё [Оғози зуд](#оғози-зуд)-ро бинед.
+
 - **Барои ҳуқуқшиносон ва муҳаққиқон:** бо забони оддӣ пурсед. Барномаи зеҳни сунъии шумо
   дар манбаи расмӣ ҷустуҷӯ мекунад ва аз он чи ёфт, бо пайванд ба манбаъ иқтибос меорад.
 - **Барои таҳиягарон:** як сервери MCP бо нӯҳ абзори собити таҳқиқотӣ (ва `report_bug`);
@@ -78,7 +84,7 @@ Fontes дар кадом юрисдиксияҳо ҷустуҷӯ карда ме
 
 ## Оғози зуд
 
-1. **Fontes-ро ба барномаи худ илова кунед.**
+1. **Fontes-ро ба барномаи худ илова кунед.** Ҳар барномаи зер, ба ғайр аз Claude Desktop, [uv](https://docs.astral.sh/uv/getting-started/installation/)-ро талаб мекунад (`uvx` бо он меояд). Бо `uv --version` санҷед. Агар ин ношуд шавад, uv-ро насб кунед: дар macOS ё Linux `curl -LsSf https://astral.sh/uv/install.sh | sh`; дар Windows (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** файли `.mcpb`-и Fontes-ро аз
      [нашри охирин](https://github.com/ykarapazar/fontes/releases/latest) боргирӣ кунед, ба он
      ду бор пахш кунед, сипас **Install**-ро пахш кунед.
@@ -87,9 +93,6 @@ Fontes дар кадом юрисдиксияҳо ҷустуҷӯ карда ме
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline ва барномаҳои дигар:** порчаи
      барномаи худро аз [INSTALL.md](INSTALL.md#барномаҳои-дигар) гузоред.
 
-   `uvx` бо [uv](https://docs.astral.sh/uv/getting-started/installation/) меояд. Барои насби
-   uv дар macOS ё Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`.
-   Дар Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Барномаро аз нав оғоз кунед.** Онро пурра пӯшед ва аз нав кушоед.
 3. **Пурсед:** *"Fontes дар кадом юрисдиксияҳо ҷустуҷӯ карда метавонад?"* Он бояд бо рӯйхати
    кишварҳо ҷавоб диҳад.
@@ -100,6 +103,8 @@ Code, Windsurf, Gemini CLI, Zed, LM Studio ва Cline, дар ҳар кадом�
 охирин](https://github.com/ykarapazar/fontes/releases/latest) боргирӣ кунед ва пеш аз иҷро кардани
 он ин барномаҳоро пӯшед. Тафсилот:
 [INSTALL.md](INSTALL.md#насбкунанда-бо-як-пахш-mac-ва-windows).
+**Windows:** насбкунанда ҳанӯз бо имзои рамзӣ имзо нашудааст, аз ин рӯ Windows пеш аз кушодан огоҳии "Windows protected your PC" нишон медиҳад. **More info**-ро, сипас **Run anyway**-ро пахш кунед ([чаро](../../CODE_SIGNING.md)). Агар шумо танҳо Claude Desktop-ро истифода баред, файли `.mcpb` ин экранро мегузаронад.
+
 Баъзе манбаъҳо калиди ройгон талаб мекунанд: [KEYS.md](KEYS.md)-ро бинед.
 
 <!-- map:start -->

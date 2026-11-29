@@ -15,6 +15,12 @@
 
 Fontes یک سرور MCP رایگان و متن‌باز است. به برنامه هوش مصنوعی شما امکان می‌دهد **آرای دادگاه‌ها و قوانین و مقررات را به‌صورت زنده در وب‌سایت‌های دولت‌ها و دادگاه‌ها جست‌وجو کند**، در ۱۲۵ حوزه قضایی و دادگاه بین‌المللی. هر نتیجه به نسخه اصلی پیوند دارد. همچنین می‌تواند نشان دهد یک قانون در یک تاریخ گذشته چه بود، و قوانین ۹۱ کشور دیگر را از مجموعه‌ی Lexifina بخواند (Lexifina ناشر رسمی نیست). این یک سرور استاندارد Model Context Protocol (MCP) است، پس در هر برنامه‌ای که بتواند یک سرور MCP محلی اجرا کند کار می‌کند: Claude Desktop، Claude Code، OpenAI Codex، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio و موارد دیگر.
 
+**نصب:**
+
+- **Claude Desktop (Mac یا Windows):** [فایل Fontes.mcpb را دریافت کنید](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)، روی آن دوبار کلیک کنید، سپس روی **Install** کلیک کنید.
+- **Mac یا Windows، همه برنامه‌های هوش مصنوعی شما با هم:** [نصب‌کننده Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) یا [نصب‌کننده Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows برای نصب‌کننده هشدار نشان می‌دهد؛ فایل `.mcpb` بالا از آن جلوگیری می‌کند ([جزئیات](#شروع-سریع)).
+- **توسعه‌دهندگان:** `claude mcp add fontes -- uvx fontes-mcp`، یا [شروع سریع](#شروع-سریع) را ببینید.
+
 - **برای وکلا و پژوهشگران:** به زبان ساده بپرسید. برنامه هوش مصنوعی شما در منبع رسمی جست‌وجو می‌کند و از آنچه می‌یابد نقل می‌کند، همراه با پیوند منبع.
 - **برای توسعه‌دهندگان:** یک سرور MCP با نه ابزار پژوهشی ثابت (به‌علاوه `report_bug`)؛ حوزه قضایی یک پارامتر است، پس افزودن کشورها ابزار جدیدی اضافه نمی‌کند. Python، Apache 2.0.
 - **سنجش با متن رسمی:** برای متن امروزی قوانین هلند و بریتانیا و بخش‌های US Code، `get_law_on_date` صفحه‌ی رسمی را هم می‌گیرد و می‌گوید آیا مجموعه‌ی Lexifina با آن مطابقت دارد یا نه، و هر بندی را که فرق دارد نقل می‌کند. کشورهای دیگر مقایسه نمی‌شوند.
@@ -73,7 +79,7 @@ Fontes در کدام حوزه‌های قضایی می‌تواند جست‌و�
 
 ## شروع سریع
 
-1. **Fontes را به برنامه خود اضافه کنید.**
+1. **Fontes را به برنامه خود اضافه کنید.** همه برنامه‌های زیر به جز Claude Desktop به [uv](https://docs.astral.sh/uv/getting-started/installation/) نیاز دارند (`uvx` همراه آن می‌آید). با `uv --version` بررسی کنید. اگر این کار شکست خورد، uv را نصب کنید: در macOS یا Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`؛ در Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** فایل `.mcpb` مربوط به Fontes را از
      [آخرین نسخه](https://github.com/ykarapazar/fontes/releases/latest) دریافت کنید، روی آن دوبار کلیک کنید،
      سپس روی **Install** کلیک کنید.
@@ -81,10 +87,6 @@ Fontes در کدام حوزه‌های قضایی می‌تواند جست‌و�
    - **Claude Code:** `claude mcp add fontes -- uvx fontes-mcp`
    - **Cursor، VS Code، Gemini CLI، Zed، LM Studio، Cline و برنامه‌های دیگر:** قطعه پیکربندی
      مربوط به برنامه خود را از [INSTALL.md](INSTALL.md#برنامههای-دیگر) بچسبانید.
-
-   `uvx` همراه با [uv](https://docs.astral.sh/uv/getting-started/installation/) می‌آید. برای نصب
-   uv در macOS یا Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. در Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **برنامه را دوباره راه‌اندازی کنید.** آن را به‌طور کامل ببندید و دوباره باز کنید.
 3. **بپرسید:** *«Fontes در کدام حوزه‌های قضایی می‌تواند جست‌وجو کند؟»* باید کشورها را فهرست کند.
 
@@ -93,6 +95,9 @@ VS Code، Windsurf، Gemini CLI، Zed، LM Studio و Cline، در هر کدام 
 می‌کند و سپس پیشنهاد می‌دهد کلیدهای شما را اضافه کند. نصب‌کننده را برای رایانه‌تان از [آخرین نسخه](https://github.com/ykarapazar/fontes/releases/latest) دریافت کنید و
 پیش از اجرای آن، این برنامه‌ها را ببندید. جزئیات:
 [INSTALL.md](INSTALL.md#نصبکننده-تککلیکی-mac-و-windows).
+
+**Windows:** نصب‌کننده هنوز با کد امضا نشده است، پس Windows پیش از اجرا پیام «Windows protected your PC» را نشان می‌دهد. روی **More info** و سپس **Run anyway** کلیک کنید ([چرا](../../CODE_SIGNING.md)). اگر فقط از Claude Desktop استفاده می‌کنید، فایل `.mcpb` از این صفحه جلوگیری می‌کند.
+
 برخی منابع به یک کلید رایگان نیاز دارند: [KEYS.md](KEYS.md) را ببینید.
 
 <!-- map:start -->

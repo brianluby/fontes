@@ -157,9 +157,9 @@ Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Stu
 
 **Windows**
 
+Windows ушбу ўрнатувчи учун огоҳлантириш кўрсатади, чунки у ҳали код билан имзоланмаган. Уни икки марта босганингизда Windows “Windows protected your PC” деб ёзади: **More info** ни, сўнг **Run anyway** ни босинг. Агар фақат Claude Desktop ишлатсангиз, [`.mcpb` файли](#claude-desktop) бу экрандан сақлайди.
+
 1. Windows ўрнатувчисини (`Fontes-Setup-….exe`) [охирги релиз](https://github.com/ykarapazar/fontes/releases/latest) саҳифасидан юклаб олинг ва уни икки марта босинг.
-   - Агар Windows “Windows protected your PC” деб кўрсатса: **More info** ни, сўнг **Run anyway**
-     ни босинг.
 2. **Ўрнатиш** ни босинг. Ойна очилади ва Fontes'ни созлайди.
 3. Аноним фойдаланиш ҳисобларини юбориш-юбормаслик сўралганда, “йўқ” учун Enter тугмасини
    босинг.

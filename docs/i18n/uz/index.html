@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">AI ilovangiz uchun sud amaliyoti va qonunchilik, sud va davlat veb-saytlaridan jonli oʻqilgan.</p>
 <p class="note"><b>Beta</b> · bepul · ochiq kodli · <a href="../../status/?lang=uz">manbalar har kuni tekshiriladi</a></p>
 <p>Fontes bepul, ochiq kodli MCP server. U lokal Model Context Protocol serverini ishga tushira oladigan har qanday ilovada ishlaydi: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio va boshqalar. Huquqiy savolni oddiy tilda bering: AI ilovangiz 125 ta yurisdiksiya va xalqaro sudlarda sud qarorlari va qonunchilikni davlat va sud veb-saytlarida jonli qidiradi va har bir natijaga asl nusxa havolasini qoʻshadi. Shuningdek, u qonunning oʻtmishdagi sanada qanday amal qilganini ham koʻrsata oladi va 91 ta boshqa mamlakat qonunchiligini Lexifina yozuvidan oʻqiy oladi (rasmiy nashriyotchi emas). U yuristlar va huquq tadqiqotchilari, shuningdek huquqni bevosita manbadan oʻqishni xohlaydigan har bir kishi uchun yaratilgan.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Claude Desktop uchun Fontes.mcpb ni yuklab olish</a></p>
+<p class="mute">Faylni oching, soʻng Mac yoki Windows’da <strong>Install</strong> ni bosing. Barcha AI ilovalaringizni bir vaqtda sozlash uchun <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac oʻrnatuvchisi</a> yoki <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows oʻrnatuvchisi</a> dan foydalaning (Windows oʻrnatuvchi uchun ogohlantirish koʻrsatadi; <code>.mcpb</code> fayli uni koʻrsatmaydi). Dasturchilar: <a href="#install">Oʻrnatish</a> ga qarang.</p>
 <nav aria-label="Asosiy havolalar"><ul>
 <li><a href="../../status/?lang=uz">Manbalar holati</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/uz/README.md#qamrov">Qamrov jadvali</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes yuridik maslahat emas, tadqiqot uchun yordamchi vosita va undan foydalanish advokat va mijoz munosabatini yuzaga keltirmaydi. U “boricha”, kafolatsiz taqdim etiladi (<a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Apache 2.0 litsenziyasiga</a> qarang). Baʼzi manbalar ochiqdan-ochiq norasmiy versiyalar va har birining oʻz foydalanish shartlari bor; Fontes buni javoblarida koʻrsatadi. Qaror yoki normaga tayanishdan oldin uni toʻliq oʻqing. Fontes mustaqil va hech qaysi sud, davlat organi yoki nashriyotchi bilan bogʻliq emas.</p>
 
-<h2>Oʻrnatish</h2>
+<h2 id="install">Oʻrnatish</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> Fontes <code>.mcpb</code> faylini <a href="https://github.com/ykarapazar/fontes/releases/latest">soʻnggi relizdan</a> yuklab oling, uni ikki marta bosing, soʻng <strong>Install</strong> tugmasini bosing.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> bilan birga keladi. macOS yoki Linux’da: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows’da (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">Bu yozuv Cursor, Windsurf, Gemini CLI, LM Studio va Cline’da ishlaydi. Eskiroq VS Code sozlamalari (<code>.vscode/mcp.json</code>) <code>mcpServers</code> oʻrniga <code>servers</code> ishlatadi, Zed esa <code>context_servers</code> ishlatadi; yuqoridagi qoʻllanmada har biri bor.</p>
+<p><code>uvx</code> <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> bilan birga keladi. <code>uv --version</code> orqali tekshiring; agar bu ishlamasa, uni oʻrnating. macOS yoki Linux’da: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows’da (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Soʻng ilovani qayta ishga tushiring va soʻrang: <em>“Fontes qaysi yurisdiksiyalarda qidira oladi?”</em></p>
 <p class="mute">Mac yoki Windows PC’da bir bosishda ishlaydigan oʻrnatuvchi Fontes’ni Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio va Cline’dan kompyuteringizda mavjud boʻlganlarining har birida sozlaydi, soʻng kalitlaringizni qoʻshishni taklif qiladi. Kompyuteringiz uchun oʻrnatuvchini <a href="https://github.com/ykarapazar/fontes/releases/latest">soʻnggi relizdan</a> yuklab oling va ishga tushirishdan oldin bu ilovalarni yoping. Tafsilotlar <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/uz/INSTALL.md#bir-bosishda-ishlaydigan-oʻrnatuvchi-mac-va-windows">oʻrnatish qoʻllanmasida</a>. Baʼzi manbalar bepul kalit talab qiladi: <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/uz/KEYS.md">KEYS.md</a> ga qarang.</p>
 

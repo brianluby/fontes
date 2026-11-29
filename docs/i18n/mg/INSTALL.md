@@ -156,8 +156,9 @@ novain'ny mpametraka. Raha tsy afaka manakatona ny Claude Code ianao, ampidiro a
 
 **Windows**
 
+Windows mampiseho fampitandremana ho an'ity mpametraka ity, satria mbola tsy voasonia kaody izy. Rehefa tsindrio indroa izy, Windows mampiseho "Windows protected your PC": tsindrio ny **More info**, dia **Run anyway**. Raha Claude Desktop ihany no ampiasainao, ny [rakitra `.mcpb`](#claude-desktop) manala an'io skirina io.
+
 1. Alaivo avy amin'ny [famoahana farany](https://github.com/ykarapazar/fontes/releases/latest) ny mpametraka ho an'ny Windows (`Fontes-Setup-….exe`) ary tsindrio indroa izy.
-   - Raha aseho ny Windows ny "Windows protected your PC": tsindrio ny **More info**, dia **Run anyway**.
 2. Tsindrio ny **Apetraho**. Misokatra ny varavarankely ary mametraka ny Fontes.
 3. Rehefa anontaniana raha handefa isa fampiasana tsy mitonona anarana, tsindrio ny Enter raha tsia.
 4. Manontany izy raha hanampy fanalahidy izao. Tsindrio ny Enter handinganana; jereo ny

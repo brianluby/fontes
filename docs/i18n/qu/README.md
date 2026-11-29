@@ -15,6 +15,12 @@
 
 Fontes huk mana qullqiyuq, kichasqa pukyuyuq (open source) MCP servidormi. Chaywanqa IA aplicacionniykiqa **gobiernop, taripana wasikunap web sitionkunapi kawsaqta taripayninkunata kamachiykunatapas maskachin**, 125 jurisdicciónkunapi, suyukuna pura taripana wasikunapipas. Sapa kutichiymi originalman t'inkin. Kamachiyta mayqin p'unchawpi kasqanman hina rikuchiytapas atinmi (pasaq p'unchawkunapipas), 91 aswan suyukunamantapas kamachikuykunata ñawinchanmi, Lexifinap recordninmanta (manam oficial publicadormanta). Huk estándar Model Context Protocol (MCP) servidormi, chayrayku local MCP servidorta purichiyta atiq mayqin aplicacionpipas llamk'an: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, aswan kaqkunapipas.
 
+**Churay:**
+
+- **Claude Desktop (Mac utaq Windows):** [Fontes.mcpb huray](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), iskay kuti click ruway, hinaspa **Install** nisqapi click ruway.
+- **Mac utaq Windows, llapan IA aplicacionniykikunata huk kutilla:** [Mac instalador](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) utaq [Windows instalador](https://github.com/ykarapazar/fontes/releases/latest). Windows instalador nisqapi willakuyta rikuchin; hanaq `.mcpb` chayqa chay willakuyta mana rikuchinchu ([kikin willakuy](#utqaylla-qallariy)).
+- **Ruwaqkunapaq:** `claude mcp add fontes -- uvx fontes-mcp`, utaq [Utqaylla qallariy](#utqaylla-qallariy) qhaway.
+
 - **Abogadokunapaq, maskaqkunapaqpas:** sapa p'unchaw rimasqaykiwan tapuy. IA aplicacionniykim
   oficial pukyupi maskan, tarisqanmantataq qillqan, pukyup t'inkinwan.
 - **Desarrolladorkunapaq:** huk MCP servidorllam isqon takyasqa maskana llamk'anakunayuq
@@ -76,7 +82,8 @@ Pukyukunap imayna kasqan (sapa p'unchaw qhawasqa): [ykarapazar.github.io/fontes/
 
 ## Utqaylla qallariy
 
-1. **Fontesta aplicacionniykiman yapay.**
+1. **Fontesta aplicacionniykiman yapay.** Claude Desktop mana kaqkunapi, tukuy aplicacionkuna [uv](https://docs.astral.sh/uv/getting-started/installation/) nisqata necesitan (`uvx` paywanmi hamun). `uv --version` nisqawan qhawariy. Mana ruwakuqtinqa uv churay: macOS utaq Linux nisqapi `curl -LsSf https://astral.sh/uv/install.sh | sh`;
+   Windows nisqapi (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** Fontes `.mcpb` archivota
      [qhipa kaq lluqsiymanta](https://github.com/ykarapazar/fontes/releases/latest) uraykuchiy,
      iskay kuti click ruway, chaymanta **Install** nisqapi click ruway.
@@ -85,9 +92,6 @@ Pukyukunap imayna kasqan (sapa p'unchaw qhawasqa): [ykarapazar.github.io/fontes/
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline, huk aplicacionkunapas:**
      aplicacionniykipaq kaq t'aqata [INSTALL.md](INSTALL.md#huk-aplicacionkuna) nisqamanta k'askachiy.
 
-   `uvx`qa [uv](https://docs.astral.sh/uv/getting-started/installation/) nisqawanmi hamun. uv
-   nisqata macOS utaq Linux nisqapi instalanaykipaq: `curl -LsSf https://astral.sh/uv/install.sh | sh`.
-   Windows nisqapi (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Aplicacionta wakmanta qallarichiy.** Tukuy-tukuyta wichqay, hinaspa wakmanta kichay.
 3. **Tapuy:** *"Mayqin jurisdicciónkunapi Fontes maskanman?"* Suyukunap listantam qunan.
 
@@ -98,6 +102,8 @@ computadoraykipaq instaladorta
 [qhipa kaq lluqsiymanta](https://github.com/ykarapazar/fontes/releases/latest) uraykuchiy, manaraq purichichkaspataq chay
 aplicacionkunata wichqay. Sut'inchaykuna:
 [INSTALL.md](INSTALL.md#huk-clickllawan-instalador-mac-utaq-windows).
+**Windows:** instalador mana code-signed kaspa, chayraykun Windows rikuchin "Windows protected your PC" ñawpaqta ruwakunanpaq. **More info** nisqapi click ruway, hinaspa **Run anyway** nisqapi ([imaraykuchus](../../CODE_SIGNING.md)). Claude Desktopllatan kuspa, `.mcpb` chay pantallata mana rikuchinchu.
+
 Wakin pukyukunaqa mana qullqiyuq llavetam necesitan: [KEYS.md](KEYS.md) qhaway.
 
 <!-- map:start -->

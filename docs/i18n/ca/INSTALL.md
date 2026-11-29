@@ -156,9 +156,9 @@ no podeu tancar Claude Code, afegiu-hi Fontes amb `claude mcp add` (vegeu
 
 **Windows**
 
+Windows mostra un avís per a aquest instal·lador, perquè encara no té signatura de codi. Quan hi feu doble clic, Windows diu "Windows protected your PC": feu clic a **More info** i després a **Run anyway**. Si només useu Claude Desktop, el [fitxer `.mcpb`](#claude-desktop) evita aquesta pantalla.
+
 1. Baixeu l'instal·lador per a Windows (`Fontes-Setup-….exe`) de la [darrera versió](https://github.com/ykarapazar/fontes/releases/latest) i feu-hi doble clic.
-   - Si Windows mostra "Windows protected your PC": feu clic a **More info** i després a
-     **Run anyway**.
 2. Feu clic a **Instal·la**. S'obre una finestra i configura Fontes.
 3. Quan us pregunti si s'han d'enviar recomptes d'ús anònims, premeu Retorn per dir que no.
 4. Pregunta si voleu afegir claus ara. Premeu Retorn per ometre-ho; vegeu

@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">IA aplicacionamatak taripäwinaka, kamachinaka, jichhpach taripañ utanakat ukat gobierno web sitionakat liyt'atawa.</p>
 <p class="note"><b>Beta</b> · inaki · código abierto · <a href="../../status/?lang=ay">jalsunakax sapa uru uñakipata</a></p>
 <p>Fontes ukax inaki, código abierto MCP servidorawa. Mä local Model Context Protocol servidor irnaqayañ puedki uka kuna aplicacionansa irnaqi: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, yaqhanakansa. Sapa uru arsutamampi mä derecho jiskt'äw jiskt'am: IA aplicacionamax taripañ utanakan taripäwinakap, kamachinaksa gobierno, taripañ uta web sitionakan jichhpach thaqi, 125 jurisdiccionat, markanak taypin taripañ utanakansa, sapa jaysäwsti originalaruw mayachi. Jichhürunakan kamachi kunjamas sarnaqi uk uñacht'ayañ puedi, ukhamarak 91 markanakan kamachinak Lexifina qillqat ukat liyt'añ puedi (janiw oficial editor). Abogadonakataki, derecho thaqirinakataki, derecho jalsupat liyt'añ munki uka khititakisa luratawa.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Fontes.mcpb apsuña Claude Desktop-atakix</a></p>
+<p class="mute">Archivo uñtasa, Mac jan Windows ukan <strong>Install</strong> ukar click lurtam. Sapa IA aplicacionanakam sapa mayjt'ata yapxataña ukhaxa, <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac instalador</a> jan <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows instalador</a> apnaqam (Windows instaladoran uñacht'ayi; <code>.mcpb</code> archivo ukax jan uñjaraki). Irnaqirinakatakix: <a href="#install">Instalaña</a> uñjam.</p>
 <nav aria-label="Wakiskir mayachäwinaka"><ul>
 <li><a href="../../status/?lang=ay">Jalsunakan kunjamäkipa</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ay/README.md#purinipa">Purinipa tabla</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes ukax thaqañ irnaqañawa, janiw asesoramiento jurídicokiti, apnaqañasti janiw abogado–cliente relación luratkiti. "Kunjamäki ukhamaw" (as is) churata, jan garantíani (<a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Apache 2.0 licencia</a> uñjam). Yaqhip jalsunakax qhanpach jan oficial versionanakawa, sapa maynix pachpa apnaqañ condicionanakaniwa; Fontes ukax jaysäwinakapan uk siwa. Janïr confiaskasa taqpach taripäwi jan ukax disposición liyt'am. Fontes ukax sapakiwa, janiw kuna taripañ utampisa, gobiernompisa, uñt'ayirimpisa mayachatäkiti.</p>
 
-<h2>Instalaña</h2>
+<h2 id="install">Instalaña</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> Fontes <code>.mcpb</code> archivo <a href="https://github.com/ykarapazar/fontes/releases/latest">qhipa apsuwita</a> apaqam, pä kuti click lurtam, ukat <strong>Install</strong> ukar click lurtam.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,9 +188,10 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
+<p class="mute">Aka nuwasiña Cursor, Windsurf, Gemini CLI, LM Studio ukat Cline ukanakan irnaqaraki. VS Code-n kunu sarnaqatanakax (<code>.vscode/mcp.json</code>) <code>mcpServers</code> ukat <code>servers</code> apnaqapxi; Zed ukax <code>context_servers</code> apnaqaraki; ukhamarak qhipa uñjañ ukax sapa mayniw uñacht'ayi.</p>
 <p><code>uvx</code> ukax <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> ukampiw juti. macOS jan ukax Linux ukana: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows ukana (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Ukat aplicación wasitat qalltayam ukat jiskt'am: <em>"Kawkïr jurisdiccionanakansa Fontes thaqaspa?"</em></p>
-<p class="mute">Mac jan ukax Windows ukanxa, mä click instaladorax Fontes Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio, Cline ukanakan uchi, computadoraman sapa maynin, ukat llavenakam yapxatañ munasmati sasaw jiskt'i. <a href="https://github.com/ykarapazar/fontes/releases/latest">Qhipa apsuwita</a> ukat apaqam, ukat janïr irnaqaykasax uka aplicacionanak jist'antam. Juk'ampi <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ay/INSTALL.md#mä-click-instalador-mac-ukat-windows">instalañ irpañ qillqatana</a>. Yaqhip jalsunakax inaki llaveniw wakisi: <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ay/KEYS.md">KEYS.md</a> uñjam.</p>
+<p class="mute">Mac jan ukax Windows ukanxa, mä click instaladorax Fontes Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio, Cline ukanakan uchi, computadoraman sapa maynin, ukat llavenakam yapxatañ munasmati sasaw jiskt'i. <a href="https://github.com/ykarapazar/fontes/releases/latest">Qhipa apsuwita</a> ukat apaqam, ukat janïr irnaqaykasax uka aplicacionanak jist'antam. Juk'ampi <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ay/INSTALL.md#mä-click-instalador-mac-ukat-windows">instalañ irpañ qillqatana</a>. `uv --version` uñjam; jan irnaqkaspa ukhaxa uv instalaña. Yaqhip jalsunakax inaki llaveniw wakisi: <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ay/KEYS.md">KEYS.md</a> uñjam.</p>
 
 <footer>
 <p><a href="../../llms.txt">llms.txt</a></p>

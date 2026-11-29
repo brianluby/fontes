@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">Tiesu prakse un tiesību akti jūsu MI lietotnei, tiešsaistē no tiesu un valsts iestāžu tīmekļa vietnēm.</p>
 <p class="note"><b>Beta</b> · bezmaksas · atvērtais kods · <a href="../../status/?lang=lv">avotus pārbauda katru dienu</a></p>
 <p>Fontes ir bezmaksas atvērtā koda MCP serveris. Tas darbojas jebkurā lietotnē, kas var palaist lokālu Model Context Protocol serveri: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio un citās. Uzdodiet juridisku jautājumu vienkāršā valodā: jūsu MI lietotne tiešsaistē meklē tiesu nolēmumus un tiesību aktus valsts iestāžu un tiesu tīmekļa vietnēs 125 jurisdikcijās un starptautiskajās tiesās un katram rezultātam sniedz saiti uz oriģinālu. Tas var arī parādīt likumu tādā redakcijā, kāda tā bija kādā pagātnes datumā, un nolasīt tiesību aktus vēl 91 valsts no Lexifina ieraksta (nevis oficiālā izdevēja). Tas ir radīts juristiem un tiesību pētniekiem, kā arī ikvienam, kas vēlas lasīt tiesības to avotā.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Lejupielādēt Fontes.mcpb Claude Desktop</a></p>
+<p class="mute">Atveriet failu un noklikšķiniet uz Install, Mac vai Windows datorā. Lai vienlaikus iestatītu visas MI lietotnes, izmantojiet <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac instalētāju</a> vai <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows instalētāju</a> (Windows parāda brīdinājumu par instalētāju; <code>.mcpb</code> fails to apiet). Izstrādātājiem: skatiet <a href="#install">Instalēšana</a>.</p>
 <nav aria-label="Galvenās saites"><ul>
 <li><a href="../../status/?lang=lv">Avotu statuss</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/lv/README.md#pārklājums">Pārklājuma tabula</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes ir izpētes palīglīdzeklis, nevis juridiska konsultācija, un tā lietošana nenodibina advokāta un klienta attiecības. Tas tiek nodrošināts “tāds, kāds ir” (“as is”), bez garantijām (skatiet <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Apache 2.0 licenci</a>). Daži avoti ir skaidri norādītas neoficiālas versijas, un katram ir savi lietošanas noteikumi; Fontes to norāda savās atbildēs. Pirms paļaujaties uz nolēmumu vai normu, izlasiet to pilnībā. Fontes ir neatkarīgs un nav saistīts ne ar vienu tiesu, valdību vai izdevēju.</p>
 
-<h2>Instalēšana</h2>
+<h2 id="install">Instalēšana</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> lejupielādējiet Fontes <code>.mcpb</code> failu no <a href="https://github.com/ykarapazar/fontes/releases/latest">jaunākās versijas</a>, veiciet uz tā dubultklikšķi, pēc tam noklikšķiniet uz <strong>Install</strong>.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> ir iekļauts <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. macOS vai Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">Šis ieraksts darbojas Cursor, Windsurf, Gemini CLI, LM Studio un Cline. Vecākas VS Code iestatījumu versijas (<code>.vscode/mcp.json</code>) izmanto <code>servers</code>, nevis <code>mcpServers</code>, un Zed izmanto <code>context_servers</code>; iepriekšējā rokasgrāmatā ir katrs no tiem.</p>
+<p><code>uvx</code> ir iekļauts <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Pārbaudiet ar <code>uv --version</code>; ja tas nedarbojas, instalējiet to. macOS vai Linux: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>Pēc tam restartējiet lietotni un pajautājiet: <em>“Kurās jurisdikcijās Fontes var meklēt?”</em></p>
 <p class="mute">Mac vai Windows datorā instalētājs ar vienu klikšķi iestata Fontes programmās Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio un Cline – katrā, kas ir jūsu datorā –, pēc tam piedāvā pievienot jūsu atslēgas. Lejupielādējiet instalētāju savam datoram no <a href="https://github.com/ykarapazar/fontes/releases/latest">jaunākās versijas</a> un pirms tā palaišanas aizveriet šīs lietotnes. Sīkāk <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/lv/INSTALL.md#instalētājs-ar-vienu-klikšķi-mac-un-windows">instalēšanas ceļvedī</a>. Dažiem avotiem vajadzīga bezmaksas atslēga: skatiet <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/lv/KEYS.md">KEYS.md</a>.</p>
 

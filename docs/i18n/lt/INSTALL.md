@@ -158,10 +158,10 @@ negalite uždaryti Claude Code, verčiau pridėkite Fontes į ją komanda `claud
 
 **Windows**
 
+Windows rodo įspėjimą dėl šios diegimo programos, nes ji dar nepasirašyta kodo parašu. Kai dukart ją spustelėkite, Windows sako „Windows protected your PC“: spustelėkite **More info**, tada **Run anyway**. Jei naudojate tik Claude Desktop, [`.mcpb` failas](#claude-desktop) to ekrano išvengia.
+
 1. Atsisiųskite Windows diegimo programą (`Fontes-Setup-….exe`) iš
    [naujausios laidos](https://github.com/ykarapazar/fontes/releases/latest) ir dukart ją spustelėkite.
-   - Jei Windows rodo „Windows protected your PC“: spustelėkite **More info**, tada **Run
-     anyway**.
 2. Spustelėkite **Įdiegti**. Atsidaro langas ir nustato Fontes.
 3. Paklausti, ar siųsti anoniminius naudojimo skaičius, norėdami atsakyti „ne“, paspauskite
    Enter.

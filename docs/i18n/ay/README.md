@@ -22,6 +22,12 @@ Mä estándar Model Context Protocol (MCP) servidorawa, ukatwa mä local MCP ser
 puedki uka kuna aplicacionansa irnaqi: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code
 (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, yaqhanakansa.
 
+**Instalañataki:**
+
+- **Claude Desktop (Mac jan Windows):** Fontes `.mcpb` archivo [qhipa apsuwita](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb) apaqam, pä kuti click lurtam, ukat **Install** ukar click lurtam.
+- **Mac jan Windows, sapa IA aplicacionanakampi:** [Mac instalador](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) jan [Windows instalador](https://github.com/ykarapazar/fontes/releases/latest). Windows instaladoran uñacht'ayi; `.mcpb` archivo ukax uka uñacht'ayañ jan utjaraki ([uñjañataki](#jankak-qalltaña)).
+- **Irnaqirinaka:** `claude mcp add fontes -- uvx fontes-mcp`, jan [Jank'ak qalltaña](#jankak-qalltaña) uñjam.
+
 - **Abogadonakataki, thaqirinakatakisa:** sapa uru arsutamampi jiskt'am. IA aplicacionamax
   oficial jalsunw thaqi, jikxatki ukatsti qillqi, jalsun mayachäwipampi.
 - **Desarrolladoranakataki:** mä sapa MCP servidor, llatunka jan mayjt'ir thaqañ irnaqañanakani
@@ -85,7 +91,7 @@ Jalsunakax kunjamäski (sapa uru uñakipata): [ykarapazar.github.io/fontes/statu
 
 ## Jank'ak qalltaña
 
-1. **Fontes aplicacionamar yapxatam.**
+1. **Fontes aplicacionamar yapxatam.** Claude Desktop jan yaqha aplicacionanakasa [uv](https://docs.astral.sh/uv/getting-started/installation/) munañapa (`uvx` ukampiw juti). `uv --version` uñjam. Jan ukax utjkaspa, uv instalaña: macOS jan Linux ukan `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windows (PowerShell) ukan `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** Fontes `.mcpb` archivo
      [qhipa apsuwita](https://github.com/ykarapazar/fontes/releases/latest) apaqam, pä kuti
      click lurtam, ukat **Install** ukar click lurtam.
@@ -94,9 +100,6 @@ Jalsunakax kunjamäski (sapa uru uñakipata): [ykarapazar.github.io/fontes/statu
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline, yaqha aplicacionanakasa:**
      aplicacionamatak t'aqa [INSTALL.md](INSTALL.md#yaqha-aplicacionanaka) ukat ch'ikt'am.
 
-   `uvx` ukax [uv](https://docs.astral.sh/uv/getting-started/installation/) ukampiw juti. uv
-   macOS jan ukax Linux ukan instalañataki: `curl -LsSf https://astral.sh/uv/install.sh | sh`.
-   Windows ukan (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Aplicación wasitat qalltayam.** Taqpach jist'antam, ukat wasitat jist'aram.
 3. **Jiskt'am:** *"Kawkïr jurisdiccionanakansa Fontes thaqaspa?"* Markanak siqichañapawa.
 
@@ -105,6 +108,9 @@ Windsurf, Gemini CLI, Zed, LM Studio, Cline ukanakan wakicht'i, computadoraman s
 llavenakam yapxatañ munasmati sasaw jiskt'i. Computadoraman instalador [qhipa apsuwita](https://github.com/ykarapazar/fontes/releases/latest) ukat apaqam, ukat
 janïr irnaqaykasax uka aplicacionanak jist'antam. Juk'ampi:
 [INSTALL.md](INSTALL.md#mä-click-instalador-mac-ukat-windows).
+
+**Windows:** instaladorax Windows Code signing ukan janïr qillqatänukiti, ukatwa Windows "Windows protected your PC" uñacht'ayi, jan lanzañ sapa. **More info** ukar click lurtam, ukat **Run anyway** ([kunatsa](../../CODE_SIGNING.md)). Claude Desktop sapa apnaqäta, `.mcpb` archivo ukax uka pantalla jan uñjañ.
+
 Yaqhip jalsunakax inaki llaveniw wakisi: [KEYS.md](KEYS.md) uñjam.
 
 <!-- map:start -->

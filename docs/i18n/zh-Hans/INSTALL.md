@@ -144,8 +144,9 @@ VS Code（GitHub Copilot）、Windsurf、Gemini CLI、Zed、LM Studio 和 Cline�
 
 **Windows**
 
+Windows 会对此安装程序显示警告，因为它尚未经过代码签名。双击后，Windows 会显示“Windows 已保护你的电脑”：点击 **更多信息**，然后点击 **仍要运行**。如果您只使用 Claude Desktop，[`.mcpb` 文件](#claude-desktop)可以避开此界面。
+
 1. 从[最新版本](https://github.com/ykarapazar/fontes/releases/latest)下载 Windows 安装程序（`Fontes-Setup-….exe`），然后双击运行。
-   - 如果 Windows 显示“Windows 已保护你的电脑”：点击 **更多信息**，然后点击 **仍要运行**。
 2. 点击 **安装**。会打开一个窗口并设置 Fontes。
 3. 询问是否发送匿名使用计数时，按 Enter 表示否。
 4. 它会询问是否现在添加密钥。按 Enter 跳过；参见[密钥步骤](#密钥步骤)。

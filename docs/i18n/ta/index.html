@@ -137,6 +137,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .note{border-left:3px solid var(--line);padding:4px 12px;color:var(--mute)}
+a.btn{display:inline-block;padding:10px 18px;border-radius:6px;background:var(--link);color:var(--bg);font-weight:600;text-decoration:none}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -149,6 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p class="lead">உங்கள் AI செயலிக்கான வழக்குச் சட்டமும் சட்டவாக்கமும், நீதிமன்ற மற்றும் அரசு இணையதளங்களிலிருந்து நேரடியாகப் படிக்கப்பட்டவை.</p>
 <p class="note"><b>Beta</b> · இலவசம் · திறந்த மூலம் · <a href="../../status/?lang=ta">மூலங்கள் தினமும் சரிபார்க்கப்படுகின்றன</a></p>
 <p>Fontes இலவசமான, திறந்த மூல MCP server. உள்ளூர் Model Context Protocol server-ஐ இயக்கக்கூடிய எந்தச் செயலியிலும் இது வேலை செய்கிறது: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio மற்றும் பிற. ஒரு சட்டக் கேள்வியை எளிய மொழியில் கேளுங்கள்: 125 அதிகார வரம்புகளிலும் சர்வதேச நீதிமன்றங்களிலும் அரசு மற்றும் நீதிமன்ற இணையதளங்களில் உங்கள் AI செயலி நீதிமன்றத் தீர்ப்புகளையும் சட்டவாக்கத்தையும் நேரடியாகத் தேடி, ஒவ்வொரு முடிவையும் மூல ஆவணத்துடன் இணைக்கிறது. ஒரு சட்டம் கடந்த ஒரு தேதியில் நடைமுறையில் இருந்தவாறு காட்டவும், Lexifina-வின் பதிவிலிருந்து (அதிகாரப்பூர்வ வெளியீட்டாளர் அல்ல) 91 கூடுதல் நாடுகளின் சட்டவாக்கத்தைப் படிக்கவும் இது முடியும். இது வழக்கறிஞர்களுக்காகவும் சட்ட ஆய்வாளர்களுக்காகவும், சட்டத்தை அதன் மூலத்திலேயே படிக்க விரும்பும் எவருக்காகவும் உருவாக்கப்பட்டது.</p>
+<p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Claude Desktop-க்கான Fontes.mcpb-ஐப் பதிவிறக்கவும்</a></p>
+<p class="mute">கோப்பைத் திறந்து Mac அல்லது Windows-இல் Install-ஐச் சொடுக்கவும். உங்கள் எல்லா AI செயலிகளையும் ஒரே நேரத்தில் அமைக்க, <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac நிறுவியையோ</a> அல்லது <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows நிறுவியையோ</a> பயன்படுத்தவும் (Windows நிறுவிக்கு ஓர் எச்சரிக்கை காட்டுகிறது; <code>.mcpb</code> கோப்பு அதைத் தவிர்க்கிறது). உருவாக்குநர்கள்: <a href="#install">நிறுவுதல்</a> பார்க்கவும்.</p>
 <nav aria-label="முதன்மை இணைப்புகள்"><ul>
 <li><a href="../../status/?lang=ta">மூலங்களின் நிலை</a></li>
 <li><a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ta/README.md#உள்ளடக்கம்">உள்ளடக்க அட்டவணை</a></li>
@@ -173,7 +176,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 </ul>
 <p class="note">Fontes ஓர் ஆய்வு உதவி, சட்ட ஆலோசனை அல்ல; அதைப் பயன்படுத்துவது வழக்கறிஞர்–கட்சிக்காரர் உறவை உருவாக்குவதில்லை. அது "உள்ளது உள்ளபடி", எந்த உத்தரவாதமும் இன்றி வழங்கப்படுகிறது (<a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Apache 2.0 உரிமத்தைப்</a> பார்க்கவும்). சில மூலங்கள் வெளிப்படையாகவே அதிகாரப்பூர்வமற்ற பதிப்புகள், ஒவ்வொன்றுக்கும் அதன் சொந்தப் பயன்பாட்டு நிபந்தனைகள் உள்ளன; Fontes தன் பதில்களில் இதைக் கூறுகிறது. ஒரு தீர்ப்பையோ சட்டப் பிரிவையோ நம்புவதற்கு முன் அதை முழுமையாகப் படியுங்கள். Fontes சுயாதீனமானது; எந்த நீதிமன்றம், அரசாங்கம் அல்லது வெளியீட்டாளருடனும் இணைக்கப்படவில்லை.</p>
 
-<h2>நிறுவுதல்</h2>
+<h2 id="install">நிறுவுதல்</h2>
 <ul>
 <li><strong>Claude Desktop:</strong> <a href="https://github.com/ykarapazar/fontes/releases/latest">சமீபத்திய வெளியீட்டிலிருந்து</a> Fontes <code>.mcpb</code> கோப்பைப் பதிவிறக்கி, அதை இருமுறை சொடுக்கி, பின்னர் <strong>Install</strong>-ஐச் சொடுக்கவும்.</li>
 <li><strong>Codex:</strong> <code>codex mcp add fontes -- uvx fontes-mcp</code></li>
@@ -185,7 +188,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
     "fontes": { "command": "uvx", "args": ["fontes-mcp"] }
   }
 }</code></pre>
-<p><code>uvx</code> <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>-உடன் வருகிறது. macOS அல்லது Linux-இல்: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows-இல் (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
+<p class="mute">இந்த உள்ளீடு Cursor, Windsurf, Gemini CLI, LM Studio மற்றும் Cline-இல் வேலை செய்யும். பழைய VS Code அமைப்புகள் (<code>.vscode/mcp.json</code>) <code>mcpServers</code>-க்குப் பதிலாக <code>servers</code>-ஐப் பயன்படுத்துகின்றன; Zed <code>context_servers</code>-ஐப் பயன்படுத்துகிறது; மேலே உள்ள வழிகாட்டி ஒவ்வொன்றையும் விவரிக்கிறது.</p>
+<p><code>uvx</code> <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>-உடன் வருகிறது. <code>uv --version</code> மூலம் சரிபார்க்கவும்; அது தோல்வியுற்றால், அதை நிறுவவும். macOS அல்லது Linux-இல்: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>. Windows-இல் (PowerShell): <code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code>.</p>
 <p>பின்னர் செயலியை மறுதொடக்கம் செய்து கேளுங்கள்: <em>"Fontes எந்த அதிகார வரம்புகளில் தேட முடியும்?"</em></p>
 <p class="mute">Mac அல்லது Windows கணினியில், ஒரே சொடுக்கு நிறுவி Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio மற்றும் Cline ஆகியவற்றில், உங்கள் கணினியில் உள்ள ஒவ்வொன்றிலும், Fontes-ஐ அமைத்து, பின்னர் உங்கள் விசைகளைச் சேர்க்க முன்வருகிறது. உங்கள் கணினிக்கான நிறுவியைச் <a href="https://github.com/ykarapazar/fontes/releases/latest">சமீபத்திய வெளியீட்டிலிருந்து</a> பதிவிறக்கி, இயக்குவதற்கு முன் அந்தச் செயலிகளை மூடவும். விவரங்கள் <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ta/INSTALL.md#ஒரே-சொடுக்கு-நிறுவி-mac-மற்றும்-windows">நிறுவல் வழிகாட்டியில்</a> உள்ளன. சில மூலங்களுக்கு இலவச விசை தேவை: <a href="https://github.com/ykarapazar/fontes/blob/main/docs/i18n/ta/KEYS.md">KEYS.md</a> பார்க்கவும்.</p>
 

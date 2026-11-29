@@ -154,10 +154,10 @@ programul de instalare. Dacă nu puteți închide Claude Code, adăugați Fontes
 
 **Windows**
 
+Windows afișează un avertisment pentru acest program de instalare, deoarece nu este încă semnat digital. Când faceți dublu clic pe el, Windows afișează „Windows a protejat PC-ul”: faceți clic pe **Mai multe informații**, apoi pe **Executare oricum**. Dacă folosiți doar Claude Desktop, [fișierul `.mcpb`](#claude-desktop) evită acest ecran.
+
 1. Descărcați programul de instalare pentru Windows (`Fontes-Setup-….exe`) din
    [cea mai recentă versiune](https://github.com/ykarapazar/fontes/releases/latest) și faceți dublu clic pe el.
-   - Dacă Windows afișează „Windows a protejat PC-ul”: faceți clic pe **Mai multe informații**, apoi pe
-     **Executare oricum**.
 2. Faceți clic pe **Instalare**. Se deschide o fereastră care configurează Fontes.
 3. La întrebarea dacă doriți să trimiteți contorizări anonime de utilizare, apăsați Enter pentru nu.
 4. Vă întreabă dacă doriți să adăugați chei acum. Apăsați Enter pentru a sări peste acest pas; vedeți

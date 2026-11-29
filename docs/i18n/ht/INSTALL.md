@@ -152,9 +152,10 @@ Fontes ladan l ak `claude mcp add` pito (gade [Claude Code](#claude-code)).
 
 **Windows**
 
+Windows montre yon avètisman pou enstalatè sa a, paske li poko siyen ak kòd. Lè ou klike de fwa sou li, Windows di "Windows protected your PC": klike sou **More info**, epi sou **Run anyway**. Si ou sèlman itilize Claude Desktop, [fichye `.mcpb`](#claude-desktop) evite ekran sa a.
+
 1. Telechaje enstalatè Windows la (`Fontes-Setup-….exe`) nan
    [dènye vèsyon an](https://github.com/ykarapazar/fontes/releases/latest) epi klike de fwa sou li.
-   - Si Windows montre "Windows protected your PC": klike sou **More info**, epi sou **Run anyway**.
 2. Klike sou **Enstale**. Yon fenèt louvri epi konfigire Fontes.
 3. Lè li mande w si ou vle voye kantite itilizasyon anonim, peze Enter pou non.
 4. Li mande w si ou vle ajoute kle kounye a. Peze Enter pou sote sa; gade [Etap kle yo](#etap-kle-yo).

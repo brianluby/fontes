@@ -153,8 +153,9 @@ minflok (ara [Claude Code](#claude-code)).
 
 **Windows**
 
+Windows juri twissija għal dan l-installer, għax għadu mhux iffirmat bil-kodiċi. Meta tagħfas darbtejn fuqu, Windows juri "Windows protected your PC": agħfas **More info**, imbagħad **Run anyway**. Jekk tuża biss Claude Desktop, [il-fajl `.mcpb`](#claude-desktop) jevita dan l-iskrin.
+
 1. Niżżel l-installer għal Windows (`Fontes-Setup-….exe`) mill-[aħħar release](https://github.com/ykarapazar/fontes/releases/latest) u agħfas darbtejn fuqu.
-   - Jekk Windows juri "Windows protected your PC": agħfas **More info**, imbagħad **Run anyway**.
 2. Agħfas **Installa**. Tiftaħ tieqa li tissettja Fontes.
 3. Meta tiġi mistoqsi jekk tibgħatx għadd anonimu tal-użu, agħfas Enter għal le.
 4. Tistaqsik jekk iżżidx iċ-ċwievet issa. Agħfas Enter biex taqbeż; ara

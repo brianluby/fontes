@@ -21,6 +21,12 @@ ialah pelayan Model Context Protocol (MCP) standard, jadi ia berfungsi dalam man
 menjalankan pelayan MCP setempat: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot),
 Gemini CLI, Windsurf, Zed, LM Studio dan banyak lagi.
 
+**Pemasangan:**
+
+- **Claude Desktop (Mac atau Windows):** [muat turun Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), klik dua kali, kemudian klik **Install**.
+- **Mac atau Windows, semua aplikasi AI anda sekaligus:** [pemasang Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) atau [pemasang Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows memaparkan amaran untuk pemasang; fail `.mcpb` di atas mengelakkannya ([butiran](#mula-pantas)).
+- **Pembangun:** `claude mcp add fontes -- uvx fontes-mcp`, atau lihat [Mula pantas](#mula-pantas).
+
 - **Untuk peguam dan penyelidik:** bertanya dalam bahasa biasa. Aplikasi AI anda mencari dalam sumber
   rasmi dan memetik daripada apa yang ditemuinya, beserta pautan sumber.
 - **Untuk pembangun:** satu pelayan MCP dengan sembilan alat penyelidikan tetap (serta `report_bug`); bidang
@@ -84,7 +90,7 @@ Status sumber (disemak setiap hari): [ykarapazar.github.io/fontes/status/](https
 
 ## Mula pantas
 
-1. **Tambah Fontes ke aplikasi anda.**
+1. **Tambah Fontes ke aplikasi anda.** Setiap aplikasi di bawah kecuali Claude Desktop memerlukan [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` disertakan bersamanya). Semak dengan `uv --version`. Jika itu gagal, pasang uv: pada macOS atau Linux, `curl -LsSf https://astral.sh/uv/install.sh | sh`; pada Windows (PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** muat turun fail `.mcpb` Fontes daripada
      [keluaran terkini](https://github.com/ykarapazar/fontes/releases/latest), klik dua kali padanya,
      kemudian klik **Install**.
@@ -93,9 +99,6 @@ Status sumber (disemak setiap hari): [ykarapazar.github.io/fontes/status/](https
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline dan aplikasi lain:** tampal coretan kod
      untuk aplikasi anda daripada [INSTALL.md](INSTALL.md#aplikasi-lain).
 
-   `uvx` disertakan dengan [uv](https://docs.astral.sh/uv/getting-started/installation/). Untuk memasang
-   uv pada macOS atau Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Pada Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Mulakan semula aplikasi.** Tutup aplikasi sepenuhnya dan buka semula.
 3. **Tanya:** *"Bidang kuasa manakah yang boleh dicari oleh Fontes?"* Ia sepatutnya menyenaraikan negara-negara.
 
@@ -105,6 +108,9 @@ kemudian menawarkan untuk menambah kunci anda. Muat turun pemasang untuk kompute
 [keluaran terkini](https://github.com/ykarapazar/fontes/releases/latest) dan tutup aplikasi-aplikasi itu
 sebelum anda menjalankannya. Butiran:
 [INSTALL.md](INSTALL.md#pemasang-satu-klik-mac-dan-windows).
+
+**Windows:** pemasang ini belum ditandatangani kod lagi, jadi Windows memaparkan "Windows protected your PC" sebelum ia berjalan. Klik **More info**, kemudian **Run anyway** ([sebabnya](../../CODE_SIGNING.md)). Jika anda hanya menggunakan Claude Desktop, fail `.mcpb` mengelakkan skrin ini.
+
 Sesetengah sumber memerlukan kunci percuma: lihat [KEYS.md](KEYS.md).
 
 <!-- map:start -->

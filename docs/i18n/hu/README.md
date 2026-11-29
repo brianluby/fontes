@@ -22,6 +22,12 @@ olvassa a Lexifina nyilvántartásából (nem a hivatalos kiadótól). Szabvány
 Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio és mások.
 
+**Telepítés:**
+
+- **Claude Desktop (Mac vagy Windows):** [töltse le a Fontes.mcpb fájlt](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), kattintson rá duplán, majd kattintson az **Install** gombra.
+- **Mac vagy Windows, összes MI-alkalmazása egyszerre:** a [Mac-telepítő](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) vagy a [Windows-telepítő](https://github.com/ykarapazar/fontes/releases/latest). A Windows figyelmeztetést jelenít meg a telepítőhöz; a fent említett `.mcpb` fájl elkerüli ezt ([részletek](#gyors-kezdés)).
+- **Fejlesztőknek:** `claude mcp add fontes -- uvx fontes-mcp`, vagy lásd a [Gyors kezdés](#gyors-kezdés) részt.
+
 - **Jogászoknak és kutatóknak:** kérdezzen hétköznapi nyelven. Az MI-alkalmazás a hivatalos
   forrásban keres, és abból idéz, amit talál, a forrásra mutató hivatkozással.
 - **Fejlesztőknek:** egyetlen MCP-szerver kilenc rögzített kutatási eszközzel (plusz `report_bug`);
@@ -87,7 +93,7 @@ A források állapota (naponta ellenőrizve): [ykarapazar.github.io/fontes/statu
 
 ## Gyors kezdés
 
-1. **Adja hozzá a Fontest az alkalmazásához.**
+1. **Adja hozzá a Fontest az alkalmazásához.** A Claude Desktopot kivéve, az alábbi összes alkalmazáshoz kell az [uv](https://docs.astral.sh/uv/getting-started/installation/) (az `uvx` ezzel együtt érkezik). Ellenőrizze a `uv --version` paranccsal. Ha ez nem sikerül, telepítse az uv-t: macOS-en vagy Linuxon `curl -LsSf https://astral.sh/uv/install.sh | sh`; Windowson (PowerShell) `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** töltse le a Fontes `.mcpb` fájlját a
      [legújabb kiadásból](https://github.com/ykarapazar/fontes/releases/latest), kattintson rá
      duplán, majd kattintson az **Install** gombra.
@@ -96,9 +102,6 @@ A források állapota (naponta ellenőrizve): [ykarapazar.github.io/fontes/statu
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline és más alkalmazások:** illessze be az
      alkalmazásához tartozó részletet innen: [INSTALL.md](INSTALL.md#egyéb-alkalmazások).
 
-   Az `uvx` az [uv](https://docs.astral.sh/uv/getting-started/installation/) része. Az uv
-   telepítése macOS-en vagy Linuxon: `curl -LsSf https://astral.sh/uv/install.sh | sh`. Windowson
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Indítsa újra az alkalmazást.** Lépjen ki belőle teljesen, majd nyissa meg újra.
 3. **Kérdezze meg:** *„Mely joghatóságokban tud keresni a Fontes?”* Az országok listáját kell
    kapnia.
@@ -109,6 +112,9 @@ Cline-ban – mindegyikben, amely megtalálható a számítógépén –, majd f
 Töltse le a számítógépének megfelelő telepítőt a [legújabb kiadásból](https://github.com/ykarapazar/fontes/releases/latest), és futtatás előtt lépjen
 ki ezekből az alkalmazásokból. Részletek:
 [INSTALL.md](INSTALL.md#egykattintásos-telepítő-mac-és-windows).
+
+**Windows:** a telepítő még nincs kódaláírással ellátva, ezért a Windows futtatás előtt megjeleníti a „Windows protected your PC” üzenetet. Kattintson a **More info** gombra, majd a **Run anyway** gombra ([miért](../../CODE_SIGNING.md)). Ha csak a Claude Desktopot használja, a `.mcpb` fájl elkerüli ezt a képernyőt.
+
 Egyes forrásokhoz ingyenes kulcs kell: lásd [KEYS.md](KEYS.md).
 
 <!-- map:start -->
