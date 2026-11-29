@@ -147,9 +147,12 @@ quit Claude Code, add Fontes to it with `claude mcp add` instead (see [Claude Co
 
 **Windows**
 
+Windows shows a warning for this installer, because it is not code-signed yet. When you
+double-click it, Windows says "Windows protected your PC": click **More info**, then **Run
+anyway**. If you only use Claude Desktop, the [`.mcpb` file](#claude-desktop) avoids this screen.
+
 1. Download the Windows installer (`Fontes-Setup-….exe`) from the
    [latest release](https://github.com/ykarapazar/fontes/releases/latest) and double-click it.
-   - If Windows shows "Windows protected your PC": click **More info**, then **Run anyway**.
 2. Click **Install**. A window opens and sets up Fontes.
 3. When asked whether to send anonymous usage counts, press Enter for no.
 4. It asks whether to add keys now. Press Enter to skip; see [The keys step](#the-keys-step).
