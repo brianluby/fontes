@@ -497,6 +497,7 @@ KEYS = {"WLM_FR_PISTE_CLIENT_ID": "key_fr_id", "WLM_FR_PISTE_CLIENT_SECRET": "ke
         "WLM_US_GOVINFO_KEY": "key_us", "WLM_US_COURTLISTENER_KEY": "key_us_cl"}
 KEYS_URL = f"{i18n.REPO}docs/KEYS.md"
 INSTALL_URL = f"{i18n.REPO}docs/INSTALL.md"
+REPORT_URL = "https://github.com/ykarapazar/fontes/issues/new?template=install.yml"
 STAR_URL = i18n.REPO.split("/blob/")[0]   # the repository page, where the star button is
 
 
@@ -570,6 +571,7 @@ def install() -> int:
     uv = find_uv()
     if not uv:
         print(t("no_uv"))
+        print(t("report", url=REPORT_URL))
         return 1
     home = launcher.state_dir()
     home.mkdir(parents=True, exist_ok=True)
@@ -598,6 +600,8 @@ def install() -> int:
     print(t("done") if done else t("no_apps", url=INSTALL_URL))
     if done:
         print(t("star", url=STAR_URL))
+    else:
+        print(t("report", url=REPORT_URL))
     return 0
 
 
