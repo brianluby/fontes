@@ -108,7 +108,7 @@ for førespurnader), send e-post til fontesmcp@proton.me. Kjelda blir retta elle
 ## Korleis skil Fontes seg frå hosta verktøy for juridisk research?
 
 - **Han køyrer på datamaskina di.** Det finst ingen Fontes-server og ingen konto. Det tyder òg at han
-  berre verkar i appar som kan starte ein lokal MCP-server (Claude Desktop, Codex, Cursor, VS Code
+  berre verkar i appar som kan starte ein lokal MCP-server (Claude Desktop, ChatGPT-skrivebordsapp, Codex, Cursor, VS Code
   og liknande), ikkje i reine nettappar som berre tek imot hosta koplingar (connectors).
 - **Han har ingen database.** Kvart søk går direkte til nettstaden eller API-et til utgjevaren sjølv, så
   resultata er like oppdaterte som kjelda, og søkjekvaliteten er kjelda sin eigen. Det finst ikkje noko
@@ -123,7 +123,7 @@ for førespurnader), send e-post til fontesmcp@proton.me. Kjelda blir retta elle
 
 Alle MCP-appar som kan køyre ein lokal server (stdio), til dømes Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio og Cline. Fontes
-køyrer på macOS, Windows og Linux, overalt der uv køyrer (Python 3.13+). På Mac eller Windows-PC set eit installasjonsprogram med eitt klikk opp Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio og Cline i éin omgang. Steg for kvar app: [INSTALL.md](INSTALL.md).
+køyrer på macOS, Windows og Linux, overalt der uv køyrer (Python 3.13+). På Mac eller Windows-PC set eit installasjonsprogram med eitt klikk opp Claude Desktop, Codex (og ChatGPT-skrivebordsappen), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio og Cline i éin omgang. Steg for kvar app: [INSTALL.md](INSTALL.md).
 
 ## Kan eg bidra med kode?
 

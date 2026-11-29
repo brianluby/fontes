@@ -95,7 +95,7 @@ Fontes គឺជាម៉ាស៊ីនមេ MCP ឥតគិតថ្លៃ �
 2. **ចាប់ផ្ដើមកម្មវិធីឡើងវិញ។** បិទវាទាំងស្រុង ហើយបើកវាម្ដងទៀត។
 3. **សួរ៖** *"តើ Fontes អាចស្វែងរកនៅក្នុងយុត្តាធិការណាខ្លះ?"* វាគួរតែរាយឈ្មោះប្រទេសនានា។
 
-**នៅលើ Mac ឬ PC Windows** កម្មវិធីដំឡើងចុចតែម្ដងរៀបចំ Fontes នៅក្នុង Claude Desktop, Codex, Claude Code, Cursor,
+**នៅលើ Mac ឬ PC Windows** កម្មវិធីដំឡើងចុចតែម្ដងរៀបចំ Fontes នៅក្នុង Claude Desktop, Codex (និងកម្មវិធី desktop ChatGPT), Claude Code, Cursor,
 VS Code, Windsurf, Gemini CLI, Zed, LM Studio និង Cline នៅក្នុងកម្មវិធីនីមួយៗដែលមាននៅលើកុំព្យូទ័ររបស់អ្នក
 បន្ទាប់មកស្នើបន្ថែមកូនសោរបស់អ្នក។ ទាញយកកម្មវិធីដំឡើងសម្រាប់កុំព្យូទ័ររបស់អ្នកពី
 [កំណែចេញផ្សាយចុងក្រោយ](https://github.com/ykarapazar/fontes/releases/latest) ហើយបិទកម្មវិធីទាំងនោះ
@@ -347,7 +347,7 @@ OFF = លក្ខខណ្ឌរបស់ប្រភពតម្រូវឱ�
 
 ## ការដំឡើង
 
-ជំហានម្ដងមួយៗសម្រាប់កម្មវិធីនីមួយៗ (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+ជំហានម្ដងមួយៗសម្រាប់កម្មវិធីនីមួយៗ (Claude Desktop, កម្មវិធី desktop ChatGPT, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline)៖ [INSTALL.md](INSTALL.md)។
 
 **អ្នកអភិវឌ្ឍ៖** អ្នកត្រូវការ [uv](https://docs.astral.sh/uv/getting-started/installation/)។

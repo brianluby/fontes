@@ -124,7 +124,7 @@ Fontes өгөгдлийн сан хадгалдаггүй, бүртгэл шаа
 ## Fontes нь байршуулсан (hosted) эрх зүйн судалгааны хэрэгслүүдээс юугаараа ялгаатай вэ
 
 - **Таны компьютер дээр ажилладаг.** Fontes сервер, бүртгэл байхгүй. Энэ нь мөн зөвхөн
-  локал MCP сервер эхлүүлж чаддаг аппуудад (Claude Desktop, Codex, Cursor, VS Code
+  локал MCP сервер эхлүүлж чаддаг аппуудад (Claude Desktop, ChatGPT desktop app, Codex, Cursor, VS Code
   гэх мэт) ажиллана гэсэн үг бөгөөд зөвхөн байршуулсан холбогч хүлээн авдаг вэб аппуудад ажиллахгүй.
 - **Өгөгдлийн сангүй.** Хайлт бүр нийтлэгчийн өөрийн вэбсайт эсвэл API руу шууд очдог тул
   үр дүн нь эх сурвалжийн адил шинэ бөгөөд хайлтын чанар нь эх сурвалжийн өөрийнх. Сонгон бүрдүүлсэн
@@ -139,7 +139,7 @@ Fontes өгөгдлийн сан хадгалдаггүй, бүртгэл шаа
 
 Локал (stdio) сервер ажиллуулж чаддаг аливаа MCP апп, жишээ нь Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio болон Cline. Fontes
-macOS, Windows болон Linux дээр, uv ажилладаг хаана ч (Python 3.13+) ажилладаг. Mac эсвэл Windows PC дээр нэг товшилтын суулгагч Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio болон Cline-ийг нэг дор тохируулна. Апп бүрийн алхмууд: [INSTALL.md](INSTALL.md).
+macOS, Windows болон Linux дээр, uv ажилладаг хаана ч (Python 3.13+) ажилладаг. Mac эсвэл Windows PC дээр нэг товшилтын суулгагч Claude Desktop, Codex (болон ChatGPT desktop app), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio болон Cline-ийг нэг дор тохируулна. Апп бүрийн алхмууд: [INSTALL.md](INSTALL.md).
 
 ## Би код оруулж болох уу
 

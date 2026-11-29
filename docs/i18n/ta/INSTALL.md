@@ -4,7 +4,7 @@
 
 125 அதிகார வரம்புகளில் நீதிமன்ற மற்றும் அரசு இணையதளங்களில் நீதிமன்றத் தீர்ப்புகளையும் சட்டவாக்கத்தையும்
 நேரடியாகத் தேட Fontes உங்கள் AI செயலிக்கு உதவுகிறது. ஒவ்வொரு முடிவும் மூல ஆவணத்துக்கான இணைப்பைத் தருகிறது. இது ஒரு நிலையான MCP
-server, எனவே உள்ளூர் MCP server-ஐ இயக்கக்கூடிய எந்தச் செயலியிலும் இது வேலை செய்கிறது: Claude Desktop, Codex, Claude
+server, எனவே உள்ளூர் MCP server-ஐ இயக்கக்கூடிய எந்தச் செயலியிலும் இது வேலை செய்கிறது: Claude Desktop, ChatGPT (டெஸ்க்டாப் செயலி), Codex, Claude
 Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline மற்றும் பிற.
 
 உங்கள் செயலியைத் தேர்ந்தெடுத்து, அதன் படிகளைப் பின்பற்றி, பின்னர் [இது வேலை செய்கிறதா எனச் சரிபார்க்கவும்](#இது-வேலை-செய்கிறதா-எனச்-சரிபார்த்தல்).
@@ -24,7 +24,7 @@ Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cl
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI-உம் Codex IDE நீட்டிப்பும் இந்த அமைப்பைப் (`~/.codex/config.toml`) பகிர்ந்துகொள்கின்றன.
+Codex CLI, Codex IDE நீட்டிப்பு, ChatGPT டெஸ்க்டாப் செயலி ஆகியவை இந்த அமைப்பைப் (`~/.codex/config.toml`) பகிர்ந்துகொள்கின்றன. ChatGPT செயலியில், Fontes பின்னர் **Settings**, **Plugins**, **MCPs** கீழ் தோன்றும்.
 உங்களுக்கு [uv](#உங்களுக்கு-uv-தேவை) தேவை.
 
 ## Claude Code
@@ -130,7 +130,7 @@ Codex, Claude Code மற்றும் பிற செயலிகள் Font
 
 ## ஒரே சொடுக்கு நிறுவி (Mac மற்றும் Windows)
 
-நிறுவி உங்கள் எல்லாச் செயலிகளிலும் ஒரே நேரத்தில் Fontes-ஐ அமைக்கிறது: Claude Desktop, Codex, Claude Code,
+நிறுவி உங்கள் எல்லாச் செயலிகளிலும் ஒரே நேரத்தில் Fontes-ஐ அமைக்கிறது: Claude Desktop, Codex (மற்றும் ChatGPT டெஸ்க்டாப் செயலி), Claude Code,
 Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio மற்றும் Cline.
 
 **தொடங்குவதற்கு முன்:** இந்தச் செயலிகள் ஒவ்வொன்றையும் முழுமையாக மூடவும். Claude Code-க்கு இது மிக முக்கியம்:

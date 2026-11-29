@@ -5,7 +5,7 @@
 Fontes ба барномаи зеҳни сунъии шумо имкон медиҳад, ки қарорҳои судӣ ва қонунгузориро
 мустақиман дар сомонаҳои судӣ ва давлатӣ дар 125 юрисдиксия ҷустуҷӯ кунад. Ҳар
 натиҷа ба матни аслӣ пайванд медиҳад. Ин сервери стандартии MCP аст, бинобар ин дар ҳар
-барномае, ки сервери маҳаллии MCP-ро иҷро карда метавонад, кор мекунад: Claude Desktop, Codex,
+барномае, ки сервери маҳаллии MCP-ро иҷро карда метавонад, кор мекунад: Claude Desktop, ChatGPT (барномаи десктопӣ), Codex,
 Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline ва
 дигарон.
 
@@ -26,7 +26,7 @@ Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Stu
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI ва васеъкунандаи Codex IDE ин танзимро якҷоя истифода мебаранд (`~/.codex/config.toml`).
+Codex CLI, васеъкунандаи Codex IDE ва барномаи десктопии ChatGPT ин танзимро якҷоя истифода мебаранд (`~/.codex/config.toml`). Дар барномаи ChatGPT, Fontes баъд зери **Settings**, **Plugins**, **MCPs** нишон дода мешавад.
 Ба шумо [uv](#uv-лозим-аст) лозим аст.
 
 ## Claude Code
@@ -138,7 +138,7 @@ Codex, Claude Code ва барномаҳои дигар Fontes-ро бо `uvx` �
 
 ## Насбкунанда бо як пахш (Mac ва Windows)
 
-Насбкунанда Fontes-ро якбора дар ҳамаи барномаҳои шумо танзим мекунад: Claude Desktop, Codex,
+Насбкунанда Fontes-ро якбора дар ҳамаи барномаҳои шумо танзим мекунад: Claude Desktop, Codex (ва барномаи десктопии ChatGPT),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio ва Cline.
 
 **Пеш аз оғоз:** ҳар яке аз ин барномаҳоро пурра пӯшед. Ин бештар барои Claude Code муҳим

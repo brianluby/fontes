@@ -114,7 +114,7 @@ robots.txt-и шумо, маҳдудиятҳои дархости шумо), б�
 
 - **Он дар компютери шумо кор мекунад.** Сервери Fontes ва ҳисоб нест. Ин инчунин маънои онро
   дорад, ки он танҳо дар барномаҳое кор мекунад, ки сервери маҳаллии MCP-ро оғоз карда
-  метавонанд (Claude Desktop, Codex, Cursor, VS Code ва монанди инҳо), на дар барномаҳои танҳо
+  метавонанд (Claude Desktop, барномаи десктопии ChatGPT, Codex, Cursor, VS Code ва монанди инҳо), на дар барномаҳои танҳо
   веб, ки фақат пайвасткунакҳои дар абр ҷойгиршударо қабул мекунанд.
 - **Он пойгоҳи додаҳо надорад.** Ҳар ҷустуҷӯ мустақиман ба сомона ё API-и худи нашркунанда
   меравад, бинобар ин натиҷаҳо ҳамон қадар наванд, ки манбаъ, ва сифати ҷустуҷӯ сифати худи
@@ -132,7 +132,7 @@ robots.txt-и шумо, маҳдудиятҳои дархости шумо), б�
 Ҳар барномаи MCP, ки сервери маҳаллиро (stdio) иҷро карда метавонад, масалан Claude Desktop,
 Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ва
 Cline. Fontes дар macOS, Windows ва Linux, дар ҳар ҷое, ки uv кор мекунад (Python 3.13+), кор
-мекунад. Дар Mac ё Windows PC насбкунанда бо як пахш Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ва Cline-ро якбора танзим мекунад.
+мекунад. Дар Mac ё Windows PC насбкунанда бо як пахш Claude Desktop, Codex (ва барномаи десктопии ChatGPT), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ва Cline-ро якбора танзим мекунад.
 Қадамҳо барои ҳар барнома: [INSTALL.md](INSTALL.md).
 
 ## Оё ман метавонам ба рамз саҳм гузорам?

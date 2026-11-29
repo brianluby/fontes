@@ -93,7 +93,7 @@ Fontes 做得檢索哪兜法域？
 2. **重新啟動應用程式。** 將佢完全關忒，再打開。
 3. **問：** *「Fontes 做得檢索哪兜法域？」* 佢應該會列出這兜國家。
 
-**在 Mac 或者 Windows 電腦頂**，一鍵安裝程式會在 Claude Desktop、Codex、Claude Code、Cursor、
+**在 Mac 或者 Windows 電腦頂**，一鍵安裝程式會在 Claude Desktop、Codex（同 ChatGPT 桌面應用程式）、Claude Code、Cursor、
 VS Code、Windsurf、Gemini CLI、Zed、LM Studio 同 Cline 肚項設定 Fontes（你電腦頂有个每一个），
 再問你愛毋愛加金鑰。請從[最新版本](https://github.com/ykarapazar/fontes/releases/latest)下載適合你電腦个安裝程式，
 執行以前請先關忒這兜應用程式。詳細：
@@ -334,7 +334,7 @@ OFF = 該來源个條款愛有營運者个許可，所以預設係關忒个。�
 
 ## 安裝
 
-每一个應用程式（Claude Desktop、Codex、Claude Code、Cursor、VS Code、Gemini CLI、Zed、LM Studio、Cline）
+每一个應用程式（Claude Desktop、ChatGPT 桌面應用程式、Codex、Claude Code、Cursor、VS Code、Gemini CLI、Zed、LM Studio、Cline）
 个一步一步个說明：[INSTALL.md](INSTALL.md)。
 
 **開發者：** 你需要 [uv](https://docs.astral.sh/uv/getting-started/installation/)。

@@ -107,7 +107,7 @@ Lexifina بر این باور است که متن‌های رسمی حقوقی م
 ## Fontes چه تفاوتی با ابزارهای پژوهش حقوقی میزبانی‌شده دارد؟
 
 - **روی رایانه شما اجرا می‌شود.** هیچ سرور Fontes و هیچ حساب کاربری وجود ندارد. این همچنین یعنی
-  فقط در برنامه‌هایی کار می‌کند که می‌توانند یک سرور MCP محلی راه بیندازند (Claude Desktop، Codex، Cursor، VS Code
+  فقط در برنامه‌هایی کار می‌کند که می‌توانند یک سرور MCP محلی راه بیندازند (Claude Desktop، برنامه دسکتاپ ChatGPT، Codex، Cursor، VS Code
   و مانند آن‌ها)، نه در برنامه‌های فقط‌وبی که تنها connectorهای میزبانی‌شده را می‌پذیرند.
 - **پایگاه داده ندارد.** هر جست‌وجو به‌صورت زنده به وب‌سایت یا API خود ناشر می‌رود، پس
   نتایج به اندازه منبع به‌روز هستند و کیفیت جست‌وجو همان کیفیت خود منبع است. هیچ جست‌وجوی
@@ -123,7 +123,7 @@ Lexifina بر این باور است که متن‌های رسمی حقوقی م
 هر برنامه MCP که بتواند یک سرور محلی (stdio) اجرا کند، برای نمونه Claude Desktop، Claude Code،
 Codex، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio و Cline. Fontes
 روی macOS، Windows و Linux اجرا می‌شود، هر جا که uv اجرا شود (Python 3.13+). روی Mac یا Windows PC، یک نصب‌کننده تک‌کلیکی
-Claude Desktop، Codex، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio و
+Claude Desktop، Codex (و برنامه دسکتاپ ChatGPT)، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio و
 Cline را یک‌جا راه‌اندازی می‌کند. مراحل هر برنامه: [INSTALL.md](INSTALL.md).
 
 ## آیا می‌توانم در کد مشارکت کنم؟

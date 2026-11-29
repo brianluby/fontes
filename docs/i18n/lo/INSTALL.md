@@ -4,7 +4,7 @@
 
 Fontes ຊ່ວຍໃຫ້ແອັບ AI ຂອງທ່ານຊອກຫາຄຳຕັດສິນຂອງສານ ແລະ ນິຕິກຳແບບສົດ ເທິງເວັບໄຊຂອງສານ ແລະ ຂອງລັດ
 ໃນ 125 ເຂດອຳນາດ. ທຸກຜົນລັບມີລິ້ງໄປຫາຕົ້ນສະບັບ. ມັນເປັນເຊີບເວີ MCP
-ມາດຕະຖານ, ສະນັ້ນ ມັນເຮັດວຽກໄດ້ໃນແອັບໃດກໍຕາມທີ່ສາມາດແລ່ນເຊີບເວີ MCP ໃນເຄື່ອງໄດ້: Claude Desktop, Codex, Claude
+ມາດຕະຖານ, ສະນັ້ນ ມັນເຮັດວຽກໄດ້ໃນແອັບໃດກໍຕາມທີ່ສາມາດແລ່ນເຊີບເວີ MCP ໃນເຄື່ອງໄດ້: Claude Desktop, ChatGPT (ແອັບເດັສທັອບ), Codex, Claude
 Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline ແລະ ອື່ນໆ.
 
 ເລືອກແອັບຂອງທ່ານ, ເຮັດຕາມຂັ້ນຕອນຂອງມັນ, ແລ້ວ [ກວດວ່າມັນເຮັດວຽກ](#ກວດວ່າມັນເຮັດວຽກ).
@@ -24,7 +24,7 @@ Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cl
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI ແລະ ສ່ວນຂະຫຍາຍ Codex IDE ໃຊ້ການຕັ້ງຄ່ານີ້ຮ່ວມກັນ (`~/.codex/config.toml`).
+Codex CLI, ສ່ວນຂະຫຍາຍ Codex IDE ແລະ ແອັບເດັສທັອບ ChatGPT ໃຊ້ການຕັ້ງຄ່ານີ້ຮ່ວມກັນ (`~/.codex/config.toml`). ໃນແອັບ ChatGPT, Fontes ຈະສະແດງຢູ່ໃນ **Settings**, **Plugins**, **MCPs**.
 ທ່ານຕ້ອງມີ [uv](#ທ່ານຕ້ອງມີ-uv).
 
 ## Claude Code
@@ -130,7 +130,7 @@ Codex, Claude Code ແລະ ແອັບອື່ນໆ ເລີ່ມ Fontes 
 
 ## ໂປຣແກຣມຕິດຕັ້ງແບບຄລິກດຽວ (Mac ແລະ Windows)
 
-ໂປຣແກຣມຕິດຕັ້ງຕັ້ງຄ່າ Fontes ໃນທຸກແອັບຂອງທ່ານໃນຄັ້ງດຽວ: Claude Desktop, Codex,
+ໂປຣແກຣມຕິດຕັ້ງຕັ້ງຄ່າ Fontes ໃນທຸກແອັບຂອງທ່ານໃນຄັ້ງດຽວ: Claude Desktop, Codex (ແລະ ແອັບເດັສທັອບ ChatGPT),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio ແລະ Cline.
 
 **ກ່ອນທີ່ທ່ານຈະເລີ່ມ:** ປິດແຕ່ລະແອັບເຫຼົ່ານີ້ໃຫ້ໝົດ. ເລື່ອງນີ້ສຳຄັນທີ່ສຸດສຳລັບ Claude Code:

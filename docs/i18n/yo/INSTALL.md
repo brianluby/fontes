@@ -4,7 +4,7 @@
 
 Fontes ń jẹ́ kí áàpù AI rẹ wá àwọn ìdájọ́ ilé-ẹjọ́ àti òfin láàyè lórí ojú-ìwé ayélujára ti ilé-ẹjọ́ àti ti
 ìjọba, ní agbègbè ìdájọ́ 125. Gbogbo èsì ní ìjápọ̀ sí ìwé ojúlówó. Sáfà MCP àbọ̀dé ni, nítorí náà
-ó ń ṣiṣẹ́ nínú áàpù èyíkéyìí tí ó lè ṣe ìfilọ́lẹ̀ sáfà MCP lórí kọ̀ǹpútà rẹ: Claude Desktop, Codex, Claude
+ó ń ṣiṣẹ́ nínú áàpù èyíkéyìí tí ó lè ṣe ìfilọ́lẹ̀ sáfà MCP lórí kọ̀ǹpútà rẹ: Claude Desktop, ChatGPT (áàpù lórí kọ̀ǹpútà), Codex, Claude
 Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline àti àwọn mìíràn.
 
 Yan áàpù rẹ, tẹ̀lé àwọn ìgbésẹ̀, lẹ́yìn náà [ṣàyẹ̀wò pé ó ń ṣiṣẹ́](#ṣíṣàyẹ̀wò-pé-ó-ń-ṣiṣẹ́).
@@ -24,7 +24,7 @@ Nínú terminal:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI àti àfikún Codex IDE ń pín ètò yìí (`~/.codex/config.toml`). O nílò [uv](#o-nílò-uv).
+Codex CLI, àfikún Codex IDE àti áàpù ChatGPT lórí kọ̀ǹpútà ń pín ètò yìí (`~/.codex/config.toml`). Nínú áàpù ChatGPT, Fontes ń hàn lábẹ́ **Settings**, **Plugins** àti **MCPs**. O nílò [uv](#o-nílò-uv).
 
 ## Claude Code
 
@@ -127,7 +127,7 @@ Nínú ìjíròrò tuntun, béèrè: *"Àwọn agbègbè ìdájọ́ wo ni Fonte
 
 ## Ẹ̀rọ ìfisílẹ̀ onítẹ̀-ẹ̀ẹ̀kan (Mac àti Windows)
 
-Ẹ̀rọ ìfisílẹ̀ ń ṣètò Fontes nínú gbogbo áàpù rẹ lẹ́ẹ̀kan náà: Claude Desktop, Codex, Claude
+Ẹ̀rọ ìfisílẹ̀ ń ṣètò Fontes nínú gbogbo áàpù rẹ lẹ́ẹ̀kan náà: Claude Desktop, Codex (àti áàpù ChatGPT lórí kọ̀ǹpútà), Claude
 Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio àti Cline.
 **Kí o tó bẹ̀rẹ̀:** pa ọ̀kọ̀ọ̀kan àwọn áàpù wọ̀nyẹn dé pátápátá. Èyí ṣe pàtàkì jùlọ fún Claude Code: bí ó bá
 ń ṣiṣẹ́, ó ń kọ `~/.claude.json` sílẹ̀ lẹ́ẹ̀kan sí i ó sì lè pa ohun tí ẹ̀rọ ìfisílẹ̀ yí padà rẹ́. Bí o kò bá

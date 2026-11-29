@@ -110,7 +110,7 @@ rranġat jew mitfi.
 ## Kif inhu differenti Fontes minn għodod tar-riċerka legali ospitati?
 
 - **Jaħdem fuq il-kompjuter tiegħek.** M'hemm l-ebda server ta' Fontes u l-ebda kont. Dan ifisser
-  ukoll li jaħdem biss f'apps li jistgħu jibdew server MCP lokali (Claude Desktop, Codex, Cursor,
+  ukoll li jaħdem biss f'apps li jistgħu jibdew server MCP lokali (Claude Desktop, l-app desktop ta' ChatGPT, Codex, Cursor,
   VS Code u simili), mhux f'apps tal-web biss li jaċċettaw biss connectors ospitati.
 - **M'għandux database.** Kull tfittxija tmur direttament fuq is-sit web jew l-API
   tal-pubblikatur innifsu, għalhekk ir-riżultati huma aġġornati daqs is-sors, u l-kwalità
@@ -127,7 +127,7 @@ rranġat jew mitfi.
 Kwalunkwe app MCP li tista' tħaddem server lokali (stdio), pereżempju Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio u Cline. Fontes
 jaħdem fuq macOS, Windows u Linux, kull fejn jaħdem uv (Python 3.13+). Fuq Mac jew PC Windows, installer bi klikk
-waħda jissettja Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio
+waħda jissettja Claude Desktop, Codex (u l-app desktop ta' ChatGPT), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio
 u Cline f'daqqa. Il-passi għal kull app: [INSTALL.md](INSTALL.md).
 
 ## Nista' nikkontribwixxi kodiċi?

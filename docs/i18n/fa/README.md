@@ -91,7 +91,7 @@ Fontes در کدام حوزه‌های قضایی می‌تواند جست‌و�
 2. **برنامه را دوباره راه‌اندازی کنید.** آن را به‌طور کامل ببندید و دوباره باز کنید.
 3. **بپرسید:** *«Fontes در کدام حوزه‌های قضایی می‌تواند جست‌وجو کند؟»* باید کشورها را فهرست کند.
 
-**روی Mac یا Windows**، یک نصب‌کننده تک‌کلیکی Fontes را در Claude Desktop، Codex، Claude Code، Cursor،
+**روی Mac یا Windows**، یک نصب‌کننده تک‌کلیکی Fontes را در Claude Desktop، Codex (و برنامه دسکتاپ ChatGPT)، Claude Code، Cursor،
 VS Code، Windsurf، Gemini CLI، Zed، LM Studio و Cline، در هر کدام که روی رایانه شما باشد، راه‌اندازی
 می‌کند و سپس پیشنهاد می‌دهد کلیدهای شما را اضافه کند. نصب‌کننده را برای رایانه‌تان از [آخرین نسخه](https://github.com/ykarapazar/fontes/releases/latest) دریافت کنید و
 پیش از اجرای آن، این برنامه‌ها را ببندید. جزئیات:
@@ -339,7 +339,7 @@ OFF = شرایط منبع به اجازه گرداننده نیاز دارد، �
 
 ## نصب
 
-گام‌به‌گام برای هر برنامه (Claude Desktop، Codex، Claude Code، Cursor، VS Code، Gemini CLI،
+گام‌به‌گام برای هر برنامه (Claude Desktop، برنامه دسکتاپ ChatGPT، Codex، Claude Code، Cursor، VS Code، Gemini CLI،
 Zed، LM Studio، Cline): [INSTALL.md](INSTALL.md).
 
 **توسعه‌دهندگان:** به [uv](https://docs.astral.sh/uv/getting-started/installation/) نیاز دارید.

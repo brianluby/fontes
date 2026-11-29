@@ -4,7 +4,7 @@
 
 Fontesin avulla tekoälysovelluksesi voi hakea tuomioistuinten ratkaisuja ja lainsäädäntöä reaaliajassa tuomioistuinten ja viranomaisten
 verkkosivustoilta 125 lainkäyttöalueelta. Jokaisessa tuloksessa on linkki alkuperäiseen. Se on tavallinen MCP-palvelin,
-joten se toimii missä tahansa sovelluksessa, joka voi ajaa paikallista MCP-palvelinta: Claude Desktop, Codex, Claude
+joten se toimii missä tahansa sovelluksessa, joka voi ajaa paikallista MCP-palvelinta: Claude Desktop, ChatGPT (työpöytäsovellus), Codex, Claude
 Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline ja muut.
 
 Valitse sovelluksesi, noudata sen vaiheita ja [tarkista sitten, että se toimii](#tarkista-että-se-toimii).
@@ -24,7 +24,7 @@ Päätteessä (terminal):
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI ja Codexin IDE-laajennus jakavat tämän asetuksen (`~/.codex/config.toml`).
+Codex CLI, Codexin IDE-laajennus ja ChatGPT-työpöytäsovellus jakavat tämän asetuksen (`~/.codex/config.toml`). ChatGPT-sovelluksessa Fontes näkyy sen jälkeen kohdassa **Settings**, **Plugins**, **MCPs**.
 Tarvitset [uv-työkalun](#tarvitset-uv-työkalun).
 
 ## Claude Code
@@ -131,7 +131,7 @@ luettelolla maista. Jos se ei vastaa, sulje sovellus ja avaa se vielä kerran.
 ## Yhden napsautuksen asennusohjelma (Mac ja Windows)
 
 Asennusohjelma ottaa Fontesin käyttöön kaikissa sovelluksissasi kerralla: Claude Desktopissa,
-Codexissa, Claude Codessa, Cursorissa, VS Codessa (GitHub Copilot), Windsurfissa, Gemini CLI:ssä,
+Codexissa (ja ChatGPT-työpöytäsovelluksessa), Claude Codessa, Cursorissa, VS Codessa (GitHub Copilot), Windsurfissa, Gemini CLI:ssä,
 Zedissä, LM Studiossa ja Clinessä.
 
 **Ennen kuin aloitat:** sulje jokainen näistä sovelluksista kokonaan. Tämä on tärkeintä Claude Coden kohdalla:

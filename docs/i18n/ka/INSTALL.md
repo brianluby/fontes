@@ -5,7 +5,7 @@
 Fontes თქვენს AI აპს საშუალებას აძლევს, მოიძიოს სასამართლო გადაწყვეტილებები და კანონმდებლობა
 რეალურ დროში, სასამართლო და სახელმწიფო ვებსაიტებზე, 125 იურისდიქციაში. ყოველი შედეგი
 ორიგინალზე მიუთითებს ბმულით. ეს სტანდარტული MCP სერვერია, ამიტომ მუშაობს ნებისმიერ აპში,
-რომელსაც ლოკალური MCP სერვერის გაშვება შეუძლია: Claude Desktop, Codex, Claude Code, Cursor,
+რომელსაც ლოკალური MCP სერვერის გაშვება შეუძლია: Claude Desktop, ChatGPT (დესკტოპ აპი), Codex, Claude Code, Cursor,
 VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline და სხვა.
 
 აირჩიეთ თქვენი აპი, შეასრულეთ მისი ნაბიჯები, შემდეგ კი
@@ -26,7 +26,7 @@ VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline და ს
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI და Codex IDE გაფართოება ამ კონფიგურაციას იზიარებენ (`~/.codex/config.toml`).
+Codex CLI, Codex IDE გაფართოება და ChatGPT დესკტოპ აპი ამ კონფიგურაციას იზიარებენ (`~/.codex/config.toml`). ChatGPT აპში Fontes შემდეგ გამოჩნდება **Settings**, **Plugins**, **MCPs** ქვეშ.
 დაგჭირდებათ [uv](#გჭირდებათ-uv).
 
 ## Claude Code
@@ -136,7 +136,7 @@ Codex, Claude Code და სხვა აპები Fontes-ს უშვე�
 
 ## ერთი დაწკაპუნებით ინსტალერი (Mac და Windows)
 
-ინსტალერი Fontes-ს ერთბაშად აყენებს თქვენს ყველა აპში: Claude Desktop-ში, Codex-ში, Claude
+ინსტალერი Fontes-ს ერთბაშად აყენებს თქვენს ყველა აპში: Claude Desktop-ში, Codex-ში (და ChatGPT დესკტოპ აპში), Claude
 Code-ში, Cursor-ში, VS Code-ში (GitHub Copilot), Windsurf-ში, Gemini CLI-ში, Zed-ში, LM Studio-სა და
 Cline-ში.
 

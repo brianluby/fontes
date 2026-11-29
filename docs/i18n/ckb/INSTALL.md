@@ -4,7 +4,7 @@
 
 Fontes ڕێگە بە بەرنامەی AIەکەتان دەدات بڕیارەکانی دادگا و یاسا و ڕێساکان بە زیندوویی لە ماڵپەڕەکانی دادگا و
 حکومەتدا، لە 125 ناوچەی دادوەریدا بدۆزێتەوە. هەر ئەنجامێک بەستەری بۆ دەقە ڕەسەنەکە هەیە. ڕاژەکارێکی ستانداردی MCPە،
-بۆیە لە هەر بەرنامەیەکدا کار دەکات کە بتوانێت ڕاژەکارێکی MCPی ناوخۆیی کار پێ بکات: Claude Desktop، Codex، Claude
+بۆیە لە هەر بەرنامەیەکدا کار دەکات کە بتوانێت ڕاژەکارێکی MCPی ناوخۆیی کار پێ بکات: Claude Desktop، ChatGPT (ئەپی دێسکتۆپ)، Codex، Claude
 Code، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio، Cline و ئەوانی تر.
 
 بەرنامەکەتان هەڵبژێرن، هەنگاوەکانی جێبەجێ بکەن، پاشان [بپشکنن کە کار دەکات](#بپشکنن-کە-کار-دەکات).
@@ -24,7 +24,7 @@ Code، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Stud
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI و پێوەکراوی (extension) Codex IDE ئەم ڕێکخستنە هاوبەش دەکەن (`~/.codex/config.toml`).
+Codex CLI، پێوەکراوی (extension)ی Codex IDE و ئەپی دێسکتۆپی ChatGPT ئەم ڕێکخستنە هاوبەش دەکەن (`~/.codex/config.toml`). لە ئەپی ChatGPT دا Fontes لە ژێر **Settings**، **Plugins**، **MCPs** پیشان دەدرێت.
 پێویستتان بە [uv](#پێویستتان-بە-uv-هەیە) هەیە.
 
 ## Claude Code
@@ -129,7 +129,7 @@ Codex، Claude Code و بەرنامەکانی تر Fontes بە `uvx` دەست پ
 
 ## دامەزرێنەری یەک-کلیک (Mac و Windows)
 
-دامەزرێنەر، Fontes لە هەموو بەرنامەکانتاندا بە یەکجار ڕێکدەخات: Claude Desktop، Codex، Claude Code،
+دامەزرێنەر، Fontes لە هەموو بەرنامەکانتاندا بە یەکجار ڕێکدەخات: Claude Desktop، Codex (و ئەپی دێسکتۆپی ChatGPT)، Claude Code،
 Cursor، VS Code (GitHub Copilot)، Windsurf، Gemini CLI، Zed، LM Studio و Cline.
 **پێش ئەوەی دەست پێ بکەن:** هەر یەکێک لەم بەرنامانە بە تەواوی دابخەن. ئەمە بۆ Claude Code گرنگترینە:
 لە کاتی کارکردنیدا، `~/.claude.json` دووبارە دەنووسێتەوە و دەتوانێت گۆڕانکارییەکەی دامەزرێنەر هەڵبوەشێنێتەوە. ئەگەر

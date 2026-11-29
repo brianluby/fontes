@@ -5,7 +5,7 @@
 Fontes AI иловангизга 125 та юрисдикцияда суд қарорлари ва қонунчиликни суд ва давлат
 сайтларидан жонли қидириш имконини беради. Ҳар бир натижа асл нусхага ҳавола беради. Бу
 стандарт MCP сервер, шунинг учун у маҳаллий MCP серверни ишга тушира оладиган ҳар қандай
-иловада ишлайди: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI,
+иловада ишлайди: Claude Desktop, ChatGPT (desktop иловаси), Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio, Cline ва бошқалар.
 
 Иловангизни танланг, унинг қадамларини бажаринг, сўнг [ишлаётганини текширинг](#ишлаётганини-текшириш).
@@ -25,7 +25,7 @@ Windsurf, Zed, LM Studio, Cline ва бошқалар.
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI ва Codex IDE кенгайтмаси бу созламани биргаликда ишлатади (`~/.codex/config.toml`).
+Codex CLI, Codex IDE кенгайтмаси ва ChatGPT desktop иловаси бу созламани биргаликда ишлатади (`~/.codex/config.toml`). ChatGPT иловасида Fontes **Settings**, **Plugins** ва **MCPs** остида кўринади.
 Сизга [uv](#uv-керак) керак.
 
 ## Claude Code
@@ -136,7 +136,7 @@ Codex, Claude Code ва бошқа иловалар Fontes'ни `uvx` билан
 
 ## Бир босишда ўрнатувчи (Mac ва Windows)
 
-Ўрнатувчи Fontes'ни барча иловаларингизда бирданига созлайди: Claude Desktop, Codex,
+Ўрнатувчи Fontes'ни барча иловаларингизда бирданига созлайди: Claude Desktop, Codex (ва ChatGPT desktop иловаси),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio ва Cline.
 
 **Бошлашдан олдин:** бу иловаларнинг ҳар бирини бутунлай ёпинг. Бу айниқса Claude Code учун

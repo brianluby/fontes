@@ -91,7 +91,7 @@ Ipò àwọn orísun (a ń ṣàyẹ̀wò rẹ̀ lójoojúmọ́): [ykarapazar.g
 2. **Tún áàpù náà bẹ̀rẹ̀.** Pa áàpù náà dé pátápátá, lẹ́yìn náà tún un ṣí.
 3. **Béèrè:** *"Àwọn agbègbè ìdájọ́ wo ni Fontes lè wá nínú wọn?"* Ó yẹ kí ó ka àwọn orílẹ̀-èdè náà.
 
-**Lórí Mac tàbí PC Windows**, ẹ̀rọ ìfisílẹ̀ onítẹ̀-ẹ̀ẹ̀kan ń ṣètò Fontes nínú Claude Desktop, Codex, Claude Code,
+**Lórí Mac tàbí PC Windows**, ẹ̀rọ ìfisílẹ̀ onítẹ̀-ẹ̀ẹ̀kan ń ṣètò Fontes nínú Claude Desktop, Codex (àti áàpù ChatGPT lórí kọ̀ǹpútà), Claude Code,
 Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio àti Cline, nínú èyí tí ó bá wà lórí kọ̀ǹpútà
 rẹ, lẹ́yìn náà ó ń fún ọ ní àǹfààní láti fi àwọn kọ́kọ́rọ́ rẹ kún un. Gba ẹ̀rọ ìfisílẹ̀ fún kọ̀ǹpútà rẹ sílẹ̀
 láti inú [ìtújáde tuntun jùlọ](https://github.com/ykarapazar/fontes/releases/latest), kí o sì pa
@@ -342,7 +342,7 @@ OFF = òfin ìlò orísun náà béèrè àṣẹ olùṣiṣẹ́ (operator), n
 
 ## Ìfisílẹ̀
 
-Àwọn ìgbésẹ̀ fún áàpù kọ̀ọ̀kan (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
+Àwọn ìgbésẹ̀ fún áàpù kọ̀ọ̀kan (Claude Desktop, áàpù ChatGPT lórí kọ̀ǹpútà, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
 LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Àwọn olùgbéejáde:** o nílò [uv](https://docs.astral.sh/uv/getting-started/installation/).

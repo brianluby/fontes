@@ -93,7 +93,7 @@ Fontes په کومو قضايي حوزو کې لټون کولای شي؟
 2. **اپ بیا پیل کړئ.** په بشپړه توګه یې وتړئ او بیا یې پرانیزئ.
 3. **وپوښتئ:** *«Fontes په کومو قضايي حوزو کې لټون کولای شي؟»* باید د هېوادونو لېست درکړي.
 
-**په Mac یا Windows PC کې**، یو یو-کلیک نصبوونکی Fontes په Claude Desktop، Codex، Claude Code، Cursor، VS Code،
+**په Mac یا Windows PC کې**، یو یو-کلیک نصبوونکی Fontes په Claude Desktop، Codex (او د ChatGPT ډیسکټاپ اپ)، Claude Code، Cursor، VS Code،
 Windsurf، Gemini CLI، Zed، LM Studio او Cline کې، په هر هغه یوه کې چې ستاسو په کمپیوټر کې وي، جوړوي، بیا
 وړاندیز کوي چې ستاسو کیلي ور زیاتې کړي. د ستاسو کمپیوټر لپاره نصبوونکی له [وروستۍ خپرونې](https://github.com/ykarapazar/fontes/releases/latest)
 څخه ښکته کړئ او د چلولو مخکې هغه اپونه وتړئ. جزئیات:
@@ -343,7 +343,7 @@ OFF = د سرچینې شرطونه د چلوونکي (operator) اجازې ته 
 
 ## نصب
 
-د هر اپ لپاره ګام په ګام (Claude Desktop، Codex، Claude Code، Cursor، VS Code، Gemini CLI،
+د هر اپ لپاره ګام په ګام (Claude Desktop، د ChatGPT ډیسکټاپ اپ، Codex، Claude Code، Cursor، VS Code، Gemini CLI،
 Zed، LM Studio، Cline): [INSTALL.md](INSTALL.md).
 
 **پراختیا کوونکي:** تاسو [uv](https://docs.astral.sh/uv/getting-started/installation/) ته اړتیا لرئ.

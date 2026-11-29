@@ -136,7 +136,7 @@ oder abgeschaltet.
 
 - **Es läuft auf Ihrem Computer.** Es gibt keinen Fontes-Server und kein Konto. Das bedeutet auch,
   dass es nur in Apps funktioniert, die einen lokalen MCP-Server starten können (Claude Desktop,
-  Codex, Cursor, VS Code und ähnliche), nicht in reinen Web-Apps, die nur gehostete Connectoren
+  die ChatGPT-Desktop-App, Codex, Cursor, VS Code und ähnliche), nicht in reinen Web-Apps, die nur gehostete Connectoren
   akzeptieren.
 - **Es hat keine Datenbank.** Jede Suche geht live an die eigene Website oder API des Herausgebers,
   daher sind die Ergebnisse so aktuell wie die Quelle, und die Suchqualität ist die der Quelle selbst.
@@ -153,7 +153,7 @@ oder abgeschaltet.
 Mit jeder MCP-App, die einen lokalen (stdio-)Server ausführen kann, zum Beispiel Claude Desktop,
 Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio und Cline.
 Fontes läuft unter macOS, Windows und Linux, überall dort, wo uv läuft (Python 3.13+). Auf einem Mac oder
-Windows-PC richtet ein Ein-Klick-Installationsprogramm Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+Windows-PC richtet ein Ein-Klick-Installationsprogramm Claude Desktop, Codex (und die ChatGPT-Desktop-App), Claude Code, Cursor, VS Code,
 Windsurf, Gemini CLI, Zed, LM Studio und Cline in einem Durchgang ein. Schritte für jede App: [INSTALL.md](INSTALL.md).
 
 ## Kann ich Code beitragen?

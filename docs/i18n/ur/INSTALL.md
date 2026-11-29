@@ -4,7 +4,7 @@
 
 Fontes آپ کی AI ایپ کو 125 جورسڈکشنز میں عدالتی اور حکومتی ویب سائٹس پر عدالتی فیصلے اور
 قانون سازی براہِ راست تلاش کرنے دیتا ہے۔ ہر نتیجہ اصل سے لنک ہوتا ہے۔ یہ ایک معیاری MCP سرور ہے،
-اس لیے یہ ہر اس ایپ میں کام کرتا ہے جو مقامی MCP سرور چلا سکتی ہو: Claude Desktop، Codex، Claude
+اس لیے یہ ہر اس ایپ میں کام کرتا ہے جو مقامی MCP سرور چلا سکتی ہو: Claude Desktop، ChatGPT (ڈیسک ٹاپ ایپ)، Codex، Claude
 Code، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio، Cline اور دیگر۔
 
 اپنی ایپ منتخب کریں، اس کے مراحل پر عمل کریں، پھر [چیک کریں کہ یہ کام کرتا ہے](#چیک-کریں-کہ-یہ-کام-کرتا-ہے)۔
@@ -24,7 +24,7 @@ Code، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Stud
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI اور Codex IDE ایکسٹینشن یہ سیٹنگ مشترک استعمال کرتے ہیں (`~/.codex/config.toml`)۔
+Codex CLI، Codex IDE ایکسٹینشن اور ChatGPT ڈیسک ٹاپ ایپ یہ سیٹنگ مشترک استعمال کرتے ہیں (`~/.codex/config.toml`)۔ ChatGPT ایپ میں Fontes، **Settings**، **Plugins** اور **MCPs** کے تحت دکھائی دیتا ہے۔
 [uv](#آپ-کو-uv-کی-ضرورت-ہے) درکار ہے۔
 
 ## Claude Code
@@ -130,7 +130,7 @@ Codex، Claude Code اور دیگر ایپس Fontes کو `uvx` کے ذریعے �
 
 ## ون کلک انسٹالر (Mac اور Windows)
 
-انسٹالر Fontes کو آپ کی تمام ایپس میں ایک ہی بار میں سیٹ اپ کرتا ہے: Claude Desktop، Codex، Claude Code،
+انسٹالر Fontes کو آپ کی تمام ایپس میں ایک ہی بار میں سیٹ اپ کرتا ہے: Claude Desktop، Codex (اور ChatGPT ڈیسک ٹاپ ایپ)، Claude Code،
 Cursor، VS Code (GitHub Copilot)، Windsurf، Gemini CLI، Zed، LM Studio اور Cline۔
 
 **شروع کرنے سے پہلے:** ان میں سے ہر ایپ کو مکمل طور پر بند کر دیں۔ یہ Claude Code کے لیے سب سے زیادہ اہم ہے:

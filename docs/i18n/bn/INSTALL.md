@@ -4,7 +4,7 @@
 
 Fontes আপনার AI অ্যাপকে ১২৫টি এখতিয়ারে আদালত ও সরকারের ওয়েবসাইটে সরাসরি আদালতের রায় ও আইন খুঁজে
 দেখতে দেয়। প্রতিটি ফলাফল মূল উৎসের লিংক দেয়। এটি একটি আদর্শ MCP সার্ভার, তাই যে অ্যাপ স্থানীয় MCP সার্ভার
-চালাতে পারে তার যেকোনোটিতে এটি কাজ করে: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot),
+চালাতে পারে তার যেকোনোটিতে এটি কাজ করে: Claude Desktop, ChatGPT (ডেস্কটপ অ্যাপ), Codex, Claude Code, Cursor, VS Code (GitHub Copilot),
 Gemini CLI, Windsurf, Zed, LM Studio, Cline এবং অন্যান্য।
 
 আপনার অ্যাপ বেছে নিন, তার ধাপগুলো অনুসরণ করুন, তারপর [এটি কাজ করছে কি না যাচাই করুন](#এটি-কাজ-করছে-কি-না-যাচাই-করা)।
@@ -24,7 +24,7 @@ Gemini CLI, Windsurf, Zed, LM Studio, Cline এবং অন্যান্য�
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI ও Codex IDE এক্সটেনশন এই সেটিং (`~/.codex/config.toml`) ভাগ করে ব্যবহার করে।
+Codex CLI, Codex IDE এক্সটেনশন ও ChatGPT ডেস্কটপ অ্যাপ এই সেটিং (`~/.codex/config.toml`) ভাগ করে ব্যবহার করে। ChatGPT অ্যাপে Fontes **Settings**, **Plugins**, **MCPs**-এর অধীনে দেখায়।
 আপনার [uv](#আপনার-uv-প্রয়োজন) প্রয়োজন।
 
 ## Claude Code
@@ -130,7 +130,7 @@ Codex, Claude Code ও অন্যান্য অ্যাপ Fontes চাল
 
 ## এক-ক্লিকের ইনস্টলার (Mac ও Windows)
 
-ইনস্টলার একবারে আপনার সব অ্যাপে Fontes সেট আপ করে: Claude Desktop, Codex, Claude Code, Cursor,
+ইনস্টলার একবারে আপনার সব অ্যাপে Fontes সেট আপ করে: Claude Desktop, Codex (এবং ChatGPT ডেস্কটপ অ্যাপ), Claude Code, Cursor,
 VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio ও Cline।
 **শুরু করার আগে:** এই অ্যাপগুলোর প্রতিটি পুরোপুরি বন্ধ করুন। এটি সবচেয়ে গুরুত্বপূর্ণ Claude Code-এর জন্য: এটি
 চলার সময় `~/.claude.json` নতুন করে লেখে এবং ইনস্টলারের পরিবর্তন বাতিল করে দিতে পারে। Claude Code বন্ধ করতে না

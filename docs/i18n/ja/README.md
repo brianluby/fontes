@@ -97,7 +97,7 @@ AI アプリが法域とツールを選び、公式の情報源を検索して�
 2. **アプリを再起動します。** 完全に終了してから、もう一度開きます。
 3. **質問します:** *「Fontes はどの法域を検索できますか？」* 国の一覧が表示されるはずです。
 
-**Mac または Windows PC では**、ワンクリックインストーラーが Claude Desktop、Codex、Claude Code、Cursor、VS Code、
+**Mac または Windows PC では**、ワンクリックインストーラーが Claude Desktop、Codex（および ChatGPT デスクトップアプリ）、Claude Code、Cursor、VS Code、
 Windsurf、Gemini CLI、Zed、LM Studio、Cline のうち、お使いのコンピューターにあるものすべてに Fontes を
 設定し、その後キーの追加を案内します。お使いのコンピューター用のインストーラーを[最新リリース](https://github.com/ykarapazar/fontes/releases/latest)からダウンロードし、
 実行する前にこれらのアプリを終了してください。詳細:
@@ -344,7 +344,7 @@ OFF = 情報源の利用条件により運用者の許可が必要なため、�
 
 ## インストール
 
-アプリごとの手順（Claude Desktop、Codex、Claude Code、Cursor、VS Code、Gemini CLI、Zed、LM Studio、
+アプリごとの手順（Claude Desktop、ChatGPT デスクトップアプリ、Codex、Claude Code、Cursor、VS Code、Gemini CLI、Zed、LM Studio、
 Cline）: [INSTALL.md](INSTALL.md)。
 
 **開発者の方:** [uv](https://docs.astral.sh/uv/getting-started/installation/) が必要です。

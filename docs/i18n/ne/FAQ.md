@@ -100,7 +100,7 @@ Lexifina ले आधिकारिक कानुनी पाठहरू�
 ## Fontes होस्ट गरिएका कानुनी अनुसन्धान टुलहरूभन्दा कसरी फरक छ?
 
 - **यो तपाईंको कम्प्युटरमा चल्छ।** कुनै Fontes सर्भर छैन र कुनै खाता छैन। यसको अर्थ यो पनि हो कि यसले स्थानीय
-  MCP सर्भर सुरु गर्न सक्ने एपहरूमा मात्र काम गर्छ (Claude Desktop, Codex, Cursor, VS Code र यस्तै), होस्ट
+  MCP सर्भर सुरु गर्न सक्ने एपहरूमा मात्र काम गर्छ (Claude Desktop, ChatGPT डेस्कटप एप, Codex, Cursor, VS Code र यस्तै), होस्ट
   गरिएका connectors मात्र स्वीकार गर्ने web-only एपहरूमा होइन।
 - **यसमा कुनै डेटाबेस छैन।** हरेक खोज प्रकाशकको आफ्नै वेबसाइट वा API मा लाइभ जान्छ, त्यसैले नतिजाहरू स्रोत
   जत्तिकै अद्यावधिक हुन्छन्, र खोजको गुणस्तर स्रोतकै हुन्छ। क्युरेट गरिएको index माथि कुनै semantic search छैन।
@@ -116,7 +116,7 @@ Lexifina ले आधिकारिक कानुनी पाठहरू�
 स्थानीय (stdio) सर्भर चलाउन सक्ने कुनै पनि MCP एप, उदाहरणका लागि Claude Desktop, Claude Code, Codex, Cursor,
 VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio र Cline। Fontes macOS, Windows र Linux मा, uv
 चल्ने जुनसुकै ठाउँमा (Python 3.13+) चल्छ। Mac वा Windows PC मा,
-एक-क्लिक इन्स्टलरले Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed,
+एक-क्लिक इन्स्टलरले Claude Desktop, Codex (र ChatGPT डेस्कटप एप), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed,
 LM Studio र Cline एकै पटक सेट अप गर्छ। प्रत्येक एपका चरणहरू: [INSTALL.md](INSTALL.md)।
 
 ## के म कोड योगदान गर्न सक्छु?

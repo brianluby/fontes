@@ -107,7 +107,7 @@ robots.txt، ތިބާގެ ރޭޓް ލިމިޓްތައް)، fontesmcp@proton.me �
 ## ހޯސްޓްކުރެވިފައިވާ ޤާނޫނީ ދިރާސާ ޓޫލްތަކާ Fontes ތަފާތަކީ ކިހިނެއް؟
 
 - **މިއީ ރަންވަނީ ތިބާގެ ކޮމްޕިއުޓަރުގައެވެ.** Fontes ސަރވަރެއް ނުވަތަ އެކައުންޓެއް ނެތެވެ. އޭގެ މާނައަކީ، މިއީ މަސައްކަތްކުރާނީ
-  ލޯކަލް MCP ސަރވަރެއް ފެށޭ އެޕްތަކުގައި (Claude Desktop، Codex، Cursor، VS Code އަދި އެފަދަ) ހަމައެކަނި ކަމަށެވެ،
+  ލޯކަލް MCP ސަރވަރެއް ފެށޭ އެޕްތަކުގައި (Claude Desktop، ChatGPT ޑެސްކްޓޮޕް އެޕް، Codex، Cursor، VS Code އަދި އެފަދަ) ހަމައެކަނި ކަމަށެވެ،
   ހަމައެކަނި ހޯސްޓްކުރެވިފައިވާ ކަނެކްޓަރުތައް ބަލައިގަންނަ، ހަމައެކަނި ވެބްގައިވާ އެޕްތަކުގައެއް ނޫނެވެ.
 - **މިއީގައި ޑޭޓާބޭހެއް ނެތެވެ.** ކޮންމެ ސާޗެއް ލައިވްކޮށް ދަނީ ޝާއިޢުކުރާ ފަރާތުގެ އަމިއްލަ ވެބްސައިޓް ނުވަތަ API އަށެވެ،
   އެހެންކަމުން ނަތީޖާތައް މަސްދަރު ފަދައިން އާ ވާނެއެވެ، އަދި ސާޗުގެ ފެންވަރަކީ މަސްދަރުގެ އަމިއްލަ ފެންވަރެވެ. ތައްޔާރުކޮށްފައިވާ
@@ -124,7 +124,7 @@ robots.txt، ތިބާގެ ރޭޓް ލިމިޓްތައް)، fontesmcp@proton.me �
 ލޯކަލް (stdio) ސަރވަރެއް ރަންކުރެވޭ ކޮންމެ MCP އެޕެއް، މިސާލަކަށް Claude Desktop، Claude Code، Codex، Cursor،
 VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio އަދި Cline. Fontes ރަންވަނީ macOS، Windows އަދި
 Linux ގައި، uv ރަންވާ ކޮންމެ ތަނެއްގައެވެ (Python 3.13+). Mac ނުވަތަ Windows PC ގައި، އެއް ކްލިކުން އިންސްޓޯލްކުރާ އިންސްޓޯލަރަކުން
-Claude Desktop، Codex، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio އަދި Cline އެއްފަހަރާ
+Claude Desktop، Codex (އަދި ChatGPT ޑެސްކްޓޮޕް އެޕް)، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio އަދި Cline އެއްފަހަރާ
 ސެޓަޕްކުރެއެވެ. ކޮންމެ އެޕަކަށް ފިޔަވަޅުތައް: [INSTALL.md](INSTALL.md).
 
 ## ކޯޑު ހިއްސާކުރެވޭނެތޯ؟

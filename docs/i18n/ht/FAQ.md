@@ -103,7 +103,7 @@ demann ou yo), voye yon imèl bay fontesmcp@proton.me. Y ap repare sous la oswa 
 ## Ki diferans ant Fontes ak zouti rechèch jiridik ki sou sèvè lòt moun?
 
 - **Li mache sou òdinatè ou.** Pa gen sèvè Fontes e pa gen kont. Sa vle di tou li mache sèlman nan
-  aplikasyon ki ka lanse yon sèvè MCP lokal (Claude Desktop, Codex, Cursor, VS Code ak lòt ki sanble),
+  aplikasyon ki ka lanse yon sèvè MCP lokal (Claude Desktop, aplikasyon desktop ChatGPT, Codex, Cursor, VS Code ak lòt ki sanble),
   pa nan aplikasyon ki sèlman sou entènèt e ki aksepte sèlman konektè ki sou sèvè.
 - **Li pa gen baz done.** Chak rechèch ale an dirèk sou pwòp sit entènèt oswa API piblikatè a, kidonk
   rezilta yo ajou otan sous la ajou, e kalite rechèch la se pa sous la. Pa gen rechèch semantik nan yon
@@ -119,7 +119,7 @@ demann ou yo), voye yon imèl bay fontesmcp@proton.me. Y ap repare sous la oswa 
 Nenpòt aplikasyon MCP ki ka fè yon sèvè lokal (stdio) mache, pa egzanp Claude Desktop, Claude Code, Codex,
 Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ak Cline. Fontes mache sou macOS,
 Windows ak Linux, tout kote uv mache (Python 3.13+). Sou Mac oswa PC Windows, yon enstalatè an yon sèl klik konfigire Claude Desktop,
-Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ak Cline an yon sèl fwa. Etap
+Codex (ak aplikasyon desktop ChatGPT), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ak Cline an yon sèl fwa. Etap
 pou chak aplikasyon: [INSTALL.md](INSTALL.md).
 
 ## Èske m ka kontribye kòd?

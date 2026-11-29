@@ -96,7 +96,7 @@ Fontes ສາມາດຄົ້ນຫາໃນເຂດອຳນາດໃດແ�
 2. **ເລີ່ມແອັບຄືນໃໝ່.** ປິດມັນໃຫ້ໝົດ ແລ້ວເປີດມັນອີກຄັ້ງ.
 3. **ຖາມ:** *"Fontes ສາມາດຄົ້ນຫາໃນເຂດອຳນາດໃດແດ່?"* ມັນຄວນຈະລາຍຊື່ປະເທດຕ່າງໆ.
 
-**ໃນ Mac ຫຼື Windows PC**, ໂປຣແກຣມຕິດຕັ້ງແບບຄລິກດຽວ ຕັ້ງຄ່າ Fontes ໃນ Claude Desktop, Codex, Claude Code, Cursor,
+**ໃນ Mac ຫຼື Windows PC**, ໂປຣແກຣມຕິດຕັ້ງແບບຄລິກດຽວ ຕັ້ງຄ່າ Fontes ໃນ Claude Desktop, Codex (ແລະ ແອັບເດັສທັອບ ChatGPT), Claude Code, Cursor,
 VS Code, Windsurf, Gemini CLI, Zed, LM Studio ແລະ Cline, ໃນແຕ່ລະແອັບທີ່ມີຢູ່ໃນຄອມພິວເຕີຂອງທ່ານ,
 ແລ້ວສະເໜີໃຫ້ເພີ່ມກະແຈຂອງທ່ານ. ດາວໂຫຼດໂປຣແກຣມຕິດຕັ້ງສຳລັບຄອມພິວເຕີຂອງທ່ານຈາກ [ການເປີດຕົວລ່າສຸດ](https://github.com/ykarapazar/fontes/releases/latest) ແລະ
 ປິດແອັບເຫຼົ່ານັ້ນ ກ່ອນທີ່ທ່ານຈະແລ່ນມັນ. ລາຍລະອຽດ:
@@ -347,7 +347,7 @@ OFF = ເງື່ອນໄຂຂອງແຫຼ່ງ ກຳນົດໃຫ້�
 
 ## ການຕິດຕັ້ງ
 
-ຂັ້ນຕອນລະອຽດສຳລັບແຕ່ລະແອັບ (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+ຂັ້ນຕອນລະອຽດສຳລັບແຕ່ລະແອັບ (Claude Desktop, ແອັບເດັສທັອບ ChatGPT, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **ນັກພັດທະນາ:** ທ່ານຕ້ອງມີ [uv](https://docs.astral.sh/uv/getting-started/installation/).

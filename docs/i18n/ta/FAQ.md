@@ -111,7 +111,7 @@ Fontes தரவுத்தளம் எதையும் வைத்தி�
 ## இணையத்தில் இயங்கும் (hosted) சட்ட ஆய்வுக் கருவிகளிலிருந்து Fontes எப்படி வேறுபடுகிறது?
 
 - **இது உங்கள் கணினியில் இயங்குகிறது.** Fontes server எதுவும் இல்லை, கணக்கும் இல்லை. அதன் பொருள், உள்ளூர்
-  (local) MCP server-ஐத் தொடங்கக்கூடிய செயலிகளில் (Claude Desktop, Codex, Cursor, VS Code மற்றும் இதுபோன்றவை)
+  (local) MCP server-ஐத் தொடங்கக்கூடிய செயலிகளில் (Claude Desktop, ChatGPT டெஸ்க்டாப் செயலி, Codex, Cursor, VS Code மற்றும் இதுபோன்றவை)
   மட்டுமே இது வேலை செய்யும்; hosted connectors-ஐ மட்டுமே ஏற்கும் இணையம் மட்டுமேயான செயலிகளில் அல்ல.
 - **இதற்குத் தரவுத்தளம் இல்லை.** ஒவ்வொரு தேடலும் வெளியீட்டாளரின் சொந்த இணையதளம் அல்லது API-க்கு நேரடியாகச் செல்கிறது;
   எனவே முடிவுகள் மூலம் எவ்வளவு புதுப்பித்ததோ அவ்வளவு புதுப்பித்தவை, தேடலின் தரமும் மூலத்தினுடையதே. தொகுக்கப்பட்ட
@@ -127,7 +127,7 @@ Fontes தரவுத்தளம் எதையும் வைத்தி�
 
 உள்ளூர் (stdio) server-ஐ இயக்கக்கூடிய எந்த MCP செயலியும், எடுத்துக்காட்டாக Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio மற்றும் Cline. Fontes
-macOS, Windows, Linux ஆகியவற்றில், uv இயங்கும் எந்த இடத்திலும் (Python 3.13+) இயங்குகிறது. Mac அல்லது Windows PC-இல், ஒரே சொடுக்கு நிறுவி Claude Desktop, Codex,
+macOS, Windows, Linux ஆகியவற்றில், uv இயங்கும் எந்த இடத்திலும் (Python 3.13+) இயங்குகிறது. Mac அல்லது Windows PC-இல், ஒரே சொடுக்கு நிறுவி Claude Desktop, Codex (மற்றும் ChatGPT டெஸ்க்டாப் செயலி),
 Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio மற்றும் Cline ஆகியவற்றை ஒரே முறையில்
 அமைக்கிறது. ஒவ்வொரு செயலிக்குமான படிகள்: [INSTALL.md](INSTALL.md).
 

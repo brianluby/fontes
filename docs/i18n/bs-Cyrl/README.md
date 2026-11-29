@@ -92,7 +92,7 @@ Fontes је бесплатан MCP сервер отвореног кода. О�
 2. **Поново покрените апликацију.** Потпуно је затворите и поново отворите.
 3. **Питајте:** *„Које јурисдикције Fontes може претраживати?“* Требала би навести државе.
 
-**На Mac-у или Windows рачунару** инсталацијски програм једним кликом поставља Fontes у Claude Desktop, Codex, Claude
+**На Mac-у или Windows рачунару** инсталацијски програм једним кликом поставља Fontes у Claude Desktop, Codex (и ChatGPT десктоп апликација), Claude
 Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio и Cline, у сваку од њих која је на
 вашем рачунару, а затим нуди да додате своје кључеве. Преузмите инсталацијски програм за свој рачунар са
 [најновијег издања](https://github.com/ykarapazar/fontes/releases/latest) и затворите те апликације прије него
@@ -345,7 +345,7 @@ OFF = услови извора захтијевају дозволу опера
 
 ## Инсталација
 
-Корак по корак за сваку апликацију (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini
+Корак по корак за сваку апликацију (Claude Desktop, ChatGPT десктоп апликација, Codex, Claude Code, Cursor, VS Code, Gemini
 CLI, Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Програмери:** потребан вам је [uv](https://docs.astral.sh/uv/getting-started/installation/).

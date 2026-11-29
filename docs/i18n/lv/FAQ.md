@@ -111,7 +111,7 @@ izslēgts.
 ## Ar ko Fontes atšķiras no mākoņā mitinātiem juridiskās izpētes rīkiem?
 
 - **Tas darbojas jūsu datorā.** Nav Fontes servera un nav konta. Tas arī nozīmē, ka tas
-  darbojas tikai lietotnēs, kas var palaist lokālu MCP serveri (Claude Desktop, Codex, Cursor,
+  darbojas tikai lietotnēs, kas var palaist lokālu MCP serveri (Claude Desktop, ChatGPT darbvirsmas lietotne, Codex, Cursor,
   VS Code un līdzīgās), nevis tikai tīmekļa lietotnēs, kas pieņem tikai mitinātus savienotājus.
 - **Tam nav datubāzes.** Katrs meklējums tiešsaistē nonāk izdevēja paša tīmekļa vietnē vai
   API, tāpēc rezultāti ir tikpat aktuāli kā avots, un meklēšanas kvalitāte ir paša avota
@@ -129,7 +129,7 @@ izslēgts.
 Ar jebkuru MCP lietotni, kas var palaist lokālu (stdio) serveri, piemēram, Claude Desktop,
 Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio un
 Cline. Fontes darbojas macOS, Windows un Linux, visur, kur darbojas uv (Python 3.13+). Mac vai Windows datorā
-instalētājs ar vienu klikšķi vienā reizē iestata Claude Desktop, Codex, Claude
+instalētājs ar vienu klikšķi vienā reizē iestata Claude Desktop, Codex (un ChatGPT darbvirsmas lietotni), Claude
 Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio un Cline. Darbības katrai lietotnei:
 [INSTALL.md](INSTALL.md).
 

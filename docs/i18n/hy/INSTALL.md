@@ -5,7 +5,7 @@
 Fontes-ը թույլ է տալիս ձեր AI հավելվածին դատական ակտեր և օրենսդրություն որոնել անմիջապես
 դատական և պետական կայքերում 125 իրավազորություններում։ Յուրաքանչյուր արդյունք հղում է
 բնօրինակին։ Այն ստանդարտ MCP սերվեր է, ուստի աշխատում է ցանկացած հավելվածում, որը կարող է
-գործարկել տեղային MCP սերվեր՝ Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub
+գործարկել տեղային MCP սերվեր՝ Claude Desktop, ChatGPT (desktop հավելված), Codex, Claude Code, Cursor, VS Code (GitHub
 Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline և այլն։
 
 Ընտրեք ձեր հավելվածը, կատարեք դրա քայլերը, ապա
@@ -26,7 +26,7 @@ Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline և այլն։
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI-ը և Codex IDE ընդլայնումը կիսում են այս կարգավորումը (`~/.codex/config.toml`)։
+Codex CLI-ը, Codex IDE ընդլայնումը և ChatGPT desktop հավելվածը կիսում են այս կարգավորումը (`~/.codex/config.toml`)։ ChatGPT հավելվածում Fontes-ը հետո հայտնվում է **Settings**, **Plugins**, **MCPs** բաժինների տակ։
 Ձեզ անհրաժեշտ է [uv](#ձեզ-անհրաժեշտ-է-uv)։
 
 ## Claude Code
@@ -136,7 +136,7 @@ Codex-ը, Claude Code-ը և մյուս հավելվածները Fontes-ը գոր
 
 ## Մեկ սեղմումով տեղադրիչ (Mac և Windows)
 
-Տեղադրիչը Fontes-ը միանգամից կարգավորում է ձեր բոլոր հավելվածներում՝ Claude Desktop, Codex,
+Տեղադրիչը Fontes-ը միանգամից կարգավորում է ձեր բոլոր հավելվածներում՝ Claude Desktop, Codex (և ChatGPT desktop հավելվածը),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio և Cline։
 
 **Նախքան սկսելը.** ամբողջությամբ փակեք այս հավելվածներից յուրաքանչյուրը։ Սա առավել կարևոր է

@@ -4,7 +4,7 @@
 
 Fontes 予你的 AI 應用程式佇法院佮政府的網站頂即時查法院裁判佮法規，涵蓋 125 个法域。逐筆結果攏有附
 原文的連結。伊是標準的 MCP 伺服器，所以佇任何會當執行本機 MCP 伺服器的應用程式內底攏會當用：
-Claude Desktop、Codex、Claude Code、Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、
+Claude Desktop、ChatGPT（桌面應用程式）、Codex、Claude Code、Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、
 LM Studio、Cline 等等。
 
 揀你的應用程式，照伊的步驟做，閣[確認有正常運作](#確認有正常運作)。
@@ -23,7 +23,7 @@ LM Studio、Cline 等等。
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI 佮 Codex IDE 擴充功能共用這个設定（`~/.codex/config.toml`）。
+Codex CLI、Codex IDE 擴充功能佮 ChatGPT 桌面應用程式共用這个設定（`~/.codex/config.toml`）。佇 ChatGPT 應用程式內底，Fontes 會顯示佇 **Settings**、**Plugins**、**MCPs**。
 你需要 [uv](#你需要-uv)。
 
 ## Claude Code
@@ -127,7 +127,7 @@ Codex、Claude Code 佮其他的應用程式用 `uvx` 啟動 Fontes，`uvx` 是�
 
 ## 一鍵安裝程式（Mac 佮 Windows）
 
-安裝程式會一擺就佇你所有的應用程式內底設定好 Fontes：Claude Desktop、Codex、Claude Code、Cursor、
+安裝程式會一擺就佇你所有的應用程式內底設定好 Fontes：Claude Desktop、Codex（佮 ChatGPT 桌面應用程式）、Claude Code、Cursor、
 VS Code（GitHub Copilot）、Windsurf、Gemini CLI、Zed、LM Studio 佮 Cline。
 
 **開始進前：** 共這寡應用程式逐个攏完全關掉。這對 Claude Code 上要緊：伊咧執行的時會重寫

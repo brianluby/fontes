@@ -101,7 +101,7 @@ fontesmcp@proton.me पर ईमेल करें। स्रोत को �
 ## Fontes होस्ट किए गए विधिक-शोध टूल से कैसे अलग है?
 
 - **यह आपके कंप्यूटर पर चलता है।** कोई Fontes सर्वर नहीं और कोई खाता नहीं। इसका यह भी अर्थ है कि यह केवल उन
-  ऐप में काम करता है जो स्थानीय MCP सर्वर शुरू कर सकते हैं (Claude Desktop, Codex, Cursor, VS Code और इसी तरह के),
+  ऐप में काम करता है जो स्थानीय MCP सर्वर शुरू कर सकते हैं (Claude Desktop, ChatGPT डेस्कटॉप ऐप, Codex, Cursor, VS Code और इसी तरह के),
   उन केवल-वेब ऐप में नहीं जो केवल होस्ट किए गए कनेक्टर स्वीकार करते हैं।
 - **इसका कोई डेटाबेस नहीं है।** हर खोज लाइव प्रकाशक की अपनी वेबसाइट या API तक जाती है, इसलिए परिणाम उतने ही
   ताज़ा होते हैं जितना स्रोत, और खोज की गुणवत्ता स्रोत की अपनी होती है। किसी क्यूरेट किए गए इंडेक्स पर सिमेंटिक
@@ -117,7 +117,7 @@ fontesmcp@proton.me पर ईमेल करें। स्रोत को �
 कोई भी MCP ऐप जो स्थानीय (stdio) सर्वर चला सकता है, उदाहरण के लिए Claude Desktop, Claude Code, Codex, Cursor,
 VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio और Cline। Fontes macOS, Windows और Linux पर, जहाँ
 भी uv चलता है (Python 3.13+), चलता है। Mac या Windows PC पर, एक-क्लिक इंस्टॉलर
-Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio और Cline को एक ही
+Claude Desktop, Codex (और ChatGPT डेस्कटॉप ऐप), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio और Cline को एक ही
 बार में सेट अप करता है। हर ऐप के लिए चरण: [INSTALL.md](INSTALL.md)।
 
 ## क्या मैं कोड का योगदान कर सकता हूँ?

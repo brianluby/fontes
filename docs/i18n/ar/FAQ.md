@@ -107,7 +107,7 @@ Lexifina ليس الناشر الرسمي، وسجله ليس حيًّا: يعي
 ## بماذا يختلف Fontes عن أدوات البحث القانوني المستضافة؟
 
 - **يعمل على حاسوبك.** لا يوجد خادم لـ Fontes ولا حساب. وهذا يعني أيضًا أنه
-  لا يعمل إلا في التطبيقات التي تستطيع تشغيل خادم MCP محلي (Claude Desktop وCodex وCursor وVS Code
+  لا يعمل إلا في التطبيقات التي تستطيع تشغيل خادم MCP محلي (Claude Desktop وتطبيق ChatGPT لسطح المكتب وCodex وCursor وVS Code
   وما شابهها)، لا في تطبيقات الويب فقط التي لا تقبل إلا الموصلات المستضافة.
 - **ليست لديه قاعدة بيانات.** يذهب كل بحث مباشرةً إلى الموقع الإلكتروني أو واجهة البرمجة (API) الخاصة بالناشر نفسه، لذا
   تكون النتائج حديثة بقدر حداثة المصدر، وجودة البحث هي جودة المصدر نفسه. لا يوجد
@@ -123,7 +123,7 @@ Lexifina ليس الناشر الرسمي، وسجله ليس حيًّا: يعي
 أي تطبيق MCP يستطيع تشغيل خادم محلي (stdio)، مثل Claude Desktop وClaude Code
 وCodex وCursor وVS Code (GitHub Copilot) وGemini CLI وWindsurf وZed وLM Studio وCline. يعمل Fontes
 على macOS وWindows وLinux، وفي أي مكان يعمل فيه uv (Python 3.13+). على جهاز Mac أو كمبيوتر Windows، تُعدّ أداة تثبيت بنقرة واحدة
-Claude Desktop وCodex وClaude Code وCursor وVS Code وWindsurf وGemini CLI وZed وLM Studio و
+Claude Desktop وCodex (وتطبيق ChatGPT لسطح المكتب) وClaude Code وCursor وVS Code وWindsurf وGemini CLI وZed وLM Studio و
 Cline دفعة واحدة. خطوات كل تطبيق: [INSTALL.md](INSTALL.md).
 
 ## هل يمكنني المساهمة بشيفرة برمجية؟

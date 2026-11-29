@@ -4,7 +4,7 @@
 
 يتيح Fontes لتطبيق الذكاء الاصطناعي الذي تستخدمه البحث في الأحكام القضائية والتشريعات مباشرةً على
 المواقع الإلكترونية للمحاكم والحكومات في 125 ولاية قضائية. كل نتيجة تتضمن رابطًا إلى الأصل.
-وهو خادم MCP قياسي، لذا يعمل في أي تطبيق يستطيع تشغيل خادم MCP محلي: Claude Desktop وCodex
+وهو خادم MCP قياسي، لذا يعمل في أي تطبيق يستطيع تشغيل خادم MCP محلي: Claude Desktop وتطبيق ChatGPT لسطح المكتب وCodex
 وClaude Code وCursor وVS Code (GitHub Copilot) وGemini CLI وWindsurf وZed وLM Studio وCline وغيرها.
 
 اختر تطبيقك، واتبع خطواته، ثم [تحقّق من أنه يعمل](#التحقق-من-أنه-يعمل).
@@ -24,7 +24,7 @@
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-تتشارك Codex CLI وإضافة Codex لبيئة التطوير (IDE) هذا الإعداد (`~/.codex/config.toml`).
+تتشارك Codex CLI وإضافة Codex لبيئة التطوير (IDE) وتطبيق ChatGPT لسطح المكتب هذا الإعداد (`~/.codex/config.toml`). في تطبيق ChatGPT يظهر Fontes بعد ذلك ضمن **Settings** و**Plugins** و**MCPs**.
 تحتاج إلى [uv](#تحتاج-إلى-uv).
 
 ## Claude Code
@@ -130,7 +130,7 @@ Servers** (في الإصدارات الأحدث: **Edit Configuration**)، وأ�
 
 ## أداة التثبيت بنقرة واحدة (Mac وWindows)
 
-تُعدّ أداة التثبيت برنامج Fontes في جميع تطبيقاتك دفعة واحدة: Claude Desktop وCodex وClaude Code
+تُعدّ أداة التثبيت برنامج Fontes في جميع تطبيقاتك دفعة واحدة: Claude Desktop وCodex (وتطبيق ChatGPT لسطح المكتب) وClaude Code
 وCursor وVS Code (GitHub Copilot) وWindsurf وGemini CLI وZed وLM Studio وCline.
 
 **قبل أن تبدأ:** أغلق كل تطبيق من هذه التطبيقات تمامًا. هذا مهم أكثر ما يكون مع Claude Code:

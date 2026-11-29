@@ -97,7 +97,7 @@ Pukyukunap imayna kasqan (sapa p'unchaw qhawasqa): [ykarapazar.github.io/fontes/
 3. **Tapuy:** *"Mayqin jurisdicciónkunapi Fontes maskanman?"* Suyukunap listantam qunan.
 
 **Macpiqa utaq Windows computadorapiqa** huk clickllawan instaladormi Fontesta churan Claude Desktop,
-Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio, Cline nisqakunapi,
+Codex (hinallataq ChatGPT desktop app), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio, Cline nisqakunapi,
 computadoraykipi kaq sapakamapi, chaymanta llaveykikunata yapayta munanki chayqa tapusunki.
 computadoraykipaq instaladorta
 [qhipa kaq lluqsiymanta](https://github.com/ykarapazar/fontes/releases/latest) uraykuchiy, manaraq purichichkaspataq chay
@@ -356,7 +356,7 @@ mana chaskisqam):
 
 ## Instalay
 
-Sapa aplicacionpaq ruraykuna (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Sapa aplicacionpaq ruraykuna (Claude Desktop, ChatGPT desktop app, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Desarrolladorkuna:** [uv](https://docs.astral.sh/uv/getting-started/installation/) nisqatam necesitanki.

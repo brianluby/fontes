@@ -135,7 +135,7 @@ robots.txt, ваши ограничения частоты), напишите н
 
 - **Он работает на вашем компьютере.** Нет ни сервера Fontes, ни учётной записи. Это также
   означает, что он работает только в приложениях, способных запускать локальный MCP-сервер
-  (Claude Desktop, Codex, Cursor, VS Code и подобных), а не в чисто веб-приложениях, которые
+  (Claude Desktop, десктопное приложение ChatGPT, Codex, Cursor, VS Code и подобных), а не в чисто веб-приложениях, которые
   принимают только размещённые коннекторы.
 - **У него нет базы данных.** Каждый поиск идёт в реальном времени на собственный сайт или в API
   издателя, поэтому результаты настолько актуальны, насколько актуален источник, а качество
@@ -153,7 +153,7 @@ robots.txt, ваши ограничения частоты), напишите н
 
 С любым MCP-приложением, способным запускать локальный (stdio) сервер, например Claude Desktop,
 Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio и
-Cline. Fontes работает в macOS, Windows и Linux — везде, где работает uv (Python 3.13+). На Mac или ПК с Windows установщик в один клик настраивает Claude Desktop, Codex,
+Cline. Fontes работает в macOS, Windows и Linux — везде, где работает uv (Python 3.13+). На Mac или ПК с Windows установщик в один клик настраивает Claude Desktop, Codex (и десктопное приложение ChatGPT),
 Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio и Cline за один раз. Шаги для
 каждого приложения: [INSTALL.md](INSTALL.md).
 

@@ -94,7 +94,7 @@ Fontes በየትኞቹ የሕግ ክልሎች መፈለግ ይችላል?
 2. **መተግበሪያውን እንደገና ያስጀምሩ።** ሙሉ በሙሉ ዘግተው እንደገና ይክፈቱት።
 3. **ይጠይቁ:** *"Fontes በየትኞቹ የሕግ ክልሎች መፈለግ ይችላል?"* የአገሮቹን ዝርዝር ማሳየት አለበት።
 
-**በ Mac ወይም Windows ፒሲ ላይ**፣ በአንድ ጠቅታ የሚጭን መጫኛ (installer) Fontesን በ Claude Desktop፣ Codex፣
+**በ Mac ወይም Windows ፒሲ ላይ**፣ በአንድ ጠቅታ የሚጭን መጫኛ (installer) Fontesን በ Claude Desktop፣ Codex (እና የ ChatGPT ዴስክቶፕ መተግበሪያ)፣
 Claude Code፣ Cursor፣ VS Code፣ Windsurf፣ Gemini CLI፣ Zed፣ LM Studio እና Cline ውስጥ፣ በኮምፒውተርዎ ላይ ባለው
 በእያንዳንዱ ውስጥ ያዘጋጃል፣ ከዚያም ቁልፎችዎን (keys) ለመጨመር ያቀርብልዎታል። ለኮምፒውተርዎ የሚሆነውን መጫኛ
 ከ[የቅርብ ጊዜው ልቀት](https://github.com/ykarapazar/fontes/releases/latest) ያውርዱ፣ ከማስኬድዎ በፊትም እነዚያን መተግበሪያዎች ይዝጉ።
@@ -340,7 +340,7 @@ OFF = የምንጩ ውሎች የኦፕሬተሩን (operator) ፈቃድ ስለ�
 
 ## መጫን
 
-ለእያንዳንዱ መተግበሪያ ደረጃ በደረጃ (Claude Desktop፣ Codex፣ Claude Code፣ Cursor፣ VS Code፣ Gemini CLI፣ Zed፣
+ለእያንዳንዱ መተግበሪያ ደረጃ በደረጃ (Claude Desktop፣ ChatGPT ዴስክቶፕ መተግበሪያ፣ Codex፣ Claude Code፣ Cursor፣ VS Code፣ Gemini CLI፣ Zed፣
 LM Studio፣ Cline): [INSTALL.md](INSTALL.md)።
 
 **አልሚዎች:** [uv](https://docs.astral.sh/uv/getting-started/installation/) ያስፈልግዎታል።

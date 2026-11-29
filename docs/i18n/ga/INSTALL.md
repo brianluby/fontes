@@ -5,7 +5,7 @@
 Ligeann Fontes do d'aip IS breithiúnais chúirte agus reachtaíocht a chuardach beo ar shuíomhanna
 gréasáin cúirteanna agus rialtais i 125 dlínse. Tá nasc chuig an mbunleagan i ngach
 toradh. Is freastalaí MCP caighdeánach é, mar sin oibríonn sé in aon aip ar féidir léi freastalaí
-MCP áitiúil a rith: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini
+MCP áitiúil a rith: Claude Desktop, ChatGPT (aip deisce), Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini
 CLI, Windsurf, Zed, LM Studio, Cline agus aipeanna eile.
 
 Roghnaigh d'aip, lean a céimeanna, ansin [seiceáil go n-oibríonn sé](#seiceáil-go-n-oibríonn-sé).
@@ -25,7 +25,7 @@ I dteirminéal:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Roinneann Codex CLI agus síneadh IDE Codex an socrú seo (`~/.codex/config.toml`).
+Roinneann Codex CLI, síneadh IDE Codex agus aip deisce ChatGPT an socrú seo (`~/.codex/config.toml`). San aip ChatGPT, taispeánann Fontes faoi **Settings**, **Plugins**, **MCPs**.
 Teastaíonn [uv](#teastaíonn-uv-uait) uait.
 
 ## Claude Code
@@ -134,7 +134,7 @@ amháin eile.
 
 ## Suiteálaí aon chliceáil (Mac agus Windows)
 
-Socraíonn suiteálaí Fontes i do chuid aipeanna go léir in éineacht: Claude Desktop, Codex,
+Socraíonn suiteálaí Fontes i do chuid aipeanna go léir in éineacht: Claude Desktop, Codex (agus an aip deisce ChatGPT),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio agus Cline.
 
 **Sula dtosaíonn tú:** scoir go hiomlán de gach ceann de na haipeanna seo. Is tábhachtaí é seo i

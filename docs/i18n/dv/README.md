@@ -91,7 +91,7 @@ Fontes އަށް ސާޗްކުރެވޭނީ ކޮން ޖުރިސްޑިކްޝަންތ
 2. **އެޕް އަލުން ފައްޓަވާ.** އެޕް މުޅިން ނިއްމާލައްވާފައި އަލުން ހުޅުއްވާ.
 3. **ސުވާލުކުރައްވާ:** *"Fontes އަށް ސާޗްކުރެވޭނީ ކޮން ޖުރިސްޑިކްޝަންތަކެއްގައި؟"* އޭރުން ޤައުމުތަކުގެ ލިސްޓު ދައްކާނެއެވެ.
 
-**Mac ނުވަތަ Windows PC ގައި**، އެއް ކްލިކުން އިންސްޓޯލްކުރާ އިންސްޓޯލަރަކުން Fontes ސެޓަޕްކުރަނީ Claude Desktop، Codex، Claude Code،
+**Mac ނުވަތަ Windows PC ގައި**، އެއް ކްލިކުން އިންސްޓޯލްކުރާ އިންސްޓޯލަރަކުން Fontes ސެޓަޕްކުރަނީ Claude Desktop، Codex (އަދި ChatGPT ޑެސްކްޓޮޕް އެޕް)، Claude Code،
 Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio އަދި Cline ގައެވެ، ތިބާގެ ކޮމްޕިއުޓަރުގައި ހުރި ކޮންމެ
 އެޕެއްގައި، ދެން ތިބާގެ ކީތައް އިތުރުކުރަން ހުށަހަޅައެވެ. ތިބާގެ ކޮމްޕިއުޓަރަށް ހުރި އިންސްޓޯލަރ [އެންމެ ފަހުގެ ރިލީސް](https://github.com/ykarapazar/fontes/releases/latest)
 އިން ޑައުންލޯޑްކޮށް، އެ ރަންކުރުމުގެ ކުރިން އެ އެޕްތައް ނިއްމާލައްވާ.
@@ -345,7 +345,7 @@ OFF = މަސްދަރުގެ ޝަރުޠުތަކުގެ ދަށުން އޮޕަރޭޓ�
 
 ## އިންސްޓޯލްކުރުން
 
-ކޮންމެ އެޕަކަށް ފިޔަވަޅުން ފިޔަވަޅަށް (Claude Desktop، Codex، Claude Code، Cursor، VS Code، Gemini CLI، Zed،
+ކޮންމެ އެޕަކަށް ފިޔަވަޅުން ފިޔަވަޅަށް (Claude Desktop، ChatGPT ޑެސްކްޓޮޕް އެޕް، Codex، Claude Code، Cursor، VS Code، Gemini CLI، Zed،
 LM Studio، Cline): [INSTALL.md](INSTALL.md).
 
 **ޑިވެލޮޕަރުން:** [uv](https://docs.astral.sh/uv/getting-started/installation/) ބޭނުންވާނެއެވެ.

@@ -107,7 +107,7 @@ Lexifina پێی وایە دەقە فەرمییەکانی یاسا بە مافی 
 ## Fontes چ جیاوازییەکی هەیە لەگەڵ ئامرازە میوانداریکراوەکانی (hosted) توێژینەوەی یاسایی؟
 
 - **لەسەر کۆمپیوتەرەکەتان کار دەکات.** هیچ ڕاژەکارێکی Fontes و هیچ هەژمارێک نییە. ئەمە هەروەها واتە
-  تەنها لەو بەرنامانەدا کار دەکات کە دەتوانن ڕاژەکارێکی MCPی ناوخۆیی دەست پێ بکەن (Claude Desktop، Codex، Cursor، VS Code
+  تەنها لەو بەرنامانەدا کار دەکات کە دەتوانن ڕاژەکارێکی MCPی ناوخۆیی دەست پێ بکەن (Claude Desktop، ئەپی دێسکتۆپی ChatGPT، Codex، Cursor، VS Code
   و هاوشێوەکانیان)، نەک لە بەرنامە تەنها-وێبییەکاندا کە تەنها connectorsی میوانداریکراو وەردەگرن.
 - **هیچ بنکەدراوەیەکی نییە.** هەر گەڕانێک بە زیندوویی دەچێت بۆ ماڵپەڕ یان APIی خودی بڵاوکەرەوە، بۆیە
   ئەنجامەکان هێندەی سەرچاوەکە نوێن، و کوالیتیی گەڕان هی خودی سەرچاوەکەیە. هیچ گەڕانێکی
@@ -123,7 +123,7 @@ Lexifina پێی وایە دەقە فەرمییەکانی یاسا بە مافی 
 هەر بەرنامەیەکی MCP کە بتوانێت ڕاژەکارێکی ناوخۆیی (stdio) کار پێ بکات، بۆ نموونە Claude Desktop، Claude Code،
 Codex، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio و Cline. Fontes
 لەسەر macOS، Windows و Linux کار دەکات، لە هەر شوێنێک uv کار بکات (Python 3.13+). لەسەر Mac یان Windows PC، دامەزرێنەرێکی یەک-کلیک
-Claude Desktop، Codex، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio و
+Claude Desktop، Codex (و ئەپی دێسکتۆپی ChatGPT)، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio و
 Cline بە یەکجار ڕێکدەخات. هەنگاوەکانی هەر بەرنامەیەک: [INSTALL.md](INSTALL.md).
 
 ## دەتوانم بەشداری لە کۆددا بکەم؟

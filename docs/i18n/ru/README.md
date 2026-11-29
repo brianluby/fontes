@@ -105,7 +105,7 @@ Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio и дру
 3. **Спросите:** *«В каких юрисдикциях может искать Fontes?»* Приложение должно перечислить
    страны.
 
-**На Mac или ПК с Windows** установщик в один клик настраивает Fontes в Claude Desktop, Codex, Claude Code,
+**На Mac или ПК с Windows** установщик в один клик настраивает Fontes в Claude Desktop, Codex (и десктопное приложение ChatGPT), Claude Code,
 Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio и Cline — в каждом из них, который есть на
 вашем компьютере, — а затем предлагает добавить ваши ключи. Скачайте установщик для своего компьютера из [последнего релиза](https://github.com/ykarapazar/fontes/releases/latest) и
 перед запуском закройте эти приложения. Подробности:
@@ -387,7 +387,7 @@ OFF = условия источника требуют разрешения оп
 
 ## Установка
 
-Пошагово для каждого приложения (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini
+Пошагово для каждого приложения (Claude Desktop, десктопное приложение ChatGPT, Codex, Claude Code, Cursor, VS Code, Gemini
 CLI, Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Разработчикам:** вам нужен [uv](https://docs.astral.sh/uv/getting-started/installation/).

@@ -130,7 +130,7 @@ ograničenja broja upita), pišite na fontesmcp@proton.me. Izvor će biti isprav
 
 - **Radi na vašem računalu.** Nema poslužitelja projekta Fontes ni korisničkog računa. To
   također znači da radi samo u aplikacijama koje mogu pokrenuti lokalni MCP poslužitelj (Claude
-  Desktop, Codex, Cursor, VS Code i slične), a ne u isključivo web-aplikacijama koje prihvaćaju
+  Desktop, ChatGPT desktop aplikacija, Codex, Cursor, VS Code i slične), a ne u isključivo web-aplikacijama koje prihvaćaju
   samo hostirane konektore.
 - **Nema bazu podataka.** Svako pretraživanje ide uživo na vlastitu stranicu ili API izdavača,
   pa su rezultati ažurni koliko i izvor, a kvaliteta pretraživanja jest kvaliteta samog izvora.
@@ -148,7 +148,7 @@ ograničenja broja upita), pišite na fontesmcp@proton.me. Izvor će biti isprav
 Sa svakom MCP aplikacijom koja može pokrenuti lokalni (stdio) poslužitelj, na primjer Claude
 Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio i Cline. Fontes radi na macOS-u, Windowsima i Linuxu, svugdje gdje radi uv
-(Python 3.13+). Na Macu ili Windows računalu instalacijski program jednim klikom odjednom postavlja Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio i Cline.
+(Python 3.13+). Na Macu ili Windows računalu instalacijski program jednim klikom odjednom postavlja Claude Desktop, Codex (i ChatGPT desktop aplikacija), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio i Cline.
 Koraci za svaku aplikaciju: [INSTALL.md](INSTALL.md).
 
 ## Mogu li pridonijeti kodom?

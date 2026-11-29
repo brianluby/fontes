@@ -4,7 +4,7 @@
 
 Fontes ستاسو AI اپ ته اجازه ورکوي چې د محکمو فیصلې او قوانین او مقررې په ژوندۍ بڼه د محکمو او حکومتونو
 په وېبپاڼو کې، په 125 قضايي حوزو کې ولټوي. هره پایله له اصلي متن سره لینک لري. دا یو معیاري MCP
-سرور دی، نو په هر هغه اپ کې کار کوي چې محلي MCP سرور چلولای شي: Claude Desktop، Codex، Claude
+سرور دی، نو په هر هغه اپ کې کار کوي چې محلي MCP سرور چلولای شي: Claude Desktop، ChatGPT (ډیسکټاپ اپ)، Codex، Claude
 Code، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio، Cline او نور.
 
 خپل اپ وټاکئ، د هغه ګامونه تعقیب کړئ، بیا [وګورئ چې کار کوي](#وګورئ-چې-کار-کوي).
@@ -24,7 +24,7 @@ Code، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Stud
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI او د Codex IDE غځونه (extension) دا تنظیم شریکوي (`~/.codex/config.toml`).
+Codex CLI، د Codex IDE غځونه (extension) او د ChatGPT ډیسکټاپ اپ دا تنظیم شریکوي (`~/.codex/config.toml`). د ChatGPT اپ کې Fontes د **Settings**، **Plugins**، **MCPs** لاندې ښکاري.
 تاسو [uv](#uv-ته-اړتیا-لرئ) ته اړتیا لرئ.
 
 ## Claude Code
@@ -129,7 +129,7 @@ Codex، Claude Code او نور اپونه Fontes د `uvx` په واسطه پی�
 
 ## یو کلیک نصبوونکی (Mac او Windows)
 
-نصبوونکی Fontes ستاسو په ټولو اپونو کې په یو ځل جوړوي: Claude Desktop، Codex، Claude Code، Cursor،
+نصبوونکی Fontes ستاسو په ټولو اپونو کې په یو ځل جوړوي: Claude Desktop، Codex (او د ChatGPT ډیسکټاپ اپ)، Claude Code، Cursor،
 VS Code (GitHub Copilot)، Windsurf، Gemini CLI، Zed، LM Studio او Cline.
 
 **مخکې له دې چې پیل وکړئ:** هر یو له دې اپونو په بشپړه توګه وتړئ. دا د Claude Code لپاره تر ټولو مهم دی:

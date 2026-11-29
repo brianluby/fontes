@@ -5,7 +5,7 @@
 O Fontes permite que a sua aplicação de IA consulte decisões judiciais e legislação em direto nos
 sítios Web de tribunais e governos de 125 jurisdições. Cada resultado inclui a ligação para o
 original. É um servidor MCP normal, pelo que funciona em qualquer aplicação capaz de executar um
-servidor MCP local: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI,
+servidor MCP local: Claude Desktop, ChatGPT (aplicação para computador), Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio, Cline e outras.
 
 Escolha a sua aplicação, siga os respetivos passos e depois
@@ -26,7 +26,7 @@ Num terminal:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-A CLI do Codex e a extensão do Codex para IDE partilham esta configuração (`~/.codex/config.toml`).
+A CLI do Codex, a extensão do Codex para IDE e a aplicação ChatGPT para computador partilham esta configuração (`~/.codex/config.toml`). Na aplicação ChatGPT, o Fontes aparece em **Settings**, **Plugins**, **MCPs**.
 Precisa do [uv](#precisa-do-uv).
 
 ## Claude Code
@@ -135,7 +135,7 @@ responder com uma lista de países. Se não o fizer, feche e volte a abrir a apl
 ## Instalador de um clique (Mac e Windows)
 
 O instalador configura o Fontes em todas as suas aplicações de uma só vez: Claude Desktop,
-Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio e Cline.
+Codex (e a aplicação ChatGPT para computador), Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio e Cline.
 
 **Antes de começar:** feche completamente cada uma destas aplicações. Isto é mais importante para o
 Claude Code: enquanto está em execução, reescreve `~/.claude.json` e pode anular a alteração do

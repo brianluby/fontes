@@ -104,7 +104,7 @@ Starea surselor (verificată zilnic): [ykarapazar.github.io/fontes/status/](http
 2. **Reporniți aplicația.** Închideți-o complet și deschideți-o din nou.
 3. **Întrebați:** *„În ce jurisdicții poate căuta Fontes?”* Ar trebui să afișeze lista țărilor.
 
-**Pe Mac sau PC Windows**, un program de instalare cu un clic configurează Fontes în Claude Desktop, Codex, Claude Code,
+**Pe Mac sau PC Windows**, un program de instalare cu un clic configurează Fontes în Claude Desktop, Codex (și aplicația desktop ChatGPT), Claude Code,
 Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio și Cline, în fiecare dintre ele care se află pe
 computerul dumneavoastră, apoi se oferă să vă adauge cheile. Descărcați programul de instalare pentru computerul dumneavoastră din
 [cea mai recentă versiune](https://github.com/ykarapazar/fontes/releases/latest) și închideți aceste aplicații înainte de a-l rula. Detalii: [INSTALL.md](INSTALL.md#program-de-instalare-cu-un-clic-mac-și-windows).
@@ -353,7 +353,7 @@ Filtre pe jurisdicție (numele de filtre necunoscute sunt respinse, cu lista cel
 
 ## Instalare
 
-Pas cu pas pentru fiecare aplicație (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Pas cu pas pentru fiecare aplicație (Claude Desktop, aplicația desktop ChatGPT, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Dezvoltatori:** aveți nevoie de [uv](https://docs.astral.sh/uv/getting-started/installation/).

@@ -5,7 +5,7 @@
 Fontes AI ilovangizga 125 ta yurisdiksiyada sud qarorlari va qonunchilikni sud va davlat
 veb-saytlarida jonli qidirish imkonini beradi. Har bir natija asl nusxaga havola beradi. Bu
 standart MCP server, shuning uchun u lokal MCP serverni ishga tushira oladigan har qanday ilovada
-ishlaydi: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI,
+ishlaydi: Claude Desktop, ChatGPT (desktop ilovasi), Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio, Cline va boshqalar.
 
 Ilovangizni tanlang, uning qadamlarini bajaring, soʻng
@@ -26,7 +26,7 @@ Terminalda:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI va Codex IDE kengaytmasi bu sozlamani birgalikda ishlatadi (`~/.codex/config.toml`).
+Codex CLI, Codex IDE kengaytmasi va ChatGPT desktop ilovasi bu sozlamani birgalikda ishlatadi (`~/.codex/config.toml`). ChatGPT ilovasida Fontes **Settings**, **Plugins** va **MCPs** ostida koʻrinadi.
 Sizga [uv](#sizga-uv-kerak) kerak.
 
 ## Claude Code
@@ -138,7 +138,7 @@ oching.
 
 ## Bir bosishda ishlaydigan oʻrnatuvchi (Mac va Windows)
 
-Oʻrnatuvchi Fontes’ni barcha ilovalaringizda birdaniga sozlaydi: Claude Desktop, Codex, Claude
+Oʻrnatuvchi Fontes’ni barcha ilovalaringizda birdaniga sozlaydi: Claude Desktop, Codex (va ChatGPT desktop ilovasi), Claude
 Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio va Cline.
 **Boshlashdan oldin:** bu ilovalarning har birini butunlay yoping. Bu ayniqsa Claude Code uchun
 muhim: u ishlayotganda `~/.claude.json` ni qayta yozadi va oʻrnatuvchi kiritgan oʻzgarishni bekor

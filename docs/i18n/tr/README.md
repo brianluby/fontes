@@ -91,7 +91,7 @@ Kaynak durumu (her gün kontrol edilir): [ykarapazar.github.io/fontes/status/](h
 2. **Uygulamayı yeniden başlatın.** Tamamen kapatıp yeniden açın.
 3. **Sorun:** *"Fontes hangi yargı alanlarında arama yapabilir?"* Ülkeleri listelemesi gerekir.
 
-**Mac'te veya Windows bilgisayarda** tek tıkla kurulum programı Fontes'i Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+**Mac'te veya Windows bilgisayarda** tek tıkla kurulum programı Fontes'i Claude Desktop, Codex (ve ChatGPT masaüstü uygulaması), Claude Code, Cursor, VS Code,
 Windsurf, Gemini CLI, Zed, LM Studio ve Cline'da, bilgisayarınızda bulunan her birinde kurar, ardından
 anahtarlarınızı eklemeyi önerir. Bilgisayarınız için kurulum programını [son sürümden](https://github.com/ykarapazar/fontes/releases/latest) indirin
 ve çalıştırmadan önce bu uygulamaları kapatın. Ayrıntılar:
@@ -342,7 +342,7 @@ Yargı alanına göre filtreler (bilinmeyen filtre adları, geçerli olanların 
 
 ## Kurulum
 
-Her uygulama için adım adım (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
+Her uygulama için adım adım (Claude Desktop, ChatGPT masaüstü uygulaması, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
 LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Geliştiriciler:** [uv](https://docs.astral.sh/uv/getting-started/installation/) gerekir.

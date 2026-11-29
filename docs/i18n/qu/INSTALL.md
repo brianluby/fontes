@@ -5,7 +5,7 @@
 Fontesqa IA aplicacionniykita taripana wasikunap taripayninkunata, kamachiykunatapas taripana
 wasikunap, gobiernop web sitionkunapi kawsaqta maskachin, 125 jurisdicciónkunapi. Sapa
 kutichiymi originalman t'inkin. Huk estándar MCP servidormi, chayrayku local MCP servidorta
-purichiyta atiq mayqin aplicacionpipas llamk'an: Claude Desktop, Codex, Claude Code, Cursor,
+purichiyta atiq mayqin aplicacionpipas llamk'an: Claude Desktop, ChatGPT (desktop app), Codex, Claude Code, Cursor,
 VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline, hukkunapipas.
 
 Aplicacionniykita akllay, ruraykunanta qatiy, chaymanta [llamk'asqanta qhaway](#llamkasqanta-qhaway).
@@ -25,7 +25,7 @@ Huk terminalpi:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI, Codex IDE extensión nisqapas kay configuraciónta rakinakunku (`~/.codex/config.toml`).
+Codex CLI, Codex IDE extensión, ChatGPT desktop app nisqapas kay configuraciónta rakinakunku (`~/.codex/config.toml`). ChatGPT app-pi Fontes **Settings**, **Plugins**, **MCPs** nisqa ukhupi rikhurin.
 [uv](#uv-nisqatam-necesitanki) nisqatam necesitanki.
 
 ## Claude Code
@@ -136,7 +136,7 @@ hinaspa wakmanta kichay.
 
 ## Huk clickllawan instalador (Mac utaq Windows)
 
-Instaladorqa Fontesta llapan aplicacionniykikunapi huk kutillapi churan: Claude Desktop, Codex,
+Instaladorqa Fontesta llapan aplicacionniykikunapi huk kutillapi churan: Claude Desktop, Codex (hinallataq ChatGPT desktop app),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio, Cline.
 
 **Manaraq qallarichkaspa:** kay aplicacionkunap sapakamanta tukuy-tukuyta wichqay. Kayqa

@@ -107,7 +107,7 @@ limit များ) fontesmcp@proton.me သို့ အီးမေးလ်ပ
 ## Fontes သည် host လုပ်ထားသော ဥပဒေသုတေသန ကိရိယာများနှင့် မည်သို့ကွာခြားသနည်း
 
 - **၎င်းသည် သင့်ကွန်ပျူတာပေါ်တွင် run သည်။** Fontes server မရှိပါ၊ အကောင့် မရှိပါ။ ထို့ကြောင့်လည်း ၎င်းသည်
-  local MCP server ကို စတင်နိုင်သော အက်ပ်များတွင်သာ (Claude Desktop, Codex, Cursor, VS Code
+  local MCP server ကို စတင်နိုင်သော အက်ပ်များတွင်သာ (Claude Desktop, ChatGPT desktop အက်ပ်, Codex, Cursor, VS Code
   နှင့် ဆင်တူသည်များ) အလုပ်လုပ်ပြီး host လုပ်ထားသော connector များကိုသာ လက်ခံသော web-only အက်ပ်များတွင် အလုပ်မလုပ်ပါ။
 - **၎င်းတွင် ဒေတာဘေ့စ် မရှိပါ။** ရှာဖွေမှုတိုင်းသည် ထုတ်ဝေသူ၏ ကိုယ်ပိုင်ဝက်ဘ်ဆိုက် သို့မဟုတ် API သို့ တိုက်ရိုက်သွားသောကြောင့်
   ရလဒ်များသည် ရင်းမြစ်ကဲ့သို့ ခေတ်မီပြီး ရှာဖွေမှုအရည်အသွေးသည် ရင်းမြစ်၏ကိုယ်ပိုင် ဖြစ်သည်။ ရွေးချယ်စုစည်းထားသော
@@ -124,7 +124,7 @@ limit များ) fontesmcp@proton.me သို့ အီးမေးလ်ပ
 local (stdio) server ကို run နိုင်သော မည်သည့် MCP အက်ပ်မဆို၊ ဥပမာ Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio နှင့် Cline။ Fontes
 သည် macOS, Windows နှင့် Linux တွင်၊ uv run နိုင်သည့် မည်သည့်နေရာတွင်မဆို (Python 3.13+) run သည်။ Mac သို့မဟုတ် Windows PC တွင် တစ်ချက်နှိပ် တပ်ဆင်ရေးပရိုဂရမ်က
-Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio နှင့်
+Claude Desktop, Codex (နှင့် ChatGPT desktop အက်ပ်), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio နှင့်
 Cline ကို တစ်ကြိမ်တည်းဖြင့် စနစ်ထည့်သွင်းပေးသည်။ အက်ပ်တစ်ခုချင်းစီအတွက် အဆင့်များ: [INSTALL.md](INSTALL.md)။
 
 ## ကုဒ် ပံ့ပိုးနိုင်ပါသလား

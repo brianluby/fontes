@@ -103,7 +103,7 @@ Status vun de Quellen (all Dag kontrolléiert): [ykarapazar.github.io/fontes/sta
 2. **Start d'App nei.** Maacht se komplett zou a maacht se nees op.
 3. **Frot:** *„Wéi eng Rechtsuerdnunge kann Fontes duerchsichen?“* D'App sollt d'Länner opzielen.
 
-**Op engem Mac oder Windows-Rechner** riicht en Installatiounsprogramm mat engem Klick Fontes an Claude Desktop, Codex,
+**Op engem Mac oder Windows-Rechner** riicht en Installatiounsprogramm mat engem Klick Fontes an Claude Desktop, Codex (an d'ChatGPT-Desktop-App),
 Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio a Cline an, an all eenzel vun
 dësen Apps op Ärem Computer, a proposéiert Iech dann, Är Schlësselen derbäizesetzen. Luet den
 Installatiounsprogramm fir Äre Computer vun der [neister Versioun](https://github.com/ykarapazar/fontes/releases/latest)
@@ -383,7 +383,7 @@ Filtere pro Rechtsuerdnung (onbekannt Filternimm ginn ofgeleent, mat der Lëscht
 
 ## Installatioun
 
-Schrëtt fir Schrëtt fir all App (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Schrëtt fir Schrëtt fir all App (Claude Desktop, d'ChatGPT-Desktop-App, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Entwéckler:** Dir braucht [uv](https://docs.astral.sh/uv/getting-started/installation/).

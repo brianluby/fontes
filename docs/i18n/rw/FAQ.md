@@ -110,7 +110,7 @@ umubare ntarengwa w'ibisabwa), andikira fontesmcp@proton.me. Inkomoko izakosorwa
 ## Fontes itandukaniye he n'ibikoresho by'ubushakashatsi mu mategeko biri kuri seriveri z'abandi?
 
 - **Ikorera kuri mudasobwa yawe.** Nta seriveri ya Fontes kandi nta konti. Ibyo binasobanura ko ikora
-  gusa muri porogaramu zishobora gutangiza seriveri MCP iri kuri mudasobwa (Claude Desktop, Codex, Cursor,
+  gusa muri porogaramu zishobora gutangiza seriveri MCP iri kuri mudasobwa (Claude Desktop, porogaramu ya ChatGPT ya desktop, Codex, Cursor,
   VS Code n'izisa na zo), si muri porogaramu ziri kuri internet gusa zemera connectors ziri kuri seriveri
   gusa.
 - **Nta bubiko bw'amakuru igira.** Buri shakisha rijya ako kanya ku rubuga cyangwa API by'utangaza ubwe,
@@ -127,7 +127,7 @@ umubare ntarengwa w'ibisabwa), andikira fontesmcp@proton.me. Inkomoko izakosorwa
 
 Porogaramu iyo ari yo yose ya MCP ishobora gukoresha seriveri iri kuri mudasobwa (stdio), urugero Claude
 Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio na
-Cline. Fontes ikora kuri macOS, Windows na Linux, aho uv ikora hose (Python 3.13+). Kuri Mac cyangwa PC ya Windows, porogaramu yo gushyiraho ukanze rimwe ishyiraho Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio na Cline icyarimwe. Intambwe kuri buri porogaramu:
+Cline. Fontes ikora kuri macOS, Windows na Linux, aho uv ikora hose (Python 3.13+). Kuri Mac cyangwa PC ya Windows, porogaramu yo gushyiraho ukanze rimwe ishyiraho Claude Desktop, Codex (na porogaramu ya ChatGPT ya desktop), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio na Cline icyarimwe. Intambwe kuri buri porogaramu:
 [INSTALL.md](INSTALL.md).
 
 ## Nshobora gutanga umusanzu wa kode?

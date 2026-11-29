@@ -100,7 +100,7 @@ fontesmcp@proton.me-এ ইমেইল করুন। উৎসটি সং�
 ## হোস্ট করা আইনি গবেষণা টুল থেকে Fontes কীভাবে আলাদা?
 
 - **এটি আপনার কম্পিউটারে চলে।** কোনো Fontes সার্ভার নেই এবং কোনো অ্যাকাউন্ট নেই। এর অর্থ এটাও যে এটি কেবল সেইসব
-  অ্যাপে কাজ করে যেগুলো স্থানীয় MCP সার্ভার চালু করতে পারে (Claude Desktop, Codex, Cursor, VS Code ও এ ধরনের),
+  অ্যাপে কাজ করে যেগুলো স্থানীয় MCP সার্ভার চালু করতে পারে (Claude Desktop, ChatGPT ডেস্কটপ অ্যাপ, Codex, Cursor, VS Code ও এ ধরনের),
   এমন কেবল-ওয়েব অ্যাপে নয় যেগুলো শুধু হোস্ট করা কানেক্টর গ্রহণ করে।
 - **এর কোনো ডেটাবেস নেই।** প্রতিটি অনুসন্ধান সরাসরি প্রকাশকের নিজস্ব ওয়েবসাইট বা API-তে যায়, তাই ফলাফল উৎসের
   মতোই হালনাগাদ, এবং অনুসন্ধানের মান উৎসের নিজস্ব। বাছাই করা কোনো সূচির ওপর কোনো সিমান্টিক অনুসন্ধান নেই।
@@ -114,7 +114,7 @@ fontesmcp@proton.me-এ ইমেইল করুন। উৎসটি সং�
 
 যেকোনো MCP অ্যাপ যা স্থানীয় (stdio) সার্ভার চালাতে পারে, উদাহরণস্বরূপ Claude Desktop, Claude Code, Codex,
 Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ও Cline। Fontes চলে macOS, Windows ও
-Linux-এ, যেখানেই uv চলে (Python 3.13+)। Mac বা Windows PC-তে, এক-ক্লিকের একটি ইনস্টলার একবারে Claude Desktop, Codex,
+Linux-এ, যেখানেই uv চলে (Python 3.13+)। Mac বা Windows PC-তে, এক-ক্লিকের একটি ইনস্টলার একবারে Claude Desktop, Codex (এবং ChatGPT ডেস্কটপ অ্যাপ),
 Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ও Cline সেট আপ করে। প্রতিটি অ্যাপের ধাপ: [INSTALL.md](INSTALL.md)।
 
 ## আমি কি কোড দিয়ে অবদান রাখতে পারি?

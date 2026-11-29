@@ -132,7 +132,7 @@ Schreift keng Donnéeë vu Clienten a keng vertraulech Fakten an e Bericht.
 ## Wat ënnerscheet Fontes vu gehoste Tools fir juristesch Recherche?
 
 - **Et leeft op Ärem Computer.** Et gëtt kee Fontes-Server a kee Kont. Dat heescht och, datt et
-  just an Apps funktionéiert, déi e lokale MCP-Server starte kënnen (Claude Desktop, Codex, Cursor,
+  just an Apps funktionéiert, déi e lokale MCP-Server starte kënnen (Claude Desktop, d'ChatGPT-Desktop-App, Codex, Cursor,
   VS Code an ähnlech), net an Apps, déi just am Web lafen an just gehost Connectoren akzeptéieren.
 - **Et huet keng Datebank.** All Sich geet live op déi eege Websäit oder API vum Editeur, also sinn
   d'Resultater esou aktuell wéi d'Quell, an d'Qualitéit vun der Sich ass déi vun der Quell selwer.
@@ -149,7 +149,7 @@ Schreift keng Donnéeë vu Clienten a keng vertraulech Fakten an e Bericht.
 Mat all MCP-App, déi e lokale (stdio-)Server lafe loosse kann, zum Beispill Claude Desktop, Claude
 Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio a Cline. Fontes
 leeft op macOS, Windows a Linux, iwwerall do, wou uv leeft (Python 3.13+). Op engem Mac oder PC mat Windows riicht en
-Installatiounsprogramm mat engem Klick Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf,
+Installatiounsprogramm mat engem Klick Claude Desktop, Codex (an d'ChatGPT-Desktop-App), Claude Code, Cursor, VS Code, Windsurf,
 Gemini CLI, Zed, LM Studio a Cline an engem Gang an. Schrëtt fir all App: [INSTALL.md](INSTALL.md).
 
 ## Kann ech Code bäidroen?

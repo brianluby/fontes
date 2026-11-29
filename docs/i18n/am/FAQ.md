@@ -98,7 +98,7 @@ fontesmcp@proton.me ኢሜይል ይላኩ። ምንጩ ይስተካከላል �
 ## Fontes ከሚስተናገዱ (hosted) የሕግ ጥናት መሣሪያዎች በምን ይለያል?
 
 - **በኮምፒውተርዎ ላይ ይሠራል።** የ Fontes አገልጋይም ሆነ መለያ የለም። ይህ ማለት ደግሞ የሚሠራው አካባቢያዊ የ MCP አገልጋይ
-  ማስጀመር በሚችሉ መተግበሪያዎች (Claude Desktop፣ Codex፣ Cursor፣ VS Code እና መሰል) ውስጥ ብቻ ነው፤ የሚስተናገዱ
+  ማስጀመር በሚችሉ መተግበሪያዎች (Claude Desktop፣ የ ChatGPT ዴስክቶፕ መተግበሪያ፣ Codex፣ Cursor፣ VS Code እና መሰል) ውስጥ ብቻ ነው፤ የሚስተናገዱ
   ማገናኛዎችን (hosted connectors) ብቻ በሚቀበሉ በድር-ብቻ መተግበሪያዎች ውስጥ አይሠራም።
 - **የመረጃ ቋት የለውም።** እያንዳንዱ ፍለጋ በቀጥታ ወደ አሳታሚው የራሱ ድረ ገጽ ወይም API ይሄዳል፤ ስለዚህ ውጤቶቹ እንደ ምንጩ
   ወቅታዊ ናቸው፣ የፍለጋው ጥራትም የምንጩ የራሱ ነው። በተመረጠ ማውጫ ላይ የትርጉም ፍለጋ (semantic search) የለም።
@@ -113,7 +113,7 @@ fontesmcp@proton.me ኢሜይል ይላኩ። ምንጩ ይስተካከላል �
 አካባቢያዊ (stdio) አገልጋይ ማስኬድ ከሚችል ከማንኛውም የ MCP መተግበሪያ ጋር፣ ለምሳሌ Claude Desktop፣ Claude Code፣ Codex፣
 Cursor፣ VS Code (GitHub Copilot)፣ Gemini CLI፣ Windsurf፣ Zed፣ LM Studio እና Cline። Fontes በ macOS፣ Windows እና Linux
 ላይ፣ uv በሚሠራበት በማንኛውም ቦታ ይሠራል (Python 3.13+)። በ Mac ወይም Windows PC ላይ፣
-በአንድ ጠቅታ የሚጭን መጫኛ Claude Desktop፣ Codex፣ Claude Code፣ Cursor፣ VS Code፣ Windsurf፣ Gemini CLI፣ Zed፣
+በአንድ ጠቅታ የሚጭን መጫኛ Claude Desktop፣ Codex (እና የ ChatGPT ዴስክቶፕ መተግበሪያ)፣ Claude Code፣ Cursor፣ VS Code፣ Windsurf፣ Gemini CLI፣ Zed፣
 LM Studio እና Cline ን በአንድ ጊዜ ያዘጋጃል። ለእያንዳንዱ መተግበሪያ ደረጃዎቹ: [INSTALL.md](INSTALL.md)።
 
 ## ኮድ ማበርከት እችላለሁ?

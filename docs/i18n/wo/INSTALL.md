@@ -5,7 +5,7 @@
 Fontes dafay may sa aplikasioŋ AI wut ci saa si àtte yi àttekaay yi def ak yoon yi ci sit internet yu
 àttekaay yi ak yu Nguur gi, ci 125 juridiction. Bépp njeexital am na lëkkalekaay bu jëm ci mbind
 mu njëkk mi. Serwëer MCP bu ñépp mën a jëfandikoo la, kon dafay dox ci bépp aplikasioŋ bu mën a doxal
-ab serwëer MCP ci ordinatëer bi: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot),
+ab serwëer MCP ci ordinatëer bi: Claude Desktop, ChatGPT (aplikasioŋ bu desktop bi), Codex, Claude Code, Cursor, VS Code (GitHub Copilot),
 Gemini CLI, Windsurf, Zed, LM Studio, Cline ak yeneen.
 
 Tànnal sa aplikasioŋ, toppal tànk yi, te ginnaaw loolu [saytul ndax mu ngi dox](#saytu-ndax-mu-ngi-dox).
@@ -25,7 +25,7 @@ Ci ab terminal:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI ak extension Codex bu IDE dañuy bokk réglage bii (`~/.codex/config.toml`).
+Codex CLI, extension Codex bu IDE ak aplikasioŋ ChatGPT bu desktop bi dañuy bokk réglage bii (`~/.codex/config.toml`). Ci aplikasioŋ ChatGPT bi, Fontes feeñ na ci **Settings**, **Plugins** ak **MCPs**.
 Soxla nga [uv](#soxla-nga-uv).
 
 ## Claude Code
@@ -132,7 +132,7 @@ tontu ak limu réew yi. Su deful loolu, tëjal aplikasioŋ bi ba mu jeex te ubbi
 
 ## Programu samp ci benn klig (Mac ak Windows)
 
-Programu samp bi dafay samp Fontes ci say aplikasioŋ yépp ci benn yoon: Claude Desktop, Codex,
+Programu samp bi dafay samp Fontes ci say aplikasioŋ yépp ci benn yoon: Claude Desktop, Codex (ak aplikasioŋ ChatGPT bu desktop bi),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio ak Cline.
 **Balaa ngay tàmbali:** tëjal aplikasioŋ yooyu yépp ba ñu jeex. Lii moo gën a am solo ci Claude Code: su
 dee dox, dafay bindaat `~/.claude.json` te mën na far coppite bu programu samp bi def. Su doo mën a tëj

@@ -4,7 +4,7 @@
 
 Fontes អនុញ្ញាតឱ្យកម្មវិធី AI របស់អ្នកស្វែងរកសេចក្ដីសម្រេចរបស់តុលាការ និងលិខិតបទដ្ឋានគតិយុត្តដោយផ្ទាល់នៅលើគេហទំព័ររបស់តុលាការ និង
 រដ្ឋាភិបាល នៅក្នុងយុត្តាធិការ 125។ លទ្ធផលនីមួយៗមានតំណភ្ជាប់ទៅកាន់ឯកសារដើម។ វាគឺជាម៉ាស៊ីនមេ MCP
-ស្តង់ដារ ដូច្នេះវាដំណើរការក្នុងកម្មវិធីណាក៏ដោយដែលអាចដំណើរការម៉ាស៊ីនមេ MCP មូលដ្ឋានបាន៖ Claude Desktop, Codex, Claude
+ស្តង់ដារ ដូច្នេះវាដំណើរការក្នុងកម្មវិធីណាក៏ដោយដែលអាចដំណើរការម៉ាស៊ីនមេ MCP មូលដ្ឋានបាន៖ Claude Desktop, ChatGPT (កម្មវិធី desktop), Codex, Claude
 Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline និងកម្មវិធីផ្សេងទៀត។
 
 ជ្រើសរើសកម្មវិធីរបស់អ្នក អនុវត្តតាមជំហានរបស់វា បន្ទាប់មក [ពិនិត្យថាវាដំណើរការ](#ពិនិត្យថាវាដំណើរការ)។
@@ -24,7 +24,7 @@ Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cl
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI និងផ្នែកបន្ថែម Codex IDE ប្រើការកំណត់នេះរួមគ្នា (`~/.codex/config.toml`)។
+Codex CLI, ផ្នែកបន្ថែម Codex IDE និងកម្មវិធី desktop ChatGPT ប្រើការកំណត់នេះរួមគ្នា (`~/.codex/config.toml`)។ នៅក្នុងកម្មវិធី ChatGPT Fontes នឹងបង្ហាញនៅក្រោម **Settings**, **Plugins**, **MCPs**។
 អ្នកត្រូវការ [uv](#អ្នកត្រូវការ-uv)។
 
 ## Claude Code
@@ -130,7 +130,7 @@ Codex, Claude Code និងកម្មវិធីផ្សេងទៀតច�
 
 ## កម្មវិធីដំឡើងចុចតែម្ដង (Mac និង Windows)
 
-កម្មវិធីដំឡើងរៀបចំ Fontes នៅក្នុងកម្មវិធីទាំងអស់របស់អ្នកក្នុងពេលតែមួយ៖ Claude Desktop, Codex,
+កម្មវិធីដំឡើងរៀបចំ Fontes នៅក្នុងកម្មវិធីទាំងអស់របស់អ្នកក្នុងពេលតែមួយ៖ Claude Desktop, Codex (និងកម្មវិធី desktop ChatGPT),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio និង Cline។
 
 **មុនពេលអ្នកចាប់ផ្ដើម៖** សូមបិទកម្មវិធីនីមួយៗទាំងនេះទាំងស្រុង។ ចំណុចនេះសំខាន់បំផុតសម្រាប់ Claude Code៖

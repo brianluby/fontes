@@ -109,7 +109,7 @@ ang iyong mga rate limit), mag-email sa fontesmcp@proton.me. Aayusin o io-off an
 ## Paano naiiba ang Fontes sa mga naka-host na tool sa legal na pananaliksik?
 
 - **Tumatakbo ito sa iyong computer.** Walang Fontes server at walang account. Nangangahulugan din ito na
-  gumagana lamang ito sa mga app na kayang magsimula ng lokal na MCP server (Claude Desktop, Codex, Cursor,
+  gumagana lamang ito sa mga app na kayang magsimula ng lokal na MCP server (Claude Desktop, ang ChatGPT desktop app, Codex, Cursor,
   VS Code at mga katulad nito), hindi sa mga web-only na app na tumatanggap lamang ng mga naka-host na
   connector.
 - **Wala itong database.** Direktang napupunta nang live ang bawat paghahanap sa sariling website o API ng
@@ -128,7 +128,7 @@ ang iyong mga rate limit), mag-email sa fontesmcp@proton.me. Aayusin o io-off an
 Anumang MCP app na kayang magpatakbo ng lokal (stdio) na server, halimbawa Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio at Cline. Tumatakbo ang Fontes
 sa macOS, Windows at Linux, saanman tumatakbo ang uv (Python 3.13+). Sa Mac o Windows PC, sine-set up ng one-click installer
-ang Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio at Cline
+ang Claude Desktop, Codex (at ang ChatGPT desktop app), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio at Cline
 nang sabay-sabay. Mga hakbang para sa bawat app: [INSTALL.md](INSTALL.md).
 
 ## Maaari ba akong mag-ambag ng code?

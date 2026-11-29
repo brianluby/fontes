@@ -4,7 +4,7 @@
 
 Fontes ⵉⵜⵜⴰⴵⵊⴰ ⴰⵙⵏⵙ ⵏⵏⴽ ⵏ AI ⴰⴷ ⵉⵔⵣⵓ ⵜⵉⴳⵜⵜⴰⵡⵉⵏ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⴷ ⵉⵣⵔⴼⴰⵏ ⵙ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵜⵓⵔⴷⵉⵜ ⴳ ⵉⵙⵉⵜⵏ ⵏ
 ⵜⵎⵃⴽⵎⵉⵏ ⴷ ⵜⵏⴱⴰⴹⵉⵏ ⴳ ⵓⴳⴳⴰⵔ ⵏ 125 ⵜⵙⴳⴰ ⵜⴰⵣⵔⴼⴰⵏⵜ. ⴽⵓ ⵜⴰⵢⴰⴼⵓⵜ ⵜⵇⵇⵏ ⵖⵔ ⵓⴹⵕⵉⵚ ⴰⵏⵚⵍⵉ. ⴷ ⴰⵎⵥⵍⴰ MCP
-ⴰⵏⴰⵡⵍⴰⵏ, ⵙ ⵓⵢⴰ ⵉⵙⵡⵓⵔⵉ ⴳ ⴽⵓ ⴰⵙⵏⵙ ⵉⵣⵎⵔⵏ ⴰⴷ ⵉⵙⵙⵡⵓⵔⵉ ⴰⵎⵥⵍⴰ MCP ⴰⴷⵖⵔⴰⵏ: Claude Desktop, Codex, Claude
+ⴰⵏⴰⵡⵍⴰⵏ, ⵙ ⵓⵢⴰ ⵉⵙⵡⵓⵔⵉ ⴳ ⴽⵓ ⴰⵙⵏⵙ ⵉⵣⵎⵔⵏ ⴰⴷ ⵉⵙⵙⵡⵓⵔⵉ ⴰⵎⵥⵍⴰ MCP ⴰⴷⵖⵔⴰⵏ: Claude Desktop, ChatGPT (ⴰⵙⵏⵙ ⵏ ⵓⴽⵎⵓⵜⵔ), Codex, Claude
 Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline ⴷ ⵡⵉⵢⵢⴰⴹ.
 
 ⵙⵜⵢ ⴰⵙⵏⵙ ⵏⵏⴽ, ⴹⴼⵓ ⵜⵉⴼⵓⵍⴰ ⵏⵏⵙ, ⵙⴳ ⵎⴰⵏ [ⵙⵙⵉⵡⵙ ⵎⴰ ⵉⵙⵡⵓⵔⵉ](#ⴰⵙⵙⵉⵡⵙ-ⵎⴰ-ⵉⵙⵡⵓⵔⵉ).
@@ -24,7 +24,7 @@ Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cl
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI ⴷ ⵓⵙⵖⵣⴼ ⵏ Codex IDE ⵜⵜⵎⵙⴰⵙⴰⵏ ⴳ ⵓⵙⵖⵜⵉ ⴰⴷ (`~/.codex/config.toml`).
+Codex CLI, ⵓⵙⵖⵣⴼ ⵏ Codex IDE ⴷ ⴰⵙⵏⵙ ChatGPT ⵏ ⵓⴽⵎⵓⵜⵔ ⵜⵜⵎⵙⴰⵙⴰⵏ ⴳ ⵓⵙⵖⵜⵉ ⴰⴷ (`~/.codex/config.toml`). ⴳ ⵓⵙⵏⵙ ChatGPT, Fontes ⵉⴷⵔ ⴷ **Settings**, **Plugins** ⴷ **MCPs**.
 ⵜⵔⵉⴷ [uv](#ⵜⵔⵉⴷ-uv).
 
 ## Claude Code
@@ -130,7 +130,7 @@ Codex, Claude Code ⴷ ⵉⵙⵏⵙⵏ ⵢⴰⴹⵏ ⵙⵙⵏⵜⴰⵢⵏ Fontes
 
 ## ⴰⵎⵙⵔⵙ ⵙ ⵢⴰⵏ ⵓⴽⵍⵉⴽ (Mac ⴷ Windows)
 
-ⴰⵎⵙⵔⵙ ⵉⵙⵔⵙ Fontes ⴳ ⴰⴽⴽ ⵉⵙⵏⵙⵏ ⵏⵏⴽ ⵙ ⵢⴰⵜ ⵜⵉⴽⴽⵍⵜ: Claude Desktop, Codex, Claude Code,
+ⴰⵎⵙⵔⵙ ⵉⵙⵔⵙ Fontes ⴳ ⴰⴽⴽ ⵉⵙⵏⵙⵏ ⵏⵏⴽ ⵙ ⵢⴰⵜ ⵜⵉⴽⴽⵍⵜ: Claude Desktop, Codex (d ⴰⵙⵏⵙ ChatGPT ⵏ ⵓⴽⵎⵓⵜⵔ), Claude Code,
 Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio ⴷ Cline.
 **ⵇⴱⵍ ⴰⴷ ⵜⵙⵙⵏⵜⵉⴷ:** ⴼⴼⵖ ⵙ ⵜⵎⴰⵎⵜ ⵙⴳ ⴽⵓ ⵢⴰⵏ ⵙⴳ ⵉⵙⵏⵙⵏ ⴰⴷ. ⴰⵢⴰ ⵢⵓⴳⴰ ⵙⵓⵍ ⵉ Claude Code: ⵎⴽ ⵉⵜⵜⵡⵓⵔⵉ,
 ⵉⵜⵜⴰⵔⵓ ⵙ ⵜⵉⴽⴽⵍⵜ ⵢⴰⴹⵏ `~/.claude.json` ⵉⵣⵎⵔ ⴰⴷ ⵉⴽⴽⵙ ⴰⵙⵏⴼⵍ ⵏ ⵓⵎⵙⵔⵙ. ⵎⴽ ⵓⵔ ⵜⵣⵎⵉⵔⴷ ⴰⴷ ⵜⴼⴼⵖⴷ ⵙⴳ

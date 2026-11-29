@@ -128,7 +128,7 @@ limits), så skriv til fontesmcp@proton.me. Kilden bliver rettet eller slået fr
 ## Hvordan adskiller Fontes sig fra hostede værktøjer til juridisk research?
 
 - **Den kører på din computer.** Der er ingen Fontes-server og ingen konto. Det betyder også, at
-  den kun virker i apps, der kan starte en lokal MCP-server (Claude Desktop, Codex, Cursor,
+  den kun virker i apps, der kan starte en lokal MCP-server (Claude Desktop, ChatGPT-desktopappen, Codex, Cursor,
   VS Code og lignende), ikke i apps, der kun kører på nettet og kun accepterer hostede connectors.
 - **Den har ingen database.** Hver søgning går live til udgiverens eget websted eller API, så
   resultaterne er lige så aktuelle som kilden, og søgekvaliteten er kildens egen. Der er ingen
@@ -144,7 +144,7 @@ limits), så skriv til fontesmcp@proton.me. Kilden bliver rettet eller slået fr
 
 Enhver MCP-app, der kan køre en lokal (stdio-)server, for eksempel Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio og Cline. Fontes
-kører på macOS, Windows og Linux, overalt hvor uv kører (Python 3.13+). På en Mac eller pc med Windows sætter et installationsprogram med ét klik Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio og Cline op på én gang. Trin for hver app: [INSTALL.md](INSTALL.md).
+kører på macOS, Windows og Linux, overalt hvor uv kører (Python 3.13+). På en Mac eller pc med Windows sætter et installationsprogram med ét klik Claude Desktop, Codex (og ChatGPT-desktopappen), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio og Cline op på én gang. Trin for hver app: [INSTALL.md](INSTALL.md).
 
 ## Kan jeg bidrage med kode?
 

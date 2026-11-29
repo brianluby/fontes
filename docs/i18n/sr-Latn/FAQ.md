@@ -108,7 +108,7 @@ ograničenja broja zahteva), pišite na fontesmcp@proton.me. Izvor će biti ispr
 ## Po čemu se Fontes razlikuje od hostovanih alata za pravna istraživanja?
 
 - **Radi na vašem računaru.** Nema Fontes servera ni naloga. To takođe znači da radi samo u
-  aplikacijama koje mogu da pokrenu lokalni MCP server (Claude Desktop, Codex, Cursor, VS Code
+  aplikacijama koje mogu da pokrenu lokalni MCP server (Claude Desktop, ChatGPT desktop aplikacija, Codex, Cursor, VS Code
   i slične), a ne u isključivo veb aplikacijama koje prihvataju samo hostovane konektore.
 - **Nema bazu podataka.** Svaka pretraga ide uživo na sopstveni sajt ili API izdavača, pa su
   rezultati ažurni koliko i izvor, a kvalitet pretrage je kvalitet samog izvora. Nema
@@ -126,7 +126,7 @@ ograničenja broja zahteva), pišite na fontesmcp@proton.me. Izvor će biti ispr
 Sa svakom MCP aplikacijom koja može da pokrene lokalni (stdio) server, na primer Claude Desktop,
 Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio i
 Cline. Fontes radi na macOS-u, Windows-u i Linux-u, svuda gde radi uv (Python 3.13+). Na Mac-u ili na Windows PC-u instalacioni program na jedan klik podešava Claude Desktop,
-Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio i Cline odjednom.
+Codex (i ChatGPT desktop aplikacija), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio i Cline odjednom.
 Koraci za svaku aplikaciju: [INSTALL.md](INSTALL.md).
 
 ## Mogu li da doprinesem kodom?

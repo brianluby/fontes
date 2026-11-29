@@ -104,7 +104,7 @@ Diller: **türkmen dili** · [English](../../../README.md) · [简体中文](../
 2. **Programmany täzeden açyň.** Ony doly ýapyň we täzeden açyň.
 3. **Soraň:** *“Fontes haýsy ýurisdiksiýalarda gözläp bilýär?”* Ol ýurtlaryň sanawyny bermeli.
 
-**Mac-da ýa-da Windows kompýuterinde** bir basyşda gurnaýjy Fontes-i Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+**Mac-da ýa-da Windows kompýuterinde** bir basyşda gurnaýjy Fontes-i Claude Desktop, Codex (we ChatGPT desktop programmasy), Claude Code, Cursor, VS Code,
 Windsurf, Gemini CLI, Zed, LM Studio we Cline programmalarynda, kompýuteriňizdäki olaryň her birinde
 sazlaýar, soňra açarlaryňyzy goşmagy teklip edýär. Kompýuteriňiz üçin gurnaýjyny
 [iň soňky neşirden](https://github.com/ykarapazar/fontes/releases/latest) ýükläň we ony işletmezden
@@ -385,7 +385,7 @@ OFF = çeşmäniň şertleri operatoryň rugsadyny talap edýär, şonuň üçin
 
 ## Gurnamak
 
-Her programma üçin ädimme-ädim (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Her programma üçin ädimme-ädim (Claude Desktop, ChatGPT desktop programmasy, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Işläp düzüjiler:** size [uv](https://docs.astral.sh/uv/getting-started/installation/) gerek.

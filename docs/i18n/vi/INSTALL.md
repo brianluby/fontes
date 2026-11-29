@@ -4,7 +4,7 @@
 
 Fontes cho phép ứng dụng AI của bạn tra cứu bản án và văn bản quy phạm pháp luật trực tiếp trên các trang web của tòa án
 và cơ quan nhà nước ở 125 phạm vi tài phán. Mọi kết quả đều dẫn liên kết tới bản gốc. Đây là một máy chủ MCP chuẩn,
-nên hoạt động trong mọi ứng dụng có thể chạy máy chủ MCP cục bộ: Claude Desktop, Codex, Claude
+nên hoạt động trong mọi ứng dụng có thể chạy máy chủ MCP cục bộ: Claude Desktop, ChatGPT (ứng dụng trên máy tính), Codex, Claude
 Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline và các ứng dụng khác.
 
 Hãy chọn ứng dụng của bạn, làm theo các bước, rồi [kiểm tra xem đã hoạt động chưa](#kiểm-tra-xem-đã-hoạt-động-chưa).
@@ -24,7 +24,7 @@ Trong cửa sổ terminal:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI và tiện ích mở rộng Codex cho IDE dùng chung thiết lập này (`~/.codex/config.toml`).
+Codex CLI, tiện ích mở rộng Codex cho IDE và ứng dụng ChatGPT trên máy tính dùng chung thiết lập này (`~/.codex/config.toml`). Trong ứng dụng ChatGPT, Fontes hiển thị dưới **Settings**, **Plugins** và **MCPs**.
 Bạn cần [uv](#bạn-cần-uv).
 
 ## Claude Code
@@ -130,7 +130,7 @@ một danh sách các quốc gia. Nếu không, hãy thoát và mở lại ứng
 
 ## Trình cài đặt một lần nhấp (Mac và Windows)
 
-Trình cài đặt thiết lập Fontes trong tất cả ứng dụng của bạn cùng lúc: Claude Desktop, Codex, Claude Code,
+Trình cài đặt thiết lập Fontes trong tất cả ứng dụng của bạn cùng lúc: Claude Desktop, Codex (và ứng dụng ChatGPT trên máy tính), Claude Code,
 Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio và Cline.
 **Trước khi bắt đầu:** hãy thoát hẳn từng ứng dụng này. Điều này quan trọng nhất với Claude Code:
 trong khi chạy, Claude Code ghi lại `~/.claude.json` và có thể hoàn tác thay đổi của trình cài đặt. Nếu bạn không thể

@@ -103,7 +103,7 @@ Status sumber (disemak setiap hari): [ykarapazar.github.io/fontes/status/](https
 2. **Mulakan semula aplikasi.** Tutup aplikasi sepenuhnya dan buka semula.
 3. **Tanya:** *"Bidang kuasa manakah yang boleh dicari oleh Fontes?"* Ia sepatutnya menyenaraikan negara-negara.
 
-**Pada Mac atau PC Windows**, pemasang satu klik menyediakan Fontes dalam Claude Desktop, Codex, Claude Code, Cursor,
+**Pada Mac atau PC Windows**, pemasang satu klik menyediakan Fontes dalam Claude Desktop, Codex (dan aplikasi desktop ChatGPT), Claude Code, Cursor,
 VS Code, Windsurf, Gemini CLI, Zed, LM Studio dan Cline, dalam setiap satu yang ada pada komputer anda,
 kemudian menawarkan untuk menambah kunci anda. Muat turun pemasang untuk komputer anda daripada
 [keluaran terkini](https://github.com/ykarapazar/fontes/releases/latest) dan tutup aplikasi-aplikasi itu
@@ -357,7 +357,7 @@ Penapis mengikut bidang kuasa (nama penapis yang tidak dikenali ditolak beserta 
 
 ## Pemasangan
 
-Langkah demi langkah untuk setiap aplikasi (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Langkah demi langkah untuk setiap aplikasi (Claude Desktop, aplikasi desktop ChatGPT, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Pembangun:** anda memerlukan [uv](https://docs.astral.sh/uv/getting-started/installation/).

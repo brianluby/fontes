@@ -132,7 +132,7 @@ tuzatiladi yoki oʻchiriladi.
 ## Fontes xostingdagi huquqiy tadqiqot vositalaridan nimasi bilan farq qiladi
 
 - **U sizning kompyuteringizda ishlaydi.** Fontes serveri ham, hisobi ham yoʻq. Bu shuningdek u
-  faqat lokal MCP serverni ishga tushira oladigan ilovalarda (Claude Desktop, Codex, Cursor,
+  faqat lokal MCP serverni ishga tushira oladigan ilovalarda (Claude Desktop, ChatGPT desktop ilovasi, Codex, Cursor,
   VS Code va shu kabilar) ishlashini anglatadi, faqat xostingdagi konnektorlarni qabul qiladigan
   veb-ilovalarda emas.
 - **Uning maʼlumotlar bazasi yoʻq.** Har bir qidiruv toʻgʻridan-toʻgʻri nashriyotchining oʻz
@@ -152,7 +152,7 @@ Lokal (stdio) serverni ishga tushira oladigan har qanday MCP ilovasi bilan, masa
 Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio va Cline. Fontes macOS, Windows va Linux’da, uv ishlaydigan har qanday joyda ishlaydi
 (Python 3.13+). Mac’da yoki Windows PC’da bir bosishda ishlaydigan oʻrnatuvchi
-Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio va
+Claude Desktop, Codex (va ChatGPT desktop ilovasi), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio va
 Cline’ni birdaniga sozlaydi. Har bir ilova uchun qadamlar: [INSTALL.md](INSTALL.md).
 
 ## Kod kiritishim mumkinmi

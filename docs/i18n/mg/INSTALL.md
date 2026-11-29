@@ -5,7 +5,7 @@
 Ahafahan'ny rindranasa AI-nao mitady didim-pitsarana sy lalàna mivantana ao amin'ny tranonkalan'ny
 fitsarana sy ny fanjakana ny Fontes, amin'ny faritra ara-pitsarana 125. Misy rohy mankany
 amin'ny antontan-taratasy tany am-boalohany ny valiny tsirairay. Mpizara MCP mahazatra izy, ka mandeha
-amin'ny rindranasa rehetra afaka mandefa mpizara MCP eo an-toerana: Claude Desktop, Codex, Claude Code,
+amin'ny rindranasa rehetra afaka mandefa mpizara MCP eo an-toerana: Claude Desktop, ChatGPT (rindranasa desktop), Codex, Claude Code,
 Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline sy ny hafa.
 
 Safidio ny rindranasanao, araho ny dingana, dia [hamarino fa mandeha izy](#fanamarinana-fa-mandeha-izy).
@@ -25,7 +25,7 @@ Ao anaty terminal:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Mizara io fandrindrana io ny Codex CLI sy ny fanitarana Codex IDE (`~/.codex/config.toml`).
+Mizara io fandrindrana io ny Codex CLI, ny fanitarana Codex IDE ary ny rindranasa desktop ChatGPT (`~/.codex/config.toml`). Ao amin'ny rindranasa ChatGPT, miseho ao amin'ny **Settings**, **Plugins**, **MCPs** avy eo ny Fontes.
 Mila [uv](#mila-uv-ianao) ianao.
 
 ## Claude Code
@@ -136,7 +136,7 @@ rindranasa indray mandeha fanampiny.
 ## Mpametraka tsindry iray (Mac sy Windows)
 
 Mametraka ny Fontes ao amin'ny rindranasanao rehetra indray mandeha ny mpametraka: Claude
-Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio ary Cline.
+Desktop, Codex (sy ny rindranasa desktop ChatGPT), Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio ary Cline.
 
 **Alohan'ny hanombohanao:** akatony tanteraka ny tsirairay amin'ireo rindranasa ireo. Zava-dehibe indrindra
 izany ho an'ny Claude Code: raha mandeha izy dia manoratra indray ny `~/.claude.json` ary mety hanafoana izay

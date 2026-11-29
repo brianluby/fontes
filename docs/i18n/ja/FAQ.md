@@ -100,7 +100,7 @@ Lexifina は、公式の法律文書には著作権が及ばないという立�
 ## Fontes はホスト型のリーガルリサーチツールとどう違いますか？
 
 - **お使いのコンピューター上で動作します。** Fontes のサーバーもアカウントもありません。そのため、ローカルの
-  MCP サーバーを起動できるアプリ（Claude Desktop、Codex、Cursor、VS Code など）でのみ動作し、ホスト型の
+  MCP サーバーを起動できるアプリ（Claude Desktop、ChatGPT デスクトップアプリ、Codex、Cursor、VS Code など）でのみ動作し、ホスト型の
   コネクターしか受け付けないウェブ専用アプリでは動作しません。
 - **データベースを持ちません。** 検索のたびに発行元自身のウェブサイトや API にリアルタイムでアクセスするので、
   結果は情報源と同じだけ新しく、検索の質も情報源次第です。選別されたインデックスに対するセマンティック検索は
@@ -116,7 +116,7 @@ Lexifina は、公式の法律文書には著作権が及ばないという立�
 ローカル（stdio）サーバーを実行できる MCP アプリならどれでも。たとえば Claude Desktop、Claude Code、Codex、
 Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、LM Studio、Cline。Fontes は macOS、Windows、
 Linux で、uv が動く環境ならどこでも動作します（Python 3.13+）。Mac または Windows PC では、ワンクリックインストーラーが Claude Desktop、
-Codex、Claude Code、Cursor、VS Code、Windsurf、Gemini CLI、Zed、LM Studio、Cline を一度に設定します。
+Codex（および ChatGPT デスクトップアプリ）、Claude Code、Cursor、VS Code、Windsurf、Gemini CLI、Zed、LM Studio、Cline を一度に設定します。
 アプリごとの手順: [INSTALL.md](INSTALL.md)。
 
 ## コードを提供（コントリビュート）できますか？

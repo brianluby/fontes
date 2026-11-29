@@ -111,7 +111,7 @@ limites de requêtes), écrivez à fontesmcp@proton.me. La source sera corrigée
 ## En quoi Fontes diffère-t-il des outils de recherche juridique hébergés ?
 
 - **Il s'exécute sur votre ordinateur.** Il n'y a ni serveur Fontes ni compte. Cela signifie aussi qu'il ne
-  fonctionne que dans les applications capables de lancer un serveur MCP local (Claude Desktop, Codex, Cursor,
+  fonctionne que dans les applications capables de lancer un serveur MCP local (Claude Desktop, l'application de bureau ChatGPT, Codex, Cursor,
   VS Code et similaires), et non dans les applications uniquement web qui n'acceptent que des connecteurs
   hébergés.
 - **Il n'a pas de base de données.** Chaque recherche est envoyée en direct au site web ou à l'API de l'éditeur
@@ -129,7 +129,7 @@ limites de requêtes), écrivez à fontesmcp@proton.me. La source sera corrigée
 Toute application MCP capable d'exécuter un serveur local (stdio), par exemple Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio et Cline. Fontes fonctionne sous
 macOS, Windows et Linux, partout où uv fonctionne (Python 3.13+). Sur un Mac ou un PC Windows, un programme d'installation en un
-clic configure Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio et Cline
+clic configure Claude Desktop, Codex (et l'application de bureau ChatGPT), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio et Cline
 en une seule fois. Les étapes pour chaque
 application : [INSTALL.md](INSTALL.md).
 

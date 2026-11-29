@@ -104,7 +104,7 @@ Estado das fontes (verificado diariamente): [ykarapazar.github.io/fontes/status/
 2. **Reinicie a aplicação.** Feche-a completamente e volte a abri-la.
 3. **Pergunte:** *"Em que jurisdições pode o Fontes pesquisar?"* Deverá listar os países.
 
-**Num Mac ou PC com Windows**, um instalador de um clique configura o Fontes no Claude Desktop, Codex, Claude Code,
+**Num Mac ou PC com Windows**, um instalador de um clique configura o Fontes no Claude Desktop, Codex (e a aplicação ChatGPT para computador), Claude Code,
 Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio e Cline, em cada uma destas aplicações que
 exista no seu computador, e depois propõe-lhe adicionar as suas chaves. Transfira o instalador para o seu computador da
 [versão mais recente](https://github.com/ykarapazar/fontes/releases/latest) e feche essas aplicações antes
@@ -383,7 +383,7 @@ Filtros por jurisdição (nomes de filtro desconhecidos são rejeitados com a li
 
 ## Instalação
 
-Passo a passo para cada aplicação (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Passo a passo para cada aplicação (Claude Desktop, aplicação ChatGPT para computador, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Programadores:** precisa do [uv](https://docs.astral.sh/uv/getting-started/installation/).

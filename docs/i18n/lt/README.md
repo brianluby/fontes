@@ -106,7 +106,7 @@ Kalbos: **lietuvių** · [English](../../../README.md) · [简体中文](../zh-H
    sąrašą.
 
 **Mac arba Windows kompiuteryje** diegimo programa vienu spustelėjimu nustato
-Fontes programose Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed,
+Fontes programose Claude Desktop, Codex (ir ChatGPT darbalaukio programa), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed,
 LM Studio ir Cline – kiekvienoje, kuri yra jūsų kompiuteryje, – ir pasiūlo pridėti jūsų raktus.
 Atsisiųskite diegimo programą savo kompiuteriui iš
 [naujausios laidos](https://github.com/ykarapazar/fontes/releases/latest) ir, prieš ją paleisdami, uždarykite tas
@@ -385,7 +385,7 @@ sąrašą):
 
 ## Diegimas
 
-Žingsnis po žingsnio kiekvienai programai (Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+Žingsnis po žingsnio kiekvienai programai (Claude Desktop, ChatGPT darbalaukio programa, Codex, Claude Code, Cursor, VS Code,
 Gemini CLI, Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Kūrėjams:** reikia [uv](https://docs.astral.sh/uv/getting-started/installation/).

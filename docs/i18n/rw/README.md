@@ -96,7 +96,7 @@ Uko inkomoko zihagaze (bigenzurwa buri munsi): [ykarapazar.github.io/fontes/stat
 3. **Baza:** *"Ni ayahe mafasi y'ubutabera Fontes ishobora gushakishamo?"* Igomba gutanga urutonde
    rw'ibihugu.
 
-**Kuri Mac cyangwa PC ya Windows**, porogaramu yo gushyiraho ukanze rimwe ishyira Fontes muri Claude Desktop, Codex,
+**Kuri Mac cyangwa PC ya Windows**, porogaramu yo gushyiraho ukanze rimwe ishyira Fontes muri Claude Desktop, Codex (na porogaramu ya ChatGPT ya desktop),
 Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio na Cline, muri buri imwe iri kuri
 mudasobwa yawe, hanyuma ikagusaba niba yakongeraho imfunguzo zawe. Kuramo porogaramu yo gushyiraho
 ya mudasobwa yawe muri [verisiyo iheruka gusohoka](https://github.com/ykarapazar/fontes/releases/latest) kandi
@@ -347,7 +347,7 @@ Uburyo bwo kuyungurura kuri buri fasi y'ubutabera (amazina atazwi arirengagizwa,
 
 ## Kuyishyiraho
 
-Intambwe ku yindi kuri buri porogaramu (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Intambwe ku yindi kuri buri porogaramu (Claude Desktop, porogaramu ya ChatGPT ya desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Abakora porogaramu:** mukeneye [uv](https://docs.astral.sh/uv/getting-started/installation/).

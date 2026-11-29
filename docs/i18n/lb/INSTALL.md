@@ -5,7 +5,7 @@
 Mat Fontes kann Är KI-App Geriichtsentscheedungen a Gesetzgebung live op de Websäite vu
 Geriichter a Regierungen a 125 Rechtsuerdnungen nokucken. All Resultat verlinkt op
 d'Original. Et ass e Standard-MCP-Server a funktionéiert dofir an all App, déi e lokale MCP-Server
-lafe loosse kann: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI,
+lafe loosse kann: Claude Desktop, ChatGPT (Desktop-App), Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio, Cline an anerer.
 
 Wielt Är App, maacht d'Schrëtt, an
@@ -26,7 +26,7 @@ An engem Terminal:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-D'Codex CLI an d'Codex-IDE-Extensioun deelen dës Astellung (`~/.codex/config.toml`).
+D'Codex CLI, d'Codex-IDE-Extensioun an d'ChatGPT-Desktop-App deelen dës Astellung (`~/.codex/config.toml`). An der ChatGPT-App gëtt Fontes dann ënner **Settings**, **Plugins**, **MCPs** ugewisen.
 Dir braucht [uv](#dir-braucht-uv).
 
 ## Claude Code
@@ -134,7 +134,7 @@ enger Lëscht vu Länner äntweren. Wann net, maacht d'App nach eng Kéier zou a
 ## Installatiounsprogramm mat engem Klick (Mac an Windows)
 
 Den Installatiounsprogramm riicht Fontes an engem Gang an all Ären Apps an: Claude Desktop,
-Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio a Cline.
+Codex (an d'ChatGPT-Desktop-App), Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio a Cline.
 
 **Ier Dir ufänkt:** Maacht all dës Apps komplett zou. Dat ass besonnesch fir Claude Code wichteg:
 Wärend et leeft, schreift et `~/.claude.json` nei a kann d'Ännerung vum Installatiounsprogramm

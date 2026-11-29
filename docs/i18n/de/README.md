@@ -109,7 +109,7 @@ Status der Quellen (täglich geprüft): [ykarapazar.github.io/fontes/status/](ht
 3. **Fragen Sie:** *„Welche Rechtsordnungen kann Fontes durchsuchen?“* Die App sollte die Länder
    auflisten.
 
-**Auf einem Mac oder einem Windows-PC** richtet ein Ein-Klick-Installationsprogramm Fontes in Claude Desktop, Codex,
+**Auf einem Mac oder einem Windows-PC** richtet ein Ein-Klick-Installationsprogramm Fontes in Claude Desktop, Codex (und die ChatGPT-Desktop-App),
 Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio und Cline ein, in jeder dieser
 Apps auf Ihrem Computer, und bietet dann an, Ihre Schlüssel hinzuzufügen. Laden Sie das
 Installationsprogramm für Ihren Computer aus dem [neuesten Release](https://github.com/ykarapazar/fontes/releases/latest)
@@ -395,7 +395,7 @@ Filter je Rechtsordnung (unbekannte Filternamen werden mit der Liste der gültig
 
 ## Installation
 
-Schritt für Schritt für jede App (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Schritt für Schritt für jede App (Claude Desktop, die ChatGPT-Desktop-App, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Entwicklerinnen und Entwickler:** Sie benötigen [uv](https://docs.astral.sh/uv/getting-started/installation/).

@@ -105,7 +105,7 @@ Ypykue mba'éichapa oĩ (ojehechajey ára ha ára): [ykarapazar.github.io/fontes
 2. **Emoñepyrũ jey aplicación.** Emboty opaite ha eipe'a jey.
 3. **Eporandu:** *"Mba'e jurisdicción-pepa ikatu oheka Fontes?"* Ohechaukava'erã tetã lista.
 
-**Mac térã Windows-pe**, peteĩ instalador peteĩ click-pe omohenda Fontes Claude Desktop, Codex, Claude Code,
+**Mac térã Windows-pe**, peteĩ instalador peteĩ click-pe omohenda Fontes Claude Desktop, Codex (ha ChatGPT aplicación de escritorio), Claude Code,
 Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ha Cline-pe, peteĩteĩ oĩvape nde
 computadora-pe, upéi ndeporandu rembojoapysépa nde clave-kuéra. Emboguejy instalador nde computadora-pe [ñemosẽ ipyahuvévagui](https://github.com/ykarapazar/fontes/releases/latest)
 ha emboty umi aplicación remboguata mboyve. Mba'emimi:
@@ -361,7 +361,7 @@ umi oikóva lista):
 
 ## Ñemohenda
 
-Tembiapo peteĩteĩ aplicación-pe g̃uarã (Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+Tembiapo peteĩteĩ aplicación-pe g̃uarã (Claude Desktop, ChatGPT aplicación de escritorio, Codex, Claude Code, Cursor, VS Code,
 Gemini CLI, Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Desarrollador-kuéra:** reikotevẽ [uv](https://docs.astral.sh/uv/getting-started/installation/).

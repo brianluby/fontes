@@ -103,7 +103,7 @@ Status tas-sorsi (iċċekkjat kuljum): [ykarapazar.github.io/fontes/status/](htt
 2. **Erġa' ibda l-app.** Agħlaqha għal kollox u erġa' iftaħha.
 3. **Staqsi:** *"F'liema ġurisdizzjonijiet jista' jfittex Fontes?"* Għandha telenka l-pajjiżi.
 
-**Fuq Mac jew PC Windows**, installer bi klikk waħda jissettja Fontes f'Claude Desktop, Codex, Claude Code, Cursor,
+**Fuq Mac jew PC Windows**, installer bi klikk waħda jissettja Fontes f'Claude Desktop, Codex (u l-app desktop ta' ChatGPT), Claude Code, Cursor,
 VS Code, Windsurf, Gemini CLI, Zed, LM Studio u Cline, f'kull waħda minnhom li tinsab fuq il-kompjuter
 tiegħek, imbagħad joffri li jżid iċ-ċwievet tiegħek. Niżżel l-installer għall-kompjuter tiegħek
 mill-[aħħar release](https://github.com/ykarapazar/fontes/releases/latest) u agħlaq dawk l-apps qabel ma tħaddmu.
@@ -360,7 +360,7 @@ dawk validi):
 
 ## Installazzjoni
 
-Pass pass għal kull app (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
+Pass pass għal kull app (Claude Desktop, l-app desktop ta' ChatGPT, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
 LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Żviluppaturi:** għandek bżonn [uv](https://docs.astral.sh/uv/getting-started/installation/).

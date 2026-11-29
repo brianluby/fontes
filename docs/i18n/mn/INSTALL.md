@@ -4,7 +4,7 @@
 
 Fontes нь таны AI аппад 125 харьяаллын шүүх болон төрийн вэбсайтаас шүүхийн шийдвэр,
 хууль тогтоомжийг шууд хайх боломж олгодог. Үр дүн бүр эх хувь руу холбоостой. Энэ нь стандарт MCP
-сервер тул локал MCP сервер ажиллуулж чаддаг аливаа аппад ажилладаг: Claude Desktop, Codex, Claude
+сервер тул локал MCP сервер ажиллуулж чаддаг аливаа аппад ажилладаг: Claude Desktop, ChatGPT (desktop app), Codex, Claude
 Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline болон бусад.
 
 Аппаа сонгож, түүний алхмуудыг дагаад, дараа нь [ажиллаж байгааг шалгана уу](#ажиллаж-байгааг-шалгах).
@@ -24,7 +24,8 @@ Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cl
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI болон Codex IDE өргөтгөл энэ тохиргоог хуваалцдаг (`~/.codex/config.toml`).
+Codex CLI, Codex IDE өргөтгөл болон ChatGPT desktop app энэ тохиргоог хуваалцдаг (`~/.codex/config.toml`).
+ChatGPT апп дотор Fontes дараа нь **Settings**, **Plugins**, **MCPs** дор харагдана.
 Танд [uv](#uv-хэрэгтэй) хэрэгтэй.
 
 ## Claude Code
@@ -130,7 +131,7 @@ Codex, Claude Code болон бусад аппууд Fontes-ийг `uvx`-ээр
 
 ## Нэг товшилтын суулгагч (Mac ба Windows)
 
-Суулгагч Fontes-ийг бүх аппад тань нэг дор тохируулна: Claude Desktop, Codex, Claude Code,
+Суулгагч Fontes-ийг бүх аппад тань нэг дор тохируулна: Claude Desktop, Codex (болон ChatGPT desktop app), Claude Code,
 Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio болон Cline.
 
 **Эхлэхээсээ өмнө:** эдгээр апп бүрийг бүрэн хаана уу. Энэ нь Claude Code-д хамгийн чухал:

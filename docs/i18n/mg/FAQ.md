@@ -112,7 +112,7 @@ loharano.
 ## Amin'ny inona no hahasamihafan'ny Fontes amin'ireo fitaovana fikarohana ara-dalàna an-tserasera?
 
 - **Mandeha ao amin'ny solosainao izy.** Tsy misy mpizara Fontes ary tsy misy kaonty. Midika koa izany fa
-  mandeha amin'ireo rindranasa afaka manomboka mpizara MCP eo an-toerana ihany izy (Claude Desktop, Codex,
+  mandeha amin'ireo rindranasa afaka manomboka mpizara MCP eo an-toerana ihany izy (Claude Desktop, ny rindranasa desktop ChatGPT, Codex,
   Cursor, VS Code sy ny toy izany), fa tsy amin'ireo rindranasa an-tranonkala fotsiny izay tsy mandray afa-tsy
   connector an-tserasera.
 - **Tsy manana tahiry angona izy.** Mankany mivantana sy amin'izao fotoana izao amin'ny tranonkala na API
@@ -131,7 +131,7 @@ loharano.
 Rindranasa MCP rehetra afaka mandefa mpizara eo an-toerana (stdio), ohatra Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ary Cline. Mandeha amin'ny
 macOS, Windows ary Linux ny Fontes, na aiza na aiza mandehanan'ny uv (Python 3.13+). Amin'ny Mac na PC Windows, mametraka ny Claude Desktop,
-Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ary Cline indray mandeha ny
+Codex (sy ny rindranasa desktop ChatGPT), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ary Cline indray mandeha ny
 mpametraka tsindry iray. Dingana ho an'ny rindranasa tsirairay:
 [INSTALL.md](INSTALL.md).
 

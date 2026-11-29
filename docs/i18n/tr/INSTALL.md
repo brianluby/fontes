@@ -5,7 +5,7 @@
 Fontes, yapay zekâ uygulamanızın 125 yargı alanında mahkeme kararlarını ve mevzuatı mahkeme
 ve devlet internet sitelerinde canlı olarak aramasını sağlar. Her sonuç asıl metne bağlantı verir.
 Standart bir MCP sunucusu olduğundan, yerel bir MCP sunucusu çalıştırabilen her uygulamada çalışır:
-Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
+Claude Desktop, ChatGPT (masaüstü uygulaması), Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio, Cline ve diğerleri.
 
 Uygulamanızı seçin, adımlarını izleyin, ardından [çalıştığını kontrol edin](#çalıştığını-kontrol-etmek).
@@ -25,7 +25,7 @@ Bir terminalde:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI ve Codex IDE eklentisi bu ayarı paylaşır (`~/.codex/config.toml`).
+Codex CLI, Codex IDE eklentisi ve ChatGPT masaüstü uygulaması bu ayarı paylaşır (`~/.codex/config.toml`). ChatGPT uygulamasında Fontes, **Settings**, **Plugins** ve **MCPs** altında görünür.
 [uv gerekir](#uv-gerekir).
 
 ## Claude Code
@@ -133,7 +133,7 @@ listesiyle yanıt vermesi gerekir. Vermezse uygulamayı bir kez daha kapatıp ye
 
 ## Tek tıkla kurulum programı (Mac ve Windows)
 
-Kurulum programı Fontes'i tüm uygulamalarınızda tek seferde kurar: Claude Desktop, Codex, Claude Code,
+Kurulum programı Fontes'i tüm uygulamalarınızda tek seferde kurar: Claude Desktop, Codex (ve ChatGPT masaüstü uygulaması), Claude Code,
 Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio ve Cline.
 
 **Başlamadan önce:** bu uygulamaların her birini tamamen kapatın. Bu en çok Claude Code için

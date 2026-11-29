@@ -107,7 +107,7 @@ Lexifina យល់ថាអត្ថបទផ្លូវការនៃច្�
 ## តើ Fontes ខុសពីឧបករណ៍ស្រាវជ្រាវផ្លូវច្បាប់ដែលដំណើរការលើម៉ាស៊ីនមេពីចម្ងាយ (hosted) យ៉ាងដូចម្ដេច?
 
 - **វាដំណើរការនៅលើកុំព្យូទ័ររបស់អ្នក។** គ្មានម៉ាស៊ីនមេ Fontes និងគ្មានគណនីទេ។ នោះក៏មានន័យថាវា
-  ដំណើរការតែនៅក្នុងកម្មវិធីដែលអាចចាប់ផ្ដើមម៉ាស៊ីនមេ MCP មូលដ្ឋានបាន (Claude Desktop, Codex, Cursor, VS Code
+  ដំណើរការតែនៅក្នុងកម្មវិធីដែលអាចចាប់ផ្ដើមម៉ាស៊ីនមេ MCP មូលដ្ឋានបាន (Claude Desktop, កម្មវិធី desktop ChatGPT, Codex, Cursor, VS Code
   និងកម្មវិធីស្រដៀងគ្នា) មិនមែននៅក្នុងកម្មវិធីតែលើគេហទំព័រ ដែលទទួលយកតែឧបករណ៍ភ្ជាប់ hosted ប៉ុណ្ណោះទេ។
 - **វាគ្មានមូលដ្ឋានទិន្នន័យទេ។** ការស្វែងរកនីមួយៗទៅដោយផ្ទាល់កាន់គេហទំព័រ ឬ API ផ្ទាល់របស់អ្នកបោះពុម្ពផ្សាយ ដូច្នេះ
   លទ្ធផលមានភាពទាន់សម័យដូចប្រភព ហើយគុណភាពស្វែងរកគឺជាគុណភាពរបស់ប្រភពផ្ទាល់។ គ្មាន
@@ -123,7 +123,7 @@ Lexifina យល់ថាអត្ថបទផ្លូវការនៃច្�
 កម្មវិធី MCP ណាក៏ដោយដែលអាចដំណើរការម៉ាស៊ីនមេមូលដ្ឋាន (stdio) បាន ឧទាហរណ៍ Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio និង Cline។ Fontes
 ដំណើរការនៅលើ macOS, Windows និង Linux គ្រប់ទីកន្លែងដែល uv ដំណើរការ (Python 3.13+)។ នៅលើ Mac ឬ Windows PC កម្មវិធីដំឡើងចុចតែម្ដងរៀបចំ
-Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio និង
+Claude Desktop, Codex (និងកម្មវិធី desktop ChatGPT), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio និង
 Cline ក្នុងពេលតែមួយ។ ជំហានសម្រាប់កម្មវិធីនីមួយៗ៖ [INSTALL.md](INSTALL.md)។
 
 ## តើខ្ញុំអាចចូលរួមចំណែកកូដបានឬទេ?

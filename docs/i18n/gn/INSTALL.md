@@ -5,7 +5,7 @@
 Fontes oheja nde aplicación IA-pe oheka tribunalkuéra sentencia ha léikuéra ko'ag̃aite
 tribunal ha gobierno sitio web-pe, 125 jurisdicción ári. Opaite mbohovái ojoaju pe original
 rehe. Ha'e peteĩ servidor MCP estándar, upévare oiko oimeraẽ aplicación ikatúvape omboguata
-peteĩ servidor MCP local: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub
+peteĩ servidor MCP local: Claude Desktop, ChatGPT (aplicación de escritorio), Codex, Claude Code, Cursor, VS Code (GitHub
 Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline ha ambue.
 
 Eiporavo nde aplicación, ejapo hembiapo, upéi [ehecha oikópa](#ehecha-oikópa).
@@ -25,7 +25,7 @@ Peteĩ terminal-pe:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI ha Codex IDE extensión oipuru oñondive ko configuración (`~/.codex/config.toml`).
+Codex CLI, Codex IDE extensión ha ChatGPT aplicación de escritorio oipuru oñondive ko configuración (`~/.codex/config.toml`). ChatGPT aplicación-pe, Fontes ohechauka upe **Settings**, **Plugins**, **MCPs**.
 Reikotevẽ [uv](#reikotevẽ-uv).
 
 ## Claude Code
@@ -135,7 +135,7 @@ peteĩ jey.
 ## Instalador peteĩ click-pe (Mac ha Windows)
 
 Instalador omohenda Fontes opaite nde aplicación-pe peteĩ jeýpe: Claude Desktop,
-Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio ha
+Codex (ha ChatGPT aplicación de escritorio), Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio ha
 Cline.
 
 **Reñepyrũ mboyve:** emboty opaite peteĩteĩ ko'ã aplicación. Kóva tuichavéva Claude Code-pe

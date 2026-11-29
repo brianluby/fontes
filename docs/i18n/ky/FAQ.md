@@ -138,7 +138,7 @@ Lexifina'нын сервери). Fontes маалымат базасын сакт
 ## Fontes булутта жайгашкан юридикалык изилдөө куралдарынан эмнеси менен айырмаланат?
 
 - **Ал сиздин компьютериңизде иштейт.** Fontes сервери жана аккаунт жок. Бул ошондой эле ал
-  жергиликтүү MCP серверин ишке киргизе алган тиркемелерде гана (Claude Desktop, Codex,
+  жергиликтүү MCP серверин ишке киргизе алган тиркемелерде гана (Claude Desktop, ChatGPT десктоп колдонмосу, Codex,
   Cursor, VS Code жана ушул сыяктуулар) иштей турганын билдирет, булутта жайгашкан
   коннекторлорду гана кабыл алган веб тиркемелерде иштебейт.
 - **Анын маалымат базасы жок.** Ар бир издөө түз жарыялоочунун өз сайтына же API'сине барат,
@@ -157,7 +157,7 @@ Lexifina'нын сервери). Fontes маалымат базасын сакт
 Жергиликтүү (stdio) серверди иштете алган ар кандай MCP тиркемеси, мисалы, Claude Desktop,
 Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio жана
 Cline. Fontes macOS, Windows жана Linux'та, uv иштеген ар кандай жерде иштейт (Python 3.13+).
-Mac же Windows PC'те бир басуу менен орнотуучу Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf,
+Mac же Windows PC'те бир басуу менен орнотуучу Claude Desktop, Codex (жана ChatGPT десктоп колдонмосу), Claude Code, Cursor, VS Code, Windsurf,
 Gemini CLI, Zed, LM Studio жана Cline'ды бир жолу жөндөйт.
 Ар бир тиркеме үчүн кадамдар: [INSTALL.md](INSTALL.md).
 

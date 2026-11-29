@@ -5,7 +5,7 @@
 Fontes permite aplicației dumneavoastră de IA să caute hotărâri judecătorești și legislație în timp real pe
 site-urile instanțelor și ale autorităților publice, în 125 de jurisdicții. Fiecare rezultat are un
 link către original. Este un server MCP standard, deci funcționează în orice aplicație care poate rula un
-server MCP local: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf,
+server MCP local: Claude Desktop, ChatGPT (aplicația desktop), Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf,
 Zed, LM Studio, Cline și altele.
 
 Alegeți aplicația, urmați pașii pentru ea, apoi [verificați că funcționează](#verificarea-funcționării).
@@ -25,7 +25,7 @@ Alegeți aplicația, urmați pașii pentru ea, apoi [verificați că funcționea
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI și extensia Codex pentru IDE folosesc în comun această setare (`~/.codex/config.toml`).
+Codex CLI, extensia Codex pentru IDE și aplicația desktop ChatGPT folosesc în comun această setare (`~/.codex/config.toml`). În aplicația ChatGPT, Fontes apare sub **Settings**, **Plugins**, **MCPs**.
 Aveți nevoie de [uv](#aveți-nevoie-de-uv).
 
 ## Claude Code
@@ -133,7 +133,7 @@ răspundă cu o listă de țări. Dacă nu, închideți și redeschideți aplica
 ## Program de instalare cu un clic (Mac și Windows)
 
 Programul de instalare configurează Fontes în toate aplicațiile dumneavoastră deodată: Claude
-Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio și
+Desktop, Codex (și aplicația desktop ChatGPT), Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio și
 Cline.
 
 **Înainte de a începe:** închideți complet fiecare dintre aceste aplicații. Acest lucru contează cel mai

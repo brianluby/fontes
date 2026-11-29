@@ -4,7 +4,7 @@
 
 Fontes သည် သင်၏ AI အက်ပ်အား စီရင်ပိုင်ခွင့်နယ်မြေ 125 ခုရှိ တရားရုံးနှင့် အစိုးရ ဝက်ဘ်ဆိုက်များပေါ်တွင်
 တရားရုံးစီရင်ချက်များနှင့် ဥပဒေများကို တိုက်ရိုက် ရှာဖွေနိုင်စေသည်။ ရလဒ်တိုင်းသည် မူရင်းသို့ လင့်ခ်ချိတ်သည်။ ၎င်းသည် စံ MCP
-server ဖြစ်သောကြောင့် local MCP server ကို run နိုင်သော မည်သည့်အက်ပ်တွင်မဆို အလုပ်လုပ်သည်: Claude Desktop, Codex, Claude
+server ဖြစ်သောကြောင့် local MCP server ကို run နိုင်သော မည်သည့်အက်ပ်တွင်မဆို အလုပ်လုပ်သည်: Claude Desktop, ChatGPT (desktop အက်ပ်), Codex, Claude
 Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline နှင့် အခြားအက်ပ်များ။
 
 သင့်အက်ပ်ကို ရွေးပါ၊ ၎င်း၏အဆင့်များကို လိုက်နာပါ၊ ထို့နောက် [အလုပ်လုပ်ကြောင်း စစ်ဆေးပါ](#အလုပ်လုပ်ကြောင်း-စစ်ဆေးခြင်း)။
@@ -24,7 +24,8 @@ terminal တွင်:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI နှင့် Codex IDE extension သည် ဤဆက်တင်ကို မျှဝေသုံးသည် (`~/.codex/config.toml`)။
+Codex CLI, Codex IDE extension နှင့် ChatGPT desktop အက်ပ်တို့သည် ဤဆက်တင်ကို မျှဝေသုံးသည် (`~/.codex/config.toml`)။
+ChatGPT အက်ပ်တွင် Fontes သည် ထို့နောက် **Settings**, **Plugins**, **MCPs** အောက်တွင် ပေါ်လာသည်။
 [uv](#uv-လိုအပ်သည်) လိုအပ်သည်။
 
 ## Claude Code
@@ -130,7 +131,7 @@ chat အသစ်တစ်ခုတွင် မေးပါ: *"Fontes က မ�
 
 ## တစ်ချက်နှိပ် တပ်ဆင်ရေးပရိုဂရမ် (Mac နှင့် Windows)
 
-တပ်ဆင်ရေးပရိုဂရမ်သည် Fontes ကို သင့်အက်ပ်အားလုံးတွင် တစ်ပြိုင်နက် စနစ်ထည့်သွင်းပေးသည်- Claude Desktop, Codex,
+တပ်ဆင်ရေးပရိုဂရမ်သည် Fontes ကို သင့်အက်ပ်အားလုံးတွင် တစ်ပြိုင်နက် စနစ်ထည့်သွင်းပေးသည်- Claude Desktop, Codex (နှင့် ChatGPT desktop အက်ပ်),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio နှင့် Cline။
 
 **မစတင်မီ:** ဤအက်ပ်တစ်ခုချင်းစီကို လုံးဝပိတ်ပါ။ ဤအချက်သည် Claude Code အတွက် အရေးကြီးဆုံး ဖြစ်သည်:

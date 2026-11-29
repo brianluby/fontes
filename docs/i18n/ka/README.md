@@ -89,7 +89,7 @@ Fontes არის უფასო, ღია კოდის MCP სერვ�
 3. **იკითხეთ:** *„რომელ იურისდიქციებში შეუძლია Fontes-ს ძიება?“* აპმა უნდა აჩვენოს ქვეყნების
    სია.
 
-**Mac-ზე ან Windows-ის კომპიუტერზე** ერთი დაწკაპუნებით ინსტალერი აყენებს Fontes-ს Claude Desktop-ში, Codex-ში, Claude Code-ში,
+**Mac-ზე ან Windows-ის კომპიუტერზე** ერთი დაწკაპუნებით ინსტალერი აყენებს Fontes-ს Claude Desktop-ში, Codex-ში (და ChatGPT დესკტოპ აპში), Claude Code-ში,
 Cursor-ში, VS Code-ში, Windsurf-ში, Gemini CLI-ში, Zed-ში, LM Studio-სა და Cline-ში, თითოეულ
 მათგანში, რომელიც თქვენს კომპიუტერზეა, შემდეგ კი გთავაზობთ თქვენი გასაღებების დამატებას. ჩამოტვირთეთ
 თქვენი კომპიუტერის ინსტალერი [უახლესი რელიზიდან](https://github.com/ykarapazar/fontes/releases/latest) და
@@ -347,7 +347,7 @@ OFF = წყაროს პირობები მოითხოვს ო�
 
 ## ინსტალაცია
 
-ნაბიჯ-ნაბიჯ ინსტრუქციები თითოეული აპისთვის (Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+ნაბიჯ-ნაბიჯ ინსტრუქციები თითოეული აპისთვის (Claude Desktop, ChatGPT დესკტოპ აპი, Codex, Claude Code, Cursor, VS Code,
 Gemini CLI, Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **დეველოპერებს:** დაგჭირდებათ [uv](https://docs.astral.sh/uv/getting-started/installation/).

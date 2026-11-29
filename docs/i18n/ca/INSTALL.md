@@ -5,7 +5,7 @@
 Fontes permet que la vostra aplicació d'IA consulti resolucions judicials i legislació en directe des
 de llocs web judicials i governamentals de 125 jurisdiccions. Cada resultat enllaça amb
 l'original. És un servidor MCP estàndard, de manera que funciona en qualsevol aplicació que pugui
-executar un servidor MCP local: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot),
+executar un servidor MCP local: Claude Desktop, ChatGPT (aplicació d'escriptori), Codex, Claude Code, Cursor, VS Code (GitHub Copilot),
 Gemini CLI, Windsurf, Zed, LM Studio, Cline i altres.
 
 Trieu la vostra aplicació, seguiu-ne els passos i després
@@ -26,8 +26,8 @@ En un terminal:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-La CLI de Codex i l'extensió de Codex per a IDE comparteixen aquesta configuració
-(`~/.codex/config.toml`). Necessiteu [uv](#necessiteu-uv).
+La CLI de Codex, l'extensió de Codex per a IDE i l'aplicació d'escriptori de ChatGPT comparteixen aquesta configuració
+(`~/.codex/config.toml`). A l'aplicació ChatGPT, Fontes apareix sota **Settings**, **Plugins**, **MCPs**. Necessiteu [uv](#necessiteu-uv).
 
 ## Claude Code
 
@@ -135,7 +135,7 @@ respondre amb una llista de països. Si no ho fa, tanqueu i torneu a obrir l'apl
 ## Instal·lador d'un clic (Mac i Windows)
 
 L'instal·lador configura Fontes a totes les vostres aplicacions alhora: Claude Desktop,
-Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio i Cline.
+Codex (i aplicació d'escriptori de ChatGPT), Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio i Cline.
 
 **Abans de començar:** tanqueu completament cadascuna d'aquestes aplicacions. És més important per a
 Claude Code: mentre s'executa, reescriu `~/.claude.json` i pot desfer el canvi de l'instal·lador. Si

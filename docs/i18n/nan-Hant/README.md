@@ -95,7 +95,7 @@ Fontes 會當檢索佗一寡法域？
 2. **重新啟動應用程式。** 共伊完全關掉，閣再拍開。
 3. **問：** *「Fontes 會當檢索佗一寡法域？」* 伊應該會列出這寡國家。
 
-**佇 Mac 抑是 Windows**，一鍵安裝程式會佇 Claude Desktop、Codex、Claude Code、Cursor、VS Code、Windsurf、
+**佇 Mac 抑是 Windows**，一鍵安裝程式會佇 Claude Desktop、Codex（佮 ChatGPT 桌面應用程式）、Claude Code、Cursor、VS Code、Windsurf、
 Gemini CLI、Zed、LM Studio 佮 Cline 內底設定 Fontes（你電腦頂有的逐个），閣問你欲加金鑰無。
 請對[最新版本](https://github.com/ykarapazar/fontes/releases/latest)下載你電腦用的安裝程式，執行進前請先關掉這寡應用程式。
 詳細：[INSTALL.md](INSTALL.md#一鍵安裝程式mac-佮-windows)。
@@ -335,7 +335,7 @@ OFF = 彼个來源的條款愛有營運者的許可，所以預設是關掉的�
 
 ## 安裝
 
-逐个應用程式（Claude Desktop、Codex、Claude Code、Cursor、VS Code、Gemini CLI、Zed、LM Studio、Cline）
+逐个應用程式（Claude Desktop、ChatGPT 桌面應用程式、Codex、Claude Code、Cursor、VS Code、Gemini CLI、Zed、LM Studio、Cline）
 一步一步的說明：[INSTALL.md](INSTALL.md)。
 
 **開發者：** 你需要 [uv](https://docs.astral.sh/uv/getting-started/installation/)。

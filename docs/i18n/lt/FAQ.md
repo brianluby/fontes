@@ -129,7 +129,7 @@ ribos), rašykite fontesmcp@proton.me. Šaltinis bus pataisytas arba išjungtas.
 ## Kuo Fontes skiriasi nuo debesyje veikiančių teisinių tyrimų įrankių?
 
 - **Jis veikia jūsų kompiuteryje.** Nėra Fontes serverio ir paskyros. Tai taip pat reiškia, kad
-  jis veikia tik programose, galinčiose paleisti vietinį MCP serverį (Claude Desktop, Codex,
+  jis veikia tik programose, galinčiose paleisti vietinį MCP serverį (Claude Desktop, ChatGPT darbalaukio programa, Codex,
   Cursor, VS Code ir panašiose), o ne vien žiniatinklio programose, priimančiose tik debesyje
   veikiančias jungtis.
 - **Jis neturi duomenų bazės.** Kiekviena paieška tiesiogiai siunčiama į paties leidėjo svetainę
@@ -148,7 +148,7 @@ ribos), rašykite fontesmcp@proton.me. Šaltinis bus pataisytas arba išjungtas.
 Su bet kuria MCP programa, galinčia paleisti vietinį (stdio) serverį, pavyzdžiui, Claude Desktop,
 Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ir
 Cline. Fontes veikia macOS, Windows ir Linux sistemose, visur, kur veikia uv (Python 3.13+). Mac ar Windows
-kompiuteryje diegimo programa vienu spustelėjimu vienu kartu nustato Claude Desktop, Codex, Claude
+kompiuteryje diegimo programa vienu spustelėjimu vienu kartu nustato Claude Desktop, Codex (ir ChatGPT darbalaukio programa), Claude
 Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ir Cline. Kiekvienos programos veiksmai: [INSTALL.md](INSTALL.md).
 
 ## Ar galiu prisidėti kodu?

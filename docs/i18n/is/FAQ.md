@@ -108,7 +108,7 @@ Ekki setja upplýsingar um skjólstæðinga eða trúnaðarupplýsingar í skýr
 ## Hvernig er Fontes frábrugðið hýstum tækjum til lögfræðilegrar heimildaleitar?
 
 - **Það keyrir á tölvunni þinni.** Það er enginn Fontes-þjónn og enginn aðgangur. Það þýðir líka að það
-  virkar aðeins í forritum sem geta ræst staðbundinn MCP-þjón (Claude Desktop, Codex, Cursor, VS Code
+  virkar aðeins í forritum sem geta ræst staðbundinn MCP-þjón (Claude Desktop, ChatGPT-skjáforritið, Codex, Cursor, VS Code
   og svipuðum), ekki í hreinum vefforritum sem taka aðeins við hýstum tengingum (hosted connectors).
 - **Það hefur engan gagnagrunn.** Hver leit fer í rauntíma á eigin vefsíðu eða API útgefandans, svo
   niðurstöðurnar eru jafn nýjar og heimildin, og leitargæðin eru heimildarinnar sjálfrar. Það er engin
@@ -124,7 +124,7 @@ Ekki setja upplýsingar um skjólstæðinga eða trúnaðarupplýsingar í skýr
 Hvaða MCP-forriti sem getur keyrt staðbundinn þjón (stdio), til dæmis Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio og Cline. Fontes
 keyrir á macOS, Windows og Linux, alls staðar þar sem uv keyrir (Python 3.13+). Á Mac eða Windows-tölvu setur uppsetningarforrit með einum smelli upp
-Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio og Cline í
+Claude Desktop, Codex (og ChatGPT-skjáforritið), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio og Cline í
 einu. Skref fyrir hvert forrit: [INSTALL.md](INSTALL.md).
 
 ## Get ég lagt til kóða?

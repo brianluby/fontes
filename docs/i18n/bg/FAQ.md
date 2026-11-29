@@ -131,7 +131,7 @@ robots.txt, вашите ограничения на заявките), пише
 ## С какво Fontes се различава от хостваните инструменти за правни проучвания?
 
 - **Работи на вашия компютър.** Няма сървър на Fontes и няма профил. Това означава също, че
-  работи само в приложения, които могат да стартират локален MCP сървър (Claude Desktop, Codex,
+  работи само в приложения, които могат да стартират локален MCP сървър (Claude Desktop, настолното приложение на ChatGPT, Codex,
   Cursor, VS Code и подобни), а не в уеб приложения, които приемат само хоствани конектори.
 - **Няма база данни.** Всяко търсене отива на живо до собствения сайт или API на издателя,
   затова резултатите са толкова актуални, колкото е източникът, а качеството на търсенето е
@@ -149,7 +149,7 @@ robots.txt, вашите ограничения на заявките), пише
 С всяко MCP приложение, което може да стартира локален (stdio) сървър, например Claude Desktop,
 Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio и
 Cline. Fontes работи на macOS, Windows и Linux — навсякъде, където работи uv (Python 3.13+). На Mac или Windows PC
-инсталатор с едно щракване настройва Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf,
+инсталатор с едно щракване настройва Claude Desktop, Codex (и настолното приложение на ChatGPT), Claude Code, Cursor, VS Code, Windsurf,
 Gemini CLI, Zed, LM Studio и Cline наведнъж. Стъпки за всяко
 приложение: [INSTALL.md](INSTALL.md).
 

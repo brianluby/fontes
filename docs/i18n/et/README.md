@@ -95,7 +95,7 @@ Allikate seisund (kontrollitakse iga päev): [ykarapazar.github.io/fontes/status
 2. **Taaskäivitage rakendus.** Sulgege see täielikult ja avage uuesti.
 3. **Küsige:** *„Millistes jurisdiktsioonides saab Fontes otsida?“* See peaks loetlema riigid.
 
-**Macis või Windowsi arvutis** seadistab ühe klõpsuga paigaldaja Fontese rakendustes Claude Desktop, Codex, Claude Code, Cursor,
+**Macis või Windowsi arvutis** seadistab ühe klõpsuga paigaldaja Fontese rakendustes Claude Desktop, Codex (ja ChatGPT töölauarakendus), Claude Code, Cursor,
 VS Code, Windsurf, Gemini CLI, Zed, LM Studio ja Cline, igaühes neist, mis teie arvutis on, ja pakub
 seejärel teie võtmete lisamist. Laadige paigaldaja oma arvutile alla [viimasest väljalaskest](https://github.com/ykarapazar/fontes/releases/latest) ja sulgege
 need rakendused enne selle käivitamist. Üksikasjad:
@@ -346,7 +346,7 @@ Jurisdiktsioonipõhised filtrid (tundmatud filtrinimed lükatakse tagasi ja keht
 
 ## Paigaldamine
 
-Samm-sammult iga rakenduse jaoks (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Samm-sammult iga rakenduse jaoks (Claude Desktop, ChatGPT töölauarakendus, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Arendajad:** vajate tööriista [uv](https://docs.astral.sh/uv/getting-started/installation/).

@@ -109,7 +109,7 @@ permintaan Anda), kirim email ke fontesmcp@proton.me. Sumber tersebut akan diper
 ## Apa bedanya Fontes dengan alat riset hukum yang di-host?
 
 - **Fontes berjalan di komputer Anda.** Tidak ada server Fontes dan tidak ada akun. Itu juga berarti Fontes
-  hanya berfungsi di aplikasi yang dapat menjalankan server MCP lokal (Claude Desktop, Codex, Cursor,
+  hanya berfungsi di aplikasi yang dapat menjalankan server MCP lokal (Claude Desktop, aplikasi desktop ChatGPT, Codex, Cursor,
   VS Code, dan sejenisnya), bukan di aplikasi khusus web yang hanya menerima konektor yang di-host.
 - **Fontes tidak memiliki basis data.** Setiap pencarian dilakukan secara langsung ke situs web atau API
   milik penerbit itu sendiri, sehingga hasilnya semutakhir sumbernya, dan kualitas pencariannya adalah
@@ -127,7 +127,7 @@ permintaan Anda), kirim email ke fontesmcp@proton.me. Sumber tersebut akan diper
 Aplikasi MCP apa pun yang dapat menjalankan server lokal (stdio), misalnya Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, dan Cline. Fontes berjalan
 di macOS, Windows, dan Linux, di mana pun uv berjalan (Python 3.13+). Di Mac atau PC Windows, penginstal sekali klik
-menyiapkan Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf,
+menyiapkan Claude Desktop, Codex (dan aplikasi desktop ChatGPT), Claude Code, Cursor, VS Code, Windsurf,
 Gemini CLI, Zed, LM Studio, dan Cline sekaligus. Langkah untuk setiap aplikasi: [INSTALL.md](INSTALL.md).
 
 ## Bisakah saya menyumbangkan kode?

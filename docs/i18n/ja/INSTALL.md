@@ -4,7 +4,7 @@
 
 Fontes を使うと、AI アプリが 125 の法域について、裁判所や政府のウェブサイトから裁判例と法令を
 リアルタイムで調べられます。すべての結果に原文へのリンクが付きます。標準的な MCP サーバーなので、
-ローカルの MCP サーバーを実行できるアプリならどれでも動作します: Claude Desktop、Codex、Claude Code、
+ローカルの MCP サーバーを実行できるアプリならどれでも動作します: Claude Desktop、ChatGPT（デスクトップアプリ）、Codex、Claude Code、
 Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、LM Studio、Cline など。
 
 お使いのアプリを選んで手順に従い、[動作を確認](#動作の確認)してください。
@@ -24,7 +24,7 @@ Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、LM Studio�
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI と Codex の IDE 拡張機能は、この設定（`~/.codex/config.toml`）を共有します。
+Codex CLI、Codex の IDE 拡張機能、ChatGPT デスクトップアプリは、この設定（`~/.codex/config.toml`）を共有します。ChatGPT アプリでは、Fontes は続けて **Settings**、**Plugins**、**MCPs** の下に表示されます。
 [uv が必要です](#uv-が必要です)。
 
 ## Claude Code
@@ -130,7 +130,7 @@ Codex、Claude Code、その他のアプリは `uvx` で Fontes を起動しま�
 
 ## ワンクリックインストーラー（Mac および Windows）
 
-インストーラーは、すべてのアプリに一度に Fontes を設定します: Claude Desktop、Codex、
+インストーラーは、すべてのアプリに一度に Fontes を設定します: Claude Desktop、Codex（および ChatGPT デスクトップアプリ）、
 Claude Code、Cursor、VS Code（GitHub Copilot）、Windsurf、Gemini CLI、Zed、LM Studio、Cline。
 
 **始める前に:** これらのアプリをすべて完全に終了してください。特に Claude Code が重要です。実行中は

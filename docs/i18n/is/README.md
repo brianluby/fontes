@@ -93,7 +93,7 @@ Tungumál: **íslenska** · [English](../../../README.md) · [简体中文](../z
 3. **Spyrðu:** *„Í hvaða lögsögum getur Fontes leitað?“* Það ætti að telja upp löndin.
 
 **Á Mac eða Windows-tölvu** setur uppsetningarforrit með einum smelli Fontes upp í Claude Desktop,
-Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio og Cline, í hverju þeirra
+Codex (og ChatGPT-skjáforritið), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio og Cline, í hverju þeirra
 sem er á tölvunni þinni, og býðst síðan til að bæta við lyklunum þínum. Sæktu uppsetningarforritið fyrir tölvuna þína úr
 [nýjustu útgáfunni](https://github.com/ykarapazar/fontes/releases/latest) og lokaðu þessum forritum áður en þú keyrir það.
 Nánar:
@@ -343,7 +343,7 @@ Síur eftir lögsögu (óþekkt síuheiti er hafnað með lista yfir gild heiti)
 
 ## Uppsetning
 
-Skref fyrir skref fyrir hvert forrit (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Skref fyrir skref fyrir hvert forrit (Claude Desktop, ChatGPT-skjáforritið, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Forritarar:** þú þarft [uv](https://docs.astral.sh/uv/getting-started/installation/).

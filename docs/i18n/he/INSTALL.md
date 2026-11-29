@@ -4,7 +4,7 @@
 
 Fontes מאפשר ליישום ה-AI שלכם לאתר פסקי דין וחקיקה בזמן אמת באתרי בתי משפט וממשלות ביותר
 מ-125 תחומי שיפוט. כל תוצאה מקשרת למקור. זהו שרת MCP סטנדרטי, ולכן הוא עובד בכל יישום שיכול
-להפעיל שרת MCP מקומי: Claude Desktop, ‏Codex, ‏Claude Code, ‏Cursor, ‏VS Code (GitHub Copilot),
+להפעיל שרת MCP מקומי: Claude Desktop, ‏ChatGPT (אפליקציית שולחן עבודה), ‏Codex, ‏Claude Code, ‏Cursor, ‏VS Code (GitHub Copilot),
 ‏Gemini CLI, ‏Windsurf, ‏Zed, ‏LM Studio, ‏Cline ואחרים.
 
 בחרו את היישום שלכם, בצעו את השלבים שלו, ואז [בדקו שזה עובד](#בדיקה-שזה-עובד).
@@ -24,7 +24,7 @@ Fontes מאפשר ליישום ה-AI שלכם לאתר פסקי דין וחקי�
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-ה-Codex CLI והרחבת ה-IDE של Codex חולקים הגדרה זו (`~/.codex/config.toml`).
+ה-Codex CLI, הרחבת ה-IDE של Codex ואפליקציית שולחן העבודה של ChatGPT חולקים הגדרה זו (`~/.codex/config.toml`). באפליקציית ChatGPT, Fontes מופיע אחר כך תחת **Settings**, **Plugins**, **MCPs**.
 דרוש [uv](#דרוש-uv).
 
 ## Claude Code
@@ -130,7 +130,7 @@ Codex, ‏Claude Code והיישומים האחרים מפעילים את Fontes
 
 ## תוכנית התקנה בלחיצה אחת (Mac ו-Windows)
 
-תוכנית ההתקנה מגדירה את Fontes בכל היישומים שלכם בבת אחת: Claude Desktop, ‏Codex, ‏Claude Code,
+תוכנית ההתקנה מגדירה את Fontes בכל היישומים שלכם בבת אחת: Claude Desktop, ‏Codex (ואפליקציית שולחן העבודה ‏ChatGPT), ‏Claude Code,
 ‏Cursor, ‏VS Code (GitHub Copilot), ‏Windsurf, ‏Gemini CLI, ‏Zed, ‏LM Studio ו-Cline.
 
 **לפני שמתחילים:** צאו לגמרי מכל אחד מהיישומים האלה. זה חשוב במיוחד ב-Claude Code: כל עוד הוא

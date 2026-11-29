@@ -92,7 +92,7 @@ Fontes خادم MCP مجاني ومفتوح المصدر. يتيح لتطبيق 
 2. **أعِد تشغيل التطبيق.** أغلقه تمامًا ثم افتحه من جديد.
 3. **اسأل:** *"ما الولايات القضائية التي يستطيع Fontes البحث فيها؟"* ينبغي أن يسرد الدول.
 
-**على جهاز Mac أو كمبيوتر Windows**، تُعدّ أداة تثبيت بنقرة واحدة Fontes في Claude Desktop وCodex وClaude Code وCursor
+**على جهاز Mac أو كمبيوتر Windows**، تُعدّ أداة تثبيت بنقرة واحدة Fontes في Claude Desktop وCodex (وتطبيق ChatGPT لسطح المكتب) وClaude Code وCursor
 وVS Code وWindsurf وGemini CLI وZed وLM Studio وCline، في كلٍّ منها موجود على حاسوبك، ثم
 تعرض إضافة مفاتيحك. نزّل أداة التثبيت المناسبة لجهازك من [أحدث إصدار](https://github.com/ykarapazar/fontes/releases/latest) وأغلق
 تلك التطبيقات قبل تشغيلها. التفاصيل:
@@ -340,7 +340,7 @@ OFF = شروط المصدر تتطلب إذنًا للمشغّل، لذا فهو
 
 ## التثبيت
 
-خطوات مفصّلة لكل تطبيق (Claude Desktop وCodex وClaude Code وCursor وVS Code وGemini CLI
+خطوات مفصّلة لكل تطبيق (Claude Desktop وتطبيق ChatGPT لسطح المكتب وCodex وClaude Code وCursor وVS Code وGemini CLI
 وZed وLM Studio وCline): [INSTALL.md](INSTALL.md).
 
 **للمطوّرين:** تحتاج إلى [uv](https://docs.astral.sh/uv/getting-started/installation/).

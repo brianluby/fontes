@@ -110,7 +110,7 @@ Windsurf, Zed, LM Studio և այլն։
 3. **Հարցրեք.** *«Ո՞ր իրավազորություններում կարող է որոնել Fontes-ը»։* Հավելվածը պետք է ցույց տա
    երկրների ցանկ։
 
-**Mac-ում կամ Windows PC-ում** մեկ սեղմումով տեղադրիչը կարգավորում է Fontes-ը Claude Desktop, Codex, Claude Code,
+**Mac-ում կամ Windows PC-ում** մեկ սեղմումով տեղադրիչը կարգավորում է Fontes-ը Claude Desktop, Codex (և ChatGPT desktop հավելվածը), Claude Code,
 Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio և Cline հավելվածներում՝ դրանցից
 յուրաքանչյուրում, որը կա ձեր համակարգչում, ապա առաջարկում է ավելացնել ձեր բանալիները։ Ներբեռնեք
 ձեր համակարգչի տեղադրիչը [վերջին թողարկումից](https://github.com/ykarapazar/fontes/releases/latest) և գործարկելուց առաջ
@@ -394,7 +394,7 @@ OFF = աղբյուրի պայմանները պահանջում են օպերատ
 
 ## Տեղադրում
 
-Քայլ առ քայլ հրահանգներ յուրաքանչյուր հավելվածի համար (Claude Desktop, Codex, Claude Code,
+Քայլ առ քայլ հրահանգներ յուրաքանչյուր հավելվածի համար (Claude Desktop, ChatGPT desktop հավելված, Codex, Claude Code,
 Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline)՝ [INSTALL.md](INSTALL.md)։
 
 **Մշակողներ.** ձեզ անհրաժեշտ է [uv](https://docs.astral.sh/uv/getting-started/installation/)։

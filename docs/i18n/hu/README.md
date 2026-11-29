@@ -107,7 +107,7 @@ A források állapota (naponta ellenőrizve): [ykarapazar.github.io/fontes/statu
 3. **Kérdezze meg:** *„Mely joghatóságokban tud keresni a Fontes?”* Az országok listáját kell
    kapnia.
 
-**Macen vagy Windows PC-n** egy egykattintásos telepítő beállítja a Fontest a Claude Desktopban, a Codexben, a Claude
+**Macen vagy Windows PC-n** egy egykattintásos telepítő beállítja a Fontest a Claude Desktopban, a Codexben (és a ChatGPT asztali alkalmazásban), a Claude
 Code-ban, a Cursorban, a VS Code-ban, a Windsurfben, a Gemini CLI-ben, a Zedben, az LM Studióban és a
 Cline-ban – mindegyikben, amely megtalálható a számítógépén –, majd felajánlja a kulcsai hozzáadását.
 Töltse le a számítógépének megfelelő telepítőt a [legújabb kiadásból](https://github.com/ykarapazar/fontes/releases/latest), és futtatás előtt lépjen
@@ -366,7 +366,7 @@ Szűrők joghatóságonként (az ismeretlen szűrőneveket a rendszer elutasítj
 
 ## Telepítés
 
-Lépésről lépésre minden alkalmazáshoz (Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+Lépésről lépésre minden alkalmazáshoz (Claude Desktop, ChatGPT asztali alkalmazás, Codex, Claude Code, Cursor, VS Code,
 Gemini CLI, Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Fejlesztők:** szükség van az [uv](https://docs.astral.sh/uv/getting-started/installation/)-re.

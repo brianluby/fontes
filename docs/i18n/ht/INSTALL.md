@@ -5,7 +5,7 @@
 Fontes pèmèt aplikasyon IA ou chèche desizyon tribinal ak lejislasyon an dirèk sou sit entènèt tribinal ak
 gouvènman yo, nan 125 jiridiksyon. Chak rezilta gen yon lyen ki mennen nan orijinal la. Se yon
 sèvè MCP estanda, kidonk li mache nan nenpòt aplikasyon ki ka fè yon sèvè MCP lokal mache: Claude Desktop,
-Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline ak lòt
+ChatGPT (aplikasyon desktop), Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline ak lòt
 ankò.
 
 Chwazi aplikasyon ou, swiv etap pou li yo, epi [verifye si li mache](#verifye-si-li-mache).
@@ -25,7 +25,7 @@ Nan yon tèminal:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI ak ekstansyon Codex pou IDE a pataje paramèt sa a (`~/.codex/config.toml`).
+Codex CLI, ekstansyon Codex pou IDE a ak aplikasyon desktop ChatGPT pataje paramèt sa a (`~/.codex/config.toml`). Nan aplikasyon ChatGPT, Fontes parèt apre sa anba **Settings**, **Plugins**, **MCPs**.
 Ou bezwen [uv](#ou-bezwen-uv).
 
 ## Claude Code
@@ -131,7 +131,7 @@ reponn ak yon lis peyi. Si li pa fè sa, fèmen aplikasyon an nèt epi louvri l 
 
 ## Enstalatè an yon sèl klik (Mac ak Windows)
 
-Enstalatè a mete Fontes nan tout aplikasyon ou yo an yon sèl fwa: Claude Desktop, Codex, Claude
+Enstalatè a mete Fontes nan tout aplikasyon ou yo an yon sèl fwa: Claude Desktop, Codex (ak aplikasyon desktop ChatGPT), Claude
 Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio ak Cline.
 
 **Anvan ou kòmanse:** fèmen chak nan aplikasyon sa yo nèt. Sa pi enpòtan pou Claude Code: pandan l ap

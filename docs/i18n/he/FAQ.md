@@ -119,7 +119,7 @@ Lexifina סבורה שנוסחים רשמיים של טקסטים משפטיים
 ## במה Fontes שונה מכלי מחקר משפטי מתארחים?
 
 - **הוא פועל במחשב שלכם.** אין שרת Fontes ואין חשבון. המשמעות היא גם שהוא עובד רק ביישומים
-  שיכולים להפעיל שרת MCP מקומי (Claude Desktop, ‏Codex, ‏Cursor, ‏VS Code וכדומה), לא ביישומי
+  שיכולים להפעיל שרת MCP מקומי (Claude Desktop, ‏ChatGPT (אפליקציית שולחן עבודה), ‏Codex, ‏Cursor, ‏VS Code וכדומה), לא ביישומי
   רשת בלבד שמקבלים רק מחברים מתארחים.
 - **אין לו מסד נתונים.** כל חיפוש נשלח בזמן אמת לאתר או ל-API של המפרסם עצמו, ולכן התוצאות
   עדכניות כמו המקור, ואיכות החיפוש היא זו של המקור עצמו. אין חיפוש סמנטי על פני אינדקס אצור.
@@ -134,7 +134,7 @@ Lexifina סבורה שנוסחים רשמיים של טקסטים משפטיים
 כל יישום MCP שיכול להפעיל שרת מקומי (stdio), למשל Claude Desktop, ‏Claude Code, ‏Codex, ‏Cursor,
 ‏VS Code (GitHub Copilot), ‏Gemini CLI, ‏Windsurf, ‏Zed, ‏LM Studio ו-Cline. Fontes פועל ב-macOS,
 ‏Windows ו-Linux, בכל מקום שבו uv פועל (Python 3.13+). ב-Mac או במחשב Windows, תוכנית התקנה בלחיצה אחת מגדירה את Claude Desktop,
-‏Codex, ‏Claude Code, ‏Cursor, ‏VS Code, ‏Windsurf, ‏Gemini CLI, ‏Zed, ‏LM Studio ו-Cline בבת אחת.
+‏Codex (ואפליקציית שולחן העבודה ‏ChatGPT), ‏Claude Code, ‏Cursor, ‏VS Code, ‏Windsurf, ‏Gemini CLI, ‏Zed, ‏LM Studio ו-Cline בבת אחת.
 שלבים לכל יישום: [INSTALL.md](INSTALL.md).
 
 ## האם אפשר לתרום קוד?

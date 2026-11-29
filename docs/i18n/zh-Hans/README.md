@@ -87,7 +87,7 @@ Fontes 可以检索哪些法域？
 2. **重新启动应用。** 完全退出应用，然后重新打开。
 3. **提问：** *“Fontes 可以检索哪些法域？”* 它应当列出这些国家。
 
-**在 Mac 或 Windows 电脑上**，一键安装程序会在 Claude Desktop、Codex、Claude Code、Cursor、VS Code、Windsurf、
+**在 Mac 或 Windows 电脑上**，一键安装程序会在 Claude Desktop、Codex（以及 ChatGPT 桌面应用）、Claude Code、Cursor、VS Code、Windsurf、
 Gemini CLI、Zed、LM Studio 和 Cline 中设置 Fontes（您电脑上有的每一个），然后提示您添加密钥。请从
 [最新版本](https://github.com/ykarapazar/fontes/releases/latest)下载适合您电脑的安装程序，并在运行前先退出这些应用。
 详情：[INSTALL.md](INSTALL.md#一键安装程序mac-和-windows)。
@@ -325,7 +325,7 @@ OFF = 该来源的条款要求取得运营者的许可，因此默认关闭。�
 
 ## 安装
 
-各应用（Claude Desktop、Codex、Claude Code、Cursor、VS Code、Gemini CLI、Zed、LM Studio、Cline）的
+各应用（Claude Desktop、ChatGPT 桌面应用、Codex、Claude Code、Cursor、VS Code、Gemini CLI、Zed、LM Studio、Cline）的
 分步说明：[INSTALL.md](INSTALL.md)。
 
 **开发者：** 您需要 [uv](https://docs.astral.sh/uv/getting-started/installation/)。

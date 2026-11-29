@@ -107,7 +107,7 @@ Lexifina په دې نظر دی چې رسمي قانوني متنونه د کاپ
 ## Fontes له کوربه شویو (hosted) حقوقي څېړنیزو وسایلو څخه څه توپیر لري؟
 
 - **ستاسو په کمپیوټر کې چلېږي.** هېڅ Fontes سرور او هېڅ حساب نشته. دا په دې معنا هم ده چې
-  یوازې په هغو اپونو کې کار کوي چې محلي MCP سرور پیلولای شي (Claude Desktop، Codex، Cursor، VS Code
+  یوازې په هغو اپونو کې کار کوي چې محلي MCP سرور پیلولای شي (Claude Desktop، د ChatGPT ډیسکټاپ اپ، Codex، Cursor، VS Code
   او ورته)، نه په هغو یوازې-وېب اپونو کې چې یوازې کوربه شوي connectors مني.
 - **هېڅ ډېټابېس نه لري.** هر لټون په ژوندۍ بڼه د خپرونکي خپلې وېبپاڼې یا API ته ځي، نو
   پایلې هغومره تازه دي لکه سرچینه، او د لټون کیفیت د سرچینې خپل دی. په یوه غوره شوي (curated) index باندې
@@ -123,7 +123,7 @@ Lexifina په دې نظر دی چې رسمي قانوني متنونه د کاپ
 هر MCP اپ چې محلي (stdio) سرور چلولای شي، د بېلګې په توګه Claude Desktop، Claude Code،
 Codex، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio او Cline. Fontes
 په macOS، Windows او Linux کې چلېږي، هر چېرې چې uv چلېږي (Python 3.13+). په Mac یا Windows PC کې، یو یو-کلیک نصبوونکی
-Claude Desktop، Codex، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio او
+Claude Desktop، Codex (او د ChatGPT ډیسکټاپ اپ)، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio او
 Cline په یو ځل جوړوي. د هر اپ ګامونه: [INSTALL.md](INSTALL.md).
 
 ## ایا کوډ کې ونډه اخیستلای شم؟

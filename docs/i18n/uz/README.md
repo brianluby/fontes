@@ -99,7 +99,7 @@ Manbalar holati (har kuni tekshiriladi): [ykarapazar.github.io/fontes/status/](h
    koʻrsatishi kerak.
 
 **Mac yoki Windows PC’da** bir bosishda ishlaydigan oʻrnatuvchi Fontes’ni Claude
-Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio va Cline’dan
+Desktop, Codex (va ChatGPT desktop ilovasi), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio va Cline’dan
 kompyuteringizda mavjud boʻlganlarining har birida sozlaydi, soʻng kalitlaringizni qoʻshishni
 taklif qiladi. Kompyuteringiz uchun oʻrnatuvchini
 [soʻnggi relizdan](https://github.com/ykarapazar/fontes/releases/latest) yuklab oling va uni ishga tushirishdan oldin bu
@@ -379,7 +379,7 @@ etiladi):
 
 ## Oʻrnatish
 
-Har bir ilova uchun bosqichma-bosqich koʻrsatmalar (Claude Desktop, Codex, Claude Code, Cursor,
+Har bir ilova uchun bosqichma-bosqich koʻrsatmalar (Claude Desktop, ChatGPT desktop ilovasi, Codex, Claude Code, Cursor,
 VS Code, Gemini CLI, Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Dasturchilar:** sizga [uv](https://docs.astral.sh/uv/getting-started/installation/) kerak.

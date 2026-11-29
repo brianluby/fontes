@@ -5,7 +5,7 @@
 Το Fontes επιτρέπει στην εφαρμογή ΤΝ σας να αναζητά δικαστικές αποφάσεις και νομοθεσία απευθείας
 στους ιστότοπους δικαστηρίων και κυβερνήσεων σε 125 δικαιοδοσίες. Κάθε
 αποτέλεσμα παραπέμπει στο πρωτότυπο. Είναι ένας τυπικός διακομιστής MCP, οπότε λειτουργεί σε κάθε
-εφαρμογή που μπορεί να εκτελέσει τοπικό διακομιστή MCP: Claude Desktop, Codex, Claude Code,
+εφαρμογή που μπορεί να εκτελέσει τοπικό διακομιστή MCP: Claude Desktop, ChatGPT (εφαρμογή για υπολογιστή), Codex, Claude Code,
 Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline και άλλες.
 
 Επιλέξτε την εφαρμογή σας, ακολουθήστε τα βήματά της και έπειτα
@@ -26,8 +26,8 @@ Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline κ
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Το Codex CLI και η επέκταση Codex για IDE χρησιμοποιούν αυτήν την ίδια ρύθμιση
-(`~/.codex/config.toml`). Χρειάζεστε το [uv](#χρειάζεστε-το-uv).
+Το Codex CLI, η επέκταση Codex για IDE και η εφαρμογή ChatGPT για υπολογιστή χρησιμοποιούν αυτήν την ίδια ρύθμιση
+(`~/.codex/config.toml`). Στην εφαρμογή ChatGPT, το Fontes εμφανίζεται έπειτα στα **Settings**, **Plugins**, **MCPs**. Χρειάζεστε το [uv](#χρειάζεστε-το-uv).
 
 ## Claude Code
 
@@ -137,8 +137,7 @@ Linux την εμφανίζει το `which uvx`).
 
 ## Πρόγραμμα εγκατάστασης με ένα κλικ (Mac και Windows)
 
-Το πρόγραμμα εγκατάστασης ρυθμίζει το Fontes σε όλες τις εφαρμογές σας μονομιάς: Claude
-Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio
+Το πρόγραμμα εγκατάστασης ρυθμίζει το Fontes σε όλες τις εφαρμογές σας μονομιάς: Claude Desktop, Codex (και η εφαρμογή ChatGPT για υπολογιστή), Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio
 και Cline.
 
 **Πριν ξεκινήσετε:** κλείστε εντελώς καθεμία από αυτές τις εφαρμογές. Αυτό ισχύει κυρίως για το

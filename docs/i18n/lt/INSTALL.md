@@ -5,7 +5,7 @@
 Fontes leidžia jūsų DI programai tiesiogiai ieškoti teismų sprendimų ir teisės aktų teismų ir
 valstybės institucijų svetainėse 125 jurisdikcijų. Kiekvienas rezultatas pateikia
 nuorodą į originalą. Tai standartinis MCP serveris, todėl jis veikia bet kurioje programoje,
-galinčioje paleisti vietinį MCP serverį: Claude Desktop, Codex, Claude Code, Cursor, VS Code
+galinčioje paleisti vietinį MCP serverį: Claude Desktop, ChatGPT (darbalaukio programa), Codex, Claude Code, Cursor, VS Code
 (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline ir kitose.
 
 Pasirinkite savo programą, atlikite jos veiksmus, tada
@@ -26,7 +26,7 @@ Terminale:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI ir Codex IDE plėtinys naudoja tą patį nustatymą (`~/.codex/config.toml`).
+Codex CLI, Codex IDE plėtinys ir ChatGPT darbalaukio programa naudoja tą patį nustatymą (`~/.codex/config.toml`). ChatGPT programoje Fontes tada rodoma skiltyje **Settings**, **Plugins**, **MCPs**.
 Jums reikės [uv](#jums-reikės-uv).
 
 ## Claude Code
@@ -136,7 +136,7 @@ atidarykite.
 
 ## Diegimo programa vienu spustelėjimu (Mac ir Windows)
 
-Diegimo programa iš karto nustato Fontes visose jūsų programose: Claude Desktop, Codex, Claude
+Diegimo programa iš karto nustato Fontes visose jūsų programose: Claude Desktop, Codex (ir ChatGPT darbalaukio programa), Claude
 Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio ir Cline.
 
 **Prieš pradėdami:** visiškai uždarykite kiekvieną iš šių programų. Labiausiai tai svarbu Claude

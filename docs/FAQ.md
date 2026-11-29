@@ -126,7 +126,7 @@ limits), email fontesmcp@proton.me. The source will be fixed or switched off.
 ## How is Fontes different from hosted legal-research tools?
 
 - **It runs on your computer.** There is no Fontes server and no account. That also means it
-  only works in apps that can start a local MCP server (Claude Desktop, Codex, Cursor, VS Code
+  only works in apps that can start a local MCP server (Claude Desktop, the ChatGPT desktop app, Codex, Cursor, VS Code
   and similar), not in web-only apps that accept only hosted connectors.
 - **It has no database.** Each search goes live to the publisher's own website or API, so
   results are as current as the source, and search quality is the source's own. There is no
@@ -143,7 +143,7 @@ Any MCP app that can run a local (stdio) server, for example Claude Desktop, Cla
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio and Cline. Fontes
 runs on macOS, Windows and Linux, anywhere uv runs (Python 3.13+). Most apps need one
 command or one config entry, and Claude Desktop takes a double-clicked `.mcpb` file. On a Mac or Windows PC, a one-click installer sets
-up Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio and
+up Claude Desktop, Codex (and the ChatGPT desktop app), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio and
 Cline in one go. Steps for each app: [INSTALL.md](INSTALL.md).
 
 ## Can I contribute code?

@@ -4,7 +4,7 @@
 
 Fontes به برنامه هوش مصنوعی شما امکان می‌دهد آرای دادگاه‌ها و قوانین و مقررات را به‌صورت زنده در وب‌سایت‌های
 دادگاه‌ها و دولت‌ها در ۱۲۵ حوزه قضایی جست‌وجو کند. هر نتیجه به نسخه اصلی پیوند دارد. این یک سرور MCP
-استاندارد است، پس در هر برنامه‌ای که بتواند یک سرور MCP محلی اجرا کند کار می‌کند: Claude Desktop، Codex، Claude
+استاندارد است، پس در هر برنامه‌ای که بتواند یک سرور MCP محلی اجرا کند کار می‌کند: Claude Desktop، ChatGPT (برنامه دسکتاپ)، Codex، Claude
 Code، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio، Cline و دیگران.
 
 برنامه خود را انتخاب کنید، مراحل آن را دنبال کنید، سپس [بررسی کنید که کار می‌کند](#بررسی-اینکه-کار-میکند).
@@ -24,7 +24,7 @@ Code، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Stud
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI و افزونه Codex برای IDE این تنظیم را به اشتراک می‌گذارند (`~/.codex/config.toml`).
+Codex CLI، افزونه Codex برای IDE و برنامه دسکتاپ ChatGPT این تنظیم را به اشتراک می‌گذارند (`~/.codex/config.toml`). در برنامه ChatGPT، Fontes سپس زیر **Settings**، **Plugins**، **MCPs** نمایش داده می‌شود.
 به [uv](#به-uv-نیاز-دارید) نیاز دارید.
 
 ## Claude Code
@@ -130,7 +130,7 @@ Codex، Claude Code و برنامه‌های دیگر Fontes را با `uvx` ا�
 
 ## نصب‌کننده تک‌کلیکی (Mac و Windows)
 
-نصب‌کننده Fontes را یک‌جا در همه برنامه‌های شما راه‌اندازی می‌کند: Claude Desktop، Codex، Claude Code،
+نصب‌کننده Fontes را یک‌جا در همه برنامه‌های شما راه‌اندازی می‌کند: Claude Desktop، Codex (و برنامه دسکتاپ ChatGPT)، Claude Code،
 Cursor، VS Code (GitHub Copilot)، Windsurf، Gemini CLI، Zed، LM Studio و Cline.
 
 **پیش از شروع:** هر یک از این برنامه‌ها را به‌طور کامل ببندید. این برای Claude Code از همه مهم‌تر است:

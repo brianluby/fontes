@@ -108,7 +108,7 @@ Lexifina کا موقف ہے کہ سرکاری قانونی متون پر کاپ�
 ## Fontes ہوسٹ کیے گئے قانونی تحقیقی ٹولز سے کیسے مختلف ہے؟
 
 - **یہ آپ کے کمپیوٹر پر چلتا ہے۔** کوئی Fontes سرور نہیں اور کوئی اکاؤنٹ نہیں۔ اس کا مطلب یہ بھی ہے کہ یہ
-  صرف ان ایپس میں کام کرتا ہے جو مقامی MCP سرور شروع کر سکتی ہوں (Claude Desktop، Codex، Cursor، VS Code
+  صرف ان ایپس میں کام کرتا ہے جو مقامی MCP سرور شروع کر سکتی ہوں (Claude Desktop، ChatGPT ڈیسک ٹاپ ایپ، Codex، Cursor، VS Code
   اور اسی طرح کی)، ان صرف ویب پر چلنے والی ایپس میں نہیں جو صرف ہوسٹ کیے گئے connectors قبول کرتی ہیں۔
 - **اس کا کوئی ڈیٹابیس نہیں۔** ہر تلاش براہِ راست ناشر کی اپنی ویب سائٹ یا API پر جاتی ہے، اس لیے
   نتائج اتنے ہی تازہ ہوتے ہیں جتنا ماخذ، اور تلاش کا معیار ماخذ کا اپنا ہوتا ہے۔ کسی منتخب انڈیکس پر
@@ -124,7 +124,7 @@ Lexifina کا موقف ہے کہ سرکاری قانونی متون پر کاپ�
 کوئی بھی MCP ایپ جو مقامی (stdio) سرور چلا سکتی ہو، مثال کے طور پر Claude Desktop، Claude Code،
 Codex، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed، LM Studio اور Cline۔ Fontes
 macOS، Windows اور Linux پر چلتا ہے، جہاں بھی uv چلتا ہو (Python 3.13+)۔ Mac یا Windows PC پر، ایک ون کلک انسٹالر
-Claude Desktop، Codex، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio اور
+Claude Desktop، Codex (اور ChatGPT ڈیسک ٹاپ ایپ)، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio اور
 Cline کو ایک ہی بار میں سیٹ اپ کرتا ہے۔ ہر ایپ کے مراحل: [INSTALL.md](INSTALL.md)۔
 
 ## کیا میں کوڈ میں حصہ ڈال سکتا ہوں؟

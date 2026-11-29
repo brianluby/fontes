@@ -105,7 +105,7 @@ Stádas na bhfoinsí (seiceáilte go laethúil): [ykarapazar.github.io/fontes/st
 2. **Atosaigh an aip.** Scoir di go hiomlán agus oscail arís í.
 3. **Fiafraigh:** *"Cé na dlínsí ar féidir le Fontes a chuardach?"* Ba cheart di na tíortha a liostú.
 
-**Ar Mac nó PC Windows**, socraíonn suiteálaí aon chliceáil Fontes in Claude Desktop, Codex, Claude Code, Cursor,
+**Ar Mac nó PC Windows**, socraíonn suiteálaí aon chliceáil Fontes in Claude Desktop, Codex (agus an aip deisce ChatGPT), Claude Code, Cursor,
 VS Code, Windsurf, Gemini CLI, Zed, LM Studio agus Cline, i ngach ceann acu atá ar do ríomhaire,
 agus ansin tairgeann sé d'eochracha a chur leis. Íoslódáil suiteálaí do ríomhaire ón
 [eisiúint is déanaí](https://github.com/ykarapazar/fontes/releases/latest) agus scoir de na haipeanna sin sula
@@ -389,7 +389,7 @@ gcinn bhailí):
 
 ## Suiteáil
 
-Céim ar chéim do gach aip (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Céim ar chéim do gach aip (Claude Desktop, aip deisce ChatGPT, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Forbróirí:** teastaíonn [uv](https://docs.astral.sh/uv/getting-started/installation/) uait.

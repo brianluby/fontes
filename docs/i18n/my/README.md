@@ -93,7 +93,7 @@ Fontes က မည်သည့် စီရင်ပိုင်ခွင့်�
 3. **မေးပါ:** *"Fontes က မည်သည့် စီရင်ပိုင်ခွင့်နယ်မြေများတွင် ရှာဖွေနိုင်သနည်း။"* ၎င်းသည် နိုင်ငံများကို စာရင်းပြသင့်သည်။
 
 **Mac သို့မဟုတ် Windows တွင်** တစ်ချက်နှိပ် တပ်ဆင်ရေးပရိုဂရမ်က Fontes ကို Claude Desktop,
-Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio နှင့် Cline တွင် — သင့်ကွန်ပျူတာပေါ်ရှိ
+Codex (နှင့် ChatGPT desktop အက်ပ်), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio နှင့် Cline တွင် — သင့်ကွန်ပျူတာပေါ်ရှိ
 တစ်ခုချင်းစီတွင် — စနစ်ထည့်သွင်းပေးပြီး ထို့နောက် သင့်ကီးများကို ထည့်ရန် ကမ်းလှမ်းသည်။ သင့်ကွန်ပျူတာအတွက် တပ်ဆင်ရေးပရိုဂရမ်ကို
 [နောက်ဆုံးထုတ်ဝေမှု](https://github.com/ykarapazar/fontes/releases/latest) မှ ဒေါင်းလုဒ်လုပ်ပြီး ၎င်းကို run မီ ထိုအက်ပ်များကို ပိတ်ပါ။
 အသေးစိတ်: [INSTALL.md](INSTALL.md#တစ်ချက်နှိပ်-တပ်ဆင်ရေးပရိုဂရမ်-mac-နှင့်-windows)။
@@ -342,7 +342,7 @@ OFF = ရင်းမြစ်၏ စည်းကမ်းချက်မျာ�
 
 ## တပ်ဆင်ခြင်း
 
-အက်ပ်တစ်ခုချင်းစီအတွက် အဆင့်ဆင့် (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+အက်ပ်တစ်ခုချင်းစီအတွက် အဆင့်ဆင့် (Claude Desktop, ChatGPT desktop အက်ပ်, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md)။
 
 **Developer များ:** [uv](https://docs.astral.sh/uv/getting-started/installation/) လိုအပ်သည်။

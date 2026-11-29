@@ -118,7 +118,7 @@ allichasqam kanqa utaq wañuchisqam.
 
 - **Computadoraykipim purin.** Manam Fontes servidor kanchu, manataq cuenta. Chaymi niyta
   munan local MCP servidorta qallarichiyta atiq aplicacionkunallapim llamk'an (Claude Desktop,
-  Codex, Cursor, VS Code, chay hinakunapi), manam alojado conectorkunallata chaskiq web
+  ChatGPT desktop app, Codex, Cursor, VS Code, chay hinakunapi), manam alojado conectorkunallata chaskiq web
   aplicacionkunallapichu.
 - **Manam base de datosniyuqchu.** Sapa maskaymi uyarichiqpa kikin web sitionman utaq APInman
   kawsaqta rin, chayrayku kutichiykunaqa pukyu hina musuqmi, maskaypa allin kayninpas pukyup
@@ -136,7 +136,7 @@ allichasqam kanqa utaq wañuchisqam.
 Local (stdio) servidorta purichiyta atiq mayqin MCP aplicacionpas, kayhina: Claude Desktop,
 Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio,
 Cline. Fontesqa macOS, Windows, Linux nisqakunapim purin, uv purisqan maypipas (Python 3.13+).
-Macpi utaq Windows PCpi huk clickllawan instaladormi Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+Macpi utaq Windows PCpi huk clickllawan instaladormi Claude Desktop, Codex (hinallataq ChatGPT desktop app), Claude Code, Cursor, VS Code,
 Windsurf, Gemini CLI, Zed, LM Studio, Cline nisqakunata huk kutillapi churan. Sapa aplicacionpaq ruraykuna: [INSTALL.md](INSTALL.md).
 
 ## Codigota yapayta atiymanchu?

@@ -114,7 +114,7 @@ Lexifina расмий ҳуқуқий матнлар муаллифлик ҳуқ�
 
 - **У компьютерингизда ишлайди.** Fontes сервери ва ҳисоб қайдномаси йўқ. Бу шуни ҳам
   англатадики, у фақат маҳаллий MCP серверни ишга тушира оладиган иловаларда (Claude Desktop,
-  Codex, Cursor, VS Code ва шунга ўхшашлар) ишлайди, фақат ҳостингдаги коннекторларни қабул
+  ChatGPT desktop иловаси, Codex, Cursor, VS Code ва шунга ўхшашлар) ишлайди, фақат ҳостингдаги коннекторларни қабул
   қиладиган веб-иловаларда эмас.
 - **Унинг маълумотлар базаси йўқ.** Ҳар бир қидирув жонли равишда нашр этувчининг ўз сайти
   ёки API'сига боради, шунинг учун натижалар манба қанчалик долзарб бўлса, шунчалик долзарб,
@@ -132,7 +132,7 @@ Lexifina расмий ҳуқуқий матнлар муаллифлик ҳуқ�
 Маҳаллий (stdio) серверни ишга тушира оладиган ҳар қандай MCP илова, масалан, Claude Desktop,
 Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ва
 Cline. Fontes macOS, Windows ва Linux'да, uv ишлайдиган ҳар қандай жойда (Python 3.13+)
-ишлайди. Mac'да ёки Windows PC'да бир босишда ўрнатувчи Claude Desktop, Codex,
+ишлайди. Mac'да ёки Windows PC'да бир босишда ўрнатувчи Claude Desktop, Codex (ва ChatGPT desktop иловаси),
 Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ва Cline'ни бирданига
 созлайди. Ҳар бир илова учун қадамлар: [INSTALL.md](INSTALL.md).
 

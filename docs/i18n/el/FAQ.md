@@ -139,7 +139,7 @@ Lexifina. Ορίστε `WLM_LEXIFINA=0` για να το απενεργοποι�
 
 - **Εκτελείται στον υπολογιστή σας.** Δεν υπάρχει διακομιστής Fontes ούτε λογαριασμός. Αυτό
   σημαίνει επίσης ότι λειτουργεί μόνο σε εφαρμογές που μπορούν να εκκινήσουν τοπικό διακομιστή
-  MCP (Claude Desktop, Codex, Cursor, VS Code και παρόμοιες), όχι σε εφαρμογές μόνο για τον ιστό
+  MCP (Claude Desktop, η εφαρμογή ChatGPT για υπολογιστή, Codex, Cursor, VS Code και παρόμοιες), όχι σε εφαρμογές μόνο για τον ιστό
   που δέχονται μόνο φιλοξενούμενους connectors.
 - **Δεν έχει βάση δεδομένων.** Κάθε αναζήτηση πηγαίνει σε πραγματικό χρόνο στον ίδιο τον
   ιστότοπο ή το API του εκδότη, οπότε τα αποτελέσματα είναι τόσο επίκαιρα όσο η πηγή, και η
@@ -159,7 +159,7 @@ Lexifina. Ορίστε `WLM_LEXIFINA=0` για να το απενεργοποι�
 Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio και Cline. Το Fontes εκτελείται σε macOS, Windows και Linux, οπουδήποτε εκτελείται το
 uv (Python 3.13+). Σε Mac ή PC με Windows, ένα πρόγραμμα εγκατάστασης με ένα κλικ ρυθμίζει
-μονομιάς τα Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed,
+μονομιάς τα Claude Desktop, Codex (και η εφαρμογή ChatGPT για υπολογιστή), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed,
 LM Studio και Cline. Βήματα για κάθε εφαρμογή: [INSTALL.md](INSTALL.md).
 
 ## Μπορώ να συνεισφέρω κώδικα;

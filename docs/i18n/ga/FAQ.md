@@ -134,7 +134,7 @@ fhoinse nó múchfar í.
 
 - **Ritheann sé ar do ríomhaire.** Níl aon fhreastalaí Fontes ná cuntas ann. Ciallaíonn sé sin
   freisin nach n-oibríonn sé ach in aipeanna ar féidir leo freastalaí MCP áitiúil a thosú (Claude
-  Desktop, Codex, Cursor, VS Code agus a leithéid), ní in aipeanna gréasáin amháin nach nglacann
+  Desktop, aip deisce ChatGPT, Codex, Cursor, VS Code agus a leithéid), ní in aipeanna gréasáin amháin nach nglacann
   ach le nascóirí óstáilte.
 - **Níl bunachar sonraí aige.** Téann gach cuardach beo chuig suíomh gréasáin nó API an
   fhoilsitheora féin, mar sin tá na torthaí chomh reatha leis an bhfoinse, agus is é cáilíocht
@@ -153,7 +153,7 @@ fhoinse nó múchfar í.
 Aon aip MCP ar féidir léi freastalaí áitiúil (stdio) a rith, mar shampla Claude Desktop, Claude
 Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio agus Cline.
 Ritheann Fontes ar macOS, Windows agus Linux, áit ar bith a ritheann uv (Python 3.13+). Ar Mac nó PC Windows,
-socraíonn suiteálaí aon chliceáil Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf,
+socraíonn suiteálaí aon chliceáil Claude Desktop, Codex (agus an aip deisce ChatGPT), Claude Code, Cursor, VS Code, Windsurf,
 Gemini CLI, Zed, LM Studio agus Cline in aon iarraidh amháin.
 Céimeanna do gach aip: [INSTALL.md](INSTALL.md).
 

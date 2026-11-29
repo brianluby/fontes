@@ -5,7 +5,7 @@
 O Fontes permite que o seu app de IA consulte decisões judiciais e legislação ao vivo nos sites de
 tribunais e governos de 125 jurisdições. Cada resultado traz o link para o original. É um
 servidor MCP padrão, então funciona em qualquer app capaz de executar um servidor MCP local: Claude
-Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio,
+Desktop, ChatGPT (app para desktop), Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio,
 Cline e outros.
 
 Escolha o seu app, siga as etapas dele e depois [verifique se funciona](#verificar-se-funciona).
@@ -25,8 +25,7 @@ Em um terminal:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-A CLI do Codex e a extensão do Codex para IDE compartilham esta configuração
-(`~/.codex/config.toml`). Você precisa do [uv](#você-precisa-do-uv).
+A CLI do Codex, a extensão do Codex para IDE e o app ChatGPT para desktop compartilham esta configuração (`~/.codex/config.toml`). No app ChatGPT, o Fontes aparece em **Settings**, **Plugins**, **MCPs**. Você precisa do [uv](#você-precisa-do-uv).
 
 ## Claude Code
 
@@ -133,7 +132,7 @@ uma lista de países. Se não responder, feche e abra o app mais uma vez.
 
 ## Instalador de um clique (Mac e Windows)
 
-O instalador configura o Fontes em todos os seus apps de uma vez: Claude Desktop, Codex,
+O instalador configura o Fontes em todos os seus apps de uma vez: Claude Desktop, Codex (e o app ChatGPT para desktop),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio e Cline.
 
 **Antes de começar:** feche completamente cada um desses apps. Isso é mais importante para o Claude

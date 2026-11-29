@@ -109,7 +109,7 @@ Windsurf, Zed, LM Studio και άλλες.
 3. **Ρωτήστε:** *«Σε ποιες δικαιοδοσίες μπορεί να αναζητήσει το Fontes;»* Θα πρέπει να λάβετε
    μια λίστα χωρών.
 
-**Σε Mac ή Windows**, ένα πρόγραμμα εγκατάστασης με ένα κλικ ρυθμίζει το Fontes στα Claude Desktop, Codex,
+**Σε Mac ή Windows**, ένα πρόγραμμα εγκατάστασης με ένα κλικ ρυθμίζει το Fontes στα Claude Desktop, Codex (και η εφαρμογή ChatGPT για υπολογιστή),
 Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio και Cline, σε καθένα που υπάρχει
 στον υπολογιστή σας, και προσφέρεται να προσθέσει τα κλειδιά σας. Κατεβάστε το πρόγραμμα εγκατάστασης για τον υπολογιστή σας από την [τελευταία έκδοση](https://github.com/ykarapazar/fontes/releases/latest)
 και κλείστε αυτές τις εφαρμογές πριν το εκτελέσετε. Λεπτομέρειες: [INSTALL.md](INSTALL.md#πρόγραμμα-εγκατάστασης-με-ένα-κλικ-mac-και-windows).
@@ -393,7 +393,7 @@ OFF = οι όροι της πηγής απαιτούν την άδεια του 
 
 ## Εγκατάσταση
 
-Βήμα προς βήμα για κάθε εφαρμογή (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini
+Βήμα προς βήμα για κάθε εφαρμογή (Claude Desktop, η εφαρμογή ChatGPT για υπολογιστή, Codex, Claude Code, Cursor, VS Code, Gemini
 CLI, Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Για προγραμματιστές:** απαιτείται το [uv](https://docs.astral.sh/uv/getting-started/installation/).

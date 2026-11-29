@@ -5,7 +5,7 @@
 Fontes ļauj jūsu MI lietotnei tieši meklēt tiesu nolēmumus un tiesību aktus tiesu un valsts
 iestāžu tīmekļa vietnēs 125 jurisdikcijās. Katrs rezultāts sniedz saiti uz
 oriģinālu. Tas ir standarta MCP serveris, tāpēc tas darbojas jebkurā lietotnē, kas var palaist
-lokālu MCP serveri: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot),
+lokālu MCP serveri: Claude Desktop, ChatGPT (darbvirsmas lietotne), Codex, Claude Code, Cursor, VS Code (GitHub Copilot),
 Gemini CLI, Windsurf, Zed, LM Studio, Cline un citās.
 
 Izvēlieties savu lietotni, izpildiet tās darbības, pēc tam
@@ -26,7 +26,7 @@ Terminālī:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI un Codex IDE paplašinājums izmanto šo pašu iestatījumu (`~/.codex/config.toml`).
+Codex CLI, Codex IDE paplašinājums un ChatGPT darbvirsmas lietotne izmanto šo pašu iestatījumu (`~/.codex/config.toml`). ChatGPT lietotnē Fontes pēc tam parādās sadaļā **Settings**, **Plugins**, **MCPs**.
 Jums vajadzīgs [uv](#jums-vajadzīgs-uv).
 
 ## Claude Code
@@ -135,7 +135,7 @@ atbildēt ar valstu sarakstu. Ja tā nenotiek, vēlreiz aizveriet lietotni un at
 
 ## Instalētājs ar vienu klikšķi (Mac un Windows)
 
-Instalētājs iestata Fontes visās jūsu lietotnēs uzreiz: Claude Desktop, Codex, Claude Code,
+Instalētājs iestata Fontes visās jūsu lietotnēs uzreiz: Claude Desktop, Codex (un ChatGPT darbvirsmas lietotne), Claude Code,
 Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio un Cline.
 
 **Pirms sākat:** pilnībā aizveriet katru no šīm lietotnēm. Visvairāk tas attiecas uz Claude

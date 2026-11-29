@@ -107,7 +107,7 @@ Lexifina ⵉⵥⵕ ⴰⵙⵏⴰⵢ ⴰⵏ ⵉⵙⵙⵓⴼⵖⵏ ⵓⵏⴳⵍⵏ 
 ## ⵎⴰⵏⵎⴽ ⵉⵎⵣⴰⵔⴰⵢ Fontes ⴷ ⵉⵎⴰⵙⵙⵏ ⵏ ⵓⵔⵣⵣⵓ ⴰⵣⵔⴼⴰⵏ ⵉⵜⵜⵓⵙⵙⵏⵙⴰⵏ (hosted)?
 
 - **ⵉⵜⵜⵡⵓⵔⵉ ⴳ ⵓⵙⵏⵙⵉⵍ ⵏⵏⴽ.** ⵓⵔ ⵉⵍⵍⵉ ⵓⵎⵥⵍⴰ ⵏ Fontes ⵓⵍⴰ ⴰⵎⵉⴹⴰⵏ. ⴰⵢⴰ ⵉⵙⵙⴽⴰⵏ ⴷⴰⵖ ⵉⵙ ⵓⵔ ⵉⵜⵜⵡⵓⵔⵉ ⵖⴰⵙ
-  ⴳ ⵉⵙⵏⵙⵏ ⵉⵣⵎⵔⵏ ⴰⴷ ⵙⵙⵏⵜⵉⵏ ⵢⴰⵏ ⵓⵎⵥⵍⴰ MCP ⴰⴷⵖⴰⵔⴰⵏ (Claude Desktop, Codex, Cursor, VS Code ⴷ ⵡⵉⵏⵏⴰ ⵢⵓⵏⵓⵏ),
+  ⴳ ⵉⵙⵏⵙⵏ ⵉⵣⵎⵔⵏ ⴰⴷ ⵙⵙⵏⵜⵉⵏ ⵢⴰⵏ ⵓⵎⵥⵍⴰ MCP ⴰⴷⵖⴰⵔⴰⵏ (Claude Desktop, ⴰⵙⵏⵙ ChatGPT ⵏ ⵓⴽⵎⵓⵜⵔ, Codex, Cursor, VS Code ⴷ ⵡⵉⵏⵏⴰ ⵢⵓⵏⵓⵏ),
   ⵓⵔ ⴳ ⵉⵙⵏⵙⵏ ⵏ web ⵓⵔ ⵉⵇⴱⵍⵏ ⵖⴰⵙ ⵉⵎⵙⵎⵓⵏⵏ (connectors) ⵉⵜⵜⵓⵙⵙⵏⵙⴰⵏ.
 - **ⵓⵔ ⵖⵓⵔⵙ ⵢⴰⵜ ⵜⵙⵉⵍⴰ ⵏ ⵉⵙⴼⴽⴰ.** ⴽⵓ ⴰⵔⵣⵣⵓ ⵉⴷⴷⴰ ⵙ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵜⵓⵔⴷⵉⵜ ⵖⵔ ⵓⵙⵉⵜ ⵏⵖ API ⵏ ⵓⵎⵥⴼⴰⵕ ⵙ ⵉⵅⴼ ⵏⵏⵙ,
   ⵉⵍⵍⴰ ⵎⴰⴷ ⴳⴰⵏⵜ ⵜⵢⴰⴼⵓⵜⵉⵏ ⵜⵉⵎⴰⵢⵏⵓⵜⵉⵏ ⴰⵎⵎ ⵓⵙⴰⴳⵎ, ⴷ ⵜⵖⴰⵔⴰ ⵏ ⵓⵔⵣⵣⵓ ⴷ ⵜⵉⵏ ⵓⵙⴰⴳⵎ ⵙ ⵉⵅⴼ ⵏⵏⵙ. ⵓⵔ ⵉⵍⵍⵉ
@@ -123,7 +123,7 @@ Lexifina ⵉⵥⵕ ⴰⵙⵏⴰⵢ ⴰⵏ ⵉⵙⵙⵓⴼⵖⵏ ⵓⵏⴳⵍⵏ 
 ⴽⵓ ⴰⵙⵏⵙ MCP ⵉⵣⵎⵔⵏ ⴰⴷ ⵉⵙⵙⵡⵓⵔⵉ ⵢⴰⵏ ⵓⵎⵥⵍⴰ ⴰⴷⵖⴰⵔⴰⵏ (stdio), ⴰⵎⴷ. Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ⴷ Cline. Fontes
 ⵉⵜⵜⵡⵓⵔⵉ ⴳ macOS, Windows ⴷ Linux, ⴳ ⴽⵓ ⴰⵎⴽⴰⵏ ⴳ ⵉⵜⵜⵡⵓⵔⵉ uv (Python 3.13+). ⴳ Mac ⵏⵖ Windows PC, ⵢⴰⵏ ⵓⵎⵙⵔⵙ ⵙ ⵢⴰⵏ ⵓⴽⵍⵉⴽ ⴰⵔ ⵉⵙⵖⵜⴰ
-Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ⴷ
+Claude Desktop, Codex (d ⴰⵙⵏⵙ ChatGPT ⵏ ⵓⴽⵎⵓⵜⵔ), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ⴷ
 Cline ⵙ ⵢⴰⵜ ⵜⵉⴽⴽⵍⵜ. ⵜⵉⵙⵓⴷⵓⵔ ⵉ ⴽⵓ ⴰⵙⵏⵙ: [INSTALL.md](INSTALL.md).
 
 ## ⵉⵙ ⵣⵎⵔⵖ ⴰⴷ ⴼⴽⵖ ⴰⵏⴳⵍ (code)?

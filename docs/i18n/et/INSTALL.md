@@ -4,7 +4,7 @@
 
 Fontes võimaldab teie tehisintellekti rakendusel otsida kohtulahendeid ja õigusakte reaalajas kohtute ja valitsuste
 veebisaitidelt 125 jurisdiktsioonis. Iga tulemus sisaldab linki originaalile. See on tavaline MCP-server,
-nii et see töötab igas rakenduses, mis suudab käivitada kohalikku MCP-serverit: Claude Desktop, Codex, Claude
+nii et see töötab igas rakenduses, mis suudab käivitada kohalikku MCP-serverit: Claude Desktop, ChatGPT (töölauarakendus), Codex, Claude
 Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline ja teised.
 
 Valige oma rakendus, järgige selle samme ja seejärel [kontrollige, et see töötab](#kontrollige-et-see-töötab).
@@ -24,7 +24,7 @@ Terminalis:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI ja Codexi IDE-laiendus jagavad seda seadistust (`~/.codex/config.toml`).
+Codex CLI, Codexi IDE-laiendus ja ChatGPT töölauarakendus jagavad seda seadistust (`~/.codex/config.toml`). ChatGPT rakenduses kuvatakse Fontes seejärel jaotistes **Settings**, **Plugins**, **MCPs**.
 Vajate [uv-d](#vajate-uv-d).
 
 ## Claude Code
@@ -130,7 +130,7 @@ riikide loeteluga. Kui ei vasta, sulgege rakendus ja avage see veel kord.
 
 ## Ühe klõpsuga paigaldaja (Mac ja Windows)
 
-Paigaldaja seadistab Fontese korraga kõigis teie rakendustes: Claude Desktopis, Codexis, Claude Code'is,
+Paigaldaja seadistab Fontese korraga kõigis teie rakendustes: Claude Desktopis, Codexis (ja ChatGPT töölauarakendus), Claude Code'is,
 Cursoris, VS Code'is (GitHub Copilot), Windsurfis, Gemini CLI-s, Zedis, LM Studios ja Cline'is.
 
 **Enne alustamist:** sulgege kõik need rakendused täielikult. See on kõige olulisem Claude Code'i puhul:

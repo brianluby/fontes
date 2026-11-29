@@ -113,7 +113,7 @@ oñemyatyrõta térã oñembogue.
 ## Mba'épe iñambue Fontes umi tembiporu jeheka jurídico alojado-gui?
 
 - **Oiko nde computadora-pe.** Ndaipóri servidor Fontes ni cuenta. Upéva he'ise avei oiko
-  aplicación ikatúva omoñepyrũ peteĩ servidor MCP local-pe añoite (Claude Desktop, Codex, Cursor,
+  aplicación ikatúva omoñepyrũ peteĩ servidor MCP local-pe añoite (Claude Desktop, ChatGPT aplicación de escritorio, Codex, Cursor,
   VS Code ha ambue ojoguáva), ndaha'éi aplicación web añoite oguerohorýva conector alojado
   añoite-pe.
 - **Ndoguerekói base de datos.** Peteĩteĩ jeheka oho ko'ag̃aite ijára sitio web térã API
@@ -133,7 +133,7 @@ Oimeraẽ aplicación MCP ikatúva omboguata peteĩ servidor local (stdio), tech
 Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM
 Studio ha Cline. Fontes oiko macOS, Windows ha Linux-pe, oimeraẽ hendápe uv oikohápe (Python
 3.13+). Mac térã Windows PC-pe, peteĩ instalador peteĩ click-pe omohenda Claude
-Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ha Cline
+Desktop, Codex (ha ChatGPT aplicación de escritorio), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ha Cline
 peteĩ jeýpe. Tembiapo peteĩteĩ aplicación-pe g̃uarã: [INSTALL.md](INSTALL.md).
 
 ## Ikatúpa ame'ẽ código?

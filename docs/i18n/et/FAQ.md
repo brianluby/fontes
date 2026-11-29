@@ -107,7 +107,7 @@ kirjutage aadressile fontesmcp@proton.me. Allikas parandatakse või lülitatakse
 ## Mille poolest erineb Fontes veebipõhistest õigusalase uurimistöö tööriistadest?
 
 - **See töötab teie arvutis.** Fontese serverit ega kontot ei ole. See tähendab ka, et see
-  töötab ainult rakendustes, mis suudavad käivitada kohalikku MCP-serverit (Claude Desktop, Codex, Cursor, VS Code
+  töötab ainult rakendustes, mis suudavad käivitada kohalikku MCP-serverit (Claude Desktop, ChatGPT töölauarakendus, Codex, Cursor, VS Code
   ja sarnased), mitte ainult veebipõhistes rakendustes, mis aktsepteerivad ainult serveripõhiseid konnektoreid (hosted connectors).
 - **Sellel pole andmebaasi.** Iga otsing läheb reaalajas avaldaja enda veebisaidile või API-sse, nii et
   tulemused on sama ajakohased kui allikas ja otsingu kvaliteet on allika enda oma. Kureeritud indeksis
@@ -123,7 +123,7 @@ kirjutage aadressile fontesmcp@proton.me. Allikas parandatakse või lülitatakse
 Iga MCP-rakendusega, mis suudab käivitada kohalikku (stdio) serverit, näiteks Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ja Cline. Fontes
 töötab macOS-is, Windowsis ja Linuxis, kõikjal, kus töötab uv (Python 3.13+). Macis või Windowsi arvutis
-seadistab ühe klõpsuga paigaldaja korraga Claude Desktopi, Codexi, Claude Code'i, Cursori, VS Code'i, Windsurfi, Gemini CLI, Zedi, LM Studio ja
+seadistab ühe klõpsuga paigaldaja korraga Claude Desktopi, Codexi (ja ChatGPT töölauarakenduse), Claude Code'i, Cursori, VS Code'i, Windsurfi, Gemini CLI, Zedi, LM Studio ja
 Cline'i. Sammud iga rakenduse jaoks: [INSTALL.md](INSTALL.md).
 
 ## Kas ma saan koodi panustada?

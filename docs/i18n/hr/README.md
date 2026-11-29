@@ -103,7 +103,7 @@ Stanje izvora (provjerava se svakodnevno): [ykarapazar.github.io/fontes/status/]
 2. **Ponovno pokrenite aplikaciju.** Potpuno je zatvorite i ponovno otvorite.
 3. **Pitajte:** *„Koje jurisdikcije Fontes može pretraživati?”* Trebala bi navesti države.
 
-**Na Macu ili Windowsu** instalacijski program jednim klikom postavlja Fontes u Claude Desktop, Codex, Claude
+**Na Macu ili Windowsu** instalacijski program jednim klikom postavlja Fontes u Claude Desktop, Codex (i ChatGPT desktop aplikacija), Claude
 Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio i Cline, u svaku od njih koja je na
 vašem računalu, a zatim nudi da dodate svoje ključeve. Preuzmite instalacijski program za svoje računalo iz
 [najnovijeg izdanja](https://github.com/ykarapazar/fontes/releases/latest) i zatvorite te aplikacije
@@ -379,7 +379,7 @@ Filtri po jurisdikciji (nepoznati nazivi filtara odbijaju se uz popis valjanih):
 
 ## Instalacija
 
-Korak po korak za svaku aplikaciju (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini
+Korak po korak za svaku aplikaciju (Claude Desktop, ChatGPT desktop aplikacija, Codex, Claude Code, Cursor, VS Code, Gemini
 CLI, Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Programeri:** potreban vam je [uv](https://docs.astral.sh/uv/getting-started/installation/).

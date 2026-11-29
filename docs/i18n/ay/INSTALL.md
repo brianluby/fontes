@@ -5,7 +5,7 @@
 Fontes ukax IA aplicacionamaruw taripañ utanakan taripäwinakap, kamachinaksa taripañ uta,
 gobierno web sitionakan jichhpach thaqañapatak yanapt'i, 125 jurisdiccionat. Sapa
 jaysäwix originalaruw mayachata. Mä estándar MCP servidorawa, ukatwa mä local MCP servidor
-irnaqayañ puedki uka kuna aplicacionansa irnaqi: Claude Desktop, Codex, Claude Code, Cursor,
+irnaqayañ puedki uka kuna aplicacionansa irnaqi: Claude Desktop, ChatGPT (escritorio aplicación), Codex, Claude Code, Cursor,
 VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline, yaqhanakansa.
 
 Aplicacionam ajllim, lurawinakap lurtam, ukat [irnaqatap uñakipam](#irnaqatap-uñakipaña).
@@ -25,7 +25,7 @@ Mä terminal ukana:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI, Codex IDE extensión ukanakax aka configuración (`~/.codex/config.toml`)
+Codex CLI, Codex IDE extensión ukanakax ChatGPT escritorio aplicación ukat aka configuración (`~/.codex/config.toml`). ChatGPT aplicacionan Fontes **Settings**, **Plugins**, **MCPs** ukan uñstarakiwa.
 chikachasipxi. [uv](#uv-wakisiwa) wakisiwa.
 
 ## Claude Code
@@ -137,7 +137,7 @@ jist'antam, wasitat jist'aram.
 
 ## Mä click instalador (Mac ukat Windows)
 
-Instaladorax Fontes taqi aplicacionanakaman mä kutik wakicht'i: Claude Desktop, Codex,
+Instaladorax Fontes taqi aplicacionanakaman mä kutik wakicht'i: Claude Desktop, Codex (ChatGPT escritorio aplicación),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio, Cline.
 
 **Janïr qalltkasa:** aka aplicacionanakat kawkïrinakas jist'arataki ukanak jist'antam. Akax

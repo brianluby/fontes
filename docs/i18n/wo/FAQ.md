@@ -123,7 +123,7 @@ bindal ci fontesmcp@proton.me. Dinañu defar cosaan bi walla fey ko.
 ## Lan moo wuute Fontes ak jumtukaayu gëstu yoon yu ñuy dalal ci serwëer yu yeneen nit?
 
 - **Ci sa ordinatëer lay dox.** Amul serwëer Fontes te amul kontu. Loolu dafay tekki itam ne dafay dox
-  rekk ci aplikasioŋ yu mën a tàmbali ab serwëer MCP ci ordinatëer bi (Claude Desktop, Codex, Cursor,
+  rekk ci aplikasioŋ yu mën a tàmbali ab serwëer MCP ci ordinatëer bi (Claude Desktop, aplikasioŋ ChatGPT bu desktop bi, Codex, Cursor,
   VS Code ak yu ni mel), du ci aplikasioŋ yu nekk ci web rekk te di nangu rekk ay connecteur yu nekk ci
   serwëer.
 - **Amul baasu done.** Bépp gëstu dafay dem ci saa si ci sit internet walla API bu ki siiwal ci boppam,
@@ -140,7 +140,7 @@ bindal ci fontesmcp@proton.me. Dinañu defar cosaan bi walla fey ko.
 Bépp aplikasioŋ MCP bu mën a doxal ab serwëer ci ordinatëer bi (stdio), misaal Claude Desktop, Claude
 Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ak Cline. Fontes dafay
 dox ci macOS, Windows ak Linux, fépp fu uv di dox (Python 3.13+). Ci Mac walla Windows PC, programu samp ci benn klig dafay samp
-Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ak Cline ci benn
+Claude Desktop, Codex (ak aplikasioŋ ChatGPT bu desktop bi), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ak Cline ci benn
 yoon. Tànk yi ci aplikasioŋ bu nekk: [INSTALL.md](INSTALL.md).
 
 ## Ndax mën naa yokk ab kood?

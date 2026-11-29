@@ -5,7 +5,7 @@
 Fontes ituma porogaramu yawe ya AI ishakisha ibyemezo by'inkiko n'amategeko ako kanya ku mbuga z'inkiko
 n'iza Leta mu mafasi y'ubutabera 125. Buri gisubizo gifite ihuza rijya ku nyandiko y'umwimerere.
 Ni seriveri MCP isanzwe, bityo ikora muri porogaramu iyo ari yo yose ishobora gukoresha seriveri MCP iri
-kuri mudasobwa: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI,
+kuri mudasobwa: Claude Desktop, ChatGPT (porogaramu ya desktop), Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio, Cline n'izindi.
 
 Hitamo porogaramu yawe, ukurikize intambwe zayo, hanyuma [ugenzure ko ikora](#genzura-ko-ikora).
@@ -25,7 +25,7 @@ Muri terminal:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI na extension ya Codex ya IDE bisangira iri genamiterere (`~/.codex/config.toml`).
+Codex CLI, extension ya Codex ya IDE na porogaramu ya ChatGPT ya desktop bisangira iri genamiterere (`~/.codex/config.toml`). Muri porogaramu ya ChatGPT, Fontes igaragara munsi ya **Settings**, **Plugins**, **MCPs**.
 Ukeneye [uv](#ukeneye-uv).
 
 ## Claude Code
@@ -134,7 +134,7 @@ nshuro imwe.
 ## Porogaramu yo gushyiraho ukanze rimwe (Mac na Windows)
 
 Porogaramu yo gushyiraho ishyira Fontes muri porogaramu zawe zose icyarimwe: Claude Desktop,
-Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio na Cline.
+Codex (na porogaramu ya ChatGPT ya desktop), Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio na Cline.
 
 **Mbere yo gutangira:** funga burundu buri porogaramu muri izi. Ibi ni ingenzi cyane kuri Claude Code:
 iyo ikora, yongera kwandika `~/.claude.json` kandi ishobora gusiba impinduka porogaramu yo gushyiraho

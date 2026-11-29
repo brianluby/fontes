@@ -136,7 +136,7 @@ Lexifina-ի սերվեր)։ Fontes-ը տվյալների բազա չի պահո�
 
 - **Այն աշխատում է ձեր համակարգչում։** Fontes սերվեր և հաշիվ չկա։ Դա նաև նշանակում է, որ այն
   աշխատում է միայն այն հավելվածներում, որոնք կարող են գործարկել տեղային MCP սերվեր (Claude
-  Desktop, Codex, Cursor, VS Code և նմանատիպեր), ոչ թե միայն վեբ հավելվածներում, որոնք
+  Desktop, ChatGPT desktop հավելված, Codex, Cursor, VS Code և նմանատիպեր), ոչ թե միայն վեբ հավելվածներում, որոնք
   ընդունում են միայն հոսթինգով միակցիչներ։
 - **Այն տվյալների բազա չունի։** Յուրաքանչյուր որոնում ուղիղ գնում է հրապարակողի սեփական կայք
   կամ API, ուստի արդյունքներն այնքան թարմ են, որքան աղբյուրը, իսկ որոնման որակը հենց աղբյուրի
@@ -155,7 +155,7 @@ Lexifina-ի սերվեր)։ Fontes-ը տվյալների բազա չի պահո�
 Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio և Cline։ Fontes-ն աշխատում է macOS-ում, Windows-ում և Linux-ում՝ ամենուր, որտեղ
 աշխատում է uv-ն (Python 3.13+)։ Mac-ում կամ Windows համակարգչում մեկ սեղմումով տեղադրիչը միանգամից կարգավորում է
-Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio և Cline։ Յուրաքանչյուր հավելվածի քայլերը՝
+Claude Desktop, Codex (և ChatGPT desktop հավելվածը), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio և Cline։ Յուրաքանչյուր հավելվածի քայլերը՝
 [INSTALL.md](INSTALL.md)։
 
 ## Կարո՞ղ եմ կոդ ներդնել

@@ -5,7 +5,7 @@
 Fontes AI programmaňyza 125 ýurisdiksiýada kazyýet çözgütlerini we kanunçylygy
 kazyýet we döwlet saýtlarynda göni gözlemäge mümkinçilik berýär. Her netije asyl nusga
 salgylanýar. Ol adaty MCP serweri, şonuň üçin ýerli MCP serweri işledip bilýän islendik
-programmada işleýär: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot),
+programmada işleýär: Claude Desktop, ChatGPT (desktop programmasy), Codex, Claude Code, Cursor, VS Code (GitHub Copilot),
 Gemini CLI, Windsurf, Zed, LM Studio, Cline we beýlekiler.
 
 Programmaňyzy saýlaň, onuň ädimlerini ýerine ýetiriň, soňra
@@ -26,7 +26,7 @@ Terminalda:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI we Codex IDE giňeltmesi bu sazlamany bilelikde ulanýar (`~/.codex/config.toml`).
+Codex CLI, Codex IDE giňeltmesi we ChatGPT desktop programmasy bu sazlamany bilelikde ulanýar (`~/.codex/config.toml`). ChatGPT programmasynda Fontes soňra **Settings**, **Plugins**, **MCPs** aşagynda görkezilýär.
 Size [uv](#uv-gerek) gerek.
 
 ## Claude Code
@@ -137,7 +137,7 @@ sanawy bilen jogap bermeli. Eger bermese, programmany ýene bir gezek ýapyň we
 
 ## Bir basyşda gurnaýjy (Mac we Windows)
 
-Gurnaýjy Fontes-i ähli programmalaryňyzda birbada sazlaýar: Claude Desktop, Codex,
+Gurnaýjy Fontes-i ähli programmalaryňyzda birbada sazlaýar: Claude Desktop, Codex (we ChatGPT desktop programmasy),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio we Cline.
 
 **Başlamazdan öň:** bu programmalaryň her birini doly ýapyň. Bu iň köp Claude Code üçin möhüm:

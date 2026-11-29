@@ -99,8 +99,8 @@ Språk: **norsk bokmål** · [English](../../../README.md) · [简体中文](../
 3. **Spør:** *"Which jurisdictions can Fontes search?"* Den skal vise en liste over landene.
 
 **På en Mac eller Windows-PC** setter et installasjonsprogram med ett klikk opp Fontes i
-Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio og
-Cline, i hver av dem som finnes på datamaskinen din, og tilbyr deretter å legge til nøklene dine.
+Claude Desktop, Codex (og ChatGPT-skrivebordsappen), Claude Code, Cursor, VS Code, Windsurf,
+Gemini CLI, Zed, LM Studio og Cline, i hver av dem som finnes på datamaskinen din, og tilbyr deretter å legge til nøklene dine.
 Last ned installasjonsprogrammet for datamaskinen din fra
 [siste utgivelse](https://github.com/ykarapazar/fontes/releases/latest), og avslutt disse appene før du kjører det.
 Detaljer:
@@ -375,7 +375,7 @@ Filtre per jurisdiksjon (ukjente filternavn avvises med listen over gyldige):
 
 ## Installasjon
 
-Trinn for trinn for hver app (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Trinn for trinn for hver app (Claude Desktop, ChatGPT-skrivebordsappen, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Utviklere:** du trenger [uv](https://docs.astral.sh/uv/getting-started/installation/).

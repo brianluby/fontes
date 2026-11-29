@@ -5,7 +5,7 @@
 Fontes jippermetti lill-app tal-AI tiegħek tfittex deċiżjonijiet tal-qorti u leġiżlazzjoni
 direttament fuq is-siti web tal-qrati u tal-gvern f'125 ġurisdizzjoni. Kull riżultat
 għandu link għall-oriġinal. Huwa server MCP standard, għalhekk jaħdem fi kwalunkwe app li tista'
-tħaddem server MCP lokali: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot),
+tħaddem server MCP lokali: Claude Desktop, ChatGPT (l-app desktop), Codex, Claude Code, Cursor, VS Code (GitHub Copilot),
 Gemini CLI, Windsurf, Zed, LM Studio, Cline u oħrajn.
 
 Agħżel l-app tiegħek, segwi l-passi tagħha, imbagħad [iċċekkja li jaħdem](#kif-tiċċekkja-li-jaħdem).
@@ -25,7 +25,7 @@ F'terminal:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Is-CLI ta' Codex u l-estensjoni ta' Codex għall-IDE jaqsmu dan is-setting (`~/.codex/config.toml`).
+Is-CLI ta' Codex, l-estensjoni ta' Codex għall-IDE u l-app desktop ta' ChatGPT jaqsmu dan is-setting (`~/.codex/config.toml`). Fl-app ta' ChatGPT, Fontes imbagħad jidher taħt **Settings**, **Plugins**, **MCPs**.
 Għandek bżonn [uv](#għandek-bżonn-uv).
 
 ## Claude Code
@@ -132,7 +132,7 @@ b'lista ta' pajjiżi. Jekk ma tagħmilx hekk, agħlaq u erġa' iftaħ l-app darb
 
 ## Installer bi klikk waħda (Mac u Windows)
 
-L-installer jissettja Fontes fl-apps kollha tiegħek f'daqqa: Claude Desktop, Codex, Claude Code,
+L-installer jissettja Fontes fl-apps kollha tiegħek f'daqqa: Claude Desktop, Codex (u l-app desktop ta' ChatGPT), Claude Code,
 Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio u Cline.
 
 **Qabel ma tibda:** agħlaq kull waħda minn dawn l-apps għal kollox. Dan huwa l-aktar importanti

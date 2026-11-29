@@ -100,7 +100,7 @@ Fontes הוא שרת MCP חינמי בקוד פתוח. הוא מאפשר ליי�
 2. **הפעילו מחדש את היישום.** צאו ממנו לגמרי ופתחו אותו שוב.
 3. **שאלו:** *"באילו תחומי שיפוט Fontes יכול לחפש?"* הוא אמור להציג את רשימת המדינות.
 
-**ב-Mac או ב-PC עם Windows**, תוכנית התקנה בלחיצה אחת מגדירה את Fontes ב-Claude Desktop, ‏Codex, ‏Claude Code, ‏Cursor,
+**ב-Mac או ב-PC עם Windows**, תוכנית התקנה בלחיצה אחת מגדירה את Fontes ב-Claude Desktop, ‏Codex (ואפליקציית שולחן העבודה ‏ChatGPT), ‏Claude Code, ‏Cursor,
 ‏VS Code, ‏Windsurf, ‏Gemini CLI, ‏Zed, ‏LM Studio ו-Cline, בכל אחד מהם שנמצא במחשב שלכם, ואז
 מציעה להוסיף את המפתחות שלכם. הורידו את תוכנית ההתקנה למחשב שלכם מ[הגרסה האחרונה](https://github.com/ykarapazar/fontes/releases/latest) וצאו
 מיישומים אלה לפני שאתם מפעילים אותה.
@@ -369,7 +369,7 @@ OFF = תנאי המקור מחייבים את רשותו של המפעיל, ול
 
 ## התקנה
 
-הוראות צעד אחר צעד לכל יישום (Claude Desktop, ‏Codex, ‏Claude Code, ‏Cursor, ‏VS Code, ‏Gemini CLI,
+הוראות צעד אחר צעד לכל יישום (Claude Desktop, ‏ChatGPT (אפליקציית שולחן עבודה), ‏Codex, ‏Claude Code, ‏Cursor, ‏VS Code, ‏Gemini CLI,
 ‏Zed, ‏LM Studio, ‏Cline): [INSTALL.md](INSTALL.md).
 
 **מפתחים:** דרוש [uv](https://docs.astral.sh/uv/getting-started/installation/).

@@ -104,7 +104,7 @@ kapatılacaktır.
 ## Fontes, barındırılan (hosted) hukuki araştırma araçlarından nasıl farklı?
 
 - **Bilgisayarınızda çalışır.** Fontes sunucusu ve hesap yoktur. Bu aynı zamanda yalnızca yerel bir
-  MCP sunucusu başlatabilen uygulamalarda (Claude Desktop, Codex, Cursor, VS Code ve benzerleri)
+  MCP sunucusu başlatabilen uygulamalarda (Claude Desktop, ChatGPT masaüstü uygulaması, Codex, Cursor, VS Code ve benzerleri)
   çalıştığı, yalnızca barındırılan bağlayıcıları (connector) kabul eden salt web uygulamalarında
   çalışmadığı anlamına gelir.
 - **Veritabanı yoktur.** Her arama canlı olarak yayıncının kendi internet sitesine veya API'sine
@@ -123,7 +123,7 @@ kapatılacaktır.
 Yerel (stdio) bir sunucu çalıştırabilen her MCP uygulamasıyla, örneğin Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ve Cline. Fontes macOS,
 Windows ve Linux'ta, uv'nin çalıştığı her yerde (Python 3.13+) çalışır. Mac'te veya Windows PC'de tek tıkla kurulum programı
-Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ve Cline'ı tek
+Claude Desktop, Codex (ve ChatGPT masaüstü uygulaması), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ve Cline'ı tek
 seferde kurar. Her uygulama için adımlar: [INSTALL.md](INSTALL.md).
 
 ## Kod katkısında bulunabilir miyim?

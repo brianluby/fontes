@@ -130,7 +130,7 @@ düzediler ýa-da öçüriler.
 ## Fontes hostingdäki hukuk barlag gurallaryndan nämesi bilen tapawutlanýar?
 
 - **Ol siziň kompýuteriňizde işleýär.** Fontes serweri we hasap ýazgysy ýok. Bu, şeýle hem, onuň
-  diňe ýerli MCP serweri işe girizip bilýän programmalarda (Claude Desktop, Codex, Cursor,
+  diňe ýerli MCP serweri işe girizip bilýän programmalarda (Claude Desktop, ChatGPT desktop programmasy, Codex, Cursor,
   VS Code we şuňa meňzeşler) işleýändigini, diňe hostingdäki birikdirijileri kabul edýän diňe
   web programmalarynda işlemeýändigini aňladýar.
 - **Onuň maglumat bazasy ýok.** Her gözleg göni neşir edijiniň öz saýtyna ýa-da API-sine
@@ -149,7 +149,7 @@ düzediler ýa-da öçüriler.
 Ýerli (stdio) serweri işledip bilýän islendik MCP programmasy, meselem, Claude Desktop,
 Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio we
 Cline. Fontes macOS, Windows we Linux-da, uv işleýän islendik ýerde (Python 3.13+) işleýär.
-Mac-da ýa-da Windows PC-de bir basyşda gurnaýjy Claude Desktop, Codex, Claude Code, Cursor,
+Mac-da ýa-da Windows PC-de bir basyşda gurnaýjy Claude Desktop, Codex (we ChatGPT desktop programmasy), Claude Code, Cursor,
 VS Code, Windsurf, Gemini CLI, Zed, LM Studio we Cline programmalaryny birbada sazlaýar. Her programma üçin ädimler: [INSTALL.md](INSTALL.md).
 
 ## Kod bilen goşant goşup bilerinmi?

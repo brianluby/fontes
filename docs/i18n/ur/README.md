@@ -100,7 +100,7 @@ Fontes کن جورسڈکشنز میں تلاش کر سکتا ہے؟
 3. **پوچھیں:** *"Fontes کن جورسڈکشنز میں تلاش کر سکتا ہے؟"* اسے ممالک کی فہرست دینی چاہیے۔
 
 **Mac یا Windows PC پر**، ایک ون کلک انسٹالر Fontes کو Claude Desktop،
-Codex، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio اور Cline میں، ان میں سے ہر اس ایپ میں
+Codex (اور ChatGPT ڈیسک ٹاپ ایپ)، Claude Code، Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio اور Cline میں، ان میں سے ہر اس ایپ میں
 جو آپ کے کمپیوٹر پر ہو، سیٹ اپ کرتا ہے، پھر آپ کی کیز شامل کرنے کی پیشکش کرتا ہے۔ اپنے کمپیوٹر کے لیے انسٹالر
 [تازہ ترین ریلیز](https://github.com/ykarapazar/fontes/releases/latest) سے ڈاؤن لوڈ کریں اور اسے چلانے سے پہلے ان ایپس کو بند کر دیں۔
 تفصیلات:
@@ -351,7 +351,7 @@ OFF = ماخذ کی شرائط کے تحت آپریٹر کی اجازت درکا
 
 ## انسٹال
 
-ہر ایپ کے لیے مرحلہ وار ہدایات (Claude Desktop، Codex، Claude Code، Cursor، VS Code، Gemini CLI،
+ہر ایپ کے لیے مرحلہ وار ہدایات (Claude Desktop، ChatGPT ڈیسک ٹاپ ایپ، Codex، Claude Code، Cursor، VS Code، Gemini CLI،
 Zed، LM Studio، Cline): [INSTALL.md](INSTALL.md)۔
 
 **ڈویلپرز:** آپ کو [uv](https://docs.astral.sh/uv/getting-started/installation/) درکار ہے۔

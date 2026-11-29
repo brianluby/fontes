@@ -93,7 +93,7 @@ AI тиркемеңиз юрисдикцияны жана куралды тан�
 3. **Сураңыз:** *“Fontes кайсы юрисдикцияларда издей алат?”* Ал өлкөлөрдүн тизмесин бериши
    керек.
 
-**Mac же Windows компьютеринде** бир басуу менен орнотуучу Fontes'ти Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+**Mac же Windows компьютеринде** бир басуу менен орнотуучу Fontes'ти Claude Desktop, Codex (жана ChatGPT десктоп колдонмосу), Claude Code, Cursor, VS Code,
 Windsurf, Gemini CLI, Zed, LM Studio жана Cline'да, компьютериңиздеги алардын ар биринде орнотот,
 андан кийин ачкычтарыңызды кошууну сунуштайт. Компьютериңиз үчүн орнотуучуну
 [акыркы релизден](https://github.com/ykarapazar/fontes/releases/latest) жүктөп алыңыз жана аны иштетүүдөн
@@ -354,7 +354,7 @@ Yüce Karapazar
 
 ## Орнотуу
 
-Ар бир тиркеме үчүн кадам-кадамы менен (Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+Ар бир тиркеме үчүн кадам-кадамы менен (Claude Desktop, ChatGPT десктоп колдонмосу, Codex, Claude Code, Cursor, VS Code,
 Gemini CLI, Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Иштеп чыгуучулар:** сизге [uv](https://docs.astral.sh/uv/getting-started/installation/) керек.

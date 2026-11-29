@@ -135,7 +135,7 @@ ukax jiwt'ayatäniwa.
 ## Fontes kunjamas alojado derecho thaqañ irnaqañanakat mayja?
 
 - **Computadoramanw irnaqi.** Janiw Fontes servidor ni cuenta utjkiti. Ukax mä local MCP
-  servidor qalltayañ puedki uka aplicacionanakankak irnaqi sañ muniraki (Claude Desktop, Codex,
+  servidor qalltayañ puedki uka aplicacionanakankak irnaqi sañ muniraki (Claude Desktop, ChatGPT escritorio aplicación, Codex,
   Cursor, VS Code, ukham yaqhanakasa), janiw alojado conectoranakak katuqir web
   aplicacionanakankiti.
 - **Janiw base de datos utjkiti.** Sapa thaqäwix uñt'ayirin pachpa web sitiopar jan ukax
@@ -154,7 +154,7 @@ ukax jiwt'ayatäniwa.
 Mä local (stdio) servidor irnaqayañ puedki uka kuna MCP aplicacionasa, amtañataki Claude
 Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM
 Studio, Cline. Fontes ukax macOS, Windows, Linux ukanakan irnaqi, uv irnaqki uka kawkinsa
-(Python 3.13+). Mac jan ukax Windows PC ukanxa, mä click instaladorax Claude Desktop, Codex,
+(Python 3.13+). Mac jan ukax Windows PC ukanxa, mä click instaladorax Claude Desktop, Codex (ChatGPT escritorio aplicación),
 Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio, Cline ukanak mä kutik
 wakicht'i. Sapa aplicacionatak lurawinaka: [INSTALL.md](INSTALL.md).
 

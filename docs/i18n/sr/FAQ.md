@@ -109,7 +109,7 @@ Lexifina заузима став да званични правни тексто
 ## По чему се Fontes разликује од хостованих алата за правна истраживања?
 
 - **Ради на вашем рачунару.** Нема Fontes сервера ни налога. То такође значи да ради само у
-  апликацијама које могу да покрену локални MCP сервер (Claude Desktop, Codex, Cursor, VS Code
+  апликацијама које могу да покрену локални MCP сервер (Claude Desktop, ChatGPT десктоп апликација, Codex, Cursor, VS Code
   и сличне), а не у искључиво веб апликацијама које прихватају само хостоване конекторе.
 - **Нема базу података.** Свака претрага иде уживо на сопствени сајт или API издавача, па су
   резултати ажурни колико и извор, а квалитет претраге је квалитет самог извора. Нема
@@ -127,7 +127,7 @@ Lexifina заузима став да званични правни тексто
 Са сваком MCP апликацијом која може да покрене локални (stdio) сервер, на пример Claude Desktop,
 Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio и
 Cline. Fontes ради на macOS-у, Windows-у и Linux-у, свуда где ради uv (Python 3.13+). На Mac-у или на Windows PC-у, инсталациони програм на један клик подешава Claude Desktop,
-Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio и Cline одједном.
+Codex (и ChatGPT десктоп апликација), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio и Cline одједном.
 Кораци за сваку апликацију: [INSTALL.md](INSTALL.md).
 
 ## Могу ли да допринесем кодом?

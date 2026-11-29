@@ -103,7 +103,7 @@ Kjeldestatus (kontrollert dagleg): [ykarapazar.github.io/fontes/status/](https:/
 2. **Start appen på nytt.** Avslutt han heilt og opne han igjen.
 3. **Spør:** *«Kva jurisdiksjonar kan Fontes søkje i?»* Han skal då liste opp landa.
 
-**På Mac eller Windows-PC** set eit installasjonsprogram med eitt klikk opp Fontes i Claude Desktop, Codex, Claude
+**På Mac eller Windows-PC** set eit installasjonsprogram med eitt klikk opp Fontes i Claude Desktop, Codex (og ChatGPT-skrivebordsappen), Claude
 Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio og Cline, i kvar av dei som finst på
 datamaskina di, og tilbyr deretter å leggje til nøklane dine. Last ned installasjonsprogrammet for datamaskina di
 frå den [nyaste utgjevinga](https://github.com/ykarapazar/fontes/releases/latest), og avslutt desse
@@ -355,7 +355,7 @@ Filter per jurisdiksjon (ukjende filternamn blir avviste med lista over gyldige)
 
 ## Installering
 
-Steg for steg for kvar app (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Steg for steg for kvar app (Claude Desktop, ChatGPT-skrivebordsapp, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Utviklarar:** du treng [uv](https://docs.astral.sh/uv/getting-started/installation/).

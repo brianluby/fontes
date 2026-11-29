@@ -5,7 +5,7 @@
 A Fontes lehetővé teszi, hogy az MI-alkalmazása közvetlenül bírósági és állami webhelyeken
 keressen bírósági határozatokat és jogszabályokat, 125 joghatóságban. Minden találat
 az eredetire hivatkozik. Szabványos MCP-szerver, így minden olyan alkalmazásban működik, amely
-helyi MCP-szervert tud futtatni: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub
+helyi MCP-szervert tud futtatni: Claude Desktop, ChatGPT (asztali alkalmazás), Codex, Claude Code, Cursor, VS Code (GitHub
 Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline és mások.
 
 Válassza ki az alkalmazását, kövesse a lépéseit, majd
@@ -26,7 +26,7 @@ Egy terminálban:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-A Codex CLI és a Codex IDE-bővítmény ugyanezt a beállítást használja (`~/.codex/config.toml`).
+A Codex CLI, a Codex IDE-bővítmény és a ChatGPT asztali alkalmazás ugyanezt a beállítást használja (`~/.codex/config.toml`). A ChatGPT-alkalmazásban a Fontes ezután a **Settings**, **Plugins**, **MCPs** alatt jelenik meg.
 Szüksége lesz az [uv](#szüksége-lesz-az-uv-re)-re.
 
 ## Claude Code
@@ -138,7 +138,7 @@ alkalmazásból, és nyissa meg még egyszer.
 ## Egykattintásos telepítő (Mac és Windows)
 
 A telepítő egyszerre az összes alkalmazásában beállítja a Fontest: a Claude Desktopban, a
-Codexben, a Claude Code-ban, a Cursorban, a VS Code-ban (GitHub Copilot), a Windsurfben, a Gemini
+Codexben (és a ChatGPT asztali alkalmazásban), a Claude Code-ban, a Cursorban, a VS Code-ban (GitHub Copilot), a Windsurfben, a Gemini
 CLI-ben, a Zedben, az LM Studióban és a Cline-ban.
 
 **Mielőtt elkezdené:** lépjen ki teljesen ezekből az alkalmazásokból. Ez a Claude Code esetében

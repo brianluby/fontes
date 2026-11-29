@@ -100,7 +100,7 @@ Fontes কোন কোন এখতিয়ারে অনুসন্ধা�
 2. **অ্যাপটি রিস্টার্ট করুন।** এটি পুরোপুরি বন্ধ করে আবার খুলুন।
 3. **জিজ্ঞাসা করুন:** *"Fontes কোন কোন এখতিয়ারে অনুসন্ধান করতে পারে?"* এটি দেশগুলোর তালিকা দেবে।
 
-**Mac বা Windows-এ**, এক-ক্লিকের একটি ইনস্টলার আপনার কম্পিউটারে থাকা Claude Desktop, Codex, Claude Code, Cursor,
+**Mac বা Windows-এ**, এক-ক্লিকের একটি ইনস্টলার আপনার কম্পিউটারে থাকা Claude Desktop, Codex (এবং ChatGPT ডেস্কটপ অ্যাপ), Claude Code, Cursor,
 VS Code, Windsurf, Gemini CLI, Zed, LM Studio ও Cline-এর প্রতিটিতে Fontes সেট আপ করে, তারপর আপনার কী (key) যোগ
 করার প্রস্তাব দেয়। [সর্বশেষ রিলিজ](https://github.com/ykarapazar/fontes/releases/latest) থেকে আপনার কম্পিউটারের ইনস্টলারটি ডাউনলোড করুন
 এবং এটি চালানোর আগে ওই অ্যাপগুলো বন্ধ করুন। বিস্তারিত:
@@ -346,7 +346,7 @@ OFF = উৎসের শর্ত অনুযায়ী অপারেট�
 
 ## ইনস্টল
 
-প্রতিটি অ্যাপের জন্য ধাপে ধাপে নির্দেশনা (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+প্রতিটি অ্যাপের জন্য ধাপে ধাপে নির্দেশনা (Claude Desktop, ChatGPT ডেস্কটপ অ্যাপ, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md)।
 
 **ডেভেলপার:** আপনার [uv](https://docs.astral.sh/uv/getting-started/installation/) প্রয়োজন।

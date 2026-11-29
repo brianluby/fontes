@@ -4,7 +4,7 @@
 
 Fontes gerir gervigreindarforritinu þínu kleift að fletta upp dómum og löggjöf í rauntíma á vefsíðum dómstóla og
 stjórnvalda í 125 lögsögum. Hver niðurstaða tengir á frumritið. Þetta er staðlaður MCP-þjónn,
-svo hann virkar í hvaða forriti sem getur keyrt staðbundinn MCP-þjón: Claude Desktop, Codex, Claude
+svo hann virkar í hvaða forriti sem getur keyrt staðbundinn MCP-þjón: Claude Desktop, ChatGPT (skjáforrit), Codex, Claude
 Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline og fleirum.
 
 Veldu forritið þitt, fylgdu skrefunum fyrir það og [athugaðu svo hvort það virki](#athugaðu-hvort-það-virki).
@@ -24,7 +24,7 @@ Veldu forritið þitt, fylgdu skrefunum fyrir það og [athugaðu svo hvort þa�
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI og Codex-viðbótin fyrir IDE deila þessari stillingu (`~/.codex/config.toml`).
+Codex CLI, Codex-viðbótin fyrir IDE og ChatGPT-skjáforritið deila þessari stillingu (`~/.codex/config.toml`). Í ChatGPT-forritinu birtist Fontes síðan undir **Settings**, **Plugins**, **MCPs**.
 Þú þarft [uv](#þú-þarft-uv).
 
 ## Claude Code
@@ -130,7 +130,7 @@ lista yfir lönd. Ef það gerir það ekki, lokaðu forritinu og opnaðu það 
 
 ## Uppsetningarforrit með einum smelli (Mac og Windows)
 
-Uppsetningarforritið setur Fontes upp í öllum forritunum þínum í einu: Claude Desktop, Codex,
+Uppsetningarforritið setur Fontes upp í öllum forritunum þínum í einu: Claude Desktop, Codex (og ChatGPT-skjáforritið),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio og Cline.
 
 **Áður en þú byrjar:** lokaðu hverju þessara forrita alveg. Það skiptir mestu fyrir Claude Code:

@@ -93,7 +93,7 @@ fontesmcp@proton.me。該來源會改正或者關忒。
 ## Fontes 同雲端託管个法律研究工具有麼个無共樣？
 
 - **佢在你个電腦頂執行。** 無 Fontes 伺服器，也無帳號。這也係講佢單淨做得在能啟動本機 MCP 伺服器个應用程式
-  肚項用（Claude Desktop、Codex、Cursor、VS Code 等等），毋做得在單淨接受託管連接器个純網頁應用程式肚項用。
+  肚項用（Claude Desktop、ChatGPT 桌面應用程式、Codex、Cursor、VS Code 等等），毋做得在單淨接受託管連接器个純網頁應用程式肚項用。
 - **佢無資料庫。** 每一擺檢索都即時送到發布者自家个網站或者 API，所以結果同來源共樣新，檢索个品質也看來源
   本身。無根據精選索引个語意檢索。
 - **佢無設使用上限。** Fontes 無每月个呼叫次數上限。佢會為送到每一个網站个請求設定間隔，而且有兜來源會限制
@@ -106,7 +106,7 @@ fontesmcp@proton.me。該來源會改正或者關忒。
 任何做得執行本機（stdio）伺服器个 MCP 應用程式，例如 Claude Desktop、Claude Code、Codex、Cursor、
 VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、LM Studio 同 Cline。Fontes 做得在 macOS、Windows 同
 Linux 頂執行，凡係 uv 做得執行个所在都做得（Python 3.13+）。在 Mac 或者 Windows 電腦頂，一鍵安裝程式
-會一擺設定好 Claude Desktop、Codex、Claude Code、Cursor、VS Code、Windsurf、Gemini CLI、Zed、
+會一擺設定好 Claude Desktop、Codex（同 ChatGPT 桌面應用程式）、Claude Code、Cursor、VS Code、Windsurf、Gemini CLI、Zed、
 LM Studio 同 Cline。每一个應用程式个步驟：[INSTALL.md](INSTALL.md)。
 
 ## 𠊎做得貢獻程式碼無？

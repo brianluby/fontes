@@ -93,7 +93,7 @@ Fontes གིས་ ཁྲིམས་ཀྱི་དབང་ཁོངས་ག
 3. **འདྲི:** *"Fontes གིས་ ཁྲིམས་ཀྱི་དབང་ཁོངས་ག་ཅི་ཚུ་ནང་ འཚོལ་ཞིབ་འབད་ཚུགས་ག?"* དེ་གིས་ རྒྱལ་ཁབ་ཚུ་གི་ཐོ་ སྟོན་དགོ།
 
 **Mac ཡང་ན་ Windows གུ་** ཨེབ་ཐེངས་གཅིག་གི་ གཞི་བཙུགས་ལས་རིམ་གྱིས་ ཁྱོད་ཀྱི་གློག་རིག་གུ་ཡོད་པའི་ Claude Desktop,
-Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio དང་ Cline རེ་རེ་ནང་ Fontes གཞི་སྒྲིག་འབད་ཞིནམ་ལས་
+Codex (དང་ ChatGPT desktop app), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio དང་ Cline རེ་རེ་ནང་ Fontes གཞི་སྒྲིག་འབད་ཞིནམ་ལས་
 ཁྱོད་ཀྱི་ལྡེ་མིག་ཚུ་ ཁ་སྐོང་རྐྱབ་ནི་ ཞུཝ་ཨིན། ཁྱོད་ཀྱི་གློག་རིམ་གི་ གཞི་བཙུགས་ལས་རིམ་འདི་ [འགྲེམ་སྤེལ་གསར་ཤོས](https://github.com/ykarapazar/fontes/releases/latest) ལས་
 ཕབ་ལེན་འབད་ཞིནམ་ལས་ དེ་ མ་གཡོག་བཀོལ་བའི་ཧེ་མ་ གློག་རིམ་དེ་ཚུ་ ཁ་བསྡམས། རྒྱས་བཤད:
 [INSTALL.md](INSTALL.md#ཨེབཐེངསགཅིགགི-གཞིབཙུགསལསརིམ-mac-དང-windows)།
@@ -344,7 +344,7 @@ OFF = འབྱུང་ཁུངས་ཀྱི་ཆ་རྐྱེན་ལ�
 
 ## གཞི་བཙུགས
 
-གློག་རིམ་རེ་རེའི་དོན་ལུ་ རིམ་པ་རེ་རེ་བཞིན (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+གློག་རིམ་རེ་རེའི་དོན་ལུ་ རིམ་པ་རེ་རེ་བཞིན (Claude Desktop, ChatGPT desktop app, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md)།
 
 **གོང་འཕེལ་པ:** ཁྱོད་ལུ་ [uv](https://docs.astral.sh/uv/getting-started/installation/) དགོ།

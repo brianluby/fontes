@@ -132,7 +132,7 @@ V prijavo ne vpisujte podatkov o strankah ali zaupnih dejstev.
 
 - **Deluje v vašem računalniku.** Ni strežnika Fontes in ni uporabniškega računa. To pomeni
   tudi, da deluje le v aplikacijah, ki lahko zaženejo lokalni strežnik MCP (Claude Desktop,
-  Codex, Cursor, VS Code in podobne), ne pa v izključno spletnih aplikacijah, ki sprejemajo le
+  namizna aplikacija ChatGPT, Codex, Cursor, VS Code in podobne), ne pa v izključno spletnih aplikacijah, ki sprejemajo le
   gostovane povezovalnike.
 - **Nima zbirke podatkov.** Vsako iskanje gre v živo na spletno stran ali API izdajatelja, zato
   so rezultati tako ažurni kot vir, kakovost iskanja pa je kakovost samega vira. Ni semantičnega
@@ -150,7 +150,7 @@ V prijavo ne vpisujte podatkov o strankah ali zaupnih dejstev.
 Z vsako aplikacijo MCP, ki lahko zažene lokalni (stdio) strežnik, na primer Claude Desktop,
 Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio in
 Cline. Fontes deluje v sistemih macOS, Windows in Linux, povsod, kjer deluje uv (Python 3.13+).
-Na Macu ali Windows PC-ju namestitveni program z enim klikom naenkrat nastavi Claude Desktop, Codex, Claude Code,
+Na Macu ali Windows PC-ju namestitveni program z enim klikom naenkrat nastavi Claude Desktop, Codex (in namizna aplikacija ChatGPT), Claude Code,
 Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio in Cline. Koraki za vsako aplikacijo: [INSTALL.md](INSTALL.md).
 
 ## Ali lahko prispevam kodo?

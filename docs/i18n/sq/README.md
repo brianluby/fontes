@@ -106,7 +106,7 @@ Gjendja e burimeve (kontrollohet çdo ditë): [ykarapazar.github.io/fontes/statu
 2. **Rinisni aplikacionin.** Mbylleni plotësisht dhe hapeni sërish.
 3. **Pyesni:** *"Në cilat juridiksione mund të kërkojë Fontes?"* Duhet të listojë vendet.
 
-**Në Mac ose në kompjuterin me Windows**, një instalues me një klik e konfiguron Fontes në Claude Desktop, Codex, Claude Code,
+**Në Mac ose në kompjuterin me Windows**, një instalues me një klik e konfiguron Fontes në Claude Desktop, Codex (dhe aplikacioni desktop ChatGPT), Claude Code,
 Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio dhe Cline, në secilin prej tyre që gjendet në
 kompjuterin tuaj, pastaj ofron të shtojë çelësat tuaj. Shkarkoni instaluesin për kompjuterin tuaj nga
 [versioni më i fundit](https://github.com/ykarapazar/fontes/releases/latest) dhe mbyllini këto aplikacione para
@@ -382,7 +382,7 @@ Filtrat sipas juridiksionit (emrat e panjohur të filtrave refuzohen me listën 
 
 ## Instalimi
 
-Hap pas hapi për çdo aplikacion (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Hap pas hapi për çdo aplikacion (Claude Desktop, aplikacioni desktop ChatGPT, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Zhvilluesit:** ju duhet [uv](https://docs.astral.sh/uv/getting-started/installation/).

@@ -102,7 +102,7 @@ Mbiru cosaan yi (ñu saytu ko bés bu nekk): [ykarapazar.github.io/fontes/status
 2. **Tàmbaliwaatal aplikasioŋ bi.** Tëjal ko ba mu jeex te nga ubbiwaat ko.
 3. **Laajal:** *"Ci ban juridiction la Fontes mën a wut?"* Dafa war a joxe limu réew yi.
 
-**Ci Mac walla PC Windows**, programu samp (installer) ci benn klig dafay samp Fontes ci Claude Desktop, Codex, Claude Code,
+**Ci Mac walla PC Windows**, programu samp (installer) ci benn klig dafay samp Fontes ci Claude Desktop, Codex (ak aplikasioŋ ChatGPT bu desktop bi), Claude Code,
 Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ak Cline, ci bu nekk ci yu nekk ci sa ordinatëer, te
 ginnaaw loolu dafay la laaj ndax mu yokk say caabi. Yebal programu samp bi ci [sumb bu mujj bi](https://github.com/ykarapazar/fontes/releases/latest) te
 tëjal aplikasioŋ yooyu balaa ngay ko doxal. Leeral yi:
@@ -371,7 +371,7 @@ Filtre yi ci juridiction bu nekk (turu filtre yu ñu xamul dañu leen di bañ, a
 
 ## Samp
 
-Tànk-tànk ngir aplikasioŋ bu nekk (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
+Tànk-tànk ngir aplikasioŋ bu nekk (Claude Desktop, aplikasioŋ ChatGPT bu desktop bi, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
 LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Defarkat yi:** soxla ngeen [uv](https://docs.astral.sh/uv/getting-started/installation/).

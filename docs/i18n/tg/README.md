@@ -98,7 +98,7 @@ Fontes дар кадом юрисдиксияҳо ҷустуҷӯ карда ме
 3. **Пурсед:** *"Fontes дар кадом юрисдиксияҳо ҷустуҷӯ карда метавонад?"* Он бояд бо рӯйхати
    кишварҳо ҷавоб диҳад.
 
-**Дар Mac ё компютери Windows** насбкунанда бо як пахш Fontes-ро дар Claude Desktop, Codex, Claude Code, Cursor, VS
+**Дар Mac ё компютери Windows** насбкунанда бо як пахш Fontes-ро дар Claude Desktop, Codex (ва барномаи десктопии ChatGPT), Claude Code, Cursor, VS
 Code, Windsurf, Gemini CLI, Zed, LM Studio ва Cline, дар ҳар кадоме, ки дар компютери шумост, танзим
 мекунад, сипас пешниҳод мекунад, ки калидҳои шуморо илова кунад. Насбкунандаи компютери худро аз [нашри
 охирин](https://github.com/ykarapazar/fontes/releases/latest) боргирӣ кунед ва пеш аз иҷро кардани
@@ -354,7 +354,7 @@ Yüce Karapazar
 
 ## Насб
 
-Қадам ба қадам барои ҳар барнома (Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+Қадам ба қадам барои ҳар барнома (Claude Desktop, барномаи десктопии ChatGPT, Codex, Claude Code, Cursor, VS Code,
 Gemini CLI, Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Таҳиягарон:** ба шумо [uv](https://docs.astral.sh/uv/getting-started/installation/) лозим аст.

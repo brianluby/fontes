@@ -105,7 +105,7 @@ Lähteiden tila (tarkistetaan päivittäin): [ykarapazar.github.io/fontes/status
 2. **Käynnistä sovellus uudelleen.** Sulje se kokonaan ja avaa uudelleen.
 3. **Kysy:** *”Mistä lainkäyttöalueista Fontes voi hakea?”* Sen pitäisi luetella maat.
 
-**Macilla tai Windows-tietokoneella** yhden napsautuksen asennusohjelma ottaa Fontesin käyttöön Claude Desktopissa, Codexissa,
+**Macilla tai Windows-tietokoneella** yhden napsautuksen asennusohjelma ottaa Fontesin käyttöön Claude Desktopissa, Codexissa (ja ChatGPT-työpöytäsovelluksessa),
 Claude Codessa, Cursorissa, VS Codessa, Windsurfissa, Gemini CLI:ssä, Zedissä, LM Studiossa ja
 Clinessä, jokaisessa niistä, joka on tietokoneellasi, ja tarjoutuu sitten lisäämään avaimesi. Lataa
 asennusohjelma tietokoneellesi [uusimmasta julkaisusta](https://github.com/ykarapazar/fontes/releases/latest)
@@ -378,7 +378,7 @@ Lainkäyttöaluekohtaiset suodattimet (tuntemattomat suodatinnimet hylätään j
 
 ## Asennus
 
-Vaihe vaiheelta jokaiselle sovellukselle (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Vaihe vaiheelta jokaiselle sovellukselle (Claude Desktop, ChatGPT-työpöytäsovellus, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Kehittäjät:** tarvitset [uv](https://docs.astral.sh/uv/getting-started/installation/)-työkalun.

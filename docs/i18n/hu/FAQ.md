@@ -115,7 +115,7 @@ lekérési korlátai), írjon a fontesmcp@proton.me címre. A forrást kijavítj
 
 - **Az Ön számítógépén fut.** Nincs Fontes-szerver, és nincs fiók. Ez azt is jelenti, hogy csak
   olyan alkalmazásokban működik, amelyek helyi MCP-szervert tudnak indítani (Claude Desktop,
-  Codex, Cursor, VS Code és hasonlók), a csak hosztolt csatlakozókat elfogadó, kizárólag
+  ChatGPT asztali alkalmazás, Codex, Cursor, VS Code és hasonlók), a csak hosztolt csatlakozókat elfogadó, kizárólag
   webes alkalmazásokban nem.
 - **Nincs adatbázisa.** Minden keresés élőben jut el a kiadó saját webhelyére vagy API-jához, így
   a találatok annyira naprakészek, mint a forrás, és a keresés minősége a forrásé. Nincs
@@ -134,7 +134,7 @@ Bármely MCP-alkalmazással, amely helyi (stdio) szervert tud futtatni, példáu
 Desktoppal, a Claude Code-dal, a Codexszel, a Cursorral, a VS Code-dal (GitHub Copilot), a
 Gemini CLI-vel, a Windsurffel, a Zeddel, az LM Studióval és a Cline-nal. A Fontes macOS-en,
 Windowson és Linuxon fut, mindenhol, ahol az uv fut (Python 3.13+). Macen vagy Windows PC-n egy egykattintásos telepítő
-egy lépésben beállítja a Claude Desktopot, a Codexet, a Claude Code-ot, a Cursort, a VS Code-ot, a
+egy lépésben beállítja a Claude Desktopot, a Codexet (és a ChatGPT asztali alkalmazást), a Claude Code-ot, a Cursort, a VS Code-ot, a
 Windsurfot, a Gemini CLI-t, a Zedet, az LM Studiót és a Cline-t.
 Lépések az egyes alkalmazásokhoz: [INSTALL.md](INSTALL.md).
 

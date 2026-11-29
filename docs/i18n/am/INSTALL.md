@@ -4,7 +4,7 @@
 
 Fontes የ AI መተግበሪያዎ በ125 የሕግ ክልሎች (jurisdictions) የፍርድ ቤት ውሳኔዎችንና ሕጎችን በፍርድ ቤትና
 በመንግሥት ድረ ገጾች ላይ በቀጥታ እንዲፈልግ ያስችለዋል። እያንዳንዱ ውጤት ከዋናው ጋር ያገናኛል። መደበኛ የ MCP አገልጋይ
-ስለሆነ፣ አካባቢያዊ (local) የ MCP አገልጋይ ማስኬድ በሚችል በማንኛውም መተግበሪያ ውስጥ ይሠራል፦ Claude Desktop፣ Codex፣
+ስለሆነ፣ አካባቢያዊ (local) የ MCP አገልጋይ ማስኬድ በሚችል በማንኛውም መተግበሪያ ውስጥ ይሠራል፦ Claude Desktop፣ ChatGPT (ዴስክቶፕ መተግበሪያ)፣ Codex፣
 Claude Code፣ Cursor፣ VS Code (GitHub Copilot)፣ Gemini CLI፣ Windsurf፣ Zed፣ LM Studio፣ Cline እና ሌሎችም።
 
 መተግበሪያዎን ይምረጡ፣ ደረጃዎቹን ይከተሉ፣ ከዚያም [መሥራቱን ያረጋግጡ](#መሥራቱን-ማረጋገጥ)።
@@ -24,7 +24,7 @@ Claude Code፣ Cursor፣ VS Code (GitHub Copilot)፣ Gemini CLI፣ Windsurf፣ Z
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-የ Codex CLI እና የ Codex IDE ቅጥያ (extension) ይህን ቅንብር ይጋራሉ (`~/.codex/config.toml`)።
+የ Codex CLI፣ የ Codex IDE ቅጥያ (extension) እና የ ChatGPT ዴስክቶፕ መተግበሪያ ይህን ቅንብር ይጋራሉ (`~/.codex/config.toml`)። በ ChatGPT መተግበሪያ ውስጥ Fontes ከዚያ በ **Settings**፣ **Plugins**፣ **MCPs** ስር ይታያል።
 [uv](#uv-ያስፈልግዎታል) ያስፈልግዎታል።
 
 ## Claude Code
@@ -129,7 +129,7 @@ Astral የተገኘ ትንሽ ነፃ መሣሪያ ነው። ለመጫን [የ As
 
 ## በአንድ ጠቅታ የሚጭን መጫኛ (Mac እና Windows)
 
-መጫኛው Fontesን በሁሉም መተግበሪያዎችዎ ውስጥ በአንድ ጊዜ ያዘጋጃል፦ Claude Desktop፣ Codex፣ Claude Code፣ Cursor፣ VS
+መጫኛው Fontesን በሁሉም መተግበሪያዎችዎ ውስጥ በአንድ ጊዜ ያዘጋጃል፦ Claude Desktop፣ Codex (እና የ ChatGPT ዴስክቶፕ መተግበሪያ)፣ Claude Code፣ Cursor፣ VS
 Code (GitHub Copilot)፣ Windsurf፣ Gemini CLI፣ Zed፣ LM Studio እና Cline።
 
 **ከመጀመርዎ በፊት:** ከእነዚህ መተግበሪያዎች እያንዳንዱን ሙሉ በሙሉ ይዝጉ። ይህ ይበልጥ የሚያስፈልገው ለ Claude Code ነው፦

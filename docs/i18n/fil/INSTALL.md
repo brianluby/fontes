@@ -5,7 +5,7 @@
 Binibigyang-daan ng Fontes ang iyong AI app na maghanap ng mga desisyon ng korte at lehislasyon nang live sa
 mga website ng mga korte at ng pamahalaan sa 125 hurisdiksyon. Bawat resulta ay may link sa orihinal
 na dokumento. Ito ay isang karaniwang MCP server, kaya gumagana ito sa anumang app na kayang magpatakbo ng
-lokal na MCP server: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI,
+lokal na MCP server: Claude Desktop, ChatGPT (desktop app), Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio, Cline at iba pa.
 
 Piliin ang iyong app, sundin ang mga hakbang nito, at saka [tingnan kung gumagana ito](#pagtingin-kung-gumagana-ito).
@@ -25,7 +25,7 @@ Sa isang terminal:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Pinagsasaluhan ng Codex CLI at ng Codex IDE extension ang setting na ito (`~/.codex/config.toml`).
+Pinagsasaluhan ng Codex CLI, ng Codex IDE extension, at ng ChatGPT desktop app ang setting na ito (`~/.codex/config.toml`). Sa ChatGPT app, lumalabas ang Fontes sa ilalim ng **Settings**, **Plugins**, **MCPs**.
 Kailangan mo ng [uv](#kailangan-mo-ng-uv).
 
 ## Claude Code
@@ -135,7 +135,7 @@ ng listahan ng mga bansa. Kung hindi, isara at buksang muli ang app nang isa pan
 ## One-click installer (Mac at Windows)
 
 Sine-set up ng installer ang Fontes sa lahat ng iyong app nang sabay-sabay: Claude Desktop,
-Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio at Cline.
+Codex (at ang ChatGPT desktop app), Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio at Cline.
 
 **Bago ka magsimula:** isara nang tuluyan ang bawat isa sa mga app na ito. Pinakamahalaga ito para sa Claude
 Code: habang tumatakbo ito, isinusulat nitong muli ang `~/.claude.json` at maaaring mabura ang binago ng

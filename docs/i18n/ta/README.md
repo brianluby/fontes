@@ -95,7 +95,7 @@ Fontes எந்த அதிகார வரம்புகளில் தே�
 2. **செயலியை மறுதொடக்கம் செய்யவும்.** அதை முழுமையாக மூடி மீண்டும் திறக்கவும்.
 3. **கேளுங்கள்:** *"Fontes எந்த அதிகார வரம்புகளில் தேட முடியும்?"* அது நாடுகளைப் பட்டியலிட வேண்டும்.
 
-**Mac அல்லது Windows கணினியில்**, ஒரே சொடுக்கு நிறுவி Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI,
+**Mac அல்லது Windows கணினியில்**, ஒரே சொடுக்கு நிறுவி Claude Desktop, Codex (மற்றும் ChatGPT டெஸ்க்டாப் செயலி), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI,
 Zed, LM Studio மற்றும் Cline ஆகியவற்றில், உங்கள் கணினியில் உள்ள ஒவ்வொன்றிலும், Fontes-ஐ அமைத்து, பின்னர் உங்கள்
 விசைகளைச் சேர்க்க முன்வருகிறது. உங்கள் கணினிக்கான நிறுவியைச் [சமீபத்திய வெளியீட்டிலிருந்து](https://github.com/ykarapazar/fontes/releases/latest) பதிவிறக்கி, அதை இயக்குவதற்கு முன் அந்தச்
 செயலிகளை மூடவும். விவரங்கள்:
@@ -343,7 +343,7 @@ OFF = மூலத்தின் நிபந்தனைகளுக்கு 
 
 ## நிறுவுதல்
 
-ஒவ்வொரு செயலிக்குமான படிப்படியான வழிமுறைகள் (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+ஒவ்வொரு செயலிக்குமான படிப்படியான வழிமுறைகள் (Claude Desktop, ChatGPT டெஸ்க்டாப் செயலி, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **உருவாக்குநர்கள்:** உங்களுக்கு [uv](https://docs.astral.sh/uv/getting-started/installation/) தேவை.

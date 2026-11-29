@@ -96,7 +96,7 @@ Fontes ямар харьяаллуудаас хайж чадах вэ?
 2. **Аппыг дахин эхлүүлнэ үү.** Бүрэн хаагаад дахин нээнэ үү.
 3. **Асуу:** *"Fontes ямар харьяаллуудаас хайж чадах вэ?"* Энэ нь улсуудын жагсаалт гаргах ёстой.
 
-**Mac эсвэл Windows дээр** нэг товшилтын суулгагч Fontes-ийг Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+**Mac эсвэл Windows дээр** нэг товшилтын суулгагч Fontes-ийг Claude Desktop, Codex (болон ChatGPT desktop app), Claude Code, Cursor, VS Code,
 Windsurf, Gemini CLI, Zed, LM Studio болон Cline-д — таны компьютер дээр байгаа бүрд нь — тохируулж,
 дараа нь түлхүүрээ нэмэхийг санал болгоно. Суулгагчийг компьютерт зориулж [хамгийн сүүлийн
 хувилбараас](https://github.com/ykarapazar/fontes/releases/latest) татаж аваад, ажиллуулахаасаа өмнө
@@ -350,7 +350,7 @@ OFF = эх сурвалжийн нөхцөлөөр операторын зөвш
 
 ## Суулгах
 
-Апп тус бүрийн алхмууд (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Апп тус бүрийн алхмууд (Claude Desktop, ChatGPT desktop app, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Хөгжүүлэгчид:** [uv](https://docs.astral.sh/uv/getting-started/installation/) хэрэгтэй.

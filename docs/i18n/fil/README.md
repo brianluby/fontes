@@ -92,7 +92,7 @@ Kalagayan ng mga sanggunian (sinusuri araw-araw): [ykarapazar.github.io/fontes/s
 2. **I-restart ang app.** Isara nang tuluyan ang app at buksan itong muli.
 3. **Itanong:** *"Aling mga hurisdiksyon ang kayang hanapan ng Fontes?"* Dapat nitong ilista ang mga bansa.
 
-**Sa Mac o Windows PC**, sine-set up ng one-click installer ang Fontes sa Claude Desktop, Codex, Claude Code, Cursor,
+**Sa Mac o Windows PC**, sine-set up ng one-click installer ang Fontes sa Claude Desktop, Codex (at ang ChatGPT desktop app), Claude Code, Cursor,
 VS Code, Windsurf, Gemini CLI, Zed, LM Studio at Cline, sa bawat isa na nasa iyong computer, at saka
 nag-aalok na idagdag ang iyong mga key. I-download ang installer para sa iyong computer mula sa
 [pinakabagong release](https://github.com/ykarapazar/fontes/releases/latest) at isara ang mga app na iyon
@@ -349,7 +349,7 @@ ng mga valid):
 
 ## Pag-install
 
-Hakbang-hakbang para sa bawat app (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
+Hakbang-hakbang para sa bawat app (Claude Desktop, ChatGPT desktop app, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
 LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Mga developer:** kailangan mo ng [uv](https://docs.astral.sh/uv/getting-started/installation/).

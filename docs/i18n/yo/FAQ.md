@@ -105,7 +105,7 @@ Má ṣe fi àlàyé oníbàárà tàbí ìwífún àṣírí sínú ìròyìn.
 ## Báwo ni Fontes ṣe yàtọ̀ sí àwọn irinṣẹ́ ìwádìí òfin orí ayélujára?
 
 - **Ó ń ṣiṣẹ́ lórí kọ̀ǹpútà rẹ.** Kò sí sáfà Fontes kò sì sí àkọọ́lẹ̀. Èyí tún túmọ̀ sí pé ó ń ṣiṣẹ́ kìkì
-  nínú àwọn áàpù tí ó lè bẹ̀rẹ̀ sáfà MCP lórí kọ̀ǹpútà rẹ (Claude Desktop, Codex, Cursor, VS Code àti
+  nínú àwọn áàpù tí ó lè bẹ̀rẹ̀ sáfà MCP lórí kọ̀ǹpútà rẹ (Claude Desktop, áàpù ChatGPT lórí kọ̀ǹpútà, Codex, Cursor, VS Code àti
   irúfẹ́ wọn), kì í ṣe nínú àwọn áàpù orí ayélujára nìkan tí ó ń gba connector orí ayélujára nìkan.
 - **Kò ní ibi ìpamọ́ dátà.** Ìwádìí kọ̀ọ̀kan ń lọ ní tààrà àti láàyè sí ojú-ìwé ayélujára tàbí API ti
   olùtẹ̀jáde fúnra rẹ̀, nítorí náà àwọn èsì jẹ́ tuntun bí orísun náà, dídára ìwádìí sì jẹ́ ti orísun
@@ -119,7 +119,7 @@ Má ṣe fi àlàyé oníbàárà tàbí ìwífún àṣírí sínú ìròyìn.
 
 Áàpù MCP èyíkéyìí tí ó lè ṣe ìfilọ́lẹ̀ sáfà lórí kọ̀ǹpútà (stdio), fún àpẹẹrẹ Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio àti Cline. Fontes ń ṣiṣẹ́ lórí
-macOS, Windows àti Linux, níbikíbi tí uv bá ti ń ṣiṣẹ́ (Python 3.13+). Lórí Mac tàbí Windows PC, ẹ̀rọ ìfisílẹ̀ onítẹ̀-ẹ̀ẹ̀kan ń ṣètò Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio àti Cline lẹ́ẹ̀kan náà. Àwọn ìgbésẹ̀ fún áàpù
+macOS, Windows àti Linux, níbikíbi tí uv bá ti ń ṣiṣẹ́ (Python 3.13+). Lórí Mac tàbí Windows PC, ẹ̀rọ ìfisílẹ̀ onítẹ̀-ẹ̀ẹ̀kan ń ṣètò Claude Desktop, Codex (àti áàpù ChatGPT lórí kọ̀ǹpútà), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio àti Cline lẹ́ẹ̀kan náà. Àwọn ìgbésẹ̀ fún áàpù
 kọ̀ọ̀kan: [INSTALL.md](INSTALL.md).
 
 ## Ṣé mo lè ṣe àfikún kóòdù?

@@ -95,7 +95,7 @@ Fontes ले कुन-कुन क्षेत्राधिकारमा 
 2. **एप फेरि सुरु गर्नुहोस्।** यसलाई पूर्ण रूपमा बन्द गरी फेरि खोल्नुहोस्।
 3. **सोध्नुहोस्:** *"Fontes ले कुन-कुन क्षेत्राधिकारमा खोज्न सक्छ?"* यसले देशहरूको सूची दिनुपर्छ।
 
-**Mac वा Windows मा**, एक-क्लिक इन्स्टलरले तपाईंको कम्प्युटरमा भएका Claude Desktop, Codex, Claude Code, Cursor,
+**Mac वा Windows मा**, एक-क्लिक इन्स्टलरले तपाईंको कम्प्युटरमा भएका Claude Desktop, Codex (र ChatGPT डेस्कटप एप), Claude Code, Cursor,
 VS Code, Windsurf, Gemini CLI, Zed, LM Studio र Cline मध्ये प्रत्येकमा Fontes सेट अप गर्छ, त्यसपछि तपाईंका
 कुञ्जी (keys) थप्न प्रस्ताव गर्छ। तपाईंको कम्प्युटरका लागि इन्स्टलर [पछिल्लो रिलिज](https://github.com/ykarapazar/fontes/releases/latest) बाट डाउनलोड गर्नुहोस् र यसलाई
 चलाउनुअघि ती एपहरू बन्द गर्नुहोस्। विवरण:
@@ -342,7 +342,7 @@ OFF = स्रोतका सर्तहरूमा सञ्चालक (o
 
 ## इन्स्टल
 
-प्रत्येक एपका लागि चरणबद्ध निर्देशन (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
+प्रत्येक एपका लागि चरणबद्ध निर्देशन (Claude Desktop, ChatGPT डेस्कटप एप, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
 LM Studio, Cline): [INSTALL.md](INSTALL.md)।
 
 **डेभलपरहरू:** तपाईंलाई [uv](https://docs.astral.sh/uv/getting-started/installation/) चाहिन्छ।

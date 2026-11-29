@@ -5,7 +5,7 @@
 Fontes сиздин AI тиркемеңизге 125 юрисдикцияда сот чечимдерин жана мыйзамдарды сот
 жана мамлекеттик сайттардан түз издөөгө мүмкүндүк берет. Ар бир натыйжа түп нускага шилтеме
 берет. Бул стандарттуу MCP сервери, ошондуктан ал жергиликтүү MCP серверин иштете алган ар
-кандай тиркемеде иштейт: Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot),
+кандай тиркемеде иштейт: Claude Desktop, ChatGPT (десктоп колдонмосу), Codex, Claude Code, Cursor, VS Code (GitHub Copilot),
 Gemini CLI, Windsurf, Zed, LM Studio, Cline жана башкалар.
 
 Тиркемеңизди тандап, анын кадамдарын аткарыңыз, андан кийин
@@ -26,7 +26,7 @@ Gemini CLI, Windsurf, Zed, LM Studio, Cline жана башкалар.
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI жана Codex IDE кеңейтүүсү бул жөндөөнү бирге колдонушат (`~/.codex/config.toml`).
+Codex CLI, Codex IDE кеңейтүүсү жана ChatGPT десктоп колдонмосу бул жөндөөнү бирге колдонушат (`~/.codex/config.toml`). ChatGPT колдонмосунда Fontes андан кийин **Settings**, **Plugins**, **MCPs** астында көрүнөт.
 Сизге [uv](#uv-керек) керек.
 
 ## Claude Code
@@ -137,7 +137,7 @@ Astral'дын чакан акысыз куралы болгон **uv** мене�
 
 ## Бир басуу менен орнотуучу (Mac жана Windows)
 
-Орнотуучу Fontes'ти бардык тиркемелериңизде бир убакта орнотот: Claude Desktop, Codex,
+Орнотуучу Fontes'ти бардык тиркемелериңизде бир убакта орнотот: Claude Desktop, Codex (жана ChatGPT десктоп колдонмосу),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio жана Cline.
 
 **Баштоодон мурун:** бул тиркемелердин ар бирин толугу менен жабыңыз. Бул Claude Code үчүн

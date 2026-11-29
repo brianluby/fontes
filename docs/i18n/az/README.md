@@ -90,7 +90,7 @@ Mənbələrin vəziyyəti (hər gün yoxlanılır): [ykarapazar.github.io/fontes
 2. **Proqramı yenidən başladın.** Onu tamamilə bağlayın və yenidən açın.
 3. **Soruşun:** *"Fontes hansı yurisdiksiyalarda axtarış apara bilər?"* O, ölkələri sadalamalıdır.
 
-**Mac və ya Windows kompüterdə** bir kliklə quraşdırıcı Fontes-i Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+**Mac və ya Windows kompüterdə** bir kliklə quraşdırıcı Fontes-i Claude Desktop, Codex (və ChatGPT masaüstü tətbiqi), Claude Code, Cursor, VS Code,
 Windsurf, Gemini CLI, Zed, LM Studio və Cline-da, kompüterinizdə olan hər birində quraşdırır, sonra
 açarlarınızı əlavə etməyi təklif edir. Kompüterinizə uyğun quraşdırıcını [son
 buraxılışdan](https://github.com/ykarapazar/fontes/releases/latest) yükləyin və onu işə salmazdan
@@ -346,7 +346,7 @@ Yurisdiksiyalar üzrə filtrlər (naməlum filtr adları etibarlı olanların si
 
 ## Quraşdırma
 
-Hər proqram üçün addım-addım (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
+Hər proqram üçün addım-addım (Claude Desktop, ChatGPT masaüstü tətbiqi, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
 LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Tərtibatçılar:** [uv](https://docs.astral.sh/uv/getting-started/installation/) lazımdır.

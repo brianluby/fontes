@@ -90,7 +90,7 @@ AI иловангиз юрисдикция ва воситани танлайд�
 2. **Иловани қайта ишга туширинг.** Уни бутунлай ёпинг ва қайта очинг.
 3. **Сўранг:** *“Fontes қайси юрисдикцияларда қидира олади?”* У мамлакатлар рўйхатини бериши керак.
 
-**Mac ёки Windows ПК'да** бир босишда ўрнатувчи Fontes'ни Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+**Mac ёки Windows ПК'да** бир босишда ўрнатувчи Fontes'ни Claude Desktop, Codex (ва ChatGPT desktop иловаси), Claude Code, Cursor, VS Code,
 Windsurf, Gemini CLI, Zed, LM Studio ва Cline иловаларида, компьютерингиздаги ҳар бирида созлайди,
 сўнг калитларингизни қўшишни таклиф қилади. Компьютерингиз учун ўрнатувчини [охирги релиз](https://github.com/ykarapazar/fontes/releases/latest) саҳифасидан юклаб олинг
 ва уни ишга туширишдан олдин бу иловаларни ёпинг. Батафсил:
@@ -348,7 +348,7 @@ OFF = манбанинг шартлари операторнинг рухсат�
 
 ## Ўрнатиш
 
-Ҳар бир илова учун босқичма-босқич (Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+Ҳар бир илова учун босқичма-босқич (Claude Desktop, ChatGPT desktop иловаси, Codex, Claude Code, Cursor, VS Code,
 Gemini CLI, Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Дастурчилар:** сизга [uv](https://docs.astral.sh/uv/getting-started/installation/) керак.

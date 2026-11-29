@@ -114,7 +114,7 @@ Fontes მოწოდებულია „როგორც არის“, 
 
 - **ის მუშაობს თქვენს კომპიუტერზე.** Fontes-ის სერვერი და ანგარიში არ არსებობს. ეს ასევე
   ნიშნავს, რომ ის მუშაობს მხოლოდ იმ აპებში, რომლებსაც ლოკალური MCP სერვერის გაშვება შეუძლიათ
-  (Claude Desktop, Codex, Cursor, VS Code და მსგავსნი), და არა მხოლოდ ვებ აპებში, რომლებიც
+  (Claude Desktop, ChatGPT დესკტოპ აპი, Codex, Cursor, VS Code და მსგავსნი), და არა მხოლოდ ვებ აპებში, რომლებიც
   მხოლოდ ჰოსტინგზე განთავსებულ კონექტორებს იღებენ.
 - **მას არ აქვს მონაცემთა ბაზა.** ყოველი ძიება პირდაპირ მიდის გამომცემლის საკუთარ ვებსაიტზე ან
   API-ზე, ამიტომ შედეგები ისეთივე ახალია, როგორიც წყარო, ხოლო ძიების ხარისხი თავად წყაროს
@@ -132,7 +132,7 @@ Fontes მოწოდებულია „როგორც არის“, 
 ნებისმიერ MCP აპთან, რომელსაც ლოკალური (stdio) სერვერის გაშვება შეუძლია, მაგალითად Claude
 Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio და Cline. Fontes მუშაობს macOS-ზე, Windows-სა და Linux-ზე, ყველგან, სადაც uv მუშაობს
-(Python 3.13+). Mac-ზე ან Windows PC-ზე ერთი დაწკაპუნებით ინსტალერი ერთბაშად აყენებს Claude Desktop-ს, Codex-ს, Claude Code-ს, Cursor-ს, VS Code-ს, Windsurf-ს, Gemini CLI-ს, Zed-ს, LM Studio-სა და Cline-ს. თითოეული აპის ნაბიჯები: [INSTALL.md](INSTALL.md).
+(Python 3.13+). Mac-ზე ან Windows PC-ზე ერთი დაწკაპუნებით ინსტალერი ერთბაშად აყენებს Claude Desktop-ს, Codex-ს (და ChatGPT დესკტოპ აპს), Claude Code-ს, Cursor-ს, VS Code-ს, Windsurf-ს, Gemini CLI-ს, Zed-ს, LM Studio-სა და Cline-ს. თითოეული აპის ნაბიჯები: [INSTALL.md](INSTALL.md).
 
 ## შემიძლია თუ არა კოდის შეტანა
 

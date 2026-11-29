@@ -109,7 +109,7 @@ kufijtë tuaj të kërkesave), shkruani te fontesmcp@proton.me. Burimi do të rr
 
 - **Funksionon në kompjuterin tuaj.** Nuk ka server të Fontes dhe nuk ka llogari. Kjo do të thotë
   gjithashtu se funksionon vetëm në aplikacione që mund të nisin një server MCP lokal (Claude
-  Desktop, Codex, Cursor, VS Code dhe të ngjashme), jo në aplikacione vetëm web që pranojnë vetëm
+  Desktop, aplikacioni desktop ChatGPT, Codex, Cursor, VS Code dhe të ngjashme), jo në aplikacione vetëm web që pranojnë vetëm
   konektorë të strehuar.
 - **Nuk ka bazë të dhënash.** Çdo kërkim shkon drejtpërdrejt në faqen e internetit ose API-në e
   vetë botuesit, prandaj rezultatet janë po aq të përditësuara sa burimi, dhe cilësia e kërkimit
@@ -127,7 +127,7 @@ kufijtë tuaj të kërkesave), shkruani te fontesmcp@proton.me. Burimi do të rr
 Me çdo aplikacion MCP që mund të nisë një server lokal (stdio), për shembull Claude Desktop, Claude
 Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio dhe Cline.
 Fontes funksionon në macOS, Windows dhe Linux, kudo ku funksionon uv (Python 3.13+). Në Mac ose në Windows PC, një
-instalues me një klik konfiguron njëherësh Claude Desktop, Codex, Claude Code, Cursor, VS Code,
+instalues me një klik konfiguron njëherësh Claude Desktop, Codex (dhe aplikacioni desktop ChatGPT), Claude Code, Cursor, VS Code,
 Windsurf, Gemini CLI, Zed, LM Studio dhe Cline. Hapat për
 çdo aplikacion: [INSTALL.md](INSTALL.md).
 

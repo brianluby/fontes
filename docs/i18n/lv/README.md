@@ -97,7 +97,7 @@ Avotu statuss (pārbauda katru dienu): [ykarapazar.github.io/fontes/status/](htt
 3. **Pajautājiet:** *“Kurās jurisdikcijās Fontes var meklēt?”* Jums vajadzētu saņemt valstu
    sarakstu.
 
-**Mac vai Windows datorā** instalētājs ar vienu klikšķi iestata Fontes lietotnēs Claude Desktop, Codex, Claude Code,
+**Mac vai Windows datorā** instalētājs ar vienu klikšķi iestata Fontes lietotnēs Claude Desktop, Codex (un ChatGPT darbvirsmas lietotnē), Claude Code,
 Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio un Cline – katrā, kas ir jūsu datorā, – un
 piedāvā pievienot jūsu atslēgas. Lejupielādējiet instalētāju savam datoram no [jaunākās versijas](https://github.com/ykarapazar/fontes/releases/latest)
 un pirms tā palaišanas aizveriet šīs lietotnes. Sīkāk:
@@ -349,7 +349,7 @@ Filtri pa jurisdikcijām (nezināmi filtru nosaukumi tiek noraidīti, uzskaitot 
 
 ## Instalēšana
 
-Soli pa solim katrai lietotnei (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
+Soli pa solim katrai lietotnei (Claude Desktop, ChatGPT darbvirsmas lietotne, Codex, Claude Code, Cursor, VS Code, Gemini CLI,
 Zed, LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Izstrādātājiem:** nepieciešams [uv](https://docs.astral.sh/uv/getting-started/installation/).

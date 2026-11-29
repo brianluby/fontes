@@ -5,7 +5,7 @@
 Fontes omogućava vašoj AI aplikaciji da pretražuje sudske odluke i propise uživo na stranicama
 sudova i državnih organa u 125 jurisdikcija. Svaki rezultat sadrži link na original. To
 je standardni MCP server, pa radi u svakoj aplikaciji koja može pokrenuti lokalni MCP server:
-Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
+Claude Desktop, ChatGPT (desktop aplikacija), Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio, Cline i drugim.
 
 Odaberite svoju aplikaciju, slijedite njene korake, a zatim [provjerite da li radi](#provjera-da-li-radi).
@@ -25,7 +25,7 @@ U terminalu:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI i Codex proširenje za IDE dijele ovu postavku (`~/.codex/config.toml`).
+Codex CLI, Codex proširenje za IDE i ChatGPT desktop aplikacija dijele ovu postavku (`~/.codex/config.toml`). U ChatGPT aplikaciji Fontes se zatim prikazuje pod **Settings**, **Plugins**, **MCPs**.
 Potreban vam je [uv](#potreban-vam-je-uv).
 
 ## Claude Code
@@ -134,7 +134,7 @@ odgovoriti spiskom država. Ako to ne uradi, zatvorite i ponovo otvorite aplikac
 ## Instalacijski program jednim klikom (Mac i Windows)
 
 Instalacijski program postavlja Fontes u sve vaše aplikacije odjednom: Claude Desktop,
-Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio i Cline.
+Codex (i ChatGPT desktop aplikacija), Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio i Cline.
 
 **Prije nego što počnete:** potpuno zatvorite svaku od ovih aplikacija. To je najvažnije za Claude
 Code: dok radi, on ponovo zapisuje `~/.claude.json` i može poništiti izmjenu instalacijskog

@@ -129,7 +129,7 @@ of uitgezet.
 ## Waarin verschilt Fontes van gehoste tools voor juridisch onderzoek?
 
 - **Het draait op uw computer.** Er is geen Fontes-server en geen account. Dat betekent ook dat het
-  alleen werkt in apps die een lokale MCP-server kunnen starten (Claude Desktop, Codex, Cursor,
+  alleen werkt in apps die een lokale MCP-server kunnen starten (Claude Desktop, ChatGPT-desktopapp, Codex, Cursor,
   VS Code en vergelijkbare), niet in apps die alleen op het web werken en alleen gehoste connectors
   accepteren.
 - **Het heeft geen database.** Elke zoekopdracht gaat live naar de eigen website of API van de
@@ -147,7 +147,7 @@ of uitgezet.
 Elke MCP-app die een lokale (stdio-)server kan draaien, bijvoorbeeld Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio en Cline. Fontes
 draait op macOS, Windows en Linux, overal waar uv draait (Python 3.13+). Op een Mac of Windows-pc stelt een
-installatieprogramma met één klik Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf,
+installatieprogramma met één klik Claude Desktop, Codex (en de ChatGPT-desktopapp), Claude Code, Cursor, VS Code, Windsurf,
 Gemini CLI, Zed, LM Studio en Cline in één keer in. Stappen voor elke app:
 [INSTALL.md](INSTALL.md).
 

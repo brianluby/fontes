@@ -5,7 +5,7 @@
 Fontes umožňuje vaší aplikaci s AI vyhledávat soudní rozhodnutí a právní předpisy živě na webech
 soudů a státních orgánů ve 125 jurisdikcích. Každý výsledek odkazuje na originál. Jde o
 standardní server MCP, takže funguje v každé aplikaci, která umí spustit lokální server MCP:
-Claude Desktop, Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
+Claude Desktop, ChatGPT (desktopová aplikace), Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio, Cline a dalších.
 
 Vyberte svou aplikaci, postupujte podle jejích kroků a pak [ověřte, že funguje](#ověření-funkčnosti).
@@ -25,7 +25,7 @@ V terminálu:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI a rozšíření Codex pro IDE sdílejí toto nastavení (`~/.codex/config.toml`).
+Codex CLI, rozšíření Codex pro IDE a desktopová aplikace ChatGPT sdílejí toto nastavení (`~/.codex/config.toml`). V aplikaci ChatGPT se pak Fontes zobrazí pod **Settings**, **Plugins**, **MCPs**.
 Potřebujete [uv](#potřebujete-uv).
 
 ## Claude Code
@@ -132,7 +132,7 @@ odpovědět seznamem zemí. Pokud ne, ukončete ji a znovu otevřete ještě jed
 
 ## Instalátor na jedno kliknutí (Mac a Windows)
 
-Instalátor nastaví Fontes ve všech vašich aplikacích najednou: Claude Desktop, Codex,
+Instalátor nastaví Fontes ve všech vašich aplikacích najednou: Claude Desktop, Codex (a desktopová aplikace ChatGPT),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio a Cline.
 
 **Než začnete:** každou z těchto aplikací úplně ukončete. Nejvíc na tom záleží u Claude Code:

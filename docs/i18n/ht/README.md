@@ -102,7 +102,7 @@ Eta sous yo (verifye chak jou): [ykarapazar.github.io/fontes/status/](https://yk
 2. **Relanse aplikasyon an.** Fèmen l nèt epi louvri l ankò.
 3. **Mande:** *"Nan ki jiridiksyon Fontes ka fè rechèch?"* Li ta dwe bay lis peyi yo.
 
-**Sou Mac oswa PC Windows**, yon enstalatè an yon sèl klik mete Fontes nan Claude Desktop, Codex, Claude Code, Cursor,
+**Sou Mac oswa PC Windows**, yon enstalatè an yon sèl klik mete Fontes nan Claude Desktop, Codex (ak aplikasyon desktop ChatGPT), Claude Code, Cursor,
 VS Code, Windsurf, Gemini CLI, Zed, LM Studio ak Cline, nan chak ladan yo ki sou òdinatè ou, epi apre sa
 li ofri w pou ajoute kle ou yo. Telechaje enstalatè pou òdinatè ou nan
 [dènye vèsyon an](https://github.com/ykarapazar/fontes/releases/latest) epi fèmen aplikasyon sa yo anvan
@@ -351,7 +351,7 @@ Filt pa jiridiksyon (non filt yo pa konnen yo rejte, ak lis filt ki valab yo):
 
 ## Enstalasyon
 
-Etap pa etap pou chak aplikasyon (Claude Desktop, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
+Etap pa etap pou chak aplikasyon (Claude Desktop, aplikasyon desktop ChatGPT, Codex, Claude Code, Cursor, VS Code, Gemini CLI, Zed,
 LM Studio, Cline): [INSTALL.md](INSTALL.md).
 
 **Devlopè:** ou bezwen [uv](https://docs.astral.sh/uv/getting-started/installation/).

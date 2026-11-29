@@ -124,7 +124,7 @@ robots.txt anda, had kadar anda), e-mel fontesmcp@proton.me. Sumber itu akan dib
 ## Apakah perbezaan Fontes dengan alat penyelidikan undang-undang yang dihoskan?
 
 - **Ia berjalan pada komputer anda.** Tiada pelayan Fontes dan tiada akaun. Ini juga bermakna ia hanya
-  berfungsi dalam aplikasi yang boleh memulakan pelayan MCP setempat (Claude Desktop, Codex, Cursor,
+  berfungsi dalam aplikasi yang boleh memulakan pelayan MCP setempat (Claude Desktop, aplikasi desktop ChatGPT, Codex, Cursor,
   VS Code dan seumpamanya), bukan dalam aplikasi web sahaja yang hanya menerima penyambung yang dihoskan.
 - **Ia tiada pangkalan data.** Setiap carian pergi secara langsung ke laman web atau API penerbit itu
   sendiri, jadi hasilnya sama terkini seperti sumbernya, dan kualiti carian ialah kualiti sumber itu
@@ -142,7 +142,7 @@ robots.txt anda, had kadar anda), e-mel fontesmcp@proton.me. Sumber itu akan dib
 Mana-mana aplikasi MCP yang boleh menjalankan pelayan setempat (stdio), contohnya Claude Desktop,
 Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio dan Cline.
 Fontes berjalan pada macOS, Windows dan Linux, di mana-mana sahaja uv berjalan (Python 3.13+). Pada Mac atau PC Windows, pemasang satu klik
-menyediakan Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio
+menyediakan Claude Desktop, Codex (dan aplikasi desktop ChatGPT), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio
 dan Cline sekali gus. Langkah untuk setiap aplikasi: [INSTALL.md](INSTALL.md).
 
 ## Bolehkah saya menyumbang kod?

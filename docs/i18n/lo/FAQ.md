@@ -109,7 +109,7 @@ Lexifina ເຫັນວ່າຂໍ້ຄວາມກົດໝາຍທາງ�
 ## Fontes ແຕກຕ່າງຈາກເຄື່ອງມືຄົ້ນຄວ້າກົດໝາຍແບບໂຮສແນວໃດ?
 
 - **ມັນແລ່ນຢູ່ໃນຄອມພິວເຕີຂອງທ່ານ.** ບໍ່ມີເຊີບເວີ Fontes ແລະ ບໍ່ມີບັນຊີ. ນັ້ນກໍໝາຍຄວາມວ່າ ມັນ
-  ເຮັດວຽກໄດ້ສະເພາະໃນແອັບທີ່ສາມາດເລີ່ມເຊີບເວີ MCP ໃນເຄື່ອງໄດ້ (Claude Desktop, Codex, Cursor, VS Code
+  ເຮັດວຽກໄດ້ສະເພາະໃນແອັບທີ່ສາມາດເລີ່ມເຊີບເວີ MCP ໃນເຄື່ອງໄດ້ (Claude Desktop, ແອັບເດັສທັອບ ChatGPT, Codex, Cursor, VS Code
   ແລະ ອື່ນໆທີ່ຄ້າຍກັນ), ບໍ່ແມ່ນໃນແອັບທີ່ມີແຕ່ເວັບ ທີ່ຮັບພຽງຕົວເຊື່ອມຕໍ່ແບບໂຮສ.
 - **ມັນບໍ່ມີຖານຂໍ້ມູນ.** ແຕ່ລະການຄົ້ນຫາໄປແບບສົດຫາເວັບໄຊ ຫຼື API ຂອງຜູ້ເຜີຍແຜ່ເອງ, ສະນັ້ນ
   ຜົນລັບທັນສະໄໝເທົ່າກັບແຫຼ່ງ, ແລະ ຄຸນນະພາບການຄົ້ນຫາແມ່ນຂອງແຫຼ່ງເອງ. ບໍ່ມີ
@@ -125,7 +125,7 @@ Lexifina ເຫັນວ່າຂໍ້ຄວາມກົດໝາຍທາງ�
 ແອັບ MCP ໃດກໍຕາມທີ່ສາມາດແລ່ນເຊີບເວີໃນເຄື່ອງ (stdio) ໄດ້, ຕົວຢ່າງ Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ແລະ Cline. Fontes
 ແລ່ນໃນ macOS, Windows ແລະ Linux, ທຸກບ່ອນທີ່ uv ແລ່ນໄດ້ (Python 3.13+). ໃນ Mac ຫຼື PC Windows, ໂປຣແກຣມຕິດຕັ້ງແບບຄລິກດຽວ ຕັ້ງຄ່າ
-Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ແລະ
+Claude Desktop, Codex (ແລະ ແອັບເດັສທັອບ ChatGPT), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio ແລະ
 Cline ໃນຄັ້ງດຽວ. ຂັ້ນຕອນສຳລັບແຕ່ລະແອັບ: [INSTALL.md](INSTALL.md).
 
 ## ຂ້ອຍສາມາດປະກອບສ່ວນລະຫັດໄດ້ບໍ?

@@ -4,7 +4,7 @@
 
 Fontes lèt KI-appen din slå opp rettsavgjerder og lovgjeving direkte på nettstadene til domstolar og
 styresmakter i 125 jurisdiksjonar. Kvart resultat lenkjer til originalen. Det er ein standard
-MCP-server, så han verkar i alle appar som kan køyre ein lokal MCP-server: Claude Desktop, Codex, Claude
+MCP-server, så han verkar i alle appar som kan køyre ein lokal MCP-server: Claude Desktop, ChatGPT (skrivebordsapp), Codex, Claude
 Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, Cline og andre.
 
 Vel appen din, følg stega for han, og [sjekk så at det verkar](#sjekk-at-det-verkar).
@@ -24,7 +24,7 @@ I ein terminal:
 codex mcp add fontes -- uvx fontes-mcp
 ```
 
-Codex CLI og Codex-utvidinga for IDE deler denne innstillinga (`~/.codex/config.toml`).
+Codex CLI, Codex-utvidinga for IDE og ChatGPT-skrivebordsappen deler denne innstillinga (`~/.codex/config.toml`). I ChatGPT-appen viser Fontes seg under **Settings**, **Plugins**, **MCPs**.
 Du treng [uv](#du-treng-uv).
 
 ## Claude Code
@@ -130,7 +130,7 @@ liste over land. Om han ikkje gjer det, avslutt og opne appen éin gong til.
 
 ## Installasjonsprogram med eitt klikk (Mac og Windows)
 
-Installasjonsprogrammet set opp Fontes i alle appane dine samstundes: Claude Desktop, Codex,
+Installasjonsprogrammet set opp Fontes i alle appane dine samstundes: Claude Desktop, Codex (og ChatGPT-skrivebordsappen),
 Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, Zed, LM Studio og Cline.
 
 **Før du byrjar:** avslutt kvar av desse appane heilt. Dette er viktigast for Claude Code:

@@ -107,7 +107,7 @@ limitele de trafic), trimiteți un e-mail la fontesmcp@proton.me. Sursa va fi re
 ## Prin ce se deosebește Fontes de instrumentele de cercetare juridică găzduite?
 
 - **Rulează pe computerul dumneavoastră.** Nu există niciun server Fontes și niciun cont. Asta înseamnă și că
-  funcționează doar în aplicațiile care pot porni un server MCP local (Claude Desktop, Codex, Cursor, VS Code
+  funcționează doar în aplicațiile care pot porni un server MCP local (Claude Desktop, aplicația desktop ChatGPT, Codex, Cursor, VS Code
   și altele similare), nu în aplicațiile exclusiv web care acceptă doar conectori găzduiți.
 - **Nu are bază de date.** Fiecare căutare merge în timp real la site-ul sau API-ul propriu al editorului,
   astfel încât rezultatele sunt la fel de actuale ca sursa, iar calitatea căutării este cea a sursei. Nu
@@ -123,7 +123,7 @@ limitele de trafic), trimiteți un e-mail la fontesmcp@proton.me. Sursa va fi re
 Cu orice aplicație MCP care poate rula un server local (stdio), de exemplu Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio și Cline. Fontes rulează pe
 macOS, Windows și Linux, oriunde rulează uv (Python 3.13+). Pe Mac sau PC Windows, un program de instalare cu un clic
-configurează deodată Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed,
+configurează deodată Claude Desktop, Codex (și aplicația desktop ChatGPT), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed,
 LM Studio și Cline. Pașii pentru fiecare aplicație: [INSTALL.md](INSTALL.md).
 
 ## Pot contribui cu cod?

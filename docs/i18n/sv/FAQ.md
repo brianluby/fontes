@@ -109,7 +109,7 @@ anropsgränser), mejla fontesmcp@proton.me. Källan rättas eller stängs av.
 ## Hur skiljer sig Fontes från webbaserade verktyg för juridisk research?
 
 - **Det körs på din dator.** Det finns ingen Fontes-server och inget konto. Det betyder också att det
-  bara fungerar i appar som kan starta en lokal MCP-server (Claude Desktop, Codex, Cursor, VS Code
+  bara fungerar i appar som kan starta en lokal MCP-server (Claude Desktop, ChatGPT-appen för datorn, Codex, Cursor, VS Code
   och liknande), inte i rena webbappar som bara tar emot värdbaserade anslutningar (hosted connectors).
 - **Det har ingen databas.** Varje sökning går direkt till utgivarens egen webbplats eller API, så
   resultaten är lika aktuella som källan, och sökkvaliteten är källans egen. Det finns ingen
@@ -125,7 +125,7 @@ anropsgränser), mejla fontesmcp@proton.me. Källan rättas eller stängs av.
 Alla MCP-appar som kan köra en lokal server (stdio), till exempel Claude Desktop, Claude Code,
 Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio och Cline. Fontes
 körs på macOS, Windows och Linux, överallt där uv körs (Python 3.13+). På en Mac eller Windows-dator konfigurerar ett installationsprogram med ett klick
-Claude Desktop, Codex, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio och
+Claude Desktop, Codex (och ChatGPT-appen för datorn), Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio och
 Cline på en gång. Steg för varje app: [INSTALL.md](INSTALL.md).
 
 ## Kan jag bidra med kod?
