@@ -26,6 +26,7 @@ Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio we beýle
 - **Claude Desktop (Mac ýa-da Windows):** Fontes.mcpb faýlyny [ýükläň](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), oňa iki gezek basyň, soňra **Install** basyň.
 - **Mac ýa-da Windows, ähli AI programmalaryňyz birwagtda:** [Mac gurnaýjysy](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ýa-da [Windows gurnaýjysy](https://github.com/ykarapazar/fontes/releases/latest). Windows gurnaýjy üçin duýduryş görkezýär; ýokarky `.mcpb` faýly ony geçýär ([jikme-jik](#çalt-başlamak)).
 - **Programmistler:** `claude mcp add fontes -- uvx fontes-mcp`, ýa-da [Çalt başlamak](#çalt-başlamak) serediň.
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Hukukçylar we barlagçylar üçin:** adaty dilde soraň. AI programmaňyz resmi çeşmede gözleýär
   we tapan zadyndan çeşme salgylanmasy bilen sitata getirýär.

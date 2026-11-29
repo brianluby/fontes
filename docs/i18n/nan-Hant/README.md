@@ -22,6 +22,7 @@ OpenAI Codex、Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Ze
 - **Claude Desktop（Mac 抑是 Windows）：** 對[Fontes.mcpb 下載](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)，揤兩下，閣揤 **Install**。
 - **Mac 抑是 Windows，你的 AI 應用程式全部一擺設定：** 對[Mac 安裝程式](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip)抑是[Windows 安裝程式](https://github.com/ykarapazar/fontes/releases/latest)。Windows 會對安裝程式顯示警告；上面的 `.mcpb` 檔案會避開這个（[詳細](#快速開始)）。
 - **開發者：** `claude mcp add fontes -- uvx fontes-mcp`，抑是看[快速開始](#快速開始)。
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **予律師佮研究人員：** 用平常講話的方式問就會使。你的 AI 應用程式會檢索官方來源，引用伊揣著的內容，
   附來源的連結。

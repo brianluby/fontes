@@ -27,6 +27,7 @@ Windsurf, Zed, LM Studio ak yeneen.
 - **Claude Desktop (Mac walla Windows):** [yebal fichier Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), cuqal ko ñaari yoon, te nga cuq **Install**.
 - **Mac walla Windows, ñépp say aplikasioŋ AI ci benn waxtu:** [programu samp bu Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) walla [programu samp bu Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows dafay wone xaatim ci programu samp bi; fichier `.mcpb` bi ci kaw dafay tëj xaatim loolu ([leeral](#tàmbali-gaaw)).
 - **Defarkat yi:** `claude mcp add fontes -- uvx fontes-mcp`, walla xool [Tàmbali gaaw](#tàmbali-gaaw).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Ngir layookat yi (avocats) ak gëstukat yi:** laajal ci làkk wu yomb. Sa aplikasioŋ AI dafay wut ci
   cosaan bu Nguur gi (source officielle) te dafay jukkee ci li mu gis, ak lëkkalekaay bu cosaan bi.

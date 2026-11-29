@@ -20,6 +20,7 @@ Fontes គឺជាម៉ាស៊ីនមេ MCP ឥតគិតថ្លៃ �
 - **Claude Desktop (Mac ឬ Windows)៖** ទាញយក [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb) ចុចពីរដងលើវា បន្ទាប់មកចុច **Install**។
 - **Mac ឬ Windows, កម្មវិធី AI ទាំងអស់របស់អ្នកក្នុងពេលតែមួយ៖** [កម្មវិធីដំឡើង Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ឬ [កម្មវិធីដំឡើង Windows](https://github.com/ykarapazar/fontes/releases/latest)។ Windows បង្ហាញការព្រមានសម្រាប់កម្មវិធីដំឡើង; ឯកសារ `.mcpb` ខាងលើជៀសវាងវា ([ព័ត៌មានលម្អិត](#ចាប់ផ្ដើមរហ័ស))។
 - **អ្នកអភិវឌ្ឍន៍៖** `claude mcp add fontes -- uvx fontes-mcp` ឬមើល [ចាប់ផ្ដើមរហ័ស](#ចាប់ផ្ដើមរហ័ស)។
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **សម្រាប់មេធាវី និងអ្នកស្រាវជ្រាវ៖** សួរជាភាសាធម្មតា។ កម្មវិធី AI របស់អ្នកស្វែងរកនៅក្នុងប្រភព
   ផ្លូវការ ហើយដកស្រង់ពីអ្វីដែលវារកឃើញ ជាមួយតំណភ្ជាប់ប្រភព។

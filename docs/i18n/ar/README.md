@@ -20,6 +20,7 @@ Fontes خادم MCP مجاني ومفتوح المصدر. يتيح لتطبيق 
 - **Claude Desktop (Mac أو Windows):** [نزّل Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)، وانقر عليه نقرًا مزدوجًا، ثم انقر **Install**.
 - **Mac أو Windows، جميع تطبيقات الذكاء الاصطناعي معًا:** [أداة تثبيت Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) أو [أداة تثبيت Windows](https://github.com/ykarapazar/fontes/releases/latest). يعرض Windows تحذيرًا لأداة التثبيت؛ وملف `.mcpb` أعلاه يتجنب ذلك ([التفاصيل](#البدء-السريع)).
 - **المطورون:** `claude mcp add fontes -- uvx fontes-mcp`، أو راجع [البدء السريع](#البدء-السريع).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **للمحامين والباحثين:** اسأل بلغة عادية. يبحث تطبيق الذكاء الاصطناعي في المصدر الرسمي ويقتبس مما يجده، مع رابط المصدر.
 - **للمطوّرين:** خادم MCP واحد بتسع أدوات بحث ثابتة (إضافةً إلى `report_bug`)؛ الولاية القضائية مُعامِل، لذا فإن إضافة دول لا تضيف أدوات. Python، Apache 2.0.

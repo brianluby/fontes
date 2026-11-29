@@ -20,6 +20,7 @@ Fontes là một máy chủ MCP miễn phí, mã nguồn mở. Fontes cho phép 
 - **Claude Desktop (Mac hoặc Windows):** [tải tệp Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), nhấp đúp vào tệp, rồi nhấp **Install**.
 - **Mac hoặc Windows, tất cả ứng dụng AI của bạn cùng lúc:** [trình cài đặt cho Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) hoặc [trình cài đặt cho Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows hiển thị cảnh báo cho trình cài đặt; tệp `.mcpb` ở trên tránh được cảnh báo này ([chi tiết](#bắt-đầu-nhanh)).
 - **Nhà phát triển:** `claude mcp add fontes -- uvx fontes-mcp`, hoặc xem [Bắt đầu nhanh](#bắt-đầu-nhanh).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Dành cho luật sư và nhà nghiên cứu:** hãy hỏi bằng ngôn ngữ thông thường. Ứng dụng AI của bạn tìm kiếm trên nguồn
   chính thức và trích dẫn từ những gì tìm được, kèm liên kết nguồn.

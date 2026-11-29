@@ -20,6 +20,7 @@ Fontes एउटा निःशुल्क, open-source MCP सर्भर �
 - **Claude Desktop (Mac वा Windows):** [Fontes.mcpb डाउनलोड गर्नुहोस्](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), डबल-क्लिक गर्नुहोस्, अनि **Install** मा क्लिक गर्नुहोस्।
 - **Mac वा Windows, तपाईंका सबै AI एपहरू एकैचोटी:** [Mac इन्स्टलर](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) वा [Windows इन्स्टलर](https://github.com/ykarapazar/fontes/releases/latest)। Windows ले इन्स्टलरका लागि चेतावनी देखाउँछ; माथिको `.mcpb` फाइलले त्यसलाई छल्छ ([विवरण](#छिटो-सुरुवात))।
 - **विकासकर्ताहरू:** `claude mcp add fontes -- uvx fontes-mcp`, वा [छिटो सुरुवात](#छिटो-सुरुवात) हेर्नुहोस्।
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **कानुन व्यवसायी र अनुसन्धानकर्ताहरूका लागि:** सामान्य भाषामा सोध्नुहोस्। तपाईंको AI एपले आधिकारिक स्रोतमा
   खोज्छ र जे भेट्छ त्यसबाट स्रोतको लिंकसहित उद्धरण गर्छ।

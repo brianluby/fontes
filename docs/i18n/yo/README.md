@@ -20,6 +20,7 @@ Fontes jẹ́ sáfà MCP ọ̀fẹ́ àti open source. Ó ń jẹ́ kí áàpù 
 - **Claude Desktop (Mac tàbí Windows):** [gba fáìlì Fontes.mcpb sílẹ̀](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), tẹ ẹ́ lẹ́ẹ̀mejì, lẹ́yìn náà tẹ **Install**.
 - **Mac tàbí Windows, gbogbo àwọn áàpù AI rẹ ní ìgbà kan náà:** [ẹ̀rọ ìfisílẹ̀ fún Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) tàbí [ẹ̀rọ ìfisílẹ̀ fún Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows ń fi ìkìlọ̀ hàn fún ẹ̀rọ ìfisílẹ̀ náà; fáìlì `.mcpb` tó wà lókè yìí yóò yẹra fún un ([àlàyé](#ìbẹ̀rẹ̀-kíákíá)).
 - **Àwọn olùdàgbàsókè:** `claude mcp add fontes -- uvx fontes-mcp`, tàbí wo [Ìbẹ̀rẹ̀ kíákíá](#ìbẹ̀rẹ̀-kíákíá).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Fún àwọn agbẹjọ́rò àti olùwádìí:** béèrè ní èdè tí o máa ń sọ. Áàpù AI rẹ yóò wá inú orísun ìjọba, yóò sì fa ọ̀rọ̀ yọ láti inú ohun tí ó rí, pẹ̀lú ìjápọ̀ orísun.
 - **Fún àwọn olùgbéejáde:** sáfà MCP kan pẹ̀lú irinṣẹ́ ìwádìí mẹ́sàn-án tí kò yí padà (pẹ̀lú `report_bug`); agbègbè ìdájọ́ jẹ́ pàrámítà, nítorí náà fífi orílẹ̀-èdè kún un kò fi irinṣẹ́ kún un. Python, Apache 2.0.

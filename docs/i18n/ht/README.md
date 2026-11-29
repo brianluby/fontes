@@ -26,6 +26,7 @@ Windsurf, Zed, LM Studio ak lòt ankò.
 - **Claude Desktop (Mac oswa Windows):** [telechaje Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), klike de fwa sou li, epi klike sou **Install**.
 - **Mac oswa Windows, tout aplikasyon IA ou yo an menm tan:** [enstalatè Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) oswa [enstalatè Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows montre yon avètisman pou enstalatè a; fichye `.mcpb` ki anwo a evite li ([detay](#kòmanse-rapid)).
 - **Devlopè:** `claude mcp add fontes -- uvx fontes-mcp`, oswa gade [Kòmanse rapid](#kòmanse-rapid).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Pou avoka ak chèchè:** poze kesyon ou nan langaj tou senp. Aplikasyon IA ou a fè rechèch nan sous
   ofisyèl la epi li site sa li jwenn, ak lyen sous la.

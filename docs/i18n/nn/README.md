@@ -26,6 +26,7 @@ Gemini CLI, Windsurf, Zed, LM Studio med fleire.
 - **Claude Desktop (Mac eller Windows):** [last ned Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), dobbeltklikk på det, og klikk så på **Install**.
 - **Mac eller Windows, alle KI-appane dine samtidig:** [Mac-installasjonsprogrammet](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) eller [Windows-installasjonsprogrammet](https://github.com/ykarapazar/fontes/releases/latest). Windows viser ei åtvaring for installasjonsprogrammet; `.mcpb`-fila over unngår ho ([detaljar](#kom-i-gang)).
 - **Utviklarar:** `claude mcp add fontes -- uvx fontes-mcp`, eller sjå [Kom i gang](#kom-i-gang).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **For juristar og forskarar:** spør på vanleg språk. KI-appen din søkjer i den offisielle
   kjelda og siterer frå det han finn, med lenkje til kjelda.

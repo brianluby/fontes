@@ -26,6 +26,7 @@ Windsurf, Zed, LM Studio i drugim.
 - **Claude Desktop (Mac ili Windows):** [preuzmite Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), dvaput kliknite na njega, pa kliknite **Install**.
 - **Mac ili Windows, sve vaše AI aplikacije odjednom:** [Mac instalater](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ili [Windows instalater](https://github.com/ykarapazar/fontes/releases/latest). Windows prikazuje upozorenje za instalater; `.mcpb` fajl iznad to izbjegava ([detalji](#brzi-početak)).
 - **Programeri:** `claude mcp add fontes -- uvx fontes-mcp`, ili pogledajte [Brzi početak](#brzi-početak).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Za pravnike i istraživače:** pitajte običnim jezikom. Vaša AI aplikacija pretražuje zvanični
   izvor i citira ono što pronađe, uz link na izvor.

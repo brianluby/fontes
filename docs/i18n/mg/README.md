@@ -27,6 +27,7 @@ Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio sy maro h
 - **Claude Desktop (Mac na Windows):** [alaivo ny Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), tsindrio indroa izy, dia tsindrio ny **Install**.
 - **Mac na Windows, ny mpampiasa AI rehetra indray mandeha:** [mpametraka Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) na [mpametraka Windows](https://github.com/ykarapazar/fontes/releases/latest). Mampiseho fampitandremana ho an'ny mpametraka ny Windows; ny rakitra `.mcpb` etsy ambony dia manavaka amin'izany ([antsipiriany](#fanombohana-haingana)).
 - **Mpamorona:** `claude mcp add fontes -- uvx fontes-mcp`, na jereo ny [Fanombohana haingana](#fanombohana-haingana).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Ho an'ny mpahay lalàna sy ny mpikaroka:** manontania amin'ny fiteny andavanandro. Mikaroka ao amin'ny
   loharano ofisialy ny rindranasa AI-nao ary mitanisa izay hitany, miaraka amin'ny rohin'ny loharano.

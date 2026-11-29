@@ -27,6 +27,7 @@ LM Studio și altele.
 - **Claude Desktop (Mac sau Windows):** [descărcați Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), faceți dublu clic pe el, apoi faceți clic pe **Install**.
 - **Mac sau Windows, toate aplicațiile AI deodată:** [programul de instalare pentru Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) sau [programul de instalare pentru Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows afișează un avertisment pentru programul de instalare; fișierul `.mcpb` de mai sus îl evită ([detalii](#pornire-rapidă)).
 - **Pentru dezvoltatori:** `claude mcp add fontes -- uvx fontes-mcp`, sau consultați [Pornire rapidă](#pornire-rapidă).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Pentru juriști și cercetători:** întrebați în limbaj obișnuit. Aplicația dumneavoastră de IA caută în
   sursa oficială și citează din ce găsește, cu linkul către sursă.

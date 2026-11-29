@@ -21,6 +21,7 @@ Claude Desktop、Claude Code、OpenAI Codex、Cursor、VS Code（GitHub Copilot�
 - **Claude Desktop（Mac 或 Windows）：** [下載 Fontes 的 `.mcpb` 檔案](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)，按兩下它，然後點選 **Install**。
 - **Mac 或 Windows，一次為所有 AI 應用程式安裝：** [Mac 安裝程式](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip)或 [Windows 安裝程式](https://github.com/ykarapazar/fontes/releases/latest)。Windows 會對安裝程式顯示警告；上方的 `.mcpb` 檔案可以避開此警告（[詳情](#快速入門)）。
 - **開發者：** `claude mcp add fontes -- uvx fontes-mcp`，或參閱[快速入門](#快速入門)。
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **給律師與研究人員：** 用一般日常用語提問即可。您的 AI 應用程式會檢索官方來源，並引用其找到的內容，
   附上來源連結。

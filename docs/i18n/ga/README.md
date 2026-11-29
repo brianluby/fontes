@@ -27,6 +27,7 @@ Windsurf, Zed, LM Studio agus tuilleadh.
 - **Claude Desktop (Mac nó Windows):** [íoslódáil Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), déchliceáil é, ansin cliceáil **Install**.
 - **Mac nó Windows, gach aip IS ag an am céanna:** an [suiteálaí Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) nó an [suiteálaí Windows](https://github.com/ykarapazar/fontes/releases/latest). Taispeánann Windows rabhadh don suiteálaí; seachnaíonn an comhad `.mcpb` thuas é ([sonraí](#mearthosú)).
 - **Forbróirí:** `claude mcp add fontes -- uvx fontes-mcp`, nó féach ar [Mearthosú](#mearthosú).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Do dhlíodóirí agus do thaighdeoirí:** cuir ceist i ngnáthchaint. Cuardaíonn d'aip IS an
   fhoinse oifigiúil agus déanann sí athfhriotail as an méid a aimsíonn sí, le nasc na foinse.

@@ -20,6 +20,7 @@ Fontes သည် အခမဲ့ open-source MCP server တစ်ခု ဖြ�
 - **Claude Desktop (Mac သို့မဟုတ် Windows):** [Fontes.mcpb ကို ဒေါင်းလုဒ်လုပ်ပါ](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), နှစ်ချက်နှိပ်ပြီး **Install** ကို နှိပ်ပါ။
 - **Mac သို့မဟုတ် Windows, AI အက်ပ်အားလုံးကို တစ်ပြိုင်နက်:** [Mac တပ်ဆင်ရေးပရိုဂရမ်](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) သို့မဟုတ် [Windows တပ်ဆင်ရေးပရိုဂရမ်](https://github.com/ykarapazar/fontes/releases/latest)။ Windows က တပ်ဆင်ရေးပရိုဂရမ်အတွက် သတိပေးချက် ပြသသည်; အပေါ်ရှိ `.mcpb` ဖိုင်က ၎င်းကို ရှောင်ပေးသည် ([အသေးစိတ်](#အမြန်စတင်ရန်))။
 - **ဆော့ဖ်ဝဲရေးသူများ:** `claude mcp add fontes -- uvx fontes-mcp`၊ သို့မဟုတ် [အမြန်စတင်ရန်](#အမြန်စတင်ရန်) ကို ကြည့်ပါ။
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **ရှေ့နေများနှင့် သုတေသီများအတွက်:** သာမန်ဘာသာစကားဖြင့် မေးပါ။ သင်၏ AI အက်ပ်သည် တရားဝင်ရင်းမြစ်တွင် ရှာဖွေပြီး တွေ့ရှိသည့်အရာမှ ရင်းမြစ်လင့်ခ်နှင့်အတူ ကိုးကားဖော်ပြသည်။
 - **Developer များအတွက်:** ပုံသေ သုတေသနကိရိယာ ကိုးခု (နှင့် `report_bug`) ပါသော MCP server တစ်ခု၊ စီရင်ပိုင်ခွင့်နယ်မြေသည် parameter တစ်ခု ဖြစ်သောကြောင့် နိုင်ငံများ ထပ်ထည့်ခြင်းက ကိရိယာများကို မတိုးစေပါ။ Python, Apache 2.0။

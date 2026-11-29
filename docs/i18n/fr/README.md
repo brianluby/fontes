@@ -20,6 +20,7 @@ Fontes est un serveur MCP gratuit et open source. Il permet à votre application
 - **Claude Desktop (Mac ou Windows) :** [téléchargez Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), double-cliquez dessus, puis cliquez sur **Install**.
 - **Mac ou Windows, toutes vos applications d'IA à la fois :** le [programme d'installation Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ou le [programme d'installation Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows affiche un avertissement pour le programme d'installation ; le fichier `.mcpb` ci-dessus l'évite ([détails](#démarrage-rapide)).
 - **Développeurs :** `claude mcp add fontes -- uvx fontes-mcp`, ou voir le [Démarrage rapide](#démarrage-rapide).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Pour les juristes et les chercheurs :** posez votre question en langage courant. Votre application d'IA
   effectue la recherche dans la source officielle et cite ce qu'elle trouve, avec le lien vers la source.

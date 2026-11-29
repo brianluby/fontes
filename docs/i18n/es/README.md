@@ -26,6 +26,7 @@ Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio y otras.
 - **Claude Desktop (Mac o Windows):** [descargue Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), haga doble clic en él y luego haga clic en **Install**.
 - **Mac o Windows, todas sus aplicaciones de IA a la vez:** el [instalador para Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) o el [instalador para Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows muestra una advertencia con el instalador; el archivo `.mcpb` de arriba la evita ([detalles](#inicio-rápido)).
 - **Desarrolladores:** `claude mcp add fontes -- uvx fontes-mcp`, o consulte el [Inicio rápido](#inicio-rápido).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Para abogados e investigadores:** pregunte en lenguaje corriente. Su aplicación de IA busca en
   la fuente oficial y cita lo que encuentra, con el enlace a la fuente.

@@ -27,6 +27,7 @@ LM Studio ir kitose.
 - **Claude Desktop (Mac arba Windows):** [atsisiųskite Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), dukart spustelėkite, tada spustelėkite **Install**.
 - **Mac arba Windows, visos DI programos vienu kartu:** [Mac diegimo programa](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) arba [Windows diegimo programa](https://github.com/ykarapazar/fontes/releases/latest). Windows rodo įspėjimą dėl diegimo programos; aukščiau esantis `.mcpb` failas to išvengia ([išsamiau](#greita-pradžia)).
 - **Kūrėjams:** `claude mcp add fontes -- uvx fontes-mcp`, arba žr. [Greitą pradžią](#greita-pradžia).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Teisininkams ir tyrėjams:** klauskite paprasta kalba. DI programa ieško oficialiame
   šaltinyje ir cituoja tai, ką randa, pateikdama šaltinio nuorodą.

@@ -26,6 +26,7 @@ která umí spustit lokální server MCP: Claude Desktop, Claude Code, OpenAI Co
 - **Claude Desktop (Mac nebo Windows):** [stáhněte Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), dvakrát na něj klikněte a pak klikněte na **Install**.
 - **Mac nebo Windows, všechny vaše AI aplikace najednou:** [instalátor pro Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) nebo [instalátor pro Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows u instalátoru zobrazí varování; soubor `.mcpb` výše ho obejde ([podrobnosti](#rychlý-start)).
 - **Vývojáři:** `claude mcp add fontes -- uvx fontes-mcp`, nebo viz [Rychlý start](#rychlý-start).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Pro právníky a výzkumníky:** ptejte se běžným jazykem. Vaše aplikace s AI prohledá oficiální
   zdroj a cituje z toho, co najde, s odkazem na zdroj.

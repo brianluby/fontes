@@ -26,6 +26,7 @@ Zed, LM Studio a méi.
 - **Claude Desktop (Mac oder Windows):** Luet [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb) erof, klickt duebel drop an klickt dann op **Install**.
 - **Mac oder Windows, all Är KI-Appen op eng Kéier:** de [Mac-Installatiounsprogramm](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) oder de [Windows-Installatiounsprogramm](https://github.com/ykarapazar/fontes/releases/latest). Windows weist eng Warnung fir de Installatiounsprogramm; d'`.mcpb`-Datei hei uewen vermeit se ([Detailer](#séier-ufänken)).
 - **Entwéckler:** `claude mcp add fontes -- uvx fontes-mcp`, oder kuckt [Séier ufänken](#séier-ufänken).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Fir Juristen a Fuerscher:** Frot an einfacher Sprooch. Är KI-App sicht an der offizieller Quell a
 zitéiert aus deem, wat se fënnt, mam Link op d'Quell.

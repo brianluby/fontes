@@ -20,6 +20,7 @@ Fontes је бесплатан MCP сервер отвореног кода. О�
 - **Claude Desktop (Mac или Windows):** [преузмите Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), двокликните на њега, па кликните **Install**.
 - **Mac или Windows, све ваше AI апликације одједном:** [Mac инсталатер](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) или [Windows инсталатер](https://github.com/ykarapazar/fontes/releases/latest). Windows приказује упозорење за инсталатер; `.mcpb` фајл горе то избјегава ([детаљи](#брзи-почетак)).
 - **Програмери:** `claude mcp add fontes -- uvx fontes-mcp`, или погледајте [Брзи почетак](#брзи-почетак).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **За правнике и истраживаче:** питајте обичним језиком. Ваша AI апликација претражује званични извор и цитира оно што пронађе, уз линк на извор.
 - **За програмере:** један MCP сервер са девет фиксних алата за истраживање (плус `report_bug`); јурисдикција је параметар, па додавање држава не додаје алате. Python, Apache 2.0.

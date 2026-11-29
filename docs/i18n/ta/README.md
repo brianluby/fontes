@@ -20,6 +20,7 @@ Fontes இலவசமான, திறந்த மூல (open-source) MCP ser
 - **Claude Desktop (Mac அல்லது Windows):** [Fontes.mcpb-ஐப் பதிவிறக்கவும்](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), அதை இருமுறை சொடுக்கி, பின்னர் **Install**-ஐச் சொடுக்கவும்.
 - **Mac அல்லது Windows, உங்கள் எல்லா AI செயலிகளும் ஒரே நேரத்தில்:** [Mac நிறுவி](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) அல்லது [Windows நிறுவி](https://github.com/ykarapazar/fontes/releases/latest). Windows நிறுவிக்கு ஓர் எச்சரிக்கை காட்டுகிறது; மேலே உள்ள `.mcpb` கோப்பு அதைத் தவிர்க்கிறது ([விவரங்கள்](#விரைவுத்-தொடக்கம்)).
 - **உருவாக்குநர்கள்:** `claude mcp add fontes -- uvx fontes-mcp`, அல்லது [விரைவுத் தொடக்கம்](#விரைவுத்-தொடக்கம்) பார்க்கவும்.
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **வழக்கறிஞர்களுக்கும் ஆய்வாளர்களுக்கும்:** எளிய மொழியில் கேளுங்கள். உங்கள் AI செயலி அதிகாரப்பூர்வ மூலத்தில்
   தேடி, கண்டதிலிருந்து மூல இணைப்புடன் மேற்கோள் காட்டுகிறது.

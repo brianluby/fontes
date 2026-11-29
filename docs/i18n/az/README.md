@@ -18,6 +18,7 @@ Fontes pulsuz, açıq mənbəli MCP serveridir. O, süni intellekt proqramınız
 - **Claude Desktop (Mac və ya Windows):** [Fontes.mcpb faylını yükləyin](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), üzərinə iki dəfə klikləyin, sonra **Install** düyməsinə klikləyin.
 - **Mac və ya Windows, bütün AI proqramlarınız bir dəfəyə:** [Mac quraşdırıcısı](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) və ya [Windows quraşdırıcısı](https://github.com/ykarapazar/fontes/releases/latest). Windows quraşdırıcı üçün xəbərdarlıq göstərir; yuxarıdakı `.mcpb` faylı bundan yan keçir ([ətraflı](#sürətli-başlanğıc)).
 - **Tərtibatçılar:** `claude mcp add fontes -- uvx fontes-mcp`, və ya [Sürətli başlanğıc](#sürətli-başlanğıc) bölməsinə baxın.
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Hüquqşünaslar və tədqiqatçılar üçün:** sadə dildə soruşun. Süni intellekt proqramınız rəsmi mənbədə axtarır və tapdıqlarından mənbə keçidi ilə sitat gətirir.
 - **Tərtibatçılar üçün:** doqquz sabit tədqiqat aləti olan bir MCP serveri (üstəlik `report_bug`); yurisdiksiya bir parametrdir, buna görə ölkələr əlavə etmək alətlər əlavə etmir. Python, Apache 2.0.

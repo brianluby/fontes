@@ -20,6 +20,7 @@ Fontes er ókeypis MCP-þjónn með opnum hugbúnaði. Hann gerir gervigreindarf
 - **Claude Desktop (Mac eða Windows):** sæktu [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), tvísmelltu á hana og smelltu svo á **Install**.
 - **Mac eða Windows, öll gervigreindarforritin þín í einu:** [Mac-uppsetningarforritið](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) eða [Windows-uppsetningarforritið](https://github.com/ykarapazar/fontes/releases/latest). Windows sýnir viðvörun fyrir uppsetningarforritið; `.mcpb`-skráin hér að ofan forðar henni ([nánar](#fljótleg-byrjun)).
 - **Forritarar:** `claude mcp add fontes -- uvx fontes-mcp`, eða sjá [Fljótlega byrjun](#fljótleg-byrjun).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Fyrir lögfræðinga og fræðimenn:** spyrðu á venjulegu máli. Gervigreindarforritið þitt leitar í opinberu heimildinni og vitnar í það sem það finnur, með tengli á heimildina.
 - **Fyrir forritara:** einn MCP-þjónn með níu föstum verkfærum til heimildaleitar (auk `report_bug`); lögsagan er færibreyta, svo fleiri lönd bæta ekki við verkfærum. Python, Apache 2.0.

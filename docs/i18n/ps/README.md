@@ -20,6 +20,7 @@ Fontes یو وړیا، خلاصې سرچینې (open-source) MCP سرور دی. 
 - **Claude Desktop (Mac یا Windows):** [Fontes.mcpb ښکته کړئ](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb) او پر دوه ځله کلیک وکړئ، بیا پر **Install** کلیک وکړئ.
 - **Mac یا Windows، ستاسو ټول AI اپونه په یو ځل:** [Mac نصبوونکی](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) یا [Windows نصبوونکی](https://github.com/ykarapazar/fontes/releases/latest). Windows د نصبوونکي لپاره خبرداری ښيي؛ پورتنی `.mcpb` فایل دا مخنیوی کوي ([جزئیات](#چټک-پیل)).
 - **د پراختیا کوونکو لپاره:** `claude mcp add fontes -- uvx fontes-mcp`، یا [چټک پیل](#چټک-پیل) وګورئ.
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **د وکیلانو او څېړونکو لپاره:** په ساده ژبه وپوښتئ. ستاسو AI اپ په رسمي سرچینه کې لټون کوي او له هغه څه چې مومي یې، د سرچینې له لینک سره، نقل راوړي.
 - **د پراختیا کوونکو (developers) لپاره:** یو MCP سرور له نهو ټاکلو څېړنیزو وسایلو سره (او سربېره پر دې `report_bug`)؛ قضايي حوزه یو پارامټر دی، نو د هېوادونو زیاتول نوي وسایل نه زیاتوي. Python، Apache 2.0.

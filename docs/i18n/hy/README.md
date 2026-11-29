@@ -27,6 +27,7 @@ Windsurf, Zed, LM Studio և այլն։
 - **Claude Desktop (Mac կամ Windows).** ներբեռնեք [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), կրկնակի սեղմեք դրա վրա, ապա սեղմեք **Install**։
 - **Mac կամ Windows, բոլոր AI հավելվածները միանգամից.** [Mac տեղադրիչը](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) կամ [Windows տեղադրիչը](https://github.com/ykarapazar/fontes/releases/latest)։ Windows-ը տեղադրիչի համար զգուշացում է ցույց տալիս. վերևի `.mcpb` ֆայլը դրանից խուսափում է ([մանրամասն](#արագ-մեկնարկ))։
 - **Մշակողներ.** `claude mcp add fontes -- uvx fontes-mcp`, կամ տե՛ս [Արագ մեկնարկը](#արագ-մեկնարկ)։
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Իրավաբանների և հետազոտողների համար.** հարցրեք սովորական լեզվով։ Ձեր AI հավելվածը որոնում է
   պաշտոնական աղբյուրում և մեջբերում է գտածը՝ աղբյուրի հղումով։

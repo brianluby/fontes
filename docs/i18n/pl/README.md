@@ -43,6 +43,7 @@ LM Studio i innych.
 - **Claude Desktop (Mac lub Windows):** [pobierz Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), kliknij dwukrotnie, a następnie kliknij **Install**.
 - **Mac lub Windows, wszystkie aplikacje AI naraz:** [instalator dla Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) lub [instalator dla Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows wyświetla ostrzeżenie dla instalatora; plik `.mcpb` powyżej go unika ([szczegóły](#szybki-start)).
 - **Programiści:** `claude mcp add fontes -- uvx fontes-mcp`, lub zobacz [Szybki start](#szybki-start).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Dla prawników i badaczy:** pytaj zwykłym językiem. Twoja aplikacja AI przeszukuje oficjalne
   źródło i cytuje to, co znajdzie, wraz z linkiem do źródła.

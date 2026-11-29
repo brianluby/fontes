@@ -20,6 +20,7 @@ Ang Fontes ay isang libre at open-source na MCP server. Binibigyang-daan nito an
 - **Claude Desktop (Mac o Windows):** [i-download ang Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), i-double click ito, at saka i-click ang **Install**.
 - **Mac o Windows, lahat ng iyong AI app nang sabay-sabay:** ang [Mac installer](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) o ang [Windows installer](https://github.com/ykarapazar/fontes/releases/latest). Nagpapakita ang Windows ng babala para sa installer; iniiwasan ito ng `.mcpb` file sa itaas ([mga detalye](#mabilisang-pagsisimula)).
 - **Mga developer:** `claude mcp add fontes -- uvx fontes-mcp`, o tingnan ang [Mabilisang pagsisimula](#mabilisang-pagsisimula).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Para sa mga abogado at mananaliksik:** magtanong sa karaniwang wika. Hinahanap ng iyong AI app ang opisyal na sanggunian at sumisipi mula sa nakita nito, kasama ang link ng sanggunian.
 - **Para sa mga developer:** iisang MCP server na may siyam na nakapirming tool sa pananaliksik (dagdag pa ang `report_bug`); ang hurisdiksyon ay isang parameter, kaya hindi nadaragdagan ang mga tool kapag nagdagdag ng mga bansa. Python, Apache 2.0.

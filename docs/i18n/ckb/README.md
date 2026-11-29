@@ -49,6 +49,7 @@ OpenAI Codex، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed،
 - **Claude Desktop (Mac یان Windows):** [Fontes.mcpb دابگرن](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)، دوو جار کلیک لەسەر بکەن، پاشان کلیک لەسەر **Install** بکەن.
 - **Mac یان Windows، هەموو ئەپە AI کانت بە یەکجار:** [دامەزرێنەری Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) یان [دامەزرێنەری Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows ئاگاداری بۆ دامەزرێنەرەکە پیشان دەدات؛ فایلی `.mcpb` لە سەرەوە ئەم ئاگادارییە نیشان نادات ([وردەکاری](#دەستپێکی-خێرا)).
 - **گەشەپێدەران:** `claude mcp add fontes -- uvx fontes-mcp`، یان سەیری [دەستپێکی خێرا](#دەستپێکی-خێرا) بکەن.
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **بۆ پارێزەران و توێژەران:** بە زمانێکی سادە بپرسن. بەرنامەی AIەکەتان لە سەرچاوە فەرمییەکەدا دەگەڕێت
   و لەوەی دەیدۆزێتەوە، لەگەڵ بەستەری سەرچاوەکە، وەردەگرێت (quote).

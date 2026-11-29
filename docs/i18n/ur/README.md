@@ -25,6 +25,7 @@ OpenAI Codex، Cursor، VS Code (GitHub Copilot)، Gemini CLI، Windsurf، Zed،
 - **Claude Desktop (Mac یا Windows):** [Fontes.mcpb ڈاؤن لوڈ کریں](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)، اس پر ڈبل کلک کریں، پھر **Install** پر کلک کریں۔
 - **Mac یا Windows، آپ کی تمام AI ایپس ایک ساتھ:** [Mac انسٹالر](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) یا [Windows انسٹالر](https://github.com/ykarapazar/fontes/releases/latest)۔ Windows انسٹالر کے لیے ایک انتباہ دکھاتا ہے؛ اوپر کی `.mcpb` فائل اس انتباہ سے بچاتی ہے ([تفصیلات](#فوری-آغاز))۔
 - **ڈویلپرز:** `claude mcp add fontes -- uvx fontes-mcp`، یا [فوری آغاز](#فوری-آغاز) دیکھیں۔
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **وکلا اور محققین کے لیے:** عام زبان میں پوچھیں۔ آپ کی AI ایپ سرکاری ماخذ میں تلاش کرتی ہے
   اور جو ملتا ہے اس سے، ماخذ کے لنک کے ساتھ، اقتباس دیتی ہے۔

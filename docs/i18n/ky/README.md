@@ -20,6 +20,7 @@ Fontes — акысыз, ачык булак коддуу MCP сервери. А
 - **Claude Desktop (Mac же Windows):** [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb) файлын жүктөп алып, эки жолу басыңыз, андан кийин **Install** басыңыз.
 - **Mac же Windows, бардык AI тиркемелериңизди бир убакта:** [Mac орнотуучусу](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) же [Windows орнотуучусу](https://github.com/ykarapazar/fontes/releases/latest). Windows орнотуучу үчүн эскертүү көрсөтөт; жогорудагы `.mcpb` файлы аны айланып өтөт ([толук](#тез-баштоо)).
 - **Иштеп чыгуучулар:** `claude mcp add fontes -- uvx fontes-mcp`, же [Тез баштоо](#тез-баштоо) караңыз.
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Юристтер жана изилдөөчүлөр үчүн:** жөнөкөй тилде сураңыз. AI тиркемеңиз расмий булактан издейт жана тапканынан булактын шилтемеси менен цитата келтирет.
 - **Иштеп чыгуучулар үчүн:** тогуз туруктуу изилдөө куралы (жана `report_bug`) бар бир MCP сервери; юрисдикция параметр болуп саналат, ошондуктан өлкөлөрдү кошуу куралдарды кошпойт. Python, Apache 2.0.

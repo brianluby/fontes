@@ -18,6 +18,7 @@ Fontes ücretsiz ve açık kaynaklı bir MCP sunucusudur. Yapay zekâ uygulaman�
 - **Claude Desktop (Mac veya Windows):** [Fontes.mcpb dosyasını indirin](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), üzerine çift tıklayın, ardından **Install**'a tıklayın.
 - **Mac veya Windows, tüm yapay zekâ uygulamalarınız bir arada:** [Mac kurulum programı](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) veya [Windows kurulum programı](https://github.com/ykarapazar/fontes/releases/latest). Windows kurulum programı için bir uyarı gösterir; yukarıdaki `.mcpb` dosyası bunu atlar ([ayrıntılar](#hızlı-başlangıç)).
 - **Geliştiriciler:** `claude mcp add fontes -- uvx fontes-mcp`, ya da [Hızlı başlangıç](#hızlı-başlangıç) bölümüne bakın.
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Hukukçular ve araştırmacılar için:** sade bir dille sorun. Yapay zekâ uygulamanız resmî kaynakta arar ve bulduklarından kaynak bağlantısıyla birlikte alıntı yapar.
 - **Geliştiriciler için:** dokuz sabit araştırma aracına sahip tek bir MCP sunucusu (artı `report_bug`); yargı alanı bir parametredir, bu yüzden ülke eklemek araç eklemez. Python, Apache 2.0.

@@ -18,6 +18,7 @@ Fontes ነፃና ክፍት ምንጭ (open-source) የሆነ የ MCP አገል�
 - **Claude Desktop (Mac ወይም Windows):** [Fontes.mcpb ን ያውርዱ](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)፣ ሁለት ጊዜ ጠቅ ያድርጉበት፣ ከዚያም **Install** ን ጠቅ ያድርጉ።
 - **Mac ወይም Windows፣ ሁሉም የ AI መተግበሪያዎችዎ በአንድ ጊዜ:** [Mac መጫኛው](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ወይም [Windows መጫኛው](https://github.com/ykarapazar/fontes/releases/latest)። Windows ለመጫኛው ማስጠንቀቂያ ያሳያል፤ ከላይ ያለው `.mcpb` ፋይል ይህን ያስቀራል ([ዝርዝር](#ፈጣን-ጅምር))።
 - **ለአልሚዎች (developers):** `claude mcp add fontes -- uvx fontes-mcp`፣ ወይም [ፈጣን ጅምርን](#ፈጣን-ጅምር) ይመልከቱ።
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **ለጠበቆችና ለተመራማሪዎች:** በተራ ቋንቋ ይጠይቁ። የ AI መተግበሪያዎ ይፋዊውን ምንጭ ይፈልጋል፣ ካገኘውም ከምንጩ ሊንክ
   ጋር ይጠቅሳል።

@@ -27,6 +27,7 @@ altres.
 - **Claude Desktop (Mac o Windows):** [baixeu Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), feu-hi doble clic i després feu clic a **Install**.
 - **Mac o Windows, totes les aplicacions d'IA alhora:** l'[instal·lador per a Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) o l'[instal·lador per a Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows mostra un avís per a l'instal·lador; el fitxer `.mcpb` de dalt l'evita ([detalls](#inici-ràpid)).
 - **Desenvolupadors:** `claude mcp add fontes -- uvx fontes-mcp`, o vegeu l'[Inici ràpid](#inici-ràpid).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Per a advocats i investigadors:** pregunteu en llenguatge corrent. La vostra aplicació d'IA
   cerca a la font oficial i cita el que troba, amb l'enllaç a la font.

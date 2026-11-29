@@ -20,6 +20,7 @@ Fontes ni seriveri MCP y'ubuntu ifite kode ifunguye. Ituma porogaramu yawe ya AI
 - **Claude Desktop (Mac cyangwa Windows):** [kuramo Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), uyikandeho kabiri, hanyuma ukande **Install**.
 - **Mac cyangwa Windows, porogaramu zawe zose z'AI icyarimwe:** [porogaramu yo gushyiraho ya Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) cyangwa [iya Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows yerekana umuburo ku porogaramu yo gushyiraho; dosiye ya `.mcpb` iri hejuru irawirinda ([ibisobanuro](#gutangira-vuba)).
 - **Ku bakora porogaramu:** `claude mcp add fontes -- uvx fontes-mcp`, cyangwa reba [Gutangira vuba](#gutangira-vuba).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Ku banyamategeko n'abashakashatsi:** baza mu rurimi rusanzwe. Porogaramu yawe ya AI ishakisha ku nkomoko ya Leta kandi igasubiramo ibyo ibonye, hamwe n'ihuza ry'inkomoko.
 - **Ku bakora porogaramu (developers):** seriveri MCP imwe ifite ibikoresho icyenda by'ubushakashatsi bidahinduka (wongeyeho `report_bug`); ifasi y'ubutabera ni parameter, bityo kongeraho ibihugu ntibyongera ibikoresho. Python, Apache 2.0.

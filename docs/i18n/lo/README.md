@@ -22,6 +22,7 @@ Fontes ແມ່ນເຊີບເວີ MCP ທີ່ໃຊ້ຟຣີ ແລ�
 - **Claude Desktop (Mac ຫຼື Windows):** ດາວໂຫຼດ [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), ຄລິກສອງເທື່ອໃສ່ມັນ, ແລ້ວຄລິກ **Install**.
 - **Mac ຫຼື Windows, ແອັບ AI ທັງໝົດຂອງທ່ານພ້ອມກັນ:** [ໂປຣແກຣມຕິດຕັ້ງ Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ຫຼື [ໂປຣແກຣມຕິດຕັ້ງ Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows ສະແດງຄຳເຕືອນສຳລັບໂປຣແກຣມຕິດຕັ້ງ; ໄຟລ໌ `.mcpb` ຂ້າງເທິງຫຼີກເວັ້ນມັນ ([ລາຍລະອຽດ](#ເລີ່ມຕົ້ນຢ່າງວ່ອງໄວ)).
 - **ນັກພັດທະນາ:** `claude mcp add fontes -- uvx fontes-mcp`, ຫຼື ເບິ່ງ [ເລີ່ມຕົ້ນຢ່າງວ່ອງໄວ](#ເລີ່ມຕົ້ນຢ່າງວ່ອງໄວ).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **ສຳລັບນັກກົດໝາຍ ແລະ ນັກຄົ້ນຄວ້າ:** ຖາມເປັນພາສາທຳມະດາ. ແອັບ AI ຂອງທ່ານຄົ້ນຫາໃນແຫຼ່ງ
   ທາງການ ແລະ ອ້າງອີງຈາກສິ່ງທີ່ມັນພົບ, ພ້ອມລິ້ງແຫຼ່ງທີ່ມາ.

@@ -27,6 +27,7 @@ LM Studio és mások.
 - **Claude Desktop (Mac vagy Windows):** [töltse le a Fontes.mcpb fájlt](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), kattintson rá duplán, majd kattintson az **Install** gombra.
 - **Mac vagy Windows, összes MI-alkalmazása egyszerre:** a [Mac-telepítő](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) vagy a [Windows-telepítő](https://github.com/ykarapazar/fontes/releases/latest). A Windows figyelmeztetést jelenít meg a telepítőhöz; a fent említett `.mcpb` fájl elkerüli ezt ([részletek](#gyors-kezdés)).
 - **Fejlesztőknek:** `claude mcp add fontes -- uvx fontes-mcp`, vagy lásd a [Gyors kezdés](#gyors-kezdés) részt.
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Jogászoknak és kutatóknak:** kérdezzen hétköznapi nyelven. Az MI-alkalmazás a hivatalos
   forrásban keres, és abból idéz, amit talál, a forrásra mutató hivatkozással.

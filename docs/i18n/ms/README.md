@@ -26,6 +26,7 @@ Gemini CLI, Windsurf, Zed, LM Studio dan banyak lagi.
 - **Claude Desktop (Mac atau Windows):** [muat turun Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), klik dua kali, kemudian klik **Install**.
 - **Mac atau Windows, semua aplikasi AI anda sekaligus:** [pemasang Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) atau [pemasang Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows memaparkan amaran untuk pemasang; fail `.mcpb` di atas mengelakkannya ([butiran](#mula-pantas)).
 - **Pembangun:** `claude mcp add fontes -- uvx fontes-mcp`, atau lihat [Mula pantas](#mula-pantas).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Untuk peguam dan penyelidik:** bertanya dalam bahasa biasa. Aplikasi AI anda mencari dalam sumber
   rasmi dan memetik daripada apa yang ditemuinya, beserta pautan sumber.

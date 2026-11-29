@@ -25,6 +25,7 @@ Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gem
 - **Claude Desktop (Mac eller Windows):** [ladda ner Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), dubbelklicka på den och klicka sedan på **Install**.
 - **Mac eller Windows, alla dina AI-appar på en gång:** [installationsprogrammet för Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) eller [installationsprogrammet för Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows visar en varning för installationsprogrammet; `.mcpb`-filen ovan undviker den ([detaljer](#snabbstart)).
 - **Utvecklare:** `claude mcp add fontes -- uvx fontes-mcp`, eller se [Snabbstart](#snabbstart).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **För jurister och forskare:** fråga med vanliga ord. Din AI-app söker i den officiella
   källan och citerar det den hittar, med länk till källan.

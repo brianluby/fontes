@@ -20,6 +20,7 @@ Fontes ⴷ ⴰⵎⵥⵍⴰ MCP ⴰⵍⴰⵡⴰⵏ ⴷ ⵓⵎⵍⵉⵍ (open sour
 - **Claude Desktop:** ⴰⴳⵎ ⴰⴼⴰⵢⵍⵓ [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), ⴽⵍⵉⴽⵉ ⴼⵍⵍⴰⵙ ⵙⵉⵏ ⵏ ⵜⵉⴽⴽⴰⵍ, ⵙⴳ ⵎⴰⵏ ⴽⵍⵉⴽⵉ ⴼ **Install**.
 - **Mac ⵏⵖ Windows, ⵙ ⵓⵙⵏⵙ ⵉⵎⵔⴰ ⵏ AI:** [ⴰⵎⵙⵔⵙ ⵏ Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ⵏⵖ [ⴰⵎⵙⵔⵙ ⵏ Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows ⵉⵙⵖⵍ ⵙ ⵓⴳⴳⴰⵔ ⵏ ⵓⵙⵔⵙ; ⴰⴼⴰⵢⵍⵓ `.mcpb` ⵉⵙⵙⵉⵏⵓ ⴰⴷ ⴰⵏⴳⴳⴰⵔ ([ⵜⴰⵙⵏⴰ](#ⴰⵙⵏⵜⵉ-ⴰⵎⵖⵏⴰⵙ)).
 - **ⵉ ⵉⵎⵙⵏⴼⵍⵓⵍⵏ:** `claude mcp add fontes -- uvx fontes-mcp`, ⵏⵖ ⵓⵙⵏ [ⴰⵙⵏⵜⵉ ⴰⵎⵖⵏⴰⵙ](#ⴰⵙⵏⵜⵉ-ⴰⵎⵖⵏⴰⵙ).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **ⵉ ⵉⵎⵙⵙⵓⵔⴰⵙⵏ ⴷ ⵉⵎⵔⵣⵣⵓⵜⵏ:** ⵙⵇⵙⴰ ⵙ ⵜⵓⵜⵜⵔⴰ ⵜⴰⴼⵔⴰⵔⵜ. ⴰⵙⵏⵙ ⵏⵏⴽ ⵏ AI ⵉⵔⵣⵣⵓ ⴳ ⵓⵙⴰⴳⵎ ⴰⵏⵚⵉⴱ, ⵉⵙⵙⵓⵖⵓⵍ ⵙⴳ ⵎⴰⴷ ⵢⵓⴼⴰ, ⵙ ⵓⵣⴷⴰⵢ ⵏ ⵓⵙⴰⴳⵎ.
 - **ⵉ ⵉⵎⵙⵏⴼⵍⵓⵍⵏ:** ⵢⴰⵏ ⵓⵎⵥⵍⴰ MCP ⵙ ⵜⵙⵄ ⵉⵎⴰⵙⵙⵏ ⵏ ⵓⵔⵣⵣⵓ ⵓⵔ ⵉⵜⵜⴱⴷⴷⴰⵍⵏ (ⴷ `report_bug`); ⵜⴰⵙⴳⴰ ⵜⴰⵣⵔⴼⴰⵏⵜ ⴷ ⴰⵙⵖⵜⵉ (parameter), ⵙ ⵓⵢⴰ ⴰⵔⵏⵓ ⵏ ⵜⵎⵓⵔⴰ ⵓⵔ ⵉⵔⵏⵏⵓ ⵉⵎⴰⵙⵙⵏ. Python, Apache 2.0.

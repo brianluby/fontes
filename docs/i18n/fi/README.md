@@ -26,6 +26,7 @@ Windsurf, Zed, LM Studio ja muut.
 - **Claude Desktop (Mac tai Windows):** [lataa Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), kaksoisnapsauta sitä ja napsauta sitten **Install**.
 - **Mac tai Windows, kaikki tekoälysovelluksesi kerralla:** [Mac-asennusohjelma](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) tai [Windows-asennusohjelma](https://github.com/ykarapazar/fontes/releases/latest). Windows näyttää asennusohjelmalle varoituksen; yllä oleva `.mcpb`-tiedosto ohittaa sen ([lisätietoja](#pika-aloitus)).
 - **Kehittäjille:** `claude mcp add fontes -- uvx fontes-mcp`, tai katso [Pika-aloitus](#pika-aloitus).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Juristeille ja tutkijoille:** kysy tavallisella kielellä. Tekoälysovelluksesi hakee virallisesta
   lähteestä ja lainaa löytämäänsä lähdelinkin kera.

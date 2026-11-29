@@ -20,6 +20,7 @@ Fontes არის უფასო, ღია კოდის MCP სერვ�
 - **Claude Desktop (Mac ან Windows):** ჩამოტვირთეთ [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), ორჯერ დააწკაპუნეთ მასზე და შემდეგ დააწკაპუნეთ **Install**-ზე.
 - **Mac ან Windows, ყველა AI აპი ერთად:** [Mac-ის ინსტალერი](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ან [Windows-ის ინსტალერი](https://github.com/ykarapazar/fontes/releases/latest). Windows აჩვენებს გაფრთხილებას ინსტალერისთვის; ზემოთ მოცემული `.mcpb` ფაილი ამას გვერდს უვლის ([დეტალები](#სწრაფი-დაწყება)).
 - **დეველოპერები:** `claude mcp add fontes -- uvx fontes-mcp`, ან იხილეთ [სწრაფი დაწყება](#სწრაფი-დაწყება).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **იურისტებისა და მკვლევრებისთვის:** იკითხეთ ჩვეულებრივი ენით. თქვენი AI აპი ეძებს ოფიციალურ წყაროში და ციტირებს ნაპოვნს, წყაროს ბმულით.
 - **დეველოპერებისთვის:** ერთი MCP სერვერი ცხრა ფიქსირებული კვლევითი ხელსაწყოთი (პლუს `report_bug`); იურისდიქცია პარამეტრია, ამიტომ ქვეყნების დამატება ხელსაწყოებს არ ამატებს. Python, Apache 2.0.

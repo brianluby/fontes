@@ -21,6 +21,7 @@ Fontes сервери ройгон ва манбаъкушодаи MCP аст. �
 - **Claude Desktop (Mac ё Windows):** файли `.mcpb`-и [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)-ро боргирӣ кунед, ба он ду бор пахш кунед, сипас **Install**-ро пахш кунед.
 - **Mac ё Windows, ҳамаи барномаҳои AI-и шумо якбора:** [насбкунандаи Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ё [насбкунандаи Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows барои насбкунанда огоҳӣ нишон медиҳад; файли `.mcpb`-и боло онро мегузаронад ([тафсилот](#оғози-зуд)).
 - **Таҳиягарон:** `claude mcp add fontes -- uvx fontes-mcp`, ё [Оғози зуд](#оғози-зуд)-ро бинед.
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Барои ҳуқуқшиносон ва муҳаққиқон:** бо забони оддӣ пурсед. Барномаи зеҳни сунъии шумо
   дар манбаи расмӣ ҷустуҷӯ мекунад ва аз он чи ёфт, бо пайванд ба манбаъ иқтибос меорад.

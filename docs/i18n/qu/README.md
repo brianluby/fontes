@@ -20,6 +20,7 @@ Fontes huk mana qullqiyuq, kichasqa pukyuyuq (open source) MCP servidormi. Chayw
 - **Claude Desktop (Mac utaq Windows):** [Fontes.mcpb huray](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), iskay kuti click ruway, hinaspa **Install** nisqapi click ruway.
 - **Mac utaq Windows, llapan IA aplicacionniykikunata huk kutilla:** [Mac instalador](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) utaq [Windows instalador](https://github.com/ykarapazar/fontes/releases/latest). Windows instalador nisqapi willakuyta rikuchin; hanaq `.mcpb` chayqa chay willakuyta mana rikuchinchu ([kikin willakuy](#utqaylla-qallariy)).
 - **Ruwaqkunapaq:** `claude mcp add fontes -- uvx fontes-mcp`, utaq [Utqaylla qallariy](#utqaylla-qallariy) qhaway.
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Abogadokunapaq, maskaqkunapaqpas:** sapa p'unchaw rimasqaykiwan tapuy. IA aplicacionniykim
   oficial pukyupi maskan, tarisqanmantataq qillqan, pukyup t'inkinwan.

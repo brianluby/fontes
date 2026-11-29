@@ -20,6 +20,7 @@ Fontes bepul, ochiq kodli MCP server. U AI ilovangizga **sud qarorlari va qonunc
 - **Claude Desktop (Mac yoki Windows):** [Fontes.mcpb faylini yuklab oling](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), uni ikki marta bosing, soʻng **Install** tugmasini bosing.
 - **Mac yoki Windows, barcha AI ilovalaringiz bir vaqtda:** [Mac oʻrnatuvchisi](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) yoki [Windows oʻrnatuvchisi](https://github.com/ykarapazar/fontes/releases/latest). Windows oʻrnatuvchi uchun ogohlantirish koʻrsatadi; yuqoridagi `.mcpb` fayli bu ogohlantirishdan saqlaydi ([batafsil](#tezkor-boshlash)).
 - **Dasturchilar:** `claude mcp add fontes -- uvx fontes-mcp`, yoki [Tezkor boshlash](#tezkor-boshlash) ga qarang.
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Yuristlar va tadqiqotchilar uchun:** oddiy tilda soʻrang. AI ilovangiz rasmiy manbada
   qidiradi va topganini manba havolasi bilan keltiradi.

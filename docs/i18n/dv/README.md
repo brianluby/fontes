@@ -18,6 +18,7 @@ Fontes އަކީ ހިލޭ، އޯޕަން ސޯސް MCP ސަރވަރެކެވެ. މ�
 - **Claude Desktop (Mac ނުވަތަ Windows):** [Fontes.mcpb ޑައުންލޯޑްކުރައްވާ](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb)، އޭގެ މަތީގައި ޑަބަލް-ކްލިކްކޮށް، ދެން **Install** އަށް ކްލިކްކުރައްވާ.
 - **Mac ނުވަތަ Windows، ހުރިހާ AI އެޕެއް އެކުގައި:** [Mac އިންސްޓޯލަރ](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ނުވަތަ [Windows އިންސްޓޯލަރ](https://github.com/ykarapazar/fontes/releases/latest). Windows އިން އިންސްޓޯލަރަށް އިންޒާރު ދެއެވެ؛ މަތީގައިވާ `.mcpb` ފައިލު އެކަން ދުރުކުރެއެވެ ([ތަފްޞީލު](#އަވަސް-ފެށުން)).
 - **ޑެވެލޮޕަރުން:** `claude mcp add fontes -- uvx fontes-mcp`، ނުވަތަ [އަވަސް ފެށުން](#އަވަސް-ފެށުން) ބައްލަވާ.
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **ވަކީލުންނާއި ދިރާސާކުރާ މީހުންނަށް:** ސާދާ ބަހުން ސުވާލުކުރައްވާ. ތިބާގެ AI އެޕުން ރަސްމީ މަސްދަރުގައި ހޯދައި،
   ފެންނަ ލިޔުމުން ނަގައިދެނީ މަސްދަރުގެ ލިންކާއެކުގައެވެ.

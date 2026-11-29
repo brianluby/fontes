@@ -27,6 +27,7 @@ Windsurf, Zed, LM Studio και άλλες.
 - **Claude Desktop (Mac ή Windows):** [κατεβάστε το Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), κάντε διπλό κλικ σε αυτό και έπειτα κάντε κλικ στο **Install**.
 - **Mac ή Windows, όλες οι εφαρμογές ΤΝ σας μαζί:** το [πρόγραμμα εγκατάστασης για Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ή το [πρόγραμμα εγκατάστασης για Windows](https://github.com/ykarapazar/fontes/releases/latest). Τα Windows εμφανίζουν προειδοποίηση για το πρόγραμμα εγκατάστασης· το αρχείο `.mcpb` παραπάνω την αποφεύγει ([λεπτομέρειες](#γρήγορο-ξεκίνημα)).
 - **Προγραμματιστές:** `claude mcp add fontes -- uvx fontes-mcp`, ή δείτε το [Γρήγορο ξεκίνημα](#γρήγορο-ξεκίνημα).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Για νομικούς και ερευνητές:** ρωτήστε σε απλή γλώσσα. Η εφαρμογή ΤΝ αναζητά στην επίσημη
   πηγή και παραθέτει ό,τι βρίσκει, με σύνδεσμο προς την πηγή.

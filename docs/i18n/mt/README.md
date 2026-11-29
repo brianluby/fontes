@@ -26,6 +26,7 @@ Copilot), Gemini CLI, Windsurf, Zed, LM Studio u oħrajn.
 - **Claude Desktop (Mac jew Windows):** [niżżel Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), agħfas darbtejn, imbagħad agħfas **Install**.
 - **Mac jew Windows, l-apps AI kollha tiegħek f'daqqa:** [installer għal Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) jew [installer għal Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows juri twissija għall-installer; il-fajl `.mcpb` hawn fuq jevita dan ([dettalji](#bidu-malajr)).
 - **Żviluppaturi:** `claude mcp add fontes -- uvx fontes-mcp`, jew ara [Bidu malajr](#bidu-malajr).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Għall-avukati u r-riċerkaturi:** staqsi b'lingwaġġ sempliċi. L-app tal-AI tiegħek tfittex
   fis-sors uffiċjali u tikkwota minn dak li ssib, bil-link tas-sors.

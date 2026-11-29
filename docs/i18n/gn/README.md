@@ -27,6 +27,7 @@ Copilot), Gemini CLI, Windsurf, Zed, LM Studio ha hetave.
 - **Claude Desktop (Mac térã Windows):** [emboguejy Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), ejopy mokõi jey hese, upéi ejopy **Install**.
 - **Mac térã Windows, opaite aplicación IA peteĩ jeyhápe:** [Mac instalador](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) térã [Windows instalador](https://github.com/ykarapazar/fontes/releases/latest). Windows ohechaukave peteĩ mbohovái instalador-pe; upe `.mcpb` archivo ohejáva upe ([mba'emimi](#ñepyrũ-pyae)).
 - **Desarrollador-kuérape:** `claude mcp add fontes -- uvx fontes-mcp`, térã ehecha [Ñepyrũ pya'e](#ñepyrũ-pyae).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Abogado ha investigador-kuérape g̃uarã:** eporandu ñe'ẽ ko'ẽko'ẽguápe. Nde aplicación
   IA oheka ypykue oficial-pe ha ohai ojuhúvagui, ypykue joaju reheve.

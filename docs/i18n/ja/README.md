@@ -23,6 +23,7 @@ OpenAI Codex、Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Ze
 - **Claude Desktop（Mac または Windows）:** [Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb) をダウンロードしてダブルクリックし、**Install** をクリックします。
 - **Mac または Windows、すべての AI アプリを一度に:** [Mac 用インストーラー](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) または [Windows 用インストーラー](https://github.com/ykarapazar/fontes/releases/latest)。Windows はインストーラーに警告を表示します。上の `.mcpb` ファイルはこれを回避します（[詳細](#クイックスタート)）。
 - **開発者:** `claude mcp add fontes -- uvx fontes-mcp`、または [クイックスタート](#クイックスタート) をご覧ください。
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **弁護士・研究者の方へ:** 普段の言葉で質問してください。AI アプリが公式の情報源を検索し、見つけた内容を
   情報源へのリンク付きで引用します。

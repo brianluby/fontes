@@ -20,6 +20,7 @@ Fontes ir bezmaksas, atvērtā pirmkoda MCP serveris. Tas ļauj jūsu MI lietotn
 - **Claude Desktop (Mac vai Windows):** [lejupielādējiet Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), veiciet dubultklikšķi, pēc tam noklikšķiniet uz **Install**.
 - **Mac vai Windows, visas jūsu MI lietotnes uzreiz:** [Mac instalētājs](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) vai [Windows instalētājs](https://github.com/ykarapazar/fontes/releases/latest). Windows parāda brīdinājumu par instalētāju; augstāk minētais `.mcpb` fails no tā izvairās ([sīkāk](#ātrais-sākums)).
 - **Izstrādātājiem:** `claude mcp add fontes -- uvx fontes-mcp`, vai skatiet [Ātro sākumu](#ātrais-sākums).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Juristiem un pētniekiem:** jautājiet vienkāršā valodā. MI lietotne meklē oficiālajā avotā un
   citē atrasto, sniedzot saiti uz avotu.

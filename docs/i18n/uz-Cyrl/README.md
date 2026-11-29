@@ -20,6 +20,7 @@ Fontes — бепул, очиқ кодли MCP сервер. У сизнинг A
 - **Claude Desktop (Mac ёки Windows):** [Fontes.mcpb файлини юклаб олинг](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), уни икки марта босинг, сўнг **Install** тугмасини босинг.
 - **Mac ёки Windows, барча AI иловаларингиз бир вақтда:** [Mac ўрнатувчиси](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) ёки [Windows ўрнатувчиси](https://github.com/ykarapazar/fontes/releases/latest). Windows ўрнатувчи учун огоҳлантириш кўрсатади; юқоридаги `.mcpb` файли бу огоҳлантиришдан сақлайди ([батафсил](#тезкор-бошлаш)).
 - **Дастурчилар:** `claude mcp add fontes -- uvx fontes-mcp`, ёки [Тезкор бошлаш](#тезкор-бошлаш) га қаранг.
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Ҳуқуқшунослар ва тадқиқотчилар учун:** оддий тилда сўранг. AI иловангиз расмий манбадан қидиради ва топганидан манба ҳаволаси билан иқтибос келтиради.
 - **Дастурчилар учун:** тўққизта қатъий тадқиқот воситасига (ҳамда `report_bug`) эга битта MCP сервер; юрисдикция параметр ҳисобланади, шунинг учун мамлакатлар қўшилганда воситалар қўшилмайди. Python, Apache 2.0.

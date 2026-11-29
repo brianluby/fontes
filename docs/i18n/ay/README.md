@@ -27,6 +27,7 @@ puedki uka kuna aplicacionansa irnaqi: Claude Desktop, Claude Code, OpenAI Codex
 - **Claude Desktop (Mac jan Windows):** Fontes `.mcpb` archivo [qhipa apsuwita](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb) apaqam, pä kuti click lurtam, ukat **Install** ukar click lurtam.
 - **Mac jan Windows, sapa IA aplicacionanakampi:** [Mac instalador](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) jan [Windows instalador](https://github.com/ykarapazar/fontes/releases/latest). Windows instaladoran uñacht'ayi; `.mcpb` archivo ukax uka uñacht'ayañ jan utjaraki ([uñjañataki](#jankak-qalltaña)).
 - **Irnaqirinaka:** `claude mcp add fontes -- uvx fontes-mcp`, jan [Jank'ak qalltaña](#jankak-qalltaña) uñjam.
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Abogadonakataki, thaqirinakatakisa:** sapa uru arsutamampi jiskt'am. IA aplicacionamax
   oficial jalsunw thaqi, jikxatki ukatsti qillqi, jalsun mayachäwipampi.

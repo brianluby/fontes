@@ -27,6 +27,7 @@ einen lokalen MCP-Server ausführen kann: Claude Desktop, Claude Code, OpenAI Co
 - **Claude Desktop (Mac oder Windows):** [Fontes.mcpb herunterladen](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), doppelklicken Sie darauf und klicken Sie dann auf **Install**.
 - **Mac oder Windows, alle Ihre KI-Apps auf einmal:** das [Mac-Installationsprogramm](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) oder das [Windows-Installationsprogramm](https://github.com/ykarapazar/fontes/releases/latest). Windows zeigt bei dem Installationsprogramm eine Warnung; die Datei `.mcpb` oben vermeidet sie ([Einzelheiten](#schnellstart)).
 - **Entwickler:** `claude mcp add fontes -- uvx fontes-mcp`, oder siehe den [Schnellstart](#schnellstart).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Für Juristinnen, Juristen und Forschende:** Fragen Sie in natürlicher Sprache. Ihre KI-App
   durchsucht die amtliche Quelle und zitiert aus dem, was sie findet, mit dem Link zur Quelle.

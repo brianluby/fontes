@@ -27,6 +27,7 @@ a ďalšie.
 - **Claude Desktop (Mac alebo Windows):** [stiahnite Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), dvakrát naň kliknite a potom kliknite na **Install**.
 - **Mac alebo Windows, všetky vaše AI aplikácie naraz:** [inštalátor pre Mac](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) alebo [inštalátor pre Windows](https://github.com/ykarapazar/fontes/releases/latest). Windows pri inštalátore zobrazí upozornenie; súbor `.mcpb` vyššie ho obíde ([podrobnosti](#rýchly-štart)).
 - **Vývojári:** `claude mcp add fontes -- uvx fontes-mcp`, alebo pozri [Rýchly štart](#rýchly-štart).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Pre právnikov a výskumníkov:** pýtajte sa bežným jazykom. Vaša AI aplikácia prehľadá
   oficiálny zdroj a cituje z toho, čo nájde, spolu s odkazom na zdroj.

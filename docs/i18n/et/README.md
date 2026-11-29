@@ -20,6 +20,7 @@ Fontes on tasuta, avatud lähtekoodiga MCP-server. Selle abil saab teie tehisint
 - **Claude Desktop (Mac või Windows):** [laadige Fontes.mcpb alla](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), tehke sellel topeltklõps ja klõpsake seejärel **Install**.
 - **Mac või Windows, kõik teie tehisintellekti rakendused korraga:** [Maci paigaldaja](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) või [Windowsi paigaldaja](https://github.com/ykarapazar/fontes/releases/latest). Windows näitab paigaldajale hoiatust; ülal olev `.mcpb`-fail väldib seda ([üksikasjad](#kiirjuhend)).
 - **Arendajatele:** `claude mcp add fontes -- uvx fontes-mcp`, või vt [Kiirjuhend](#kiirjuhend).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
 
 - **Juristidele ja teadlastele:** küsige tavakeeles. Teie tehisintellekti rakendus otsib ametlikust allikast ja tsiteerib leitut koos lingiga allikale.
 - **Arendajatele:** üks MCP-server üheksa kindla uurimistööriistaga (lisaks `report_bug`); jurisdiktsioon on parameeter, nii et uued riigid ei lisa tööriistu. Python, Apache 2.0.
