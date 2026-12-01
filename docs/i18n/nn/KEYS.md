@@ -2,13 +2,14 @@
 
 # API-nøklar
 
-Nesten alle kjelder i Fontes verkar utan nøkkel. Tre krev ein gratis nøkkel:
+Nesten alle kjelder i Fontes verkar utan nøkkel. Fire krev ein gratis nøkkel:
 
 | Nøkkel | Gjev tilgang til | Utan han |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frankrike: Judilibre (rettsavgjerder) og Légifrance (lovgjeving) | Frankrike er av. `list_jurisdictions` viser det som inaktivt. |
 | `WLM_US_GOVINFO_KEY` | USA: søk i govinfo (avgjerder frå føderale domstolar, Statutes at Large, public laws) | Fontes brukar den delte `DEMO_KEY`: om lag 10 søk om dagen per IP-adresse. Å opne ei kjend avgjerd og US Code krev ingen nøkkel. |
 | `WLM_US_COURTLISTENER_KEY` | Delstatsdomstolar i USA (`us-states`): avgjerder frå høgsterett og ankedomstolar i alle 50 delstatar og DC, frå CourtListener | Rettspraksis frå delstatsdomstolar i USA er av. `list_jurisdictions` viser han som inaktiv. |
+| `WLM_NZ_LEGISLATION_KEY` | New Zealand: lovgjeving frå Parliamentary Counsel Office (legislation.govt.nz), den offisielle utgivaren | New Zealand svarer framleis frå Lexifina sitt register, som før (ikkje den offisielle utgivaren, og kan vere etter). |
 
 Nøklane er valfrie. Du kan leggje dei til seinare.
 
@@ -93,6 +94,23 @@ Vilkåra, kort sagt ([fullstendige vilkår](https://wiki.free.law/c/terms/courtl
 - Ein gratis konto tillèt 5 førespurnader i minuttet, 50 i timen og 125 om dagen. Eit søk er éi førespurnad; å opne ei avgjerd er to. Eit medlemskap i Free Law Project hevar grensene.
 - CourtListener garanterer ikkje at innhaldet er rett. Sjekk ei avgjerd mot domstolen sitt eksemplar før du stolar på henne.
 
+## New Zealand: Parliamentary Counsel Office (gratis)
+
+Med denne nøkkelen blir lovgjevinga i New Zealand (lover og forskrifter) lesen frå den offisielle utgivaren, legislation.govt.nz. Utan han svarer New Zealand framleis frå Lexifina sitt register.
+
+1. Send ein e-post til contact@pco.govt.nz med namnet ditt og kvifor du vil ha ein nøkkel (til dømes "juridisk research med ein KI-assistent").
+2. Nøkkelen kjem på e-post. Vedlikehaldaren sin kom innan to dagar; det er ikkje noko løfte.
+3. Ved å bruke han godtek du PCO sine [API-bruksvilkår](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/).
+4. Køyr **Add or change keys** og lim han inn som New Zealand-nøkkelen.
+
+Kort oppsummert:
+
+- Nøkkelen er personleg for deg: del han aldri, og bunt han ikkje saman med programvare for andre.
+- Grensa er 10 000 førespurnader per døgn per nøkkel (han blir nullstilt ved midnatt New Zealand-tid), og 2 000 førespurnader per IP-adresse på 5 minutt.
+- Sekundærlovgjeving som eit organ (ikkje PCO) har publisert, kjem frå ei pilotteneste og kan vere feil eller ufullstendig (klausul 8). Fontes listar slike instrument med lenkjene deira. Fontes les eitt berre når teksten står på legislation.govt.nz, og seier det med advarselen; når teksten står på organet sin eigen nettstad, viser det lenkjene og les ikkje.
+- Fontes les den nyaste versjonen av ei lov. Eldre versjonar (`get_law_on_date`, `get_law_history`) kjem framleis frå Lexifina sitt register.
+- Nøkkelen blir berre sendt til `api.legislation.govt.nz` og `www.legislation.govt.nz`, i ein header, over https. Han blir ikkje sendt til nokon annan adresse, heller ikkje etter ein omdirigering.
+
 ## Kvar nøklane blir lagra
 
 - **Installasjonsprogram eller for hand:** som rein tekst i MCP-konfigurasjonsfila til kvar app, i `env`-blokka i
@@ -135,6 +153,10 @@ kopiar du ikkje treng.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Ingen USA-nøkkel. Søk verkar for nokre få kall om dagen. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Demonøkkelen er brukt opp. Legg til din eigen nøkkel. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Nøkkelen er feil, eller ikkje stadfesta frå e-posten enno. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Nøkkelen manglar, er feil eller er trekt tilbake. Kopier han på nytt, eller spør contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Nøkkelen har eit mellomrom eller eit anna teikn ein nøkkel ikkje har. Lim han inn på nytt utan ekstra tekst. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Sida avviste førespurnaden. Fontes går ikkje utanom det; opne sida i ein nettlesar. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Vent til midnatt New Zealand-tid. |
 
 Ein tom verdi tel som ingen nøkkel.
 

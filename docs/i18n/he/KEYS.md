@@ -2,13 +2,14 @@
 
 # מפתחות API
 
-כמעט כל מקור ב-Fontes עובד בלי מפתח. שלושה דורשים מפתח חינמי:
+כמעט כל מקור ב-Fontes עובד בלי מפתח. ארבעה דורשים מפתח חינמי:
 
 | מפתח | מה הוא פותח | בלעדיו |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | צרפת: Judilibre (פסקי דין) ו-Légifrance (חקיקה) | צרפת כבויה. `list_jurisdictions` מציג אותה כלא פעילה. |
 | `WLM_US_GOVINFO_KEY` | ארצות הברית: חיפוש govinfo (פסקי דין של בתי משפט פדרליים, Statutes at Large, חוקים ציבוריים) | Fontes משתמש ב-`DEMO_KEY` המשותף: כ-10 חיפושים ביום לכל כתובת IP. פתיחת פסק דין ידוע וה-US Code אינם דורשים מפתח. |
 | `WLM_US_COURTLISTENER_KEY` | בתי המשפט של מדינות ארצות הברית (`us-states`): פסקי דין של בתי המשפט העליונים ושל ערכאות הערעור בכל 50 המדינות וב-DC, מתוך CourtListener | פסיקת המדינות בארצות הברית כבויה. `list_jurisdictions` מציג אותה כלא פעילה. |
+| `WLM_NZ_LEGISLATION_KEY` | ניו זילנד: חקיקה מ-Parliamentary Counsel Office (legislation.govt.nz), המפרסם הרשמי | ניו זילנד עדיין נענית מהרישום של Lexifina, כמו קודם (לא המפרסם הרשמי, ועלול להיות מאחוריו). |
 
 המפתחות אופציונליים. אפשר להוסיף אותם מאוחר יותר.
 
@@ -92,6 +93,23 @@ CourtListener מופעל בידי [Free Law Project](https://free.law), ארגו
 - חשבון חינמי מאפשר 5 בקשות בדקה, 50 בשעה ו-125 ביום. חיפוש הוא בקשה אחת; פתיחת פסק דין היא שתיים. חברות ב-Free Law Project מעלה את המגבלות.
 - CourtListener אינו מבטיח דיוק. בדקו פסק דין מול העותק של בית המשפט לפני שאתם מסתמכים עליו.
 
+## ניו זילנד: Parliamentary Counsel Office (חינם)
+
+עם המפתח הזה, החקיקה של ניו זילנד (חוקים ותקנות) נקראת מהמפרסם הרשמי, legislation.govt.nz. בלעדיו, ניו זילנד ממשיכה להיענות מהרישום של Lexifina.
+
+1. שלחו דוא"ל אל contact@pco.govt.nz עם שמכם ועם הסיבה שבשלה אתם רוצים מפתח (למשל, "legal research with an AI assistant").
+2. המפתח מגיע בדוא"ל. המפתח של המתחזק הגיע תוך יומיים; זו לא הבטחה.
+3. בשימוש בו אתם מסכימים ל[תנאי השימוש ב-API](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) של ה-PCO.
+4. הפעילו את **הוספה או שינוי של מפתחות** והדביקו אותו כמפתח של ניו זילנד.
+
+תנאים, בקצרה:
+
+- המפתח אישי לכם: לעולם אל תשתפו אותו, ואל תארזו אותו עם תוכנה לאחרים.
+- המכסה היא 10,000 בקשות ביום לכל מפתח (מתאפסת בחצות שעון ניו זילנד), ו-2,000 בקשות לכל כתובת IP בתוך 5 דקות.
+- חקיקת משנה שמפרסמת סוכנות (ולא ה-PCO) מגיעה משירות פיילוט, ועלולה להיות לא מדויקת או חסרה (סעיף 8). Fontes מציג מכשירים כאלה עם הקישורים שלהם. הוא קורא מכשיר רק כשהטקסט שלו נמצא ב-legislation.govt.nz, ואומר זאת עם האזהרה; כשהטקסט נמצא באתר הסוכנות עצמה, הוא מציג את הקישורים ואינו קורא אותו.
+- Fontes קורא את הגרסה העדכנית ביותר של חוק. גרסאות קודמות (`get_law_on_date`, `get_law_history`) עדיין מגיעות מהרישום של Lexifina.
+- המפתח נשלח רק אל `api.legislation.govt.nz` ואל `www.legislation.govt.nz`, בכותרת, דרך https. הוא לא נשלח לשום כתובת אחרת, גם לא אחרי הפניה מחדש.
+
 ## היכן נשמרים המפתחות
 
 - **תוכנית ההתקנה או ידנית:** כטקסט רגיל בקובץ הגדרות ה-MCP של כל יישום, בבלוק `env` של
@@ -134,6 +152,10 @@ CourtListener מופעל בידי [Free Law Project](https://free.law), ארגו
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | אין מפתח לארצות הברית. החיפוש עובד למספר קריאות ביום. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | מפתח ההדגמה מוצה. הוסיפו מפתח משלכם. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | המפתח שגוי, או שעדיין לא אושר מהדוא"ל. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | המפתח חסר, שגוי או בוטל. העתיקו אותו שוב, או בקשו מ-contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | הערך מכיל רווח או תו אחר שאין במפתח. הדביקו שוב, בלי טקסט נוסף. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | האתר דחה את הבקשה. Fontes אינו עוקף זאת; פתחו את הדף בדפדפן. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | המתינו עד חצות שעון ניו זילנד. |
 
 ערך ריק נחשב כהיעדר מפתח.
 

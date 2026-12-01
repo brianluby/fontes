@@ -113,7 +113,7 @@ och avsluta de apparna innan du kör det. Detaljer:
 
 **Windows:** installationsprogrammet är ännu inte kodsignerat, så Windows visar varningen ”Windows protected your PC” innan det körs. Klicka på **More info** och sedan **Run anyway** ([varför](../../CODE_SIGNING.md)). Om du bara använder Claude Desktop undviker `.mcpb`-filen den här skärmen.
 
-Vissa källor kräver en kostnadsfri nyckel: se [KEYS.md](KEYS.md).
+Vissa källor kräver en kostnadsfri nyckel: se [KEYS.md](KEYS.md). Nya Zeeland är igång med din egen kostnadsfria nyckel (utan den svarar det från Lexifinas lagregister).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes täckningskatalog: Täckta: 72 av 125." width="880"></picture></a></p>
@@ -374,7 +374,7 @@ Fontes är en stdio-MCP-server: en MCP-klient startar den, du kör den inte för
 <summary>Valfria miljövariabler</summary>
 
 Valfria miljövariabler: `WLM_US_GOVINFO_KEY` (kostnadsfri api.data.gov-nyckel för sökning i amerikansk
-rättspraxis), `WLM_US_COURTLISTENER_KEY` (din egen kostnadsfria CourtListener-token: delstaternas rättspraxis i USA, avstängd utan den), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Frankrike är avstängt utan
+rättspraxis), `WLM_US_COURTLISTENER_KEY` (din egen kostnadsfria CourtListener-token: delstaternas rättspraxis i USA, avstängd utan den), `WLM_NZ_LEGISLATION_KEY` (din egen kostnadsfria nyckel från Parliamentary Counsel Office för Nya Zeeland: Nya Zeeland läses från den officiella webbplatsen; utan den från Lexifinas lagregister), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Frankrike är avstängt utan
 dem: kostnadsfri piste.gouv.fr-app som abonnerar på Judilibre och Légifrance, steg i `research/fr.md`),
 `WLM_PERMITTED=<codes>` (slår på källor vars villkor kräver tillstånd, endast när du
 har det), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (stänger av Lexifinas register: `get_law_on_date`, `get_law_history` och de 91 länderna som läses genom det).

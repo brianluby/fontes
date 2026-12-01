@@ -42,6 +42,8 @@ folderul său cache, înlocuit de fiecare dată); aceasta nu este niciodată tri
 
 **4. Lexifina (activat implicit).** `get_law_on_date`, `get_law_history`, cele 91 de țări și legile Indiei sunt citite prin registrul legii al Lexifina, deci ajung la Lexifina, pe lângă site-ul oficial sau în locul acestuia. Cuvintele dumneavoastră de căutare, citările și datele ajung la serverul gratuit al Lexifina, `global-law.lexifina.com`, care este administrat de Lexifina, nu de dezvoltatorii Fontes. Lexifina documentează că serverul său înregistrează ce instrument a fost apelat și cât a durat, niciodată ce s-a cerut; Fontes nu poate verifica acest lucru, iar condițiile proprii ale Lexifina se aplică. Lexifina vede adresa dumneavoastră IP, ca orice server web. Pentru a dezactiva complet Lexifina, setați `WLM_LEXIFINA=0`; cele două instrumente și țările respective încetează atunci să funcționeze, iar nimic nu este trimis acolo.
 
+**5. Cheia pentru Noua Zeelandă (doar dacă setați una).** `WLM_NZ_LEGISLATION_KEY` este trimisă doar către `api.legislation.govt.nz` și `www.legislation.govt.nz`, într-un antet al cererii și niciodată într-o adresă web. Fontes nu urmează o redirecționare cu ea, iar mesajele proprii de eroare nu o repetă.
+
 ## Unde ajung datele și cât timp sunt păstrate
 
 Contorizările de utilizare și rapoartele de eroare ajung la un mic server administrat de dezvoltatorul

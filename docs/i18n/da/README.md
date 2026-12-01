@@ -114,7 +114,7 @@ kører det. Detaljer:
 
 **Windows:** Installationsprogrammet er endnu ikke code-signeret, så Windows viser "Windows beskyttede din pc", før det kører. Klik på **Flere oplysninger** og derefter på **Kør alligevel** ([hvorfor](../../CODE_SIGNING.md)). Hvis du kun bruger Claude Desktop, undgår `.mcpb`-filen denne skærm.
 
-Nogle kilder kræver en gratis nøgle: se [KEYS.md](KEYS.md).
+Nogle kilder kræver en gratis nøgle: se [KEYS.md](KEYS.md). New Zealand fungerer med din egen gratis nøgle (uden den svarer det fra Lexifinas register).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes' dækningskatalog: Dækket: 72 af 125." width="880"></picture></a></p>
@@ -399,7 +399,7 @@ Fontes er en stdio-MCP-server: en MCP-klient starter den, du kører den ikke man
 <summary>Valgfrie miljøvariabler</summary>
 
 Valgfrie miljøvariabler: `WLM_US_GOVINFO_KEY` (gratis api.data.gov-nøgle til søgning i amerikansk
-retspraksis), `WLM_US_COURTLISTENER_KEY` (dit eget gratis CourtListener-token: delstaternes retspraksis i USA, slået fra uden), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Frankrig er slået fra uden
+retspraksis), `WLM_US_COURTLISTENER_KEY` (dit eget gratis CourtListener-token: delstaternes retspraksis i USA, slået fra uden), `WLM_NZ_LEGISLATION_KEY` (din egen gratis nøgle fra New Zealands Parliamentary Counsel Office: New Zealand læses fra det officielle websted; uden den fra Lexifinas register), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Frankrig er slået fra uden
 dem: gratis piste.gouv.fr-app abonneret på Judilibre og Légifrance, trinene står i `research/fr.md`),
 `WLM_PERMITTED=<codes>` (slår kilder til, hvis vilkår kræver tilladelse, først når du har den),
 `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (slå Lexifinas register fra: `get_law_on_date`,

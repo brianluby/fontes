@@ -118,7 +118,7 @@ herunter und beenden Sie diese Apps, bevor Sie es ausführen. Einzelheiten:
 
 **Windows:** Das Installationsprogramm ist noch nicht code-signiert. Deshalb zeigt Windows „Der Computer wurde durch Windows geschützt“, bevor es läuft. Klicken Sie auf **Weitere Informationen** und dann auf **Trotzdem ausführen** ([warum](../../CODE_SIGNING.md)). Wenn Sie nur Claude Desktop nutzen, vermeidet die Datei `.mcpb` diese Anzeige.
 
-Einige Quellen benötigen einen kostenlosen Schlüssel: siehe [KEYS.md](KEYS.md).
+Einige Quellen benötigen einen kostenlosen Schlüssel: siehe [KEYS.md](KEYS.md). Neuseeland ist mit Ihrem eigenen kostenlosen Schlüssel aktiv (ohne ihn wird aus Lexifinas Rechtsbestand beantwortet).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes-Abdeckungskatalog: Abgedeckt: 72 von 125." width="880"></picture></a></p>
@@ -413,7 +413,7 @@ Fontes ist ein stdio-MCP-Server: Ein MCP-Client startet ihn, Sie führen ihn nic
 <summary>Optionale Umgebungsvariablen</summary>
 
 Optionale Umgebungsvariablen: `WLM_US_GOVINFO_KEY` (kostenloser api.data.gov-Schlüssel für die
-Suche in der US-Rechtsprechung), `WLM_US_COURTLISTENER_KEY` (Ihr eigenes kostenloses CourtListener-Token: Rechtsprechung der US-Bundesstaaten, ohne es aus), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (ohne sie
+Suche in der US-Rechtsprechung), `WLM_US_COURTLISTENER_KEY` (Ihr eigenes kostenloses CourtListener-Token: Rechtsprechung der US-Bundesstaaten, ohne es aus), `WLM_NZ_LEGISLATION_KEY` (Ihr eigener kostenloser Schlüssel des Parliamentary Counsel Office für Neuseeland: Neuseeland wird von der amtlichen Website gelesen; ohne ihn aus Lexifinas Rechtsbestand), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (ohne sie
 ist Frankreich aus: kostenlose piste.gouv.fr-Anwendung, die Judilibre und Légifrance abonniert hat,
 Schritte in `research/fr.md`), `WLM_PERMITTED=<codes>` (schaltet Quellen ein, deren
 Nutzungsbedingungen eine Erlaubnis erfordern, erst wenn Sie diese haben), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (Lexifinas Rechtsbestand abschalten: `get_law_on_date`,

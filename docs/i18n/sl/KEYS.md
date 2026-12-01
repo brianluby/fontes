@@ -2,13 +2,14 @@
 
 # Ključi API
 
-Skoraj vsak vir v orodju Fontes deluje brez ključa. Trije viri potrebujejo brezplačen ključ:
+Skoraj vsak vir v orodju Fontes deluje brez ključa. Štirje viri potrebujejo brezplačen ključ:
 
 | Ključ | Odklene | Brez njega |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francija: Judilibre (sodne odločbe) in Légifrance (predpisi) | Francija je izklopljena. `list_jurisdictions` jo prikaže kot neaktivno. |
 | `WLM_US_GOVINFO_KEY` | Združene države Amerike: iskanje govinfo (mnenja zveznih sodišč, Statutes at Large, public laws) | Fontes uporablja skupni `DEMO_KEY`: približno 10 iskanj na dan na naslov IP. Za odpiranje znane odločbe in za US Code ključ ni potreben. |
 | `WLM_US_COURTLISTENER_KEY` | Sodišča zveznih držav ZDA (`us-states`): odločbe vrhovnih in pritožbenih sodišč vseh 50 zveznih držav in DC iz CourtListener | Sodna praksa zveznih držav ZDA je izklopljena. `list_jurisdictions` jo prikaže kot neaktivno. |
+| `WLM_NZ_LEGISLATION_KEY` | Nova Zelandija: zakonodaja Parliamentary Counsel Office (legislation.govt.nz), uradni vir | Nova Zelandija še vedno odgovarja iz zapisa Lexifine, kot prej (ni uradni vir in lahko zaostaja). |
 
 Ključi niso obvezni. Dodate jih lahko tudi pozneje.
 
@@ -93,6 +94,23 @@ Pogoji na kratko ([celotni pogoji](https://wiki.free.law/c/terms/courtlistener/c
 - Brezplačen račun dovoli 5 zahtev na minuto, 50 na uro in 125 na dan. Iskanje je ena zahteva; odpiranje odločbe sta dve. Članstvo v Free Law Project omejitve zviša.
 - CourtListener ne jamči za točnost. Preden se zanesete na odločbo, jo preverite v kopiji sodišča.
 
+## Nova Zelandija: Parliamentary Counsel Office (brezplačno)
+
+S tem ključem se zakonodaja Nove Zelandije (zakoni in predpisi) bere iz uradnega vira legislation.govt.nz. Brez njega Nova Zelandija še naprej odgovarja iz zapisa Lexifine.
+
+1. Pišite na contact@pco.govt.nz z vašim imenom in razlogom, zakaj želite ključ (na primer „pravne raziskave z AI asistentom“).
+2. Ključ pride po e-pošti. Vzdrževalcu je prišel v dveh dneh; to ni obljuba.
+3. Z uporabo se strinjate s [pogoji uporabe API-ja](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) PCO.
+4. Zaženite **Dodaj ali spremeni ključe** in ga vnesite kot ključ za Novo Zelandijo.
+
+Pogoji na kratko:
+
+- Ključ je osebni: nikoli ga ne delite in ga ne vključujte v programsko opremo za druge.
+- Omejitev je 10.000 zahtevkov na dan na ključ (ponastavi se ob polnoči po novozelandskem času) in 2.000 zahtevkov na IP naslov v 5 minutah.
+- Sekundarno zakonodajo, ki jo objavi agencija (ne PCO), zagotavlja pilotna storitev in je lahko netočna ali nepopolna (točka 8). Fontes takšne akte prikaže s povezavami. Preberejo se le, če je njihovo besedilo na legislation.govt.nz, in to z opozorilom; če je besedilo na spletišču agencije, prikaže povezave in ga ne bere.
+- Fontes bere najnovejšo različico zakona. Pretekle različice (`get_law_on_date`, `get_law_history`) še vedno prihajajo iz zapisa Lexifine.
+- Ključ se pošlje samo na `api.legislation.govt.nz` in `www.legislation.govt.nz`, v glavi zahtevka, prek https. Ne pošlje se na noben drug naslov, tudi ne po preusmeritvi.
+
 ## Kje so ključi shranjeni
 
 - **Namestitveni program ali ročno:** kot navadno besedilo v konfiguracijski datoteki MCP vsake
@@ -138,6 +156,10 @@ vsebujejo ključe. Izbrišite stare kopije, ki jih ne potrebujete.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Ni ključa za ZDA. Iskanje deluje za nekaj klicev na dan. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Demo ključ je porabljen. Dodajte lasten ključ. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Ključ je napačen ali še ni potrjen po e-pošti. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Ključa ni, je napačen ali preklican. Ga znova skopirajte ali vprašajte na contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Ključ vsebuje presledek ali drug znak, ki ga ključ nima. Ga znova prilepite brez dodatnega besedila. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Spletišče je zahtevo zavrnilo. Fontes tega ne zaobide; stran odprite v brskalniku. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Počakajte do polnoči po novozelandskem času. |
 
 Prazna vrednost šteje, kot da ključa ni.
 

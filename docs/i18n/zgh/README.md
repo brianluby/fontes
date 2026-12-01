@@ -100,7 +100,7 @@ Windsurf, Gemini CLI, Zed, LM Studio ⴷ Cline, ⴳ ⴽⵓ ⵢⴰⵏ ⵍⵍⵉ �
 [INSTALL.md](INSTALL.md#ⴰⵎⵙⵔⵙ-ⵙ-ⵢⴰⵏ-ⵓⴽⵍⵉⴽ-mac-ⴷ-windows).
 **Windows:** ⵎⴽ ⵢⵓⵙⵎⴰⵍ Windows "Windows protected your PC": ⴽⵍⵉⴽⵉ ⴼ **More info**, ⵙⴳ ⵎⴰⵏ ⴼ **Run anyway** ([ⴰⵎⵙⵍⵉ](../../CODE_SIGNING.md)).
 
-ⴽⵔⴰ ⵏ ⵉⵙⴰⴳⵎⵏ ⵔⴰⵏ ⵢⴰⵜ ⵜⵙⴰⵔⵓⵜ ⵜⴰⵍⴰⵡⴰⵏⵜ: ⵥⵕ [KEYS.md](KEYS.md).
+ⴽⵔⴰ ⵏ ⵉⵙⴰⴳⵎⵏ ⵔⴰⵏ ⵢⴰⵜ ⵜⵙⴰⵔⵓⵜ ⵜⴰⵍⴰⵡⴰⵏⵜ: ⵥⵕ [KEYS.md](KEYS.md). ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ ⵉⵜⵜⵓⵙⵜⴰⵢⵏ ⴳ ⵓⵙⴰⵔⵓⵜ ⵏⵏⴽ ⵜⴰⵎⵓⵔⴰⵏⵜ (ⵓⵔ ⵜⵙⵏⴰⵢ, ⵉⵜⵜⵓⵔⵔⴰ ⵙ ⵜⵓⵔⵏⴰ ⵏ Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="ⴰⴽⴰⵜⴰⵍⵓⴳ ⵏ ⵜⵉⴷⴷⵉ ⵏ Fontes: ⵜⵜⵓⴷⴷⴰⵏⵜ: 72 ⵙⴳ 125." width="880"></picture></a></p>
@@ -363,7 +363,7 @@ Fontes ⴷ ⴰⵎⵥⵍⴰ MCP stdio: ⵢⴰⵏ ⵓⵎⵙⴰⵖ MCP ⴰⵢⴷ �
 <summary>ⵉⵎⵙⴽⵉⵍⵏ ⵏ ⵜⵡⵏⴰⵥⵜ ⵉⵜⵜⵓⵙⵜⴰⵢⵏ</summary>
 
 ⵉⵎⵙⴽⵉⵍⵏ ⵏ ⵜⵡⵏⴰⵥⵜ (environment variables) ⵉⵜⵜⵓⵙⵜⴰⵢⵏ: `WLM_US_GOVINFO_KEY` (ⵜⴰⵙⴰⵔⵓⵜ ⵜⴰⵍⴰⵡⴰⵏⵜ ⵏ
-api.data.gov ⵉ ⵓⵔⵣⵣⵓ ⴳ ⵜⵉⴳⵜⵜⴰⵡⵉⵏ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⵏ ⵉⵡⵓⵏⴰⴽ ⵉⵎⵓⵏⵏ), `WLM_US_COURTLISTENER_KEY` (API token ⵏⵏⴽ ⵏ CourtListener ⴰⵍⴰⵡⴰⵏ: ⵜⵓⴳⵜ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⵏ ⵜⵡⵉⵍⴰⵢⵉⵏ ⵏ US, ⵜⵙⵙⵓⵙⴼ ⴱⵍⴰ ⵜⴰ), `WLM_FR_PISTE_CLIENT_ID` +
+api.data.gov ⵉ ⵓⵔⵣⵣⵓ ⴳ ⵜⵉⴳⵜⵜⴰⵡⵉⵏ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⵏ ⵉⵡⵓⵏⴰⴽ ⵉⵎⵓⵏⵏ), `WLM_US_COURTLISTENER_KEY` (API token ⵏⵏⴽ ⵏ CourtListener ⴰⵍⴰⵡⴰⵏ: ⵜⵓⴳⵜ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⵏ ⵜⵡⵉⵍⴰⵢⵉⵏ ⵏ US, ⵜⵙⵙⵓⵙⴼ ⴱⵍⴰ ⵜⴰ), `WLM_NZ_LEGISLATION_KEY` (ⴰⵙⴰⵔⵓⵜ ⵏⵏⴽ ⵜⴰⵎⵓⵔⴰⵏⵜ ⵏ Parliamentary Counsel Office ⵏ ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ: ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ ⵜⵜⵓⵔⵔⴰ ⵙ ⵜⵓⵙⵙⵓⵜ ⵜⴰⵏⴰⵢⵜ; ⵓⵔ ⵜⵙⵏⴰⵢ, ⵙ ⵜⵓⵔⵏⴰ ⵏ Lexifina), `WLM_FR_PISTE_CLIENT_ID` +
 `WLM_FR_PISTE_CLIENT_SECRET` (ⴼⵔⴰⵏⵚⴰ ⵜⵙⵙⵓⵙⴼ ⴱⵍⴰ ⵏⵜⵜⵏⵉ: ⴰⵙⵏⵙ ⴰⵍⴰⵡⴰⵏ ⴳ piste.gouv.fr ⵉⵜⵜⵓⵙⵊⵊⵍ ⴳ Judilibre ⴷ
 Légifrance, ⵜⵉⴼⵓⵍⴰ ⴳ `research/fr.md`), `WLM_PERMITTED=<codes>` (ⴰⵙⵙⵔⵖ ⵏ ⵉⵙⴰⴳⵎⵏ ⵍⵍⵉ ⵔⴰⵏⵜ
 ⵜⵉⵙⵙⵓⵜⵔⴰ ⵏⵏⵙⵏ ⵜⵓⵔⴰⴳⵜ, ⵖⴰⵙ ⵎⴽ ⵜⵍⵍⴰ ⵖⵓⵔⴽ), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (ⴰⵙⵙⵓⵖⵍ ⵏ ⵜⵓⵔⵏⴰ ⵏ Lexifina: `get_law_on_date`, `get_law_history` ⴷ 91 ⵜⵙⴳⴰⵡⵉⵏ ⵉⵜⵜⵓⵙⵙⵓⵜⵔⴰⵏ ⵙⴳⵙ).

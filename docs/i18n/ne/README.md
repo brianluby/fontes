@@ -103,7 +103,7 @@ VS Code, Windsurf, Gemini CLI, Zed, LM Studio र Cline मध्ये प्�
 
 **Windows:** इन्स्टलर अहिलेसम्म कोड-साइन गरिएको छैन, त्यसैले चल्नुअघि Windows ले "Windows protected your PC" देखाउँछ। **More info** मा, अनि **Run anyway** मा क्लिक गर्नुहोस् ([किन](../../CODE_SIGNING.md))। यदि तपाईं Claude Desktop मात्र प्रयोग गर्नुहुन्छ भने, `.mcpb` फाइलले यो स्क्रिन छल्छ।
 
-केही स्रोतहरूलाई निःशुल्क कुञ्जी चाहिन्छ: [KEYS.md](KEYS.md) हेर्नुहोस्।
+केही स्रोतहरूलाई निःशुल्क कुञ्जी चाहिन्छ: [KEYS.md](KEYS.md) हेर्नुहोस्। न्यूजील्यान्ड तपाईंकै निःशुल्क कुञ्जीसँग चल्छ (कुञ्जी बिना यो Lexifina को अभिलेखबाट जवाफ दिन्छ)।
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes कभरेज सूची: समेटिएको: 125 मध्ये 72।" width="880"></picture></a></p>
@@ -360,7 +360,7 @@ Fontes एउटा stdio MCP सर्भर हो: MCP client ले यस�
 <summary>वैकल्पिक environment variables</summary>
 
 वैकल्पिक environment variables: `WLM_US_GOVINFO_KEY` (US नजिर खोजका लागि निःशुल्क api.data.gov कुञ्जी), `WLM_US_COURTLISTENER_KEY` (तपाईंको आफ्नै निःशुल्क CourtListener token: अमेरिकी राज्य अदालतका नजिर, यसबिना बन्द रहन्छ),
-`WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (यिनीहरू बिना फ्रान्स बन्द रहन्छ: Judilibre र
+`WLM_NZ_LEGISLATION_KEY` (न्यूजील्यान्डको Parliamentary Counsel Office बाट तपाईंकै निःशुल्क कुञ्जी: न्यूजील्यान्ड आधिकारिक साइटबाट पढिन्छ; यसबिना, Lexifina को अभिलेखबाट), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (यिनीहरू बिना फ्रान्स बन्द रहन्छ: Judilibre र
 Légifrance मा सदस्यता लिएको निःशुल्क piste.gouv.fr app, चरणहरू `research/fr.md` मा),
 `WLM_PERMITTED=<codes>` (सर्तहरूमा अनुमति चाहिने स्रोतहरू खोल्न, त्यो अनुमति पाएपछि मात्र),
 `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (Lexifina को अभिलेख बन्द गर्छ: `get_law_on_date`, `get_law_history` र त्यसमार्फत पढिने ९१ देश)।

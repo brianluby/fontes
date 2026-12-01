@@ -2,13 +2,14 @@
 
 # API-kulcsok
 
-A Fontes szinte minden forrása kulcs nélkül működik. Háromhoz ingyenes kulcs kell:
+A Fontes szinte minden forrása kulcs nélkül működik. Négyhez ingyenes kulcs kell:
 
 | Kulcs | Mit tesz elérhetővé | Nélküle |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Franciaország: Judilibre (bírósági határozatok) és Légifrance (jogszabályok) | Franciaország ki van kapcsolva. A `list_jurisdictions` inaktívként mutatja. |
 | `WLM_US_GOVINFO_KEY` | Egyesült Államok: govinfo-keresés (szövetségi bírósági határozatok, Statutes at Large, public laws) | A Fontes a közös `DEMO_KEY` kulcsot használja: IP-címenként naponta körülbelül 10 keresés. Egy ismert határozat megnyitásához és a US Code-hoz nem kell kulcs. |
 | `WLM_US_COURTLISTENER_KEY` | Az Egyesült Államok állami bíróságai (`us-states`): mind az 50 állam és DC legfelsőbb és fellebbviteli bíróságainak határozatai a CourtListenerből | Az amerikai állami ítélkezési gyakorlat ki van kapcsolva. A `list_jurisdictions` inaktívként mutatja. |
+| `WLM_NZ_LEGISLATION_KEY` | Új-Zéland: jogszabályok a Parliamentary Counsel Office-tól (legislation.govt.nz), a hivatalos kiadótól | Új-Zéland továbbra is a Lexifina nyilvántartásából válaszol, ahogy korábban (nem a hivatalos kiadó, és lemaradhat tőle). |
 
 A kulcsok opcionálisak. Később is hozzáadhatja őket.
 
@@ -104,6 +105,23 @@ A feltételek röviden ([teljes feltételek](https://wiki.free.law/c/terms/court
 - Egy ingyenes fiók percenként 5, óránként 50 és naponta 125 kérést enged. Egy keresés egy kérés; egy határozat megnyitása kettő. A Free Law Project tagság megemeli a korlátokat.
 - A CourtListener nem garantálja a pontosságot. Mielőtt egy határozatra támaszkodna, ellenőrizze a bíróság példányával.
 
+## Új-Zéland: Parliamentary Counsel Office (ingyenes)
+
+Ezzel a kulccsal az új-zélandi jogszabályok (törvények és rendeletek) a hivatalos kiadótól, a legislation.govt.nz oldalról olvashatók. Enélkül Új-Zéland továbbra is a Lexifina nyilvántartásából válaszol.
+
+1. Írjon e-mailt a contact@pco.govt.nz címre, megadva a nevét és azt, miért kér kulcsot (például: "legal research with an AI assistant").
+2. A kulcs e-mailben érkezik. A karbantartóé két napon belül megérkezett; ez nem ígéret.
+3. A használatával elfogadja a PCO [API használati feltételeit](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/).
+4. Futtassa a **Kulcs hozzáadása vagy módosítása** funkciót, és illessze be Új-Zéland kulcsaként.
+
+Feltételek, röviden:
+
+- A kulcs az Ön személyes kulcsa: soha neossza meg, és ne csomagolja más szoftverével együtt.
+- A korlát kulcsonként napi 10 000 kérés (éjfélkor áll vissza új-zélandi idő szerint), és IP-címenként 5 perc alatt 2 000 kérés.
+- Egy hatóság (nem a PCO) által közzétett másodlagos jogszabály egy kísérleti szolgáltatásból származik, és pontatlan vagy hiányos lehet (8. pont). A Fontes ezeket a dokumentumokat a linkjeikkel együtt sorolja fel. Csak akkor olvassa, ha szövege a legislation.govt.nz oldalon van, és ezt a figyelmeztetéssel együtt jelzi; ha a szöveg a hatóság saját oldalán van, csak a linkeket mutatja, és nem olvassa.
+- A Fontes a jogszabály legújabb változatát olvassa. A korábbi változatok (`get_law_on_date`, `get_law_history`) továbbra is a Lexifina nyilvántartásából érkeznek.
+- A kulcs csak az `api.legislation.govt.nz` és a `www.legislation.govt.nz` címre megy, fejlécben, https-en keresztül. Más címre nem kerül el, még átirányítás után sem.
+
 ## Hol tárolódnak a kulcsok
 
 - **Telepítővel vagy kézzel:** egyszerű szövegként az egyes alkalmazások MCP-konfigurációs
@@ -149,6 +167,10 @@ tartalmazzák. Törölje a régi másolatokat, amelyekre nincs szüksége.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Nincs egyesült államokbeli kulcs. A keresés naponta néhány hívásig működik. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | A demókulcs elfogyott. Adja hozzá a saját kulcsát. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | A kulcs hibás, vagy még nem erősítette meg az e-mailből. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | A kulcs hiányzik, hibás vagy visszavonták. Másolja újra, vagy kérje a contact@pco.govt.nz címtől. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | A WLM_NZ_LEGISLATION_KEY értéke szóközt vagy olyan karaktert tartalmaz, amely a kulcsban nincs. Illessze be újra, plusz szöveg nélkül. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | A webhely elutasította a kérést. A Fontes ezt nem kerüli meg; nyissa meg az oldalt böngészőben. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Várjon az új-zélandi idő szerinti éjfélig. |
 
 Az üres érték kulcs hiányának számít.
 

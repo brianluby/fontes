@@ -100,7 +100,7 @@ Codex (နှင့် ChatGPT desktop အက်ပ်), Claude Code, Cursor, VS
 
 **Windows:** ဤတပ်ဆင်ရေးပရိုဂရမ်သည် ကုဒ်လက်မှတ် မထိုးရသေးပါ၊ ထို့ကြောင့် မ run မီ Windows က "Windows protected your PC" ကို ပြသသည်။ **More info** ကို နှိပ်ပါ၊ ထို့နောက် **Run anyway** ကို နှိပ်ပါ ([အကြောင်းရင်း](../../CODE_SIGNING.md))။ Claude Desktop ကိုသာ သုံးပါက `.mcpb` ဖိုင်က ဤမျက်နှာပြင်ကို ရှောင်ပေးသည်။
 
-ရင်းမြစ်အချို့သည် အခမဲ့ကီး လိုအပ်သည်: [KEYS.md](KEYS.md) ကို ကြည့်ပါ။
+ရင်းမြစ်အချို့သည် အခမဲ့ကီး လိုအပ်သည်: [KEYS.md](KEYS.md) ကို ကြည့်ပါ။ နယူးဇီလန်သည် သင်၏ကိုယ်ပိုင် အခမဲ့ကီးဖြင့် အလုပ်လုပ်သည် (ကီးမပါလျှင် Lexifina ၏ record မှ ဖြေသည်)။
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes လွှမ်းခြုံမှု ကတ်တလောက်: လွှမ်းခြုံထားသည်: 125 အနက် 72။" width="880"></picture></a></p>
@@ -360,7 +360,7 @@ Fontes သည် stdio MCP server ဖြစ်သည်: MCP client က ၎င�
 <summary>ရွေးချယ်နိုင်သော environment variable များ</summary>
 
 ရွေးချယ်နိုင်သော environment variable များ: `WLM_US_GOVINFO_KEY` (US တရားရုံးစီရင်ထုံး ရှာဖွေမှုအတွက်
-အခမဲ့ api.data.gov ကီး), `WLM_US_COURTLISTENER_KEY` (သင်၏ကိုယ်ပိုင် အခမဲ့ CourtListener token: US ပြည်နယ်တရားရုံးစီရင်ထုံး၊ မပါလျှင် ပိတ်ထားသည်), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (၎င်းတို့မပါလျှင် ပြင်သစ်ကို
+အခမဲ့ api.data.gov ကီး), `WLM_US_COURTLISTENER_KEY` (သင်၏ကိုယ်ပိုင် အခမဲ့ CourtListener token: US ပြည်နယ်တရားရုံးစီရင်ထုံး၊ မပါလျှင် ပိတ်ထားသည်), `WLM_NZ_LEGISLATION_KEY` (နယူးဇီလန် Parliamentary Counsel Office မှ သင်၏ကိုယ်ပိုင် အခမဲ့ကီး: နယူးဇီလန်ကို တရားဝင်ဆိုက်မှ ဖတ်သည်; ထိုကီးမပါလျှင် Lexifina ၏ record မှ), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (၎င်းတို့မပါလျှင် ပြင်သစ်ကို
 ပိတ်ထားသည်: Judilibre နှင့် Légifrance သို့ subscribe လုပ်ထားသော အခမဲ့ piste.gouv.fr အက်ပ်၊ အဆင့်များမှာ `research/fr.md` တွင်),
 `WLM_PERMITTED=<codes>` (စည်းကမ်းချက်များအရ ခွင့်ပြုချက်လိုအပ်သော ရင်းမြစ်များကို ဖွင့်သည်၊ ခွင့်ပြုချက်
 ရရှိပြီးမှသာ), `FONTES_NO_UPDATE_CHECK=1`၊ `WLM_LEXIFINA=0` (Lexifina ၏ record ကို ပိတ်သည်: `get_law_on_date`, `get_law_history` နှင့် ၎င်းမှတစ်ဆင့် ဖတ်သော နိုင်ငံ 91 ခု)။

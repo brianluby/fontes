@@ -2,13 +2,14 @@
 
 # Ċwievet tal-API
 
-Kważi kull sors f'Fontes jaħdem mingħajr ċavetta. Tlieta jeħtieġu waħda b'xejn:
+Kważi kull sors f'Fontes jaħdem mingħajr ċavetta. Erba' jeħtieġu waħda b'xejn:
 
 | Ċavetta | X'tiftaħ | Mingħajrha |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Franza: Judilibre (deċiżjonijiet tal-qorti) u Légifrance (leġiżlazzjoni) | Franza hija mitfija. `list_jurisdictions` jurih bħala inattiv. |
 | `WLM_US_GOVINFO_KEY` | Stati Uniti: tfittxija ta' govinfo (opinjonijiet tal-qrati federali, Statutes at Large, public laws) | Fontes juża ċ-ċavetta komuni `DEMO_KEY`: madwar 10 tfittxijiet kuljum għal kull indirizz IP. Il-ftuħ ta' deċiżjoni magħrufa u l-US Code ma jeħtiġux ċavetta. |
 | `WLM_US_COURTLISTENER_KEY` | Il-qrati statali tal-Istati Uniti (`us-states`): opinjonijiet tal-qrati supremi u tal-appell tal-50 stat kollha u tad-DC, minn CourtListener | Il-ġurisprudenza tal-qrati statali tal-Istati Uniti hija mitfija. `list_jurisdictions` juriha bħala inattiva. |
+| `WLM_NZ_LEGISLATION_KEY` | New Zealand: leġiżlazzjoni mill-Parliamentary Counsel Office (legislation.govt.nz), il-pubblikatur uffiċjali | New Zealand għadha twieġeb mir-rekord ta' Lexifina, kif kien qabel (mhux il-pubblikatur uffiċjali, u jista' jdum aktar biex jaġġorna). |
 
 Iċ-ċwievet mhumiex obbligatorji. Tista' żżidhom aktar tard.
 
@@ -100,6 +101,23 @@ It-termini, fil-qosor ([it-termini sħaħ](https://wiki.free.law/c/terms/courtli
 - Kont b'xejn jippermetti 5 talbiet fil-minuta, 50 fis-siegħa u 125 kuljum. Tfittxija hija talba waħda; il-ftuħ ta' deċiżjoni huwa tnejn. Sħubija ma' Free Law Project tgħolli l-limiti.
 - CourtListener ma jiggarantixxix l-eżattezza. Iċċekkja opinjoni mal-kopja tal-qorti qabel ma tistrieħ fuqha.
 
+## New Zealand: Parliamentary Counsel Office (b'xejn)
+
+B'din iċ-ċavetta, il-leġiżlazzjoni ta' New Zealand (Atti u regolamenti) tinqara mill-pubblikatur uffiċjali legislation.govt.nz. Mingħajrha, New Zealand għadha twieġeb mir-rekord ta' Lexifina.
+
+1. Ibgħat email lil contact@pco.govt.nz b'ismek u għaliex trid iċ-ċavetta (per eżempju, "riċerka legali ma' assistent tal-AI").
+2. Iċ-ċavetta tasal permezz ta' email. Dik tal-manutentur waslet fi żmien jumejn; dan mhuwiex wegħda.
+3. Billi tużaha taqbel mat-[termini tal-użu tal-API](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) tal-PCO.
+4. Ħaddem **Add or change keys** u ħawwel iċ-ċavetta bħala ċavetta ta' New Zealand.
+
+It-termini, b'mod qasir:
+
+- Iċ-ċavetta hija personali għalik: qatt tikkondividiha, u tgħaqqadhiex ma' softwer għal oħrajn.
+- Il-limitu huwa 10,000 talba kuljum għal kull ċavetta (titterġa' tibda f'nofsillejl ħin New Zealand), u 2,000 talba għal kull indirizz IP f'5 minuti.
+- Leġiżlazzjoni sekondarja ppubblikata minn aġenzija (mhux mill-PCO) ġejja minn servizz pilota u tista' tkun inkorretta jew mhux kompleta (klawsola 8). Fontes jelenka tali strumenti bil-links tagħhom. Taqrahom biss meta t-test tagħhom ikun fuq legislation.govt.nz, u jgħid dan bil-avviż; meta t-test ikun fuq is-sit tal-aġenzija stess, juri l-links u ma jaqrahx.
+- Fontes jaqra l-aħħar verżjoni ta' liġi. Il-verżjonijiet preċedenti (`get_law_on_date`, `get_law_history`) għadhom ġejjin mir-rekord ta' Lexifina.
+- Iċ-ċavetta tintbagħat biss lil `api.legislation.govt.nz` u `www.legislation.govt.nz`, f'header, permezz ta' https. Ma tintbagħatx lil indirizz ieħor, anqas wara redirect.
+
 ## Fejn jinħażnu ċ-ċwievet
 
 - **Installer jew bl-idejn:** bħala test sempliċi fil-fajl tal-konfigurazzjoni MCP ta' kull app,
@@ -146,6 +164,10 @@ ukoll. Ħassar il-kopji qodma li m'għandekx bżonn.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | M'hemmx ċavetta għall-Istati Uniti. It-tfittxija taħdem għal ftit sejħiet kuljum. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Iċ-ċavetta demo spiċċat. Żid iċ-ċavetta tiegħek stess. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Iċ-ċavetta hija ħażina, jew għadha mhix ikkonfermata mill-email. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Iċ-ċavetta hija nieqsa, ħażina, jew irtirata. Ikopjaha mill-ġdid, jew ikteb lil contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Iċ-ċavetta fiha spazju jew karattru ieħor li ċavetta ma għandhiex ikollha. Iwaħħalha mill-ġdid mingħajr test addizzjonali. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Il-firewall tas-sit New Zealand Legislation (AWS WAF) wieġeb b'sfida jew blokk. Fontes ma jaġġirax dan; iftaħ il-paġna f'browser. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Stenna sa nofsillejl ħin New Zealand. |
 
 Valur vojt jitqies bħala l-ebda ċavetta.
 

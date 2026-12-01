@@ -48,6 +48,8 @@ aplicam-se os termos da própria Lexifina. A Lexifina vê o seu endereço IP, co
 Para desligar a Lexifina por completo, defina `WLM_LEXIFINA=0`; essas duas ferramentas e países deixam
 então de funcionar e nada é enviado para lá.
 
+**5. A chave da Nova Zelândia (apenas se definir uma).** `WLM_NZ_LEGISLATION_KEY` é enviada apenas para `api.legislation.govt.nz` e `www.legislation.govt.nz`, num cabeçalho de pedido e nunca num endereço web. O Fontes não segue um redirecionamento com ela, e as próprias mensagens de erro do Fontes não a repetem.
+
 ## Para onde vai e durante quanto tempo é conservado
 
 As contagens de utilização e os relatórios de erro vão para um pequeno servidor gerido pelo

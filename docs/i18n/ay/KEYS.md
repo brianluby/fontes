@@ -2,13 +2,14 @@
 
 # API llavenaka
 
-Fontes ukan niya taqi jalsunakax jan llavempiw irnaqi. Kimsax mä inaki llaveniw wakisi:
+Fontes ukan niya taqi jalsunakax jan llavempiw irnaqi. Pusix mä inaki llaveniw wakisi:
 
 | Llave | Kuns jist'ari | Jan utjkchixa |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francia: Judilibre (taripäwinaka), Légifrance (kamachinaka) | Francia jiwt'atawa. `list_jurisdictions` ukax jan irnaqir ukham uñacht'ayi. |
 | `WLM_US_GOVINFO_KEY` | Estados Unidos: govinfo thaqaña (federal taripañ utanakan opinionanakapa, Statutes at Large, public laws) | Fontes ukax chikat apnaqat `DEMO_KEY` apnaqi: sapa uru sapa IP direccionatak niya 10 thaqäwi. Uñt'at taripäw jist'araña, US Code ukanakax janiw llave munkiti. |
 | `WLM_US_COURTLISTENER_KEY` | Estados Unidos ukan estadonakapan taripañ utanakapa (`us-states`): 50 estadonakan DC ukan jach'a ukat apelación taripañ utanakapan opinionanakapa, CourtListener ukat | Estados Unidos ukan estadonakapan jurisprudenciapax jan irnaqiwa. `list_jurisdictions` ukax jan irnaqir ukham uñacht'ayi. |
+| `WLM_NZ_LEGISLATION_KEY` | Nueva Zelanda: kamachinaka Parliamentary Counsel Office ukat (legislation.govt.nz), oficial editor | Nueva Zelanda mayjt'ampiw Lexifina ukan qillqatapat jawsatarakiwa, nayrjamaw (janiw oficial editorakiti, ukat qhipat sarañapawa). |
 
 Llavenakax ajlliñatakiwa. Qhipat yapxatasmawa.
 
@@ -103,6 +104,23 @@ Condicionanaka, jisk'achata ([taqpach condicionanaka](https://wiki.free.law/c/te
 - Mä inaki cuentax mä minutun 5 mayiwi, mä horan 50 ukat mä urun 125 mayiwi jaytayi. Mä thaqäwix mä mayiwiwa; mä taripäw jist'arañax paya. Free Law Project ukan membresiapax límitenak jilaraqi.
 - CourtListener ukax janiw cheqapäñ ch'ikhiyiti. Opinión ukar jan ch'ama jan uñt'ayasax taripañ utan copiapamp uñakipam.
 
+## Nueva Zelanda: Parliamentary Counsel Office (inaki)
+
+Aka llave ukampiw Nueva Zelanda ukan kamachinakapax (Acts ukat regulations) oficial editor legislation.govt.nz ukat lluqatarakiwa. Jan llavex utjkchixa, Nueva Zelanda Lexifina ukan qillqatapat jawsatarakiwa.
+
+1. contact@pco.govt.nz ukar correo yapxam, sutimam ukat kunatsa llave munasma uka qhanantam (uka uñakipawi: "AI yanapiri ukamp kamachinakan yatxatañ").
+2. Llavex correo ukan purini. Maintainer ukan llavepax paqallq urunakan puriwayi; ukax janiw arsüwa.
+3. Aka lluqtaskañamawa PCO ukan [API ukan thaqañ kamachinakapa](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) ukar sum sarañatakix.
+4. **Llavenak yapxataña jan ukax mayjt'ayaña** luraña ukat Nueva Zelanda llave ukhamar wakisiñamawa.
+
+Kamachinak jaqinchañataki:
+
+- Llavex pachpakiwa: janipuniw mayninakar uñjayañamäkiti, mayninakatakix softwarenakan janiw apsuñamäkiti.
+- Chiqa limite: llave sapa uru 10,000 mayt'awinakaw (Nueva Zelanda ukan medianoche ukhar qalltarakiwa), ukat IP direccion sapa 5 minutonakan 2,000 mayt'awi.
+- Agencia ukan (PCO janiw) lurat kamachinakax yatiyawi servicio ukat jan chiqapar jan tukuyat utjaraki (clause 8). Fontes ukanakan links ukampi uñachtayi. Legislation.govt.nz ukan qillqatapchixa irnaqi, advertencia ukamp uñachtayi; agencia ukan propio web ukan utjchixa links uñachtayi, janiw irnaqkiti.
+- Fontes machaq kamachi versionan irnaqi. Nayra versionanakax (`get_law_on_date`, `get_law_history`) Lexifina ukan qillqatapat utjarakiwa.
+- Llavex `api.legislation.govt.nz` ukat `www.legislation.govt.nz` ukar sapakiw khithant'atarakiwa, header ukan, https ukan. Mayni direccionar janiw khithant'atarakiti, redirect ukat qhipatpach.
+
 ## Kawkins llavenakax imasi
 
 - **Instalador jan ukax amparampi:** qhana qillqat ukham sapa aplicacionan MCP configuración
@@ -148,6 +166,10 @@ Jan wakiskir nayra copianak chhaqtayam.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Janiw Estados Unidos llave utjkiti. Thaqañax sapa uru mä qhawqha jawsäwinakatakiw irnaqi. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Demo llavex tukusxiwa. Pachpa llavem yapxatam. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Llavex pantjatawa, jan ukax janïr correot chiqanchatäkiti. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Llave janiw utjkiti, jan chiqapar jan mayjt'atawa. Jupanakar uñjasa, jan ukax contact@pco.govt.nz ukar jawsam. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Llavex janiw llave ukan utjkaspati ukham space jan ukax maynin qillqat utjaraki. Jupanakar qhipa textoniw janiw utjkiti; mayt'añamawa. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Sitio ukax mayt'awi jan katuqaraki. Fontes janiw ukax jark'äkiti; pagina navegador ukan uñjam. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Nuwa Zelanda ukan medianoche ukkama suytañamawa. |
 
 Mä ch'usa valorax jan llave ukham jakhutawa.
 

@@ -43,6 +43,8 @@ računaru (`last-error.json` u svojoj keš fascikli, zamenjuje se svaki put); on
 
 **4. Lexifina (podrazumevano uključena).** `get_law_on_date`, `get_law_history`, 91 država i indijski zakoni čitaju se preko Lexifinog zapisa o zakonu, pa idu Lexifini pored zvaničnog sajta ili umesto njega. Vaše reči za pretragu, citati i datumi idu na Lexifinin besplatni server, `global-law.lexifina.com`, kojim upravlja Lexifina, a ne programeri projekta Fontes. Lexifina navodi u dokumentaciji da njen server beleži koji je alat pozvan i koliko je trajao, nikada šta je traženo; Fontes to ne može proveriti, a važe Lexifinini sopstveni uslovi. Lexifina vidi vašu IP adresu, kao što je to slučaj sa svakim veb serverom. Da biste Lexifinu potpuno isključili, podesite `WLM_LEXIFINA=0`; ta dva alata i te države tada prestaju da rade i ništa se tamo ne šalje.
 
+**5. Ključ za Novi Zeland (samo ako ga podesite).** `WLM_NZ_LEGISLATION_KEY` se šalje samo na `api.legislation.govt.nz` i `www.legislation.govt.nz`, u zaglavlju zahteva i nikada u veb adresi. Fontes ne prati preusmeravanje s njim, a njegove poruke o greškama ga ne ponavljaju.
+
 ## Gde se šalje i koliko dugo se čuva
 
 Brojevi korišćenja i prijave grešaka šalju se na mali server kojim upravlja programer projekta

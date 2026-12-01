@@ -1,7 +1,7 @@
 {
   "name": "fontes",
   "displayName": "Fontes",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Court decisions and legislation from government and court websites in 125 jurisdictions, fetched live, with a link to the original. Past versions of laws and 91 more countries come from Lexifina's record (not the official publisher).",
   "author": {
     "name": "Yüce Karapazar",
@@ -47,6 +47,13 @@
       "type": "string",
       "title": "US state courts: CourtListener token",
       "description": "Optional. Your own free CourtListener API token; turns on US state case law (unofficial source, run by the non-profit Free Law Project).",
+      "sensitive": true,
+      "required": false
+    },
+    "nz_legislation_key": {
+      "type": "string",
+      "title": "New Zealand: legislation key",
+      "description": "Optional. Your own free key from the Parliamentary Counsel Office (email contact@pco.govt.nz); reads New Zealand legislation from the official site. Without it New Zealand still answers from Lexifina's record.",
       "sensitive": true,
       "required": false
     }

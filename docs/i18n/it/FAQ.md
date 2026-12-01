@@ -47,6 +47,7 @@ Per quasi tutte le giurisdizioni, no. Alcune fonti richiedono una chiave gratuit
   dimostrativa condivisa consente solo circa 10 ricerche al giorno per indirizzo IP. Una chiave
   gratuita di api.data.gov in `WLM_US_GOVINFO_KEY` aumenta questo limite.
 - **Tribunali statali degli Stati Uniti:** sì. La giurisprudenza statale (`us-states`) è disattivata finché non imposta `WLM_US_COURTLISTENER_KEY` con il Suo token API gratuito di CourtListener. CourtListener è gestito da Free Law Project, un'organizzazione senza scopo di lucro; non è una fonte ufficiale, e ogni risposta lo dichiara.
+- **Nuova Zelanda:** facoltativa. Senza chiave, la normativa della Nuova Zelanda risponde ancora dalla raccolta di Lexifina, come prima. Con `WLM_NZ_LEGISLATION_KEY` (la Sua chiave gratuita personale del Parliamentary Counsel Office, da richiedere scrivendo a contact@pco.govt.nz), Fontes la legge da legislation.govt.nz. La chiave è personale e viene inviata solo a quel sito e alle sue API.
 
 Le imposti come variabili d'ambiente per il server Fontes nella configurazione MCP della Sua app.
 I programmi di installazione Le chiedono le chiavi dopo l'installazione, e il loro

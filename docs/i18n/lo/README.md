@@ -104,7 +104,7 @@ VS Code, Windsurf, Gemini CLI, Zed, LM Studio ແລະ Cline, ໃນແຕ່�
 
 **Windows:** ໂປຣແກຣມຕິດຕັ້ງຍັງບໍ່ໄດ້ຖືກເຊັນລາຍເຊັນໂຄດ ສະນັ້ນ Windows ສະແດງ "Windows protected your PC" ກ່ອນມັນຈະແລ່ນ. ຄລິກ **More info** ແລ້ວ **Run anyway** ([ເປັນຫຍັງ](../../CODE_SIGNING.md)). ຖ້າທ່ານໃຊ້ແຕ່ Claude Desktop, ໄຟລ໌ `.mcpb` ຫຼີກເວັ້ນໜ້າຈໍນີ້.
 
-ບາງແຫຼ່ງຕ້ອງການກະແຈຟຣີ: ເບິ່ງ [KEYS.md](KEYS.md).
+ບາງແຫຼ່ງຕ້ອງການກະແຈຟຣີ: ເບິ່ງ [KEYS.md](KEYS.md). ນິວຊີແລນເຮັດວຽກດ້ວຍກະແຈຟຣີຂອງທ່ານເອງ (ຖ້າບໍ່ມີ ມັນຕອບຈາກບັນທຶກຂອງ Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="ລາຍການຄວາມຄອບຄຸມຂອງ Fontes: ຄອບຄຸມ: 72 ຈາກ 125." width="880"></picture></a></p>
@@ -365,7 +365,7 @@ Fontes ເປັນເຊີບເວີ MCP ແບບ stdio: ໂປຣແກຣ
 <summary>ຕົວແປສະພາບແວດລ້ອມທີ່ເປັນທາງເລືອກ</summary>
 
 ຕົວແປສະພາບແວດລ້ອມທີ່ເປັນທາງເລືອກ: `WLM_US_GOVINFO_KEY` (ກະແຈ api.data.gov ຟຣີ ສຳລັບການຄົ້ນຫາຄຳພິພາກສາ
-ຂອງສະຫະລັດ), `WLM_US_COURTLISTENER_KEY` (CourtListener token ຟຣີຂອງທ່ານເອງ: ຄຳພິພາກສາຂອງສານລັດໃນສະຫະລັດ, ປິດຖ້າບໍ່ມີມັນ), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (ຝຣັ່ງຖືກປິດຖ້າບໍ່ມີພວກມັນ:
+ຂອງສະຫະລັດ), `WLM_US_COURTLISTENER_KEY` (CourtListener token ຟຣີຂອງທ່ານເອງ: ຄຳພິພາກສາຂອງສານລັດໃນສະຫະລັດ, ປິດຖ້າບໍ່ມີມັນ), `WLM_NZ_LEGISLATION_KEY` (ກະແຈຟຣີຂອງທ່ານເອງຈາກ Parliamentary Counsel Office ຂອງນິວຊີແລນ: ນິວຊີແລນອ່ານຈາກເວັບທາງການ; ຖ້າບໍ່ມີ, ອ່ານຈາກບັນທຶກຂອງ Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (ຝຣັ່ງຖືກປິດຖ້າບໍ່ມີພວກມັນ:
 ແອັບ piste.gouv.fr ຟຣີ ທີ່ສະໝັກໃຊ້ Judilibre ແລະ Légifrance, ຂັ້ນຕອນຢູ່ໃນ `research/fr.md`),
 `WLM_PERMITTED=<codes>` (ເປີດແຫຼ່ງທີ່ເງື່ອນໄຂກຳນົດໃຫ້ຕ້ອງໄດ້ຮັບອະນຸຍາດ, ກໍຕໍ່ເມື່ອທ່ານ
 ມີການອະນຸຍາດນັ້ນ), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (ປິດບັນທຶກຂອງ Lexifina: `get_law_on_date`, `get_law_history` ແລະ 91 ປະເທດທີ່ອ່ານຜ່ານມັນ).

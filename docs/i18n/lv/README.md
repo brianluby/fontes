@@ -105,7 +105,7 @@ un pirms tā palaišanas aizveriet šīs lietotnes. Sīkāk:
 
 **Windows:** instalētājs vēl nav parakstīts ar koda parakstu, tāpēc Windows pirms tā palaišanas parāda “Windows protected your PC”. Noklikšķiniet uz **More info**, pēc tam uz **Run anyway** ([kāpēc](../../CODE_SIGNING.md)). Ja izmantojat tikai Claude Desktop, `.mcpb` fails šo ekrānu apiet.
 
-Dažiem avotiem nepieciešama bezmaksas atslēga: skatiet [KEYS.md](KEYS.md).
+Dažiem avotiem nepieciešama bezmaksas atslēga: skatiet [KEYS.md](KEYS.md). Jaunzēlande darbojas ar jūsu pašu bezmaksas atslēgu (bez tās atbild no Lexifina ieraksta).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes pārklājuma katalogs: Aptverts: 72 no 125." width="880"></picture></a></p>
@@ -368,7 +368,7 @@ aizstājvārdi.
 <summary>Neobligātie vides mainīgie</summary>
 
 Neobligātie vides mainīgie: `WLM_US_GOVINFO_KEY` (bezmaksas api.data.gov atslēga ASV tiesu
-prakses meklēšanai), `WLM_US_COURTLISTENER_KEY` (jūsu pašu bezmaksas CourtListener token: ASV štatu tiesu prakse, bez tā izslēgta), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (bez tiem Francija
+prakses meklēšanai), `WLM_US_COURTLISTENER_KEY` (jūsu pašu bezmaksas CourtListener token: ASV štatu tiesu prakse, bez tā izslēgta), `WLM_NZ_LEGISLATION_KEY` (jūsu pašu bezmaksas atslēga no Jaunzēlandes Parliamentary Counsel Office: Jaunzēlande tiek lasīta no oficiālās vietnes; bez tās – no Lexifina ieraksta), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (bez tiem Francija
 ir izslēgta: bezmaksas piste.gouv.fr lietotne, kas abonē Judilibre un Légifrance, darbības
 `research/fr.md`), `WLM_PERMITTED=<codes>` (ieslēdz avotus, kuru noteikumi prasa atļauju, tikai
 ja jums tā jau ir), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (izslēdz Lexifina ierakstu: `get_law_on_date`, `get_law_history` un 91 valsts, kas tiek lasītas caur to).

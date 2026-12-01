@@ -112,7 +112,7 @@ sazlaýar, soňra açarlaryňyzy goşmagy teklip edýär. Kompýuteriňiz üçin
 [INSTALL.md](INSTALL.md#bir-basyşda-gurnaýjy-mac-we-windows).
 **Windows:** gurnaýjy entek kod bilen gol çekilmedi, şonuň üçin Windows işledilmezden ozal “Windows protected your PC” duýduryşyny görkezýär. **More info** basyň, soňra **Run anyway** basyň ([sebäbi](../../CODE_SIGNING.md)). Diňe Claude Desktop ulanýan bolsaňyz, `.mcpb` faýly bu ekrany geçýär.
 
-Käbir çeşmelere mugt açar gerek: [KEYS.md](KEYS.md) serediň.
+Käbir çeşmelere mugt açar gerek: [KEYS.md](KEYS.md) serediň. Täze Zelandiýa öz mugt açaryňyz bilen işleýär (onsuz, Lexifina-nyň ýazgysyndan jogap berýär).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes gerim katalogy: Öz içine alnan: 125 sanydan 72." width="880"></picture></a></p>
@@ -404,7 +404,7 @@ lakamlardyr.
 <summary>Islege bagly gurşaw üýtgeýänleri</summary>
 
 Islege bagly gurşaw üýtgeýänleri: `WLM_US_GOVINFO_KEY` (ABŞ-nyň kazyýet tejribesi boýunça
-gözleg üçin mugt api.data.gov açary), `WLM_US_COURTLISTENER_KEY` (öz mugt CourtListener tokeniňiz: ABŞ ştatlarynyň kazyýet tejribesi, onsuz öçük), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
+gözleg üçin mugt api.data.gov açary), `WLM_US_COURTLISTENER_KEY` (öz mugt CourtListener tokeniňiz: ABŞ ştatlarynyň kazyýet tejribesi, onsuz öçük), `WLM_NZ_LEGISLATION_KEY` (Täze Zelandiýanyň Parliamentary Counsel Office-den öz mugt açaryňyz: Täze Zelandiýa resmi sahypadan okalýar; onsuz, Lexifina-nyň ýazgysyndan), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
 (olarsyz Fransiýa öçük: Judilibre we Légifrance hyzmatlaryna ýazylan mugt piste.gouv.fr
 programmasy, ädimler `research/fr.md` faýlynda), `WLM_PERMITTED=<codes>` (şertleri rugsat talap
 edýän çeşmeleri açmak, diňe rugsadyňyz bar bolanda), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (Lexifina-nyň ýazgysyny öçürmek: `get_law_on_date`, `get_law_history` we onuň üsti bilen okalýan 91 ýurt).

@@ -99,7 +99,7 @@ Cursor، VS Code، Windsurf، Gemini CLI، Zed، LM Studio އަދި Cline ގައ
 
 **Windows:** އިންސްޓޯލަރަކީ އަދިވެސް ކޯޑް ސައިން ނުކުރެވިފައިވާ އެއް ކަމުން، Windows އިން ރަން ކުރުމުގެ ކުރިން "Windows protected your PC" ދައްކައެވެ. **More info** އަށް ކްލިކްކޮށް، ދެން **Run anyway** އަށް ކްލިކްކުރައްވާ ([ސަބަބު](../../CODE_SIGNING.md)). Claude Desktop ކަމަށް ބޭނުންވާނަމަ، `.mcpb` ފައިލު މި ސްކްރީން ދުރުކުރެއެވެ.
 
-ބައެއް މަސްދަރުތަކަށް ހިލޭ ކީއެއް ބޭނުންވެއެވެ: [KEYS.md](KEYS.md) ބައްލަވާ.
+ބައެއް މަސްދަރުތަކަށް ހިލޭ ކީއެއް ބޭނުންވެއެވެ: [KEYS.md](KEYS.md) ބައްލަވާ. ނިއު ޒީލެންޑް ތިޔަބޭފުޅުގެ އަމިއްލަ ހިލޭ ކީއާއެކު މަސައްކަތްކުރެއެވެ (އެ ކީ ނެތްނަމަ، Lexifina ގެ ރެކޯޑުން ޖަވާބު ދެއެވެ).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes ގެ ކަވަރޭޖް ކެޓަލޮގް: ކަވަރކުރެވިފައި: 125 އިން 72." width="880"></picture></a></p>
@@ -363,7 +363,7 @@ Fontes އަކީ stdio MCP ސަރވަރެކެވެ: އެ ފަށައިދެނީ MCP 
 <summary>އިޚްތިޔާރީ އެންވަޔަރަމަންޓް ވޭރިއަބަލްތައް</summary>
 
 އިޚްތިޔާރީ އެންވަޔަރަމަންޓް ވޭރިއަބަލްތައް: `WLM_US_GOVINFO_KEY` (އެމެރިކާގެ ކޯޓު ޙުކުމްތަކުގައި ސާޗްކުރުމަށް
-ހިލޭ api.data.gov ކީއެއް)، `WLM_US_COURTLISTENER_KEY` (ތިޔަބޭފުޅުންގެ އަމިއްލަ ހިލޭ CourtListener ޓޯކަން: އެމެރިކާގެ ސްޓޭޓްތަކުގެ ޤާނޫނީ ނިންމުންތައް، އެކަކާ ނުލައި ބަންދު)، `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (މިއީ ނެތި ފަރަންސޭސިވިލާތް
+ހިލޭ api.data.gov ކީއެއް)، `WLM_US_COURTLISTENER_KEY` (ތިޔަބޭފުޅުންގެ އަމިއްލަ ހިލޭ CourtListener ޓޯކަން: އެމެރިކާގެ ސްޓޭޓްތަކުގެ ޤާނޫނީ ނިންމުންތައް، އެކަކާ ނުލައި ބަންދު)، `WLM_NZ_LEGISLATION_KEY` (ނިއު ޒީލެންޑަށް Parliamentary Counsel Office ގެ ހިލޭ ކީ: ނިއު ޒީލެންޑް ރަސްމީ ވެބްސައިޓުން ކިޔެވެއެވެ؛ އެ ނެތްނަމަ Lexifina ގެ ރެކޯޑުން)، `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (މިއީ ނެތި ފަރަންސޭސިވިލާތް
 ބަންދު: Judilibre އާއި Légifrance އަށް ސަބްސްކްރައިބްކޮށްފައިވާ ހިލޭ piste.gouv.fr އެޕެއް، ފިޔަވަޅުތައް
 `research/fr.md` ގައި)، `WLM_PERMITTED=<codes>` (ޝަރުޠުތަކުގެ ދަށުން ހުއްދަ ބޭނުންވާ މަސްދަރުތައް ހުޅުވުމަށް، އެ ހުއްދަ
 ލިބުމުން ހަމައެކަނި)، `FONTES_NO_UPDATE_CHECK=1`، `WLM_LEXIFINA=0` (Lexifina ގެ ރެކޯޑް ބަންދުކުރުން: `get_law_on_date`، `get_law_history` އަދި އޭގެ ތެރޭގައި ކިޔާ 91 ޤައުމު).

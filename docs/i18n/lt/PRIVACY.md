@@ -50,6 +50,8 @@ sąlygos. Lexifina mato jūsų IP adresą, kaip ir bet kuris interneto serveris.
 Lexifina, nustatykite `WLM_LEXIFINA=0`; tuomet tie du įrankiai ir šalys nustoja veikti ir niekas į ją
 nesiunčiama.
 
+**5. Naujosios Zelandijos raktas (tik jei jį nustatote).** `WLM_NZ_LEGISLATION_KEY` siunčiamas tik `api.legislation.govt.nz` ir `www.legislation.govt.nz`, užklausos antraštėje, niekada interneto adrese. Fontes neseka peradresavimo su juo, o jo paties klaidų pranešimai jo nekartoja.
+
 ## Kur tai siunčiama ir kiek laiko saugoma
 
 Naudojimo skaičiai ir klaidų ataskaitos siunčiami į nedidelį serverį, kurį valdo Fontes kūrėjas

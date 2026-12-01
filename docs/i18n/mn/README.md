@@ -105,7 +105,7 @@ Windsurf, Gemini CLI, Zed, LM Studio болон Cline-д — таны компь
 
 **Windows:** суулгагч одоогоор кодын гарын үсэггүй тул ажиллахаас өмнө Windows "Windows protected your PC" гэж харуулна. **More info**-г дараад, дараа нь **Run anyway**-г дарна уу ([яагаад](../../CODE_SIGNING.md)). Зөвхөн Claude Desktop ашигладаг бол `.mcpb` файл энэ дэлгэцээс зайлсхийдэг.
 
-Зарим эх сурвалжид үнэгүй түлхүүр хэрэгтэй: [KEYS.md](KEYS.md)-г үзнэ үү.
+Зарим эх сурвалжид үнэгүй түлхүүр хэрэгтэй: [KEYS.md](KEYS.md)-г үзнэ үү. Шинэ Зеланд өөрийн үнэгүй түлхүүртэйгээр ажиллана (түлхүүргүй бол Lexifina-гийн бүртгэлээс хариулна).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes-ийн хамрах хүрээний каталог: Хамрагдсан: 125-аас 72." width="880"></picture></a></p>
@@ -368,7 +368,7 @@ Fontes бол stdio MCP сервер: MCP клиент үүнийг эхлүүл
 <summary>Заавал биш орчны хувьсагчид</summary>
 
 Заавал биш орчны хувьсагчид: `WLM_US_GOVINFO_KEY` (АНУ-ын шүүхийн практикийн хайлтад зориулсан үнэгүй
-api.data.gov түлхүүр), `WLM_US_COURTLISTENER_KEY` (өөрийн үнэгүй CourtListener токен: АНУ-ын мужийн шүүхийн практик, түүнгүйгээр унтраалттай), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (эдгээргүйгээр Франц
+api.data.gov түлхүүр), `WLM_US_COURTLISTENER_KEY` (өөрийн үнэгүй CourtListener токен: АНУ-ын мужийн шүүхийн практик, түүнгүйгээр унтраалттай), `WLM_NZ_LEGISLATION_KEY` (Шинэ Зеландын Parliamentary Counsel Office-оос авсан өөрийн үнэгүй түлхүүр: Шинэ Зеландыг албан ёсны сайтаас уншина; түүнгүйгээр Lexifina-гийн бүртгэлээс), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (эдгээргүйгээр Франц
 унтраалттай: Judilibre болон Légifrance-д бүртгүүлсэн үнэгүй piste.gouv.fr апп; алхмууд `research/fr.md`-д),
 `WLM_PERMITTED=<codes>` (нөхцөлөөрөө зөвшөөрөл шаарддаг эх сурвалжуудыг идэвхжүүлнэ; тэр зөвшөөрлийг
 авсны дараа л), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (Lexifina-ийн бүртгэлийг унтраана: `get_law_on_date`, `get_law_history` болон түүгээр уншигддаг 91 улс).

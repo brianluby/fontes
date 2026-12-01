@@ -48,6 +48,7 @@ Szinte minden joghatóság esetében nem. Egyes forrásokhoz ingyenes kulcs kell
   közös demókulcs IP-címenként csak naponta körülbelül 10 keresést enged. Egy ingyenes
   api.data.gov kulcs a `WLM_US_GOVINFO_KEY` változóban megemeli ezt a korlátot.
 - **Az Egyesült Államok állami bíróságai:** igen. Az állami ítélkezési gyakorlat (`us-states`) ki van kapcsolva, amíg be nem állítja a `WLM_US_COURTLISTENER_KEY` változót a saját ingyenes CourtListener API-tokenjére. A CourtListenert a nonprofit Free Law Project működteti; nem hivatalos forrás, és minden válasz ezt jelzi.
+- **Új-Zéland:** opcionális. Kulcs nélkül az új-zélandi jogszabályok továbbra is a Lexifina nyilvántartásából válaszolnak, ahogy korábban. A `WLM_NZ_LEGISLATION_KEY` (saját ingyenes kulcs a Parliamentary Counsel Office-tól, e-mailben a contact@pco.govt.nz címen) segítségével a Fontes a legislation.govt.nz oldalról olvassa. A kulcs személyes, és csak ahhoz az oldalhoz és annak API-jához kerül el.
 
 Ezeket környezeti változóként állítsa be a Fontes-szerver számára az alkalmazása
 MCP-beállításaiban. A telepítők a telepítés után rákérdeznek ezekre, később pedig

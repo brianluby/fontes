@@ -98,7 +98,7 @@ ve çalıştırmadan önce bu uygulamaları kapatın. Ayrıntılar:
 [INSTALL.md](INSTALL.md#tek-tıkla-kurulum-programı-mac-ve-windows).
 **Windows:** kurulum programı henüz kod imzasıyla imzalanmadı, bu yüzden Windows çalışmadan önce "Windows protected your PC" uyarısını gösterir. **More info**'ya, ardından **Run anyway**'e tıklayın ([neden](../../CODE_SIGNING.md)). Yalnızca Claude Desktop kullanıyorsanız, `.mcpb` dosyası bu ekranı atlar.
 
-Bazı kaynaklar ücretsiz bir anahtar gerektirir: bkz. [KEYS.md](KEYS.md).
+Bazı kaynaklar ücretsiz bir anahtar gerektirir: bkz. [KEYS.md](KEYS.md). Yeni Zelanda, kendi ücretsiz anahtarınızla etkindir (anahtar olmadan Lexifina'nın kaydından yanıtlar).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes kapsam kataloğu: Kapsanan: 72 / 125." width="880"></picture></a></p>
@@ -360,7 +360,7 @@ Fontes bir stdio MCP sunucusudur: onu bir MCP istemcisi başlatır, siz elle ça
 <summary>İsteğe bağlı ortam değişkenleri</summary>
 
 İsteğe bağlı ortam değişkenleri: `WLM_US_GOVINFO_KEY` (ABD içtihat araması için ücretsiz
-api.data.gov anahtarı), `WLM_US_COURTLISTENER_KEY` (kendi ücretsiz CourtListener token'ınız: ABD eyalet içtihadı, bu olmadan kapalıdır), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (bunlar olmadan
+api.data.gov anahtarı), `WLM_US_COURTLISTENER_KEY` (kendi ücretsiz CourtListener token'ınız: ABD eyalet içtihadı, bu olmadan kapalıdır), `WLM_NZ_LEGISLATION_KEY` (Yeni Zelanda için Parliamentary Counsel Office'ten kendi ücretsiz anahtarınız: Yeni Zelanda resmî siteden okunur; anahtar olmadan Lexifina'nın kaydından), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (bunlar olmadan
 Fransa kapalıdır: Judilibre ve Légifrance'a abone edilmiş ücretsiz bir piste.gouv.fr uygulaması;
 adımlar `research/fr.md` içinde), `WLM_PERMITTED=<codes>` (kullanım koşulları izin gerektiren
 kaynakları açar; yalnızca bu izne sahip olduktan sonra), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (Lexifina'nın kaydını kapatır: `get_law_on_date`, `get_law_history` ve onunla okunan 91 ülke).

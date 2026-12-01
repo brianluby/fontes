@@ -46,6 +46,7 @@ Dla niemal każdej jurysdykcji nie. Niektóre źródła wymagają bezpłatnego k
   klucz demonstracyjny pozwala tylko na około 10 wyszukiwań dziennie na adres IP. Bezpłatny klucz
   api.data.gov w `WLM_US_GOVINFO_KEY` podnosi ten limit.
 - **Sądy stanowe USA:** tak. Orzecznictwo stanowe (`us-states`) jest wyłączone, dopóki nie ustawisz `WLM_US_COURTLISTENER_KEY` na własny bezpłatny token API CourtListener. CourtListener prowadzi organizacja non-profit Free Law Project; nie jest to źródło urzędowe i każda odpowiedź to zaznacza.
+- **Nowa Zelandia:** opcjonalnie. Bez klucza ustawodawstwo Nowej Zelandii nadal odpowiada ze zbioru prawa Lexifiny, jak dotąd. Z `WLM_NZ_LEGISLATION_KEY` (Twój własny bezpłatny klucz z Parliamentary Counsel Office, e-mailem na adres contact@pco.govt.nz) Fontes odczytuje je z legislation.govt.nz. Klucz jest osobisty i wysyłany wyłącznie na tę stronę i jej API.
 
 Ustaw je jako zmienne środowiskowe serwera Fontes w ustawieniach MCP swojej aplikacji. Instalatory pytają o nie po instalacji, a ich program uruchamiający
 **Add or change keys** pozwala je później zmienić.

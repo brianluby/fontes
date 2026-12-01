@@ -46,6 +46,8 @@ rantisqa); manam hayk'appas sapallanmanta kachakunchu.
 
 **4. Lexifina (defaultmi kachkan).** `get_law_on_date`, `get_law_history`, 91 suyukuna hinaspa Indiap kamachikuykunaqa Lexifinap recordninmanta ñawinchasqa Lexifinaman rinku, oficial páginawan kuska utaq chaymanta aswan. Maskasqaykipa simikuna, citacionkuna hinaspa p'unchawkunan Lexifinap mana qullqiyuq servidorninman chayan, `global-law.lexifina.com`; chaytaqa Lexifinam purichin, manam Fontes desarrolladorkunachu. Lexifina willakun servidornin waqaychan mayqin llamk'anata waqyasqanta hinaspa hayk'a tiempo ruwasqanta, ichaqa manam mayqin tapukusqanta; Fontesqa manam chaytaqa chiqnichiyta atinchu, Lexifinap kikin términosninmi kachkan. Lexifina ima web servidorhina IP direccionniykitam rikun. Lexifinata tukuyta wañuchinaykipaq `WLM_LEXIFINA=0` churay; chay iskay llamk'anakunapas, suyukunapas chaymanta llamk'ayta saqinku, manataq imapas chaymanta kachakunchu.
 
+**5. Nueva Zelandap llavenqa (kikinta churaptikiqa).** `WLM_NZ_LEGISLATION_KEY` `api.legislation.govt.nz` y `www.legislation.govt.nz` nisqallaman rinman, mañakuy header-pi, mana web chaskinpi. Fontes chaywan redirect qhipakuchu, y kikin error willakuykunanpas mana qillqanchu.
+
 ## Mayman rin, hayk'a unaytataq waqaychakun
 
 Llamk'achiy yupaykuna, pantay willakuykunapas Fontes desarrolladorpa purichisqan huk huch'uy

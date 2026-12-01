@@ -112,7 +112,7 @@ those apps before you run it. Details:
 **Windows:** the installer is not code-signed yet, so Windows shows "Windows protected your PC" before it runs. Click **More info**, then **Run anyway**
 ([why](docs/CODE_SIGNING.md)). If you only use Claude Desktop, the `.mcpb` file avoids this screen.
 
-Some sources need a free key: see [docs/KEYS.md](docs/KEYS.md).
+Some sources need a free key: see [docs/KEYS.md](docs/KEYS.md). New Zealand is live with your own free key (without it, it answers from Lexifina's record).
 
 To hear about new versions: on GitHub choose **Watch**, then **Custom**, then tick **Releases**.
 
@@ -399,7 +399,8 @@ Fontes is a stdio MCP server: an MCP client starts it, you don't run it by hand.
 
 Optional environment variables: `WLM_US_GOVINFO_KEY` (free api.data.gov key for US case-law
 search), `WLM_US_COURTLISTENER_KEY` (your own free CourtListener token: US state case law,
-off without it), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (France is off without
+off without it), `WLM_NZ_LEGISLATION_KEY` (your own free key from the New Zealand Parliamentary Counsel
+Office: New Zealand is read from the official site; without it, from Lexifina's record), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (France is off without
 them: free piste.gouv.fr app subscribed to Judilibre and Légifrance, steps in `research/fr.md`),
 `WLM_PERMITTED=<codes>` (turn on sources whose terms need permission, only once you
 have it), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (turn off Lexifina's record: `get_law_on_date`,

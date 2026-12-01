@@ -2,13 +2,14 @@
 
 # API raktai
 
-Beveik kiekvienas Fontes šaltinis veikia be rakto. Trims reikia nemokamo rakto:
+Beveik kiekvienas Fontes šaltinis veikia be rakto. Keturiems reikia nemokamo rakto:
 
 | Raktas | Ką atveria | Be jo |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Prancūzija: Judilibre (teismų sprendimai) ir Légifrance (teisės aktai) | Prancūzija išjungta. `list_jurisdictions` rodo ją kaip neaktyvią. |
 | `WLM_US_GOVINFO_KEY` | Jungtinės Valstijos: govinfo paieška (federalinių teismų sprendimai, Statutes at Large, public laws) | Fontes naudoja bendrą `DEMO_KEY`: apie 10 paieškų per dieną vienam IP adresui. Žinomam sprendimui atidaryti ir US Code raktas nereikalingas. |
 | `WLM_US_COURTLISTENER_KEY` | JAV valstijų teismai (`us-states`): visų 50 valstijų ir Kolumbijos apygardos aukščiausiųjų bei apeliacinių teismų sprendimai iš CourtListener | JAV valstijų teismų praktika išjungta. `list_jurisdictions` rodo ją kaip neaktyvią. |
+| `WLM_NZ_LEGISLATION_KEY` | Naujoji Zelandija: teisės aktai iš Parliamentary Counsel Office (legislation.govt.nz), oficialaus leidėjo | Naujoji Zelandija vis dar atsako pagal Lexifina duomenų rinkinį, kaip anksčiau (ne oficialus leidėjas, gali vėluoti). |
 
 Raktai neprivalomi. Galite juos pridėti vėliau.
 
@@ -103,6 +104,23 @@ Sąlygos trumpai ([visos sąlygos](https://wiki.free.law/c/terms/courtlistener/c
 - Nemokama paskyra leidžia 5 užklausas per minutę, 50 per valandą ir 125 per dieną. Paieška yra viena užklausa; sprendimo atidarymas – dvi. Free Law Project narystė šias ribas padidina.
 - CourtListener negarantuoja tikslumo. Prieš pasikliaudami sprendimu, palyginkite jį su teismo egzemplioriumi.
 
+## Naujoji Zelandija: Parliamentary Counsel Office (nemokamai)
+
+Su šiuo raktu Naujosios Zelandijos teisės aktai (įstatymai ir reglamentai) skaitomi iš oficialaus leidėjo legislation.govt.nz. Be jo Naujoji Zelandija ir toliau atsako pagal Lexifina duomenų rinkinį.
+
+1. Parašykite el. paštu į contact@pco.govt.nz, nurodydami savo vardą ir kodėl norite rakto (pavyzdžiui, „teisinis tyrimas su DI asistentu“).
+2. Raktas ateina el. paštu. Prižiūrėtojo raktas atėjo per du dienas; tai nėra pažadas.
+3. Juo naudodamiesi sutinkate su PCO [API naudojimo sąlygomis](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/).
+4. Paleiskite **Add or change keys** ir įklijuokite raktą kaip Naujosios Zelandijos raktą.
+
+Trumpai apie sąlygas:
+
+- Raktas asmeninis: niekam jo neatskleiskite ir nepridėkite prie programinės įrangos, skirtos kitiems.
+- Riba – 10 000 užklausų per parą vienam raktui (atsistatoma Naujosios Zelandijos vidurnaktį), ir 2 000 užklausų vienam IP adresui per 5 minutes.
+- Agentūros (ne PCO) paskelbti antriniai teisės aktai ateina iš bandomosios paslaugos ir gali būti netikslūs ar neišsamūs (8 punktas). Fontes tokius aktus išvardija su nuorodomis. Jį skaito tik tada, kai jo tekstas yra legislation.govt.nz, ir apie tai įspėja; kai tekstas yra agentūros svetainėje, rodo nuorodas ir neskaito.
+- Fontes skaito naujausią įstatymo versiją. Ankstesnės versijos (`get_law_on_date`, `get_law_history`) vis dar ateina iš Lexifina duomenų rinkinio.
+- Raktas siunčiamas tik `api.legislation.govt.nz` ir `www.legislation.govt.nz`, antraštėje, per https. Jis nesiunčiamas jokiu kitu adresu, net po peradresavimo.
+
 ## Kur saugomi raktai
 
 - **Diegimo programa arba rankiniu būdu:** kaip paprastas tekstas kiekvienos programos MCP
@@ -148,6 +166,10 @@ Ištrinkite senas kopijas, kurių jums nereikia.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Nėra JAV rakto. Paieška veikia kelis kartus per dieną. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Demonstracinis raktas išnaudotas. Pridėkite savo raktą. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Raktas neteisingas arba dar nepatvirtintas el. laiške. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Raktas trūksta, yra neteisingas arba panaikintas. Nukopijuokite jį iš naujo arba parašykite į contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Rakte yra tarpas ar kitas simbolis, kurio raktas neturi. Įklijuokite jį iš naujo be papildomo teksto. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Svetainė atmetė užklausą. Fontes to neapeina; atidarykite puslapį naršyklėje. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Palaukite iki Naujosios Zelandijos vidurnakčio. |
 
 Tuščia reikšmė laikoma rakto nebuvimu.
 

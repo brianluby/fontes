@@ -47,6 +47,7 @@ Gandrīz visās jurisdikcijās – nē. Dažiem avotiem vajadzīga bezmaksas ats
   adreses. Bezmaksas api.data.gov atslēga mainīgajā `WLM_US_GOVINFO_KEY` šo ierobežojumu
   palielina.
 - **ASV štatu tiesas:** jā. Štatu tiesu prakse (`us-states`) ir izslēgta, līdz iestatāt `WLM_US_COURTLISTENER_KEY` ar savu bezmaksas CourtListener API token. CourtListener uztur bezpeļņas organizācija Free Law Project; tas nav oficiāls avots, un katra atbilde to norāda.
+- **Jaunzēlande:** pēc izvēles. Bez atslēgas Jaunzēlandes tiesību akti joprojām tiek atbildēti no Lexifina ieraksta, kā agrāk. Ar `WLM_NZ_LEGISLATION_KEY` (jūsu pašu bezmaksas atslēga no Parliamentary Counsel Office, e-pastā contact@pco.govt.nz) Fontes lasa tos no legislation.govt.nz. Atslēga ir personiska, un to sūta tikai uz šo vietni un tās API.
 
 Iestatiet tos kā vides mainīgos Fontes serverim savas lietotnes MCP iestatījumos. Instalētāji
 pēc instalēšanas jautā pēc tiem, un to palaidējs **Add or change keys** ļauj tos vēlāk mainīt.

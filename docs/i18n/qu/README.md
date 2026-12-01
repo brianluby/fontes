@@ -105,7 +105,7 @@ aplicacionkunata wichqay. Sut'inchaykuna:
 [INSTALL.md](INSTALL.md#huk-clickllawan-instalador-mac-utaq-windows).
 **Windows:** instalador mana code-signed kaspa, chayraykun Windows rikuchin "Windows protected your PC" ñawpaqta ruwakunanpaq. **More info** nisqapi click ruway, hinaspa **Run anyway** nisqapi ([imaraykuchus](../../CODE_SIGNING.md)). Claude Desktopllatan kuspa, `.mcpb` chay pantallata mana rikuchinchu.
 
-Wakin pukyukunaqa mana qullqiyuq llavetam necesitan: [KEYS.md](KEYS.md) qhaway.
+Wakin pukyukunaqa mana qullqiyuq llavetam necesitan: [KEYS.md](KEYS.md) qhaway. Nueva Zelandaqa kikin qullqiyuq llaveywan llamk'an (manaraq chayqa, Lexifinap recordninmanta kutichin).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes chayasqan catálogo: Chayasqa: 72 125 kaqmanta." width="880"></picture></a></p>
@@ -375,7 +375,7 @@ huk sutinkunallam.
 <summary>Akllanapaq variables de entorno</summary>
 
 Akllanapaq variables de entorno: `WLM_US_GOVINFO_KEY` (Estados Unidospa jurisprudencia
-maskananpaq mana qullqiyuq api.data.gov llave), `WLM_US_COURTLISTENER_KEY` (kikiyki mana qullqiyuq CourtListener token: Estados Unidospa estado taripana wasikunap jurisprudencian, mana kaptinqa wañusqa), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
+maskananpaq mana qullqiyuq api.data.gov llave), `WLM_US_COURTLISTENER_KEY` (kikiyki mana qullqiyuq CourtListener token: Estados Unidospa estado taripana wasikunap jurisprudencian, mana kaptinqa wañusqa), `WLM_NZ_LEGISLATION_KEY` (Nueva Zelandamanta Parliamentary Counsel Office nisqamanta kikin qullqiyuq llave: Nueva Zelandaqa oficial páginamanta ñawinchakun; manaraq chayqa, Lexifinap recordninmanta), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
 (mana kaptinqa Franciaqa wañusqam: mana qullqiyuq piste.gouv.fr aplicación Judilibre,
 Légifrance nisqakunaman suscribisqa, ruraykunaqa `research/fr.md` nisqapi),
 `WLM_PERMITTED=<codes>` (condicionninkuna permisota necesitaq pukyukunata hap'ichiy, chay

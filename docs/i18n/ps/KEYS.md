@@ -2,13 +2,14 @@
 
 # API کیلي
 
-په Fontes کې نږدې هره سرچینه پرته له کیلي کار کوي. درې یې یوې وړیا کیلي ته اړتیا لري:
+په Fontes کې نږدې هره سرچینه پرته له کیلي کار کوي. څلور یې یوې وړیا کیلي ته اړتیا لري:
 
 | کیلي | څه پرانیزي | له هغې پرته |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | فرانسه: Judilibre (د محکمو فیصلې) او Légifrance (قوانین او مقررې) | فرانسه بنده ده. `list_jurisdictions` یې غیر فعاله ښيي. |
 | `WLM_US_GOVINFO_KEY` | متحده ایالات: د govinfo لټون (د فدرالي محکمو نظرونه، Statutes at Large، عامه قوانین) | Fontes ګډه `DEMO_KEY` کاروي: د هرې IP پتې لپاره په ورځ کې شاوخوا 10 لټونونه. د یوې معلومې فیصلې پرانیستل او US Code کیلي ته اړتیا نه لري. |
 | `WLM_US_COURTLISTENER_KEY` | د متحده ایالاتو ایالتي محکمې (`us-states`): د ټولو 50 ایالتونو او DC د عالي او استیناف محکمو نظرونه، له CourtListener څخه | د متحده ایالاتو د ایالتي محکمو قضايي رویه بنده ده. `list_jurisdictions` یې غیرفعاله ښيي. |
+| `WLM_NZ_LEGISLATION_KEY` | نیوزیلینډ: د Parliamentary Counsel Office (legislation.govt.nz) قانون، رسمي خپرونکی | نیوزیلینډ لا هم لکه پخوا د Lexifina د ریکارډ څخه ځواب ورکوي (رسمي خپرونکی نه دی، او شاید ور وروسته وي). |
 
 کیلي اختیاري دي. تاسو یې وروسته هم ور زیاتولای شئ.
 
@@ -92,6 +93,23 @@ CourtListener د [Free Law Project](https://free.law) لخوا پرمخ وړل �
 - وړیا حساب په دقیقه کې 5، په ساعت کې 50 او په ورځ کې 125 غوښتنې اجازه ورکوي. یو لټون یوه غوښتنه ده؛ د یوې فیصلې پرانیستل دوې دي. د Free Law Project غړيتوب دا حدود لوړوي.
 - CourtListener د دقت تضمین نه کوي. مخکې له دې چې پر یوه نظر تکیه وکړئ، د محکمې له نقل سره یې وګورئ.
 
+## نیوزیلینډ: Parliamentary Counsel Office (وړیا)
+
+دې کیلي سره د نیوزیلینډ قانون (قوانین او مقررات) د رسمي خپرونکي، legislation.govt.nz څخه لوستل کېږي. له هغې پرته نیوزیلینډ لا هم د Lexifina د ریکارډ څخه ځواب ورکوي.
+
+1. contact@pco.govt.nz ته ایمیل ولیږئ، خپل نوم او دا چې ولې کیلي غواړئ ولیکئ (د مثال په توګه، "د AI مرستیال سره حقوقي څېړنه").
+2. کیلي د ایمیل له لارې راځي. د ساتونکي کیلي دوه ورځو کې راغله؛ دا ژمنه نه ده.
+3. دا کارولو سره، تاسو د PCO د [API کارونې شرایطو](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) سره موافقه کوئ.
+4. **Add or change keys** وچلوئ او دا د نیوزیلینډ کیلي په توګه ونښلوئ.
+
+لنډه یې دا ده:
+
+- کیلي ستاسو شخصي ده: هېڅکله یې شریک مه کړئ، او د نورو لپاره په سافټویر کې یې مه ګډوئ.
+- حد د هر کیلي لپاره په ورځ کې 10,000 غوښتنې دی (د نیوزیلینډ د وخت له نیمې شپې څخه بیا تنظیمېږي)، او د هر IP پتې لپاره په 5 دقیقو کې 2,000 غوښتنې.
+- د یوې ادارې (نه د PCO) لخوا خپره شوې دوهمه قانون‌سازي د یوې پایلوټ خدمت څخه راځي او شاید سمه یا بشپړه نه وي (شق 8). Fontes داسې وسایل د خپلو لینکونو سره ښیي. Fontes یوازې هغه وخت لولي چې متن په legislation.govt.nz کې وي، او دا د اخطار سره ښیي؛ که متن د ادارې په خپل سایټ کې وي، نو لینکونه ښیي او نه لوستل کېږي.
+- Fontes د قانون نوې نسخه لولي. پخوانۍ نسخې (`get_law_on_date`, `get_law_history`) لا هم د Lexifina د ریکارډ څخه راځي.
+- کیلي یوازې `api.legislation.govt.nz` او `www.legislation.govt.nz` ته، په یوه header کې، په https باندې لیږل کېږي. دا د بل هېڅ پته ته نه لیږل کېږي، حتی د redirect وروسته هم.
+
 ## کیلي چېرته ساتل کېږي
 
 - **نصبوونکی یا په لاس:** د ساده متن په توګه د هر اپ د MCP تنظیماتو په فایل کې، د
@@ -134,6 +152,10 @@ CourtListener د [Free Law Project](https://free.law) لخوا پرمخ وړل �
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | د امریکا کیلي نشته. لټون په ورځ کې د یو څو غوښتنو لپاره کار کوي. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | demo کیلي مصرف شوې. خپله کیلي ور زیاته کړئ. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | کیلي غلطه ده، یا لا له برېښنالیک څخه نه ده تایید شوې. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | کیلي ورکه ده، غلطه ده، یا لغوه شوې ده. بیا یې کاپي کړئ، یا contact@pco.govt.nz ته وپوښتئ. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | کیلي داسې یوه سپیس یا نور توری لري چې کیلي یې نه لري. بې له اضافي متن بیا یې وچسپوئ. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | سایټ غوښتنه رد کړه. Fontes دې ته ګرځې نه؛ پاڼه په براوزر کې خلاصه کړئ. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | د نیوزیلینډ د نیمې شپې تر وخته انتظار وکړئ. |
 
 یو خالي ارزښت د کیلي نشتوالی ګڼل کېږي.
 

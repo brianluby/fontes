@@ -2,13 +2,14 @@
 
 # API-võtmed
 
-Peaaegu iga Fontese allikas töötab ilma võtmeta. Kolm vajavad tasuta võtit:
+Peaaegu iga Fontese allikas töötab ilma võtmeta. Neli vajavad tasuta võtit:
 
 | Võti | Avab | Ilma selleta |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Prantsusmaa: Judilibre (kohtulahendid) ja Légifrance (õigusaktid) | Prantsusmaa on välja lülitatud. `list_jurisdictions` näitab seda mitteaktiivsena. |
 | `WLM_US_GOVINFO_KEY` | Ameerika Ühendriigid: govinfo otsing (föderaalkohtute lahendid, Statutes at Large, public laws) | Fontes kasutab jagatud `DEMO_KEY`-d: umbes 10 otsingut päevas IP-aadressi kohta. Teadaoleva lahendi avamine ja US Code ei vaja võtit. |
 | `WLM_US_COURTLISTENER_KEY` | USA osariikide kohtud (`us-states`): kõigi 50 osariigi ja DC ülemkohtute ja apellatsioonikohtute otsused, CourtListenerist | USA osariikide kohtupraktika on välja lülitatud. `list_jurisdictions` näitab seda mitteaktiivsena. |
+| `WLM_NZ_LEGISLATION_KEY` | Uus-Meremaa: Parliamentary Counsel Office'i õigusaktid (legislation.govt.nz), ametlik väljaandja | Uus-Meremaad vastatakse endiselt Lexifina registri põhjal, nagu varem (see ei ole ametlik väljaandja ja võib jääda maha). |
 
 Võtmed on valikulised. Saate need lisada hiljem.
 
@@ -91,6 +92,23 @@ Tingimused lühidalt ([täielikud tingimused](https://wiki.free.law/c/terms/cour
 - Tasuta konto lubab 5 päringut minutis, 50 tunnis ja 125 päevas. Otsing on üks päring; otsuse avamine on kaks. Free Law Projecti liikmelisus tõstab piire.
 - CourtListener ei garanteeri täpsust. Kontrollige otsust kohtu eksemplari vastu, enne kui sellele tugined.
 
+## Uus-Meremaa: Parliamentary Counsel Office (tasuta)
+
+Selle võtmega loetakse Uus-Meremaa õigusakte (seadused ja määrused) ametlikult väljaandjalt, legislation.govt.nz-lt. Ilma selleta vastatakse Uus-Meremaale endiselt Lexifina registri põhjal.
+
+1. Kirjutage aadressile contact@pco.govt.nz, lisage oma nimi ja põhjus, miks soovite võtit (näiteks «juriidiline uurimistöö tehisintellekti assistendiga»).
+2. Võti tuleb e-posti teel. Hooldaja oma tuli kahe päeva jooksul; see ei ole lubadus.
+3. Seda kasutades nõustute PCO [API kasutustingimustega](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/).
+4. Käivitage **Add or change keys** ja kleepige see Uus-Meremaa võtmena.
+
+Tingimused lühidalt:
+
+- Võti on isiklik: ärge seda kunagi jagage ega pakkige koos tarkvaraga teistele.
+- Piir on 10 000 päringut päevas võtme kohta (lähtestub keskööl Uus-Meremaa aja järgi) ja 2000 päringut IP-aadressi kohta 5 minuti jooksul.
+- Asutuse (mitte PCO) avaldatud alamakt pärineb pilootteenusest ja võib olla ebatäpne või puudulik (punkt 8). Fontes loetleb sellised aktid koos linkidega. Ta loeb ühte neist ainult siis, kui selle tekst on legislation.govt.nz-l, ja ütleb seda hoiatusega; kui tekst on asutuse enda lehel, näitab ta linke ega loe seda.
+- Fontes loeb seaduse uusimat versiooni. Varasemad versioonid (`get_law_on_date`, `get_law_history`) tulevad endiselt Lexifina registrist.
+- Võti saadetakse ainult aadressidele `api.legislation.govt.nz` ja `www.legislation.govt.nz`, päises, üle https. Seda ei saadeta ühelegi teisele aadressile, isegi pärast ümbersuunamist.
+
 ## Kus võtmeid hoitakse
 
 - **Paigaldaja või käsitsi:** lihttekstina iga rakenduse MCP-seadete failis, `fontes`-kirje
@@ -133,6 +151,10 @@ koopiad, mida te ei vaja.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | USA võtit pole. Otsing töötab mõne päringu jaoks päevas. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Demovõti on ära kasutatud. Lisage oma võti. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Võti on vale või pole seda e-kirjast veel kinnitatud. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Võti puudub, on vale või on tühistatud. Kopeerige see uuesti või kirjutage aadressile contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Võti sisaldab tühikut või muud märki, mida võtmel ei tohi olla. Kleepige see uuesti ilma lisateksti. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Sait lükkas päringu tagasi. Fontes ei pääse sellest mööda; avage leht brauseris. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Oodake keskööni Uus-Meremaa aja järgi. |
 
 Tühi väärtus tähendab, et võtit pole.
 

@@ -111,7 +111,7 @@ ou lanse l. Detay:
 
 **Windows:** enstalatè a poko siyen ak kòd, kidonk Windows montre "Windows protected your PC" anvan li kouri. Klike sou **More info**, epi sou **Run anyway** ([poukisa](../../CODE_SIGNING.md)). Si ou sèlman itilize Claude Desktop, fichye `.mcpb` la evite ekran sa a.
 
-Kèk sous bezwen yon kle gratis: gade [KEYS.md](KEYS.md).
+Kèk sous bezwen yon kle gratis: gade [KEYS.md](KEYS.md). Nouvèl Zelann disponib ak pwòp kle gratis ou (san li, li reponn ak dosye Lexifina a).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Katalòg kouvèti Fontes: Kouvri: 72 sou 125." width="880"></picture></a></p>
@@ -369,7 +369,7 @@ Fontes se yon sèvè MCP stdio: se yon kliyan MCP ki lanse l, ou pa lanse l alam
 <summary>Varyab anviwònman opsyonèl</summary>
 
 Varyab anviwònman opsyonèl: `WLM_US_GOVINFO_KEY` (kle api.data.gov gratis pou rechèch jirisprudans
-Etazini), `WLM_US_COURTLISTENER_KEY` (pwòp token CourtListener gratis ou: jirisprudans eta Etazini yo, etenn san li), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (san yo Lafrans etenn: aplikasyon
+Etazini), `WLM_US_COURTLISTENER_KEY` (pwòp token CourtListener gratis ou: jirisprudans eta Etazini yo, etenn san li), `WLM_NZ_LEGISLATION_KEY` (pwòp kle gratis ou soti nan Parliamentary Counsel Office Nouvèl Zelann: yo li Nouvèl Zelann nan sit ofisyèl la; san li, nan dosye Lexifina a), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (san yo Lafrans etenn: aplikasyon
 piste.gouv.fr gratis ki abòne ak Judilibre ak Légifrance, etap yo nan `research/fr.md`),
 `WLM_PERMITTED=<codes>` (limen sous kondisyon yo mande pèmisyon, sèlman lè ou genyen l),
 `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (etenn dosye Lexifina a: `get_law_on_date`, `get_law_history` ak 91 peyi yo li atravè li).

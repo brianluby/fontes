@@ -48,6 +48,7 @@ Yaqa llapan jurisdicciónkunapaq, manam. Wakin pukyukunaqa mana qullqiyuq llavet
   rakinakusqa demo llaveqa sapa IP direcciónpaq p'unchawpi 10 maskaykunallatam yaqa
   saqin. `WLM_US_GOVINFO_KEY` nisqapi mana qullqiyuq api.data.gov llavem chayta wichachin.
 - **Estados Unidospa estado taripana wasikuna:** ari. Estadokunap jurisprudencian (`us-states`) wañusqam `WLM_US_COURTLISTENER_KEY` nisqata kikiyki mana qullqiyuq CourtListener API token nisqawan churanaykikama. CourtListenerqa mana qhapaq kayta maskaq huñunakuy Free Law Project nisqap kamachisqanmi; manam oficial pukyuchu, sapa kutichiypas chayta willan.
+- **Nueva Zelanda:** akllasqa. Llaveta mana churaspaqa, Nueva Zelandap kamachikuynin Lexifinap recordninmanta kutichishanqam, ñawpaqhina hina. `WLM_NZ_LEGISLATION_KEY` nisqawan (Parliamentary Counsel Office nisqamanta kikin qullqiyuq llave, correo electrónico nisqawan contact@pco.govt.nz) Fontesqa chaytaqa legislation.govt.nz nisqamanta ñawinchan. Chay llaveqa qamllapaqmi, chaymi chay páginallaman utaq API-nman kachasqa.
 
 Kaykunataqa aplicacionniykip MCP configuracionninpi Fontes servidorpaq variables de entorno
 hina churay. Instaladorkunaqa instalasqa qhipa chaykunata mañasunku, **Add or change

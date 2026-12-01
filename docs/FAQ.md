@@ -45,6 +45,10 @@ For almost every jurisdiction, no. Some sources need a free key: see [KEYS.md](K
 - **US state courts:** yes. State case law (`us-states`) is off until you set
   `WLM_US_COURTLISTENER_KEY` to your own free CourtListener API token. CourtListener is run by
   the non-profit Free Law Project; it is not an official source, and every answer says so.
+- **New Zealand:** optional. Without a key, New Zealand legislation still answers from
+  Lexifina's record, as before. With `WLM_NZ_LEGISLATION_KEY` (your own free key from the
+  Parliamentary Counsel Office, by email to contact@pco.govt.nz), Fontes reads it from
+  legislation.govt.nz. The key is personal and is sent only to that site and its API.
 
 Set these as environment variables for the Fontes server in your app's MCP settings. The installers
 ask for them after installing, and their **Add or change keys** launcher changes them later.

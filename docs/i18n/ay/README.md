@@ -112,7 +112,7 @@ janïr irnaqaykasax uka aplicacionanak jist'antam. Juk'ampi:
 
 **Windows:** instaladorax Windows Code signing ukan janïr qillqatänukiti, ukatwa Windows "Windows protected your PC" uñacht'ayi, jan lanzañ sapa. **More info** ukar click lurtam, ukat **Run anyway** ([kunatsa](../../CODE_SIGNING.md)). Claude Desktop sapa apnaqäta, `.mcpb` archivo ukax uka pantalla jan uñjañ.
 
-Yaqhip jalsunakax inaki llaveniw wakisi: [KEYS.md](KEYS.md) uñjam.
+Yaqhip jalsunakax inaki llaveniw wakisi: [KEYS.md](KEYS.md) uñjam. Nueva Zelanda ukax pachpa inaki llavemampiw irnaqi (jan ukax Lexifina ukan qillqatapat jawsatarakiwa).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes purinipa catálogo: Purita: 72 125 taypita." width="880"></picture></a></p>
@@ -381,7 +381,7 @@ irnaqaykiti. `nl-legal-mcp`, `uk-legal-mcp` (nayra sutinaka) ukanakax `fontes --
 <summary>Ajlliñatak variables de entorno</summary>
 
 Ajlliñatak variables de entorno: `WLM_US_GOVINFO_KEY` (Estados Unidos jurisprudencia
-thaqañatak inaki api.data.gov llave), `WLM_US_COURTLISTENER_KEY` (pachpa inaki CourtListener token: Estados Unidos ukan estadonakapan jurisprudenciapa, jan ukanx jan irnaqiwa), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
+thaqañatak inaki api.data.gov llave), `WLM_US_COURTLISTENER_KEY` (pachpa inaki CourtListener token: Estados Unidos ukan estadonakapan jurisprudenciapa, jan ukanx jan irnaqiwa), `WLM_NZ_LEGISLATION_KEY` (Nueva Zelanda ukan Parliamentary Counsel Office ukat pachpa inaki llave: oficial web ukat lluqatarakiwa; jan ukax Lexifina ukan qillqatapat), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
 (jan ukanakampix Francia jiwt'atawa: Judilibre, Légifrance ukanakar suscribita inaki
 piste.gouv.fr aplicación, lurawinakax `research/fr.md` ukanki), `WLM_PERMITTED=<codes>`
 (condicionanakapax permiso mayki uka jalsunak naktayaña, uka permiso utjkätam ukhaki),

@@ -101,7 +101,7 @@ các ứng dụng đó trước khi chạy trình cài đặt. Chi tiết:
 
 **Windows:** trình cài đặt chưa được ký mã, nên Windows hiển thị "Windows protected your PC" trước khi chạy. Nhấp **More info**, rồi **Run anyway** ([lý do](../../CODE_SIGNING.md)). Nếu bạn chỉ dùng Claude Desktop, tệp `.mcpb` sẽ không hiện màn hình này.
 
-Một số nguồn cần khóa miễn phí: xem [KEYS.md](KEYS.md).
+Một số nguồn cần khóa miễn phí: xem [KEYS.md](KEYS.md). New Zealand đã dùng được với khóa miễn phí của riêng bạn (thiếu khóa thì trả lời từ bản ghi của Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Danh mục phạm vi bao quát của Fontes: Đã bao quát: 72 trên 125." width="880"></picture></a></p>
@@ -362,7 +362,7 @@ Fontes là một máy chủ MCP dạng stdio: một ứng dụng khách MCP sẽ
 <summary>Biến môi trường tùy chọn</summary>
 
 Biến môi trường tùy chọn: `WLM_US_GOVINFO_KEY` (khóa api.data.gov miễn phí để tìm kiếm án lệ
-Hoa Kỳ), `WLM_US_COURTLISTENER_KEY` (token CourtListener miễn phí của riêng bạn: án lệ tiểu bang Hoa Kỳ, thiếu nó thì bị tắt), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (thiếu chúng thì Pháp bị tắt: ứng dụng
+Hoa Kỳ), `WLM_US_COURTLISTENER_KEY` (token CourtListener miễn phí của riêng bạn: án lệ tiểu bang Hoa Kỳ, thiếu nó thì bị tắt), `WLM_NZ_LEGISLATION_KEY` (khóa miễn phí của riêng bạn từ Parliamentary Counsel Office của New Zealand: New Zealand được đọc từ trang chính thức; thiếu khóa thì đọc từ bản ghi của Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (thiếu chúng thì Pháp bị tắt: ứng dụng
 piste.gouv.fr miễn phí đã đăng ký Judilibre và Légifrance, các bước trong `research/fr.md`),
 `WLM_PERMITTED=<codes>` (bật các nguồn mà điều khoản yêu cầu sự cho phép, chỉ khi bạn đã
 có sự cho phép đó), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (tắt hồ sơ của Lexifina: `get_law_on_date`, `get_law_history` và 91 quốc gia đọc qua hồ sơ đó).

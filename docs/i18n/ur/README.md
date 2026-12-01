@@ -108,7 +108,7 @@ Codex (اور ChatGPT ڈیسک ٹاپ ایپ)، Claude Code، Cursor، VS Code،
 
 **Windows:** انسٹالر ابھی تک کوڈ سائن شدہ نہیں ہے، اس لیے چلنے سے پہلے Windows "Windows protected your PC" دکھاتا ہے۔ **More info** پر کلک کریں، پھر **Run anyway** پر ([وجہ](../../CODE_SIGNING.md))۔ اگر آپ صرف Claude Desktop استعمال کرتے ہیں، تو `.mcpb` فائل یہ اسکرین نہیں دکھاتی۔
 
-کچھ ذرائع کو ایک مفت کی (key) درکار ہے: [KEYS.md](KEYS.md) دیکھیں۔
+کچھ ذرائع کو ایک مفت کی (key) درکار ہے: [KEYS.md](KEYS.md) دیکھیں۔ نیوزی لینڈ آپ کی اپنی مفت کی کے ساتھ دستیاب ہے (اس کے بغیر یہ Lexifina کے ریکارڈ سے جواب دیتا ہے)۔
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes کوریج کیٹلاگ: کورڈ: 125 میں سے 72۔" width="880"></picture></a></p>
@@ -369,7 +369,7 @@ Fontes ایک stdio MCP سرور ہے: ایک MCP کلائنٹ اسے شروع �
 <summary>اختیاری environment variables</summary>
 
 اختیاری environment variables: `WLM_US_GOVINFO_KEY` (امریکی کیس لا کی تلاش کے لیے مفت api.data.gov کی)،
-`WLM_US_COURTLISTENER_KEY` (آپ کا اپنا مفت CourtListener ٹوکن: امریکی ریاستی کیس لا، اس کے بغیر بند)، `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (ان کے بغیر فرانس بند ہے:
+`WLM_US_COURTLISTENER_KEY` (آپ کا اپنا مفت CourtListener ٹوکن: امریکی ریاستی کیس لا، اس کے بغیر بند)، `WLM_NZ_LEGISLATION_KEY` (نیوزی لینڈ کی Parliamentary Counsel Office سے آپ کی اپنی مفت کی: نیوزی لینڈ legislation.govt.nz سے پڑھا جاتا ہے؛ اس کے بغیر Lexifina کے ریکارڈ سے)، `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (ان کے بغیر فرانس بند ہے:
 piste.gouv.fr پر ایک مفت ایپ جو Judilibre اور Légifrance کی سبسکرائبڈ ہو، مراحل `research/fr.md` میں)،
 `WLM_PERMITTED=<codes>` (ان ذرائع کو آن کرتا ہے جن کی شرائط کے تحت اجازت درکار ہے، صرف اس وقت جب
 وہ اجازت آپ کے پاس ہو)، `FONTES_NO_UPDATE_CHECK=1`، `WLM_LEXIFINA=0` (Lexifina کا ریکارڈ بند کریں: `get_law_on_date`، `get_law_history` اور اس کے ذریعے پڑھے جانے والے 91 ممالک)۔

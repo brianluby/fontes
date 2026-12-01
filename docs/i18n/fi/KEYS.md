@@ -2,13 +2,14 @@
 
 # API-avaimet
 
-Lähes kaikki Fontesin lähteet toimivat ilman avainta. Kolme tarvitsee maksuttoman avaimen:
+Lähes kaikki Fontesin lähteet toimivat ilman avainta. Neljä tarvitsee maksuttoman avaimen:
 
 | Avain | Avaa | Ilman sitä |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Ranska: Judilibre (tuomioistuinten ratkaisut) ja Légifrance (lainsäädäntö) | Ranska on pois päältä. `list_jurisdictions` näyttää sen ei-aktiivisena. |
 | `WLM_US_GOVINFO_KEY` | Yhdysvallat: govinfo-haku (liittovaltion tuomioistuinten ratkaisut, Statutes at Large, public laws) | Fontes käyttää jaettua `DEMO_KEY`-avainta: noin 10 hakua päivässä IP-osoitetta kohden. Tunnetun ratkaisun avaaminen ja US Code eivät tarvitse avainta. |
 | `WLM_US_COURTLISTENER_KEY` | Yhdysvaltojen osavaltioiden tuomioistuimet (`us-states`): kaikkien 50 osavaltion ja DC:n ylimpien ja muutoksenhakutuomioistuinten ratkaisut, CourtListenerista | Yhdysvaltojen osavaltioiden oikeuskäytäntö on pois päältä. `list_jurisdictions` näyttää sen ei-aktiivisena. |
+| `WLM_NZ_LEGISLATION_KEY` | Uusi-Seelanti: Parliamentary Counsel Officen lainsäädäntö (legislation.govt.nz), virallinen julkaisija | Uuteen-Seelantiin vastataan edelleen Lexifinan tietueesta kuten ennen (ei virallinen julkaisija, ja se voi jäädä jälkeen). |
 
 Avaimet ovat valinnaisia. Voit lisätä ne myöhemmin.
 
@@ -93,6 +94,23 @@ Ehdot lyhyesti ([täydet ehdot](https://wiki.free.law/c/terms/courtlistener/cour
 - Ilmainen tili sallii 5 pyyntöä minuutissa, 50 tunnissa ja 125 päivässä. Haku on yksi pyyntö; ratkaisun avaaminen on kaksi. Free Law Projectin jäsenyys nostaa rajoja.
 - CourtListener ei takaa tarkkuutta. Tarkista ratkaisu tuomioistuimen kappaleesta, ennen kuin luotat siihen.
 
+## Uusi-Seelanti: Parliamentary Counsel Office (maksuton)
+
+Tällä avaimella Uuden-Seelannin lainsäädäntö (lait ja asetukset) luetaan virallisesta julkaisijasta, legislation.govt.nz:stä. Ilman sitä Uuteen-Seelantiin vastataan edelleen Lexifinan tietueesta.
+
+1. Kirjoita osoitteeseen contact@pco.govt.nz, mainitse nimesi ja syy, miksi haluat avaimen (esimerkiksi «oikeudellinen tutkimus tekoälyavustajalla»).
+2. Avain tulee sähköpostitse. Ylläpitäjän avain tuli kahdessa päivässä; se ei ole lupaus.
+3. Käyttämällä sitä hyväksyt PCO:n [API:n käyttöehdot](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/).
+4. Suorita **Add or change keys** ja liitä avain Uuden-Seelannin avaimeksi.
+
+Ehdot lyhyesti:
+
+- Avain on henkilökohtainen: älä koskaan jaa sitä äläkä liitä sitä ohjelmistoon, jonka jaat muille.
+- Raja on 10 000 pyyntöä vuorokaudessa avainta kohden (nollautuu keskiyöllä Uuden-Seelannin aikaa) ja 2 000 pyyntöä IP-osoitetta kohden viidessä minuutissa.
+- Viraston (ei PCO:n) julkaisema alemman asteen lainsäädäntö tulee pilottipalvelusta ja voi olla epätarkka tai puutteellinen (kohta 8). Fontes listaa tällaiset säädökset linkkeineen. Se lukee yhden vain, kun sen teksti on legislation.govt.nz:ssä, ja kertoo sen varoituksen kanssa; kun teksti on viraston omalla sivulla, se näyttää linkit eikä lue sitä.
+- Fontes lukee lain uusimman version. Aiemmat versiot (`get_law_on_date`, `get_law_history`) tulevat edelleen Lexifinan tietueesta.
+- Avain lähetetään vain osoitteisiin `api.legislation.govt.nz` ja `www.legislation.govt.nz`, otsakkeessa, https:n kautta. Sitä ei lähetetä mihinkään muuhun osoitteeseen, ei edes uudelleenohjauksen jälkeen.
+
 ## Missä avaimet säilytetään
 
 - **Asennusohjelma tai käsin:** pelkkänä tekstinä kunkin sovelluksen MCP-asetustiedostossa, `fontes`-merkinnän
@@ -135,6 +153,10 @@ kopiot, joita et tarvitse.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Yhdysvaltojen avainta ei ole. Haku toimii muutaman kutsun päivässä. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Demoavain on käytetty loppuun. Lisää oma avain. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Avain on väärä tai sitä ei ole vielä vahvistettu sähköpostista. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Avain puuttuu, on väärä tai se on peruutettu. Kopioi se uudelleen tai kirjoita osoitteeseen contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Avain sisältää välilyönnin tai muun merkin, jota avaimessa ei saa olla. Liitä se uudelleen ilman ylimääräistä tekstiä. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Sivusto hylkäsi pyynnön. Fontes ei kierrä sitä; avaa sivu selaimessa. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Odota keskiyöhön Uuden-Seelannin aikaa. |
 
 Tyhjä arvo tarkoittaa, ettei avainta ole.
 

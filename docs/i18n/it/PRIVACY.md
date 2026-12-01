@@ -49,6 +49,8 @@ chiamata, mai ciò che è stato chiesto; Fontes non può verificarlo, e valgono 
 vede il Suo indirizzo IP, come qualsiasi server web. Per disattivarlo del tutto, imposti `WLM_LEXIFINA=0`; questi
 due strumenti e questi paesi smettono allora di funzionare e non viene inviato nulla a quel server.
 
+**5. La chiave della Nuova Zelanda (solo se la imposta).** `WLM_NZ_LEGISLATION_KEY` viene inviata solo a `api.legislation.govt.nz` e `www.legislation.govt.nz`, in un'intestazione della richiesta e mai in un indirizzo web. Fontes non segue un reindirizzamento con essa, e i propri messaggi di errore non la ripetono.
+
 ## Dove vanno i dati e per quanto tempo sono conservati
 
 I conteggi di utilizzo e le segnalazioni di errore vanno a un piccolo server gestito dallo

@@ -44,6 +44,7 @@ Peaaegu iga jurisdiktsiooni puhul mitte. Mõni allikas vajab tasuta võtit: vt [
   lubab ainult umbes 10 otsingut päevas IP-aadressi kohta. Tasuta api.data.gov võti muutujas
   `WLM_US_GOVINFO_KEY` tõstab seda piiri.
 - **USA osariikide kohtud:** jah. Osariikide kohtupraktika (`us-states`) on välja lülitatud, kuni seate `WLM_US_COURTLISTENER_KEY` oma tasuta CourtListeneri API-tunnuseks. CourtListenerit haldab mittetulundusorganisatsioon Free Law Project; see ei ole ametlik allikas ja iga vastus ütleb seda.
+- **Uus-Meremaa:** valikuline. Ilma võtmeta vastatakse Uus-Meremaa õigusaktidele endiselt Lexifina registri põhjal, nagu varem. Kui määrate `WLM_NZ_LEGISLATION_KEY` (teie enda tasuta võti Parliamentary Counsel Office'ilt, e-posti teel aadressil contact@pco.govt.nz), loeb Fontes seadusi legislation.govt.nz-lt. Võti on isiklik ja saadetakse ainult sellele saidile ja selle API-le.
 
 Määrake need Fontese serveri keskkonnamuutujatena oma rakenduse MCP-seadetes. Paigaldajad
 küsivad neid pärast paigaldamist ja nende käivitaja **Add or change keys** muudab neid hiljem.

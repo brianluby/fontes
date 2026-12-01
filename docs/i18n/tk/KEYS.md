@@ -2,13 +2,14 @@
 
 # API açarlary
 
-Fontes-daky çeşmeleriň hemmesi diýen ýaly açarsyz işleýär. Üçüsine mugt açar gerek:
+Fontes-daky çeşmeleriň hemmesi diýen ýaly açarsyz işleýär. Dördüsine mugt açar gerek:
 
 | Açar | Näme açýar | Açarsyz |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Fransiýa: Judilibre (kazyýet çözgütleri) we Légifrance (kanunçylyk) | Fransiýa öçük. `list_jurisdictions` ony işjeň däl diýip görkezýär. |
 | `WLM_US_GOVINFO_KEY` | Amerikanyň Birleşen Ştatlary: govinfo gözlegi (federal kazyýet çözgütleri, Statutes at Large, public laws) | Fontes umumy `DEMO_KEY` ulanýar: bir IP salgy üçin günde takmynan 10 gözleg. Belli bir çözgüdi açmak we US Code üçin açar gerek däl. |
 | `WLM_US_COURTLISTENER_KEY` | ABŞ-nyň ştat kazyýetleri (`us-states`): CourtListener-den ähli 50 ştatyň we DC-niň ýokary we apellýasiýa kazyýetleriniň çözgütleri | ABŞ ştatlarynyň kazyýet tejribesi öçük. `list_jurisdictions` ony işjeň däl hökmünde görkezýär. |
+| `WLM_NZ_LEGISLATION_KEY` | Täze Zelandiýa: Parliamentary Counsel Office-iň kanunlary (legislation.govt.nz), resmi neşirýat | Täze Zelandiýa öňki ýaly entek Lexifina-nyň ýazgysyndan jogap berýär (resmi neşirýat däl we yza galyp biler). |
 
 Açarlar islege bagly. Olary soňra goşup bilersiňiz.
 
@@ -101,6 +102,23 @@ CourtListener-i 2010-njy ýyldan bäri ABŞ kazyýetleriniň çözgütlerini ýy
 - Mugt hasap minutda 5, sagatda 50 we günde 125 haýyşa rugsat berýär. Bir gözleg bir haýyş; çözgüdi açmak iki haýyş. Free Law Project agzalygy çäkleri ýokarlandyrýar.
 - CourtListener takyklyga kepillik bermeýär. Çözgüde daýanmazyňyzdan öň ony kazyýetiň nusgasy bilen deňeşdiriň.
 
+## Täze Zelandiýa: Parliamentary Counsel Office (mugt)
+
+Bu açar bilen Täze Zelandiýanyň kanunçylygy (kanunlar we düzgünler) resmi neşirýatdan, legislation.govt.nz-dan okalýar. Onsuz Täze Zelandiýa Lexifina-nyň ýazgysyndan jogap bermegini dowam etdirýär.
+
+1. Adyňyzy we açar isläniňiziň sebäbini (mysal üçin, „AI kömekçisi bilen hukuk gözlegi“) ýazyp, contact@pco.govt.nz-a hat iberiň.
+2. Açar e-poçta bilen gelýär. Bakyjynyň açary iki günüň içinde geldi; bu wada däl.
+3. Ulanmak bilen PCO-nyň [API-nyň ulanyş şertleri](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) bilen ylalaşýarsyňyz.
+4. **Açarlary goş ýa-da üýtget** ýoluny açyp, Täze Zelandiýanyň açary hökmünde ýelimläň.
+
+Şertler gysgaça:
+
+- Açar size degişlidir: hiç wagt paýlaşmaň we başgalar üçin programma bilen birleşdirmäň.
+- Çäk her açar üçin günde 10,000 haýyş (Täze Zelandiýa wagty bilen gijäniň ýarymynda täzelenýär), 5 minutda her IP salgysy üçin 2,000 haýyş.
+- Bir edara tarapyndan (PCO däl) neşir edilýän ikinji derejeli kanunçylyk synag hyzmatyndan gelýär we nädogry ýa-da doly däl bolup biler (8-nji bent). Fontes şeýle gurallary baglanyşyklary bilen görkezýär. Diňe teksti legislation.govt.nz-da bolanda okaýar we muny duýduryş bilen aýdýar; teksti edaranyň öz sahypasynda bolanda baglanyşyklary görkezýär we okamaýar.
+- Fontes kanunyň iň täze wersiýasyny okaýar. Öňki wersiýalar (`get_law_on_date`, `get_law_history`) entek Lexifina-nyň ýazgysyndan gelýär.
+- Açar diňe `api.legislation.govt.nz` we `www.legislation.govt.nz`-a, sähelçede, https arkaly iberilýär. Gaýtadan ugradylandan soň-da başga salgylara iberilmeýär.
+
 ## Açarlar nirede saklanýar
 
 - **Gurnaýjy arkaly ýa-da el bilen:** her programmanyň MCP sazlama faýlynda, `fontes`
@@ -147,6 +165,10 @@ bolýar. Gerek bolmadyk köne nusgalary pozuň.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | ABŞ açary ýok. Gözleg günde birnäçe gezek işleýär. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Demo açaryň çägi gutardy. Öz açaryňyzy goşuň. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Açar nädogry ýa-da e-poçtadaky hat arkaly entek tassyklanmadyk. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Açar ýok, nädogry ýa-da yzyna alyndy. Ony täzeden göçürip alyň ýa-da contact@pco.govt.nz-dan soraň. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Açarda boşluk ýa-da açarda bolmaly däl başga nyşan bar. Goşmaça tekst goşman täzeden ýelimläň. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Sahypa haýyşy ret etdi. Fontes muny aýlanyp geçmeýär; sahypany brauzerde açyň. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Täze Zelandiýa wagty bilen gijäniň ýarymyna çenli garaşyň. |
 
 Boş baha açar ýok hasaplanýar.
 

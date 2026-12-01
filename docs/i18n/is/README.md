@@ -101,7 +101,7 @@ Nánar:
 
 **Windows:** uppsetningarforritið er ekki enn undirritað með kóða, svo Windows sýnir „Windows protected your PC“ áður en það keyrir. Smelltu á **More info** og svo **Run anyway** ([hvers vegna](../../CODE_SIGNING.md)). Ef þú notar aðeins Claude Desktop, forðast `.mcpb`-skráin þennan skjá.
 
-Sumar heimildir þurfa ókeypis lykil: sjá [KEYS.md](KEYS.md).
+Sumar heimildir þurfa ókeypis lykil: sjá [KEYS.md](KEYS.md). Nýja-Sjáland er virkt með þínum eigin ókeypis lykli (án hans svarar það úr skrá Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Umfangsskrá Fontes: Fellur undir: 72 af 125." width="880"></picture></a></p>
@@ -361,7 +361,7 @@ Fontes er stdio MCP-þjónn: MCP-biðlari ræsir hann, þú keyrir hann ekki han
 <summary>Valkvæðar umhverfisbreytur</summary>
 
 Valkvæðar umhverfisbreytur: `WLM_US_GOVINFO_KEY` (ókeypis api.data.gov-lykill fyrir leit í bandarískri
-dómaframkvæmd), `WLM_US_COURTLISTENER_KEY` (þitt eigið ókeypis CourtListener-tákn: dómaframkvæmd ríkja Bandaríkjanna, óvirk án þess), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Frakkland er óvirkt án
+dómaframkvæmd), `WLM_US_COURTLISTENER_KEY` (þitt eigið ókeypis CourtListener-tákn: dómaframkvæmd ríkja Bandaríkjanna, óvirk án þess), `WLM_NZ_LEGISLATION_KEY` (þinn eigin ókeypis lykill frá Skrifstofu þingskrifara á Nýja-Sjálandi: Nýja-Sjáland er lesið af opinberu vefsíðunni; án hans, úr skrá Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Frakkland er óvirkt án
 þeirra: ókeypis piste.gouv.fr-forrit með áskrift að Judilibre og Légifrance, skref í `research/fr.md`),
 `WLM_PERMITTED=<codes>` (virkjar heimildir sem krefjast leyfis samkvæmt skilmálum sínum, aðeins þegar þú
 hefur það), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (slekkur á skrá Lexifina: `get_law_on_date`, `get_law_history` og 91 landinu sem lesin eru í gegnum hana).

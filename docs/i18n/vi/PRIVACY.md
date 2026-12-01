@@ -38,6 +38,8 @@ tệp này không bao giờ được gửi riêng.
 
 **4. Lexifina (bật theo mặc định).** `get_law_on_date`, `get_law_history`, 91 quốc gia và các Acts của Ấn Độ được đọc qua hồ sơ pháp luật của Lexifina, nên được gửi tới Lexifina cùng với hoặc thay cho trang chính thức. Từ khóa tìm kiếm, trích dẫn và ngày tháng của bạn được gửi tới máy chủ miễn phí của Lexifina, `global-law.lexifina.com`. Máy chủ này do Lexifina vận hành, không phải do các nhà phát triển Fontes vận hành. Lexifina ghi trong tài liệu rằng máy chủ của họ ghi lại tên công cụ được gọi và thời gian chạy, không bao giờ ghi nội dung được hỏi; Fontes không thể kiểm chứng điều này, và điều khoản riêng của Lexifina được áp dụng. Lexifina thấy địa chỉ IP của bạn, như mọi máy chủ web. Để tắt hẳn Lexifina, đặt `WLM_LEXIFINA=0`; khi đó hai công cụ và các quốc gia nói trên ngừng hoạt động và không có gì được gửi tới đó.
 
+**5. Khóa New Zealand (chỉ khi bạn đã đặt khóa).** `WLM_NZ_LEGISLATION_KEY` chỉ được gửi tới `api.legislation.govt.nz` và `www.legislation.govt.nz`, trong header của yêu cầu, và không bao giờ nằm trong địa chỉ web. Fontes không đi theo chuyển hướng cùng khóa này, và các thông báo lỗi của nó cũng không lặp lại khóa.
+
 ## Dữ liệu được gửi tới đâu và được lưu giữ bao lâu
 
 Số liệu sử dụng và báo cáo lỗi được gửi tới một máy chủ nhỏ do nhà phát triển Fontes vận hành

@@ -114,7 +114,7 @@ ja sulje nämä sovellukset ennen sen ajamista. Lisätietoja:
 
 **Windows:** asennusohjelmaa ei ole vielä allekirjoitettu koodilla, joten Windows näyttää ennen sen käynnistämistä ilmoituksen ”Windows protected your PC”. Napsauta **More info** ja sitten **Run anyway** ([miksi](../../CODE_SIGNING.md)). Jos käytät vain Claude Desktopia, `.mcpb`-tiedosto ohittaa tämän näytön.
 
-Jotkin lähteet tarvitsevat maksuttoman avaimen: katso [KEYS.md](KEYS.md).
+Jotkin lähteet tarvitsevat maksuttoman avaimen: katso [KEYS.md](KEYS.md). Uusi-Seelanti toimii omalla maksuttomalla avaimella (ilman sitä vastaus tulee Lexifinan tietueesta).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontesin kattavuusluettelo: Katettu: 72/125." width="880"></picture></a></p>
@@ -396,7 +396,7 @@ Fontes on stdio-MCP-palvelin: MCP-asiakasohjelma käynnistää sen, et aja sitä
 <summary>Valinnaiset ympäristömuuttujat</summary>
 
 Valinnaiset ympäristömuuttujat: `WLM_US_GOVINFO_KEY` (maksuton api.data.gov-avain Yhdysvaltojen
-oikeuskäytännön hakuun), `WLM_US_COURTLISTENER_KEY` (oma ilmainen CourtListener-tunnuksesi: Yhdysvaltojen osavaltioiden oikeuskäytäntö, ilman sitä pois päältä), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Ranska on pois päältä ilman
+oikeuskäytännön hakuun), `WLM_US_COURTLISTENER_KEY` (oma ilmainen CourtListener-tunnuksesi: Yhdysvaltojen osavaltioiden oikeuskäytäntö, ilman sitä pois päältä), `WLM_NZ_LEGISLATION_KEY` (oma maksuton avaimesi Uuden-Seelannin Parliamentary Counsel Officelta: Uuden-Seelannin lait luetaan virallisesta palvelusta; ilman sitä Lexifinan tietueesta), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Ranska on pois päältä ilman
 niitä: maksuton piste.gouv.fr-sovellus, joka on tilannut Judilibren ja Légifrancen, vaiheet tiedostossa `research/fr.md`),
 `WLM_PERMITTED=<codes>` (ottaa käyttöön lähteet, joiden käyttöehdot edellyttävät lupaa, vain kun sinulla
 on se), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (kytkee Lexifinan tietueen pois: `get_law_on_date`, `get_law_history` ja sen kautta luettavat 91 maata).

@@ -105,7 +105,7 @@ Windsurf、Gemini CLI、Zed、LM Studio、Cline のうち、お使いのコン�
 
 **Windows:** インストーラーはまだコード署名されていないため、実行前に Windows に「Windows によって PC が保護されました」と表示されます。**詳細情報** をクリックし、次に **実行** をクリックします（[理由](../../CODE_SIGNING.md)）。Claude Desktop だけを使う場合、`.mcpb` ファイルならこの画面は表示されません。
 
-一部の情報源には無料のキーが必要です: [KEYS.md](KEYS.md) をご覧ください。
+一部の情報源には無料のキーが必要です: [KEYS.md](KEYS.md) をご覧ください。 ニュージーランドは、ご自身の無料キーで利用できます（キーがなければ Lexifina の記録から回答します）。
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes 収録範囲カタログ: 収録済み: 125 中 72。" width="880"></picture></a></p>
@@ -362,6 +362,7 @@ Fontes は stdio MCP サーバーです。MCP クライアントが起動する�
 <summary>任意の環境変数</summary>
 
 任意の環境変数: `WLM_US_GOVINFO_KEY`（米国の判例検索用の無料 api.data.gov キー）、`WLM_US_COURTLISTENER_KEY`（自分用の無料の CourtListener トークン: 米国の州の判例検索用。これがないとオフ）、
+`WLM_NZ_LEGISLATION_KEY`（ニュージーランドの Parliamentary Counsel Office から取得する、ご自身の無料キー。ニュージーランドは公式サイトから読み込み、キーがなければ Lexifina の記録から）、
 `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`（これがないとフランスはオフ: Judilibre と
 Légifrance を購読した無料の piste.gouv.fr アプリが必要。手順は `research/fr.md`）、
 `WLM_PERMITTED=<codes>`（利用条件で許可が必要な情報源をオンにする。許可を得てからのみ）、

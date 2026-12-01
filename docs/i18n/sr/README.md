@@ -104,7 +104,7 @@ Desktop, Codex (и ChatGPT десктоп апликација), Claude Code, Cu
 
 **Windows:** инсталациони програм још није потписан кодом, па Windows пре покретања приказује упозорење „Windows protected your PC“. Кликните на **More info**, па на **Run anyway** ([зашто](../../CODE_SIGNING.md)). Ако користите само Claude Desktop, датотека `.mcpb` избегава овај екран.
 
-Неким изворима је потребан бесплатан кључ: погледајте [KEYS.md](KEYS.md).
+Неким изворима је потребан бесплатан кључ: погледајте [KEYS.md](KEYS.md). Нови Зеланд је активан са вашим бесплатним кључем (без њега одговара из записа Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Каталог покривености за Fontes: Покривено: 72 од 125." width="880"></picture></a></p>
@@ -366,7 +366,7 @@ Fontes је stdio MCP сервер: покреће га MCP клијент, а �
 <summary>Опционе променљиве окружења</summary>
 
 Опционе променљиве окружења: `WLM_US_GOVINFO_KEY` (бесплатан api.data.gov кључ за претрагу
-судске праксе САД), `WLM_US_COURTLISTENER_KEY` (ваш бесплатан CourtListener токен: судска пракса америчких савезних држава, без њега искључена), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (без њих је
+судске праксе САД), `WLM_US_COURTLISTENER_KEY` (ваш бесплатан CourtListener токен: судска пракса америчких савезних држава, без њега искључена), `WLM_NZ_LEGISLATION_KEY` (ваш бесплатан кључ Канцеларије за парламентарне законске послове за Нови Зеланд: Нови Зеланд се чита са званичног сајта; без њега, из записа Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (без њих је
 Француска искључена: бесплатна piste.gouv.fr апликација претплаћена на Judilibre и Légifrance,
 кораци у `research/fr.md`), `WLM_PERMITTED=<codes>` (укључује изворе чији услови захтевају
 дозволу — само када је имате), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (искључује запис Lexifina: `get_law_on_date`, `get_law_history` и 91 државу које се читају преко њега).

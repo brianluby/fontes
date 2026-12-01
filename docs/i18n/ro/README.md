@@ -110,7 +110,7 @@ computerul dumneavoastră, apoi se oferă să vă adauge cheile. Descărcați pr
 [cea mai recentă versiune](https://github.com/ykarapazar/fontes/releases/latest) și închideți aceste aplicații înainte de a-l rula. Detalii: [INSTALL.md](INSTALL.md#program-de-instalare-cu-un-clic-mac-și-windows).
 **Windows:** programul de instalare nu este încă semnat digital, așa că Windows afișează „Windows a protejat PC-ul” înainte de a-l rula. Faceți clic pe **Mai multe informații**, apoi pe **Executare oricum** ([de ce](../../CODE_SIGNING.md)). Dacă folosiți doar Claude Desktop, fișierul `.mcpb` evită acest ecran.
 
-Unele surse necesită o cheie gratuită: vedeți [KEYS.md](KEYS.md).
+Unele surse necesită o cheie gratuită: vedeți [KEYS.md](KEYS.md). Noua Zeelandă funcționează cu propria dumneavoastră cheie gratuită (fără ea, răspunde din registrul legii al Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Catalogul acoperirii Fontes: Acoperite: 72 din 125." width="880"></picture></a></p>
@@ -371,7 +371,7 @@ Fontes este un server MCP stdio: îl pornește un client MCP, nu îl rulați man
 <summary>Variabile de mediu opționale</summary>
 
 Variabile de mediu opționale: `WLM_US_GOVINFO_KEY` (cheie api.data.gov gratuită pentru căutarea în
-jurisprudența din SUA), `WLM_US_COURTLISTENER_KEY` (propriul token CourtListener gratuit: jurisprudența instanțelor statale din SUA, dezactivată fără el), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (fără ele Franța este
+jurisprudența din SUA), `WLM_US_COURTLISTENER_KEY` (propriul token CourtListener gratuit: jurisprudența instanțelor statale din SUA, dezactivată fără el), `WLM_NZ_LEGISLATION_KEY` (cheia dumneavoastră gratuită de la New Zealand Parliamentary Counsel Office: Noua Zeelandă se citește de pe site-ul oficial; fără ea, din registrul legii al Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (fără ele Franța este
 dezactivată: aplicație piste.gouv.fr gratuită, abonată la Judilibre și Légifrance, pașii în
 `research/fr.md`), `WLM_PERMITTED=<codes>` (activează sursele ale căror condiții necesită permisiune, doar
 după ce o aveți), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (dezactivează registrul Lexifina: `get_law_on_date`, `get_law_history` și cele 91 de țări citite prin el).

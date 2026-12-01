@@ -46,6 +46,7 @@ Para casi todas las jurisdicciones, no. Algunas fuentes necesitan una clave grat
   demostración compartida solo permite unas 10 búsquedas al día por dirección IP. Una clave gratuita
   de api.data.gov en `WLM_US_GOVINFO_KEY` amplía ese límite.
 - **Tribunales estatales de EE. UU.:** sí. La jurisprudencia estatal (`us-states`) está desactivada hasta que defina `WLM_US_COURTLISTENER_KEY` con su propio token de API gratuito de CourtListener. CourtListener lo gestiona la organización sin ánimo de lucro Free Law Project; no es una fuente oficial, y cada respuesta lo indica.
+- **Nueva Zelanda:** opcional. Sin clave, la legislación de Nueva Zelanda sigue respondiendo desde el registro de Lexifina, como antes. Con `WLM_NZ_LEGISLATION_KEY` (su propia clave gratuita del Parliamentary Counsel Office, por correo electrónico a contact@pco.govt.nz), Fontes lee las leyes de legislation.govt.nz. La clave es personal y solo se envía a ese sitio y a su API.
 
 Defínalas como variables de entorno para el servidor Fontes en la configuración MCP de su aplicación.
 Los instaladores se las piden después de instalar, y su lanzador **Add or change keys**

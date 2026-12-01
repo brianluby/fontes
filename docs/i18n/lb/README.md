@@ -111,7 +111,7 @@ erof a maacht dës Apps zou, ier Dir en ausféiert. Detailer: [INSTALL.md](INSTA
 
 **Windows:** de Installatiounsprogramm ass nach net mat engem Code-Signatur ënnerschriwwen, dofir weist Windows ier en leeft “Windows protected your PC”. Klickt op **More info** an dann op **Run anyway** ([firwat](../../CODE_SIGNING.md)). Wann Dir nëmme Claude Desktop benotzt, vermeit d'`.mcpb`-Datei dës Fënster.
 
-E puer Quelle brauchen e gratis Schlëssel: kuckt [KEYS.md](KEYS.md).
+E puer Quelle brauchen e gratis Schlëssel: kuckt [KEYS.md](KEYS.md). Neiseeland ass mat Ärem eegenen, gratis Schlëssel a Betrib (ouni en äntwert et aus dem Lexifina-Rekord).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Ofdeckungskatalog vu Fontes: Ofgedeckt: 72 vun 125." width="880"></picture></a></p>
@@ -401,7 +401,7 @@ Fontes ass e stdio-MCP-Server: en MCP-Client start en, Dir start en net mat der 
 <summary>Fakultativ Ëmfeldvariabelen</summary>
 
 Fakultativ Ëmfeldvariabelen: `WLM_US_GOVINFO_KEY` (gratis api.data.gov-Schlëssel fir d'Sich an der
-US-Rechtsprechung), `WLM_US_COURTLISTENER_KEY` (Ären eegene gratis CourtListener-Token: US-Staatsrechtsprechung, ouni en aus), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (ouni si ass Frankräich
+US-Rechtsprechung), `WLM_US_COURTLISTENER_KEY` (Ären eegene gratis CourtListener-Token: US-Staatsrechtsprechung, ouni en aus), `WLM_NZ_LEGISLATION_KEY` (Ären eegenen, gratis Schlëssel vum Parliamentary Counsel Office vun Neiseeland: Neiseeland gëtt vun der offizieller Säit gelies, ouni en aus dem Lexifina-Rekord), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (ouni si ass Frankräich
 aus: gratis piste.gouv.fr-Applikatioun, déi op Judilibre a Légifrance abonnéiert ass, Schrëtt an
 `research/fr.md`), `WLM_PERMITTED=<codes>` (schalt Quellen an, deenen hir Konditiounen eng
 Erlaabnes verlaangen, eréischt wann Dir se hutt), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (schalt Lexifina sengem Record aus: `get_law_on_date`, `get_law_history` an déi 91 Länner, déi driwwer et gelies ginn).

@@ -49,6 +49,8 @@ Lexifina. Lexifina ve su dirección IP, como cualquier servidor web. Para desact
 establezca `WLM_LEXIFINA=0`; esas dos herramientas y esos países dejan entonces de funcionar y no se envía
 nada allí.
 
+**5. La clave de Nueva Zelanda (solo si la configura).** `WLM_NZ_LEGISLATION_KEY` solo se envía a `api.legislation.govt.nz` y `www.legislation.govt.nz`, en una cabecera de la solicitud y nunca en una dirección web. Fontes no sigue ninguna redirección con ella, y sus propios mensajes de error no la repiten.
+
 ## Adónde va y cuánto tiempo se conserva
 
 Los recuentos de uso y los informes de error van a un pequeño servidor gestionado por el desarrollador

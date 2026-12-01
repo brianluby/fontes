@@ -2,13 +2,14 @@
 
 # Chaves de API
 
-Quase todas as fontes do Fontes funcionam sem chave. Três precisam de uma chave gratuita:
+Quase todas as fontes do Fontes funcionam sem chave. Quatro precisam de uma chave gratuita:
 
 | Chave | Libera | Sem ela |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | França: Judilibre (decisões judiciais) e Légifrance (legislação) | A França fica desativada. `list_jurisdictions` a mostra como inativa. |
 | `WLM_US_GOVINFO_KEY` | Estados Unidos: pesquisa no govinfo (decisões de tribunais federais, Statutes at Large, public laws) | O Fontes usa a `DEMO_KEY` compartilhada: cerca de 10 pesquisas por dia por endereço IP. Abrir uma decisão conhecida e o US Code não exigem chave. |
 | `WLM_US_COURTLISTENER_KEY` | Tribunais estaduais dos EUA (`us-states`): decisões dos tribunais supremos e de apelação dos 50 estados e do DC, do CourtListener | A jurisprudência dos tribunais estaduais dos EUA fica desativada. `list_jurisdictions` a mostra como inativa. |
+| `WLM_NZ_LEGISLATION_KEY` | Nova Zelândia: legislação do Parliamentary Counsel Office (legislation.govt.nz), a editora oficial | A Nova Zelândia continua respondendo pelo registro da Lexifina, como antes (não é a editora oficial, e pode estar atrasada). |
 
 As chaves são opcionais. Você pode adicioná-las depois.
 
@@ -96,6 +97,23 @@ Termos, em resumo ([termos completos](https://wiki.free.law/c/terms/courtlistene
 - Uma conta gratuita permite 5 requisições por minuto, 50 por hora e 125 por dia. Uma pesquisa é uma requisição; abrir uma decisão são duas. Uma associação ao Free Law Project aumenta os limites.
 - O CourtListener não garante a exatidão. Confira uma decisão com a cópia do tribunal antes de confiar nela.
 
+## Nova Zelândia: Parliamentary Counsel Office (gratuito)
+
+Com esta chave, a legislação da Nova Zelândia (leis e regulamentos) é lida da editora oficial, legislation.govt.nz. Sem ela, a Nova Zelândia continua respondendo pelo registro da Lexifina.
+
+1. Envie um e-mail para contact@pco.govt.nz com seu nome e o motivo de querer uma chave (por exemplo, "pesquisa jurídica com um assistente de IA").
+2. A chave chega por e-mail. A do mantenedor chegou em até dois dias; isso não é uma promessa.
+3. Ao usá-la, você concorda com os [termos de uso da API](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) do PCO.
+4. Execute **Add or change keys** e cole-a como chave da Nova Zelândia.
+
+Resumo dos termos:
+
+- A chave é pessoal: nunca a compartilhe, nem a inclua em software para outras pessoas.
+- O limite é de 10.000 requisições por dia por chave (zera à meia-noite, horário da Nova Zelândia), e de 2.000 requisições por endereço IP em 5 minutos.
+- A legislação secundária publicada por um órgão (e não pelo PCO) vem de um serviço piloto e pode estar imprecisa ou incompleta (cláusula 8). O Fontes lista esses instrumentos com seus links. Ele lê um deles somente quando o texto está em legislation.govt.nz, e informa isso com o aviso; quando o texto está no próprio site do órgão, ele mostra os links e não o lê.
+- O Fontes lê a versão mais recente de uma lei. As versões anteriores (`get_law_on_date`, `get_law_history`) ainda vêm do registro da Lexifina.
+- A chave é enviada somente para `api.legislation.govt.nz` e `www.legislation.govt.nz`, em um cabeçalho, por https. Não é enviada a nenhum outro endereço, nem depois de um redirecionamento.
+
 ## Onde as chaves ficam guardadas
 
 - **Instalador ou manualmente:** em texto simples no arquivo de configuração MCP de cada app, no bloco
@@ -140,6 +158,10 @@ chaves. Apague as cópias antigas de que não precisar.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Não há chave dos EUA. A pesquisa funciona para algumas chamadas por dia. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | A chave de demonstração se esgotou. Adicione a sua própria chave. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | A chave está errada ou ainda não foi confirmada pelo e-mail. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | A chave está ausente, errada ou revogada. Copie-a novamente ou fale com contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | A chave tem um espaço ou outro caractere que uma chave não tem. Cole-a novamente, sem texto extra. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | O site recusou a requisição. O Fontes não contorna isso; abra a página em um navegador. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Aguarde até a meia-noite, horário da Nova Zelândia. |
 
 Um valor vazio conta como ausência de chave.
 

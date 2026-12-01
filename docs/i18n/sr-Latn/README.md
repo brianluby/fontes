@@ -116,7 +116,7 @@ i zatvorite te aplikacije pre nego što ga pokrenete. Detalji: [INSTALL.md](INST
 
 **Windows:** instalacioni program još nije potpisan kodom, pa Windows pre pokretanja prikazuje upozorenje „Windows protected your PC“. Kliknite na **More info**, pa na **Run anyway** ([zašto](../../CODE_SIGNING.md)). Ako koristite samo Claude Desktop, datoteka `.mcpb` izbegava ovaj ekran.
 
-Nekim izvorima je potreban besplatan ključ: pogledajte [KEYS.md](KEYS.md).
+Nekim izvorima je potreban besplatan ključ: pogledajte [KEYS.md](KEYS.md). Novi Zeland je aktivan sa vašim besplatnim ključem (bez njega odgovara iz zapisa Lexifine).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Katalog pokrivenosti za Fontes: Pokriveno: 72 od 125." width="880"></picture></a></p>
@@ -379,7 +379,7 @@ Fontes je stdio MCP server: pokreće ga MCP klijent, a ne vi ručno.
 <summary>Opcione promenljive okruženja</summary>
 
 Opcione promenljive okruženja: `WLM_US_GOVINFO_KEY` (besplatan api.data.gov ključ za pretragu
-sudske prakse SAD), `WLM_US_COURTLISTENER_KEY` (vaš besplatan CourtListener token: sudska praksa američkih saveznih država, bez njega isključena), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (bez njih je
+sudske prakse SAD), `WLM_US_COURTLISTENER_KEY` (vaš besplatan CourtListener token: sudska praksa američkih saveznih država, bez njega isključena), `WLM_NZ_LEGISLATION_KEY` (vaš besplatan ključ Kancelarije za parlamentarne pravne poslove za Novi Zeland: Novi Zeland se čita sa zvaničnog sajta; bez njega, iz zapisa Lexifine), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (bez njih je
 Francuska isključena: besplatna piste.gouv.fr aplikacija pretplaćena na Judilibre i Légifrance,
 koraci u `research/fr.md`), `WLM_PERMITTED=<codes>` (uključuje izvore čiji uslovi zahtevaju
 dozvolu — samo kada je imate), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (isključuje Lexifinin zapis: `get_law_on_date`, `get_law_history` i 91 država koje se čitaju preko njega).

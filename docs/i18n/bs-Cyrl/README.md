@@ -101,7 +101,7 @@ Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio и Cline, у сва�
 
 **Windows:** инсталатер још није потписан кодом, па Windows приказује "Windows protected your PC" прије покретања. Кликните **More info**, па **Run anyway** ([зашто](../../CODE_SIGNING.md)). Ако користите само Claude Desktop, `.mcpb` фајл избјегава овај екран.
 
-Неким изворима је потребан бесплатан кључ: погледајте [KEYS.md](KEYS.md).
+Неким изворима је потребан бесплатан кључ: погледајте [KEYS.md](KEYS.md). Нови Зеланд ради са вашим властитим бесплатним кључем (без њега одговара из записа Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Каталог покривености за Fontes: Покривено: 72 од 125." width="880"></picture></a></p>
@@ -363,7 +363,7 @@ Fontes је stdio MCP сервер: покреће га MCP клијент, не
 <summary>Опционалне варијабле окружења</summary>
 
 Опционалне варијабле окружења: `WLM_US_GOVINFO_KEY` (бесплатан кључ за api.data.gov за
-претрагу судске праксе САД-а), `WLM_US_COURTLISTENER_KEY` (властити бесплатан CourtListener токен: судска пракса држава САД-а, без њега је искључена), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (без њих
+претрагу судске праксе САД-а), `WLM_US_COURTLISTENER_KEY` (властити бесплатан CourtListener токен: судска пракса држава САД-а, без њега је искључена), `WLM_NZ_LEGISLATION_KEY` (властити бесплатан кључ из Parliamentary Counsel Office за Нови Зеланд: Нови Зеланд се чита са званичне странице; без њега, из записа Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (без њих
 је Француска искључена: бесплатна piste.gouv.fr апликација претплаћена на Judilibre и
 Légifrance, кораци у `research/fr.md`), `WLM_PERMITTED=<codes>` (укључује изворе чији услови
 захтијевају дозволу, тек када је имате), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (искључује запис Lexifina: `get_law_on_date`, `get_law_history` и 91 државу које се читају кроз њега).

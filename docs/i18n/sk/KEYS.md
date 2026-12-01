@@ -2,13 +2,14 @@
 
 # Kľúče API
 
-Takmer každý zdroj vo Fontes funguje bez kľúča. Tri potrebujú bezplatný kľúč:
+Takmer každý zdroj vo Fontes funguje bez kľúča. Štyri potrebujú bezplatný kľúč:
 
 | Kľúč | Sprístupní | Bez neho |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francúzsko: Judilibre (súdne rozhodnutia) a Légifrance (právne predpisy) | Francúzsko je vypnuté. `list_jurisdictions` ho zobrazuje ako neaktívne. |
 | `WLM_US_GOVINFO_KEY` | Spojené štáty: vyhľadávanie govinfo (rozhodnutia federálnych súdov, Statutes at Large, public laws) | Fontes použije spoločný `DEMO_KEY`: približne 10 vyhľadávaní denne na IP adresu. Otvorenie známeho rozhodnutia a US Code kľúč nepotrebujú. |
 | `WLM_US_COURTLISTENER_KEY` | Súdy amerických štátov (`us-states`): rozhodnutia najvyšších a odvolacích súdov všetkých 50 štátov a DC z CourtListener | Judikatúra amerických štátov je vypnutá. `list_jurisdictions` ju zobrazuje ako neaktívnu. |
+| `WLM_NZ_LEGISLATION_KEY` | Nový Zéland: právne predpisy z kancelárie Parliamentary Counsel Office (legislation.govt.nz), oficiálneho vydavateľa | Nový Zéland stále odpovedá zo záznamu Lexifiny, ako predtým (nie oficiálny vydavateľ a môže zaostávať). |
 
 Kľúče sú voliteľné. Môžete ich pridať neskôr.
 
@@ -94,6 +95,23 @@ Podmienky v skratke ([úplné podmienky](https://wiki.free.law/c/terms/courtlist
 - Bezplatný účet umožňuje 5 požiadaviek za minútu, 50 za hodinu a 125 za deň. Vyhľadávanie je jedna požiadavka; otvorenie rozhodnutia sú dve. Členstvo vo Free Law Project limity zvyšuje.
 - CourtListener nezaručuje presnosť. Pred použitím skontrolujte rozhodnutie podľa kópie súdu.
 
+## Nový Zéland: Parliamentary Counsel Office (bezplatne)
+
+S týmto kľúčom sa novozélandské právne predpisy (zákony a nariadenia) čítajú z oficiálneho vydavateľa legislation.govt.nz. Bez neho Nový Zéland naďalej odpovedá zo záznamu Lexifiny.
+
+1. Napíšte e-mail na contact@pco.govt.nz so svojím menom a dôvodom, prečo chcete kľúč (napríklad „právny výskum s asistentom AI“).
+2. Kľúč príde e-mailom. Správcovi prišiel do dvoch dní; nie je to záruka.
+3. Používaním kľúča súhlasíte s [podmienkami používania API](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) PCO.
+4. Spustite **Pridať alebo zmeniť kľúče** a vložte ho ako kľúč pre Nový Zéland.
+
+Podmienky v skratke:
+
+- Kľúč je osobný: nikdy ho nezdieľajte a nebaľte ho so softvérom pre iných.
+- Limit je 10 000 požiadaviek denne na kľúč (resetuje sa o polnoci novozélandského času) a 2 000 požiadaviek na IP adresu za 5 minút.
+- Sekundárne právne predpisy, ktoré zverejňuje agentúra (nie PCO), pochádzajú z pilotnej služby a môžu byť nepresné alebo neúplné (klauzula 8). Fontes takéto nástroje uvádza s odkazmi. Čítajú sa len vtedy, keď je ich text na legislation.govt.nz, a to s upozornením; keď je text na stránke agentúry, Fontes zobrazí odkazy a text nečíta.
+- Fontes číta najnovšie znenie zákona. Staršie znenia (`get_law_on_date`, `get_law_history`) stále pochádzajú zo záznamu Lexifiny.
+- Kľúč sa posiela len na `api.legislation.govt.nz` a `www.legislation.govt.nz`, v hlavičke, cez https. Nikam inam sa neposiela, ani po presmerovaní.
+
 ## Kde sú kľúče uložené
 
 - **Inštalátor alebo ručne:** ako obyčajný text v MCP konfiguračnom súbore každej aplikácie, v
@@ -138,6 +156,10 @@ kópie, ktoré nepotrebujete, vymažte.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Chýba kľúč pre USA. Vyhľadávanie funguje pre niekoľko volaní denne. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Demonštračný kľúč je vyčerpaný. Pridajte vlastný kľúč. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Kľúč je nesprávny alebo ešte nie je potvrdený z e-mailu. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Kľúč chýba, je nesprávny alebo bol zrušený. Skopírujte ho znova alebo sa opýtajte na contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Kľúč obsahuje medzeru alebo iný znak, ktorý kľúč nemá. Vložte ho znova bez ďalšieho textu. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Stránka požiadavku odmietla. Fontes to neobchádza; otvorte stránku v prehliadači. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Počkajte do polnoci novozélandského času. |
 
 Prázdna hodnota sa počíta ako žiadny kľúč.
 

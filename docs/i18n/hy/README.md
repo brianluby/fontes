@@ -119,7 +119,7 @@ Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio և Cline հավելված�
 
 **Windows.** տեղադրիչը դեռ կոդով ստորագրված չէ, ուստի Windows-ը գործարկելուց առաջ ցույց է տալիս «Windows protected your PC»։ Սեղմեք **More info**, ապա **Run anyway** ([ինչու](../../CODE_SIGNING.md))։ Եթե օգտագործում եք միայն Claude Desktop, `.mcpb` ֆայլը այս էկրանից խուսափում է։
 
-Որոշ աղբյուրներ պահանջում են անվճար բանալի. տե՛ս [KEYS.md](KEYS.md)։
+Որոշ աղբյուրներ պահանջում են անվճար բանալի. տե՛ս [KEYS.md](KEYS.md)։ Նոր Զելանդիան աշխատում է ձեր սեփական անվճար բանալիով (առանց դրա՝ պատասխանում է Lexifina-ի գրանցամատյանից)։
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes-ի ընդգրկման կատալոգ: Ընդգրկված է՝ 125-ից 72-ը։" width="880"></picture></a></p>
@@ -413,7 +413,7 @@ Fontes-ը stdio MCP սերվեր է. այն գործարկում է MCP հաճա
 <summary>Ընտրովի միջավայրի փոփոխականներ</summary>
 
 Ընտրովի միջավայրի փոփոխականներ՝ `WLM_US_GOVINFO_KEY` (անվճար api.data.gov բանալի ԱՄՆ-ի դատական
-պրակտիկայի որոնման համար), `WLM_US_COURTLISTENER_KEY` (ձեր սեփական անվճար CourtListener թոքենը. ԱՄՆ նահանգների դատական պրակտիկա, առանց դրա անջատված է), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (առանց դրանց
+պրակտիկայի որոնման համար), `WLM_US_COURTLISTENER_KEY` (ձեր սեփական անվճար CourtListener թոքենը. ԱՄՆ նահանգների դատական պրակտիկա, առանց դրա անջատված է), `WLM_NZ_LEGISLATION_KEY` (ձեր սեփական անվճար բանալին Նոր Զելանդիայի Խորհրդարանական խորհրդատուների գրասենյակից. Նոր Զելանդիան կարդացվում է պաշտոնական կայքից, առանց դրա՝ Lexifina-ի գրանցամատյանից), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (առանց դրանց
 Ֆրանսիան անջատված է. անվճար հավելված piste.gouv.fr-ում՝ Judilibre-ի և Légifrance-ի
 բաժանորդագրությամբ, ուղեցույցը՝ `research/fr.md`-ում), `WLM_PERMITTED=<codes>` (միացնում է այն
 աղբյուրները, որոնց պայմանները պահանջում են թույլտվություն, միայն երբ այն ունեք),

@@ -41,6 +41,8 @@ dados de clientes na nota. Para isso, o Fontes guarda o último erro no seu comp
 
 **4. Lexifina (ativada por padrão).** `get_law_on_date`, `get_law_history`, os 91 países e as leis da Índia são lidos pelo registro da Lexifina, portanto vão para a Lexifina, além do site oficial ou em vez dele. As suas palavras de pesquisa, citações e datas vão para o servidor gratuito da Lexifina, `global-law.lexifina.com`, que é operado pela Lexifina, e não pelos desenvolvedores do Fontes. A Lexifina documenta que o servidor dela registra qual ferramenta foi chamada e quanto tempo ela levou, nunca o que foi pedido; o Fontes não consegue verificar isso, e valem os termos próprios da Lexifina. A Lexifina vê o seu endereço IP, como qualquer servidor web. Para desativar a Lexifina por completo, defina `WLM_LEXIFINA=0`; essas duas ferramentas e esses países então deixam de funcionar e nada é enviado para lá.
 
+**5. A chave da Nova Zelândia (somente se você definir uma).** `WLM_NZ_LEGISLATION_KEY` é enviada somente para `api.legislation.govt.nz` e `www.legislation.govt.nz`, em um cabeçalho de requisição e nunca em um endereço web. O Fontes não segue um redirecionamento com ela, e as próprias mensagens de erro do Fontes não a repetem.
+
 ## Para onde vai e por quanto tempo é mantido
 
 As contagens de uso e os relatórios de erro vão para um pequeno servidor mantido pelo desenvolvedor

@@ -38,6 +38,7 @@ Codex、Cursor、VS Code、Gemini CLI 等等）佇法院佮政府的網站頂即
 - **美國：** 選用。裁判檢索無金鑰嘛會當用，毋過共用的示範金鑰逐个 IP 位址逐工干焦允准大約 10 擺檢索。
   共免費的 api.data.gov 金鑰設定佇 `WLM_US_GOVINFO_KEY` 內底，會當提懸這个限額。
 - **美國各州法院：** 需要。佇你共 `WLM_US_COURTLISTENER_KEY` 設定做你家己免費的 CourtListener API token 進前，各州的裁判是關掉的（`us-states`）。CourtListener 是由非營利組織 Free Law Project 營運的；伊毋是官方來源，逐筆回答攏會講明這點。
+- **紐西蘭：** 免要。無金鑰的時，紐西蘭的法律猶原照前對 Lexifina 的法律記錄回答。用 `WLM_NZ_LEGISLATION_KEY`（你家己的免費金鑰，由 Parliamentary Counsel Office 寄出，寫電子批 contact@pco.govt.nz），Fontes 會對 legislation.govt.nz 讀。金鑰是你個人的，干焦送去該網站佮伊的 API。
 
 請佇你應用程式的 MCP 設定內底，共這寡設定做 Fontes 伺服器的環境變數。安裝程式會佇安裝好的時
 問你這寡金鑰，以後嘛會當透過𪜶的 **Add or change keys** 啟動器來改。

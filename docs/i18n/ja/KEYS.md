@@ -2,13 +2,14 @@
 
 # API キー
 
-Fontes のほとんどすべての情報源はキーなしで動作します。無料のキーが必要なのは 3 つです:
+Fontes のほとんどすべての情報源はキーなしで動作します。無料のキーが必要なのは 4 つです:
 
 | キー | 使えるようになるもの | キーがない場合 |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | フランス: Judilibre（裁判例）と Légifrance（法令） | フランスはオフです。`list_jurisdictions` では無効と表示されます。 |
 | `WLM_US_GOVINFO_KEY` | 米国: govinfo 検索（連邦裁判所の判決意見、Statutes at Large、公法） | Fontes は共有の `DEMO_KEY` を使います: IP アドレスごとに 1 日約 10 回の検索。既知の裁判例と US Code を開くのにキーは不要です。 |
 | `WLM_US_COURTLISTENER_KEY` | 米国の州裁判所（`us-states`）: 50 州すべてと DC の最高裁判所・控訴裁判所の判決意見（CourtListener 提供） | 米国の州の判例はオフです。`list_jurisdictions` では無効と表示されます。 |
+| `WLM_NZ_LEGISLATION_KEY` | ニュージーランド: Parliamentary Counsel Office による法令（legislation.govt.nz、公式の発行元） | ニュージーランドは従来どおり Lexifina の記録から回答します（公式の発行元ではなく、遅れることがあります）。 |
 
 キーは任意です。後から追加できます。
 
@@ -95,6 +96,23 @@ CourtListener は [Free Law Project](https://free.law) が運営しています�
 - 無料アカウントでは 1 分あたり 5 件、1 時間あたり 50 件、1 日あたり 125 件のリクエストが認められています。検索は 1 件、判決を開くと 2 件と数えます。Free Law Project の会員になると上限が上がります。
 - CourtListener は正確性を保証しません。依拠する前に、判決意見を裁判所の写しと照合してください。
 
+## ニュージーランド: Parliamentary Counsel Office（無料）
+
+このキーがあると、ニュージーランドの法令（法律と規則）は公式の発行元である legislation.govt.nz から読み込まれます。キーがない場合、ニュージーランドは従来どおり Lexifina の記録から回答します。
+
+1. 名前とキーが必要な理由を書いて contact@pco.govt.nz にメールしてください（例: 「AI アシスタントを使った法律調査」）。
+2. キーはメールで届きます。メンテナーのキーは 2 日以内に届きましたが、これは保証ではありません。
+3. 利用することで、PCO の [API 利用規約](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/)に同意したことになります。
+4. **Add or change keys** を実行し、ニュージーランドのキーとして貼り付けます。
+
+規約の要点:
+
+- キーは個人のものです。決して共有せず、他の人向けのソフトウェアに同梱しないでください。
+- 上限は、キーごとに 1 日 10,000 リクエスト（ニュージーランド時間の真夜中にリセット）、および IP アドレスごとに 5 分間で 2,000 リクエストです。
+- 機関（PCO ではない）が公開する従属法令は試験的なサービスから提供され、不正確または不完全な場合があります（条項 8）。Fontes はそのような文書をリンク付きで一覧表示します。本文が legislation.govt.nz にある場合のみ読み込み、その警告とともに示します。本文が機関自身のサイトにある場合は、リンクを表示するだけで読み込みません。
+- Fontes は法律の最新版を読み込みます。過去の版（`get_law_on_date`、`get_law_history`）は従来どおり Lexifina の記録から提供されます。
+- キーは、https を使うヘッダーで、`api.legislation.govt.nz` と `www.legislation.govt.nz` にのみ送信されます。リダイレクト後も、他のアドレスには送信されません。
+
 ## キーの保存場所
 
 - **インストーラーまたは手動:** 各アプリの MCP 設定ファイル内の、`fontes` エントリーの `env` ブロックに
@@ -137,6 +155,10 @@ CourtListener は [Free Law Project](https://free.law) が運営しています�
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | 米国のキーがありません。1 日に数回は検索できます。 |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | デモキーの上限に達しました。自分のキーを追加してください。 |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | キーが誤っているか、まだメールで確認されていません。 |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | キーがない、誤っている、または取り消されています。コピーし直すか、contact@pco.govt.nz に問い合わせてください。 |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | キーに空白など、キーに含まれないはずの文字があります。余計なテキストを除いて貼り直してください。 |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | サイトがリクエストを拒否しました。Fontes はこれを回避しません。ブラウザーでページを開いてください。 |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | ニュージーランド時間の真夜中まで待ってください。 |
 
 空の値はキーなしとして扱われます。
 

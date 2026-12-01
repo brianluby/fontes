@@ -98,7 +98,7 @@ Cursor-ში, VS Code-ში, Windsurf-ში, Gemini CLI-ში, Zed-ში, L
 
 **Windows:** ინსტალერი ჯერ არ არის კოდით ხელმოწერილი, ამიტომ Windows გაშვებამდე აჩვენებს „Windows protected your PC“-ს. დააწკაპუნეთ **More info**-ზე, შემდეგ **Run anyway**-ზე ([რატომ](../../CODE_SIGNING.md)). თუ მხოლოდ Claude Desktop-ს იყენებთ, `.mcpb` ფაილი ამ ეკრანს გვერდს უვლის.
 
-ზოგიერთ წყაროს უფასო გასაღები სჭირდება: იხილეთ [KEYS.md](KEYS.md).
+ზოგიერთ წყაროს უფასო გასაღები სჭირდება: იხილეთ [KEYS.md](KEYS.md). ახალი ზელანდია მუშაობს თქვენი საკუთარი უფასო გასაღებით (მის გარეშე პასუხობს Lexifina-ის ჩანაწერიდან).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes-ის დაფარვის კატალოგი: დაფარულია: 72 / 125." width="880"></picture></a></p>
@@ -366,7 +366,7 @@ Fontes არის stdio MCP სერვერი: მას თქვენ�
 <summary>არასავალდებულო გარემოს ცვლადები</summary>
 
 არასავალდებულო გარემოს ცვლადები: `WLM_US_GOVINFO_KEY` (უფასო api.data.gov გასაღები აშშ-ის
-სასამართლო პრაქტიკის ძიებისთვის), `WLM_US_COURTLISTENER_KEY` (თქვენი საკუთარი უფასო CourtListener ტოკენი აშშ-ის შტატების სასამართლო პრაქტიკის ძიებისთვის; მის გარეშე გამორთულია), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (მათ
+სასამართლო პრაქტიკის ძიებისთვის), `WLM_US_COURTLISTENER_KEY` (თქვენი საკუთარი უფასო CourtListener ტოკენი აშშ-ის შტატების სასამართლო პრაქტიკის ძიებისთვის; მის გარეშე გამორთულია), `WLM_NZ_LEGISLATION_KEY` (თქვენი საკუთარი უფასო გასაღები ახალი ზელანდიის საპარლამენტო კონსულტაციის ოფისიდან: ახალი ზელანდია იკითხება ოფიციალური საიტიდან; მისი გარეშე — Lexifina-ის ჩანაწერიდან), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (მათ
 გარეშე საფრანგეთი გამორთულია; უფასო აპი piste.gouv.fr-ზე, Judilibre-ისა და Légifrance-ის
 გამოწერით, სახელმძღვანელო `research/fr.md`-შია), `WLM_PERMITTED=<codes>` (რთავს წყაროებს,
 რომელთა პირობები ნებართვას მოითხოვს, მხოლოდ მაშინ, როცა ის გაქვთ), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (გამორთავს Lexifina-ს ჩანაწერს: `get_law_on_date`, `get_law_history` და მის მეშვეობით წაკითხულ 91 ქვეყანას).

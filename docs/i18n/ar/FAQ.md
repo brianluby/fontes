@@ -43,6 +43,7 @@ Protocol (Claude وCodex وCursor وVS Code وGemini CLI وغيرها) البح�
   لا يسمح إلا بنحو 10 عمليات بحث يوميًا لكل عنوان IP. مفتاح api.data.gov مجاني في
   `WLM_US_GOVINFO_KEY` يرفع هذا الحد.
 - **محاكم الولايات الأمريكية:** نعم. الأحكام القضائية للولايات (`us-states`) معطّلة إلى أن تضبط `WLM_US_COURTLISTENER_KEY` على رمز CourtListener API المجاني الخاص بك. يدير CourtListener منظمة Free Law Project غير الربحية؛ وهو ليس مصدرًا رسميًا، وكل إجابة تذكر ذلك.
+- **نيوزيلندا:** اختيارية. من دون مفتاح، تواصل تشريعات نيوزيلندا الإجابة من سجل Lexifina كما كان. مع `WLM_NZ_LEGISLATION_KEY` (مفتاحك المجاني الخاص من Parliamentary Counsel Office، عبر البريد إلى contact@pco.govt.nz)، يقرأها Fontes من legislation.govt.nz. المفتاح شخصي ولا يُرسل إلا إلى ذلك الموقع وواجهته البرمجية.
 
 اضبط هذه القيم بوصفها متغيرات بيئة لخادم Fontes في إعدادات MCP الخاصة بتطبيقك. تطلبها أدوات
 التثبيت بعد التثبيت، ويتيح مُشغِّلها **Add or change keys**

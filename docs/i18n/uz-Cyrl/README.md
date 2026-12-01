@@ -98,7 +98,7 @@ Windsurf, Gemini CLI, Zed, LM Studio ва Cline иловаларида, комп
 
 **Windows:** ўрнатувчи ҳали код билан имзоланмаган, шу сабабли ишга тушишдан олдин Windows “Windows protected your PC” деб кўрсатади. **More info** ни, сўнг **Run anyway** ни босинг ([сабаби](../../CODE_SIGNING.md)). Агар фақат Claude Desktop ишлатсангиз, `.mcpb` файли бу экранни чиқармайди.
 
-Баъзи манбалар учун бепул калит керак: қаранг [KEYS.md](KEYS.md).
+Баъзи манбалар учун бепул калит керак: қаранг [KEYS.md](KEYS.md). Янги Зеландия ўзингизнинг бепул калитингиз билан ишлайди (усиз у Lexifina ёзувидан жавоб беради).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes қамров каталоги: Қамраб олинган: 125 тадан 72 таси." width="880"></picture></a></p>
@@ -367,7 +367,7 @@ Fontes — stdio MCP сервер: уни MCP мижоз ишга туширад
 <summary>Ихтиёрий муҳит ўзгарувчилари</summary>
 
 Ихтиёрий муҳит ўзгарувчилари: `WLM_US_GOVINFO_KEY` (АҚШ суд амалиёти бўйича қидирув учун
-бепул api.data.gov калити), `WLM_US_COURTLISTENER_KEY` (ўзингизнинг бепул CourtListener токенингиз: АҚШ штатлари суд амалиёти, усиз ўчиқ), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (усиз
+бепул api.data.gov калити), `WLM_US_COURTLISTENER_KEY` (ўзингизнинг бепул CourtListener токенингиз: АҚШ штатлари суд амалиёти, усиз ўчиқ), `WLM_NZ_LEGISLATION_KEY` (Янги Зеландиянинг Parliamentary Counsel Office дан ўзингизнинг бепул калитингиз: Янги Зеландия расмий сайтдан ўқилади; усиз, Lexifina ёзувидан), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (усиз
 Франция ўчиқ: Judilibre ва Légifrance'га обуна қилинган бепул piste.gouv.fr иловаси, қадамлар
 `research/fr.md` да), `WLM_PERMITTED=<codes>` (шартлари рухсат талаб қиладиган манбаларни
 ёқиш, фақат рухсат олганингиздан кейин), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (Lexifina ёзувини ўчириш: `get_law_on_date`, `get_law_history` ва уни орқали ўқиладиган 91 мамлакат).

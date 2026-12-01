@@ -112,7 +112,7 @@ die apps af voordat u het uitvoert. Details:
 
 **Windows:** het installatieprogramma is nog niet met een codehandtekening ondertekend, dus Windows toont "Windows heeft uw pc beschermd" voordat het start. Klik op **Meer informatie** en daarna op **Toch uitvoeren** ([waarom](../../CODE_SIGNING.md)). Als u alleen Claude Desktop gebruikt, vermijdt het `.mcpb`-bestand dit scherm.
 
-Sommige bronnen hebben een gratis sleutel nodig: zie [KEYS.md](KEYS.md).
+Sommige bronnen hebben een gratis sleutel nodig: zie [KEYS.md](KEYS.md). Nieuw-Zeeland werkt met uw eigen gratis sleutel (zonder die sleutel antwoordt het op basis van de verzameling van Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Dekkingscatalogus van Fontes: Gedekt: 72 van 125." width="880"></picture></a></p>
@@ -403,7 +403,7 @@ Fontes is een stdio-MCP-server: een MCP-client start hem, u voert hem niet met d
 <summary>Optionele omgevingsvariabelen</summary>
 
 Optionele omgevingsvariabelen: `WLM_US_GOVINFO_KEY` (gratis api.data.gov-sleutel om te zoeken in
-Amerikaanse jurisprudentie), `WLM_US_COURTLISTENER_KEY` (uw eigen gratis CourtListener-token: rechtspraak van Amerikaanse staatsgerechten, uit zonder), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (zonder deze
+Amerikaanse jurisprudentie), `WLM_US_COURTLISTENER_KEY` (uw eigen gratis CourtListener-token: rechtspraak van Amerikaanse staatsgerechten, uit zonder), `WLM_NZ_LEGISLATION_KEY` (uw eigen gratis sleutel van het New Zealand Parliamentary Counsel Office: Nieuw-Zeeland wordt van de officiële site gelezen; zonder die sleutel uit de verzameling van Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (zonder deze
 staat Frankrijk uit: gratis piste.gouv.fr-applicatie met een abonnement op Judilibre en Légifrance,
 stappen in `research/fr.md`), `WLM_PERMITTED=<codes>` (zet bronnen aan waarvan de voorwaarden
 toestemming vereisen, pas wanneer u die hebt), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (de verzameling van Lexifina uitzetten: `get_law_on_date`,

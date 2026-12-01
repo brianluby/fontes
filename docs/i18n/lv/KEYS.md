@@ -2,13 +2,14 @@
 
 # API atslēgas
 
-Gandrīz visi Fontes avoti darbojas bez atslēgas. Trim vajadzīga bezmaksas atslēga:
+Gandrīz visi Fontes avoti darbojas bez atslēgas. Četriem nepieciešama bezmaksas atslēga:
 
 | Atslēga | Atver | Bez tās |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francija: Judilibre (tiesu nolēmumi) un Légifrance (tiesību akti) | Francija ir izslēgta. `list_jurisdictions` to rāda kā neaktīvu. |
 | `WLM_US_GOVINFO_KEY` | Amerikas Savienotās Valstis: govinfo meklēšana (federālo tiesu nolēmumi, Statutes at Large, public laws) | Fontes izmanto koplietoto `DEMO_KEY`: aptuveni 10 meklējumi dienā no vienas IP adreses. Zināma nolēmuma atvēršanai un US Code atslēga nav vajadzīga. |
 | `WLM_US_COURTLISTENER_KEY` | ASV štatu tiesas (`us-states`): visu 50 štatu un Kolumbijas apgabala augstāko un apelāciju tiesu spriedumi no CourtListener | ASV štatu tiesu prakse ir izslēgta. `list_jurisdictions` to rāda kā neaktīvu. |
+| `WLM_NZ_LEGISLATION_KEY` | Jaunzēlande: tiesību akti no Parliamentary Counsel Office (legislation.govt.nz), oficiālā izdevēja | Jaunzēlande joprojām atbild no Lexifina ieraksta, kā agrāk (nav oficiālais izdevējs, un var atpalikt). |
 
 Atslēgas nav obligātas. Tās var pievienot vēlāk.
 
@@ -95,6 +96,23 @@ Noteikumi īsumā ([pilnie noteikumi](https://wiki.free.law/c/terms/courtlistene
 - Bezmaksas konts ļauj 5 pieprasījumus minūtē, 50 stundā un 125 dienā. Meklēšana ir viens pieprasījums; nolēmuma atvēršana ir divi. Free Law Project dalība šos ierobežojumus palielina.
 - CourtListener negarantē precizitāti. Pirms uzticaties spriedumam, salīdziniet to ar tiesas eksemplāru.
 
+## Jaunzēlande: Parliamentary Counsel Office (bezmaksas)
+
+Ar šo atslēgu Jaunzēlandes tiesību akti (likumi un noteikumi) tiek lasīti no oficiālā izdevēja legislation.govt.nz. Bez tās Jaunzēlande joprojām atbild no Lexifina ieraksta.
+
+1. Rakstiet e-pastu uz contact@pco.govt.nz, norādot savu vārdu un to, kāpēc vēlaties atslēgu (piemēram, „juridiskā izpēte ar MI asistentu“).
+2. Atslēga nāk e-pastā. Uzturētāja atslēga atnāca divu dienu laikā; tas nav solījums.
+3. Izmantojot to, jūs piekrītat PCO [API lietošanas noteikumiem](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/).
+4. Palaidiet **Add or change keys** un ievietojiet atslēgu kā Jaunzēlandes atslēgu.
+
+Noteikumi īsumā:
+
+- Atslēga ir jūsu personiska: nekad to nedalieties un nepievienojiet programmatūrai, kas paredzēta citiem.
+- Limits ir 10 000 pieprasījumu dienā vienai atslēgai (atiestatās Jaunzēlandes pusnaktī), un 2000 pieprasījumi vienai IP adresei 5 minūtēs.
+- Aģentūras (nevis PCO) publicētie sekundārie tiesību akti nāk no izmēģinājuma pakalpojuma un var būt neprecīzi vai nepilnīgi (8. klauzula). Fontes šādus aktus uzskaita ar saitēm. Tos lasa tikai tad, kad to teksts atrodas legislation.govt.nz, un par to brīdina; ja teksts ir aģentūras vietnē, tas rāda saites un nelasa.
+- Fontes lasa likuma jaunāko versiju. Iepriekšējās versijas (`get_law_on_date`, `get_law_history`) joprojām nāk no Lexifina ieraksta.
+- Atslēga tiek sūtīta tikai uz `api.legislation.govt.nz` un `www.legislation.govt.nz`, galvenē, pa https. Tā netiek sūtīta uz citu adresi, pat pēc pāradresācijas.
+
 ## Kur tiek glabātas atslēgas
 
 - **Instalētājs vai manuāli:** kā vienkāršs teksts katras lietotnes MCP konfigurācijas failā,
@@ -141,6 +159,10 @@ atslēgas. Izdzēsiet vecās kopijas, kas jums nav vajadzīgas.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Nav ASV atslēgas. Meklēšana darbojas dažiem izsaukumiem dienā. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Demonstrācijas atslēga ir izlietota. Pievienojiet savu atslēgu. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Atslēga ir nepareiza vai vēl nav apstiprināta no e-pasta. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Atslēga trūkst, ir nepareiza vai atsaukta. Nokopējiet to vēlreiz vai rakstiet uz contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Atslēgā ir atstarpe vai cita rakstzīme, kādai atslēgā nevajadzētu būt. Ievietojiet to vēlreiz bez papildu teksta. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Vietne atbildēja ar pārbaudi vai bloķēšanu. Fontes to neapiet; atveriet lapu pārlūkā. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Pagaidiet līdz Jaunzēlandes pusnaktij. |
 
 Tukša vērtība tiek uzskatīta par atslēgas neesamību.
 

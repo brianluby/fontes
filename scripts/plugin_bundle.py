@@ -93,8 +93,8 @@ check and, if you opt in, usage counts).
 ## Settings
 
 All optional, all stored as secrets: a PISTE client ID and secret turn France on; an
-api.data.gov key lifts the United States search limit; a CourtListener token turns US state courts on. How to get them:
-{REPO}/blob/main/docs/KEYS.md. They are sent only to the French and US government APIs and to courtlistener.com.
+api.data.gov key lifts the United States search limit; a CourtListener token turns US state courts on; a New Zealand Legislation key reads New Zealand from the official site (without it New Zealand answers from Lexifina's record). How to get them:
+{REPO}/blob/main/docs/KEYS.md. They are sent only to the French and US government APIs, to courtlistener.com, and (the New Zealand key) to api.legislation.govt.nz and www.legislation.govt.nz.
 
 ## What it sends, and where
 

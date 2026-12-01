@@ -101,7 +101,7 @@ votre ordinateur, puis propose d'ajouter vos clés. Téléchargez le programme d
 
 **Windows :** le programme d'installation n'est pas encore signé, donc Windows affiche « Windows a protégé votre ordinateur » avant de l'exécuter. Cliquez sur **Informations complémentaires**, puis sur **Exécuter quand même** ([pourquoi](../../CODE_SIGNING.md)). Si vous n'utilisez que Claude Desktop, le fichier `.mcpb` évite cet écran.
 
-Certaines sources nécessitent une clé gratuite : voir [KEYS.md](KEYS.md).
+Certaines sources nécessitent une clé gratuite : voir [KEYS.md](KEYS.md). La Nouvelle-Zélande est disponible avec votre propre clé gratuite (sans elle, les réponses viennent de la base de Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Catalogue de couverture de Fontes: Couvertes : 72 sur 125." width="880"></picture></a></p>
@@ -365,7 +365,7 @@ Fontes est un serveur MCP stdio : c'est un client MCP qui le lance, vous ne l'ex
 <summary>Variables d'environnement facultatives</summary>
 
 Variables d'environnement facultatives : `WLM_US_GOVINFO_KEY` (clé api.data.gov gratuite pour la
-recherche de jurisprudence aux États-Unis), `WLM_US_COURTLISTENER_KEY` (votre propre jeton CourtListener gratuit : jurisprudence des États américains, désactivée sans lui), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
+recherche de jurisprudence aux États-Unis), `WLM_US_COURTLISTENER_KEY` (votre propre jeton CourtListener gratuit : jurisprudence des États américains, désactivée sans lui), `WLM_NZ_LEGISLATION_KEY` (votre propre clé gratuite du Parliamentary Counsel Office de Nouvelle-Zélande : la législation néo-zélandaise est lue sur le site officiel ; sans elle, depuis la base de Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
 (la France est désactivée sans elles : application piste.gouv.fr gratuite abonnée à Judilibre et à
 Légifrance, étapes dans `research/fr.md`), `WLM_PERMITTED=<codes>` (active les sources dont les
 conditions exigent une autorisation, uniquement lorsque vous l'avez obtenue), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (désactive le registre de Lexifina : `get_law_on_date`, `get_law_history` et les 91 pays lus via celui-ci).

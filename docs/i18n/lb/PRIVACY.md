@@ -51,6 +51,8 @@ nofroen, an déi eegen Konditioune vu Lexifina gelten. Lexifina gesäit Är IP-A
 Webserver. Fir dës zwee Tools an dës Länner komplett auszeschalten, setzt `WLM_LEXIFINA=0`; dann
 funktionéieren dës zwee Tools an d'Länner net méi, an et gëtt dohinner näischt geschéckt.
 
+**5. De Schlëssel vun Neiseeland (nëmmen wann Dir en setzt).** `WLM_NZ_LEGISLATION_KEY` gëtt nëmmen un `api.legislation.govt.nz` an `www.legislation.govt.nz` geschéckt, an engem Header vun der Ufro an ni an enger Webadress. Fontes follegt keng Viruleedung mat him, a seng eege Feelermeldungen widderhuelen en net.
+
 ## Wouhin et geet a wéi laang et gehale gëtt
 
 Notzungszuelen a Feelerberichter ginn op e klengen Server, deen den Entwéckler vu Fontes bedreift

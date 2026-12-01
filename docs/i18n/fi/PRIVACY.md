@@ -43,6 +43,8 @@ kirjaa, mitä työkalua kutsuttiin ja kuinka kauan kutsu kesti, mutta ei koskaan
 ja Lexifinan omat ehdot pätevät. Lexifina näkee IP-osoitteesi, kuten mikä tahansa verkkopalvelin. Jos haluat kytkeä Lexifinan
 kokonaan pois, aseta `WLM_LEXIFINA=0`; nuo kaksi työkalua ja maat lakkaavat silloin toimimasta, eikä mitään lähetetä sinne.
 
+**5. Uuden-Seelannin avain (vain jos asetat sen).** `WLM_NZ_LEGISLATION_KEY` lähetetään vain osoitteisiin `api.legislation.govt.nz` ja `www.legislation.govt.nz`, pyynnön otsakkeessa eikä koskaan verkko-osoitteessa. Fontes ei seuraa uudelleenohjausta avaimen kanssa, eikä sen omat virheilmoitukset toista sitä.
+
 ## Minne tiedot menevät ja kuinka kauan niitä säilytetään
 
 Käyttömäärät ja virheraportit menevät Fontesin kehittäjän ylläpitämälle pienelle

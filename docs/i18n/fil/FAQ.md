@@ -43,6 +43,7 @@ Para sa halos bawat hurisdiksyon, hindi. Kailangan ng ilang sanggunian ng libren
   demo key ay nagpapahintulot lamang ng mga 10 paghahanap bawat araw bawat IP address. Tinataasan ito ng
   isang libreng api.data.gov key sa `WLM_US_GOVINFO_KEY`.
 - **Mga state court ng US:** oo. Naka-off ang jurisprudence ng estado (`us-states`) hanggang itakda mo ang `WLM_US_COURTLISTENER_KEY` sa sarili mong libreng CourtListener API token. Pinapatakbo ang CourtListener ng non-profit na Free Law Project; hindi ito opisyal na sanggunian, at sinasabi ito ng bawat sagot.
+- **New Zealand:** opsyonal. Kung walang key, sumasagot pa rin ang New Zealand legislation mula sa rekord ng Lexifina, gaya ng dati. Kapag may `WLM_NZ_LEGISLATION_KEY` (sarili mong libreng key mula sa Parliamentary Counsel Office, sa pamamagitan ng email sa contact@pco.govt.nz), binabasa ito ng Fontes mula sa legislation.govt.nz. Personal ang key at ipinapadala lamang ito sa site na iyon at sa API nito.
 
 Itakda ang mga ito bilang mga environment variable para sa Fontes server sa mga MCP setting ng iyong app.
 Hinihingi ng mga installer ang mga ito pagkatapos mag-install, at ang launcher nilang

@@ -2,13 +2,14 @@
 
 # Fanalahidy API
 
-Mandeha tsy misy fanalahidy ny saika loharano rehetra ao amin'ny Fontes. Telo no mila fanalahidy maimaim-poana:
+Mandeha tsy misy fanalahidy ny saika loharano rehetra ao amin'ny Fontes. Efatra no mila fanalahidy maimaim-poana:
 
 | Fanalahidy | Manokatra | Raha tsy misy azy |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frantsa: Judilibre (didim-pitsarana) sy Légifrance (lalàna) | Maty i Frantsa. Asehon'ny `list_jurisdictions` ho tsy mavitrika izy. |
 | `WLM_US_GOVINFO_KEY` | Etazonia: fikarohana govinfo (heviny navoakan'ny fitsarana federaly, Statutes at Large, public laws) | Mampiasa ny `DEMO_KEY` iombonana ny Fontes: fikarohana 10 eo ho eo isan'andro isaky ny adiresy IP. Tsy ilaina ny fanalahidy hanokafana didim-pitsarana fantatra sy ny US Code. |
 | `WLM_US_COURTLISTENER_KEY` | Fitsarana ao amin'ny fanjakana Amerikana (`us-states`): didim-pitsarana avy amin'ny fitsarana tampony sy fitsarana ambony ao amin'ny fanjakana 50 sy DC rehetra, avy amin'ny CourtListener | Maty ny jurisprudence an'ny fitsarana ao amin'ny fanjakana Amerikana. Aseho ho tsy mavitrika ao amin'ny `list_jurisdictions` izy. |
+| `WLM_NZ_LEGISLATION_KEY` | Zelandy Vaovao: lalàna avy amin'ny Parliamentary Counsel Office (legislation.govt.nz), mpamoaka ofisialy | Mbola mamaly avy amin'ny tahiry an'i Lexifina ny Zelandy Vaovao, toy ny teo aloha (tsy mpamoaka ofisialy izy, ary mety ho ela kokoa). |
 
 Tsy voatery ireo fanalahidy. Azonao ampiana any aoriana izy ireo.
 
@@ -102,6 +103,23 @@ Ny fepetra, raha fintinina ([fepetra feno](https://wiki.free.law/c/terms/courtli
 - Ny kaonty maimaim-poana dia mamela fangatahana 5 isaky ny minitra, 50 isaky ny ora ary 125 isan'andro. Fangatahana iray ny fikarohana; roa ny fanokafana didim-pitsarana. Ny fahefana mpikambana ao amin'ny Free Law Project dia mampiakatra ireo fetra ireo.
 - Tsy manome antoka ny fahamarinan'ny angona ny CourtListener. Ampitahao amin'ny kopian'ny fitsarana ny didim-pitsarana alohan'ny hianaranao azy.
 
+## Zelandy Vaovao: Parliamentary Counsel Office (maimaim-poana)
+
+Miaraka amin'ity fanalahidy ity, ny lalàna Zelandy Vaovao (lalàna sy fitsipika) dia novakiana avy amin'ny mpamoaka ofisialy legislation.govt.nz. Raha tsy misy izany, mbola mamaly avy amin'ny tahiry an'i Lexifina ihany ny Zelandy Vaovao.
+
+1. Mandefasa mailaka any amin'ny contact@pco.govt.nz, misy ny anaranao sy ny antony ilainao ny fanalahidy (ohatra, "fikarohana ara-dalàna miaraka amin'ny mpanampy AI").
+2. Ny fanalahidy dia tonga amin'ny mailaka. Ny an'ny mpitantana dia tonga tao anatin'ny roa andro; tsy fampanantenana izany.
+3. Raha mampiasa azy ianao, manaiky ny [fepetra fampiasana API an'ny PCO](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/).
+4. Mandehana amin'ny **Add or change keys** ary apetraho izy ho fanalahidy Zelandy Vaovao.
+
+Fepetra, amin'ny fomba fohy:
+
+- Manokana ho anao ny fanalahidy: aza mizara azy mihitsy, ary aza ampiana amin'ny rindranasa ho an'ny hafa.
+- Ny fetra dia 10 000 fangatahana isan'andro isaky ny fanalahidy (miverina amin'ny tsy misy alina any Zelandy Vaovao), ary 2 000 fangatahana isaky ny adiresy IP ao anatin'ny 5 minitra.
+- Ny lalàna faharoa navoaka nataon'ny sampana (fa tsy ny PCO) dia avy amin'ny serivisy fitsapana ary mety tsy marina na tsy feno (andalana 8). Fontes dia mampiseho ireo toy izany miaraka amin'ny rohy. Mamaky azy izy raha ny lahatsoratra dia ao amin'ny legislation.govt.nz ihany, ary milaza izany miaraka amin'ny fampitandremana; raha ao amin'ny tranonkalan'ny sampana ny lahatsoratra, mampiseho ny rohy fotsiny izy ka tsy mamaky.
+- Fontes dia mamaky ny dikan-teny farany indrindra amin'ny lalàna. Ny dikan-teny teo aloha (`get_law_on_date`, `get_law_history`) mbola avy amin'ny tahiry an'i Lexifina ihany.
+- Alefa amin'ny `api.legislation.govt.nz` sy `www.legislation.govt.nz` ihany ny fanalahidy, ao amin'ny header, amin'ny https. Tsy alefa any amin'ny adiresy hafa izy, na dia taorian'ny redirect aza.
+
 ## Aiza no itahirizana ireo fanalahidy
 
 - **Mpametraka na amin'ny tanana:** ho lahatsoratra tsotra ao amin'ny rakitra fandrindrana MCP an'ny
@@ -148,6 +166,10 @@ ireo dika taloha tsy ilainao.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Tsy misy fanalahidy US. Mandeha ho an'ny antso vitsivitsy isan'andro ny fikarohana. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Lany ny fanalahidy demo. Ampio ny fanalahidinao manokana. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Diso ny fanalahidy, na mbola tsy nohamafisina tamin'ny mailaka. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Tsy misy, diso, na nofoanana ny fanalahidy. Adikao indray, na mifandraisa amin'ny contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Misy habaka na litera hafa ao amin'ny fanalahidy, izay tsy tokony ho ao. Ampidiro indray tsy misy teny fanampiny. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Namaly tamin'ny fanamarinana na fanakanana ny tranonkalan'ny lalàna. Fontes tsy mandeha manodidina izany; sokafy ny pejy amin'ny mpitety. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Andraso mandra-pahatongan'ny tsy misy alina any Zelandy Vaovao. |
 
 Ny sanda foana dia raisina ho tsy misy fanalahidy.
 

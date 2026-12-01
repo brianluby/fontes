@@ -46,6 +46,7 @@ jereo ny [KEYS.md](KEYS.md).
   demo iombonana dia tsy mamela afa-tsy fikarohana 10 eo ho eo isan'andro isaky ny adiresy IP. Ampitomboin'ny
   fanalahidy api.data.gov maimaim-poana ao amin'ny `WLM_US_GOVINFO_KEY` izany.
 - **Fitsarana ao amin'ny fanjakana Amerikana:** eny. Maty ny jurisprudence an'ny fanjakana (`us-states`) mandra-pametrakao ny `WLM_US_COURTLISTENER_KEY` amin'ny API token CourtListener maimaim-poana anao manokana. Ny CourtListener dia tantanan'ny fikambanana tsy mitady tombony Free Law Project; tsy loharano ofisialy izy, ary milaza izany ny valiny rehetra.
+- **Zelandy Vaovao:** azo atao ihany. Raha tsy misy fanalahidy, mbola mamaly avy amin'ny tahiry an'i Lexifina ny lalàn'i Zelandy Vaovao, toy ny teo aloha. Miaraka amin'ny `WLM_NZ_LEGISLATION_KEY` (ny fanalahidy maimaim-poana anao manokana avy amin'ny Parliamentary Counsel Office, amin'ny mailaka any amin'ny contact@pco.govt.nz) dia novakian'ny Fontes avy amin'ny legislation.govt.nz izy ireo. Manokana ny fanalahidy, ary alefa any amin'io tranonkala io sy ny API-ny ihany izy.
 
 Apetraho ho environment variables ho an'ny mpizara Fontes ireo ao amin'ny fandrindrana MCP an'ny
 rindranasanao. Ny mpametraka dia mangataka ireo aorian'ny fametrahana, ary ny launcher-ny

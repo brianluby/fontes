@@ -46,6 +46,7 @@ Beveik visoms jurisdikcijoms – ne. Kai kuriems šaltiniams reikia nemokamo rak
   demonstracinis raktas leidžia tik apie 10 paieškų per dieną vienam IP adresui. Nemokamas
   api.data.gov raktas kintamajame `WLM_US_GOVINFO_KEY` šią ribą padidina.
 - **JAV valstijų teismai:** taip. Valstijų teismų praktika (`us-states`) išjungta, kol nenustatote `WLM_US_COURTLISTENER_KEY` su savo nemokamu CourtListener API žetonu. CourtListener valdo ne pelno siekianti organizacija Free Law Project; tai nėra oficialus šaltinis, ir kiekvienas atsakymas tai nurodo.
+- **Naujoji Zelandija:** neprivaloma. Be rakto Naujosios Zelandijos teisės aktai ir toliau atsakomi pagal Lexifina duomenų rinkinį, kaip anksčiau. Su `WLM_NZ_LEGISLATION_KEY` (jūsų pačių nemokamas raktas iš Parliamentary Counsel Office, el. paštu contact@pco.govt.nz) Fontes skaito juos iš legislation.govt.nz. Raktas asmeninis ir siunčiamas tik tai svetainei ir jos API.
 
 Nustatykite juos kaip Fontes serverio aplinkos kintamuosius savo programos MCP nustatymuose. Diegimo programos jų paklausia po diegimo, o jų paleidiklis **Add or change keys**
 leis juos pakeisti vėliau.

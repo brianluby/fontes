@@ -49,6 +49,8 @@ sheiceáil, agus baineann téarmaí Lexifina féin leis. Feiceann Lexifina do sh
 aon fhreastalaí gréasáin. Chun Lexifina a mhúchadh go hiomlán, socraigh `WLM_LEXIFINA=0`; ansin
 stopfaidh an dá uirlis agus na tíortha sin ag obair, agus ní sheoltar aon rud ann.
 
+**5. An eochair don Nua-Shéalainn (ach amháin má shocraíonn tú ceann).** Ní sheoltar `WLM_NZ_LEGISLATION_KEY` ach chuig `api.legislation.govt.nz` agus `www.legislation.govt.nz`, i gceanntásc iarratais, agus ní riamh i seoladh gréasáin. Ní leanann Fontes athsheoladh leis an eochair, agus ní athrá a theachtaireachtaí earráide féin an eochair.
+
 ## Cá dtéann sé agus cá fhad a choinnítear é
 
 Téann comhairimh úsáide agus tuairiscí ar fhabhtanna chuig freastalaí beag a ritheann forbróir

@@ -114,7 +114,7 @@ Detalls:
 **Windows:** l'instal·lador encara no té signatura de codi, i per això Windows mostra "Windows protected your PC" abans d'executar-lo. Feu clic a **More info** i després a **Run anyway** ([per què](../../CODE_SIGNING.md)). Si només useu Claude Desktop, el fitxer `.mcpb` evita aquesta pantalla.
 
 Algunes fonts necessiten una clau gratuïta:
-vegeu [KEYS.md](KEYS.md).
+vegeu [KEYS.md](KEYS.md). Nova Zelanda funciona amb la vostra pròpia clau gratuïta (sense ella, respon des del registre de Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Catàleg de cobertura de Fontes: Cobertes: 72 de 125." width="880"></picture></a></p>
@@ -404,7 +404,7 @@ Fontes és un servidor MCP stdio: l'inicia un client MCP; no l'executeu manualme
 <summary>Variables d'entorn opcionals</summary>
 
 Variables d'entorn opcionals: `WLM_US_GOVINFO_KEY` (clau gratuïta d'api.data.gov per a la cerca de
-jurisprudència dels EUA), `WLM_US_COURTLISTENER_KEY` (el vostre propi token gratuït de CourtListener: jurisprudència estatal dels EUA, desactivada sense ell), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (sense aquestes,
+jurisprudència dels EUA), `WLM_US_COURTLISTENER_KEY` (el vostre propi token gratuït de CourtListener: jurisprudència estatal dels EUA, desactivada sense ell), `WLM_NZ_LEGISLATION_KEY` (la vostra pròpia clau gratuïta del Parliamentary Counsel Office de Nova Zelanda: Nova Zelanda es llegeix des del web oficial; sense ella, des del registre de Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (sense aquestes,
 França queda desactivada: aplicació gratuïta a piste.gouv.fr subscrita a Judilibre i Légifrance,
 passos a `research/fr.md`), `WLM_PERMITTED=<codes>` (activa fonts les condicions de les quals
 requereixen permís, només després d'obtenir-lo), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (desactiva el registre de Lexifina: `get_law_on_date`, `get_law_history` i els 91 països que es llegeixen a través d'ell).

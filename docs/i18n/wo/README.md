@@ -110,7 +110,7 @@ tëjal aplikasioŋ yooyu balaa ngay ko doxal. Leeral yi:
 
 **Windows:** programu samp bi amul kood bu ñu seede ba tey, looloo tax Windows dafay wone "Windows protected your PC" laata ñu door koy doxal. Cuqal **More info**, te **Run anyway** ([lu tax](../../CODE_SIGNING.md)). Su nga jëfandikoo Claude Desktop rekk, fichier `.mcpb` bi du wone ekran bii.
 
-Am na ay cosaan yu soxla caabi bu ñu joxe ci neen: xoolal [KEYS.md](KEYS.md).
+Am na ay cosaan yu soxla caabi bu ñu joxe ci neen: xoolal [KEYS.md](KEYS.md). Nouvelle-Zélande dafay liggéey ak sa caabi bu ñu joxe ci neen (su amul, dafay tontu ci bataaxal bu Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Katalogu li Fontes di laal (couverture): Ñu laal: 72 ci 125." width="880"></picture></a></p>
@@ -389,7 +389,7 @@ Fontes ab serwëer MCP stdio la: ab kiliyaan MCP moo koy tàmbali, doo ko doxal 
 <summary>Variables d'environnement yu ñu mën a bàyyi</summary>
 
 Variables d'environnement yu ñu mën a bàyyi: `WLM_US_GOVINFO_KEY` (caabi api.data.gov bu ñu joxe ci neen
-ngir wut àtte yi ci Etaa-Sini), `WLM_US_COURTLISTENER_KEY` (sa token CourtListener bu ñu joxe ci neen: àtte yu stat yu Etaa-Sini yi, dafay fey su amul), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Faraas dafay fey
+ngir wut àtte yi ci Etaa-Sini), `WLM_US_COURTLISTENER_KEY` (sa token CourtListener bu ñu joxe ci neen: àtte yu stat yu Etaa-Sini yi, dafay fey su amul), `WLM_NZ_LEGISLATION_KEY` (sa caabi bu ñu joxe ci neen bu Parliamentary Counsel Office bu Nouvelle-Zélande: Nouvelle-Zélande dafay jàng ci sa site bu nu bokk; su amul, ci bataaxal bu Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Faraas dafay fey
 su ñu amul: aplikasioŋ piste.gouv.fr bu ñu joxe ci neen bu bindu ci Judilibre ak Légifrance, tànk yi ci
 `research/fr.md`), `WLM_PERMITTED=<codes>` (taal cosaan yi seeni sàrt laaj sañ-sañ, bu nga ko amee rekk),
 `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (tëj mbind mu Lexifina: `get_law_on_date`, `get_law_history` ak 91 réew yi ñu jàng ci mbind moomu).

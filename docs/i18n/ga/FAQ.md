@@ -47,6 +47,7 @@ Do bheagnach gach dlínse, ní theastaíonn. Teastaíonn eochair saor in aisce �
   eochair taispeána chomhroinnte ach thart ar 10 gcuardach sa lá in aghaidh an tseolta IP. Ardaíonn
   eochair api.data.gov saor in aisce in `WLM_US_GOVINFO_KEY` é.
 - **Cúirteanna stáit na SA:** teastaíonn. Tá cásdlí stáit (`us-states`) múchta go dtí go socraíonn tú `WLM_US_COURTLISTENER_KEY` do chomhartha API CourtListener saor in aisce féin. Reáchtálann an eagraíocht neamhbhrabúis Free Law Project CourtListener; ní foinse oifigiúil é, agus deir gach freagra amhlaidh.
+- **An Nua-Shéalainn:** roghnach. Gan eochair, freagraíonn reachtaíocht na Nua-Shéalainne fós as taifead Lexifina, mar a rinne sí roimhe seo. Le `WLM_NZ_LEGISLATION_KEY` (d'eochair saor in aisce féin ó Oifig an Chomhairleora Parlaiminte, trí ríomhphost chuig contact@pco.govt.nz), léann Fontes é ó legislation.govt.nz. Is pearsanta an eochair agus ní sheoltar ach chuig an suíomh sin agus chuig a API.
 
 Socraigh iad seo mar athróga timpeallachta don fhreastalaí Fontes i socruithe MCP d'aipe. Iarrann na suiteálaithe iad tar éis na suiteála, agus athraíonn a dtosaitheoir
 **Add or change keys** iad níos déanaí.

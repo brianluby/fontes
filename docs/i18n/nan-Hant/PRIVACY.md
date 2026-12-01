@@ -34,6 +34,8 @@ Fontes 佇你的電腦頂執行。你的檢索佮你拍開的文件，干焦佇�
 
 **4. Lexifina（預設拍開）。** `get_law_on_date`、`get_law_history`、91 个國家佮印度的法律，攏是經過 Lexifina 的法律記錄讀的，所以會送去 Lexifina，佮官方網站仝時，抑是取代官方網站。你的檢索詞、引註佮日期會送去 Lexifina 的免費伺服器 `global-law.lexifina.com`，伊是 Lexifina 營運的，毋是 Fontes 的開發者營運的。Lexifina 寫明伊的伺服器會記錄叫了啥工具、花偌久時間，毋會記錄問啥物；Fontes 無法度檢查這點，Lexifina 家己的條款嘛適用。Lexifina 會看著你的 IP 位址，像任何網頁伺服器攏會。欲完全關掉 Lexifina，請設定 `WLM_LEXIFINA=0`；彼兩个工具佮國家就袂使用，嘛無任何資料送去伊那。
 
+**5. 紐西蘭金鑰（干焦當你有設定的時）。** `WLM_NZ_LEGISLATION_KEY` 干焦送去 `api.legislation.govt.nz` 佮 `www.legislation.govt.nz`，佇請求的標頭，絕對無佇網址內底。Fontes 袂用伊跟著改向，伊家己的錯誤訊息嘛毋會重複講伊。
+
 ## 資料送去佗位，佮保存偌久
 
 使用次數統計佮錯誤回報會送去 Fontes 開發者營運的一台細細仔伺服器（`relay.kinetra.fit`）。伊袂儲存 IP

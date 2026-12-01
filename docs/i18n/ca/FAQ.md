@@ -46,6 +46,7 @@ Per a gairebé totes les jurisdiccions, no. Algunes fonts necessiten una clau gr
   demostració compartida només permet unes 10 cerques al dia per adreça IP. Una clau gratuïta
   d'api.data.gov a `WLM_US_GOVINFO_KEY` augmenta aquest límit.
 - **Tribunals estatals dels EUA:** sí. La jurisprudència estatal (`us-states`) està desactivada fins que definiu `WLM_US_COURTLISTENER_KEY` amb el vostre propi token d'API gratuït de CourtListener. CourtListener el gestiona Free Law Project, una organització sense ànim de lucre; no és una font oficial, i cada resposta ho indica.
+- **Nova Zelanda:** opcional. Sense clau, la legislació de Nova Zelanda continua responent des del registre de Lexifina, com abans. Amb `WLM_NZ_LEGISLATION_KEY` (la vostra pròpia clau gratuïta del Parliamentary Counsel Office, per correu a contact@pco.govt.nz), Fontes la llegeix de legislation.govt.nz. La clau és personal i només s'envia a aquest lloc i a la seva API.
 
 Definiu-les com a variables d'entorn per al servidor Fontes a la configuració MCP de la vostra
 aplicació. Els instal·ladors us les demanen després de la instal·lació, i la drecera

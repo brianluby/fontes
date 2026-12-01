@@ -99,7 +99,7 @@ buraxılışdan](https://github.com/ykarapazar/fontes/releases/latest) yükləyi
 
 **Windows:** quraşdırıcı hələ kod imzası ilə imzalanmayıb, ona görə Windows işə salmazdan əvvəl "Windows protected your PC" xəbərdarlığı göstərir. **More info**, sonra **Run anyway** düyməsinə klikləyin ([niyə](../../CODE_SIGNING.md)). Yalnız Claude Desktop istifadə edirsinizsə, `.mcpb` faylı bu ekrandan yan keçir.
 
-Bəzi mənbələr pulsuz açar tələb edir: bax [KEYS.md](KEYS.md).
+Bəzi mənbələr pulsuz açar tələb edir: bax [KEYS.md](KEYS.md). Yeni Zelandiya öz pulsuz açarınızla işləyir (onsuz isə Lexifina-nın qeydindən cavab verir).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes əhatə kataloqu: Əhatə olunub: 72 / 125." width="880"></picture></a></p>
@@ -364,7 +364,7 @@ Fontes stdio MCP serveridir: onu MCP müştərisi işə salır, siz onu əl ilə
 <summary>İstəyə bağlı mühit dəyişənləri</summary>
 
 İstəyə bağlı mühit dəyişənləri: `WLM_US_GOVINFO_KEY` (ABŞ məhkəmə təcrübəsində axtarış üçün pulsuz
-api.data.gov açarı), `WLM_US_COURTLISTENER_KEY` (öz pulsuz CourtListener tokeniniz: ABŞ ştatlarının məhkəmə təcrübəsi, onsuz söndürülüb), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (onlarsız Fransa
+api.data.gov açarı), `WLM_US_COURTLISTENER_KEY` (öz pulsuz CourtListener tokeniniz: ABŞ ştatlarının məhkəmə təcrübəsi, onsuz söndürülüb), `WLM_NZ_LEGISLATION_KEY` (Yeni Zelandiya Parliamentary Counsel Office-dən öz pulsuz açarınız: Yeni Zelandiya rəsmi saytdan oxunur; onsuz, Lexifina-nın qeydindən), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (onlarsız Fransa
 söndürülüb: Judilibre və Légifrance-a abunə olunmuş pulsuz piste.gouv.fr tətbiqi; addımlar
 `research/fr.md` faylındadır), `WLM_PERMITTED=<codes>` (şərtləri icazə tələb edən mənbələri
 yandırır; yalnız həmin icazəni aldıqdan sonra), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (Lexifina-nın qeydini söndürür: `get_law_on_date`, `get_law_history` və onunla oxunan 91 ölkə).

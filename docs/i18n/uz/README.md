@@ -108,7 +108,7 @@ ilovalarni yoping. Batafsil:
 
 **Windows:** oʻrnatuvchi hali kod bilan imzolanmagan, shuning uchun ishga tushishdan oldin Windows “Windows protected your PC” deb koʻrsatadi. **More info** ni, soʻng **Run anyway** ni bosing ([sababi](../../CODE_SIGNING.md)). Agar faqat Claude Desktop ishlatsangiz, `.mcpb` fayli bu ekranni koʻrsatmaydi.
 
-Baʼzi manbalar bepul kalit talab qiladi: [KEYS.md](KEYS.md) ga qarang.
+Baʼzi manbalar bepul kalit talab qiladi: [KEYS.md](KEYS.md) ga qarang. Yangi Zelandiya oʻzingizning bepul kalitingiz bilan ishlaydi (usiz u Lexifina yozuvidan javob beradi).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes qamrov katalogi: Qamrab olingan: 125 tadan 72 tasi." width="880"></picture></a></p>
@@ -397,7 +397,7 @@ Fontes stdio MCP server: uni siz qoʻlda emas, MCP mijozingiz ishga tushiradi. `
 <summary>Ixtiyoriy muhit oʻzgaruvchilari</summary>
 
 Ixtiyoriy muhit oʻzgaruvchilari: `WLM_US_GOVINFO_KEY` (AQSh sud amaliyoti qidiruvi uchun bepul
-api.data.gov kaliti), `WLM_US_COURTLISTENER_KEY` (oʻzingizning bepul CourtListener tokeningiz: AQSh shtatlari sud amaliyoti, usiz oʻchiq), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (ularsiz Fransiya
+api.data.gov kaliti), `WLM_US_COURTLISTENER_KEY` (oʻzingizning bepul CourtListener tokeningiz: AQSh shtatlari sud amaliyoti, usiz oʻchiq), `WLM_NZ_LEGISLATION_KEY` (Yangi Zelandiyaning Parliamentary Counsel Office idan oʻzingizning bepul kalitingiz: Yangi Zelandiya rasmiy saytdan oʻqiladi; usiz, Lexifina yozuvidan), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (ularsiz Fransiya
 oʻchiq; piste.gouv.fr’dagi bepul ilova, Judilibre va Légifrance’ga obuna bilan, qoʻllanma
 `research/fr.md` da), `WLM_PERMITTED=<codes>` (shartlari ruxsat talab qiladigan manbalarni
 yoqadi, faqat ruxsatingiz boʻlsa), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (Lexifina yozuvini oʻchiradi: `get_law_on_date`, `get_law_history` va ular orqali oʻqiladigan 91 ta mamlakat).

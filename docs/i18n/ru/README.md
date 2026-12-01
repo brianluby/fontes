@@ -112,7 +112,7 @@ Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio и Cline — в каждо
 [INSTALL.md](INSTALL.md#установщик-в-один-клик-mac-и-windows).
 **Windows:** установщик пока не подписан кодом, поэтому Windows показывает «Windows protected your PC» до запуска. Нажмите **More info**, затем **Run anyway** ([почему](../../CODE_SIGNING.md)). Если вы используете только Claude Desktop, файл `.mcpb` позволяет не видеть этот экран.
 
-Некоторым источникам нужен бесплатный ключ: см. [KEYS.md](KEYS.md).
+Некоторым источникам нужен бесплатный ключ: см. [KEYS.md](KEYS.md). Новая Зеландия работает с вашим собственным бесплатным ключом (без него отвечает из реестра права Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Каталог охвата Fontes: Охвачено: 72 из 125." width="880"></picture></a></p>
@@ -405,7 +405,7 @@ Fontes — MCP-сервер stdio: его запускает MCP-клиент, �
 <summary>Необязательные переменные окружения</summary>
 
 Необязательные переменные окружения: `WLM_US_GOVINFO_KEY` (бесплатный ключ api.data.gov для
-поиска по судебной практике США), `WLM_US_COURTLISTENER_KEY` (ваш собственный бесплатный токен CourtListener: судебная практика штатов США, без него выключена), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (без
+поиска по судебной практике США), `WLM_US_COURTLISTENER_KEY` (ваш собственный бесплатный токен CourtListener: судебная практика штатов США, без него выключена), `WLM_NZ_LEGISLATION_KEY` (ваш собственный бесплатный ключ от New Zealand Parliamentary Counsel Office: Новая Зеландия читается с официального сайта; без ключа — из реестра права Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (без
 них Франция выключена: бесплатное приложение piste.gouv.fr с подпиской на Judilibre и
 Légifrance, шаги в `research/fr.md`), `WLM_PERMITTED=<codes>` (включает источники, условия
 которых требуют разрешения, — только когда оно у вас есть), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (отключает реестр Lexifina: `get_law_on_date`, `get_law_history` и 91 страну, которые читаются через него).

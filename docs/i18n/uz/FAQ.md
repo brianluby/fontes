@@ -46,6 +46,7 @@ Deyarli har bir yurisdiksiya uchun yoʻq. Baʼzi manbalar bepul kalit talab qila
   umumiy namoyish kaliti har bir IP manzil uchun kuniga taxminan 10 ta qidiruvga ruxsat beradi.
   `WLM_US_GOVINFO_KEY` dagi bepul api.data.gov kaliti bu cheklovni oshiradi.
 - **AQSh shtatlari sudlari:** ha. Shtatlar sud amaliyoti (`us-states`) `WLM_US_COURTLISTENER_KEY` ni oʻzingizning bepul CourtListener API tokeningizga oʻrnatmaguningizcha oʻchiq. CourtListener’ni notijorat tashkilot Free Law Project yuritadi; u rasmiy manba emas va har bir javob buni bildiradi.
+- **Yangi Zelandiya:** ixtiyoriy. Kalitsiz, Yangi Zelandiya qonunchiligi oldingidek Lexifina yozuvidan javob beradi. `WLM_NZ_LEGISLATION_KEY` bilan (Parliamentary Counsel Office dan oʻzingizning bepul kalitingiz, contact@pco.govt.nz ga elektron pochta orqali), Fontes uni legislation.govt.nz dan oʻqiydi. Kalit shaxsiy va faqat oʻsha saytga va uning API siga yuboriladi.
 
 Ularni ilovangizning MCP sozlamalarida Fontes serverining muhit oʻzgaruvchilari sifatida
 oʻrnating. Oʻrnatuvchilar oʻrnatishdan keyin ular haqida soʻraydi, ularning

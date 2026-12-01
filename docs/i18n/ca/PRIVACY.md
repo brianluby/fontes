@@ -48,6 +48,8 @@ ha durat, mai què s'ha demanat; Fontes no ho pot comprovar, i s'apliquen les co
 Lexifina. Lexifina veu la vostra adreça IP, com qualsevol servidor web. Per desactivar-ho completament,
 definiu `WLM_LEXIFINA=0`; aquestes dues eines i aquests països deixen de funcionar i no s'hi envia res.
 
+**5. La clau de Nova Zelanda (només si n'heu definit una).** `WLM_NZ_LEGISLATION_KEY` només s'envia a `api.legislation.govt.nz` i `www.legislation.govt.nz`, en una capçalera de sol·licitud i mai en una adreça web. Fontes no segueix cap redirecció amb aquesta clau, i els seus missatges d'error no la repeteixen.
+
 ## On va i quant de temps es conserva
 
 Els recomptes d'ús i els informes d'error van a un petit servidor gestionat pel desenvolupador de

@@ -47,6 +47,8 @@ tidak sekali-kali apa yang ditanya; Fontes tidak dapat menyemaknya, dan syarat L
 nampak alamat IP anda, seperti mana-mana pelayan web. Untuk mematikan Lexifina sepenuhnya, tetapkan
 `WLM_LEXIFINA=0`; kedua-dua alat dan negara itu kemudian berhenti berfungsi dan tiada apa-apa dihantar ke sana.
 
+**5. Kunci New Zealand (hanya jika anda menetapkannya).** `WLM_NZ_LEGISLATION_KEY` dihantar hanya ke `api.legislation.govt.nz` dan `www.legislation.govt.nz`, dalam header permintaan dan tidak sekali-kali dalam alamat web. Fontes tidak mengikuti ubah hala dengannya, dan mesej ralatnya sendiri tidak mengulanginya.
+
 ## Ke mana ia pergi dan berapa lama ia disimpan
 
 Kiraan penggunaan dan laporan pepijat pergi ke pelayan kecil yang dikendalikan oleh pembangun Fontes

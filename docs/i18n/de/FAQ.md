@@ -46,6 +46,7 @@ Für fast jede Rechtsordnung nicht. Einige Quellen benötigen einen kostenlosen 
   der gemeinsame Demo-Schlüssel erlaubt nur etwa 10 Suchen pro Tag und IP-Adresse. Ein kostenloser
   api.data.gov-Schlüssel in `WLM_US_GOVINFO_KEY` erhöht diese Grenze.
 - **Gerichte der US-Bundesstaaten:** ja. Die Rechtsprechung der Bundesstaaten (`us-states`) ist aus, bis Sie `WLM_US_COURTLISTENER_KEY` auf Ihr eigenes kostenloses CourtListener-API-Token setzen. CourtListener wird von der gemeinnützigen Organisation Free Law Project betrieben; es ist keine amtliche Quelle, und jede Antwort sagt das.
+- **Neuseeland:** optional. Ohne Schlüssel wird die neuseeländische Gesetzgebung weiterhin aus Lexifinas Rechtsbestand beantwortet, wie bisher. Mit `WLM_NZ_LEGISLATION_KEY` (Ihr eigener kostenloser Schlüssel des Parliamentary Counsel Office, per E-Mail an contact@pco.govt.nz) liest Fontes die Gesetze von legislation.govt.nz. Der Schlüssel ist persönlich und wird nur an diese Website und ihre API gesendet.
 
 Setzen Sie diese als Umgebungsvariablen für den Fontes-Server in den MCP-Einstellungen Ihrer App.
 Die Installationsprogramme fragen nach der Installation danach, und ihr Starter

@@ -114,7 +114,7 @@ ho ny solosainao ary akatony ireo rindranasa ireo alohan'ny handefasanao azy. An
 
 **Windows:** ny mpametraka dia mbola tsy voasonia kaody, ka Windows mampiseho "Windows protected your PC" alohan'ny hanatanterahana azy. Tsindrio ny **More info**, dia ny **Run anyway** ([antony](../../CODE_SIGNING.md)). Raha ny Claude Desktop ihany no ampiasainao, ny rakitra `.mcpb` dia manala ity skirina ity.
 
-Mila fanalahidy maimaim-poana ny loharano sasany: jereo ny [KEYS.md](KEYS.md).
+Mila fanalahidy maimaim-poana ny loharano sasany: jereo ny [KEYS.md](KEYS.md). Ny Zelandy Vaovao dia miasa miaraka amin'ny fanalahidy maimaim-poana anao manokana (raha tsy misy izany, mamaly avy amin'ny tahiry an'i Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Katalaogin'ny fandrakofan'ny Fontes: Voarakotra: 72 amin'ny 125." width="880"></picture></a></p>
@@ -386,7 +386,7 @@ Mpizara MCP stdio ny Fontes: ny mpanjifa MCP-nao no manomboka azy, tsy alefanao 
 <summary>Fari-piainana tontolo (environment variables) tsy voatery</summary>
 
 Fari-piainana tontolo tsy voatery: `WLM_US_GOVINFO_KEY` (fanalahidy api.data.gov maimaim-poana ho an'ny
-fikarohana jurisprudence any Etazonia), `WLM_US_COURTLISTENER_KEY` (ny token CourtListener maimaim-poana anao manokana: jurisprudence an'ny fitsarana ao amin'ny fanjakana Amerikana, maty raha tsy misy azy), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (maty i
+fikarohana jurisprudence any Etazonia), `WLM_US_COURTLISTENER_KEY` (ny token CourtListener maimaim-poana anao manokana: jurisprudence an'ny fitsarana ao amin'ny fanjakana Amerikana, maty raha tsy misy azy), `WLM_NZ_LEGISLATION_KEY` (ny fanalahidy maimaim-poana anao manokana avy amin'ny Parliamentary Counsel Office an'ny Zelandy Vaovao: novakiana avy amin'ny tranonkala ofisialy ny Zelandy Vaovao; raha tsy misy izany, avy amin'ny tahiry an'i Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (maty i
 Frantsa raha tsy misy izy roa: rindranasa piste.gouv.fr maimaim-poana misoratra anarana amin'ny Judilibre sy
 Légifrance, ny dingana ao amin'ny `research/fr.md`), `WLM_PERMITTED=<codes>` (mampandeha ireo loharano mitaky
 alalana araka ny fepetrany, raha efa nahazo izany ianao ihany), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (mamongotra ny tahiry an'i Lexifina: `get_law_on_date`, `get_law_history` ary ny firenena 91 novakiana amin'izany).

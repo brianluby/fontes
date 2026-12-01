@@ -46,6 +46,7 @@ Voor bijna elk rechtsstelsel niet. Sommige bronnen hebben een gratis sleutel nod
   demosleutel staat slechts ongeveer 10 zoekopdrachten per dag per IP-adres toe. Een gratis
   api.data.gov-sleutel in `WLM_US_GOVINFO_KEY` verhoogt dat.
 - **Staatsgerechten in de VS:** ja. Rechtspraak van de staten (`us-states`) staat uit totdat u `WLM_US_COURTLISTENER_KEY` instelt op uw eigen gratis CourtListener API-token. CourtListener wordt beheerd door de non-profitorganisatie Free Law Project; het is geen officiële bron, en elk antwoord zegt dat.
+- **Nieuw-Zeeland:** optioneel. Zonder sleutel antwoordt de wetgeving van Nieuw-Zeeland nog steeds op basis van de verzameling van Lexifina, zoals voorheen. Met `WLM_NZ_LEGISLATION_KEY` (uw eigen gratis sleutel van het Parliamentary Counsel Office, per e-mail aan contact@pco.govt.nz) leest Fontes de wetgeving van legislation.govt.nz. De sleutel is persoonlijk en wordt alleen naar die site en de API ervan gestuurd.
 
 Stel deze in als omgevingsvariabelen voor de Fontes-server in de MCP-instellingen van uw app. De installatieprogramma's vragen er na de installatie om, en met hun starter
 **Add or change keys** wijzigt u ze later.

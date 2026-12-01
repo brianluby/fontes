@@ -46,6 +46,8 @@ hvor lang tid det tok, aldri hva som ble spurt; Fontes kan ikke kontrollere det,
 vilkår gjelder. Lexifina ser IP-adressen din, som enhver webserver gjør. For å slå Lexifina helt av
 setter du `WLM_LEXIFINA=0`; de to verktøyene og landene slutter da å virke, og ingenting sendes dit.
 
+**5. New Zealand-nøkkelen (bare hvis du setter en).** `WLM_NZ_LEGISLATION_KEY` sendes bare til `api.legislation.govt.nz` og `www.legislation.govt.nz`, i en forespørselsheader og aldri i en webadresse. Fontes følger ikke en omdirigering med den, og feilmeldingene fra programmet gjentar den ikke.
+
 ## Hvor det sendes, og hvor lenge det oppbevares
 
 Brukstall og feilrapporter sendes til en liten server som utvikleren av Fontes driver

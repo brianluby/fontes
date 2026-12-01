@@ -49,6 +49,8 @@ nikdy nie to, čo sa pýtalo; Fontes to nedokáže overiť a platia podmienky sa
 vidí vašu IP adresu, ako každý webový server. Ak chcete Lexifinu úplne vypnúť, nastavte
 `WLM_LEXIFINA=0`; tieto dva nástroje a krajiny potom prestanú fungovať a nič sa tam neodošle.
 
+**5. Kľúč pre Nový Zéland (len ak ho nastavíte).** `WLM_NZ_LEGISLATION_KEY` sa posiela len na `api.legislation.govt.nz` a `www.legislation.govt.nz`, v hlavičke požiadavky a nikdy vo webovej adrese. Fontes s ním nenasleduje presmerovanie a jeho vlastné chybové hlásenia ho nezopakujú.
+
 ## Kam to smeruje a ako dlho sa to uchováva
 
 Počty použití a hlásenia chýb smerujú na malý server prevádzkovaný vývojárom Fontes

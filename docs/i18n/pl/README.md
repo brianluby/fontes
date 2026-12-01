@@ -116,7 +116,7 @@ te aplikacje, zanim go uruchomisz. Szczegóły:
 
 **Windows:** instalator nie jest jeszcze podpisany certyfikatem kodu, dlatego Windows wyświetla „Windows protected your PC” przed uruchomieniem. Kliknij **More info**, a następnie **Run anyway** ([dlaczego](../../CODE_SIGNING.md)). Jeśli korzystasz tylko z Claude Desktop, plik `.mcpb` pozwala ominąć ten ekran.
 
-Niektóre źródła wymagają bezpłatnego klucza: zobacz [KEYS.md](KEYS.md).
+Niektóre źródła wymagają bezpłatnego klucza: zobacz [KEYS.md](KEYS.md). Nowa Zelandia działa z Twoim własnym bezpłatnym kluczem (bez niego odpowiada ze zbioru prawa Lexifiny).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Katalog zakresu Fontes: Objęte: 72 z 125." width="880"></picture></a></p>
@@ -406,7 +406,7 @@ Fontes jest serwerem MCP typu stdio: uruchamia go klient MCP, nie uruchamiasz go
 <summary>Opcjonalne zmienne środowiskowe</summary>
 
 Opcjonalne zmienne środowiskowe: `WLM_US_GOVINFO_KEY` (bezpłatny klucz api.data.gov do
-wyszukiwania orzecznictwa USA), `WLM_US_COURTLISTENER_KEY` (twój własny bezpłatny token CourtListener: orzecznictwo sądów stanowych USA, bez niego wyłączone), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
+wyszukiwania orzecznictwa USA), `WLM_US_COURTLISTENER_KEY` (twój własny bezpłatny token CourtListener: orzecznictwo sądów stanowych USA, bez niego wyłączone), `WLM_NZ_LEGISLATION_KEY` (Twój własny bezpłatny klucz z New Zealand Parliamentary Counsel Office: Nową Zelandię odczytuje się z oficjalnej strony; bez klucza ze zbioru prawa Lexifiny), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
 (bez nich Francja jest wyłączona: bezpłatna aplikacja na piste.gouv.fr z subskrypcją Judilibre i
 Légifrance, instrukcja w `research/fr.md`), `WLM_PERMITTED=<codes>` (włącza źródła, których
 warunki wymagają zgody, dopiero gdy ją masz), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (wyłącza zbiór Lexifiny: `get_law_on_date`, `get_law_history` i 91 krajów czytanych przez niego).

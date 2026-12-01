@@ -104,7 +104,7 @@ VS Code, Windsurf, Gemini CLI, Zed, LM Studio និង Cline នៅក្នុ
 
 **Windows៖** កម្មវិធីដំឡើងមិនទាន់ត្រូវបានចុះហត្ថលេខាកូដនៅឡើយទេ ដូច្នេះ Windows បង្ហាញ "Windows protected your PC" មុនពេលវាដំណើរការ។ ចុច **More info** បន្ទាប់មក **Run anyway** ([ហេតុអ្វី](../../CODE_SIGNING.md))។ ប្រសិនបើអ្នកប្រើតែ Claude Desktop ឯកសារ `.mcpb` ជៀសវាងអេក្រង់នេះ។
 
-ប្រភពមួយចំនួនត្រូវការកូនសោឥតគិតថ្លៃ៖ សូមមើល [KEYS.md](KEYS.md)។
+ប្រភពមួយចំនួនត្រូវការកូនសោឥតគិតថ្លៃ៖ សូមមើល [KEYS.md](KEYS.md)។ នូវែលសេឡង់ដំណើរការជាមួយកូនសោឥតគិតថ្លៃរបស់អ្នកផ្ទាល់ (បើគ្មានវា វាឆ្លើយពីកំណត់ត្រា Lexifina)។
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="កាតាឡុកវិសាលភាពរបស់ Fontes: ត្រូវបានគ្របដណ្ដប់៖ 72 ក្នុងចំណោម 125។" width="880"></picture></a></p>
@@ -365,7 +365,7 @@ Fontes គឺជាម៉ាស៊ីនមេ MCP ប្រភេទ stdio៖ �
 <summary>អថេរបរិស្ថានជាជម្រើស</summary>
 
 អថេរបរិស្ថានជាជម្រើស៖ `WLM_US_GOVINFO_KEY` (កូនសោ api.data.gov ឥតគិតថ្លៃ សម្រាប់ការស្វែងរកយុត្តិសាស្ត្រ
-សហរដ្ឋអាមេរិក), `WLM_US_COURTLISTENER_KEY` (CourtListener token ឥតគិតថ្លៃផ្ទាល់ខ្លួនរបស់អ្នក៖ យុត្តិសាស្ត្ររដ្ឋនៃសហរដ្ឋអាមេរិក ត្រូវបានបិទបើគ្មានវា), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (ប្រទេសបារាំងត្រូវបានបិទបើគ្មានពួកវា៖
+សហរដ្ឋអាមេរិក), `WLM_US_COURTLISTENER_KEY` (CourtListener token ឥតគិតថ្លៃផ្ទាល់ខ្លួនរបស់អ្នក៖ យុត្តិសាស្ត្ររដ្ឋនៃសហរដ្ឋអាមេរិក ត្រូវបានបិទបើគ្មានវា), `WLM_NZ_LEGISLATION_KEY` (កូនសោឥតគិតថ្លៃរបស់អ្នកផ្ទាល់ពីការិយាល័យអ្នកតាក់តែងច្បាប់នៃរដ្ឋសភានូវែលសេឡង់៖ នូវែលសេឡង់ត្រូវបានអានពីគេហទំព័រផ្លូវការ ហើយបើគ្មានវា ពីកំណត់ត្រា Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (ប្រទេសបារាំងត្រូវបានបិទបើគ្មានពួកវា៖
 កម្មវិធី piste.gouv.fr ឥតគិតថ្លៃដែលបានជាវ Judilibre និង Légifrance ជំហាននៅក្នុង `research/fr.md`),
 `WLM_PERMITTED=<codes>` (បើកប្រភពដែលលក្ខខណ្ឌតម្រូវឱ្យមានការអនុញ្ញាត លុះត្រាតែអ្នក
 មានការអនុញ្ញាតនោះហើយ), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (បិទកំណត់ត្រារបស់ Lexifina៖ `get_law_on_date`, `get_law_history` និង 91 ប្រទេសដែលអានតាមរយៈវា)។

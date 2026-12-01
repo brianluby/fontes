@@ -50,6 +50,8 @@ Lexifina ukan pachpa términos ukax katuqatäpxi. Lexifina ukax IP direccionam u
 ukhama. Lexifina taqi kuna jiwt'ayañataki `WLM_LEXIFINA=0` uchañam; ukhamaxa ukat tools ukat markanakax
 janiw irnaqkiti, ni kuna ukar sarkiti.
 
+**5. Nueva Zelanda llave (sapa churat ukhax).** `WLM_NZ_LEGISLATION_KEY` ukax `api.legislation.govt.nz` ukat `www.legislation.govt.nz` ukar sapakiw khithant'atarakiwa, request header ukan, janiw web direccion ukan. Fontes janiw redirect ukat qhipat sarañkiti, ukat pantjasiñ mensajenakapax janiw llave ukar yatiyañkiti.
+
 ## Kawkirus saraski, qhawqa pachas imasi
 
 Apnaqat jakhunakas pantjat yatiyäwinakas Fontes luririx irnaqayki uka mä jisk'a servidorar

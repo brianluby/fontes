@@ -102,7 +102,7 @@ Gemini CLI、Zed、LM Studio 與 Cline 中設定 Fontes（您電腦上有的每�
 
 **Windows：** 此安裝程式尚未經過程式碼簽署，因此 Windows 會在執行前顯示「Windows 已保護您的電腦」。點選 **其他資訊**，然後點選 **仍要執行**（[原因](../../CODE_SIGNING.md)）。如果您只使用 Claude Desktop，`.mcpb` 檔案可以避開此畫面。
 
-部分來源需要免費金鑰：請參閱 [KEYS.md](KEYS.md)。
+部分來源需要免費金鑰：請參閱 [KEYS.md](KEYS.md)。紐西蘭已可使用您自己的免費金鑰（沒有它則從 Lexifina 的紀錄中回答）。
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes 涵蓋範圍目錄: 已涵蓋：125 個中的 72 個。" width="880"></picture></a></p>
@@ -351,7 +351,7 @@ Fontes 是 stdio MCP 伺服器：由 MCP 用戶端啟動它，您不需要手動
 <summary>選用的環境變數</summary>
 
 選用的環境變數：`WLM_US_GOVINFO_KEY`（用於美國裁判檢索的免費 api.data.gov 金鑰），
-`WLM_US_COURTLISTENER_KEY`（您自己的免費 CourtListener 權杖：美國州判例，沒有它則關閉），`WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`（沒有它們，法國即為關閉：需要一個已訂閱
+`WLM_US_COURTLISTENER_KEY`（您自己的免費 CourtListener 權杖：美國州判例，沒有它則關閉），`WLM_NZ_LEGISLATION_KEY`（您自己的免費金鑰，來自 Parliamentary Counsel Office（議會法律起草辦公室）：紐西蘭從官方網站讀取；沒有它則從 Lexifina 的紀錄讀取），`WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`（沒有它們，法國即為關閉：需要一個已訂閱
 Judilibre 與 Légifrance 的免費 piste.gouv.fr 應用程式，步驟見 `research/fr.md`），
 `WLM_PERMITTED=<codes>`（開啟其條款需要許可的來源，僅在您已取得許可後使用），
 `FONTES_NO_UPDATE_CHECK=1`，`WLM_LEXIFINA=0`（關閉 Lexifina 的紀錄：`get_law_on_date`、`get_law_history` 及透過它讀取的 91 個國家）。

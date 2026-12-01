@@ -115,7 +115,7 @@ programas. Išsamiau:
 
 **Windows:** instaliavimo programa dar nepasirašyta kodo parašu, todėl prieš ją paleidžiant Windows rodo „Windows protected your PC“. Spustelėkite **More info**, tada **Run anyway** ([kodėl](../../CODE_SIGNING.md)). Jei naudojate tik Claude Desktop, `.mcpb` failas to ekrano išvengia.
 
-Kai kuriems šaltiniams reikia nemokamo rakto: žr. [KEYS.md](KEYS.md).
+Kai kuriems šaltiniams reikia nemokamo rakto: žr. [KEYS.md](KEYS.md). Naujoji Zelandija veikia su jūsų pačių nemokamu raktu (be jo atsakoma pagal Lexifina duomenų rinkinį).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes aprėpties katalogas: Aprėpta: 72 iš 125." width="880"></picture></a></p>
@@ -404,7 +404,7 @@ sinonimai.
 <summary>Neprivalomi aplinkos kintamieji</summary>
 
 Neprivalomi aplinkos kintamieji: `WLM_US_GOVINFO_KEY` (nemokamas api.data.gov raktas JAV teismų
-praktikos paieškai), `WLM_US_COURTLISTENER_KEY` (jūsų pačių nemokamas CourtListener žetonas: JAV valstijų teismų praktika, be jo išjungta), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (be jų Prancūzija
+praktikos paieškai), `WLM_US_COURTLISTENER_KEY` (jūsų pačių nemokamas CourtListener žetonas: JAV valstijų teismų praktika, be jo išjungta), `WLM_NZ_LEGISLATION_KEY` (jūsų pačių nemokamas raktas iš Naujosios Zelandijos Parliamentary Counsel Office: Naujoji Zelandija skaitoma iš oficialios svetainės; be jo – pagal Lexifina duomenų rinkinį), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (be jų Prancūzija
 išjungta: nemokama piste.gouv.fr programa, užsiprenumeravusi Judilibre ir Légifrance, veiksmai
 pateikti `research/fr.md`), `WLM_PERMITTED=<codes>` (įjungia šaltinius, kurių sąlygos reikalauja
 leidimo, tik jei jį jau turite), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (išjungia Lexifina duomenų rinkinį: `get_law_on_date`, `get_law_history` ir 91 šalį, skaitomą per jį).

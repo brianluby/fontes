@@ -44,6 +44,8 @@ ezt önmagában soha nem küldi el.
 
 **4. Lexifina (alapértelmezés szerint bekapcsolva).** A `get_law_on_date`, a `get_law_history`, a 91 ország és az indiai jogszabályok a Lexifina jogi nyilvántartásán keresztül kerülnek olvasásra, ezért a Lexifinához is eljutnak, a hivatalos webhely mellett vagy helyett. Keresési szavai, hivatkozásai és dátumai a Lexifina ingyenes szerveréhez, a `global-law.lexifina.com`-hoz kerülnek, amelyet a Lexifina üzemeltet, nem a Fontes fejlesztői. A Lexifina leírása szerint szervere azt naplózza, melyik eszközt hívták meg és mennyi ideig tartott, soha nem azt, hogy mit kérdeztek; ezt a Fontes nem tudja ellenőrizni, és a Lexifina saját feltételei érvényesek. A Lexifina látja az IP-címét, mint bármely webszerver. A Lexifinát teljesen kikapcsolni a `WLM_LEXIFINA=0` beállításával lehet; ekkor ez a két eszköz és ezek az országok nem működnek tovább, és semmi sem kerül oda elküldésre.
 
+**5. Az új-zélandi kulcs (csak ha beállít egyet).** A `WLM_NZ_LEGISLATION_KEY` kizárólag az `api.legislation.govt.nz` és a `www.legislation.govt.nz` címre kerül, kérési fejlécben, és soha nem webcímben. A Fontes nem követ átirányítást a kulccsal, és saját hibaüzenetei sem ismétlik meg a kulcsot.
+
 ## Hová kerül, és meddig őrzik
 
 A használati számadatok és a hibajelentések egy kis szerverre kerülnek, amelyet a Fontes

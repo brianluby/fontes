@@ -2,13 +2,14 @@
 
 # API anahtarları
 
-Fontes'teki neredeyse her kaynak anahtarsız çalışır. Üçü ücretsiz bir anahtar gerektirir:
+Fontes'teki neredeyse her kaynak anahtarsız çalışır. Dördü ücretsiz bir anahtar gerektirir:
 
 | Anahtar | Neyi açar | Anahtar olmadan |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Fransa: Judilibre (mahkeme kararları) ve Légifrance (mevzuat) | Fransa kapalıdır. `list_jurisdictions` onu etkin değil olarak gösterir. |
 | `WLM_US_GOVINFO_KEY` | Amerika Birleşik Devletleri: govinfo araması (federal mahkeme kararları, Statutes at Large, public laws) | Fontes ortak `DEMO_KEY`'i kullanır: IP adresi başına günde yaklaşık 10 arama. Bilinen bir kararı açmak ve US Code anahtar gerektirmez. |
 | `WLM_US_COURTLISTENER_KEY` | ABD eyalet mahkemeleri (`us-states`): CourtListener'dan, 50 eyaletin ve DC'nin yüksek ve istinaf mahkemelerinin kararları | ABD eyalet içtihadı kapalıdır. `list_jurisdictions` onu etkin değil olarak gösterir. |
+| `WLM_NZ_LEGISLATION_KEY` | Yeni Zelanda: Parliamentary Counsel Office'in mevzuatı (legislation.govt.nz), resmî yayımcı | Yeni Zelanda hâlâ önceki gibi Lexifina'nın kaydından yanıt verir (resmî yayımcı değildir ve geride kalabilir). |
 
 Anahtarlar isteğe bağlıdır. Bunları daha sonra ekleyebilirsiniz.
 
@@ -103,6 +104,23 @@ Kısaca koşullar ([tam koşullar](https://wiki.free.law/c/terms/courtlistener/c
 - Ücretsiz bir hesap dakikada 5, saatte 50 ve günde 125 isteğe izin verir. Bir arama bir istektir; bir kararı açmak iki istektir. Free Law Project üyeliği sınırları yükseltir.
 - CourtListener doğruluğu garanti etmez. Bir karara güvenmeden önce onu mahkemenin kendi kopyasıyla karşılaştırın.
 
+## Yeni Zelanda: Parliamentary Counsel Office (ücretsiz)
+
+Bu anahtarla Yeni Zelanda mevzuatı (kanunlar ve yönetmelikler) resmî yayımcı legislation.govt.nz'den okunur. Anahtar olmadan Yeni Zelanda Lexifina'nın kaydından yanıt vermeye devam eder.
+
+1. Adınızı ve anahtar isteme nedeninizi (örneğin, „bir yapay zekâ asistanıyla hukuki araştırma“) yazarak contact@pco.govt.nz adresine e-posta gönderin.
+2. Anahtar e-postayla gelir. Bakımcının anahtarı iki gün içinde geldi; bu bir garanti değildir.
+3. Kullanarak PCO'nun [API kullanım koşullarını](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) kabul etmiş olursunuz.
+4. **Anahtar ekle veya değiştir** adımını çalıştırın ve Yeni Zelanda anahtarı olarak yapıştırın.
+
+Koşullar kısaca:
+
+- Anahtar size özeldir: asla paylaşmayın ve başkaları için yazılımla birlikte paketlemeyin.
+- Sınır, anahtar başına günde 10.000 istektir (Yeni Zelanda saatiyle gece yarısı sıfırlanır) ve 5 dakikada IP adresi başına 2.000 istek.
+- Bir kurum (PCO değil) tarafından yayımlanan ikincil mevzuat bir pilot hizmetten gelir ve yanlış veya eksik olabilir (madde 8). Fontes bu tür metinleri bağlantılarıyla gösterir. Metni yalnızca legislation.govt.nz'de olduğunda okur ve bunu uyarıyla belirtir; metin kurumun kendi sitesindeyse bağlantıları gösterir, metni okumaz.
+- Fontes bir kanunun en yeni sürümünü okur. Önceki sürümler (`get_law_on_date`, `get_law_history`) hâlâ Lexifina'nın kaydından gelir.
+- Anahtar yalnızca `api.legislation.govt.nz` ve `www.legislation.govt.nz` adreslerine, bir başlıkta, https üzerinden gönderilir. Yönlendirmeden sonra bile başka bir adrese gönderilmez.
+
 ## Anahtarlar nerede saklanır
 
 - **Kurulum programı veya elle:** her uygulamanın MCP yapılandırma dosyasında, `fontes` girdisinin
@@ -146,6 +164,10 @@ Kurulum programı her değişiklikten önce yapılandırma dosyasının bir kopy
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | ABD anahtarı yok. Arama günde birkaç çağrı için çalışır. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Demo anahtarının hakkı doldu. Kendi anahtarınızı ekleyin. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Anahtar yanlış ya da e-postadan henüz onaylanmamış. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Anahtar eksik, yanlış veya iptal edilmiş. Yeniden kopyalayın ya da contact@pco.govt.nz'ye sorun. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Anahtarda, bir anahtarda olmaması gereken bir boşluk ya da başka bir karakter var. Ek metin olmadan yeniden yapıştırın. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Site isteği reddetti. Fontes bunu aşmaz; sayfayı bir tarayıcıda açın. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Yeni Zelanda saatiyle gece yarısına kadar bekleyin. |
 
 Boş bir değer, anahtar yok sayılır.
 

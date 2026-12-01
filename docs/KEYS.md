@@ -1,12 +1,13 @@
 # API keys
 
-Almost every source in Fontes works without a key. Three need a free one:
+Almost every source in Fontes works without a key. Four need a free one:
 
 | Key | Unlocks | Without it |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | France: Judilibre (court decisions) and Légifrance (legislation) | France is off. `list_jurisdictions` shows it as inactive. |
 | `WLM_US_GOVINFO_KEY` | United States: govinfo search (federal court opinions, Statutes at Large, public laws) | Fontes uses the shared `DEMO_KEY`: about 10 searches a day per IP address. Opening a known decision and the US Code need no key. |
 | `WLM_US_COURTLISTENER_KEY` | US state courts (`us-states`): opinions of the supreme and appellate courts of all 50 states and DC, from CourtListener | US state case law is off. `list_jurisdictions` shows it as inactive. |
+| `WLM_NZ_LEGISLATION_KEY` | New Zealand: legislation from the Parliamentary Counsel Office (legislation.govt.nz), the official publisher | New Zealand still answers from Lexifina's record, as before (not the official publisher, and it can lag it). |
 
 `WLM_LEXIFINA` is not a key. Lexifina's free server (past versions and 91 more countries) needs no
 key or account. It is on by default; set `WLM_LEXIFINA=0` to turn it off. See
@@ -100,6 +101,32 @@ Terms, in short ([full terms](https://wiki.free.law/c/terms/courtlistener/courtl
 - CourtListener does not guarantee accuracy. Check an opinion against the court's copy before
   you rely on it.
 
+## New Zealand: Parliamentary Counsel Office (free)
+
+With this key, New Zealand legislation (Acts and regulations) is read from the official publisher,
+legislation.govt.nz. Without it, New Zealand keeps answering from Lexifina's record.
+
+1. Email contact@pco.govt.nz with your name and why you want a key (for example, "legal research
+   with an AI assistant").
+2. The key comes by email. The maintainer's arrived within two days; that is not a promise.
+3. By using it you agree to the PCO's
+   [API terms of use](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/).
+4. Run **Add or change keys** and paste it as the New Zealand key.
+
+Terms, in short:
+
+- The key is personal to you: never share it, and do not bundle it with software for others.
+- The limit is 10,000 requests a day per key (it resets at midnight New Zealand time), and 2,000
+  requests per IP address in 5 minutes.
+- Secondary legislation published by an agency (not by the PCO) comes from a pilot service and may
+  be inaccurate or incomplete (clause 8). Fontes lists such instruments with their links. It reads
+  one only when its text is on legislation.govt.nz, and says so with the warning; when the text is
+  on the agency's own site, it shows the links and does not read it.
+- Fontes reads the newest version of a law. Past versions (`get_law_on_date`, `get_law_history`)
+  still come from Lexifina's record.
+- The key is sent only to `api.legislation.govt.nz` and `www.legislation.govt.nz`, in a header,
+  over https. It is not sent to any other address, even after a redirect.
+
 ## Where keys are stored
 
 - **Installer or by hand:** as plain text in each app's MCP config file, in the `env` block of the
@@ -142,6 +169,10 @@ copies you do not need.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | No US key. Search works for a few calls a day. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | The demo key is used up. Add your own key. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | The key is wrong, or not yet confirmed from the email. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | The key is missing, wrong or revoked. Copy it again, or ask contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | The key holds a space or another character a key does not have. Paste it again without extra text. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | The site refused the request. Fontes does not work around it; open the page in a browser. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Wait until midnight New Zealand time. |
 
 An empty value counts as no key.
 

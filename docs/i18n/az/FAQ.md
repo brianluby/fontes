@@ -43,6 +43,7 @@ Demək olar ki, hər yurisdiksiya üçün yox. Bəzi mənbələr pulsuz açar t�
   ümumi demo açarı IP ünvanı başına gündə yalnız təxminən 10 axtarışa icazə verir.
   `WLM_US_GOVINFO_KEY`-də pulsuz api.data.gov açarı bu limiti artırır.
 - **ABŞ ştatlarının məhkəmələri:** bəli. Ştat məhkəmə təcrübəsi (`us-states`) `WLM_US_COURTLISTENER_KEY`-i öz pulsuz CourtListener API tokeninizə təyin edənə qədər söndürülüb. CourtListener qeyri-kommersiya təşkilatı Free Law Project tərəfindən idarə olunur; bu, rəsmi mənbə deyil və hər cavab bunu bildirir.
+- **Yeni Zelandiya:** isteğe bağlıdır. Açar olmadan Yeni Zelandiya qanunvericiliyi əvvəlki kimi Lexifina-nın qeydindən cavab verir. `WLM_NZ_LEGISLATION_KEY` (Parliamentary Counsel Office-dən öz pulsuz açarınız, contact@pco.govt.nz-ə e-poçtla) ilə Fontes onu legislation.govt.nz-dən oxuyur. Açar şəxsidir və yalnız həmin sayta və onun API-sinə göndərilir.
 
 Bunları proqramınızın MCP parametrlərində Fontes serveri üçün mühit dəyişənləri kimi təyin edin.
 Quraşdırıcılar quraşdırmadan sonra bunları soruşur, onların **Açarları əlavə et və ya dəyiş**

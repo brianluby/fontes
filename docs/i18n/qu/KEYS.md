@@ -2,13 +2,14 @@
 
 # API llavekuna
 
-Fontespi yaqa llapan pukyukunam mana llaveyuq llamk'an. Kimsaymi mana qullqiyuq llaveta necesitan:
+Fontespi yaqa llapan pukyukunam mana llaveyuq llamk'an. Tawaymi mana qullqiyuq llaveta necesitan:
 
 | Llave | Ima kicharin | Mana kaptin |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francia: Judilibre (taripana wasikunap taripayninkuna), Légifrance (kamachiykuna) | Franciaqa wañusqam. `list_jurisdictions` nisqaqa mana llamk'aq hinam rikuchin. |
 | `WLM_US_GOVINFO_KEY` | Estados Unidos: govinfo maskay (federal taripana wasikunap opinionninkuna, Statutes at Large, public laws) | Fontesqa rakinakusqa `DEMO_KEY` nisqatam llamk'achin: sapa IP direcciónpaq p'unchawpi yaqa 10 maskaykuna. Riqsisqa taripayta kichanapaq, US Code nisqapaqpas manam llave necesitakunchu. |
 | `WLM_US_COURTLISTENER_KEY` | Estados Unidospa estado taripana wasikuna (`us-states`): llapan 50 estadokunap DC nisqapas aswan hatun taripana wasikunap apelación taripana wasikunapas opinionninkuna, CourtListener nisqamanta | Estados Unidospa estado taripana wasikunap jurisprudencian wañusqam. `list_jurisdictions` nisqaqa mana llamk'aqta rikuchin. |
+| `WLM_NZ_LEGISLATION_KEY` | Nueva Zelanda: Parliamentary Counsel Office nisqamanta kamachikuykuna (legislation.govt.nz), oficial editor | Nueva Zelandaqa Lexifinap recordninmanta kutichin, ñawpaqhina hina (manam oficial editormi, chaymi qhipakunman chayan). |
 
 Llavekunaqa akllanapaqmi. Qhipamanpas yapayta atinki.
 
@@ -95,6 +96,23 @@ Condicionkuna, pisillapi ([hunt'asqa condicionkuna](https://wiki.free.law/c/term
 - Mana qullqiyuq cuentaqa sapa minutupi 5 mañakuykunata, sapa horapi 50, sapa p'unchawpi 125 mañakuykunatam saqin. Huk maskayqa huk mañakuymi; huk taripayta kichayqa iskaymi. Free Law Project nisqapi socio kayqa chay saywakunata wichachin.
 - CourtListenerqa manam chiqaq kayninta garantizanchu. Huk opinionpi hap'ipakuspayki, taripana wasip copianwan chaqnipay.
 
+## Nueva Zelanda: Parliamentary Counsel Office (mana qullqiyuq)
+
+Kay llavewan Nueva Zelandapa kamachikuykunata (kamachikuykuna y reglamentos) oficial editormanta, legislation.govt.nz nisqamanta ñawinchanku. Manaraq chayqa, Nueva Zelandaqa Lexifinap recordninmanta kutichinmanmi.
+
+1. contact@pco.govt.nz nisqaman correo electrónico kachay, sutiykiwan y imarayku llavetan munasqaykita willaspa (ejemplo: "AI yanapaqwan kamachikuy taripay").
+2. Llaveqa correo electrónicowanmi chayan. Administradorpa llavenqa iskay p'unchawpi chayarqan; chayqa mana promesa.
+3. Chayta llamk'achispaykiqa, PCO-pa [API llamk'ay kamachikuykunawan](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) rimanakunki.
+4. **Add or change keys** purichiy hinaspa Nueva Zelandap llavenman churay.
+
+Pisillapi:
+
+- Llaveqa qamllapaqmi: ima ratopipas ama rakinchu, runakunapaq softwarepipas ama huñuychu.
+- Llave kada p'unchawmi 10.000 mañakuylla (Nueva Zelanda horapi tuta chawpinpi yapakunmi), hinaspa IP chaymanta 5 minutupi 2.000 mañakuy.
+- Ente (PCO mana) qillqasqa iskay kamachikuykunaqa pilotu servicio-manta hamun, chaymi pantasqa utaq mana tukuy kanman (klausula 8). Fontes chaykunata linkunkunawan rikuchin. Fontes ñawinchanqa chaylla, texto legislation.govt.nz-pi kaqtinqa, advertenciawan; texto entepa kikin páginapi kaqtinqa, linkunkullanmi rikuchin, mana ñawinchanchu.
+- Fontes kamachikuyta musuq versionta ñawinchan. Ñawpaq versionkunaqa (`get_law_on_date`, `get_law_history`) Lexifinap recordninmanta kutichinmi.
+- Llaveqa `api.legislation.govt.nz` y `www.legislation.govt.nz` nisqallaman kachasqa, header ukhupi, https nisqawan. Mana huk chay hawaman kachasqachu, redirect qhipakuspapas mana.
+
 ## Maypitaq llavekuna waqaychakun
 
 - **Instalador utaq makiwan:** ch'uya qillqa hina sapa aplicacionpa MCP configuración archivonpi,
@@ -138,6 +156,10 @@ llavekunatapas apanmi. Mana necesitasqayki ñawpaq copiakunata qichuy.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Manam Estados Unidos llave kanchu. Maskayqa p'unchawpi pisi waqyaykunapaqmi llamk'an. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Demo llaveqa tukusqañam. Kikiyki llaveykita yapay. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Llaveqa pantasqam, utaq manaraq correomanta chiqaqchasqachu. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Llaveqa mana kanchu, pantasqam utaq qichusqam. Qhaway hina paqarichiy, utaq contact@pco.govt.nz nisqaman tapuy. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Llaveqa espacio utaq llavepaq mana allin huk qillqa hap'isqa. Yapasqa textota mana churaspa, chaskichiy. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Páginaqa mañakuyta chiqachirqan. Fontes chaytaqa mana pasanchu; páginata navegadorpi kichay. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Nueva Zelanda horapi tuta chawpi kaqkama suyay. |
 
 Ch'usaq valorqa mana llave hinam yupakun.
 

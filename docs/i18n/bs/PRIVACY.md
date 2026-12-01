@@ -47,6 +47,8 @@ Fontes to ne može provjeriti, a važe i uslovi korištenja samog Lexifina. Lexi
 svaki web server. Da Lexifinu potpuno isključite, postavite `WLM_LEXIFINA=0`; ta dva alata i te zemlje tada
 prestaju raditi i ništa se ne šalje tamo.
 
+**5. Ključ za Novi Zeland (samo ako ga postavite).** `WLM_NZ_LEGISLATION_KEY` šalje se samo na `api.legislation.govt.nz` i `www.legislation.govt.nz`, u zaglavlju zahtjeva, nikada u web adresi. Fontes ne prati preusmjeravanje sa ovim ključem, a njegove poruke o greškama ga ne ponavljaju.
+
 ## Kamo podaci idu i koliko dugo se čuvaju
 
 Brojevi korištenja i prijave grešaka idu na mali server koji vodi programer projekta Fontes

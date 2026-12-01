@@ -11,7 +11,7 @@ tested to the point of returning data. Tiers: **A** = official API, no key · **
 |---|---|---|---|---|---|
 | Australia (Cth) | C (FCA) / D (AustLII, HCA) | **A** | `api.prod.legislation.gov.au/v1` (OData v4) | none | FRL API verified, incl. EPUB/Word download. AustLII is behind a Cloudflare challenge (403) and its robots.txt doesn't grant `ai-input`. hcourt.gov.au timed out. |
 | Australia (states) | C (NSW Caselaw, robots-disallowed) | B (Qld API) / C | `api.legislation.qld.gov.au` | free signup (Qld) | NSW legislation behind Cloudflare (403). Qld API is free with registration, CC BY 4.0. |
-| New Zealand | C (courtsofnz RSS + PDF) | **B** | `api.legislation.govt.nz/v0/works` | key by email to PCO | Website is behind an AWS WAF challenge (202, empty body), so the API is the only route. NZLII is behind Cloudflare (403). |
+| New Zealand | C (courtsofnz RSS + PDF) | **B** (built 2026-11-30, `nz`, own key) | `api.legislation.govt.nz/v0/works` + XML on www | key by email to PCO | Website XML answers 200 only with the key in `X-Api-Key` (else an AWS WAF challenge, 202, empty body). See `research/nz.md`. NZLII is behind Cloudflare (403). |
 | India | D (official sites use captchas; Indian Kanoon is paid) / bulk open data on S3 | **A** (de facto) | `indiacode.gov.in/server/api` (DSpace 9.1 REST) | none | India Code moved to DSpace 9, with keyword search and section-level items, verified. SC/HC judgments: AWS Open Data S3 buckets (CC-BY-4.0, updated Oct 2026). |
 | Pakistan | D | D/C | pakistancode.gov.pk (HTML/PDF) | none | supremecourt.gov.pk returns Akamai "Access Denied" from the UK. Existing `pk-eli-mcp` uses static HF snapshots. |
 | Bangladesh | C (unverified) | C | bdlaws.minlaw.gov.bd (HTML, UTF-16!) | none | Thin coverage. |
@@ -84,6 +84,7 @@ tested to the point of returning data. Tiers: **A** = official API, no key · **
   `GET /v0/works?search_term=privacy` returned **401 `{"error":"API key is required"}`** (verified 2026-11-05).
 - **Key: request by email to contact@pco.govt.nz.** The key is tied to name and email, under "API terms of use" (`legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/`).
   Free, but manual issuance. Each user of an open-source MCP would need their own key, or we document a BYO-key env var.
+- Update 2026-11-30: with the key in the `X-Api-Key` header the `.xml` pages on www answer 200; the adapter is built (`research/nz.md`). The next note is what a request without the key gets.
 - The website `www.legislation.govt.nz` (including `/act/public/2020/0031/latest/whole.html` and the `.xml` variants) returned **202 with an empty body and `x-amzn-waf-action: challenge`** (CloudFront LHR).
   HTML/XML scraping is therefore **blocked without a JS solve**, and the API is the only viable route. Identifier: `act/public/2020/0031` (year/number), with `LMS…` provision ids.
 - Existing MCP: none found on GitHub ("new zealand legislation mcp": 0 hits).

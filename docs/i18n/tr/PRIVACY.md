@@ -43,6 +43,8 @@ gönderilmez.
 
 **4. Lexifina (varsayılan olarak açık).** `get_law_on_date`, `get_law_history`, Lexifina'nın hukuk kaydı üzerinden okunan 91 ülke ve Hindistan yasaları resmî siteye ek olarak ya da onun yerine Lexifina'ya da gider. Arama sözcükleriniz, atıflarınız ve tarihleriniz, Fontes geliştiricileri tarafından değil Lexifina tarafından işletilen ücretsiz sunucu `global-law.lexifina.com`'a gider. Lexifina, sunucusunun hangi aracın çağrıldığını ve ne kadar sürdüğünü kaydettiğini, ne sorulduğunu ise asla kaydetmediğini belgeler; Fontes bunu denetleyemez ve Lexifina'nın kendi koşulları geçerlidir. Lexifina, her web sunucusu gibi IP adresinizi görür. Bu iki aracı ve ülkeleri tamamen kapatmak için `WLM_LEXIFINA=0` ayarlayın; bu durumda o iki araç ve ülkeler çalışmaz ve oraya hiçbir şey gönderilmez.
 
+**5. Yeni Zelanda anahtarı (yalnızca siz bir anahtar ayarlarsanız).** `WLM_NZ_LEGISLATION_KEY` yalnızca `api.legislation.govt.nz` ve `www.legislation.govt.nz` adreslerine, bir istek başlığında gönderilir, asla bir web adresinde değil. Fontes anahtarla birlikte bir yönlendirmeyi takip etmez ve kendi hata mesajları anahtarı tekrar etmez.
+
 ## Nereye gider ve ne kadar süre saklanır
 
 Kullanım sayıları ve hata bildirimleri, Fontes geliştiricisinin işlettiği küçük bir sunucuya gider

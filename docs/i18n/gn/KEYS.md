@@ -2,13 +2,14 @@
 
 # Clave API
 
-Haimete opaite ypykue Fontes-pe oiko clave'ỹre. Mbohapy oikotevẽ peteĩ reigua:
+Haimete opaite ypykue Fontes-pe oiko clave'ỹre. Irundy oikotevẽ peteĩ reigua:
 
 | Clave | Mba'épa oipe'a | Ndaipóriramo |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francia: Judilibre (tribunalkuéra sentencia) ha Légifrance (léikuéra) | Francia oĩ mbogue. `list_jurisdictions` ohechauka ndoikóiháicha. |
 | `WLM_US_GOVINFO_KEY` | Estados Unidos: govinfo jeheka (tribunal federal opinión, Statutes at Large, public laws) | Fontes oipuru `DEMO_KEY` ojepurúva oñondive: 10 jeheka rupi ára ha ára peteĩteĩ IP dirección-pe g̃uarã. Peteĩ sentencia ojekuaáva jeipe'a ha US Code noikotevẽi clave. |
 | `WLM_US_COURTLISTENER_KEY` | Estados Unidos estado-kuéra tribunal (`us-states`): opinión tribunal supremo ha de apelación 50 estado ha DC-pegua, CourtListener-gui | Estados Unidos estado-kuéra jurisprudencia oĩ mbogue. `list_jurisdictions` ohechauka ndoikóiháicha. |
+| `WLM_NZ_LEGISLATION_KEY` | Nueva Zelanda: legislation Parliamentary Counsel Office-gui (legislation.govt.nz), oficial publicador | Nueva Zelanda oiko ainda Lexifina registro-gui, umi ára yma guare ichupe (ndaha'éi oficial publicador, ha oĩ mbohapy ára hoy aja hese). |
 
 Clave-kuéra ojeiporavo hag̃ua. Ikatu rembojoapy upéi.
 
@@ -99,6 +100,23 @@ Condicionkuéra, mbykyhápe ([condición pukukue](https://wiki.free.law/c/terms/
 - Peteĩ cuenta reigua oheja 5 jerure minuto rupi, 50 aravo rupi ha 125 ára rupi. Peteĩ jeheka ha'e peteĩ jerure; peteĩ sentencia jeipe'a ha'e mokõi. Free Law Project miembro ramo omoguahẽ ambue límite.
 - CourtListener ndoikuaaukái hekoete. Ehecha peteĩ opinión tribunal kopia ndive ndoguerovia mboyve.
 
+## Nueva Zelanda: Parliamentary Counsel Office (reigua)
+
+Ko clave-pe, Nueva Zelanda legislation (Acta ha regla-kuéra) léi oñeme'ẽ oficial publicador legislation.govt.nz-gui. Clave'ỹre, Nueva Zelanda oiko ainda Lexifina registro-gui.
+
+1. Correo-gui contact@pco.govt.nz-pe nde réra ha mba'ére clave oipota reheve (ehemplo: "legal research with an AI assistant").
+2. Clave oúta correo-gui. Mantenedor-pe oúva mokõiva ára ndive; ndaha'éi promesa.
+3. Upéicha ojeporu rire, eñe'ẽ PCO-pe [API terms of use](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) rehe.
+4. Eja **Embojoapy térã emoambue clave** ha eñonde Nueva Zelanda clave-kuéra.
+
+Términos, mbykipaite:
+
+- Clave ha'e nde rehegua: ani jesarekoke chupe, ha ani embojoapy mboʼehára ambue-kuérape.
+- Límite ha'e 10,000 jeheka ára-pe clave-pe (pemoĩ ára pyhare Nueva Zelanda pehẽngue-pe), ha 2,000 jeheka IP dirección-pe 5 minutopegua.
+- Ajúva ojehechaukahápe agencia-pe (ndaha'éi PCO) oúva piloto servicio-gui ha ikatu iporã'ỹ térã ndojehechaukavéi (clause 8). Fontes omoĩ chupe hína enlace-nduápe. Ohenói chupe texto legislation.govt.nz-pe hína rire, ha omombe'u rabhadh-pe; agencia site-pe hína rire, omoĩ enlace-kuéra ha ndoheni.
+- Fontes ohenda versión pyahúva léi-kuéra. Versión yma guare (`get_law_on_date`, `get_law_history`) oúva ainda Lexifina registro-gui.
+- Clave oñemondo añónte `api.legislation.govt.nz` ha `www.legislation.govt.nz`-pe, header-pe, https-pe. Ndoñemondói ambue dirección-pe, ndaipórigui redirect rire.
+
 ## Moõpa oñeñongatu clave-kuéra
 
 - **Instalador térã nde pópe:** jehaipy hesakãháicha peteĩteĩ aplicación archivo configuración
@@ -144,6 +162,10 @@ Embogue kópia tuja ndereikotevẽiva.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Ndaipóri Estados Unidos clave. Jeheka oiko mbovymi ñehenóipe ára ha ára. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Demo clave opáma. Embojoapy nde clave tee. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Clave oĩ vai, térã noñemoañetéi gueteri correo-gui. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Clave oĩ vai, ndaiporãi térã oñemboguejy. Emoñepyrũ jey eñeme'ẽ, térã eporandu contact@pco.govt.nz-pe. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Clave valor-pe oĩ espacio térã ambue carácter ndaiporãi clave-pe. Ojeporu jey eñonde ha'ẽ extra'ỹre. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Site ojejoko request. Fontes ndojaporuséi upe; eñangarekóke pe página navegador-pe. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Eperera meáno pyhare Nueva Zelanda-pegua. |
 
 Peteĩ valor nandi ojepapa clave'ỹ ramo.
 

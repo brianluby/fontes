@@ -48,6 +48,7 @@ ehecha [KEYS.md](KEYS.md).
   ojepurúva oñondive oheja 10 jeheka rupi añoite ára ha ára peteĩteĩ IP dirección-pe g̃uarã.
   Peteĩ clave api.data.gov reigua `WLM_US_GOVINFO_KEY`-pe omboheta.
 - **Estados Unidos estado-kuéra tribunal:** héẽ. Estado jurisprudencia (`us-states`) oĩ mbogue remoĩ peve `WLM_US_COURTLISTENER_KEY` nde CourtListener API token reigua ndive. CourtListener omotenondéva Free Law Project, organización ojehepyme'ẽ'ỹva; ndaha'éi fuente oficial, ha opaite mbohovái he'i upéva.
+- **Nueva Zelanda:** reiporavo hag̃ua. Clave'ỹre, Nueva Zelanda léi oñeme'ẽ ainda Lexifina registro-gui, umi ára yma guare ichupe. `WLM_NZ_LEGISLATION_KEY`-pe (nde reigua clave Parliamentary Counsel Office-gui, correo-gui contact@pco.govt.nz-pe), Fontes omoañete legislation.govt.nz-gui. Clave ha'e nde rehegua, ha omondo añónte chupe site ha ipa API-pe.
 
 Emoĩ ko'ãva variable de entorno ramo Fontes servidor-pe g̃uarã nde aplicación configuración
 MCP-pe. Instalador kuéra ojerure ko'ãva ñemohenda rire, ha iñepyrũha **Add or change keys**

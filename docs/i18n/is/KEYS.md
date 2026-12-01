@@ -2,13 +2,14 @@
 
 # API-lyklar
 
-Nánast allar heimildir í Fontes virka án lykils. Þrjár þurfa ókeypis lykil:
+Nánast allar heimildir í Fontes virka án lykils. Fjórar þurfa ókeypis lykil:
 
 | Lykill | Opnar | Án hans |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frakkland: Judilibre (dómar) og Légifrance (löggjöf) | Frakkland er óvirkt. `list_jurisdictions` sýnir það sem óvirkt. |
 | `WLM_US_GOVINFO_KEY` | Bandaríkin: govinfo-leit (dómar alríkisdómstóla, Statutes at Large, public laws) | Fontes notar sameiginlega `DEMO_KEY`: um 10 leitir á dag á hverja IP-tölu. Ekki þarf lykil til að opna þekktan dóm eða US Code. |
 | `WLM_US_COURTLISTENER_KEY` | Ríkisdómstólar Bandaríkjanna (`us-states`): dómar hæstaréttar og áfrýjunardómstóla allra 50 ríkjanna og DC, frá CourtListener | Dómaframkvæmd ríkja Bandaríkjanna er óvirk. `list_jurisdictions` sýnir hana sem óvirka. |
+| `WLM_NZ_LEGISLATION_KEY` | Nýja-Sjáland: löggjöf frá Skrifstofu þingskrifara (legislation.govt.nz), opinberum útgefanda | Nýja-Sjáland svarar áfram úr skrá Lexifina eins og áður (ekki opinber útgefandi, og getur verið á eftir) |
 
 Lyklar eru valkvæðir. Þú getur bætt þeim við síðar.
 
@@ -92,6 +93,23 @@ Skilmálarnir í stuttu máli ([skilmálar í heild](https://wiki.free.law/c/ter
 - Ókeypis aðgangur leyfir 5 beiðnir á mínútu, 50 á klukkustund og 125 á dag. Leit er ein beiðni; að opna dóm eru tvær. Aðild að Free Law Project hækkar mörkin.
 - CourtListener ábyrgist ekki nákvæmni. Berðu dóm saman við eintak dómstólsins áður en þú treystir á hann.
 
+## Nýja-Sjáland: Skrifstofa þingskrifara (ókeypis)
+
+Með þessum lykli er löggjöf Nýja-Sjálands (lög og reglugerðir) lesin frá opinberum útgefanda, legislation.govt.nz. Án hans svarar Nýja-Sjáland áfram úr skrá Lexifina.
+
+1. Sendu tölvupóst á contact@pco.govt.nz með nafni þínu og ástæðu þess að þú vilt lykil (til dæmis „lagarannsóknir með gervigreindaraðstoðarmanni“).
+2. Lykillinn kemur í tölvupósti. Lykill umsjónarmannsins kom innan tveggja daga; það er ekki loforð.
+3. Með notkun samþykkir þú [notkunarskilmála API](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) PCO.
+4. Keyrðu **Add or change keys** og límdu hann inn sem lykil fyrir Nýja-Sjáland.
+
+Skilmálar, í stuttu máli:
+
+- Lykillinn er persónulegur: deildu honum aldrei, og settu hann ekki með hugbúnaði fyrir aðra.
+- Mörkin eru 10.000 beiðnir á dag á hvern lykil (þær endurstillast á miðnætti að tíma Nýja-Sjálands), og 2.000 beiðnir á hverja IP-tölu á 5 mínútum.
+- Afleidd löggjöf sem stofnun gefur út (ekki PCO) kemur úr tilraunaþjónustu og getur verið ónákvæm eða ófullkomin (liður 8). Fontes sýnir slíka gerninga með tenglum. Fontes les texta aðeins þegar hann er á legislation.govt.nz, og segir það með aðvöruninni; þegar textinn er á vefsíðu stofnunarinnar sjálfrar sýnir hann tenglana og les hann ekki.
+- Fontes les nýjustu útgáfu laga. Eldri útgáfur (`get_law_on_date`, `get_law_history`) koma enn úr skrá Lexifina.
+- Lykillinn er aðeins sendur á `api.legislation.govt.nz` og `www.legislation.govt.nz`, í haus, yfir https. Hann er ekki sendur á neitt annað vistfang, jafnvel eftir endurbeiningu.
+
 ## Hvar lyklarnir eru geymdir
 
 - **Uppsetningarforrit eða handvirkt:** sem venjulegur texti í MCP-stillingaskrá hvers forrits, í `env`-blokkinni í
@@ -134,6 +152,10 @@ afritum sem þú þarft ekki.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Enginn lykill fyrir Bandaríkin. Leit virkar fyrir nokkur köll á dag. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Kynningarlykillinn er uppurinn. Bættu við eigin lykli. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Lykillinn er rangur, eða ekki enn staðfestur úr tölvupóstinum. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Lykillinn vantar, er rangur eða afturkallaður. Afritaðu hann aftur, eða spurðu contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Lykillinn inniheldur bil eða annan staf sem lykill á ekki að hafa. Límdu hann inn aftur án aukatexta. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Vefsíðan hafnaði beiðninni. Fontes sniðgengur það ekki; opnaðu síðuna í vafra. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Bíddu til miðnættis að tíma Nýja-Sjálands. |
 
 Tómt gildi telst sem enginn lykill.
 

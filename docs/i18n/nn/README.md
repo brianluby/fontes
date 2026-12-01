@@ -112,7 +112,7 @@ appane før du køyrer det. Detaljar:
 
 **Windows:** installasjonsprogrammet er ikkje kodesignert enno, så Windows viser «Windows protected your PC» før det startar. Klikk **More info**, og så **Run anyway** ([kvifor](../../CODE_SIGNING.md)). Viser du berre Claude Desktop, unngår `.mcpb`-fila denne skjermen.
 
-Somme kjelder krev ein gratis nøkkel: sjå [KEYS.md](KEYS.md).
+Somme kjelder krev ein gratis nøkkel: sjå [KEYS.md](KEYS.md). New Zealand fungerer med din eigen gratis nøkkel (utan han svarer det frå Lexifina sitt register).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Dekningskatalogen til Fontes: Dekt: 72 av 125." width="880"></picture></a></p>
@@ -373,7 +373,7 @@ Fontes er ein stdio-MCP-server: ein MCP-klient startar han, du køyrer han ikkje
 <summary>Valfrie miljøvariablar</summary>
 
 Valfrie miljøvariablar: `WLM_US_GOVINFO_KEY` (gratis api.data.gov-nøkkel for søk i amerikansk
-rettspraksis), `WLM_US_COURTLISTENER_KEY` (ditt eige gratis CourtListener-token: rettspraksis frå delstatsdomstolar i USA, av utan det), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Frankrike er av utan
+rettspraksis), `WLM_US_COURTLISTENER_KEY` (ditt eige gratis CourtListener-token: rettspraksis frå delstatsdomstolar i USA, av utan det), `WLM_NZ_LEGISLATION_KEY` (din eigen gratis nøkkel frå New Zealand Parliamentary Counsel Office: New Zealand blir lese frå den offisielle sida; utan nøkkelen frå Lexifina sitt register), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Frankrike er av utan
 dei: gratis piste.gouv.fr-app som abonnerer på Judilibre og Légifrance, steg i `research/fr.md`),
 `WLM_PERMITTED=<codes>` (slår på kjelder der vilkåra krev løyve, berre når du
 har det), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (slår av Lexifina sitt register: `get_law_on_date`, `get_law_history` og dei 91 landa som blir lesne gjennom det).

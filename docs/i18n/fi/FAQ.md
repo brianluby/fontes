@@ -44,6 +44,7 @@ Lähes kaikilla lainkäyttöalueilla et. Jotkin lähteet tarvitsevat maksuttoman
   sallii vain noin 10 hakua päivässä IP-osoitetta kohden. Maksuton api.data.gov-avain muuttujassa
   `WLM_US_GOVINFO_KEY` nostaa rajaa.
 - **Yhdysvaltojen osavaltioiden tuomioistuimet:** kyllä. Osavaltioiden oikeuskäytäntö (`us-states`) on pois päältä, kunnes asetat `WLM_US_COURTLISTENER_KEY`:n omaksi ilmaiseksi CourtListenerin API-tunnukseksesi. CourtListenerin ylläpitäjä on voittoa tavoittelematon Free Law Project; se ei ole virallinen lähde, ja jokainen vastaus kertoo tämän.
+- **Uusi-Seelanti:** valinnainen. Ilman avainta Uuden-Seelannin lainsäädäntöön vastataan edelleen Lexifinan tietueesta kuten ennen. Kun asetat `WLM_NZ_LEGISLATION_KEY`:n (oma maksuton avaimesi Parliamentary Counsel Officelta, sähköpostilla osoitteeseen contact@pco.govt.nz), Fontes lukee lait legislation.govt.nz:stä. Avain on henkilökohtainen, ja se lähetetään vain tälle sivustolle ja sen API:lle.
 
 Aseta nämä Fontes-palvelimen ympäristömuuttujiksi sovelluksesi MCP-asetuksissa. Asennusohjelmat
 kysyvät niitä asennuksen jälkeen, ja niiden **Add or change keys** -käynnistin muuttaa niitä

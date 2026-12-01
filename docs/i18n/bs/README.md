@@ -109,7 +109,7 @@ i zatvorite te aplikacije prije nego što ga pokrenete. Detalji: [INSTALL.md](IN
 
 **Windows:** instalater još nije potpisan kodom, pa Windows prikazuje "Windows protected your PC" prije pokretanja. Kliknite **More info**, pa **Run anyway** ([zašto](../../CODE_SIGNING.md)). Ako koristite samo Claude Desktop, `.mcpb` fajl izbjegava ovaj ekran.
 
-Nekim izvorima je potreban besplatan ključ: pogledajte [KEYS.md](KEYS.md).
+Nekim izvorima je potreban besplatan ključ: pogledajte [KEYS.md](KEYS.md). Novi Zeland radi sa vašim vlastitim besplatnim ključem (bez njega odgovara iz zapisa Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Katalog pokrivenosti za Fontes: Pokriveno: 72 od 125." width="880"></picture></a></p>
@@ -394,7 +394,7 @@ Fontes je stdio MCP server: pokreće ga MCP klijent, ne pokrećete ga ručno.
 <summary>Opcionalne varijable okruženja</summary>
 
 Opcionalne varijable okruženja: `WLM_US_GOVINFO_KEY` (besplatan ključ za api.data.gov za
-pretragu sudske prakse SAD-a), `WLM_US_COURTLISTENER_KEY` (vlastiti besplatan CourtListener token: sudska praksa država SAD-a, bez njega je isključena), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (bez njih
+pretragu sudske prakse SAD-a), `WLM_US_COURTLISTENER_KEY` (vlastiti besplatan CourtListener token: sudska praksa država SAD-a, bez njega je isključena), `WLM_NZ_LEGISLATION_KEY` (vlastiti besplatan ključ iz Parliamentary Counsel Office za Novi Zeland: Novi Zeland se čita sa zvanične stranice; bez njega, iz zapisa Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (bez njih
 je Francuska isključena: besplatna piste.gouv.fr aplikacija pretplaćena na Judilibre i
 Légifrance, koraci u `research/fr.md`), `WLM_PERMITTED=<codes>` (uključuje izvore čiji uslovi
 zahtijevaju dozvolu, tek kada je imate), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (isključuje zapis Lexifina: `get_law_on_date`, `get_law_history` i 91 zemlju koja se čita preko njega).

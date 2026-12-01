@@ -100,7 +100,7 @@ Fontes خادم MCP مجاني ومفتوح المصدر. يتيح لتطبيق 
 
 **Windows:** المثبِّت غير موقَّع بشهادة توقيع الكود بعد، لذلك يعرض Windows تحذير "Windows protected your PC" قبل تشغيله. انقر **More info** ثم **Run anyway** ([لماذا](../../CODE_SIGNING.md)). إذا كنت تستخدم Claude Desktop فقط، فإن ملف `.mcpb` يتجنب هذه الشاشة.
 
-بعض المصادر تحتاج إلى مفتاح مجاني: راجع [KEYS.md](KEYS.md).
+بعض المصادر تحتاج إلى مفتاح مجاني: راجع [KEYS.md](KEYS.md). تعمل نيوزيلندا بمفتاحك المجاني الخاص (ومن دونه تجيب من سجل Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="دليل تغطية Fontes: المُغطّى: 72 من 125." width="880"></picture></a></p>
@@ -358,7 +358,7 @@ Fontes خادم MCP يعمل عبر stdio: يشغّله عميل MCP، ولا ت
 <summary>متغيرات البيئة الاختيارية</summary>
 
 متغيرات البيئة الاختيارية: `WLM_US_GOVINFO_KEY` (مفتاح api.data.gov مجاني للبحث في الأحكام
-القضائية الأمريكية)، `WLM_US_COURTLISTENER_KEY` (رمز CourtListener المجاني الخاص بك: الأحكام القضائية للولايات الأمريكية، معطّلة بدونه)، `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (فرنسا معطّلة
+القضائية الأمريكية)، `WLM_US_COURTLISTENER_KEY` (رمز CourtListener المجاني الخاص بك: الأحكام القضائية للولايات الأمريكية، معطّلة بدونه)، `WLM_NZ_LEGISLATION_KEY` (مفتاحك المجاني الخاص من Parliamentary Counsel Office في نيوزيلندا: تُقرأ نيوزيلندا من الموقع الرسمي؛ ومن دونه، من سجل Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (فرنسا معطّلة
 بدونهما: تطبيق مجاني على piste.gouv.fr مشترك في Judilibre وLégifrance، والخطوات في `research/fr.md`)،
 `WLM_PERMITTED=<codes>` (لتفعيل المصادر التي تتطلب شروطها إذنًا، فقط بعد حصولك عليه)،
 `FONTES_NO_UPDATE_CHECK=1`، `WLM_LEXIFINA=0` (لإيقاف سجل Lexifina: `get_law_on_date` و`get_law_history` والدول الـ91 التي تُقرأ عبره).

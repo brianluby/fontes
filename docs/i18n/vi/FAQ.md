@@ -44,6 +44,7 @@ Với hầu hết mọi phạm vi tài phán, không. Một số nguồn cần k
   chỉ cho phép khoảng 10 lượt tìm kiếm mỗi ngày cho mỗi địa chỉ IP. Một khóa api.data.gov miễn phí trong
   `WLM_US_GOVINFO_KEY` sẽ nâng giới hạn này.
 - **Tòa án tiểu bang Hoa Kỳ:** có. Án lệ tiểu bang (`us-states`) bị tắt cho đến khi bạn đặt `WLM_US_COURTLISTENER_KEY` bằng API token CourtListener miễn phí của riêng bạn. CourtListener do tổ chức phi lợi nhuận Free Law Project vận hành; đây không phải nguồn chính thức, và mọi câu trả lời đều nêu rõ điều đó.
+- **New Zealand:** tùy chọn. Không có khóa, luật New Zealand vẫn trả lời từ bản ghi của Lexifina như trước. Với `WLM_NZ_LEGISLATION_KEY` (khóa miễn phí của riêng bạn từ Parliamentary Counsel Office, gửi email tới contact@pco.govt.nz), Fontes đọc từ legislation.govt.nz. Khóa mang tính cá nhân và chỉ được gửi tới trang đó và API của trang.
 
 Hãy đặt chúng làm biến môi trường cho máy chủ Fontes trong thiết lập MCP của ứng dụng. Các
 trình cài đặt hỏi các khóa này sau khi cài đặt, và trình khởi chạy **Add or change keys** của chúng

@@ -40,6 +40,7 @@ Codex、Cursor、VS Code、Gemini CLI など）が、125 の法域と国際裁�
 - **米国:** 任意です。判例検索はキーなしでも動作しますが、共有のデモキーでは IP アドレスごとに 1 日約 10 回
   しか検索できません。`WLM_US_GOVINFO_KEY` に無料の api.data.gov キーを設定すると、この上限が上がります。
 - **米国の州裁判所:** 必要です。`WLM_US_COURTLISTENER_KEY` に自分用の無料の CourtListener API トークンを設定するまで、州の判例検索（`us-states`）はオフです。CourtListener は非営利団体の Free Law Project が運営しています。公的な情報源ではなく、すべての回答にその旨が示されます。
+- **ニュージーランド:** 任意です。キーがない場合、ニュージーランドの法令は従来どおり Lexifina の記録から回答します。`WLM_NZ_LEGISLATION_KEY`（Parliamentary Counsel Office から、contact@pco.govt.nz へのメールで取得するご自身の無料キー）を設定すると、Fontes は legislation.govt.nz から読み込みます。キーは個人のもので、そのサイトとその API にのみ送信されます。
 
 これらは、アプリの MCP 設定で Fontes サーバーの環境変数として設定します。インストーラーはインストール後にこれらを尋ね、
 後から **Add or change keys** ランチャーで変更できます。

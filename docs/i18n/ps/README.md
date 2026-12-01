@@ -100,7 +100,7 @@ Windsurf، Gemini CLI، Zed، LM Studio او Cline کې، په هر هغه یو�
 [INSTALL.md](INSTALL.md#یو-کلیک-نصبوونکی-mac-او-windows).
 **Windows:** نصبوونکی لا تر اوسه د کوډ لاسلیک نه لري، نو Windows له چلولو مخکې «Windows protected your PC» ښيي. پر **More info** کلیک وکړئ، بیا پر **Run anyway** ([ولې](../../CODE_SIGNING.md)). که تاسو یوازې Claude Desktop کاروئ، `.mcpb` فایل دا سکرین مخنیوی کوي.
 
-ځینې سرچینې یوې وړیا کیلي (key) ته اړتیا لري: [KEYS.md](KEYS.md) وګورئ.
+ځینې سرچینې یوې وړیا کیلي (key) ته اړتیا لري: [KEYS.md](KEYS.md) وګورئ. نیوزیلینډ ستاسو د خپل وړیا کیلي سره کار کوي (له هغې پرته، دا د Lexifina د ریکارډ څخه ځواب ورکوي).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="د Fontes د پوښښ کتلاګ: پوښل شوي: 72 له 125 څخه." width="880"></picture></a></p>
@@ -361,7 +361,7 @@ Fontes یو stdio MCP سرور دی: یو MCP مراجع (client) یې پیلو�
 <summary>اختیاري چاپېریالي متغیرونه (environment variables)</summary>
 
 اختیاري چاپېریالي متغیرونه: `WLM_US_GOVINFO_KEY` (د امریکا د قضايي رویې د لټون لپاره وړیا api.data.gov کیلي)، `WLM_US_COURTLISTENER_KEY` (ستاسو خپل وړیا CourtListener token: د متحده ایالاتو د ایالتي محکمو قضايي رویه، له هغه پرته بنده)،
-`WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (له دوی پرته فرانسه بنده ده:
+`WLM_NZ_LEGISLATION_KEY` (ستاسو خپل وړیا کیلي د نیوزیلینډ د Parliamentary Counsel Office څخه: نیوزیلینډ د رسمي سایټ څخه لوستل کېږي؛ له هغې پرته د Lexifina د ریکارډ څخه)، `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (له دوی پرته فرانسه بنده ده:
 په piste.gouv.fr کې یو وړیا اپ چې په Judilibre او Légifrance کې ګډون ولري، ګامونه په `research/fr.md` کې)،
 `WLM_PERMITTED=<codes>` (هغه سرچینې فعالوي چې شرطونه یې اجازې ته اړتیا لري، یوازې هغه وخت چې
 هغه اجازه ولرئ)، `FONTES_NO_UPDATE_CHECK=1`، `WLM_LEXIFINA=0` (د Lexifina ریکارډ بند کړئ: `get_law_on_date`، `get_law_history` او هغه 91 هېوادونه چې له هغې لارې لوستل کېږي).

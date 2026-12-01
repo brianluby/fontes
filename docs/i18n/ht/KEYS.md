@@ -2,13 +2,14 @@
 
 # Kle API
 
-Prèske tout sous nan Fontes mache san kle. Twa bezwen yon kle gratis:
+Prèske tout sous nan Fontes mache san kle. Kat bezwen yon kle gratis:
 
 | Kle | Sa li debloke | San li |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Lafrans: Judilibre (desizyon tribinal) ak Légifrance (lejislasyon) | Lafrans etenn. `list_jurisdictions` montre l kòm inaktif. |
 | `WLM_US_GOVINFO_KEY` | Etazini: rechèch govinfo (opinyon tribinal federal yo, Statutes at Large, lwa piblik) | Fontes sèvi ak kle pataje `DEMO_KEY` la: anviwon 10 rechèch pa jou pou chak adrès IP. Pou louvri yon desizyon ou deja konnen ak US Code, ou pa bezwen kle. |
 | `WLM_US_COURTLISTENER_KEY` | Tribinal eta Etazini yo (`us-states`): opinyon tribinal siprèm ak tribinal apèl tout 50 eta yo ak DC, soti nan CourtListener | Jirisprudans eta Etazini yo etenn. `list_jurisdictions` montre l kòm inaktif. |
+| `WLM_NZ_LEGISLATION_KEY` | Nouvèl Zelann: lwa soti nan Parliamentary Counsel Office (legislation.govt.nz), editè ofisyèl la | Nouvèl Zelann toujou reponn ak dosye Lexifina a, jan li te fè avan (li pa editè ofisyèl la, epi li ka dèyè l). |
 
 Kle yo opsyonèl. Ou ka ajoute yo pita.
 
@@ -92,6 +93,23 @@ Kondisyon yo, an kout ([kondisyon konplè yo](https://wiki.free.law/c/terms/cour
 - Yon kont gratis pèmèt 5 demann pa minit, 50 pa èdtan ak 125 pa jou. Yon rechèch se yon demann; louvri yon desizyon se de. Yon manm Free Law Project jwenn limit ki pi wo.
 - CourtListener pa garanti egzaktitid. Verifye yon opinyon ak kopi tribinal la anvan ou konte sou li.
 
+## Nouvèl Zelann: Parliamentary Counsel Office (gratis)
+
+Avèk kle sa a, yo li lwa Nouvèl Zelann yo (Act ak règleman) nan editè ofisyèl la, legislation.govt.nz. San li, Nouvèl Zelann kontinye reponn ak dosye Lexifina a.
+
+1. Voye yon imèl bay contact@pco.govt.nz ak non ou ak poukisa ou vle yon kle (pou egzanp, "legal research with an AI assistant").
+2. Kle a rive pa imèl. Kle manntenè a te rive nan de jou; sa a pa yon pwomès.
+3. Lè ou itilize l, ou dakò ak [kondisyon itilizasyon API a](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) PCO a.
+4. Kouri **Ajoute oswa chanje kle** epi kole l kòm kle Nouvèl Zelann.
+
+Kondisyon, an kout:
+
+- Kle a pèsonèl pou ou: pa janm pataje l, epi pa mete l ansanm ak lojisyèl pou lòt moun.
+- Limit la se 10,000 demann pa jou pou chak kle (li rekòmanse minwi lè Nouvèl Zelann), ak 2,000 demann pou chak adrès IP nan 5 minit.
+- Lwa segondè ki pibliye pa yon ajans (pa PCO) soti nan yon sèvis pilòt epi li ka inexact oswa enkonplè (klòz 8). Fontes lis enstriman sa yo ak lyen yo. Li li sèlman lè tèks la nan legislation.govt.nz, epi li di sa ak avètisman an; lè tèks la nan pwòp sit ajans lan, li montre lyen yo epi li pa li l.
+- Fontes li dènye vèsyon yon lwa. Ansyen vèsyon yo (`get_law_on_date`, `get_law_history`) toujou soti nan dosye Lexifina a.
+- Kle a voye sèlman bay `api.legislation.govt.nz` ak `www.legislation.govt.nz`, nan yon header, sou https. Li pa voye bay yon lòt adrès, menm apre yon redirection.
+
 ## Ki kote kle yo estoke
 
 - **Ak enstalatè a oswa alamen:** an tèks klè nan fichye konfigirasyon MCP chak aplikasyon, nan blòk `env`
@@ -134,6 +152,10 @@ kopi ou pa bezwen yo.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Pa gen kle pou Etazini. Rechèch la mache pou kèk apèl pa jou. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Kle demo a fini. Ajoute pwòp kle ou. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Kle a pa bon, oswa ou poko konfime l nan imèl la. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Kle a manke, li pa bon, oswa yo revoke l. Kopye l ankò, oswa mande contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Valè a gen yon espas oswa yon lòt karaktè yon kle pa genyen. Kole l ankò san tèks siplemantè. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Sit la refize demann nan. Fontes pa kontoune sa; louvri paj la nan yon navigatè. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Tann jiska minwi lè Nouvèl Zelann. |
 
 Yon valè vid konte kòm pa gen kle.
 

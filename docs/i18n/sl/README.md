@@ -115,7 +115,7 @@ zaženete. Podrobnosti:
 
 **Windows:** namestitveni program še ni podpisan s kodo, zato Windows pred zagonom prikaže opozorilo »Windows protected your PC«. Kliknite **More info** in nato **Run anyway** ([zakaj](../../CODE_SIGNING.md)). Če uporabljate samo Claude Desktop, se datoteka `.mcpb` temu zaslonu izogne.
 
-Nekateri viri potrebujejo brezplačen ključ: glejte [KEYS.md](KEYS.md).
+Nekateri viri potrebujejo brezplačen ključ: glejte [KEYS.md](KEYS.md). Nova Zelandija je na voljo z lastnim brezplačnim ključem (brez njega odgovarja iz zapisa Lexifine).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Katalog pokritosti orodja Fontes: Pokrito: 72 od 125." width="880"></picture></a></p>
@@ -402,7 +402,7 @@ Fontes je strežnik MCP stdio: zažene ga odjemalec MCP, vi ga ne zaganjate roč
 <summary>Neobvezne spremenljivke okolja</summary>
 
 Neobvezne spremenljivke okolja: `WLM_US_GOVINFO_KEY` (brezplačen ključ api.data.gov za iskanje
-sodne prakse ZDA), `WLM_US_COURTLISTENER_KEY` (vaš lasten brezplačen žeton CourtListener: sodna praksa zveznih držav ZDA, brez njega izklopljena), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (brez njiju je
+sodne prakse ZDA), `WLM_US_COURTLISTENER_KEY` (vaš lasten brezplačen žeton CourtListener: sodna praksa zveznih držav ZDA, brez njega izklopljena), `WLM_NZ_LEGISLATION_KEY` (vaš lasten brezplačen ključ Parliamentary Counsel Office za Novo Zelandijo: Nova Zelandija se bere z uradne strani, brez njega iz zapisa Lexifine), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (brez njiju je
 Francija izklopljena: brezplačna aplikacija na piste.gouv.fr, naročena na Judilibre in
 Légifrance, koraki v `research/fr.md`), `WLM_PERMITTED=<codes>` (vklopi vire, katerih pogoji
 zahtevajo dovoljenje, šele ko ga imate), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (izklopi zapis Lexifine: `get_law_on_date`, `get_law_history` in 91 držav, ki se berejo prek njega).

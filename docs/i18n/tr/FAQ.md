@@ -40,6 +40,7 @@ Neredeyse her yargı alanı için hayır. Bazı kaynaklar ücretsiz bir anahtar 
   ortak demo anahtarı IP adresi başına günde yalnızca yaklaşık 10 aramaya izin verir.
   `WLM_US_GOVINFO_KEY` içine konan ücretsiz bir api.data.gov anahtarı bu sınırı yükseltir.
 - **ABD eyalet mahkemeleri:** evet. Eyalet içtihadı (`us-states`), `WLM_US_COURTLISTENER_KEY` değerini kendi ücretsiz CourtListener API token'ınıza ayarlayana kadar kapalıdır. CourtListener, kâr amacı gütmeyen Free Law Project tarafından işletilir; resmî bir kaynak değildir ve her yanıt bunu belirtir.
+- **Yeni Zelanda:** isteğe bağlı. Anahtar olmadan Yeni Zelanda mevzuatı önceki gibi Lexifina'nın kaydından yanıt vermeye devam eder. `WLM_NZ_LEGISLATION_KEY` (Parliamentary Counsel Office'ten kendi ücretsiz anahtarınız, contact@pco.govt.nz adresine e-posta ile) ile Fontes bunu legislation.govt.nz'den okur. Anahtar kişiseldir ve yalnızca o siteye ve API'sine gönderilir.
 
 Bunları uygulamanızın MCP ayarlarında Fontes sunucusu için ortam değişkenleri olarak ayarlayın.
 Kurulum programları kurulumdan sonra bunları sorar ve **Anahtar ekle veya değiştir**

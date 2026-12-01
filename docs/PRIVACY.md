@@ -44,6 +44,10 @@ took, never what was asked; Fontes cannot check that, and Lexifina's own terms a
 your IP address, as any web server does. To turn Lexifina off completely, set `WLM_LEXIFINA=0`;
 those two tools and countries then stop working and nothing is sent there.
 
+**5. The New Zealand key (only if you set one).** `WLM_NZ_LEGISLATION_KEY` is sent only to
+`api.legislation.govt.nz` and `www.legislation.govt.nz`, in a request header and never in a web
+address. Fontes does not follow a redirect with it, and its own error messages do not repeat it.
+
 ## Where it goes and how long it is kept
 
 Usage counts and bug reports go to a small server run by the Fontes developer

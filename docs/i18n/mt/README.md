@@ -112,7 +112,7 @@ Dettalji:
 
 **Windows:** l-installer għadu mhux iffirmat bil-kodiċi, għalhekk Windows juri "Windows protected your PC" qabel ma jaħdem. Agħfas **More info**, imbagħad **Run anyway** ([għaliex](../../CODE_SIGNING.md)). Jekk tuża biss Claude Desktop, il-fajl `.mcpb` jevita dan l-iskrin.
 
-Xi sorsi jeħtieġu ċavetta b'xejn: ara [KEYS.md](KEYS.md).
+Xi sorsi jeħtieġu ċavetta b'xejn: ara [KEYS.md](KEYS.md). New Zealand taħdem b'ċavetta b'xejn tiegħek stess (mingħajrha twieġeb mir-rekord ta' Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Katalgu tal-kopertura ta' Fontes: Koperti: 72 minn 125." width="880"></picture></a></p>
@@ -378,7 +378,7 @@ Fontes huwa server MCP stdio: jibdieh klijent MCP, mhux int tħaddmu bl-idejn.
 <summary>Varjabbli tal-ambjent mhux obbligatorji</summary>
 
 Varjabbli tal-ambjent mhux obbligatorji: `WLM_US_GOVINFO_KEY` (ċavetta b'xejn ta' api.data.gov
-għat-tfittxija tal-ġurisprudenza tal-Istati Uniti), `WLM_US_COURTLISTENER_KEY` (it-token ta' CourtListener b'xejn tiegħek stess: ġurisprudenza tal-qrati statali tal-Istati Uniti, mitfija mingħajru), `WLM_FR_PISTE_CLIENT_ID` +
+għat-tfittxija tal-ġurisprudenza tal-Istati Uniti), `WLM_US_COURTLISTENER_KEY` (it-token ta' CourtListener b'xejn tiegħek stess: ġurisprudenza tal-qrati statali tal-Istati Uniti, mitfija mingħajru), `WLM_NZ_LEGISLATION_KEY` (iċ-ċavetta b'xejn tiegħek stess mill-Parliamentary Counsel Office ta' New Zealand: New Zealand tinqara mis-sit uffiċjali; mingħajrha, mir-rekord ta' Lexifina), `WLM_FR_PISTE_CLIENT_ID` +
 `WLM_FR_PISTE_CLIENT_SECRET` (Franza hija mitfija mingħajrhom: app b'xejn ta' piste.gouv.fr
 abbonata għal Judilibre u Légifrance, il-passi f'`research/fr.md`), `WLM_PERMITTED=<codes>`
 (tixgħel sorsi li t-termini tagħhom jeħtieġu permess, biss meta jkollok dak il-permess),

@@ -37,6 +37,7 @@ Cursor、VS Code、Gemini CLI 等）在法院和政府网站上实时检索裁�
 - **美国：** 可选。判例检索无需密钥即可使用，但共享的演示密钥每个 IP 地址每天只允许约 10 次检索。将免费的
   api.data.gov 密钥设置在 `WLM_US_GOVINFO_KEY` 中可提高这一限额。
 - **美国州法院：** 需要。在您将 `WLM_US_COURTLISTENER_KEY` 设置为您自己的免费 CourtListener API 令牌之前，州判例（`us-states`）处于关闭状态。CourtListener 由非营利组织 Free Law Project 运营；它不是官方来源，每条回答都会说明这一点。
+- **新西兰：** 可选。没有密钥时，新西兰法律仍像以前一样从 Lexifina 的记录中回答。使用 `WLM_NZ_LEGISLATION_KEY`（您自己的免费密钥，通过电子邮件发送至 contact@pco.govt.nz 向 Parliamentary Counsel Office 申请）时，Fontes 会从 legislation.govt.nz 读取。该密钥属于您个人，仅发送至该网站及其 API。
 
 请在您应用的 MCP 设置中将这些设置为 Fontes 服务器的环境变量。安装程序会在安装完成后询问这些
 密钥，以后也可以通过其 **Add or change keys** 启动器进行更改。

@@ -103,7 +103,7 @@ need rakendused enne selle käivitamist. Üksikasjad:
 
 **Windows:** paigaldajat pole veel koodiga allkirjastatud, seetõttu näitab Windows enne selle käivitamist teadet „Windows protected your PC“. Klõpsake **More info** ja seejärel **Run anyway** ([miks](../../CODE_SIGNING.md)). Kui kasutate ainult Claude Desktopi, väldib `.mcpb`-fail seda ekraani.
 
-Mõni allikas vajab tasuta võtit: vt [KEYS.md](KEYS.md).
+Mõni allikas vajab tasuta võtit: vt [KEYS.md](KEYS.md). Uus-Meremaa töötab teie enda tasuta võtmega (ilma selleta vastatakse Lexifina registri põhjal).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontese katvuse kataloog: Kaetud: 72 / 125." width="880"></picture></a></p>
@@ -364,7 +364,7 @@ Fontes on stdio MCP-server: MCP-klient käivitab selle, teie ise seda käsitsi e
 <summary>Valikulised keskkonnamuutujad</summary>
 
 Valikulised keskkonnamuutujad: `WLM_US_GOVINFO_KEY` (tasuta api.data.gov võti USA
-kohtupraktika otsinguks), `WLM_US_COURTLISTENER_KEY` (teie oma tasuta CourtListeneri tunnus: USA osariikide kohtupraktika, ilma selleta välja lülitatud), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Prantsusmaa on ilma
+kohtupraktika otsinguks), `WLM_US_COURTLISTENER_KEY` (teie oma tasuta CourtListeneri tunnus: USA osariikide kohtupraktika, ilma selleta välja lülitatud), `WLM_NZ_LEGISLATION_KEY` (teie enda tasuta võti Uus-Meremaa Parliamentary Counsel Office'ilt: Uus-Meremaad loetakse ametlikult saidilt; ilma selleta Lexifina registri põhjal), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Prantsusmaa on ilma
 nendeta välja lülitatud: tasuta piste.gouv.fr rakendus, mis on tellinud Judilibre ja Légifrance'i, sammud failis `research/fr.md`),
 `WLM_PERMITTED=<codes>` (lülitab sisse allikad, mille kasutustingimused nõuavad luba, ainult siis, kui teil
 see on), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (lülitab Lexifina registri välja: `get_law_on_date`, `get_law_history` ja selle kaudu loetavad 91 riiki).

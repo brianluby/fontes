@@ -42,6 +42,8 @@ cache, që zëvendësohet çdo herë); ai nuk dërgohet kurrë më vete.
 
 **4. Lexifina (aktiv si parazgjedhje).** `get_law_on_date`, `get_law_history`, 91 vendet dhe aktet e Indisë lexohen përmes regjistrit të ligjit të Lexifina, prandaj shkojnë te Lexifina po ashtu si te faqja zyrtare, ose në vend të saj. Fjalët tuaja të kërkimit, citimet dhe datat shkojnë te serveri falas i Lexifina, `global-law.lexifina.com`, që drejtohet nga Lexifina, jo nga zhvilluesit e Fontes. Lexifina dokumenton se serveri i saj regjistron cilin mjet u thirr dhe sa zgjati, kurrë atë që u pyet; Fontes nuk mund ta kontrollojë këtë, dhe zbatohen kushtet e vetë Lexifina. Lexifina sheh adresën tuaj IP, si çdo server web. Për ta çaktivizuar plotësisht Lexifina, vendosni `WLM_LEXIFINA=0`; ato dy mjete dhe vendet atëherë nuk funksionojnë më, dhe asgjë nuk dërgohet atje.
 
+**5. Çelësi i Zelandës së Re (vetëm nëse e vendosni).** `WLM_NZ_LEGISLATION_KEY` dërgohet vetëm te `api.legislation.govt.nz` dhe `www.legislation.govt.nz`, në një header kërkese dhe kurrë në një adresë web. Fontes nuk ndjek një ridrejtim me të, dhe mesazhet e veta të gabimit nuk e përsërisin.
+
 ## Ku shkon dhe sa kohë ruhet
 
 Numërimet e përdorimit dhe raportet e gabimeve shkojnë në një server të vogël që drejtohet nga

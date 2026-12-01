@@ -43,6 +43,7 @@ Pentru aproape toate jurisdicțiile, nu. Unele surse necesită o cheie gratuită
   permite doar aproximativ 10 căutări pe zi pentru fiecare adresă IP. O cheie api.data.gov gratuită în
   `WLM_US_GOVINFO_KEY` crește această limită.
 - **Instanțele statale din SUA:** da. Jurisprudența statală (`us-states`) este dezactivată până când setați `WLM_US_COURTLISTENER_KEY` cu propriul token API CourtListener gratuit. CourtListener este administrat de organizația non-profit Free Law Project; nu este o sursă oficială, iar fiecare răspuns spune acest lucru.
+- **Noua Zeelandă:** opțional. Fără cheie, legislația Noii Zeelande răspunde în continuare din registrul legii al Lexifina, ca înainte. Cu `WLM_NZ_LEGISLATION_KEY` (cheia dumneavoastră gratuită de la Parliamentary Counsel Office, prin e-mail la contact@pco.govt.nz), Fontes o citește de pe legislation.govt.nz. Cheia este personală și este trimisă doar către acel site și API-ul său.
 
 Setați-le ca variabile de mediu pentru serverul Fontes în setările MCP ale aplicației. Programele
 de instalare vi le cer după instalare, iar lansatorul lor **Adăugați sau modificați

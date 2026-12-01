@@ -2,13 +2,14 @@
 
 # Çelësat API
 
-Pothuajse çdo burim në Fontes funksionon pa çelës. Tre prej tyre kërkojnë një çelës falas:
+Pothuajse çdo burim në Fontes funksionon pa çelës. Katër prej tyre kërkojnë një çelës falas:
 
 | Çelësi | Çfarë hap | Pa të |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Franca: Judilibre (vendime gjyqësore) dhe Légifrance (legjislacion) | Franca është joaktive. `list_jurisdictions` e tregon si joaktive. |
 | `WLM_US_GOVINFO_KEY` | Shtetet e Bashkuara: kërkimi govinfo (opinionet e gjykatave federale, Statutes at Large, ligjet publike) | Fontes përdor `DEMO_KEY` e përbashkët: rreth 10 kërkime në ditë për adresë IP. Hapja e një vendimi të njohur dhe US Code nuk kërkojnë çelës. |
 | `WLM_US_COURTLISTENER_KEY` | Gjykatat shtetërore të SHBA-së (`us-states`): opinionet e gjykatave supreme dhe të apelit të të 50 shteteve dhe të DC-së, nga CourtListener | Praktika gjyqësore e shteteve të SHBA-së është joaktive. `list_jurisdictions` e shfaq si joaktive. |
+| `WLM_NZ_LEGISLATION_KEY` | Zelanda e Re: legjislacioni nga Zyra e Këshilltarëve Ligjorë të Parlamentit (legislation.govt.nz), botuesi zyrtar | Zelanda e Re përgjigjet akoma nga regjistri i Lexifina-s, si më parë (jo botuesi zyrtar, dhe mund të vonohet). |
 
 Çelësat janë opsionalë. Mund t'i shtoni më vonë.
 
@@ -102,6 +103,23 @@ Kushtet, shkurtimisht ([kushtet e plota](https://wiki.free.law/c/terms/courtlist
 - Një llogari falas lejon 5 kërkesa në minutë, 50 në orë dhe 125 në ditë. Një kërkim është një kërkesë; hapja e një vendimi janë dy. Anëtarësimi në Free Law Project i rrit kufijtë.
 - CourtListener nuk garanton saktësinë. Kontrolloni një opinion me kopjen e gjykatës përpara se të mbështeteni te ai.
 
+## Zelanda e Re: Zyra e Këshilltarëve Ligjorë të Parlamentit (falas)
+
+Me këtë çelës, legjislacioni i Zelandës së Re (aktet dhe rregulloret) lexohet nga botuesi zyrtar, legislation.govt.nz. Pa të, Zelanda e Re vazhdon të përgjigjet nga regjistri i Lexifina-s.
+
+1. Shkruajini contact@pco.govt.nz me emrin tuaj dhe arsyen pse dëshironi një çelës (për shembull, „kërkim juridik me një asistent AI“).
+2. Çelësi vjen me email. Ai i mirëmbajtësit mbërriti brenda dy ditësh; kjo nuk është premtim.
+3. Duke e përdorur, pranoni [kushtet e përdorimit të API-t](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) të PCO-s.
+4. Ekzekutoni **Shto ose ndrysho çelësat** dhe ngjiteni si çelësin e Zelandës së Re.
+
+Kushtet, shkurtimisht:
+
+- Çelësi është personal: mos e ndani kurrë dhe mos e paketoni me softuer për të tjerët.
+- Kufiri është 10.000 kërkesa në ditë për çelës (rivendoset në mesnatën e kohës së Zelandës së Re), dhe 2.000 kërkesa për adresë IP në 5 minuta.
+- Legjislacioni dytësor i botuar nga një agjenci (jo nga PCO) vjen nga një shërbim pilot dhe mund të jetë i pasaktë ose i paplotë (klauzola 8). Fontes i shfaq këto instrumente me lidhjet e tyre. E lexon vetëm kur teksti i tyre është në legislation.govt.nz, dhe e thotë këtë me paralajmërimin; kur teksti është në faqen e vetë agjencisë, shfaq lidhjet dhe nuk e lexon.
+- Fontes lexon versionin më të ri të një ligji. Versionet e mëparshme (`get_law_on_date`, `get_law_history`) vijnë akoma nga regjistri i Lexifina-s.
+- Çelësi dërgohet vetëm te `api.legislation.govt.nz` dhe `www.legislation.govt.nz`, në një header, përmes https. Nuk dërgohet në asnjë adresë tjetër, as pas një ridrejtimi.
+
 ## Ku ruhen çelësat
 
 - **Instaluesi ose me dorë:** si tekst i thjeshtë në skedarin e konfigurimit MCP të çdo
@@ -146,6 +164,10 @@ Fshini kopjet e vjetra që nuk ju duhen.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Nuk ka çelës për SHBA-në. Kërkimi funksionon për disa thirrje në ditë. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Çelësi demo është shteruar. Shtoni çelësin tuaj. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Çelësi është i gabuar, ose ende nuk është konfirmuar nga email-i. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Çelësi mungon, është i gabuar ose është revokuar. Kopjojeni përsëri, ose pyesni contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Çelësi përmban një hapësirë ose karakter tjetër që një çelës nuk e ka. Ngjiteni përsëri pa tekst shtesë. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Faqja refuzoi kërkesën. Fontes nuk e anashkalon; hapeni faqen në një shfletues. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Prisni deri në mesnatën e kohës së Zelandës së Re. |
 
 Një vlerë bosh llogaritet si mungesë çelësi.
 

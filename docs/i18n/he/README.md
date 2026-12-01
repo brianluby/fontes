@@ -108,7 +108,7 @@ Fontes הוא שרת MCP חינמי בקוד פתוח. הוא מאפשר ליי�
 
 **Windows:** תוכנית ההתקנה עדיין לא חתומה בקוד, ולכן Windows מציג "Windows protected your PC" לפני שהיא פועלת. לחצו על **More info**, ואז על **Run anyway** ([למה](../../CODE_SIGNING.md)). אם אתם משתמשים רק ב-Claude Desktop, קובץ ה-`.mcpb` נמנע מהמסך הזה.
 
-חלק מהמקורות דורשים מפתח חינמי: ראו [KEYS.md](KEYS.md).
+חלק מהמקורות דורשים מפתח חינמי: ראו [KEYS.md](KEYS.md). ניו זילנד פעילה עם מפתח חינמי משלכם (בלעדיו היא עונה מהרישום של Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="קטלוג הכיסוי של Fontes: מכוסים: 72 מתוך 125." width="880"></picture></a></p>
@@ -387,7 +387,7 @@ Fontes הוא שרת MCP מסוג stdio: לקוח MCP מפעיל אותו, לא 
 <summary>משתני סביבה אופציונליים</summary>
 
 משתני סביבה אופציונליים: `WLM_US_GOVINFO_KEY` (מפתח api.data.gov חינמי לחיפוש בפסיקה
-האמריקנית), `WLM_US_COURTLISTENER_KEY` (אסימון CourtListener חינמי משלכם: פסיקת מדינות ארצות הברית, כבויה בלעדיו), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (בלעדיהם צרפת כבויה:
+האמריקנית), `WLM_US_COURTLISTENER_KEY` (אסימון CourtListener חינמי משלכם: פסיקת מדינות ארצות הברית, כבויה בלעדיו), `WLM_NZ_LEGISLATION_KEY` (מפתח חינמי משלכם מ-Parliamentary Counsel Office של ניו זילנד: החקיקה של ניו זילנד נקראת מהאתר הרשמי; בלעדיו, מהרישום של Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (בלעדיהם צרפת כבויה:
 אפליקציה חינמית ב-piste.gouv.fr עם מינוי ל-Judilibre ול-Légifrance, השלבים בקובץ `research/fr.md`),
 `WLM_PERMITTED=<codes>` (הפעלת מקורות שתנאיהם דורשים רשות, רק לאחר שקיבלתם אותה),
 `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (כיבוי הרשומה של Lexifina: `get_law_on_date`, `get_law_history` ו-91 המדינות הנקראות דרכה).

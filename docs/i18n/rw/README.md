@@ -103,7 +103,7 @@ ya mudasobwa yawe muri [verisiyo iheruka gusohoka](https://github.com/ykarapazar
 ufunge izo porogaramu mbere yo kuyikoresha.Ibisobanuro: [INSTALL.md](INSTALL.md#porogaramu-yo-gushyiraho-ukanze-rimwe-mac-na-windows).
 **Windows:** porogaramu yo gushyiraho ntiragira umukono wa code, bityo Windows yerekana "Windows protected your PC" mbere yo kuyikoresha. Kanda **More info**, hanyuma **Run anyway** ([impamvu](../../CODE_SIGNING.md)). Niba ukoresha Claude Desktop gusa, dosiye ya `.mcpb` irinda iyi ecran.
 
-Inkomoko zimwe zikenera urufunguzo rw'ubuntu: reba [KEYS.md](KEYS.md).
+Inkomoko zimwe zikenera urufunguzo rw'ubuntu: reba [KEYS.md](KEYS.md). Nyuzelande ikora ukoresheje urufunguzo rwawe rw'ubuntu (rutabaho, isubiza mu ibaruramakuru rya Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Urutonde rw'ibyo Fontes igeraho: Bigerwaho: 72 kuri 125." width="880"></picture></a></p>
@@ -365,7 +365,7 @@ Fontes ni seriveri MCP ya stdio: itangizwa na client ya MCP, ntuyitangiza n'into
 <summary>Environment variables zitari itegeko</summary>
 
 Environment variables zitari itegeko: `WLM_US_GOVINFO_KEY` (urufunguzo rw'ubuntu rwa api.data.gov rwo
-gushakisha imanza za Leta Zunze Ubumwe za Amerika), `WLM_US_COURTLISTENER_KEY` (token yawe bwite y'ubuntu ya CourtListener: imanza z'inkiko za Leta zigize Leta Zunze Ubumwe za Amerika, zirafunze idahari), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
+gushakisha imanza za Leta Zunze Ubumwe za Amerika), `WLM_US_COURTLISTENER_KEY` (token yawe bwite y'ubuntu ya CourtListener: imanza z'inkiko za Leta zigize Leta Zunze Ubumwe za Amerika, zirafunze idahari), `WLM_NZ_LEGISLATION_KEY` (urufunguzo rwawe rw'ubuntu rwa New Zealand Parliamentary Counsel Office: Nyuzelande isomwa ku rubuga rwa Leta; rutabaho, ruvuye mu ibaruramakuru rya Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
 (u Bufaransa burafunze bitabaye ibyo: porogaramu y'ubuntu ya piste.gouv.fr yiyandikishije kuri Judilibre
 na Légifrance, intambwe ziri muri `research/fr.md`), `WLM_PERMITTED=<codes>` (fungura inkomoko amabwiriza
 yazo asaba uruhushya, gusa niba urufite), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (bihagarika ibaruramakuru rya Lexifina: `get_law_on_date`, `get_law_history` n'ibihugu 91 bisomwa binyuze muri ryo).

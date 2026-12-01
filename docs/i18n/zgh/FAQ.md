@@ -41,6 +41,7 @@ Fontes ⵉⵔⵏⵓ ⴰⵙⵍⵖⵓ "ⴰⵙⴰⴳⵎ ⵓⵔ ⵉⴳⵉⵏ ⴰⵏ�
   ⵉⵜⵜⵓⴱⴹⴰⵏ ⵓⵔ ⵜⵜⴰⴵⴰ ⵖⴰⵙ ⵎⴰ ⵢⴰⵡⵙⵏ 10 ⵏ ⵓⵔⵣⵣⵓ ⴽⵓ ⴰⵙⵙ ⵉ ⴽⵓ ⵜⴰⵏⵙⴰ IP. ⵢⴰⵜ ⵜⵙⴰⵔⵓⵜ ⵜⴰⵍⴰⵡⴰⵏⵜ ⵏ api.data.gov ⴳ
   `WLM_US_GOVINFO_KEY` ⵜⵙⵙⴰⵍⴰⵢ ⵜ.
 - **ⵜⵎⵃⴽⵎⵉⵏ ⵏ ⵜⵡⵉⵍⴰⵢⵉⵏ ⵏ US:** ⵢⴰⵀ. ⵜⵓⴳⵜ ⵏ ⵜⵡⵉⵍⴰⵢⵉⵏ (`us-states`) ⵜⵙⵙⵓⵙⴼ ⴰⵔ ⴷ ⵜⵙⵔⵙⴷ `WLM_US_COURTLISTENER_KEY` ⵙ API token ⵏ CourtListener ⴰⵍⴰⵡⴰⵏ ⵏⵏⴽ. CourtListener ⵉⵙⵙⵎⵔⴰⵙ ⵜⵜ ⵜⴰⵎⵙⵙⵓⵔⵜ (non-profit) Free Law Project; ⵓⵔ ⵉⴳⵉ ⴰⵙⴰⴳⵎ ⴰⵏⵚⵍⵉ, ⴽⵓ ⵜⴰⵔⵔⴰⵢⵜ ⵜⵙⵙⵏⵓⵎⵎⴰⵍ ⴰⵢⴰ.
+- **ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ:** ⵜⵉⵙⵉ ⵜⵉⴼⵔⴰⵏ. ⵓⵔ ⵜⵙⵏⴰⵢ ⴰⵙⴰⵔⵓⵜ, ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ ⵜⵜⵓⵔⵔⴰ ⵙ ⵜⵓⵔⵏⴰ ⵏ Lexifina ⵙⴼⴰⵏ ⵏⵏⴰⴷ ⴽⵔⴰ ⴽⵔⴰ. ⵙ `WLM_NZ_LEGISLATION_KEY` (ⴰⵙⴰⵔⵓⵜ ⵏⵏⴽ ⵜⴰⵎⵓⵔⴰⵏⵜ, ⵙ ⵉⵎⵉⴰⵍ ⴷ contact@pco.govt.nz), Fontes ⵜⵜⵓⵔⵔⴰ ⵙ legislation.govt.nz. ⴰⵙⴰⵔⵓⵜ ⴰⵢ ⵏ ⵓⵙⵎⵔⵙ ⵏⵏⴽ, ⵜⵜⵓⵙⵙⵓⵏ ⴳ ⵡⴰⵙ ⴷ API ⵏⵏⵙ ⴰⴽⴽⵏ.
 
 ⵙⵔⵙ ⵜⵉⵏⵏⴰ ⴰⵎⵎ ⵉⵎⵙⴽⵉⵍⵏ ⵏ ⵜⵡⵏⵏⴰⴹⵜ (environment variables) ⵉ ⵓⵎⵥⵍⴰ ⵏ Fontes ⴳ ⵉⵙⵖⵜⴰⵢⵏ MCP ⵏ ⵓⵙⵏⵙ ⵏⵏⴽ. ⵉⵎⵙⵔⵙⵏ ⴰⴷ ⴽ ⵙⵇⵙⴰⵏ ⴼⵍⵍⴰⵙⵏⵜ ⴷⴼⴼⵉⵔ ⵓⵙⵔⵙ, ⴷ ⴰⵙⵙⵏⴽⴰⵔ ⵏⵏⵙⵏ **Add or change keys** ⴰⴷ ⵜⵏⵜ ⵙⵏⴼⵍⵏ ⴷⴼⴼⵉⵔ.
 

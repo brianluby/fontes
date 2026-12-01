@@ -2,13 +2,14 @@
 
 # Klíče API
 
-Téměř každý zdroj ve Fontes funguje bez klíče. Tři zdroje vyžadují bezplatný klíč:
+Téměř každý zdroj ve Fontes funguje bez klíče. Čtyři zdroje vyžadují bezplatný klíč:
 
 | Klíč | Zpřístupní | Bez něj |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francie: Judilibre (soudní rozhodnutí) a Légifrance (právní předpisy) | Francie je vypnutá. `list_jurisdictions` ji zobrazí jako neaktivní. |
 | `WLM_US_GOVINFO_KEY` | Spojené státy: vyhledávání govinfo (stanoviska federálních soudů, Statutes at Large, public laws) | Fontes používá sdílený `DEMO_KEY`: přibližně 10 hledání denně na IP adresu. Otevření známého rozhodnutí a US Code klíč nevyžadují. |
 | `WLM_US_COURTLISTENER_KEY` | Soudy států USA (`us-states`): rozhodnutí nejvyšších a odvolacích soudů všech 50 států a DC, z CourtListeneru | Judikatura států USA je vypnutá. `list_jurisdictions` ji zobrazí jako neaktivní. |
+| `WLM_NZ_LEGISLATION_KEY` | Nový Zéland: legislativa z Úřadu parlamentního právního poradce (legislation.govt.nz), oficiálního vydavatele | Nový Zéland stále odpovídá ze záznamu Lexifina, jako dosud (není oficiální vydavatel a může zaostávat). |
 
 Klíče jsou volitelné. Můžete je přidat i později.
 
@@ -93,6 +94,23 @@ Podmínky ve stručnosti ([úplné podmínky](https://wiki.free.law/c/terms/cour
 - Bezplatný účet umožňuje 5 požadavků za minutu, 50 za hodinu a 125 za den. Vyhledávání je jeden požadavek; otevření rozhodnutí jsou dva. Členství ve Free Law Project limity zvyšuje.
 - CourtListener nezaručuje přesnost. Než se na rozhodnutí spolehnete, ověřte je podle kopie soudu.
 
+## Nový Zéland: Parliamentary Counsel Office (zdarma)
+
+S tímto klíčem se novozélandská legislativa (zákony a nařízení) čte z oficiálního vydavatele, legislation.govt.nz. Bez něj Nový Zéland dál odpovídá ze záznamu Lexifina.
+
+1. Napište na contact@pco.govt.nz se svým jménem a důvodem, proč klíč chcete (například „právní výzkum s asistentem umělé inteligence“).
+2. Klíč přijde e-mailem. Správci přišel do dvou dnů; nejde o slib.
+3. Používáním klíče souhlasíte s [podmínkami použití API](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) PCO.
+4. Spusťte **Add or change keys** a vložte jej jako klíč pro Nový Zéland.
+
+Podmínky ve stručnosti:
+
+- Klíč je osobní: nikdy jej nesdílejte a nepřikládejte jej k softwaru pro jiné.
+- Limit je 10 000 požadavků denně na klíč (resetuje se o půlnoci novozélandského času) a 2 000 požadavků na IP adresu za 5 minut.
+- Podzákonné předpisy vydané agenturou (ne PCO) pocházejí z pilotní služby a mohou být nepřesné nebo neúplné (klauzule 8). Fontes takové předpisy vypisuje i s odkazy. Načte jeden z nich jen tehdy, když je jeho text na legislation.govt.nz, a řekne to spolu s upozorněním; když je text na webu agentury, ukáže odkazy a nenačte jej.
+- Fontes čte nejnovější verzi zákona. Dřívější verze (`get_law_on_date`, `get_law_history`) pocházejí i nadále ze záznamu Lexifina.
+- Klíč se posílá pouze na `api.legislation.govt.nz` a `www.legislation.govt.nz`, v hlavičce požadavku, přes https. Nikam jinam se neposílá, ani po přesměrování.
+
 ## Kde jsou klíče uloženy
 
 - **Instalátor nebo ručně:** jako prostý text v konfiguračním souboru MCP každé aplikace, v bloku
@@ -136,6 +154,10 @@ staré kopie, které nepotřebujete.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Chybí klíč pro USA. Vyhledávání funguje pro několik volání denně. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Demo klíč je vyčerpán. Přidejte vlastní klíč. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Klíč je chybný nebo ještě nebyl potvrzen e-mailem. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Klíč chybí, je chybný nebo byl zrušen. Zkopírujte jej znovu, nebo napište na contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Klíč obsahuje mezeru nebo jiný znak, který klíč nemá. Vložte jej znovu bez dalšího textu. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Stránka požadavek odmítla. Fontes to neobchází; otevřete stránku v prohlížeči. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Počkejte do půlnoci novozélandského času. |
 
 Prázdná hodnota se považuje za chybějící klíč.
 

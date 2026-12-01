@@ -45,6 +45,7 @@ Untuk hampir semua yurisdiksi, tidak. Beberapa sumber memerlukan kunci gratis: l
   bersama hanya mengizinkan sekitar 10 pencarian per hari per alamat IP. Kunci api.data.gov gratis di
   `WLM_US_GOVINFO_KEY` menaikkan batas tersebut.
 - **Pengadilan negara bagian AS:** ya. Putusan pengadilan negara bagian (`us-states`) nonaktif sampai Anda menetapkan `WLM_US_COURTLISTENER_KEY` ke token API CourtListener gratis milik Anda sendiri. CourtListener dikelola oleh organisasi nirlaba Free Law Project; CourtListener bukan sumber resmi, dan setiap jawaban menyebutkannya.
+- **Selandia Baru:** opsional. Tanpa kunci, perundang-undangan Selandia Baru tetap menjawab dari catatan Lexifina, seperti sebelumnya. Dengan `WLM_NZ_LEGISLATION_KEY` (kunci gratis milik Anda sendiri dari Kantor Penasihat Hukum Parlemen, lewat email ke contact@pco.govt.nz), Fontes membacanya dari legislation.govt.nz. Kunci itu bersifat pribadi dan hanya dikirim ke situs tersebut dan API-nya.
 
 Tetapkan ini sebagai variabel lingkungan untuk server Fontes di pengaturan MCP aplikasi Anda. Penginstal
 menanyakannya setelah instalasi, dan peluncur **Add or change keys** miliknya dapat mengubahnya

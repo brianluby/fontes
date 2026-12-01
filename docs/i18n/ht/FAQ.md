@@ -42,6 +42,7 @@ Pou prèske tout jiridiksyon, non. Kèk sous bezwen yon kle gratis: gade [KEYS.m
   10 rechèch pa jou pou chak adrès IP. Yon kle api.data.gov gratis nan `WLM_US_GOVINFO_KEY` ogmante limit
   sa a.
 - **Tribinal eta Etazini yo:** wi. Jirisprudans eta yo (`us-states`) etenn jiskaske ou mete `WLM_US_COURTLISTENER_KEY` sou pwòp token API CourtListener gratis ou. Òganizasyon san bi likratif Free Law Project fè CourtListener mache; se pa yon sous ofisyèl, epi chak repons di sa.
+- **Nouvèl Zelann:** opsyonèl. San kle, lwa Nouvèl Zelann toujou reponn ak dosye Lexifina a, jan li te fè avan. Ak `WLM_NZ_LEGISLATION_KEY` (pwòp kle gratis ou soti nan Parliamentary Counsel Office, pa imèl nan contact@pco.govt.nz), Fontes li l nan legislation.govt.nz. Kle a pèsonèl epi yo voye l sèlman nan sit sa a ak nan API li a.
 
 Mete yo kòm varyab anviwònman pou sèvè Fontes la nan paramèt MCP aplikasyon ou. Enstalatè yo
 mande w yo apre enstalasyon an, e lansè **Ajoute oswa chanje kle** pa yo a chanje yo pita.

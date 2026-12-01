@@ -39,6 +39,8 @@ han blir aldri send åleine.
 
 **4. Lexifina (på som standard).** `get_law_on_date`, `get_law_history`, dei 91 landa og dei indiske lovene blir lesne gjennom Lexifina sitt register over lova, så dei går til Lexifina, anten i tillegg til eller i staden for den offisielle nettstaden. Søkeorda, siteringane og datoane dine går til Lexifina sin gratis server, `global-law.lexifina.com`, som blir drifta av Lexifina, ikkje av Fontes-utviklarane. Lexifina dokumenterer at serveren deira fører logg over kva verktøy som vart kalla og kor lang tid det tok, aldri kva som vart spurt; Fontes kan ikkje kontrollere det, og Lexifina sine eigne vilkår gjeld. Lexifina ser IP-adressa di, slik alle nettserverar gjer. For å slå Lexifina heilt av, set `WLM_LEXIFINA=0`; desse to verktøya og landa sluttar då å verke, og ingenting blir sendt dit.
 
+**5. New Zealand-nøkkelen (berre viss du set ein).** `WLM_NZ_LEGISLATION_KEY` blir berre sendt til `api.legislation.govt.nz` og `www.legislation.govt.nz`, i ein førespurnadsheader og aldri i ei nettadresse. Fontes følgjer ikkje ein omdirigering med han, og feilmeldingane frå Fontes gjentek han ikkje.
+
 ## Kvar det går, og kor lenge det blir teke vare på
 
 Brukstal og feilrapportar går til ein liten server som Fontes-utviklaren driv

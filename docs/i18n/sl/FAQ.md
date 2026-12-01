@@ -46,6 +46,7 @@ Za skoraj vsako jurisdikcijo ne. Nekateri viri potrebujejo brezplačen ključ: g
   skupni demo ključ dovoli le približno 10 iskanj na dan na naslov IP. Brezplačen ključ
   api.data.gov v `WLM_US_GOVINFO_KEY` to omejitev zviša.
 - **Sodišča zveznih držav ZDA:** da. Sodna praksa zveznih držav (`us-states`) je izklopljena, dokler v `WLM_US_COURTLISTENER_KEY` ne nastavite svojega brezplačnega žetona API za CourtListener. CourtListener upravlja neprofitna organizacija Free Law Project; ni uradni vir, vsak odgovor pa to navede.
+- **Nova Zelandija:** izbirno. Brez ključa zakonodaja Nove Zelandije še vedno odgovarja iz zapisa Lexifine, kot prej. Z `WLM_NZ_LEGISLATION_KEY` (vaš lasten brezplačen ključ Parliamentary Counsel Office, po e-pošti na contact@pco.govt.nz) jo Fontes bere z legislation.govt.nz. Ključ je osebni in se pošilja samo temu spletišču in njegovemu API-ju.
 
 Nastavite jih kot spremenljivke okolja za strežnik Fontes v nastavitvah MCP svoje aplikacije.
 Namestitveni programi jih zahtevajo po namestitvi, njihov zaganjalnik

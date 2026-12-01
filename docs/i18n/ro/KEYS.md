@@ -2,13 +2,14 @@
 
 # Chei API
 
-Aproape toate sursele din Fontes funcționează fără cheie. Trei necesită o cheie gratuită:
+Aproape toate sursele din Fontes funcționează fără cheie. Patru necesită o cheie gratuită:
 
 | Cheie | Ce deblochează | Fără ea |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Franța: Judilibre (hotărâri judecătorești) și Légifrance (legislație) | Franța este dezactivată. `list_jurisdictions` o afișează ca inactivă. |
 | `WLM_US_GOVINFO_KEY` | Statele Unite: căutarea govinfo (opinii ale instanțelor federale, Statutes at Large, legi publice) | Fontes folosește cheia comună `DEMO_KEY`: aproximativ 10 căutări pe zi pentru fiecare adresă IP. Deschiderea unei hotărâri cunoscute și US Code nu necesită cheie. |
 | `WLM_US_COURTLISTENER_KEY` | Instanțele statale din SUA (`us-states`): hotărâri ale curților supreme și de apel din toate cele 50 de state și din DC, de la CourtListener | Jurisprudența instanțelor statale din SUA este dezactivată. `list_jurisdictions` o afișează ca inactivă. |
+| `WLM_NZ_LEGISLATION_KEY` | Noua Zeelandă: legislația de la Parliamentary Counsel Office (legislation.govt.nz), editorul oficial | Noua Zeelandă răspunde în continuare din registrul legii al Lexifina, ca înainte (nu este editorul oficial și poate întârzia). |
 
 Cheile sunt opționale. Le puteți adăuga mai târziu.
 
@@ -93,6 +94,23 @@ Condițiile, pe scurt ([condițiile complete](https://wiki.free.law/c/terms/cour
 - Un cont gratuit permite 5 cereri pe minut, 50 pe oră și 125 pe zi. O căutare este o cerere; deschiderea unei hotărâri înseamnă două. Un abonament de membru Free Law Project ridică limitele.
 - CourtListener nu garantează acuratețea. Verificați o hotărâre față de exemplarul instanței înainte de a vă baza pe ea.
 
+## Noua Zeelandă: Parliamentary Counsel Office (gratuit)
+
+Cu această cheie, legislația Noii Zeelande (legi și regulamente) se citește de la editorul oficial, legislation.govt.nz. Fără ea, Noua Zeelandă răspunde în continuare din registrul legii al Lexifina.
+
+1. Trimiteți un e-mail la contact@pco.govt.nz, cu numele dumneavoastră și motivul pentru care doriți o cheie (de exemplu, "cercetare juridică cu un asistent AI").
+2. Cheia vine pe e-mail. Cea a administratorului a sosit în două zile; nu este o promisiune.
+3. Prin folosirea ei, sunteți de acord cu [termenii de utilizare ai API-ului](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) PCO.
+4. Rulați **Add or change keys** și lipiți-o ca cheie pentru Noua Zeelandă.
+
+Pe scurt:
+
+- Cheia este personală: nu o împărtășiți niciodată și nu o includeți în software pentru alții.
+- Limita este de 10.000 de cereri pe zi, pe cheie (se resetează la miezul nopții, ora Noii Zeelande), și 2.000 de cereri pe adresă IP în 5 minute.
+- Legislația secundară publicată de o agenție (nu de PCO) provine de la un serviciu pilot și poate fi inexactă sau incompletă (clauza 8). Fontes listează aceste instrumente cu linkurile lor. Fontes citește unul doar când textul este pe legislation.govt.nz, și spune acest lucru împreună cu avertismentul; când textul este pe site-ul propriu al agenției, afișează linkurile și nu îl citește.
+- Fontes citește cea mai nouă versiune a unei legi. Versiunile anterioare (`get_law_on_date`, `get_law_history`) provin în continuare din registrul legii al Lexifina.
+- Cheia este trimisă doar către `api.legislation.govt.nz` și `www.legislation.govt.nz`, într-un antet, prin https. Nu este trimisă niciunei alte adrese, nici după o redirecționare.
+
 ## Unde sunt stocate cheile
 
 - **Prin programul de instalare sau manual:** ca text simplu în fișierul de configurare MCP al fiecărei
@@ -137,6 +155,10 @@ vechi de care nu aveți nevoie.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Nu există cheie pentru SUA. Căutarea funcționează pentru câteva apeluri pe zi. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Cheia demo a fost epuizată. Adăugați propria cheie. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Cheia este greșită sau nu a fost încă confirmată din e-mail. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Cheia lipsește, este greșită sau a fost revocată. Copiați-o din nou sau întrebați contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Cheia are un spațiu sau alt caracter pe care o cheie nu îl are. Lipiți-o din nou, fără text suplimentar. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Site-ul a refuzat cererea. Fontes nu ocolește acest lucru; deschideți pagina într-un browser. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Așteptați până la miezul nopții, ora Noii Zeelande. |
 
 O valoare goală este considerată lipsă de cheie.
 

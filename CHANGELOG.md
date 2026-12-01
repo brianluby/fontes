@@ -2,7 +2,16 @@
 
 Plain-language notes for each release. Newest first.
 
-## Unreleased
+## 0.1.5 (2026-12-01)
+
+**New**
+
+- New Zealand legislation, live from the Parliamentary Counsel Office (legislation.govt.nz), with your
+  own free key (`WLM_NZ_LEGISLATION_KEY`; email contact@pco.govt.nz; the installers ask for it).
+  Search, table of contents, one section, and full text of Acts and regulations; the as-at date
+  comes from the official text. Without a key, New Zealand answers from Lexifina's record as before.
+  Agency-published secondary legislation is listed with its links; it is read only when its text is
+  on legislation.govt.nz, with a warning (the PCO's terms, clause 8), and not when it is on the agency's site. Past versions still come from Lexifina's record. The key is sent only to the PCO's two hosts.
 
 **Fixed**
 

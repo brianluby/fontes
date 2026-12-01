@@ -48,6 +48,7 @@ Fir bal all Rechtsuerdnung net. E puer Quelle brauchen e gratis Schlëssel: kuck
   de gedeelten Demo-Schlëssel erlaabt just ongeféier 10 Sichen den Dag pro IP-Adress. E gratis
   api.data.gov-Schlëssel an `WLM_US_GOVINFO_KEY` hieft dat un.
 - **US-Staatsgeriichter:** jo. D'Rechtsprechung vun den US-Staaten (`us-states`) ass aus, bis Dir `WLM_US_COURTLISTENER_KEY` op Ären eegene gratis CourtListener-API-Token setzt. CourtListener gëtt vun der Organisatioun ouni Gewënnzil Free Law Project bedriwwen; et ass keng offiziell Quell, an all Äntwert seet dat.
+- **Neiseeland:** fakultativ. Ouni Schlëssel äntwert d'Gesetzgebung vun Neiseeland wéi virdrun aus dem Lexifina-Rekord. Mat `WLM_NZ_LEGISLATION_KEY` (Ären eegenen, gratis Schlëssel vum Parliamentary Counsel Office, per E-Mail un contact@pco.govt.nz) liest Fontes et vu legislation.govt.nz. De Schlëssel ass perséinlech an gëtt nëmmen un dës Säit an hir API geschéckt.
 
 Setzt dës als Ëmfeldvariabele fir de Fontes-Server an den MCP-Astellunge vun Ärer App. D'Installatiounsprogrammer froen no der Installatioun dono, a mat hirem Starter
 **Add or change keys** ännert Dir se méi spéit.

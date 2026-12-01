@@ -116,7 +116,7 @@ ki ezekből az alkalmazásokból. Részletek:
 
 **Windows:** a telepítő még nincs kódaláírással ellátva, ezért a Windows futtatás előtt megjeleníti a „Windows protected your PC” üzenetet. Kattintson a **More info** gombra, majd a **Run anyway** gombra ([miért](../../CODE_SIGNING.md)). Ha csak a Claude Desktopot használja, a `.mcpb` fájl elkerüli ezt a képernyőt.
 
-Egyes forrásokhoz ingyenes kulcs kell: lásd [KEYS.md](KEYS.md).
+Egyes forrásokhoz ingyenes kulcs kell: lásd [KEYS.md](KEYS.md). Új-Zéland a saját ingyenes kulccsal már elérhető (enélkül a Lexifina nyilvántartásából válaszol).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="A Fontes lefedettségi katalógusa: Lefedett: 72 / 125." width="880"></picture></a></p>
@@ -385,7 +385,7 @@ Az `nl-legal-mcp` és az `uk-legal-mcp` (korábbi nevek) a `fontes --only nl` / 
 <summary>Opcionális környezeti változók</summary>
 
 Opcionális környezeti változók: `WLM_US_GOVINFO_KEY` (ingyenes api.data.gov kulcs az egyesült
-államokbeli ítélkezési gyakorlat kereséséhez), `WLM_US_COURTLISTENER_KEY` (saját ingyenes CourtListener-token: az amerikai állami ítélkezési gyakorlat, enélkül ki van kapcsolva), `WLM_FR_PISTE_CLIENT_ID` +
+államokbeli ítélkezési gyakorlat kereséséhez), `WLM_US_COURTLISTENER_KEY` (saját ingyenes CourtListener-token: az amerikai állami ítélkezési gyakorlat, enélkül ki van kapcsolva), `WLM_NZ_LEGISLATION_KEY` (saját ingyenes kulcs az új-zélandi Parliamentary Counsel Office-tól: az új-zélandi jogszabályokat a hivatalos oldalról olvassa; kulcs nélkül a Lexifina nyilvántartásából), `WLM_FR_PISTE_CLIENT_ID` +
 `WLM_FR_PISTE_CLIENT_SECRET` (ezek nélkül Franciaország ki van kapcsolva: ingyenes piste.gouv.fr
 alkalmazás, amely előfizetett a Judilibre és a Légifrance szolgáltatásra, lépések:
 `research/fr.md`), `WLM_PERMITTED=<codes>` (bekapcsolja azokat a forrásokat, amelyek feltételei

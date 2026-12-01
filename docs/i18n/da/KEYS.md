@@ -2,13 +2,14 @@
 
 # API-nøgler
 
-Næsten alle kilder i Fontes virker uden nøgle. Tre kræver en gratis nøgle:
+Næsten alle kilder i Fontes virker uden nøgle. Fire kræver en gratis nøgle:
 
 | Nøgle | Giver adgang til | Uden den |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frankrig: Judilibre (retsafgørelser) og Légifrance (lovgivning) | Frankrig er slået fra. `list_jurisdictions` viser det som inaktivt. |
 | `WLM_US_GOVINFO_KEY` | USA: søgning i govinfo (domme fra føderale domstole, Statutes at Large, public laws) | Fontes bruger den delte `DEMO_KEY`: omkring 10 søgninger om dagen pr. IP-adresse. At åbne en kendt afgørelse og US Code kræver ingen nøgle. |
 | `WLM_US_COURTLISTENER_KEY` | De amerikanske delstaters domstole (`us-states`): afgørelser fra højesteret og appeldomstolene i alle 50 stater og DC, fra CourtListener | Delstaternes retspraksis i USA er slået fra. `list_jurisdictions` viser den som inaktiv. |
+| `WLM_NZ_LEGISLATION_KEY` | New Zealand: lovgivning fra Parliamentary Counsel Office (legislation.govt.nz), den officielle udgiver | New Zealand besvares stadig fra Lexifinas register, som før (ikke den officielle udgiver, og det kan halte efter). |
 
 Nøgler er valgfrie. Du kan tilføje dem senere.
 
@@ -101,6 +102,23 @@ Vilkårene i korte træk ([hele vilkårene](https://wiki.free.law/c/terms/courtl
 - En gratis konto tillader 5 forespørgsler i minuttet, 50 i timen og 125 om dagen. En søgning er én forespørgsel; at åbne en afgørelse er to. Et medlemskab af Free Law Project hæver grænserne.
 - CourtListener garanterer ikke nøjagtighed. Kontrollér en afgørelse mod domstolens eksemplar, før du støtter dig til den.
 
+## New Zealand: Parliamentary Counsel Office (gratis)
+
+Med denne nøgle læses New Zealands lovgivning (love og bekendtgørelser) fra den officielle udgiver, legislation.govt.nz. Uden den besvares New Zealand stadig fra Lexifinas register.
+
+1. Skriv til contact@pco.govt.nz med dit navn og hvorfor du vil have en nøgle (for eksempel "juridisk research med en AI-assistent").
+2. Nøglen kommer pr. e-mail. Vedligeholderens kom inden for to dage; det er ikke et løfte.
+3. Ved at bruge den accepterer du PCO's [API-brugsvilkår](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/).
+4. Kør **Add or change keys** og indsæt den som New Zealand-nøglen.
+
+Vilkår i korte træk:
+
+- Nøglen er personlig: del den aldrig, og bundt den ikke med software til andre.
+- Grænsen er 10.000 forespørgsler i døgnet pr. nøgle (nulstilles ved midnat newzealandsk tid) og 2.000 forespørgsler pr. IP-adresse på 5 minutter.
+- Sekundær lovgivning udgivet af en styrelse (ikke af PCO) kommer fra en pilottjeneste og kan være unøjagtig eller ufuldstændig (klausul 8). Fontes lister sådanne instrumenter med deres links. Den læser kun et af dem, når dets tekst findes på legislation.govt.nz, og siger det med advarslen; når teksten er på styrelsens egen side, viser den linkene og læser den ikke.
+- Fontes læser den nyeste version af en lov. Tidligere versioner (`get_law_on_date`, `get_law_history`) kommer stadig fra Lexifinas register.
+- Nøglen sendes kun til `api.legislation.govt.nz` og `www.legislation.govt.nz`, i en header, over https. Den sendes ikke til nogen anden adresse, heller ikke efter en redirect.
+
 ## Hvor nøglerne gemmes
 
 - **Installationsprogram eller manuelt:** i klartekst i hver apps MCP-konfigurationsfil, i
@@ -145,6 +163,10 @@ også nøglerne. Slet gamle kopier, du ikke har brug for.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Ingen US-nøgle. Søgning virker for nogle få kald om dagen. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Demonøglen er brugt op. Tilføj din egen nøgle. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Nøglen er forkert eller endnu ikke bekræftet via e-mailen. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Nøglen mangler, er forkert eller er blevet tilbagekaldt. Kopiér den igen, eller skriv til contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Nøglen indeholder et mellemrum eller et andet tegn, som en nøgle ikke har. Indsæt den igen uden ekstra tekst. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Stedet afviste forespørgslen. Fontes omgår det ikke; åbn siden i en browser. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Vent til midnat newzealandsk tid. |
 
 En tom værdi tæller som ingen nøgle.
 

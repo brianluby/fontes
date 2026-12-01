@@ -116,7 +116,7 @@ Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio και Cline,
 
 **Windows:** το πρόγραμμα εγκατάστασης δεν είναι ακόμη υπογεγραμμένο με κώδικα, οπότε τα Windows εμφανίζουν «Windows protected your PC» πριν από την εκτέλεση. Κάντε κλικ στο **More info** και έπειτα στο **Run anyway** ([γιατί](../../CODE_SIGNING.md)). Αν χρησιμοποιείτε μόνο το Claude Desktop, το αρχείο `.mcpb` αποφεύγει αυτή την οθόνη.
 
-Ορισμένες πηγές χρειάζονται δωρεάν κλειδί: δείτε το [KEYS.md](KEYS.md).
+Ορισμένες πηγές χρειάζονται δωρεάν κλειδί: δείτε το [KEYS.md](KEYS.md). Η Νέα Ζηλανδία λειτουργεί με δικό σας δωρεάν κλειδί (χωρίς αυτό, απαντά από το αρχείο της Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Κατάλογος κάλυψης Fontes: Καλύπτονται: 72 από 125." width="880"></picture></a></p>
@@ -412,7 +412,7 @@ uvx fontes-mcp --only nl,gb    # expose only some jurisdictions
 <summary>Προαιρετικές μεταβλητές περιβάλλοντος</summary>
 
 Προαιρετικές μεταβλητές περιβάλλοντος: `WLM_US_GOVINFO_KEY` (δωρεάν κλειδί api.data.gov για
-αναζήτηση νομολογίας των ΗΠΑ), `WLM_US_COURTLISTENER_KEY` (το δικό σας δωρεάν διακριτικό του CourtListener: νομολογία των πολιτειών των ΗΠΑ, χωρίς αυτό απενεργοποιημένη), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (χωρίς
+αναζήτηση νομολογίας των ΗΠΑ), `WLM_US_COURTLISTENER_KEY` (το δικό σας δωρεάν διακριτικό του CourtListener: νομολογία των πολιτειών των ΗΠΑ, χωρίς αυτό απενεργοποιημένη), `WLM_NZ_LEGISLATION_KEY` (το δικό σας δωρεάν κλειδί από το Parliamentary Counsel Office της Νέας Ζηλανδίας: η Νέα Ζηλανδία διαβάζεται από τον επίσημο ιστότοπο· χωρίς αυτό, από το αρχείο της Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (χωρίς
 αυτά η Γαλλία είναι απενεργοποιημένη: δωρεάν εφαρμογή piste.gouv.fr εγγεγραμμένη στα Judilibre
 και Légifrance, βήματα στο `research/fr.md`), `WLM_PERMITTED=<codes>` (ενεργοποιεί πηγές των
 οποίων οι όροι απαιτούν άδεια, μόνο αν την έχετε ήδη), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (απενεργοποιεί το αρχείο της Lexifina: `get_law_on_date`, `get_law_history` και τις 91 χώρες που διαβάζονται μέσω αυτού).

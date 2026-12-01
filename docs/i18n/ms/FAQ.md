@@ -42,6 +42,7 @@ Bagi hampir setiap bidang kuasa, tidak. Sesetengah sumber memerlukan kunci percu
   dikongsi hanya membenarkan kira-kira 10 carian sehari bagi setiap alamat IP. Kunci api.data.gov percuma
   dalam `WLM_US_GOVINFO_KEY` meningkatkannya.
 - **Mahkamah negeri AS:** ya. Undang-undang kes negeri (`us-states`) dimatikan sehingga anda menetapkan `WLM_US_COURTLISTENER_KEY` kepada token API CourtListener percuma anda sendiri. CourtListener dikendalikan oleh Free Law Project, sebuah organisasi bukan untung; ia bukan sumber rasmi, dan setiap jawapan menyatakannya.
+- **New Zealand:** pilihan. Tanpa kunci, perundangan New Zealand masih dijawab daripada rekod Lexifina, seperti dahulu. Dengan `WLM_NZ_LEGISLATION_KEY` (kunci percuma anda sendiri daripada Parliamentary Counsel Office, melalui e-mel ke contact@pco.govt.nz), Fontes membacanya daripada legislation.govt.nz. Kunci itu peribadi dan hanya dihantar ke laman itu dan API-nya.
 
 Tetapkan ini sebagai pemboleh ubah persekitaran untuk pelayan Fontes dalam tetapan MCP aplikasi anda.
 Pemasang memintanya selepas pemasangan, dan pelancar **Add or change

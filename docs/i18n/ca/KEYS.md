@@ -2,13 +2,14 @@
 
 # Claus d'API
 
-Gairebé totes les fonts de Fontes funcionen sense clau. Tres necessiten una clau gratuïta:
+Gairebé totes les fonts de Fontes funcionen sense clau. Quatre necessiten una clau gratuïta:
 
 | Clau | Desbloqueja | Sense la clau |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | França: Judilibre (resolucions judicials) i Légifrance (legislació) | França queda desactivada. `list_jurisdictions` la mostra com a inactiva. |
 | `WLM_US_GOVINFO_KEY` | Estats Units: cerca a govinfo (resolucions de tribunals federals, Statutes at Large, public laws) | Fontes fa servir la `DEMO_KEY` compartida: unes 10 cerques al dia per adreça IP. Obrir una resolució coneguda i el US Code no necessiten clau. |
 | `WLM_US_COURTLISTENER_KEY` | Tribunals estatals dels EUA (`us-states`): opinions dels tribunals supremes i d'apel·lació dels 50 estats i del DC, de CourtListener | La jurisprudència estatal dels EUA queda desactivada. `list_jurisdictions` la mostra com a inactiva. |
+| `WLM_NZ_LEGISLATION_KEY` | Nova Zelanda: legislació del Parliamentary Counsel Office (legislation.govt.nz), l'editor oficial | Nova Zelanda continua responent des del registre de Lexifina, com abans (no és l'editor oficial i pot anar amb retard). |
 
 Les claus són opcionals. Les podeu afegir més tard.
 
@@ -98,6 +99,23 @@ Condicions, en resum ([condicions completes](https://wiki.free.law/c/terms/court
 - Un compte gratuït permet 5 peticions per minut, 50 per hora i 125 per dia. Una cerca és una petició; obrir una resolució en són dues. Una afiliació a Free Law Project augmenta els límits.
 - CourtListener no garanteix l'exactitud. Comproveu una opinió amb la còpia del tribunal abans de fiar-vos-en.
 
+## Nova Zelanda: Parliamentary Counsel Office (gratuït)
+
+Amb aquesta clau, la legislació de Nova Zelanda (lleis i reglaments) es llegeix de l'editor oficial legislation.govt.nz. Sense ella, Nova Zelanda continua responent des del registre de Lexifina.
+
+1. Envieu un correu a contact@pco.govt.nz amb el vostre nom i per què voleu una clau (per exemple, «recerca jurídica amb un assistent d'IA»).
+2. La clau arriba per correu. La de la persona que manté el projecte va arribar en dos dies; no és cap promesa.
+3. En usar-la, accepteu les [condicions d'ús de l'API](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) del PCO.
+4. Executeu **Afegeix o canvia claus** i enganxeu-la com la clau de Nova Zelanda.
+
+Condicions, en resum:
+
+- La clau és personal: no la compartiu mai ni l'incloeu en programari per a altres.
+- El límit és de 10.000 sol·licituds al dia per clau (es reinicia a mitjanit, hora de Nova Zelanda), i 2.000 sol·licituds per adreça IP en 5 minuts.
+- La legislació subordinada publicada per una agència (no pel PCO) prové d'un servei pilot i pot ser inexacta o incompleta (clàusula 8). Fontes les enumera amb els seus enllaços. Només en llegeix una quan el text és a legislation.govt.nz, i ho indica amb l'avís; quan el text és al web de l'agència, mostra els enllaços i no el llegeix.
+- Fontes llegeix la versió més recent d'una llei. Les versions anteriors (`get_law_on_date`, `get_law_history`) encara provenen del registre de Lexifina.
+- La clau només s'envia a `api.legislation.govt.nz` i `www.legislation.govt.nz`, en una capçalera, per https. No s'envia a cap altra adreça, ni tan sols després d'una redirecció.
+
 ## On es desen les claus
 
 - **Instal·lador o manualment:** en text pla al fitxer de configuració MCP de cada aplicació, al bloc
@@ -144,6 +162,10 @@ claus. Suprimiu les còpies antigues que no necessiteu.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | No hi ha clau dels EUA. La cerca funciona per a unes quantes crides al dia. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | La clau de demostració s'ha esgotat. Afegiu-hi la vostra pròpia clau. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | La clau és errònia o encara no s'ha confirmat per correu electrònic. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | La clau falta, és errònia o s'ha revocat. Torneu a copiar-la o pregunteu a contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | La clau té un espai o un altre caràcter que una clau no té. Torneu-la a enganxar sense text addicional. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | El lloc ha rebutjat la sol·licitud. Fontes no ho evita; obriu la pàgina en un navegador. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Espereu fins a mitjanit, hora de Nova Zelanda. |
 
 Un valor buit compta com a absència de clau.
 

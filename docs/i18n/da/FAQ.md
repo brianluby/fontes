@@ -46,6 +46,7 @@ Ikke for næsten alle jurisdiktioner. Nogle få kilder kræver en gratis nøgle:
   omkring 10 søgninger om dagen pr. IP-adresse. En gratis api.data.gov-nøgle i
   `WLM_US_GOVINFO_KEY` hæver det.
 - **De amerikanske delstaters domstole:** ja. Delstaternes retspraksis (`us-states`) er slået fra, indtil du sætter `WLM_US_COURTLISTENER_KEY` til dit eget gratis CourtListener API-token. CourtListener drives af non-profitorganisationen Free Law Project; det er ikke en officiel kilde, og hvert svar siger det.
+- **New Zealand:** valgfri. Uden nøgle besvares New Zealands lovgivning stadig fra Lexifinas register, som før. Med `WLM_NZ_LEGISLATION_KEY` (din egen gratis nøgle fra Parliamentary Counsel Office, pr. e-mail til contact@pco.govt.nz) læser Fontes lovene fra legislation.govt.nz. Nøglen er personlig og sendes kun til det websted og dets API.
 
 Sæt dem som miljøvariabler for Fontes-serveren i din apps MCP-indstillinger. Installationsprogrammerne
 spørger efter dem efter installationen, og med deres startfil **Add or change keys** kan du

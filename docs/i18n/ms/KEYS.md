@@ -2,13 +2,14 @@
 
 # Kunci API
 
-Hampir setiap sumber dalam Fontes berfungsi tanpa kunci. Tiga memerlukan kunci percuma:
+Hampir setiap sumber dalam Fontes berfungsi tanpa kunci. Empat memerlukan kunci percuma:
 
 | Kunci | Membuka | Tanpanya |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Perancis: Judilibre (keputusan mahkamah) dan Légifrance (perundangan) | Perancis dimatikan. `list_jurisdictions` menunjukkannya sebagai tidak aktif. |
 | `WLM_US_GOVINFO_KEY` | Amerika Syarikat: carian govinfo (pendapat mahkamah persekutuan, Statutes at Large, public laws) | Fontes menggunakan `DEMO_KEY` yang dikongsi: kira-kira 10 carian sehari bagi setiap alamat IP. Membuka keputusan yang diketahui dan US Code tidak memerlukan kunci. |
 | `WLM_US_COURTLISTENER_KEY` | Mahkamah negeri AS (`us-states`): pendapat mahkamah agung dan mahkamah rayuan bagi kesemua 50 negeri dan DC, daripada CourtListener | Undang-undang kes mahkamah negeri AS dimatikan. `list_jurisdictions` menunjukkannya sebagai tidak aktif. |
+| `WLM_NZ_LEGISLATION_KEY` | New Zealand: perundangan daripada Parliamentary Counsel Office (legislation.govt.nz), penerbit rasmi | New Zealand masih menjawab daripada rekod Lexifina, seperti dahulu (bukan penerbit rasmi, dan ia mungkin ketinggalan). |
 
 Kunci adalah pilihan. Anda boleh menambahnya kemudian.
 
@@ -95,6 +96,23 @@ Syarat, secara ringkas ([syarat penuh](https://wiki.free.law/c/terms/courtlisten
 - Akaun percuma membenarkan 5 permintaan seminit, 50 sejam dan 125 sehari. Satu carian ialah satu permintaan; membuka satu keputusan ialah dua. Keahlian Free Law Project menaikkan had tersebut.
 - CourtListener tidak menjamin ketepatan. Semak pendapat mahkamah dengan salinan mahkamah sebelum anda bergantung padanya.
 
+## New Zealand: Parliamentary Counsel Office (percuma)
+
+Dengan kunci ini, perundangan New Zealand (akta dan peraturan) dibaca daripada penerbit rasmi legislation.govt.nz. Tanpanya, New Zealand terus menjawab daripada rekod Lexifina.
+
+1. E-mel contact@pco.govt.nz dengan nama anda dan sebab anda mahukan kunci (contohnya, "penyelidikan undang-undang dengan pembantu AI").
+2. Kunci itu datang melalui e-mel. Kunci pengendali tiba dalam tempoh dua hari; itu bukan jaminan.
+3. Dengan menggunakannya, anda bersetuju dengan [terma penggunaan API](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) PCO.
+4. Jalankan **Add or change keys** dan tampal kunci itu sebagai kunci New Zealand.
+
+Terma, ringkasnya:
+
+- Kunci itu peribadi untuk anda: jangan sekali-kali kongsikannya, dan jangan bundelkannya dengan perisian untuk orang lain.
+- Had ialah 10,000 permintaan sehari setiap kunci (ia ditetapkan semula pada tengah malam waktu New Zealand), dan 2,000 permintaan setiap alamat IP dalam masa 5 minit.
+- Perundangan sekunder yang diterbitkan oleh sesebuah agensi (bukan oleh PCO) datang daripada perkhidmatan perintis dan mungkin tidak tepat atau tidak lengkap (klausa 8). Fontes menyenaraikan instrumen sebegini dengan pautannya. Ia hanya membacanya apabila teksnya berada di legislation.govt.nz, dan menyatakannya dengan amaran; apabila teks berada di laman agensi, ia menunjukkan pautan dan tidak membacanya.
+- Fontes membaca versi terkini sesuatu undang-undang. Versi terdahulu (`get_law_on_date`, `get_law_history`) masih datang daripada rekod Lexifina.
+- Kunci itu hanya dihantar ke `api.legislation.govt.nz` dan `www.legislation.govt.nz`, dalam header, melalui https. Ia tidak dihantar ke alamat lain, walaupun selepas ubah hala.
+
 ## Di mana kunci disimpan
 
 - **Pemasang atau secara manual:** sebagai teks biasa dalam fail konfigurasi MCP setiap aplikasi, dalam
@@ -138,6 +156,10 @@ tersebut. Padamkan salinan lama yang tidak anda perlukan.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Tiada kunci AS. Carian berfungsi untuk beberapa panggilan sehari. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Kunci demo telah habis digunakan. Tambah kunci anda sendiri. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Kunci itu salah, atau belum disahkan daripada e-mel. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Kunci itu hilang, salah atau telah dibatalkan. Salin semula, atau hubungi contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Kunci itu mengandungi ruang atau aksara lain yang tidak boleh ada dalam kunci. Tampal semula tanpa teks tambahan. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Firewall laman New Zealand Legislation (AWS WAF) menjawab dengan cabaran atau sekatan. Fontes tidak memintasnya; buka halaman itu dalam pelayar. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Tunggu sehingga tengah malam waktu New Zealand. |
 
 Nilai kosong dikira sebagai tiada kunci.
 

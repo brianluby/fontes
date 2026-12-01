@@ -45,6 +45,7 @@ Għal kważi kull ġurisdizzjoni, le. Xi sorsi jeħtieġu ċavetta b'xejn: ara [
   iżda ċ-ċavetta demo komuni tippermetti biss madwar 10 tfittxijiet kuljum għal kull indirizz IP.
   Ċavetta b'xejn ta' api.data.gov f'`WLM_US_GOVINFO_KEY` togħlih.
 - **Il-qrati statali tal-Istati Uniti:** iva. Il-ġurisprudenza statali (`us-states`) hija mitfija sakemm ma tissettjax `WLM_US_COURTLISTENER_KEY` bit-token tal-API ta' CourtListener b'xejn tiegħek stess. CourtListener huwa mmexxi mill-organizzazzjoni mingħajr skop ta' qligħ Free Law Project; mhuwiex sors uffiċjali, u kull tweġiba tgħid hekk.
+- **New Zealand:** fakultattiv. Mingħajr ċavetta, il-leġiżlazzjoni ta' New Zealand għadha twieġeb mir-rekord ta' Lexifina, kif kien qabel. B'`WLM_NZ_LEGISLATION_KEY` (iċ-ċavetta b'xejn tiegħek stess mill-Parliamentary Counsel Office, permezz ta' email lil contact@pco.govt.nz), Fontes jaqraha minn legislation.govt.nz. Iċ-ċavetta hija personali, u tintbagħat biss lil dak is-sit u lill-API tiegħu.
 
 Issettja dawn bħala varjabbli tal-ambjent għas-server Fontes fis-settings MCP tal-app tiegħek.
 L-installers jistaqsuk għalihom wara l-installazzjoni, u l-launcher tagħhom

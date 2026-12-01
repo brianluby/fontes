@@ -101,7 +101,7 @@ Mga detalye: [INSTALL.md](INSTALL.md#one-click-installer-mac-at-windows).
 
 **Windows:** hindi pa naka-code-sign ang installer, kaya nagpapakita ang Windows ng babalang "Windows protected your PC" bago ito tumakbo. I-click ang **More info**, at saka ang **Run anyway** ([bakit](../../CODE_SIGNING.md)). Kung Claude Desktop lang ang gamit mo, iniiwasan ng `.mcpb` file ang screen na ito.
 
-Kailangan ng ilang sanggunian ng libreng key: tingnan ang [KEYS.md](KEYS.md).
+Kailangan ng ilang sanggunian ng libreng key: tingnan ang [KEYS.md](KEYS.md). Live na ang New Zealand gamit ang sarili mong libreng key (kung wala ito, mula sa rekord ng Lexifina ang sagot).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Katalogo ng saklaw ng Fontes: Saklaw: 72 sa 125." width="880"></picture></a></p>
@@ -368,7 +368,7 @@ nang mano-mano. Ang `nl-legal-mcp` at `uk-legal-mcp` (mga lumang pangalan) ay mg
 <summary>Mga opsyonal na environment variable</summary>
 
 Mga opsyonal na environment variable: `WLM_US_GOVINFO_KEY` (libreng api.data.gov key para sa paghahanap ng
-jurisprudence ng US), `WLM_US_COURTLISTENER_KEY` (sarili mong libreng CourtListener token: jurisprudence ng mga estado ng US, naka-off kung wala ito), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (naka-off ang France kung wala
+jurisprudence ng US), `WLM_US_COURTLISTENER_KEY` (sarili mong libreng CourtListener token: jurisprudence ng mga estado ng US, naka-off kung wala ito), `WLM_NZ_LEGISLATION_KEY` (sarili mong libreng key mula sa New Zealand Parliamentary Counsel Office: binabasa ang New Zealand mula sa opisyal na site; kung wala ito, mula sa rekord ng Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (naka-off ang France kung wala
 ang dalawang ito: isang libreng piste.gouv.fr app na naka-subscribe sa Judilibre at Légifrance, mga hakbang
 sa `research/fr.md`), `WLM_PERMITTED=<codes>` (binubuksan ang mga sanggunian na ang mga tuntunin ay
 nangangailangan ng pahintulot, lamang kapag nakuha mo na ito), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (i-off ang record ng Lexifina: `get_law_on_date`, `get_law_history` at ang 91 bansang binabasa sa pamamagitan nito).

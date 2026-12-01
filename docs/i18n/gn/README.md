@@ -113,7 +113,7 @@ ha emboty umi aplicación remboguata mboyve. Mba'emimi:
 
 **Windows:** instalador ndojeheja'ỹi kódigo, upévare Windows ohechaukave "Windows protected your PC" omoñepyrũ mboyve. Ejopy **More info**, upéi **Run anyway** ([mba'éichapa](../../CODE_SIGNING.md)). Claude Desktop añoite ndehejái, `.mcpb` archivo ohejáva upe pantalla.
 
-Oĩ ypykue oikotevẽva peteĩ clave reigua: ehecha [KEYS.md](KEYS.md).
+Oĩ ypykue oikotevẽva peteĩ clave reigua: ehecha [KEYS.md](KEYS.md). Nueva Zelanda oiko ko'ã nde reigua clave reheve (clave'ỹre rire, Lexifina registro-gui omombe'u).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes catálogo mba'épa ohupyty: Oñemohupyty: 72 125 apytégui." width="880"></picture></a></p>
@@ -379,7 +379,7 @@ Fontes ha'e peteĩ servidor MCP stdio: peteĩ cliente MCP omoñepyrũ, nde nembo
 <summary>Variables de entorno ikatúva reiporavo</summary>
 
 Variables de entorno ikatúva reiporavo: `WLM_US_GOVINFO_KEY` (clave api.data.gov reigua
-Estados Unidos jurisprudencia jeheka g̃uarã), `WLM_US_COURTLISTENER_KEY` (nde CourtListener token reigua: Estados Unidos estado jurisprudencia, oĩ mbogue ha'e'ỹre), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
+Estados Unidos jurisprudencia jeheka g̃uarã), `WLM_US_COURTLISTENER_KEY` (nde CourtListener token reigua: Estados Unidos estado jurisprudencia, oĩ mbogue ha'e'ỹre), `WLM_NZ_LEGISLATION_KEY` (nde reigua clave Parliamentary Counsel Office-gui: Nueva Zelanda léi oñeme'ẽ oficial sitio-gui; clave'ỹre, Lexifina registro-gui), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
 (Francia oĩ mbogue ko'ã'ỹre: aplicación piste.gouv.fr reigua oñeinscribíva Judilibre ha
 Légifrance-pe, tembiapo oĩ `research/fr.md`-pe), `WLM_PERMITTED=<codes>` (emyandy ypykue
 icondicionkuéra oikotevẽva permiso, reguereko rire añoite), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (apagá Lexifina rehegua registro: `get_law_on_date`, `get_law_history` ha 91 tetã oheka upe rupive).

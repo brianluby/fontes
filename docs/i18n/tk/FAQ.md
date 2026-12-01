@@ -45,6 +45,7 @@ nämä ýetmeýändigini we näme üçindigini görkezýär.
   işleýär, ýöne umumy demo açar bir IP salgy üçin günde takmynan 10 gözlege rugsat berýär.
   `WLM_US_GOVINFO_KEY` içindäki mugt api.data.gov açary bu çägi ýokarlandyrýar.
 - **ABŞ-nyň ştat kazyýetleri:** hawa. Ştatlaryň kazyýet tejribesi (`us-states`) `WLM_US_COURTLISTENER_KEY` öz mugt CourtListener API tokeniňize goýulýança öçük. CourtListener-i girdejisiz gurama Free Law Project dolandyrýar; ol resmi çeşme däl we her jogap muny aýdýar.
+- **Täze Zelandiýa:** islege bagly. Açarsyz, Täze Zelandiýanyň kanunçylygy öňki ýaly Lexifina-nyň ýazgysyndan jogap berýär. `WLM_NZ_LEGISLATION_KEY` (Parliamentary Counsel Office-den öz mugt açaryňyz, contact@pco.govt.nz-a e-poçta bilen) bilen Fontes ony legislation.govt.nz-dan okaýar. Açar size degişli we diňe şol sahypa we onuň API-sine iberilýär.
 
 Bulary programmaňyzyň MCP sazlamalarynda Fontes serweri üçin gurşaw üýtgeýänleri hökmünde
 goýuň. Gurnaýjylar gurnalandan soň olary soraýar, olaryň **Add or change keys**

@@ -100,7 +100,7 @@ láti inú [ìtújáde tuntun jùlọ](https://github.com/ykarapazar/fontes/rele
 
 **Windows:** ẹ̀rọ ìfisílẹ̀ náà kò ì tíì fọwọ́ sí kóòdù rẹ̀, nítorí náà Windows ń fi "Windows protected your PC" hàn kí ó tó ṣiṣẹ́. Tẹ **More info**, lẹ́yìn náà **Run anyway** ([ìdí rẹ̀](../../CODE_SIGNING.md)). Tí o bá ń lo Claude Desktop nìkan, fáìlì `.mcpb` kì í fi ojú-ìwé yìí hàn.
 
-Àwọn orísun kan nílò kọ́kọ́rọ́ ọ̀fẹ́: wo [KEYS.md](KEYS.md).
+Àwọn orísun kan nílò kọ́kọ́rọ́ ọ̀fẹ́: wo [KEYS.md](KEYS.md). New Zealand wà ní títàn pẹ̀lú kọ́kọ́rọ́ ọ̀fẹ́ tìrẹ (láìsí i, ó ń dáhùn láti inú àkọsílẹ̀ Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Àtòjọ ìbòrí (coverage) Fontes: A bò ó: 72 nínú 125." width="880"></picture></a></p>
@@ -360,7 +360,7 @@ Fontes jẹ́ sáfà MCP stdio: oníbàárà MCP rẹ ni ó ń bẹ̀rẹ̀ rẹ
 <summary>Àwọn environment variable tí kò pọn dandan</summary>
 
 Àwọn environment variable tí kò pọn dandan: `WLM_US_GOVINFO_KEY` (kọ́kọ́rọ́ api.data.gov ọ̀fẹ́ fún ìwádìí
-ìdájọ́ ilé-ẹjọ́ ní US), `WLM_US_COURTLISTENER_KEY` (token CourtListener ọ̀fẹ́ tìrẹ: ìdájọ́ ilé-ẹjọ́ ìpínlẹ̀ US, ó wà ní pípa láìsí i), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (France wà ní pípa láìsí
+ìdájọ́ ilé-ẹjọ́ ní US), `WLM_US_COURTLISTENER_KEY` (token CourtListener ọ̀fẹ́ tìrẹ: ìdájọ́ ilé-ẹjọ́ ìpínlẹ̀ US, ó wà ní pípa láìsí i), `WLM_NZ_LEGISLATION_KEY` (kọ́kọ́rọ́ ọ̀fẹ́ tìrẹ láti ọ̀dọ̀ Parliamentary Counsel Office ti New Zealand: a ń ka New Zealand láti ojú-òpó oníṣẹ́ ìjọba; láìsí i, láti àkọsílẹ̀ Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (France wà ní pípa láìsí
 méjèèjì: áàpù piste.gouv.fr ọ̀fẹ́ tí ó forúkọ sílẹ̀ fún Judilibre àti Légifrance, àwọn ìgbésẹ̀ wà nínú
 `research/fr.md`), `WLM_PERMITTED=<codes>` (ń tan àwọn orísun tí òfin ìlò wọn béèrè àṣẹ, kìkì bí o bá ti
 ní i), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (pa ìwé-ìforúkọsílẹ̀ Lexifina kúrò: `get_law_on_date`, `get_law_history` àti 91 orílẹ̀-èdè tí a kà nípasẹ̀ rẹ̀).

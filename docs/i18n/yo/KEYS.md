@@ -2,13 +2,14 @@
 
 # Àwọn kọ́kọ́rọ́ API
 
-Fere gbogbo orísun nínú Fontes ń ṣiṣẹ́ láìsí kọ́kọ́rọ́. Mẹ́ta nílò kọ́kọ́rọ́ ọ̀fẹ́:
+Fere gbogbo orísun nínú Fontes ń ṣiṣẹ́ láìsí kọ́kọ́rọ́. Mẹ́rin nílò kọ́kọ́rọ́ ọ̀fẹ́:
 
 | Kọ́kọ́rọ́ | Ohun tí ó ń ṣí | Láìsí i |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | France: Judilibre (ìdájọ́ ilé-ẹjọ́) àti Légifrance (òfin) | France wà ní pípa. `list_jurisdictions` ń fi í hàn gẹ́gẹ́ bí èyí tí kò ṣiṣẹ́. |
 | `WLM_US_GOVINFO_KEY` | United States: ìwádìí govinfo (èrò ilé-ẹjọ́ àpapọ̀, Statutes at Large, public laws) | Fontes ń lo `DEMO_KEY` tí a pín: ìwádìí bíi 10 lójoojúmọ́ fún àdírẹ́sì IP kọ̀ọ̀kan. A kò nílò kọ́kọ́rọ́ láti ṣí ìdájọ́ tí a mọ̀ àti US Code. |
 | `WLM_US_COURTLISTENER_KEY` | Àwọn ilé-ẹjọ́ ìpínlẹ̀ US (`us-states`): àwọn ìdájọ́ àwọn ilé-ẹjọ́ gíga àti ti ẹjọ́ àtúnyẹ̀wò ní gbogbo ìpínlẹ̀ 50 àti DC, láti CourtListener | Ìdájọ́ ilé-ẹjọ́ ìpínlẹ̀ US wà ní pípa. `list_jurisdictions` fi hàn bí aláìṣiṣẹ́. |
+| `WLM_NZ_LEGISLATION_KEY` | New Zealand: òfin láti ọ̀dọ̀ Parliamentary Counsel Office (legislation.govt.nz), oníṣẹ́ ìtẹ̀jáde ìjọba | New Zealand ṣì ń dáhùn láti àkọsílẹ̀ Lexifina bí ó ti rí tẹ́lẹ̀ (kì í ṣe oníṣẹ́ ìtẹ̀jáde ìjọba, ó sì lè pẹ́ sí i). |
 
 Àwọn kọ́kọ́rọ́ kò pọn dandan. O lè fi wọ́n kún un lẹ́yìn náà.
 
@@ -96,6 +97,23 @@ Tún áàpù náà bẹ̀rẹ̀ lẹ́yìn ìyípadà èyíkéyìí.
 - Àkọọ́lẹ̀ ọ̀fẹ́ kan gba ìbéèrè 5 ní ìṣẹ́jú kan, 50 ní wákàtí kan àti 125 lójoojúmọ́. Ìwádìí kan jẹ́ ìbéèrè kan; ṣíṣí ìdájọ́ kan jẹ́ ìbéèrè méjì. Ọmọ ẹgbẹ́ Free Law Project ń gbé àwọn ààlà náà sókè.
 - CourtListener kò ṣèlérí pé ó péye. Ṣe àfiwé ìdájọ́ kan pẹ̀lú ẹ̀dà ilé-ẹjọ́ kí o tó gbẹ́kẹ̀lé e.
 
+## New Zealand: Parliamentary Counsel Office (ọ̀fẹ́)
+
+Pẹ̀lú kọ́kọ́rọ́ yìí, òfin New Zealand (Acts àti regulations) ni a ń kà láti ọ̀dọ̀ oníṣẹ́ ìtẹ̀jáde ìjọba legislation.govt.nz. Láìsí i, New Zealand ṣì ń dáhùn láti àkọsílẹ̀ Lexifina.
+
+1. Kọ ímeèlì sí contact@pco.govt.nz pẹ̀lú orúkọ rẹ àti ìdí tí o fi nílò kọ́kọ́rọ́ (fún àpẹẹrẹ, "ìwádìí òfin pẹ̀lú olùrànlọ́wọ́ AI").
+2. Kọ́kọ́rọ́ náà ń wá nípasẹ̀ ímeèlì. Ti maintainer dé ní ọjọ́ méjì; ìyẹn kì í ṣe ìlérí.
+3. Nípa lílò ú, o gbà sí [API terms of use](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) ti PCO.
+4. Sáré **Add or change keys** kí o sì lẹ̀ ẹ́ mọ́ gẹ́gẹ́ bí kọ́kọ́rọ́ New Zealand.
+
+Ní kúkúrú nípa àwọn ìpínlẹ̀:
+
+- Kọ́kọ́rọ́ náà jẹ́ ti ara ẹni: má ṣe pín in, má sì so ó mọ́ sọ́fítíwia fún àwọn ẹlòmíràn.
+- Ààlà ni 10,000 ìbéèrè lójoojúmọ́ fún kọ́kọ́rọ́ kọ̀ọ̀kan (ó tún bẹ̀rẹ̀ ní ọ̀gànjọ́ ní àkókò New Zealand), àti 2,000 ìbéèrè fún àdírẹ́sì IP kọ̀ọ̀kan ní ìṣẹ́jú 5.
+- Òfin àkọ́kọ́ tí ilé-iṣẹ́ kan tẹ̀ jáde (kì í ṣe PCO) wá láti iṣẹ́ àdánwò, ó sì lè jẹ́ àìpéye tàbí àìpé (clause 8). Fontes ń fi irú àwọn wọ̀nyí hàn pẹ̀lú àwọn ìsopọ̀ wọn. Ó ń kà wọ́n nìkan nígbà tí ọ̀rọ̀ wọn bá wà lórí legislation.govt.nz, ó sì ń sọ ọ́ pẹ̀lú ìkìlọ̀; nígbà tí ọ̀rọ̀ bá wà lórí ojú-òpó ilé-iṣẹ́ náà, ó ń fi ìsopọ̀ hàn nìkan, kì í kà á.
+- Fontes ń ka ẹ̀dà tuntun jùlọ ti òfin kan. Àwọn ẹ̀dà àtijọ́ (`get_law_on_date`, `get_law_history`) ṣì ń wá láti àkọsílẹ̀ Lexifina.
+- Kọ́kọ́rọ́ náà ni a ń fi ránṣẹ́ sí `api.legislation.govt.nz` àti `www.legislation.govt.nz` nìkan, nínú header, lórí https. A kì í fi ránṣẹ́ sí àdírẹ́sì mìíràn, kódà lẹ́yìn redirect.
+
 ## Ibi tí a ń tọ́jú àwọn kọ́kọ́rọ́ sí
 
 - **Ẹ̀rọ ìfisílẹ̀ tàbí pẹ̀lú ọwọ́:** gẹ́gẹ́ bí ọ̀rọ̀ lásán nínú fáìlì ètò MCP ti áàpù kọ̀ọ̀kan, nínú búlọ́ọ̀kù
@@ -138,6 +156,10 @@ pẹ̀lú. Pa àwọn ẹ̀dà àtijọ́ tí o kò nílò rẹ́.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Kò sí kọ́kọ́rọ́ US. Ìwádìí ń ṣiṣẹ́ fún ìpè díẹ̀ lójoojúmọ́. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Kọ́kọ́rọ́ demo ti tán. Fi kọ́kọ́rọ́ tìrẹ kún un. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Kọ́kọ́rọ́ náà kò tọ́, tàbí a kò tíì jẹ́rìí sí i láti inú ímeèlì. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Kọ́kọ́rọ́ náà kò sí, kò tọ́, tàbí a ti fagilee rẹ̀. Tún dà á kọ, tàbí béèrè lọ́wọ́ contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Kọ́kọ́rọ́ náà ní àyè òfo tàbí àmì mìíràn tí kọ́kọ́rọ́ kì í ní. Lẹ̀ ẹ́ mọ́ lẹ́ẹ̀kan sí i láìsí ọ̀rọ̀ àfikún. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Ojú-òpó náà kọ ìbéèrè náà. Fontes kì í yí èyí ká; ṣí ojú-ìwé náà nínú ẹ̀rọ aṣàwákiri. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Dúró di ọ̀gànjọ́ ní àkókò New Zealand. |
 
 Ìye òfo ni a kà sí àìsí kọ́kọ́rọ́.
 

@@ -41,6 +41,8 @@ sendirinya.
 
 **4. Lexifina (aktif secara bawaan).** `get_law_on_date`, `get_law_history`, 91 negara, dan undang-undang India yang dibaca melalui catatan hukum Lexifina dikirim ke Lexifina, baik selain maupun sebagai pengganti situs resmi. Kata pencarian, kutipan dan tanggal Anda dikirim ke server gratis Lexifina, `global-law.lexifina.com`, yang dijalankan oleh Lexifina, bukan oleh pengembang Fontes. Lexifina mendokumentasikan bahwa server-nya mencatat alat mana yang dipanggil dan berapa lama waktu yang diperlukan, tidak pernah apa yang ditanyakan; Fontes tidak dapat memeriksanya, dan ketentuan Lexifina sendiri berlaku. Lexifina melihat alamat IP Anda, seperti halnya server web mana pun. Untuk mematikan Lexifina sepenuhnya, tetapkan `WLM_LEXIFINA=0`; kedua alat dan negara tersebut kemudian berhenti bekerja dan tidak ada yang dikirim ke sana.
 
+**5. Kunci Selandia Baru (hanya jika Anda mengaturnya).** `WLM_NZ_LEGISLATION_KEY` hanya dikirim ke `api.legislation.govt.nz` dan `www.legislation.govt.nz`, dalam header permintaan, dan tidak pernah dalam alamat web. Fontes tidak mengikuti pengalihan dengan kunci itu, dan pesan kesalahannya sendiri tidak mengulanginya.
+
 ## Ke mana data dikirim dan berapa lama disimpan
 
 Jumlah penggunaan dan laporan bug dikirim ke server kecil yang dijalankan oleh pengembang Fontes

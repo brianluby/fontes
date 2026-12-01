@@ -42,6 +42,7 @@ Fún fere gbogbo agbègbè ìdájọ́, rárá. Àwọn orísun díẹ̀ nílò 
   a pín gbà ìwádìí bíi 10 péré lójoojúmọ́ fún àdírẹ́sì IP kọ̀ọ̀kan. Kọ́kọ́rọ́ api.data.gov ọ̀fẹ́ nínú
   `WLM_US_GOVINFO_KEY` ń gbé e sókè.
 - **Àwọn ilé-ẹjọ́ ìpínlẹ̀ US:** bẹ́ẹ̀ni. Ìdájọ́ ilé-ẹjọ́ ìpínlẹ̀ (`us-states`) wà ní pípa títí o fi ṣètò `WLM_US_COURTLISTENER_KEY` sí API token CourtListener ọ̀fẹ́ tìrẹ. Àjọ aláìlérè Free Law Project ló ń darí CourtListener; kì í ṣe orísun àṣẹ, gbogbo ìdáhùn sì ń sọ èyí.
+- **New Zealand:** ó wà ní àṣàyàn. Láìsí kọ́kọ́rọ́, òfin New Zealand ṣì ń dáhùn láti àkọsílẹ̀ Lexifina bí ó ti rí tẹ́lẹ̀. Pẹ̀lú `WLM_NZ_LEGISLATION_KEY` (kọ́kọ́rọ́ ọ̀fẹ́ tìrẹ láti Parliamentary Counsel Office, nípasẹ̀ ímeèlì sí contact@pco.govt.nz), Fontes ń kà á láti legislation.govt.nz. Kọ́kọ́rọ́ náà jẹ́ ti ara ẹni, a sì ń fi ránṣẹ́ sí ojú-òpó yẹn àti API rẹ̀ nìkan.
 
 Ṣètò wọn gẹ́gẹ́ bí environment variable fún sáfà Fontes nínú ètò MCP áàpù rẹ. Àwọn ẹ̀rọ
 ìfisílẹ̀ máa ń béèrè fún wọn lẹ́yìn ìfisílẹ̀, launcher wọn **Add or change keys** sì ń yí wọn padà

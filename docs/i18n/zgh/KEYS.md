@@ -2,13 +2,14 @@
 
 # ⵜⵉⵙⴰⵔⵓⵜⵉⵏ API
 
-ⵎⴰⵙⵙⴰ ⴽⵓ ⴰⵙⴰⴳⵎ ⴳ Fontes ⵉⵜⵜⵅⴷⴰⵎ ⴱⵍⴰ ⵜⴰⵙⴰⵔⵓⵜ. ⴽⵔⴰⴹ ⵔⴰⵏ ⵢⴰⵜ ⵜⵙⴰⵔⵓⵜ ⵜⴰⵍⵍⴰⵡⴰⵏⵜ:
+ⵎⴰⵙⵙⴰ ⴽⵓ ⴰⵙⴰⴳⵎ ⴳ Fontes ⵉⵜⵜⵅⴷⴰⵎ ⴱⵍⴰ ⵜⴰⵙⴰⵔⵓⵜ. ⴽⴽⵓⵣ ⵔⴰⵏ ⵢⴰⵜ ⵜⵙⴰⵔⵓⵜ ⵜⴰⵍⵍⴰⵡⴰⵏⵜ:
 
 | ⵜⴰⵙⴰⵔⵓⵜ | ⵎⴰⴷ ⵜⵔⵥⵎ | ⴱⵍⴰ ⵜⴰⵙⴰⵔⵓⵜ |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | ⴼⵔⴰⵏⵚⴰ: Judilibre (ⵜⵉⴳⵜⵜⴰⵡⵉⵏ ⵏ ⵜⵎⵃⴽⵎⵉⵏ) ⴷ Légifrance (ⵉⵣⵔⴼⴰⵏ) | ⴼⵔⴰⵏⵚⴰ ⵜⵇⵇⵏ. `list_jurisdictions` ⵉⵙⵎⴰⵍⴰ ⵜⵜ ⵓⵔ ⵜⵅⴷⴷⵎ. |
 | `WLM_US_GOVINFO_KEY` | ⵜⵉⵡⵉⵍⴰⵢⵉⵏ ⵉⵎⵓⵏⵏ: ⴰⵔⵣⵣⵓ ⴳ govinfo (ⵜⵉⴳⵜⵜⴰⵡⵉⵏ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⵜⵉⴼⵉⴷⵉⵔⴰⵍⵉⵏ, Statutes at Large, public laws) | Fontes ⵉⵙⵙⵎⵔⴰⵙ `DEMO_KEY` ⵉⵜⵜⵓⴱⴹⴰⵏ: ⵎⴰⵙⵙⴰ 10 ⵏ ⵓⵔⵣⵣⵓ ⴳ ⵡⴰⵙⵙ ⵉ ⴽⵓ ⵜⴰⵏⵙⴰ IP. ⴰⵕⵥⵎ ⵏ ⵢⴰⵜ ⵜⴳⵜⵜⴰⵡⵜ ⵉⵜⵜⵓⵙⵙⵏⵏ ⴷ US Code ⵓⵔ ⵔⴰⵏ ⵜⴰⵙⴰⵔⵓⵜ. |
 | `WLM_US_COURTLISTENER_KEY` | ⵜⵎⵃⴽⵎⵉⵏ ⵏ ⵜⵡⵉⵍⴰⵢⵉⵏ ⵏ US (`us-states`): ⵉⵣⵔⴼⴰⵏ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⵜⵉⵎⵥⵥⵉⵢⵉⵏ ⴷ ⵜⵉⵏⴰ ⵏ ⵓⵙⵏⴼⵍ ⵏ ⵜⵡⵉⵍⴰⵢⵉⵏ 50 ⴷ DC, ⵙⴳ CourtListener | ⵜⵓⴳⵜ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⵏ ⵜⵡⵉⵍⴰⵢⵉⵏ ⵏ US ⵜⵙⵙⵓⵙⴼ. `list_jurisdictions` ⵜⵙⵙⴽⵏ ⵜⵜ ⴰⵎⵎ ⵓⵔ ⵜⵙⵙⴰⵡⴰⵍ. |
+| `WLM_NZ_LEGISLATION_KEY` | ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ: ⵉⵙⵙⵎⵔⴰⵙⵏ ⵏ ⵜⵉⵡⵉⵍⴰⵢⵉⵏ ⵙⴳ Parliamentary Counsel Office (legislation.govt.nz), ⴰⵎⴰⵙⴰⵢ ⵓⵎⵓⵔⴰⵏ ⵏ ⵜⵓⵙⵙⵓⵜ | ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ ⵜⵜⵓⵔⵔⴰ ⴷⴰⵔⴷ ⵙ ⵜⵓⵔⵏⴰ ⵏ Lexifina ⴰⵎ ⴷⴼⴼⵉⵔ (ⵓⵔ ⴷ ⴰⵎⴰⵙⴰⵢ ⵓⵎⵓⵔⴰⵏ, ⴷ ⵖⵔ ⵙⴳ ⴳ ⵓⵔⴰ). |
 
 ⵜⵉⵙⴰⵔⵓⵜⵉⵏ ⵓⵔ ⴳⵉⵏⵜ ⵜⵉⵎⵍⵣⴰⵎⵉⵏ. ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⵏⵜ ⵜⵔⵏⵓⴷ ⴷⴼⴼⵉⵔ.
 
@@ -92,6 +93,23 @@ CourtListener ⵉⵙⵙⵎⵔⴰⵙ ⵜⵜ [Free Law Project](https://free.law),
 - ⴰⵎⵉⴹⴰⵏ ⴰⵍⴰⵡⴰⵏ ⵉⵙⵓⵔⵔⵓ ⵏ 5 ⵏ ⵜⵓⵜⵔⵉⵡⵉⵏ ⴳ ⵜⵙⵔⴰⴳⵜ, 50 ⴳ ⵜⵙⴰⵄⵜ ⴷ 125 ⴳ ⵡⴰⵙⵙ. ⴰⵔⵣⵣⵓ ⵢⴰⵏ ⵉⴳⴰ ⵜⵓⵜⵔⴰ ⵢⴰⵜ; ⴰⵔⵣⵣⵓ ⵏ ⵓⵣⵔⴼ ⵉⴳⴰ ⵙⵉⵏ ⵜⵓⵜⵔⵉⵡⵉⵏ. ⵜⴰⵎⵙⵙⵓⵔⵜ ⵏ Free Law Project ⵜⵙⵙⵓⵖⴰⵍ ⵉⵎⴰⵙⵏ ⴰⴷ ⴷⴰⴷⴷⴰ.
 - CourtListener ⵓⵔ ⵜⵙⵙⵏⵏⴰⵎ ⵜⵉⴷⴷⵉ ⵏ ⵉⵙⵎⵔⵙⵏ. ⵙⵏⵇⴷ ⴰⵣⵔⴼ ⵙ ⵜⵏⵏⴰⵙⵓⵙⵓⵏⵜ ⵏ ⵜⵎⵃⴽⵎⵜ ⴷⴰⵜ ⵏ ⵓⵙⵏⵙ ⵏⵏⴽ ⴼⵍⵍⴰⵙ.
 
+## ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ: Parliamentary Counsel Office (ⴰⵎⴷⴰⵍ)
+
+ⵙ ⵓⵙⴰⵔⵓⵜ ⴰⵢ, ⵜⵉⵙⵓⵔⵔⴰⵙ ⵏ ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ (Acts ⴷ regulations) ⵜⵜⵓⵔⵔⴰⵏ ⵙⴳ ⴰⵎⴰⵙⴰⵢ ⵓⵎⵓⵔⴰⵏ legislation.govt.nz. ⵓⵔ ⵜⵙⵏⴰⵢ, ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ ⵜⵜⵓⵔⵔⴰ ⵙ ⵜⵓⵔⵏⴰ ⵏ Lexifina.
+
+1. ⵙⵔⵙ ⵉⵎⵉⴰⵍ ⴷ contact@pco.govt.nz ⴷ ⵙⵎ ⵉⵙⵎ ⵏⵏⴽ ⴷ ⵜⴰⵢⵓⵏ ⵉⴷ ⵜⵙⵓⴰⵍⴷ ⴰⴷ ⵜⵙⵓⵔⵔⴷ ⴰⵙⴰⵔⵓⵜ (ⴼⵓⵔ ⴰⵏⴰⵍⵓⴽ, "ⵜⵓⵙⵙⵏⵜ ⵏ ⵜⵉⵙⴰⵔⵓⵜ ⵙ ⵓⴽⵓⵏⵜ AI").
+2. ⴰⵙⴰⵔⵓⵜ ⴷⴰ ⴷⴰⵔⴷ ⵙ ⵉⵎⵉⴰⵍ. ⴰⵙⴰⵔⵓⵜ ⵏ maintainer ⴷⴰⵔⴷ ⵙ ⵙⵉⴷⴷⴰⵏ ⴷⴼⴼⵉⵔ; ⵓⵔ ⴰⵢⴷ ⴰⵎⵙⴰⵎⴷⵉ.
+3. ⵙ ⵓⵙⴰⵔⵜ ⵏⵏⴽ, ⵓⵔⵔⴰ ⴰⴷ ⴰⵔⴰⵏ [API terms of use](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) ⵏ PCO.
+4. ⴷⴼⴼⵓⵔ **Add or change keys** ⴷ ⵙⴰⴳⵓⵍ ⴰⵙⴰⵔⵓⵜ ⴰⵢ ⴰⵙⴰⵔⵓⵜ ⵏ ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ.
+
+ⵙ ⵉⵎⴰⵙⵙⵓⵏ ⵏ ⵜⵡⵉⵍⴰⵢⵉⵏ:
+
+- ⴰⵙⴰⵔⵓⵜ ⴰⵢ ⵏⵏⴽ: ⵓⵔ ⵜⵙⵙⴰⵢⵙⵙⵓ ⵙ ⴽⵔⴰ, ⴷ ⵓⵔ ⵜⵙⵓⵔⵔⴷ ⴷⴼⴼⵉⵔ ⴰⵙⴰⵔⵓⵜ ⴷ ⵙⴳ ⵓⵙⵏⵙ ⵏ ⵢⴰⵏ.
+- ⵜⴰⵙⵙⴰⵢⵏⵜ 10,000 ⵜⵙⵓⵔⵔⴼⵉⵏ ⴰⵙⵙ ⵉ ⵓⵙⴰⵔⵓⵜ ⵢⴰⵏ (ⵜⵙⵓⵔⵔⴰⵏ ⵙ ⵓⴳⴰⵏⵉ ⴳ ⵓⵙⵙⴰⵏ ⵏ ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ), ⴷ 2,000 ⵜⵙⵓⵔⵔⴼⵉⵏ ⵏ ⴰⴷⵔⴰⵙ IP ⵢⴰⵏ ⴳ 5 ⵙⵓⴷⴷⴰⵙ.
+- ⵜⵉⵎⴰⵙⴰⵢⵏⵉⵏ ⵜⵉⵙⵔⵉⵙⵉⵏ ⵏ ⵉⵙⴰⴳⵎⵏ ⵉⵎⴰⵙⴰⵢ ⵓⵔ ⵙⵓⴳⴳⵍ ⵙ ⵉⵙⴰⴳⵎⵏ ⵏ ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ ⴳ ⵓⵎⵥⴼⴰⵕ (PCO ⵓⵔ), ⴷⴰ ⵜⵙⵓⵔⵔⴰ ⵙ ⵜⵙⴰⴳⵍⵜ ⵜⴰⵙⴰⴽⴽⵏⵜ, ⴷ ⵖⵔ ⵓⵔ ⵜⵙⵏⵙⵏ ⵏⵖ ⴰⵢⴷ ⵓⵔ ⵜⵙⵙⵓⵜⵔ (ⵜⵉⵎⴰⵢⵏⵓⵜ 8). Fontes ⵜⵙⵔⵔⵉ ⵜⵉⵙⵙⵓⵔⴰⵏ ⴷ ⵜⵉⵙⴰⵔⵓⵜⵉⵏ.
+- Fontes ⵜⵜⵓⵔⵔⴰ ⵜⴰⵙⵉⵏⴰⵜ ⵜⴰⵎⴰⵢⵏⵓⵜ ⵏ ⵉⵙⴰⴳⵎⵏ. ⵜⵉⵎⵓⵔⴰⵙⵉⵏ ⵜⵉⵎⵏⵉⴷⵉⵏ (`get_law_on_date`, `get_law_history`) ⵜⵜⵓⵔⵔⴰⵏ ⵙⴳ ⵜⵓⵔⵏⴰ ⵏ Lexifina.
+- ⴰⵙⴰⵔⵓⵜ ⵜⵜⵓⵙⵙⵓⵏ ⵙ `api.legislation.govt.nz` ⴷ `www.legislation.govt.nz` ⴰⴽⴽⵏ, ⴳ ⵜⴰⵔⵔⵓⵜ, ⵙ https. ⵓⵔ ⵜⵜⵓⵙⵙⵓⵏ ⴳ ⵜⵙⵏⵙⵏⵜ ⵏⵏⵙⵏ ⴰⴽⴽⵏ ⴳ ⵓⴷⴷⵓⵏ ⴰⵙⵎⵏⵓⵔ.
+
 ## ⵎⴰⵏⵉ ⴳ ⵜⵜⵓⵃⴹⴰⵏⵜ ⵜⵙⴰⵔⵓⵜⵉⵏ
 
 - **ⵙ ⵓⵎⵙⵔⵙ ⵏⵖ ⵙ ⵓⴼⵓⵙ:** ⴰⵎⵎ ⴰⴹⵕⵉⵚ ⴰⵎⴰⴳⵓ ⴳ ⵓⴼⴰⵢⵍⵓ ⵏ ⵜⵡⵍⴰ MCP ⵏ ⴽⵓ ⴰⵙⵏⵙ, ⴳ ⵓⵃⵔⵉⴼ `env` ⵏ ⵓⴽⵛⵛⵓⵎ
@@ -133,6 +151,10 @@ CourtListener ⵉⵙⵙⵎⵔⴰⵙ ⵜⵜ [Free Law Project](https://free.law),
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | ⵓⵔ ⵜⵍⵍⵉ ⵜⴰⵙⴰⵔⵓⵜ ⵏ US. ⴰⵔⵣⵣⵓ ⵉⵜⵜⵅⴷⴰⵎ ⵉ ⴽⵔⴰ ⵏ ⵜⵉⵖⵓⵔⵉⵡⵉⵏ ⴳ ⵡⴰⵙⵙ. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | ⵜⴰⵙⴰⵔⵓⵜ ⵏ ⵓⵙⴽⴰⵏ ⵜⴽⵎⵎⵍ. ⵔⵏⵓ ⵜⴰⵙⴰⵔⵓⵜ ⵏⵏⴽ. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | ⵜⴰⵙⴰⵔⵓⵜ ⵓⵔ ⵜⵚⵃⵉⵃ, ⵏⵖ ⵓⵔ ⵜⵜⵓⵙⵏⵇⴷ ⵙⴳ ⵜⵉⵔⵉⵜ ⵜⴰⵍⵉⴽⵜⵕⵓⵏⵉⵜ. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | ⴰⵙⴰⵔⵓⵜ ⵓⵔ ⵜⵍⵍⵉ, ⵏⵖ ⵜⵍⵍⵉ ⵙ ⵓⴳⴳⴰⵔ, ⵏⵖ ⵜⵙⵙⵏⴼⵍⵏ. ⵙⵔⵙ ⵓⵙⵙⵏⴽⴰⵔ, ⵏⵖ ⵙⵙⴰⵢⵍ contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | ⴰⵙⴰⵔⵓⵜ ⴳⵉⵙ ⴰⵙⵏⴰⵢ ⴷ ⴰⵙⵙⵏⵓⴳ ⵏⵖ ⴰⵙⵏⴰⵢ ⵓⵔ ⵜⵍⵍⵉ ⵙ ⴰⵙⴰⵔⵓⵜ. ⵙⵔⵙ ⵓⵙⵙⵏⴽⴰⵔ ⵓⵔ ⵜⵙⵏⴰⵢ ⵜⵓⵙⵙⵓⵜ ⴷ ⵉⵙⵏⴰⵢⵏ ⵉⵜⵏⵉⵏ. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | ⴰⵙⵉⵜⴻ ⵜⵙⵎⵙⴼⵕ ⴰⵙⵙⵓⵜⵔ. Fontes ⵓⵔ ⵜⵜⵓⵙⵙⴰⴼⵔⵓ ⵙ ⴰⴳⵍⴰⴷ; ⵙⵔⵙ ⵜⵙⵙⵏⴼⵍⴷ ⴰⴳⴳⵓⵔ ⴳ ⵜⵙⵓⵔⵜ ⴰⵎⵓⵔⴰⵏ. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | ⵙⵙⴰⵢⵍ ⵜⴰⵙⵙⵏⵜ ⴳ ⵓⴳⴰⵏⵉ ⴳ ⵓⵙⴰⵏ ⵏ ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ. |
 
 ⴰⵣⴰⵍ ⵢⵓⵔⴰⵏ ⵉⵜⵜⵓⵃⵙⴰⴱ ⴰⵎⵎ ⵓⵔ ⵜⵍⵍⵉ ⵜⴰⵙⴰⵔⵓⵜ.
 

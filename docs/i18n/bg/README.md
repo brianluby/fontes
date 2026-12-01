@@ -113,7 +113,7 @@ Cursor, VS Code, Windsurf, Gemini CLI, Zed, LM Studio и Cline — във вся
 
 **Windows:** инсталаторът още не е подписан с код, затова Windows показва "Windows protected your PC" преди да го стартира. Щракнете **More info**, след това **Run anyway** ([защо](../../CODE_SIGNING.md)). Ако използвате само Claude Desktop, файлът `.mcpb` избягва този екран.
 
-Някои източници изискват безплатен ключ: вижте [KEYS.md](KEYS.md).
+Някои източници изискват безплатен ключ: вижте [KEYS.md](KEYS.md). Нова Зеландия работи с ваш собствен безплатен ключ (без него отговаря от записа на Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Каталог на обхвата на Fontes: Обхванати: 72 от 125." width="880"></picture></a></p>
@@ -403,7 +403,7 @@ Fontes е stdio MCP сървър: стартира го MCP клиентът, н
 <summary>Незадължителни променливи на средата</summary>
 
 Незадължителни променливи на средата: `WLM_US_GOVINFO_KEY` (безплатен ключ за api.data.gov за
-търсене в съдебната практика на САЩ), `WLM_US_COURTLISTENER_KEY` (собствен безплатен токен на CourtListener: съдебна практика на щатите в САЩ, без него е изключена), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
+търсене в съдебната практика на САЩ), `WLM_US_COURTLISTENER_KEY` (собствен безплатен токен на CourtListener: съдебна практика на щатите в САЩ, без него е изключена), `WLM_NZ_LEGISLATION_KEY` (собственият ви безплатен ключ от Parliamentary Counsel Office на Нова Зеландия: Нова Зеландия се чете от официалния сайт; без него — от записа на Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
 (без тях Франция е изключена: безплатно приложение в piste.gouv.fr, абонирано за Judilibre и
 Légifrance, стъпките са в `research/fr.md`), `WLM_PERMITTED=<codes>` (включва източници, чиито
 условия изискват разрешение — само когато го имате), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (изключва записа на Lexifina: `get_law_on_date`, `get_law_history` и 91-те държави, които се четат през него).

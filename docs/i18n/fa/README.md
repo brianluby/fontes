@@ -99,7 +99,7 @@ VS Code، Windsurf، Gemini CLI، Zed، LM Studio و Cline، در هر کدام 
 
 **Windows:** نصب‌کننده هنوز با کد امضا نشده است، پس Windows پیش از اجرا پیام «Windows protected your PC» را نشان می‌دهد. روی **More info** و سپس **Run anyway** کلیک کنید ([چرا](../../CODE_SIGNING.md)). اگر فقط از Claude Desktop استفاده می‌کنید، فایل `.mcpb` از این صفحه جلوگیری می‌کند.
 
-برخی منابع به یک کلید رایگان نیاز دارند: [KEYS.md](KEYS.md) را ببینید.
+برخی منابع به یک کلید رایگان نیاز دارند: [KEYS.md](KEYS.md) را ببینید. نیوزیلند با کلید رایگان خودتان کار می‌کند (بدون آن، از ثبت Lexifina پاسخ می‌دهد).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="فهرست پوشش Fontes: تحت پوشش: 72 از 125." width="880"></picture></a></p>
@@ -357,7 +357,7 @@ Fontes یک سرور MCP از نوع stdio است: یک کلاینت MCP آن ر
 <summary>متغیرهای محیطی اختیاری</summary>
 
 متغیرهای محیطی اختیاری: `WLM_US_GOVINFO_KEY` (کلید رایگان api.data.gov برای جست‌وجوی رویه
-قضایی ایالات متحده)، `WLM_US_COURTLISTENER_KEY` (توکن رایگان خودتان از CourtListener: رویهٔ قضایی ایالت‌های آمریکا، بدون آن غیرفعال)، `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (فرانسه بدون آن‌ها
+قضایی ایالات متحده)، `WLM_US_COURTLISTENER_KEY` (توکن رایگان خودتان از CourtListener: رویهٔ قضایی ایالت‌های آمریکا، بدون آن غیرفعال)، `WLM_NZ_LEGISLATION_KEY` (کلید رایگان خودتان از Parliamentary Counsel Office نیوزیلند: نیوزیلند از وب‌سایت رسمی خوانده می‌شود؛ بدون آن، از ثبت Lexifina)، `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (فرانسه بدون آن‌ها
 خاموش است: یک برنامه رایگان در piste.gouv.fr که مشترک Judilibre و Légifrance باشد، مراحل در `research/fr.md`)،
 `WLM_PERMITTED=<codes>` (روشن کردن منابعی که شرایطشان به اجازه نیاز دارد، فقط زمانی که آن را
 داشته باشید)، `FONTES_NO_UPDATE_CHECK=1`، `WLM_LEXIFINA=0` (خاموش کردن مجموعه‌ی Lexifina: `get_law_on_date`، `get_law_history` و ۹۱ کشوری که از طریق آن خوانده می‌شوند).

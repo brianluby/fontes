@@ -102,7 +102,7 @@ Zed, LM Studio மற்றும் Cline ஆகியவற்றில், �
 [INSTALL.md](INSTALL.md#ஒரே-சொடுக்கு-நிறுவி-mac-மற்றும்-windows).
 **Windows:** நிறுவி இன்னும் குறியீட்டால் கையொப்பமிடப்படவில்லை, எனவே இயங்குவதற்கு முன் Windows "Windows protected your PC" எச்சரிக்கையைக் காட்டுகிறது. **More info**-ஐச் சொடுக்கி, பின்னர் **Run anyway**-ஐச் சொடுக்கவும் ([ஏன்](../../CODE_SIGNING.md)). Claude Desktop மட்டும் பயன்படுத்தினால், `.mcpb` கோப்பு இந்தத் திரையைத் தவிர்க்கிறது.
 
-சில மூலங்களுக்கு இலவச விசை தேவை: [KEYS.md](KEYS.md) பார்க்கவும்.
+சில மூலங்களுக்கு இலவச விசை தேவை: [KEYS.md](KEYS.md) பார்க்கவும். நியூசிலாந்து உங்கள் சொந்த இலவச விசையுடன் இயங்குகிறது (அது இல்லாமல், Lexifina-வின் சட்டப் பதிவிலிருந்து பதில் அளிக்கும்).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes உள்ளடக்கப் பட்டியல்: உள்ளடக்கப்பட்டவை: 125-இல் 72." width="880"></picture></a></p>
@@ -361,7 +361,7 @@ Fontes ஒரு stdio MCP server: ஒரு MCP client அதைத் தொ�
 <summary>விருப்பத்தேர்வுச் சூழல் மாறிகள்</summary>
 
 விருப்பத்தேர்வுச் சூழல் மாறிகள் (environment variables): `WLM_US_GOVINFO_KEY` (US வழக்குச் சட்டத் தேடலுக்கான
-இலவச api.data.gov விசை), `WLM_US_COURTLISTENER_KEY` (உங்கள் சொந்த இலவச CourtListener token: அமெரிக்க மாநில வழக்குச் சட்டம், இது இல்லாமல் முடக்கத்தில் இருக்கும்), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (இவை இல்லாமல் பிரான்ஸ்
+இலவச api.data.gov விசை), `WLM_US_COURTLISTENER_KEY` (உங்கள் சொந்த இலவச CourtListener token: அமெரிக்க மாநில வழக்குச் சட்டம், இது இல்லாமல் முடக்கத்தில் இருக்கும்), `WLM_NZ_LEGISLATION_KEY` (நியூசிலாந்துக்கான Parliamentary Counsel Office-இலிருந்து உங்கள் சொந்த இலவச விசை: நியூசிலாந்து அதிகாரப்பூர்வ தளத்திலிருந்து படிக்கப்படுகிறது; அது இல்லாமல், Lexifina-வின் சட்டப் பதிவிலிருந்து), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (இவை இல்லாமல் பிரான்ஸ்
 முடக்கத்தில் இருக்கும்: Judilibre, Légifrance ஆகியவற்றுக்குச் சந்தா செய்யப்பட்ட இலவச piste.gouv.fr app, படிகள்
 `research/fr.md`-இல்), `WLM_PERMITTED=<codes>` (நிபந்தனைகளுக்கு அனுமதி தேவைப்படும் மூலங்களை இயக்க; அனுமதி
 கிடைத்த பின்னரே), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (Lexifina-வின் பதிவை முடக்கும்: `get_law_on_date`, `get_law_history` மற்றும் அதன் வழியாகப் படிக்கப்படும் 91 நாடுகள்).

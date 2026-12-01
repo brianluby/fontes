@@ -49,6 +49,8 @@ kan dat niet controleren, en de eigen voorwaarden van Lexifina gelden. Lexifina 
 zoals elke webserver dat ziet. Om Lexifina volledig uit te zetten, stelt u `WLM_LEXIFINA=0` in; die
 twee tools en landen werken dan niet meer, en er wordt daarheen niets verzonden.
 
+**5. De Nieuw-Zeelandse sleutel (alleen als u er een instelt).** `WLM_NZ_LEGISLATION_KEY` wordt alleen verstuurd naar `api.legislation.govt.nz` en `www.legislation.govt.nz`, in een verzoekheader en nooit in een webadres. Fontes volgt een redirect niet met die sleutel, en de eigen foutmeldingen herhalen hem niet.
+
 ## Waar het naartoe gaat en hoe lang het wordt bewaard
 
 Gebruiksaantallen en foutrapporten gaan naar een kleine server die wordt beheerd door de

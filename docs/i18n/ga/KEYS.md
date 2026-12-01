@@ -2,13 +2,14 @@
 
 # Eochracha API
 
-Oibríonn beagnach gach foinse in Fontes gan eochair. Teastaíonn eochair saor in aisce ó thrí cinn:
+Oibríonn beagnach gach foinse in Fontes gan eochair. Teastaíonn eochair saor in aisce ó cheithre cinn:
 
 | Eochair | Díghlasálann | Gan í |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | An Fhrainc: Judilibre (breithiúnais chúirte) agus Légifrance (reachtaíocht) | Tá an Fhrainc múchta. Taispeánann `list_jurisdictions` í mar neamhghníomhach. |
 | `WLM_US_GOVINFO_KEY` | Na Stáit Aontaithe: cuardach govinfo (tuairimí cúirteanna feidearálacha, Statutes at Large, public laws) | Úsáideann Fontes an `DEMO_KEY` comhroinnte: thart ar 10 gcuardach sa lá in aghaidh an tseolta IP. Ní theastaíonn eochair chun breithiúnas aitheanta a oscailt ná don US Code. |
 | `WLM_US_COURTLISTENER_KEY` | Cúirteanna stáit na SA (`us-states`): tuairimí na gcúirteanna uachtaracha agus achomhairc i ngach ceann den 50 stát agus i DC, ó CourtListener | Tá cásdlí stáit na SA múchta. Taispeánann `list_jurisdictions` í mar neamhghníomhach. |
+| `WLM_NZ_LEGISLATION_KEY` | An Nua-Shéalainn: reachtaíocht ó Oifig an Chomhairleora Parlaiminte (legislation.govt.nz), an foilsitheoir oifigiúil | Freagraíonn an Nua-Shéalainn as taifead Lexifina fós, mar a rinne sí roimhe seo (ní hé an foilsitheoir oifigiúil, agus is féidir go bhfuil sé taobh thiar de). |
 
 Tá eochracha roghnach. Is féidir leat iad a chur leis níos déanaí.
 
@@ -101,6 +102,23 @@ Na téarmaí, go hachomair ([téarmaí iomlána](https://wiki.free.law/c/terms/c
 - Ceadaíonn cuntas saor in aisce 5 iarratas sa nóiméad, 50 san uair agus 125 sa lá. Is iarratas amháin é cuardach; is dhá iarratas é breithiúnas a oscailt. Ardaíonn ballraíocht de chuid Free Law Project na teorainneacha.
 - Ní ráthaíonn CourtListener cruinneas. Seiceáil tuairim i gcoinne chóip na cúirte sula mbíonn muinín agat as.
 
+## An Nua-Shéalainn: Oifig an Chomhairleora Parlaiminte (saor in aisce)
+
+Leis an eochair seo, léitear reachtaíocht na Nua-Shéalainne (Achtanna agus rialacháin) ón bhfoilsitheoir oifigiúil, legislation.govt.nz. Gan í, freagraíonn an Nua-Shéalainn as taifead Lexifina fós.
+
+1. Seol ríomhphost chuig contact@pco.govt.nz le d'ainm agus cén fáth ar mian leat eochair (mar shampla, "legal research with an AI assistant").
+2. Tagann an eochair trí ríomhphost. Tháinig eochair an chothabhálaí laistigh de dhá lá; ní gealltanas é sin.
+3. Trí í a úsáid, aontaíonn tú le [téarmaí úsáide an API](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) an PCO.
+4. Rith **Cuir eochracha leis nó athraigh iad** agus greamaigh í mar eochair na Nua-Shéalainne.
+
+Téarmaí, go hachomair:
+
+- Is pearsanta an eochair duit: ná roinn riamh í, agus ná tabhair í le bogearraí do dhaoine eile.
+- Is é an teorainn 10,000 iarratas in aghaidh an lae in aghaidh na heochrach (athshocraítear ag meán oíche, am na Nua-Shéalainne), agus 2,000 iarratas in aghaidh seoladh IP i gceann 5 nóiméad.
+- Tagann reachtaíocht fho-dhlíthiúil a fhoilsíonn gníomhaireacht (ní an PCO) ó sheirbhís phíolótach agus d'fhéadfadh sí a bheith mícheart nó neamhiomlán (clásal 8). Liostálann Fontes na hionstraimí sin lena naisc. Léann sé ceann ach amháin nuair a bhíonn a théacs ar legislation.govt.nz, agus deir sé é sin leis an rabhadh; nuair a bhíonn an téacs ar shuíomh na gníomhaireachta féin, taispeánann sé na naisc agus ní léann sé é.
+- Léann Fontes an leagan is nuaí de dhlí. Tagann leaganacha roimhe seo (`get_law_on_date`, `get_law_history`) fós ó thaifead Lexifina.
+- Ní sheoltar an eochair ach chuig `api.legislation.govt.nz` agus `www.legislation.govt.nz`, i gceanntásc, thar https. Ní sheoltar chuig seoladh ar bith eile í, fiú tar éis athsheolta.
+
 ## Cá stóráiltear eochracha
 
 - **Suiteálaí nó de láimh:** mar ghnáth-théacs i gcomhad cumraíochta MCP gach aipe, sa bhloc `env`
@@ -146,6 +164,10 @@ eochracha a chur leis. Scrios seanchóipeanna nach bhfuil uait.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Níl eochair SA ann. Oibríonn cuardach do roinnt glaonna sa lá. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Tá an eochair taispeána ídithe. Cuir d'eochair féin leis. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Tá an eochair mícheart, nó níor deimhníodh fós í ón ríomhphost. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Tá an eochair ar iarraidh, mícheart nó cúlghairthe. Cóipeáil arís í, nó iarr ar contact@pco.govt.nz í. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Tá spás nó carachtar eile sa luach nach bhfuil in eochair. Greamaigh arís é gan téacs breise. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Dhiúltaigh an suíomh don iarraidh. Ní oibríonn Fontes timpeall air; oscail an leathanach i mbrabhsálaí. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Fan go meán oíche, am na Nua-Shéalainne. |
 
 Áirítear luach folamh mar easpa eochrach.
 

@@ -114,7 +114,7 @@ před spuštěním tyto aplikace ukončete. Podrobnosti:
 
 **Windows:** instalátor zatím není podepsaný certifikátem pro podepisování kódu, takže Windows před spuštěním zobrazí „Windows protected your PC“. Klikněte na **More info** a pak na **Run anyway** ([proč](../../CODE_SIGNING.md)). Pokud používáte jen Claude Desktop, soubor `.mcpb` tuto obrazovku obejde.
 
-Některé zdroje vyžadují bezplatný klíč: viz [KEYS.md](KEYS.md).
+Některé zdroje vyžadují bezplatný klíč: viz [KEYS.md](KEYS.md). Nový Zéland funguje s vaším vlastním bezplatným klíčem (bez něj odpovídá ze záznamu Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Katalog pokrytí Fontes: Pokryto: 72 z 125." width="880"></picture></a></p>
@@ -400,7 +400,7 @@ Fontes je stdio server MCP: spouští ho klient MCP, ne vy ručně.
 <summary>Volitelné proměnné prostředí</summary>
 
 Volitelné proměnné prostředí: `WLM_US_GOVINFO_KEY` (bezplatný klíč api.data.gov pro vyhledávání
-v judikatuře USA), `WLM_US_COURTLISTENER_KEY` (váš vlastní bezplatný token CourtListeneru: judikatura států USA, bez něj vypnutá), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (bez nich je Francie
+v judikatuře USA), `WLM_US_COURTLISTENER_KEY` (váš vlastní bezplatný token CourtListeneru: judikatura států USA, bez něj vypnutá), `WLM_NZ_LEGISLATION_KEY` (váš vlastní bezplatný klíč od Úřadu parlamentního právního poradce (Parliamentary Counsel Office) pro Nový Zéland: Nový Zéland se čte z oficiálních stránek; bez něj ze záznamu Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (bez nich je Francie
 vypnutá: bezplatná aplikace na piste.gouv.fr přihlášená k odběru Judilibre a Légifrance, postup
 v `research/fr.md`), `WLM_PERMITTED=<codes>` (zapne zdroje, jejichž podmínky vyžadují povolení,
 teprve když ho máte), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (vypne záznam Lexifina: `get_law_on_date`,

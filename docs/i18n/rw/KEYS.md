@@ -2,13 +2,14 @@
 
 # Imfunguzo za API
 
-Inkomoko hafi ya zose ziri muri Fontes zikora nta rufunguzo. Eshatu zikenera urufunguzo rw'ubuntu:
+Inkomoko hafi ya zose ziri muri Fontes zikora nta rufunguzo. Enye zikenera urufunguzo rw'ubuntu:
 
 | Urufunguzo | Icyo rufungura | Utarufite |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | U Bufaransa: Judilibre (ibyemezo by'inkiko) na Légifrance (amategeko) | U Bufaransa burafunze. `list_jurisdictions` ibugaragaza nk'ubudakora. |
 | `WLM_US_GOVINFO_KEY` | Leta Zunze Ubumwe za Amerika: ishakisha rya govinfo (ibyemezo by'inkiko za leta yunze ubumwe, Statutes at Large, public laws) | Fontes ikoresha urufunguzo rusangiwe `DEMO_KEY`: ishakisha rigera ku 10 ku munsi kuri buri aderesi IP. Gufungura icyemezo usanzwe uzi na US Code ntibikenera urufunguzo. |
 | `WLM_US_COURTLISTENER_KEY` | Inkiko za Leta zigize Leta Zunze Ubumwe za Amerika (`us-states`): ibyemezo by'inkiko nkuru n'iz'ubujurire z'ama Leta yose 50 na DC, biturutse kuri CourtListener | Imanza z'inkiko za Leta zigize Leta Zunze Ubumwe za Amerika zirafunze. `list_jurisdictions` irazigaragaza nk'izidakora. |
+| `WLM_NZ_LEGISLATION_KEY` | Nyuzelande: amategeko ava muri New Zealand Parliamentary Counsel Office (legislation.govt.nz), umushyira hanze w'ibanze | Nyuzelande isubiza mu ibaruramakuru rya Lexifina nk'uko byari bisanzwe (ntabwo ari umushyira hanze w'ibanze, kandi irashobora gutinda). |
 
 Imfunguzo si itegeko. Ushobora kuzongeraho nyuma.
 
@@ -101,6 +102,23 @@ Amabwiriza, mu ncamake ([amabwiriza yuzuye](https://wiki.free.law/c/terms/courtl
 - Konti y'ubuntu yemera ubusabe 5 ku munota, 50 ku isaha na 125 ku munsi. Ishakisha rimwe ni busabe bumwe; gufungura icyemezo ni ubusabe bubiri. Kuba umunyamuryango wa Free Law Project byongera iyo mipaka.
 - CourtListener ntiyemeza ko ibyayo ari ukuri. Genzura icyemezo ugereranyije n'inyandiko y'urukiko mbere yo kucyiringira.
 
+## Nyuzelande: New Zealand Parliamentary Counsel Office (ubuntu)
+
+Hamwe n'uru rufunguzo, amategeko ya Nyuzelande (amategeko n'amabwiriza) asomwa ku mushyira hanze w'ibanze, legislation.govt.nz. Nta rwo, Nyuzelande isubiza mu ibaruramakuru rya Lexifina.
+
+1. Ohereza imeyili kuri contact@pco.govt.nz, ushyiremo izina ryawe n'impamvu ushaka urufunguzo (urugero, "ubushakashatsi mu mategeko ukoresheje umufasha wa AI").
+2. Urufunguzo ruza kuri imeyili. Urwa nyiri gutunganya rwaje mu minsi ibiri; si isezerano.
+3. Mu kurukoresha, wemera [amabwiriza yo gukoresha API](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) ya PCO.
+4. Koresha **Add or change keys** urushyiremo nk'urufunguzo rwa Nyuzelande.
+
+Mu magambo make:
+
+- Urufunguzo ni urwawe bwite: ntuzigere uruhana, kandi ntuzarushyire muri porogaramu z'abandi.
+- Imbibi ni ibyifuzo 10.000 ku munsi ku rufunguzo (rwongera gutangira saa sita z'ijoro, igihe cya Nyuzelande), n'ibyifuzo 2.000 kuri aderesi ya IP mu minota 5.
+- Amategeko ya kabiri yashyizwe hanze n'ikigo (si PCO) aturuka kuri serivisi y'igerageza, kandi ashobora kuba atari yo cyangwa atuzuye (ingingo ya 8). Fontes yerekana ibyo bikoresho hamwe n'amahuza yabyo. Fontes isoma kimwe muri byo gusa iyo inyandiko iri kuri legislation.govt.nz, ikabivuga hamwe n'umuburo; iyo inyandiko iri ku rubuga rw'icyo kigo, yerekana amahuza ntiyayisoma.
+- Fontes isoma verisiyo nshya y'itegeko. Verisiyo za kera (`get_law_on_date`, `get_law_history`) ziracyava mu ibaruramakuru rya Lexifina.
+- Urufunguzo rwoherezwa gusa kuri `api.legislation.govt.nz` na `www.legislation.govt.nz`, mu mutwe w'ubutumwa (header), binyuze kuri https. Ntirwoherezwa kuri indi aderesi iyo ari yo yose, na nyuma yo kohererezwa ahandi (redirect).
+
 ## Aho imfunguzo zibikwa
 
 - **Ukoresheje porogaramu yo gushyiraho cyangwa n'intoki:** mu nyandiko isomeka (plain text) muri dosiye
@@ -146,6 +164,10 @@ Siba kopi za kera utagikeneye.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Nta rufunguzo rwa Leta Zunze Ubumwe za Amerika. Ishakisha rikora ku mahamagara make ku munsi. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Urufunguzo rwa demo rwarashize. Ongeraho urufunguzo rwawe bwite. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Urufunguzo si rwo, cyangwa ntiwaruremeje muri imeyili. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Urufunguzo rubuze, si rwo, cyangwa rwambuwe. Rusubiremo, cyangwa ubaze contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Urufunguzo rufite umwanya cyangwa ikindi kimenyetso urufunguzo rudakwiye kugira. Rushyireho ukundi, udashyizemo andi magambo. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Urubuga rwanze icyifuzo. Fontes ntiyizengurutsa ibyo; fungura urupapuro muri browser. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Tegereza kugeza saa sita z'ijoro, igihe cya Nyuzelande. |
 
 Agaciro gasa (karimo ubusa) kabarwa nk'aho nta rufunguzo.
 

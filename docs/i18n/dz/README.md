@@ -100,7 +100,7 @@ Codex (དང་ ChatGPT desktop app), Claude Code, Cursor, VS Code, Windsurf, G
 
 **Windows:** གཞི་བཙུགས་ལས་རིམ་འདི་ད་ལྟོ་ཡང་ ཀོཌ་ སའིན་ མ་ཚུལ་ ཡོདཔ་ལས་ Windows གིས་ གཡོག་བཀོལ་མ་ཐོངས་ཧེ་མ་ "Windows protected your PC" སྟོནམ་ཨིན། **More info** ཨེབ་ཞིནམ་ལས་ **Run anyway** ཨེབ་ ([ཆ་འཕྲིན](../../CODE_SIGNING.md))། Claude Desktop ཁོ་ན་བེད་སྤྱོད་ཨིན་ན་ `.mcpb` ཡིག་སྣོད་ཀྱིས་ ཤོག་ངོས་འདི་ བཀག་སྡོམ་འབདཝ་ཨིན།
 
-འབྱུང་ཁུངས་ལ་ལོ་ཅིག་ལུ་ རིན་མེད་ལྡེ་མིག་ཅིག་ དགོ: [KEYS.md](KEYS.md) ལུ་ བལྟ།
+འབྱུང་ཁུངས་ལ་ལོ་ཅིག་ལུ་ རིན་མེད་ལྡེ་མིག་ཅིག་ དགོ: [KEYS.md](KEYS.md) ལུ་ བལྟ། ནིའུ་ཛི་ལེནཌ་ ལ་ རང་གི་ རིན་མེད་ལྡེ་མིག་ཅིག་གིས་ ལཱ་འབད་ཨིན། (དེ་མེད་པ་ཅིན་ Lexifina གི་ ཐོ་བཀོད་ལས་ ལན་སྤྲོད་ཨིན།)
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes ཁྱབ་ཚད་ཀྱི་དཀར་ཆག: ཁྱབ་ཡོདཔ: 125 ལས་ 72།" width="880"></picture></a></p>
@@ -362,7 +362,7 @@ Fontes འདི་ stdio MCP སར་བར་ཅིག་ཨིན: MCP མ�
 <summary>གདམ་ཁ་ཅན་གྱི་ མཐའ་འཁོར་འགྱུར་ཅན</summary>
 
 གདམ་ཁ་ཅན་གྱི་ མཐའ་འཁོར་འགྱུར་ཅན: `WLM_US_GOVINFO_KEY` (US ཁྲིམས་ཁང་གི་ཁྲིམས་ཐག་འཚོལ་ཞིབ་ཀྱི་དོན་ལུ་ རིན་མེད་ api.data.gov
-ལྡེ་མིག), `WLM_US_COURTLISTENER_KEY` (རང་གི་རིན་མེད་ CourtListener ཊོ་ཀེན་: ཡུ་ནཱའི་ཊེཌ་ སི་ཊེཊསི་ཀྱི་ མངའ་སྡེའི་ཁྲིམས་ཁྲ་ དེ་མེད་པ་ཅིན་ ཁ་བསྡམས་), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (དེ་ཚུ་མེད་པ་ཅིན་ ཕ་རཱན་སི་ ཁ་བསྡམས་ཡོད:
+ལྡེ་མིག), `WLM_US_COURTLISTENER_KEY` (རང་གི་རིན་མེད་ CourtListener ཊོ་ཀེན་: ཡུ་ནཱའི་ཊེཌ་ སི་ཊེཊསི་ཀྱི་ མངའ་སྡེའི་ཁྲིམས་ཁྲ་ དེ་མེད་པ་ཅིན་ ཁ་བསྡམས་), `WLM_NZ_LEGISLATION_KEY` (Parliamentary Counsel Office ནས་ ནིའུ་ཛི་ལེནཌ་ གི་ རང་གི་ རིན་མེད་ལྡེ་མིག: ནིའུ་ཛི་ལེནཌ་ གཞུང་ངོ་མ་ ཝེབ་ས་ཨའི་ལས་ ཀློག་ཨིན། དེ་མེད་པ་ཅིན་ Lexifina གི་ ཐོ་བཀོད་ལས།), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (དེ་ཚུ་མེད་པ་ཅིན་ ཕ་རཱན་སི་ ཁ་བསྡམས་ཡོད:
 Judilibre དང་ Légifrance ལུ་ མིང་ཐོ་བཀོད་ཡོད་པའི་ རིན་མེད་ piste.gouv.fr གློག་རིམ་ རིམ་པ་ཚུ་ `research/fr.md` ནང),
 `WLM_PERMITTED=<codes>` (ཆ་རྐྱེན་ལུ་ ཆོག་ཐམ་དགོ་པའི་ འབྱུང་ཁུངས་ཚུ་ ཁ་ཕྱེ་ནི་ ཆོག་ཐམ་ཐོབ་ཚར་བའི་ཤུལ་ལུ་རྐྱངམ་ཅིག),
 `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (Lexifina གི་ཐོ་བཀོད་ཁ་བསྡམ: `get_law_on_date`, `get_law_history` དང་ རྒྱལ་ཁབ་ 91 ཁ་སྐོང་ཚུ།).

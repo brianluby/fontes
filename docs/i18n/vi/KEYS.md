@@ -2,13 +2,14 @@
 
 # Khóa API
 
-Hầu hết mọi nguồn trong Fontes đều hoạt động không cần khóa. Ba nguồn cần một khóa miễn phí:
+Hầu hết mọi nguồn trong Fontes đều hoạt động không cần khóa. Bốn nguồn cần một khóa miễn phí:
 
 | Khóa | Mở ra | Nếu không có |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Pháp: Judilibre (bản án) và Légifrance (văn bản quy phạm pháp luật) | Pháp bị tắt. `list_jurisdictions` hiển thị Pháp là không hoạt động. |
 | `WLM_US_GOVINFO_KEY` | Hoa Kỳ: tìm kiếm govinfo (phán quyết của tòa án liên bang, Statutes at Large, public laws) | Fontes dùng `DEMO_KEY` dùng chung: khoảng 10 lượt tìm kiếm mỗi ngày cho mỗi địa chỉ IP. Mở một bản án đã biết và US Code không cần khóa. |
 | `WLM_US_COURTLISTENER_KEY` | Tòa án tiểu bang Hoa Kỳ (`us-states`): các phán quyết của tòa tối cao và tòa phúc thẩm của cả 50 tiểu bang và DC, từ CourtListener | Án lệ tiểu bang Hoa Kỳ bị tắt. `list_jurisdictions` hiển thị nó là không hoạt động. |
+| `WLM_NZ_LEGISLATION_KEY` | New Zealand: văn bản pháp luật từ Parliamentary Counsel Office (legislation.govt.nz), cơ quan xuất bản chính thức | New Zealand vẫn trả lời từ bản ghi của Lexifina như trước (không phải cơ quan xuất bản chính thức, và có thể chậm hơn). |
 
 Khóa là tùy chọn. Bạn có thể thêm sau.
 
@@ -91,6 +92,23 @@ Tóm tắt điều khoản ([điều khoản đầy đủ](https://wiki.free.law
 - Tài khoản miễn phí cho phép 5 yêu cầu mỗi phút, 50 mỗi giờ và 125 mỗi ngày. Một lần tìm kiếm là một yêu cầu; mở một phán quyết là hai yêu cầu. Tư cách thành viên của Free Law Project nâng các giới hạn này.
 - CourtListener không đảm bảo tính chính xác. Hãy đối chiếu phán quyết với bản của tòa án trước khi dựa vào nó.
 
+## New Zealand: Parliamentary Counsel Office (miễn phí)
+
+Với khóa này, luật New Zealand (Acts và regulations) được đọc từ cơ quan xuất bản chính thức legislation.govt.nz. Không có khóa, New Zealand vẫn trả lời từ bản ghi của Lexifina.
+
+1. Gửi email tới contact@pco.govt.nz, kèm tên và lý do bạn muốn có khóa (ví dụ, "nghiên cứu pháp lý với trợ lý AI").
+2. Khóa được gửi qua email. Khóa của người bảo trì (maintainer) đã đến trong vòng hai ngày; đó không phải là cam kết.
+3. Khi dùng khóa, bạn đồng ý với [API terms of use](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) của PCO.
+4. Chạy **Add or change keys** và dán khóa làm khóa New Zealand.
+
+Tóm tắt điều khoản:
+
+- Khóa là của riêng bạn: không chia sẻ, và không gói kèm với phần mềm dành cho người khác.
+- Giới hạn là 10.000 yêu cầu mỗi ngày cho mỗi khóa (đặt lại lúc nửa đêm theo giờ New Zealand), và 2.000 yêu cầu cho mỗi địa chỉ IP trong 5 phút.
+- Văn bản thứ cấp do một cơ quan (không phải PCO) công bố đến từ một dịch vụ thí điểm và có thể không chính xác hoặc không đầy đủ (clause 8). Fontes liệt kê các văn bản này kèm liên kết. Nó chỉ đọc khi nội dung có trên legislation.govt.nz, và nói rõ điều đó kèm cảnh báo; khi nội dung nằm trên trang của cơ quan, nó chỉ hiển thị liên kết và không đọc.
+- Fontes đọc phiên bản mới nhất của một đạo luật. Các phiên bản cũ (`get_law_on_date`, `get_law_history`) vẫn lấy từ bản ghi của Lexifina.
+- Khóa chỉ được gửi tới `api.legislation.govt.nz` và `www.legislation.govt.nz`, trong header, qua https. Khóa không được gửi tới địa chỉ nào khác, kể cả sau khi chuyển hướng.
+
 ## Nơi lưu khóa
 
 - **Trình cài đặt hoặc thủ công:** dưới dạng văn bản thuần trong tệp cấu hình MCP của từng ứng dụng, trong khối `env` của
@@ -133,6 +151,10 @@ sao cũ bạn không cần.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Chưa có khóa cho Hoa Kỳ. Tìm kiếm hoạt động được vài lượt mỗi ngày. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Khóa demo đã hết lượt. Hãy thêm khóa riêng của bạn. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Khóa sai, hoặc chưa được xác nhận qua email. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Khóa bị thiếu, sai hoặc đã bị thu hồi. Sao chép lại, hoặc hỏi contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Khóa có khoảng trắng hoặc ký tự khác mà khóa không có. Dán lại không kèm chữ thừa. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Trang web đã từ chối yêu cầu. Fontes không vượt qua điều này; hãy mở trang trong trình duyệt. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Chờ đến nửa đêm theo giờ New Zealand. |
 
 Giá trị rỗng được tính là không có khóa.
 

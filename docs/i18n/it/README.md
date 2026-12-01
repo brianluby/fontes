@@ -112,7 +112,7 @@ Dettagli:
 **Windows:** il programma di installazione non è ancora firmato con codice, quindi Windows mostra «Windows protected your PC» prima di eseguirlo. Faccia clic su **More info** e poi su **Run anyway** ([perché](../../CODE_SIGNING.md)). Se usa solo Claude Desktop, il file `.mcpb` evita questa schermata.
 
 Alcune fonti richiedono
-una chiave gratuita: veda [KEYS.md](KEYS.md).
+una chiave gratuita: veda [KEYS.md](KEYS.md). La Nuova Zelanda è attiva con una chiave gratuita personale (senza, risponde dalla raccolta di Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Catalogo della copertura di Fontes: Coperte: 72 su 125." width="880"></picture></a></p>
@@ -400,7 +400,7 @@ Fontes è un server MCP stdio: lo avvia un client MCP; non lo esegua manualmente
 <summary>Variabili d'ambiente facoltative</summary>
 
 Variabili d'ambiente facoltative: `WLM_US_GOVINFO_KEY` (chiave gratuita di api.data.gov per la
-ricerca nella giurisprudenza statunitense), `WLM_US_COURTLISTENER_KEY` (il proprio token gratuito di CourtListener: giurisprudenza statale degli Stati Uniti, disattivata senza di esso), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
+ricerca nella giurisprudenza statunitense), `WLM_US_COURTLISTENER_KEY` (il proprio token gratuito di CourtListener: giurisprudenza statale degli Stati Uniti, disattivata senza di esso), `WLM_NZ_LEGISLATION_KEY` (una chiave gratuita personale del Parliamentary Counsel Office della Nuova Zelanda: la Nuova Zelanda viene letta dal sito ufficiale; senza, dalla raccolta di Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
 (senza di esse la Francia è disattivata: applicazione gratuita su piste.gouv.fr abbonata a Judilibre
 e Légifrance, passaggi in `research/fr.md`), `WLM_PERMITTED=<codes>` (attiva le fonti le cui
 condizioni richiedono un'autorizzazione, solo dopo averla ottenuta), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (disattiva la raccolta di Lexifina: `get_law_on_date`, `get_law_history` e i 91 paesi letti tramite essa).

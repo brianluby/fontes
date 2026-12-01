@@ -37,6 +37,8 @@ chak fwa); li pa janm voye apa.
 
 **4. Lexifina (aktif pa defo).** `get_law_on_date`, `get_law_history`, 91 peyi yo ak lwa peyi Lend yo, yo li atravè dosye lwa Lexifina a, konsa yo ale sou Lexifina, nan adisyon ak sit ofisyèl la oswa olye de li. Mo rechèch ou yo, sitasyon ou yo ak dat ou yo ale sou sèvè gratis Lexifina a, `global-law.lexifina.com`, ki jere pa Lexifina, pa devlopè Fontes yo. Lexifina dokimante ke sèvè li a anrejistre ki zouti yo te rele ak konbyen tan yo te pran, men pa janm sa ki te mande; Fontes pa ka verifye sa, e kondisyon pwòp Lexifina yo aplike. Lexifina wè adrès IP ou, tankou nenpòt sèvè wèb. Pou etenn Lexifina nèt, mete `WLM_LEXIFINA=0`; de zouti sa yo ak peyi sa yo pral sispann mache, e pa gen anyen ki voye la.
 
+**5. Kle Nouvèl Zelann lan (sèlman si ou mete yon kle).** `WLM_NZ_LEGISLATION_KEY` voye sèlman bay `api.legislation.govt.nz` ak `www.legislation.govt.nz`, nan yon header demann, e jamè nan yon adrès web. Fontes pa swiv yon redirection ak kle a, e mesaj erè pwòp li yo pa repete kle a.
+
 ## Ki kote li ale ak konbyen tan yo kenbe l
 
 Kantite itilizasyon ak rapò erè ale sou yon ti sèvè devlopè Fontes la jere (`relay.kinetra.fit`). Li pa

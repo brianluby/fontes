@@ -3,7 +3,7 @@
   "name": "io.github.ykarapazar/fontes",
   "title": "Fontes",
   "description": "Live case law and legislation from court and government sites in 125 jurisdictions; past laws too.",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "websiteUrl": "https://ykarapazar.github.io/fontes/",
   "repository": {
     "url": "https://github.com/ykarapazar/fontes",
@@ -14,7 +14,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "fontes-mcp",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -41,6 +41,12 @@
         {
           "name": "WLM_US_COURTLISTENER_KEY",
           "description": "US state courts only: your own free CourtListener API token (unofficial source, Free Law Project). Off without it.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "WLM_NZ_LEGISLATION_KEY",
+          "description": "New Zealand only: your own free key from the Parliamentary Counsel Office (contact@pco.govt.nz), personal, never shared. Without it New Zealand answers from Lexifina's record.",
           "isRequired": false,
           "isSecret": true
         }

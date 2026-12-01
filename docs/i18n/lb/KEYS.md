@@ -2,13 +2,14 @@
 
 # API-Schlësselen
 
-Bal all Quell a Fontes funktionéiert ouni Schlëssel. Dräi brauchen e gratis Schlëssel:
+Bal all Quell a Fontes funktionéiert ouni Schlëssel. Véier brauchen e gratis Schlëssel:
 
 | Schlëssel | Mécht zougänglech | Ouni en |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frankräich: Judilibre (Geriichtsentscheedungen) a Légifrance (Gesetzgebung) | Frankräich ass aus. `list_jurisdictions` weist et als inaktiv. |
 | `WLM_US_GOVINFO_KEY` | Vereenegt Staaten: Sich a govinfo (Uerteeler vu Bundesgeriichter, Statutes at Large, public laws) | Fontes benotzt de gedeelten `DEMO_KEY`: ongeféier 10 Sichen den Dag pro IP-Adress. Fir eng bekannt Entscheedung opzemaachen a fir den US Code brauch een kee Schlëssel. |
 | `WLM_US_COURTLISTENER_KEY` | US-Staatsgeriichter (`us-states`): Uerteeler vun den ieweschte Geriichter an Appellgeriichter vun allen 50 Staaten an dem DC, vu CourtListener | D'Rechtsprechung vun den US-Staaten ass aus. `list_jurisdictions` weist se als inaktiv. |
+| `WLM_NZ_LEGISLATION_KEY` | Neiseeland: Gesetzgebung vum Parliamentary Counsel Office (legislation.govt.nz), dem offiziellen Editeur | Neiseeland äntwert wéi virdrun aus dem Lexifina-Rekord (net den offiziellen Editeur, a kann hannendrun sinn) |
 
 Schlëssele sinn fakultativ. Dir kënnt se méi spéit derbäisetzen.
 
@@ -104,6 +105,23 @@ D'Konditiounen, kuerz gesot ([vollstänneg Konditiounen](https://wiki.free.law/c
 - E gratis Kont erlaabt 5 Ufroe pro Minutt, 50 an der Stonn an 125 den Dag. Eng Sich ass eng Ufro; eng Entscheedung opmaachen sinn zwou. E Memberschaft bei Free Law Project hieft d'Limitte un.
 - CourtListener garantéiert keng Richtegkeet. Vergläicht en Uerteel mat der Kopie vum Geriicht, ier Dir Iech drop verlooss.
 
+## Neiseeland: Parliamentary Counsel Office (gratis)
+
+Mat dësem Schlëssel gëtt d'Gesetzgebung vun Neiseeland (Gesetzer a Reglementer) vum offiziellen Editeur gelies, legislation.govt.nz. Ouni en äntwert Neiseeland wéi virdrun aus dem Lexifina-Rekord.
+
+1. Schreift un contact@pco.govt.nz mat Ärem Numm an dem Grond, firwat Dir en Schlëssel wëllt (zum Beispill „Rechtsrecherche mat engem KI-Assistent“).
+2. De Schlëssel kënnt per E-Mail. De Schlëssel vum Maintainer ass an zwee Deeg komm; dat ass kee Versprieche.
+3. Wann Dir en benotzt, akzeptéiert Dir d'[API-Notzungsbedéngungen](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) vum PCO.
+4. Lafen **Add or change keys** a fügt en als Neiseeland-Schlëssel an.
+
+Bedéngungen, kuerz:
+
+- De Schlëssel ass perséinlech: deelt en ni, a bündelt en net mat Software fir anerer.
+- D'Limit ass 10.000 Ufroen am Dag pro Schlëssel (et setzt sech um Mëtternuecht Neiseeland-Zäit zréck), an 2.000 Ufroen pro IP-Adress an 5 Minutten.
+- Sekundär Gesetzgebung, déi vun enger Agence (net vum PCO) publizéiert gëtt, kënnt vun engem Pilotservice a kann ongenau oder onvollstänneg sinn (Klausel 8). Fontes lëscht esou Instrumenter mat hiren Linken op. Den Text gëtt nëmmen gelies, wann en op legislation.govt.nz steet, a mat der Warnung gesot; wann den Text op der eegener Säit vun der Agence steet, weist Fontes nëmmen d'Linken a liest en net.
+- Fontes liest déi neiste Versioun vun engem Gesetz. Fréier Versioune (`get_law_on_date`, `get_law_history`) kommen nach ëmmer aus dem Lexifina-Rekord.
+- De Schlëssel gëtt nëmmen un `api.legislation.govt.nz` an `www.legislation.govt.nz` geschéckt, an engem Header, iwwer https. Et gëtt un keng aner Adress geschéckt, och net nach no enger Viruleedung.
+
 ## Wou d'Schlësselen gespäichert ginn
 
 - **Installatiounsprogramm oder mat der Hand:** als Kloertext am MCP-Konfiguratiounsfichier vun all
@@ -149,6 +167,10 @@ derbäigesat hutt, enthalen och d'Schlësselen. Läscht al Kopien, déi Dir net 
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Kee US-Schlëssel. D'Sich funktionéiert fir e puer Opriff den Dag. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Den Demo-Schlëssel ass opgebraucht. Setzt Ären eegene Schlëssel derbäi. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | De Schlëssel ass falsch, oder nach net iwwer d'E-Mail bestätegt. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | De Schlëssel feelt, ass falsch oder gouf zréckgezunn. Kopéiert en nach eng Kéier, oder frot contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | De Schlëssel enthält e Leerzeechen oder en anere Charakter, deen e Schlëssel net hunn dierf. Fügt en nach eng Kéier an, ouni extra Text. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | D'Säit huet d'Ufro refuséiert. Fontes ëmgeet dat net; maacht d'Säit an engem Browser op. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Waart bis Mëtternuecht Neiseeland-Zäit. |
 
 En eidele Wäert gëllt als kee Schlëssel.
 

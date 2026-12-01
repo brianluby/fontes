@@ -102,7 +102,7 @@ Windsurf, Gemini CLI, Zed, LM Studio жана Cline'да, компьютериң
 
 **Windows:** орнотуучу азырынча коддук кол тамга менен кол коюлган эмес, ошондуктан Windows иштетүүдөн мурун “Windows protected your PC” деп көрсөтөт. **More info** басыңыз, андан кийин **Run anyway** ([эмне үчүн](../../CODE_SIGNING.md)). Эгер Claude Desktop гана колдонсоңуз, `.mcpb` файлы бул экранды көрсөтпөйт.
 
-Айрым булактарга акысыз ачкыч керек: [KEYS.md](KEYS.md) караңыз.
+Айрым булактарга акысыз ачкыч керек: [KEYS.md](KEYS.md) караңыз. Жаңы Зеландия өз акысыз ачкычыңыз менен иштейт (ал жок болсо, Lexifina жазууларынан жооп берет).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes камтуу каталогу: Камтылган: 72 / 125." width="880"></picture></a></p>
@@ -373,7 +373,7 @@ Fontes — stdio MCP сервери: аны MCP кардары ишке кирг
 <summary>Кошумча чөйрө өзгөрмөлөрү</summary>
 
 Кошумча чөйрө өзгөрмөлөрү: `WLM_US_GOVINFO_KEY` (АКШнын сот практикасы боюнча издөө үчүн
-акысыз api.data.gov ачкычы), `WLM_US_COURTLISTENER_KEY` (өзүңүздүн акысыз CourtListener токениңиз: АКШнын штаттарынын сот практикасы, ансыз өчүк), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (аларсыз
+акысыз api.data.gov ачкычы), `WLM_US_COURTLISTENER_KEY` (өзүңүздүн акысыз CourtListener токениңиз: АКШнын штаттарынын сот практикасы, ансыз өчүк), `WLM_NZ_LEGISLATION_KEY` (Жаңы Зеландиянын Парламенттик юрисконсульт кеңсесинен алынган өзүңүздүн акысыз ачкычыңыз: Жаңы Зеландия расмий сайттан окулат; ал жок болсо, Lexifina жазууларынан), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (аларсыз
 Франция өчүк: Judilibre жана Légifrance'ка жазылган акысыз piste.gouv.fr тиркемеси, кадамдар
 `research/fr.md` файлында), `WLM_PERMITTED=<codes>` (шарттары уруксат талап кылган булактарды
 күйгүзүү, уруксатыңыз болгондо гана), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (Lexifina'нын жазуусун өчүрүү: `get_law_on_date`, `get_law_history` жана ал аркылуу окулган 91 өлкө).

@@ -114,7 +114,7 @@ ritheann tú é. Sonraí:
 
 **Windows:** níl an suiteálaí sínithe ag cód go fóill, mar sin taispeánann Windows "Windows protected your PC" sula rithfidh sé. Cliceáil **More info**, ansin **Run anyway** ([cén fáth](../../CODE_SIGNING.md)). Mura n-úsáideann tú ach Claude Desktop, seachnaíonn an comhad `.mcpb` an scáileán seo.
 
-Teastaíonn eochair saor in aisce ó roinnt foinsí: féach [KEYS.md](KEYS.md).
+Teastaíonn eochair saor in aisce ó roinnt foinsí: féach [KEYS.md](KEYS.md). Tá an Nua-Shéalainn ar fáil le d'eochair saor in aisce féin (gan í, freagraíonn sí as taifead Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Catalóg chlúdaigh Fontes: Clúdaithe: 72 as 125." width="880"></picture></a></p>
@@ -407,7 +407,7 @@ Is ailiasanna iad `nl-legal-mcp` agus `uk-legal-mcp` (seanainmneacha) do `fontes
 <summary>Athróga timpeallachta roghnacha</summary>
 
 Athróga timpeallachta roghnacha: `WLM_US_GOVINFO_KEY` (eochair api.data.gov saor in aisce do
-chuardach cásdlí na SA), `WLM_US_COURTLISTENER_KEY` (do chomhartha CourtListener saor in aisce féin: cásdlí stáit na SA, múchta gan é), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (tá an Fhrainc
+chuardach cásdlí na SA), `WLM_US_COURTLISTENER_KEY` (do chomhartha CourtListener saor in aisce féin: cásdlí stáit na SA, múchta gan é), `WLM_NZ_LEGISLATION_KEY` (d'eochair saor in aisce féin ó Oifig an Chomhairleora Parlaiminte na Nua-Shéalainne: léitear dlí na Nua-Shéalainne ón suíomh oifigiúil; gan í, ó thaifead Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (tá an Fhrainc
 múchta gan iad: aip saor in aisce ar piste.gouv.fr atá liostáilte le Judilibre agus Légifrance,
 céimeanna in `research/fr.md`), `WLM_PERMITTED=<codes>` (cas air foinsí a dteastaíonn cead de
 réir a dtéarmaí, ach amháin nuair a bheidh sé agat), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (taifead Lexifina a mhúchadh: `get_law_on_date`, `get_law_history` agus na 91 tír a léitear tríd).

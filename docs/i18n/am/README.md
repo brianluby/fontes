@@ -101,7 +101,7 @@ Claude Code፣ Cursor፣ VS Code፣ Windsurf፣ Gemini CLI፣ Zed፣ LM Studio �
 ዝርዝሩ: [INSTALL.md](INSTALL.md#በአንድ-ጠቅታ-የሚጭን-መጫኛ-mac-እና-windows)።
 **Windows፦** መጫኛው ገና ኮድ ያልተፈረመበት በመሆኑ Windows ከማስኬዱ በፊት "Windows protected your PC" ያሳያል። **More info** ን፣ ከዚያም **Run anyway** ን ጠቅ ያድርጉ ([ለምን](../../CODE_SIGNING.md))። Claude Desktopን ብቻ የሚጠቀሙ ከሆነ `.mcpb` ፋይሉ ይህን ማያ ያስቀራል።
 
-አንዳንድ ምንጮች ነፃ ቁልፍ ያስፈልጋቸዋል: [KEYS.md](KEYS.md) ን ይመልከቱ።
+አንዳንድ ምንጮች ነፃ ቁልፍ ያስፈልጋቸዋል: [KEYS.md](KEYS.md) ን ይመልከቱ። ኒውዚላንድ በራስዎ ነፃ ቁልፍ ይሠራል (ያለ ቁልፍ ግን ከ Lexifina መዝገብ ምላሽ ይሰጣል)።
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="የ Fontes ሽፋን ካታሎግ: የተሸፈኑ: ከ 125 ውስጥ 72።" width="880"></picture></a></p>
@@ -358,7 +358,7 @@ Fontes የ stdio MCP አገልጋይ ነው፦ የ MCP ደንበኛ (client) ያ
 <summary>አማራጭ የአካባቢ ተለዋዋጮች (environment variables)</summary>
 
 አማራጭ የአካባቢ ተለዋዋጮች: `WLM_US_GOVINFO_KEY` (ለአሜሪካ የፍርድ ቤት ውሳኔዎች ፍለጋ ነፃ የ api.data.gov ቁልፍ)፣ `WLM_US_COURTLISTENER_KEY` (የራስዎ ነፃ የ CourtListener ቶከን፦ የአሜሪካ ግዛቶች የፍርድ ውሳኔዎች፣ ያለ እሱ ጠፍቷል)፣
-`WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (ያለ እነርሱ ፈረንሳይ ጠፍቷል፦ ለ Judilibre እና ለ Légifrance
+`WLM_NZ_LEGISLATION_KEY` (ከኒውዚላንድ Parliamentary Counsel Office የራስዎ ነፃ ቁልፍ፦ ኒውዚላንድ ከይፋዊው ድረ ገጽ ትነበባለች፤ ያለ እሱ ከ Lexifina መዝገብ), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (ያለ እነርሱ ፈረንሳይ ጠፍቷል፦ ለ Judilibre እና ለ Légifrance
 የተመዘገበ ነፃ የ piste.gouv.fr መተግበሪያ፣ ደረጃዎቹ በ `research/fr.md` ውስጥ)፣ `WLM_PERMITTED=<codes>` (ውሎቻቸው
 ፈቃድ የሚጠይቁ ምንጮችን ያበራል፣ ፈቃዱ ካለዎት በኋላ ብቻ)፣ `FONTES_NO_UPDATE_CHECK=1`፣ `WLM_LEXIFINA=0` (የ Lexifina መዝገብን ያጠፋል፦ `get_law_on_date`፣ `get_law_history` እና በእሱ በኩል የሚነበቡት 91 አገሮች)።
 

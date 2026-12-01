@@ -33,6 +33,8 @@ Fontes 的错误），Fontes 会先向您显示完整报告，只有在您确认
 
 **4. Lexifina（默认开启）。** `get_law_on_date`、`get_law_history`、91 个国家及印度的 Acts 通过 Lexifina 的法律记录读取，因此它们会发往 Lexifina，同时或取代官方网站。您的检索词、引注和日期会发送至 Lexifina 的免费服务器 `global-law.lexifina.com`，该服务器由 Lexifina 运营，而非由 Fontes 开发者运营。Lexifina 说明其服务器记录的是调用了哪个工具以及耗时多久，从不记录询问的内容；Fontes 无法核实这一点，Lexifina 自身的条款适用。与任何网络服务器一样，Lexifina 会看到您的 IP 地址。若要完全关闭，请设置 `WLM_LEXIFINA=0`；此后这两个工具和这些国家将停止工作，且不会向那里发送任何内容。
 
+**5. 新西兰密钥（仅当您设置了密钥时）。** `WLM_NZ_LEGISLATION_KEY` 仅会在请求头中发送至 `api.legislation.govt.nz` 和 `www.legislation.govt.nz`，绝不会出现在网址中。Fontes 不会携带此密钥跟随重定向，其自身的错误消息也不会重复该密钥。
+
 ## 数据发往何处以及保存多久
 
 使用计数和错误报告会发往由 Fontes 开发者运营的一台小型服务器（`relay.kinetra.fit`）。它不存储 IP 地址：

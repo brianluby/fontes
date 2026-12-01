@@ -45,6 +45,7 @@ Fyrir nánast allar lögsögur, nei. Sumar heimildir þurfa ókeypis lykil: sjá
   leyfir aðeins um 10 leitir á dag á hverja IP-tölu. Ókeypis api.data.gov-lykill í
   `WLM_US_GOVINFO_KEY` hækkar það.
 - **Ríkisdómstólar Bandaríkjanna:** já. Dómaframkvæmd ríkjanna (`us-states`) er óvirk þar til þú stillir `WLM_US_COURTLISTENER_KEY` á þitt eigið ókeypis CourtListener API-tákn. CourtListener er rekið af sjálfseignarstofnuninni Free Law Project; það er ekki opinber heimild og hvert svar segir til um það.
+- **Nýja-Sjáland:** valfrjálst. Án lykils svarar löggjöf Nýja-Sjálands áfram úr skrá Lexifina eins og áður. Með `WLM_NZ_LEGISLATION_KEY` (þinn eigin ókeypis lykill frá Skrifstofu þingskrifara, með tölvupósti á contact@pco.govt.nz) les Fontes hana af legislation.govt.nz. Lykillinn er persónulegur og er aðeins sendur á þá síðu og API hennar.
 
 Stilltu þetta sem umhverfisbreytur fyrir Fontes-þjóninn í MCP-stillingum forritsins. Uppsetningarforritin spyrja um þær eftir uppsetningu, og ræsirinn **Add or change keys**
 breytir þeim síðar.

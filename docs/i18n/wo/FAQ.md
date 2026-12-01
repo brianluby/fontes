@@ -46,6 +46,7 @@ Ci lu ëpp ci juridiction yi, déedéet. Am na ay cosaan yu soxla caabi bu ñu j
   may rekk lu tollu ci 10 gëstu ci bés bi ci adrees IP bu nekk. Caabi api.data.gov bu ñu joxe ci neen ci
   `WLM_US_GOVINFO_KEY` dafay yokk dayo boobu.
 - **Àttekaay yu stat yu Etaa-Sini yi:** waaw. Àtte yu stat yi (`us-states`) dafay fey ba nga def `WLM_US_COURTLISTENER_KEY` ak sa token API CourtListener bu ñu joxe ci neen. CourtListener mooy dugal mbootaay (non-profit) Free Law Project; du cosaan bu am sañ-sañ, te tontu bu nekk dafay wax loolu.
+- **Nouvelle-Zélande:** ci tànnal. Su amul caabi, Nouvelle-Zélande dafay tontu ci bataaxal bu Lexifina ni ca njëkk. Ak `WLM_NZ_LEGISLATION_KEY` (sa caabi bu ñu joxe ci neen bu Parliamentary Counsel Office, ci imeel ci contact@pco.govt.nz), Fontes dafay jàng ko ci legislation.govt.nz. Caabi bi sa moo tek, te dafay yónnee rekk ci site bi ak API bi.
 
 Defal leen ni variables d'environnement ngir serwëer Fontes bi ci réglage MCP yu sa aplikasioŋ. Programu samp yi dinañu leen laaj ginnaaw samp bi, te **Yokk walla soppi caabi yi** dafay leen
 soppi ginnaaw.

@@ -47,6 +47,8 @@ det, og Lexifinas egne vilkår gælder. Lexifina ser din IP-adresse, som enhver 
 slå Lexifina helt fra skal du sætte `WLM_LEXIFINA=0`; de to værktøjer og landene holder så op med
 at virke, og intet sendes dertil.
 
+**5. Nøglen til New Zealand (kun hvis du har angivet en).** `WLM_NZ_LEGISLATION_KEY` sendes kun til `api.legislation.govt.nz` og `www.legislation.govt.nz`, i en request-header og aldrig i en webadresse. Fontes følger ikke en redirect med den, og dens egne fejlmeddelelser gentager den ikke.
+
 ## Hvor det sendes hen, og hvor længe det opbevares
 
 Brugstal og fejlrapporter sendes til en lille server, som Fontes' udvikler driver

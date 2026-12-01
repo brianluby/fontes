@@ -45,6 +45,8 @@ seetaan loolu, te sàrti Lexifina ci boppam a jëfandikoo. Lexifina dafay gis sa
 Ngir tëj Lexifina bës tërëb, defal `WLM_LEXIFINA=0`; ginnaaw loolu, jumtukaay ñaar yooyu ak réew yooyu dinañu bàyyi
 liggéey, te dara du dem fa.
 
+**5. Caabi Nouvelle-Zélande (su ko nga defee rekk).** `WLM_NZ_LEGISLATION_KEY` dafay yónnee rekk ci `api.legislation.govt.nz` ak `www.legislation.govt.nz`, ci kanam bu requête bi, te du yónnee ci adresse web benn yoon. Fontes du toog ci redirection ak moo, te ay erreur yu sàmm yépp du ko dellu.
+
 ## Fu muy dem ak ñaata diir lañu koy denc
 
 Limu jëfandikoo yi ak yégle njuumte yi dañuy dem ci ab serwëer bu tuuti bu defarkatu Fontes bi di

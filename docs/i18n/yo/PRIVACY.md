@@ -41,6 +41,8 @@ a ń rọ́pò rẹ̀ ní ìgbà kọ̀ọ̀kan); a kì í fi ránṣẹ́ fúnr
 
 **4. Lexifina (ó wà ní títàn ní ìbẹ̀rẹ̀).** `get_law_on_date`, `get_law_history`, 91 orílẹ̀-èdè àti Acts ti India ni a ń kà nípasẹ̀ ìwé-ìforúkọsílẹ̀ òfin Lexifina, nítorí náà wọ́n ń lọ sí Lexifina pẹ̀lú tàbí dípò ojú-ìwé ìjọba. Àwọn ọ̀rọ̀ ìwádìí rẹ, ìtọ́kasí àti ọjọ́ ń lọ sí sáfà Lexifina tí kò ní owó, `global-law.lexifina.com`, tí Lexifina ń ṣiṣẹ́ rẹ̀, kì í ṣe àwọn olùgbéejáde Fontes. Lexifina ṣàlàyé pé sáfà rẹ̀ ń kọ àkọsílẹ̀ irinṣẹ́ tí a pè àti iye àkókò tí ó gbà, kì í kọ ohun tí a béèrè láé; Fontes kò lè ṣàyẹ̀wò ìyẹn, òfin ìlò Lexifina fúnra rẹ̀ sì kan. Lexifina ń rí àdírẹ́sì IP rẹ, bí gbogbo sáfà ayélujára ṣe ń rí i. Láti pa Lexifina pátápátá, ṣètò `WLM_LEXIFINA=0`; àwọn irinṣẹ́ méjì yẹn àti àwọn orílẹ̀-èdè náà yóò dáwọ́ dúró, kò sì sí nǹkankan tí a ń fi ránṣẹ́ sibẹ.
 
+**5. Kọ́kọ́rọ́ New Zealand (kìkì tí o bá ti ṣètò ọ̀kan).** `WLM_NZ_LEGISLATION_KEY` ni a ń fi ránṣẹ́ sí `api.legislation.govt.nz` àti `www.legislation.govt.nz` nìkan, nínú header ìbéèrè, kì í sì í ṣe nínú àdírẹ́sì wẹ́ẹ̀bù. Fontes kì í tẹ̀lé redirect pẹ̀lú rẹ̀, àwọn ìfiránṣẹ́ àṣìṣe rẹ̀ kì í sì í tún un ṣe.
+
 ## Ibi tí ó ń lọ àti bí a ṣe ń pẹ́ tó tọ́jú rẹ̀
 
 Iye ìlò àti ìròyìn àṣìṣe ń lọ sí sáfà kékeré kan tí olùgbéejáde Fontes ń ṣiṣẹ́ (`relay.kinetra.fit`). Kò

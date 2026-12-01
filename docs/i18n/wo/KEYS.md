@@ -2,13 +2,14 @@
 
 # Caabi API
 
-Lu ëpp ci cosaan yi ci Fontes dañuy dox te amuñu caabi. Ñett soxla nañu caabi bu ñu joxe ci neen:
+Lu ëpp ci cosaan yi ci Fontes dañuy dox te amuñu caabi. Ñeent soxla nañu caabi bu ñu joxe ci neen:
 
 | Caabi | Li muy ubbi | Su amul |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Faraas: Judilibre (àtte yi) ak Légifrance (yoon yi) | Faraas dafa fey. `list_jurisdictions` dafay won ne doxul. |
 | `WLM_US_GOVINFO_KEY` | Etaa-Sini: gëstu ci govinfo (àtte yu àttekaay federaal yi, Statutes at Large, public laws) | Fontes dafay jëfandikoo caabi `DEMO_KEY` bi ñuy bokk: lu tollu ci 10 gëstu ci bés bi ci adrees IP bu nekk. Ngir ubbi ab àtte boo xam ba noppi ak US Code, soxlaa caabi. |
 | `WLM_US_COURTLISTENER_KEY` | Àttekaay yu stat yu Etaa-Sini yi (`us-states`): àtte yu àttekaay yu kawe yi ak yu ñuy dellu ci yépp ci 50 stat yi ak DC, jóge ci CourtListener | Àtte yu stat yu Etaa-Sini yi dafay fey. `list_jurisdictions` dafay wone ni dafa tëj. |
+| `WLM_NZ_LEGISLATION_KEY` | Nouvelle-Zélande: sàrt yi ci Parliamentary Counsel Office (legislation.govt.nz), ci ndaw bu yoon | Nouvelle-Zélande dafay tontu ci bataaxal bu Lexifina ni ca njëkk (amul ndaw bu yoon bi, te dafa mën a jiitu ko). |
 
 Caabi yi, su la neexee lañu. Mën nga leen yokk ginnaaw.
 
@@ -97,6 +98,23 @@ Sàrt yi, ci lu gàtt ([sàrt yépp](https://wiki.free.law/c/terms/courtlistener
 - Kontu bu ñu joxe ci neen dafay may 5 laaj ci simili, 50 ci waxtu, ak 125 ci bés. Wut bi benn laaj la; ubbi àtte bi ñaar la. Bokk ci Free Law Project dafay yokk dayo yi.
 - CourtListener du wóor ne lépp dëgg la. Seetal àtte bi ci kopi àttekaay bi laata nga koy sukkandikoo.
 
+## Nouvelle-Zélande: Parliamentary Counsel Office (ci neen)
+
+Ak caabi bii, sàrt yi ci Nouvelle-Zélande (Acts ak regulations) dañuy jàng ci ndaw bu yoon bi legislation.govt.nz. Su amul, Nouvelle-Zélande dafay tontu ci bataaxal bu Lexifina.
+
+1. Yónnee imeel ci contact@pco.govt.nz ak sa tur ak li tax nga laaj caabi bi (ni mel ni, "xalaat ci àtte ak benn ndimbalu AI").
+2. Caabi bi dafay ñëw ci imeel. Caabi bu maintainer bi ñëw ci ñaari fan; loolu amul kóllë.
+3. Bu nga jëfandikoo ko, nangu nga [API terms of use](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) bu PCO.
+4. Wattu **Add or change keys** te dugal ko ni caabi Nouvelle-Zélande.
+
+Ci kurdiku sàrt yi:
+
+- Caabi bi sa moo tek: bul ko jox kenn, te bul ko takk ak yeneen yu ñuy jëfandikoo ngir kenn.
+- Limit bi mooy 10,000 laaj ci bés bi ci caabi bu nekk, (dafay wood ci guddi ci waxtu Nouvelle-Zélande), ak 2,000 laaj ci IP bu nekk ci 5 minit.
+- Sàrt yu aginsi ñoo yónni (waaye PCO la) ñëw ci benn service pilot te mën na nekk sañul walla amul lépp (clause 8). Fontes dafay wone sàrt yooyu ak sa lien. Dafay jàng ko rekk bu texte bi nekkee ci legislation.govt.nz, te dafay ko wax ak ñaaq; bu texte bi nekkee ci site bu agence bi, dafay wone liens yi rekk te du ko jàng.
+- Fontes dafay jàng versioŋ bu mujj bu loi bi. Versions yu njëkk (`get_law_on_date`, `get_law_history`) dañuy tontu ci bataaxal bu Lexifina.
+- Caabi bi dañuy yónnee rekk ci `api.legislation.govt.nz` ak `www.legislation.govt.nz`, ci header, ci https. Du ci yeneen adresse, xanaa ba ci redirection.
+
 ## Fu ñuy denc caabi yi
 
 - **Ak programu samp bi walla ak loxo:** ci mbind mu ñépp mën a jàng ci fichier réglage MCP bu
@@ -139,6 +157,10 @@ Faral kopi yu yàgg yi nga soxlaatul.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Amul caabi Etaa-Sini. Gëstu bi dafay dox ci ay woote yu néew ci bés bi. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Caabi demo bi jeex na. Yokkal sa caabi ci boppam. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Caabi bi baaxul, walla dëggaloo ko ci imeel bi. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Caabi bi amul, baaxul walla ñu fàtte ko. Dellu copier ko, walla laajal contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Caabi bi am benn bunt walla yeneen xarakter bu caabi bu jëm dara. Dellu tëral ko te bul am beneen texte. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Site bi dafa dellu laaj bi. Fontes du jëm ci dëgg; ubbil sàrt bi ci navigateur bi. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Xaar ba ci guddi ci waxtu Nouvelle-Zélande. |
 
 Ab barab bu amul dara, dañu koy lim ni amul caabi.
 

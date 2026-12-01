@@ -108,7 +108,7 @@ VS Code, Windsurf, Gemini CLI, Zed, LM Studio ও Cline-এর প্রতি�
 
 **Windows:** ইনস্টলারটিতে এখনো কোড সাইন করা হয়নি, তাই চালানোর আগে Windows "Windows protected your PC" দেখায়। **More info**, তারপর **Run anyway**-এ ক্লিক করুন ([কেন](../../CODE_SIGNING.md))। শুধু Claude Desktop ব্যবহার করলে `.mcpb` ফাইল এই পর্দা এড়িয়ে যায়।
 
-কিছু উৎসের জন্য বিনামূল্যের একটি কী প্রয়োজন: দেখুন [KEYS.md](KEYS.md)।
+কিছু উৎসের জন্য বিনামূল্যের একটি কী প্রয়োজন: দেখুন [KEYS.md](KEYS.md)। নিউজিল্যান্ড আপনার নিজের বিনামূল্যের কী দিয়ে চালু আছে (সেটি ছাড়া Lexifina-র রেকর্ড থেকে উত্তর দেয়)।
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Fontes কভারেজ তালিকা: অন্তর্ভুক্ত: 125টির মধ্যে 72টি।" width="880"></picture></a></p>
@@ -364,7 +364,7 @@ Fontes একটি stdio MCP সার্ভার: একটি MCP ক্ল�
 <summary>ঐচ্ছিক এনভায়রনমেন্ট ভেরিয়েবল</summary>
 
 ঐচ্ছিক এনভায়রনমেন্ট ভেরিয়েবল: `WLM_US_GOVINFO_KEY` (মার্কিন নজির অনুসন্ধানের জন্য বিনামূল্যের api.data.gov
-কী), `WLM_US_COURTLISTENER_KEY` (আপনার নিজের বিনামূল্যের CourtListener টোকেন: মার্কিন অঙ্গরাজ্যের নজির, এটি ছাড়া বন্ধ), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (এগুলো ছাড়া ফ্রান্স বন্ধ থাকে: Judilibre ও
+কী), `WLM_US_COURTLISTENER_KEY` (আপনার নিজের বিনামূল্যের CourtListener টোকেন: মার্কিন অঙ্গরাজ্যের নজির, এটি ছাড়া বন্ধ), `WLM_NZ_LEGISLATION_KEY` (নিউজিল্যান্ডের Parliamentary Counsel Office থেকে আপনার নিজের বিনামূল্যের কী: নিউজিল্যান্ড দাপ্তরিক সাইট থেকে পড়া হয়; সেটি ছাড়া Lexifina-র রেকর্ড থেকে), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (এগুলো ছাড়া ফ্রান্স বন্ধ থাকে: Judilibre ও
 Légifrance-এ সাবস্ক্রাইব করা বিনামূল্যের piste.gouv.fr অ্যাপ, ধাপগুলো `research/fr.md`-এ),
 `WLM_PERMITTED=<codes>` (যেসব উৎসের শর্তে অনুমতি প্রয়োজন সেগুলো চালু করে, কেবল অনুমতি পাওয়ার পরই),
 `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (Lexifina-র রেকর্ড বন্ধ করে: `get_law_on_date`, `get_law_history` এবং এর মাধ্যমে পড়া ৯১টি দেশ)।

@@ -2,13 +2,14 @@
 
 # የ API ቁልፎች
 
-በ Fontes ውስጥ ያሉ ሁሉም ምንጮች ማለት ይቻላል ያለ ቁልፍ ይሠራሉ። ሦስቱ ነፃ ቁልፍ ያስፈልጋቸዋል:
+በ Fontes ውስጥ ያሉ ሁሉም ምንጮች ማለት ይቻላል ያለ ቁልፍ ይሠራሉ። አራቱ ነፃ ቁልፍ ያስፈልጋቸዋል:
 
 | ቁልፍ | የሚከፍተው | ያለ እሱ |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | ፈረንሳይ፦ Judilibre (የፍርድ ቤት ውሳኔዎች) እና Légifrance (ሕጎች) | ፈረንሳይ ጠፍቷል። `list_jurisdictions` እንደ ንቁ ያልሆነ (inactive) ያሳየዋል። |
 | `WLM_US_GOVINFO_KEY` | አሜሪካ፦ የ govinfo ፍለጋ (የፌዴራል ፍርድ ቤት ውሳኔዎች (opinions)፣ Statutes at Large፣ public laws) | Fontes የጋራውን `DEMO_KEY` ይጠቀማል፦ በአንድ የ IP አድራሻ በቀን ወደ 10 ፍለጋዎች። የታወቀ ውሳኔን መክፈትና US Code ቁልፍ አያስፈልጋቸውም። |
 | `WLM_US_COURTLISTENER_KEY` | የአሜሪካ ግዛት ፍርድ ቤቶች (`us-states`)፦ የሁሉም 50 ግዛቶችና የ DC ጠቅላይና ይግባኝ ፍርድ ቤቶች ውሳኔዎች (opinions)፣ ከ CourtListener | የአሜሪካ ግዛቶች የፍርድ ውሳኔዎች (case law) ጠፍተዋል። `list_jurisdictions` እንደ ንቁ ያልሆነ (inactive) ያሳየዋል። |
+| `WLM_NZ_LEGISLATION_KEY` | ኒውዚላንድ፦ ሕጎች ከ Parliamentary Counsel Office (legislation.govt.nz)፣ ይፋዊው አሳታሚ | ኒውዚላንድ እንደ ቀድሞው አሁንም ከ Lexifina መዝገብ ይመልሳል (ይፋዊ አሳታሚ አይደለም፣ ሊዘገይም ይችላል)። |
 
 ቁልፎች አማራጭ ናቸው። በኋላ ሊያክሏቸው ይችላሉ።
 
@@ -91,6 +92,23 @@ CourtListener የሚተዳደረው ከ2010 ጀምሮ የአሜሪካ ፍርድ 
 - ነፃ መለያ በደቂቃ 5፣ በሰዓት 50 እና በቀን 125 ጥያቄዎችን (requests) ይፈቅዳል። አንድ ፍለጋ አንድ ጥያቄ ነው፤ አንድን ውሳኔ መክፈት ሁለት ነው። የ Free Law Project አባልነት ገደቦቹን ያሳድጋል።
 - CourtListener ትክክለኛነትን አያረጋግጥም። ውሳኔን ከመመካትዎ በፊት ከፍርድ ቤቱ ቅጂ ጋር ያመሳስሉት።
 
+## ኒውዚላንድ፦ Parliamentary Counsel Office (ነፃ)
+
+በዚህ ቁልፍ የኒውዚላንድ ሕጎች (Acts እና regulations) ከይፋዊው አሳታሚ legislation.govt.nz ይነበባሉ። ያለሱ ኒውዚላንድ አሁንም ከ Lexifina መዝገብ ምላሽ ይሰጣል።
+
+1. በ contact@pco.govt.nz ኢሜይል ይላኩ፣ ስምዎንና ቁልፉን ለምን እንደሚፈልጉ (ለምሳሌ «ከ AI ረዳት ጋር የሕግ ምርምር») ይጻፉ።
+2. ቁልፉ በኢሜይል ይመጣል። የአስተዳዳሪው ቁልፍ በሁለት ቀናት ውስጥ ደርሷል፤ ይህ ቃል ኪዳን አይደለም።
+3. ይህን በመጠቀም የPCO [የኤፒአይ የአጠቃቀም ውሎች](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) ይስማማሉ።
+4. **ቁልፎችን አክል ወይም ቀይር** ን ያሂዱ እና እንደ የኒውዚላንድ ቁልፍ ይለጥፉት።
+
+ውሎች በአጭሩ፦
+
+- ቁልፉ የእርስዎ ግላዊ ነው፦ በጭራሽ አያጋሩት፣ ለሌሎች ሶፍትዌሮችም አያካትቱት።
+- ገደቡ በቁልፍ በቀን 10,000 ጥያቄዎች ነው (በኒውዚላንድ ሰዓት እኩለ ሌሊት ዳግም ይጀምራል)፣ እና በ IP አድራሻ በ5 ደቂቃ 2,000 ጥያቄዎች።
+- በኤጀንሲ (በPCO ያልሆነ) የታተመ ሁለተኛ ደረጃ ሕግ ከሙከራ አገልግሎት የመጣ ነው፣ ትክክል ያልሆነ ወይም ያልተሟላ ሊሆን ይችላል (clause 8)። Fontes እንዲህ ያሉ ሰነዶችን ከሊንካቸው ጋር ይዘረዝራል። ጽሑፉ legislation.govt.nz ላይ ሲሆን ብቻ ያነባል፣ ይህንንም በማስጠንቀቂያው ይናገራል፤ ጽሑፉ የኤጀንሲው የራሱ ድረ ገጽ ላይ ከሆነ ሊንኮቹን ያሳያል እንጂ አያነብም።
+- Fontes የሕጉን አዲሱን ቅጂ ያነባል። የቀድሞ ቅጆች (`get_law_on_date`, `get_law_history`) አሁንም ከ Lexifina መዝገብ ይመጣሉ።
+- ቁልፉ የሚላከው ወደ `api.legislation.govt.nz` እና `www.legislation.govt.nz` ብቻ ነው፣ በጥያቄ ራስጌ (header)፣ በ https። ድጋሚ መምራት (redirect) ቢኖርም ወደ ሌላ አድራሻ አይላክም።
+
 ## ቁልፎች የት ይቀመጣሉ
 
 - **በመጫኛው ወይም በእጅ:** በእያንዳንዱ መተግበሪያ የ MCP ቅንብር ፋይል ውስጥ፣ በ `fontes` ግቤቱ `env` ክፍል ውስጥ፣ እንደ ተራ
@@ -132,6 +150,10 @@ CourtListener የሚተዳደረው ከ2010 ጀምሮ የአሜሪካ ፍርድ 
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | የአሜሪካ ቁልፍ የለም። ፍለጋ በቀን ለጥቂት ጥሪዎች ይሠራል። |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | የማሳያ ቁልፉ (demo key) አልቋል። የራስዎን ቁልፍ ያክሉ። |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | ቁልፉ የተሳሳተ ነው፣ ወይም ገና ከኢሜይሉ አልተረጋገጠም። |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | ቁልፉ የለም፣ የተሳሳተ ነው ወይም ተሽሯል። እንደገና ይቅዱት፣ ወይም contact@pco.govt.nz ይጠይቁ። |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | ቁልፉ ቁልፍ የማይይዘው ክፍተት ወይም ሌላ ቁምፊ አለው። ተጨማሪ ጽሑፍ ሳይኖር እንደገና ይለጥፉት። |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | ድረ ገጹ ጥያቄውን ውድቅ አድርጎታል። Fontes ይህንን አይዞርም፤ ገጹን በአሳሽ ይክፈቱ። |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | እስከ ኒውዚላንድ ሰዓት እኩለ ሌሊት ይጠብቁ። |
 
 ባዶ እሴት (value) እንደ ቁልፍ አለመኖር ይቆጠራል።
 

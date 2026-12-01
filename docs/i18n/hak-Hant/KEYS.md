@@ -2,13 +2,14 @@
 
 # API 金鑰
 
-Fontes 肚項幾乎所有个來源無金鑰都做得用。有三个需要免費个金鑰：
+Fontes 肚項幾乎所有个來源無金鑰都做得用。有四个需要免費个金鑰：
 
 | 金鑰 | 打開个內容 | 無金鑰个時節 |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | 法國：Judilibre（法院裁判）同 Légifrance（法規） | 法國係關忒个。`list_jurisdictions` 會顯示佢無啟用。 |
 | `WLM_US_GOVINFO_KEY` | 美國：govinfo 檢索（聯邦法院判決意見、Statutes at Large、公法） | Fontes 用共用个 `DEMO_KEY`：每一个 IP 位址逐日大約 10 擺檢索。打開已知个裁判同 US Code 毋使金鑰。 |
 | `WLM_US_COURTLISTENER_KEY` | 美國州法院（`us-states`）：全部 50 个州同 DC 个最高法院同上訴法院个判決意見，來自 CourtListener | 美國州裁判係關忒个。`list_jurisdictions` 會顯示佢無啟用。 |
+| `WLM_NZ_LEGISLATION_KEY` | 紐西蘭：國會法律顧問辦公室个法律（legislation.govt.nz），官方出版者 | 無金鑰个時節，紐西蘭仍然係從 Lexifina 个法律記錄來答，同以前共樣（毋係官方出版者，而且可能會慢過佢）。 |
 
 金鑰係選用个。你做得以後正加。
 
@@ -92,6 +93,23 @@ CourtListener 係 [Free Law Project](https://free.law) 在營運个，這係一�
 - 免費帳號每分鐘允許 5 擺請求，每點鐘 50 擺，逐日 125 擺。一擺檢索算一擺請求；打開一件裁判算兩擺。成為 Free Law Project 个會員做得提高限額。
 - CourtListener 無保證正確性。倚靠一件判決意見以前，請對照法院个原本。
 
+## 紐西蘭：國會法律顧問辦公室（免費）
+
+有這把金鑰，紐西蘭个法律（法案同規章）就會從官方出版者 legislation.govt.nz 讀取。無金鑰个時節，紐西蘭仍然係從 Lexifina 个法律記錄來答。
+
+1. 寄電子郵件到 contact@pco.govt.nz，寫你个名同你為麼个想要金鑰（比方講，"legal research with an AI assistant"）。
+2. 金鑰會經由電子郵件寄來。維護者个金鑰兩日內就到，這無係保證。
+3. 使用這把金鑰，就表示你同意 PCO 个 [API 使用條款](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/)。
+4. 執行 **加入或者修改金鑰**，將金鑰貼做紐西蘭个金鑰。
+
+大概講：
+
+- 金鑰係你个人个：千萬毋好分享俾別人，也毋好同別人个軟體包在共下。
+- 每日限額係每把金鑰 10,000 个請求（紐西蘭時間半暝重新計算），另外 5 分鐘內每一个 IP 位址 2,000 个請求。
+- 機關（毋係 PCO）發佈个次級法規來自一个試行服務，可能毋準確或者毋完整（第 8 條）。Fontes 會列出這類文件个連結。若文本在 legislation.govt.nz，佢會讀，而且會連同警告講明；若文本在機關自家个網站，佢淨顯示連結，毋讀。
+- Fontes 讀个係法律个最新版本。過去版本（`get_law_on_date`、`get_law_history`）仍然係從 Lexifina 个法律記錄來。
+- 金鑰淨會以標頭个方式、透過 https 送到 `api.legislation.govt.nz` 同 `www.legislation.govt.nz`，毋會送到其他位址，就算經過重新導向都無。
+
 ## 金鑰放在哪位
 
 - **安裝程式或者用手設定：** 用純文字个形式放在每一个應用程式个 MCP 設定檔肚項，在 `fontes` 項目个 `env`
@@ -133,6 +151,10 @@ CourtListener 係 [Free Law Project](https://free.law) 在營運个，這係一�
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | 無美國金鑰。逐日做得做少少个檢索。 |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | 示範金鑰个額度用忒了。請加你自家个金鑰。 |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | 金鑰毋著，或者還吂透過電子郵件確認。 |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | 金鑰無、錯，或者已經撤銷。重新複製，或者問 contact@pco.govt.nz。 |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | 值裡有空格，或者有金鑰毋應該有个別隻字元。重新貼過，毋好加別項文字。 |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | 網站拒絕咧這个請求。Fontes 毋會繞過佢；請用瀏覽器打開這頁。 |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | 等到紐西蘭時間半暝。 |
 
 空白个值算做無金鑰。
 

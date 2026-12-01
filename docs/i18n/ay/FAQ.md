@@ -48,6 +48,7 @@ Niya taqi jurisdiccionanakatakix janiwa. Yaqhip jalsunakax inaki llaveniw wakisi
   chikat apnaqat demo llavex sapa uru sapa IP direccionatak niya 10 thaqäwinakak jaytayi.
   `WLM_US_GOVINFO_KEY` ukan mä inaki api.data.gov llavex juk'amptayi.
 - **Estados Unidos ukan estadonakapan taripañ utanakapa:** Jïsa. Estadonakan jurisprudenciapax (`us-states`) jan irnaqiwa, `WLM_US_COURTLISTENER_KEY` ukar jumaw pachpa inaki CourtListener API token ukamp uchañkama. CourtListener ukax jan lucro apthapir Free Law Project ukan apnaqatawa; janiw oficial yatiyiri ukhamäkiti, sapa jaysäwix ukham siwa.
+- **Nueva Zelanda:** aynacha. Llave janiw utjkchixa, Nueva Zelanda kamachinakax nayrjama Lexifina ukan qillqatapat jawsatarakiwa. `WLM_NZ_LEGISLATION_KEY` pachpa inaki llavemampi (Parliamentary Counsel Office ukat, correo contact@pco.govt.nz ukar), Fontes legislation.govt.nz ukat lluqtarakiwa. Llavex pachpakiwa, ukat uka web ukar ukat API ukar sapakiw khithant'atarakiwa.
 
 Aka variables de entorno ukham aplicacionaman MCP configuracionapan Fontes servidoratak
 uchañam. Instaladoranakax instalasaxa ukanak mayipxi, **Add or change keys**

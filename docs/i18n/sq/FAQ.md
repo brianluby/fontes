@@ -44,6 +44,7 @@ Për pothuajse çdo juridiksion, jo. Disa burime kërkojnë një çelës falas: 
   demo i përbashkët lejon vetëm rreth 10 kërkime në ditë për adresë IP. Një çelës falas
   api.data.gov në `WLM_US_GOVINFO_KEY` e rrit këtë kufi.
 - **Gjykatat shtetërore të SHBA-së:** po. Praktika gjyqësore e shteteve (`us-states`) është joaktive derisa të vendosni `WLM_US_COURTLISTENER_KEY` me token-in tuaj falas API të CourtListener. CourtListener drejtohet nga organizata jofitimprurëse Free Law Project; nuk është burim zyrtar, dhe çdo përgjigje e thotë këtë.
+- **Zelanda e Re:** opsionale. Pa çelës, legjislacioni i Zelandës së Re vazhdon të përgjigjet nga regjistri i Lexifina-s, si më parë. Me `WLM_NZ_LEGISLATION_KEY` (çelësi juaj falas nga Zyra e Këshilltarëve Ligjorë të Parlamentit, me email te contact@pco.govt.nz), Fontes e lexon nga legislation.govt.nz. Çelësi është personal dhe dërgohet vetëm te ai sajt dhe API-ja e tij.
 
 Vendosini këto si variabla mjedisi për serverin Fontes në cilësimet MCP të aplikacionit tuaj. Instaluesit jua kërkojnë pas instalimit, dhe nisësi i tyre **Add or change keys** i
 ndryshon më vonë.

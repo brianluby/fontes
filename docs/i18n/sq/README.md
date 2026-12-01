@@ -115,7 +115,7 @@ se ta ekzekutoni. Hollësi:
 
 **Windows:** instaluesi nuk është nënshkruar ende me kod, ndaj Windows shfaq paralajmërimin "Windows protected your PC" para se të nisë. Klikoni **More info**, pastaj **Run anyway** ([pse](../../CODE_SIGNING.md)). Nëse përdorni vetëm Claude Desktop, skedari `.mcpb` e shmang këtë ekran.
 
-Disa burime kërkojnë një çelës falas: shihni [KEYS.md](KEYS.md).
+Disa burime kërkojnë një çelës falas: shihni [KEYS.md](KEYS.md). Zelanda e Re është aktive me çelësin tuaj falas (pa të, përgjigjet nga regjistri i Lexifina-s).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Katalogu i mbulimit të Fontes: Të mbuluara: 72 nga 125." width="880"></picture></a></p>
@@ -400,7 +400,7 @@ Fontes është një server MCP stdio: e nis një klient MCP, ju nuk e ekzekutoni
 <summary>Variablat opsionale të mjedisit</summary>
 
 Variablat opsionale të mjedisit: `WLM_US_GOVINFO_KEY` (çelës falas api.data.gov për kërkimin e
-praktikës gjyqësore të SHBA-së), `WLM_US_COURTLISTENER_KEY` (token-i juaj falas i CourtListener: praktika gjyqësore e shteteve të SHBA-së, joaktive pa të), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Franca
+praktikës gjyqësore të SHBA-së), `WLM_US_COURTLISTENER_KEY` (token-i juaj falas i CourtListener: praktika gjyqësore e shteteve të SHBA-së, joaktive pa të), `WLM_NZ_LEGISLATION_KEY` (çelësi juaj falas nga Zyra e Këshilltarëve Ligjorë të Parlamentit për Zelandën e Re: Zelanda e Re lexohet nga faqja zyrtare; pa të, nga regjistri i Lexifina-s), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (Franca
 është joaktive pa to: aplikacion falas në piste.gouv.fr i abonuar në Judilibre dhe Légifrance,
 hapat në `research/fr.md`), `WLM_PERMITTED=<codes>` (aktivizon burimet, kushtet e të cilave
 kërkojnë leje, vetëm pasi ta keni marrë), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (çaktivizon regjistrin e Lexifina: `get_law_on_date`, `get_law_history` dhe 91 vendet e lexuara përmes tij).

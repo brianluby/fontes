@@ -2,13 +2,14 @@
 
 # API-sleutels
 
-Bijna elke bron in Fontes werkt zonder sleutel. Drie hebben een gratis sleutel nodig:
+Bijna elke bron in Fontes werkt zonder sleutel. Vier hebben een gratis sleutel nodig:
 
 | Sleutel | Ontsluit | Zonder sleutel |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frankrijk: Judilibre (rechterlijke uitspraken) en Légifrance (wetgeving) | Frankrijk staat uit. `list_jurisdictions` toont het als inactief. |
 | `WLM_US_GOVINFO_KEY` | Verenigde Staten: zoeken in govinfo (uitspraken van federale gerechten, Statutes at Large, public laws) | Fontes gebruikt de gedeelde `DEMO_KEY`: ongeveer 10 zoekopdrachten per dag per IP-adres. Voor het openen van een bekende uitspraak en voor de US Code is geen sleutel nodig. |
 | `WLM_US_COURTLISTENER_KEY` | Staatsgerechten in de VS (`us-states`): uitspraken van de hoogste gerechten en hoven van beroep van alle 50 staten en DC, van CourtListener | Rechtspraak van Amerikaanse staatsgerechten staat uit. `list_jurisdictions` toont haar als inactief. |
+| `WLM_NZ_LEGISLATION_KEY` | Nieuw-Zeeland: wetgeving van het Parliamentary Counsel Office (legislation.govt.nz), de officiële uitgever | Nieuw-Zeeland antwoordt nog steeds op basis van de verzameling van Lexifina, zoals voorheen (niet de officiële uitgever, en die kan achterlopen). |
 
 Sleutels zijn optioneel. U kunt ze later toevoegen.
 
@@ -101,6 +102,23 @@ De voorwaarden in het kort ([volledige voorwaarden](https://wiki.free.law/c/term
 - Een gratis account staat 5 verzoeken per minuut, 50 per uur en 125 per dag toe. Een zoekopdracht is één verzoek; het openen van een uitspraak zijn er twee. Een lidmaatschap van Free Law Project verhoogt de limieten.
 - CourtListener garandeert geen juistheid. Controleer een uitspraak aan de hand van het exemplaar van het gerecht voordat u erop vertrouwt.
 
+## Nieuw-Zeeland: Parliamentary Counsel Office (gratis)
+
+Met deze sleutel wordt de wetgeving van Nieuw-Zeeland (wetten en regelgeving) gelezen van de officiële uitgever, legislation.govt.nz. Zonder deze sleutel blijft Nieuw-Zeeland antwoorden op basis van de verzameling van Lexifina.
+
+1. Stuur een e-mail naar contact@pco.govt.nz met uw naam en de reden waarom u een sleutel wilt (bijvoorbeeld "juridisch onderzoek met een AI-assistent").
+2. De sleutel komt per e-mail. Die van de beheerder kwam binnen twee dagen; dat is geen belofte.
+3. Door hem te gebruiken gaat u akkoord met de [API-gebruiksvoorwaarden van het PCO](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/).
+4. Voer **Add or change keys** uit en plak hem als de sleutel voor Nieuw-Zeeland.
+
+Kort samengevat:
+
+- De sleutel is persoonlijk: deel hem nooit, en bundel hem niet met software voor anderen.
+- De limiet is 10.000 verzoeken per dag per sleutel (die wordt om middernacht Nieuw-Zeelandse tijd opnieuw ingesteld), en 2.000 verzoeken per IP-adres in 5 minuten.
+- Secundaire wetgeving die door een overheidsinstantie (niet door het PCO) is gepubliceerd, komt van een proefdienst en kan onjuist of onvolledig zijn (clausule 8). Fontes toont zulke instrumenten met hun links. Fontes leest er een alleen als de tekst op legislation.govt.nz staat, en zegt dat erbij met de waarschuwing; staat de tekst op de eigen site van de instantie, dan toont het alleen de links en leest het niet.
+- Fontes leest de nieuwste versie van een wet. Eerdere versies (`get_law_on_date`, `get_law_history`) komen nog steeds uit de verzameling van Lexifina.
+- De sleutel wordt alleen verstuurd naar `api.legislation.govt.nz` en `www.legislation.govt.nz`, in een header, via https. Hij wordt naar geen enkel ander adres gestuurd, ook niet na een redirect.
+
 ## Waar sleutels worden opgeslagen
 
 - **Installatieprogramma of met de hand:** als platte tekst in het MCP-configuratiebestand van elke
@@ -146,6 +164,10 @@ ook de sleutels. Verwijder oude kopieën die u niet nodig hebt.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Geen sleutel voor de VS. Zoeken werkt voor een paar aanroepen per dag. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | De demosleutel is opgebruikt. Voeg uw eigen sleutel toe. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | De sleutel is fout, of nog niet bevestigd via de e-mail. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | De sleutel ontbreekt, is fout of ingetrokken. Kopieer hem opnieuw, of vraag contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | De sleutel bevat een spatie of een ander teken dat een sleutel niet heeft. Plak hem opnieuw zonder extra tekst. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | De site heeft het verzoek geweigerd. Fontes omzeilt dit niet; open de pagina in een browser. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Wacht tot middernacht Nieuw-Zeelandse tijd. |
 
 Een lege waarde geldt als geen sleutel.
 

@@ -104,7 +104,7 @@ tutup aplikasi-aplikasi itu sebelum Anda menjalankannya. Rincian:
 
 **Windows:** penginstal belum ditandatangani kode, sehingga Windows menampilkan "Windows protected your PC" sebelum menjalankannya. Klik **More info**, lalu **Run anyway** ([mengapa](../../CODE_SIGNING.md)). Jika Anda hanya menggunakan Claude Desktop, berkas `.mcpb` menghindari layar ini.
 
-Beberapa sumber memerlukan kunci gratis: lihat [KEYS.md](KEYS.md).
+Beberapa sumber memerlukan kunci gratis: lihat [KEYS.md](KEYS.md). Selandia Baru aktif dengan kunci gratis milik Anda sendiri (tanpanya, jawabannya berasal dari catatan Lexifina).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Katalog cakupan Fontes: Tercakup: 72 dari 125." width="880"></picture></a></p>
@@ -365,7 +365,7 @@ Fontes adalah server MCP stdio: klien MCP yang menjalankannya, Anda tidak menjal
 <summary>Variabel lingkungan opsional</summary>
 
 Variabel lingkungan opsional: `WLM_US_GOVINFO_KEY` (kunci api.data.gov gratis untuk pencarian putusan
-pengadilan AS), `WLM_US_COURTLISTENER_KEY` (token CourtListener gratis milik Anda sendiri: putusan pengadilan negara bagian AS, nonaktif tanpanya), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (tanpa keduanya Prancis nonaktif:
+pengadilan AS), `WLM_US_COURTLISTENER_KEY` (token CourtListener gratis milik Anda sendiri: putusan pengadilan negara bagian AS, nonaktif tanpanya), `WLM_NZ_LEGISLATION_KEY` (kunci gratis milik Anda sendiri dari Kantor Penasihat Hukum Parlemen Selandia Baru: Selandia Baru dibaca dari situs resmi; tanpa kunci, dari catatan Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (tanpa keduanya Prancis nonaktif:
 aplikasi piste.gouv.fr gratis yang berlangganan Judilibre dan Légifrance, langkah-langkahnya di
 `research/fr.md`), `WLM_PERMITTED=<codes>` (mengaktifkan sumber yang ketentuannya memerlukan izin, hanya
 setelah Anda memilikinya), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (mematikan catatan Lexifina: `get_law_on_date`, `get_law_history` dan 91 negara yang dibaca melalui catatan itu).

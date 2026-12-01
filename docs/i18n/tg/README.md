@@ -106,7 +106,7 @@ Code, Windsurf, Gemini CLI, Zed, LM Studio ва Cline, дар ҳар кадом�
 [INSTALL.md](INSTALL.md#насбкунанда-бо-як-пахш-mac-ва-windows).
 **Windows:** насбкунанда ҳанӯз бо имзои рамзӣ имзо нашудааст, аз ин рӯ Windows пеш аз кушодан огоҳии "Windows protected your PC" нишон медиҳад. **More info**-ро, сипас **Run anyway**-ро пахш кунед ([чаро](../../CODE_SIGNING.md)). Агар шумо танҳо Claude Desktop-ро истифода баред, файли `.mcpb` ин экранро мегузаронад.
 
-Баъзе манбаъҳо калиди ройгон талаб мекунанд: [KEYS.md](KEYS.md)-ро бинед.
+Баъзе манбаъҳо калиди ройгон талаб мекунанд: [KEYS.md](KEYS.md)-ро бинед. Зеландияи Нав бо калиди ройгони шумо фаъол аст (бе он, аз сабти Lexifina ҷавоб медиҳад).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Феҳристи фарогирии Fontes: Фарогирифта: 72 аз 125." width="880"></picture></a></p>
@@ -373,7 +373,7 @@ Fontes сервери stdio MCP аст: мизоҷи MCP онро оғоз ме�
 <summary>Тағйирёбандаҳои иловагии муҳит</summary>
 
 Тағйирёбандаҳои иловагии муҳит: `WLM_US_GOVINFO_KEY` (калиди ройгони api.data.gov барои
-ҷустуҷӯи таҷрибаи судии ИМА), `WLM_US_COURTLISTENER_KEY` (токени ройгони CourtListener-и худатон: таҷрибаи судии иёлотҳои ИМА, бе он хомӯш), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (бе онҳо
+ҷустуҷӯи таҷрибаи судии ИМА), `WLM_US_COURTLISTENER_KEY` (токени ройгони CourtListener-и худатон: таҷрибаи судии иёлотҳои ИМА, бе он хомӯш), `WLM_NZ_LEGISLATION_KEY` (калиди ройгони шумо аз Parliamentary Counsel Office барои Зеландияи Нав: Зеландияи Нав аз сайти расмӣ хонда мешавад; бе он, аз сабти Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (бе онҳо
 Фаронса хомӯш аст: барномаи ройгони piste.gouv.fr, ки ба Judilibre ва Légifrance обуна шудааст,
 қадамҳо дар `research/fr.md`), `WLM_PERMITTED=<codes>` (фаъол кардани манбаъҳое, ки шартҳояшон
 иҷозат талаб мекунанд, танҳо вақте ки шумо иҷозат доред), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (хомӯш кардани сабти Lexifina: `get_law_on_date`, `get_law_history` ва 91 кишваре, ки тавассути он хонда мешаванд).

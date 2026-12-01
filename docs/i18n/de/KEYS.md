@@ -2,13 +2,14 @@
 
 # API-Schlüssel
 
-Fast jede Quelle in Fontes funktioniert ohne Schlüssel. Drei benötigen einen kostenlosen:
+Fast jede Quelle in Fontes funktioniert ohne Schlüssel. Vier benötigen einen kostenlosen:
 
 | Schlüssel | Schaltet frei | Ohne ihn |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frankreich: Judilibre (Gerichtsentscheidungen) und Légifrance (Rechtsvorschriften) | Frankreich ist aus. `list_jurisdictions` zeigt es als inaktiv an. |
 | `WLM_US_GOVINFO_KEY` | Vereinigte Staaten: govinfo-Suche (Entscheidungen der Bundesgerichte, Statutes at Large, public laws) | Fontes verwendet den gemeinsamen `DEMO_KEY`: etwa 10 Suchen pro Tag und IP-Adresse. Das Öffnen einer bekannten Entscheidung und der US Code benötigen keinen Schlüssel. |
 | `WLM_US_COURTLISTENER_KEY` | Gerichte der US-Bundesstaaten (`us-states`): Entscheidungen der obersten Gerichte und Berufungsgerichte aller 50 Bundesstaaten und von DC, von CourtListener | Die Rechtsprechung der US-Bundesstaaten ist aus. `list_jurisdictions` zeigt sie als inaktiv an. |
+| `WLM_NZ_LEGISLATION_KEY` | Neuseeland: Gesetzgebung des Parliamentary Counsel Office (legislation.govt.nz), dem amtlichen Herausgeber | Neuseeland wird weiterhin aus Lexifinas Rechtsbestand beantwortet, wie bisher (nicht der amtliche Herausgeber, und er kann hinterherhinken). |
 
 Schlüssel sind optional. Sie können sie später hinzufügen.
 
@@ -105,6 +106,23 @@ Die Bedingungen in Kürze ([vollständige Bedingungen](https://wiki.free.law/c/t
 - Ein kostenloses Konto erlaubt 5 Anfragen pro Minute, 50 pro Stunde und 125 pro Tag. Eine Suche ist eine Anfrage; eine Entscheidung zu öffnen sind zwei. Eine Mitgliedschaft im Free Law Project erhöht die Grenzen.
 - CourtListener garantiert keine Richtigkeit. Prüfen Sie eine Entscheidung anhand der Fassung des Gerichts, bevor Sie sich darauf verlassen.
 
+## Neuseeland: Parliamentary Counsel Office (kostenlos)
+
+Mit diesem Schlüssel wird die Gesetzgebung Neuseelands (Acts und Verordnungen) vom amtlichen Herausgeber legislation.govt.nz gelesen. Ohne ihn wird Neuseeland weiterhin aus Lexifinas Rechtsbestand beantwortet.
+
+1. Schreiben Sie an contact@pco.govt.nz mit Ihrem Namen und dem Grund, warum Sie einen Schlüssel möchten (zum Beispiel „Rechtsrecherche mit einem KI-Assistenten“).
+2. Der Schlüssel kommt per E-Mail. Der Schlüssel des Maintainers kam innerhalb von zwei Tagen; das ist kein Versprechen.
+3. Mit der Nutzung stimmen Sie den [API-Nutzungsbedingungen](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) des PCO zu.
+4. Führen Sie **Add or change keys** aus und fügen Sie ihn als Neuseeland-Schlüssel ein.
+
+Bedingungen in Kürze:
+
+- Der Schlüssel ist persönlich: geben Sie ihn niemandem weiter und bündeln Sie ihn nicht mit Software für andere.
+- Das Limit beträgt 10.000 Anfragen pro Tag und Schlüssel (Zurücksetzung um Mitternacht neuseeländischer Zeit) und 2.000 Anfragen pro IP-Adresse in 5 Minuten.
+- Nachgeordnete Rechtsvorschriften, die von einer Behörde (nicht vom PCO) veröffentlicht wurden, stammen aus einem Pilotdienst und können ungenau oder unvollständig sein (Klausel 8). Fontes listet solche Instrumente mit ihren Links auf. Gelesen wird eines nur, wenn sein Text auf legislation.govt.nz steht, und Fontes sagt das zusammen mit dem Hinweis; steht der Text auf der Website der Behörde, zeigt Fontes die Links und liest ihn nicht.
+- Fontes liest die neueste Fassung eines Gesetzes. Frühere Fassungen (`get_law_on_date`, `get_law_history`) kommen weiterhin aus Lexifinas Rechtsbestand.
+- Der Schlüssel wird nur an `api.legislation.govt.nz` und `www.legislation.govt.nz` gesendet, in einem Header, über https. Er wird an keine andere Adresse gesendet, auch nicht nach einer Weiterleitung.
+
 ## Wo die Schlüssel gespeichert werden
 
 - **Mit dem Installationsprogramm oder von Hand:** als Klartext in der MCP-Konfigurationsdatei jeder
@@ -152,6 +170,10 @@ haben, enthalten ebenfalls die Schlüssel. Löschen Sie alte Kopien, die Sie nic
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Kein US-Schlüssel. Die Suche funktioniert für einige Aufrufe pro Tag. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Der Demo-Schlüssel ist aufgebraucht. Fügen Sie Ihren eigenen Schlüssel hinzu. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Der Schlüssel ist falsch oder noch nicht über die E-Mail bestätigt. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Der Schlüssel fehlt, ist falsch oder wurde widerrufen. Kopieren Sie ihn erneut oder schreiben Sie an contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Der Schlüssel enthält ein Leerzeichen oder ein anderes Zeichen, das ein Schlüssel nicht hat. Fügen Sie ihn ohne zusätzlichen Text erneut ein. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Die Website hat die Anfrage abgelehnt. Fontes umgeht das nicht; öffnen Sie die Seite in einem Browser. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Warten Sie bis Mitternacht neuseeländischer Zeit. |
 
 Ein leerer Wert gilt als kein Schlüssel.
 

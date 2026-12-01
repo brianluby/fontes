@@ -50,6 +50,8 @@ we Lexifina-nyň öz şertleri ulanylýar. Lexifina IP salgyňyzy görýär, isl
 Lexifina-ny doly öçürmek üçin `WLM_LEXIFINA=0` goýuň; şol iki gural we ýurtlar işlemez, hiç zat ol ýere
 iberilmeýär.
 
+**5. Täze Zelandiýanyň açary (diňe siz düzseňiz).** `WLM_NZ_LEGISLATION_KEY` diňe `api.legislation.govt.nz` we `www.legislation.govt.nz`-a iberilýär, haýyşyň sähelçesinde, hiç wagt web salgysynda däl. Fontes onuň bilen gaýtadan ugrama yzarlamaýar we öz ýalňyşlyk habarlary ony gaýtalamaýar.
+
 ## Maglumatlar nirä gidýär we näçe wagt saklanýar
 
 Ulanyş sanlary we ýalňyşlyk hasabatlary Fontes işläp düzüjisiniň dolandyrýan kiçi serwerine

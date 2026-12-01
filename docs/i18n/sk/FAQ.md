@@ -44,6 +44,7 @@ Takmer pre každú jurisdikciu nie. Niektoré zdroje vyžadujú bezplatný kľú
   demonštračný kľúč umožňuje iba približne 10 vyhľadávaní denne na IP adresu. Bezplatný kľúč
   api.data.gov vo `WLM_US_GOVINFO_KEY` tento limit zvyšuje.
 - **Súdy amerických štátov:** áno. Judikatúra amerických štátov (`us-states`) je vypnutá, kým vo `WLM_US_COURTLISTENER_KEY` nenastavíte svoj vlastný bezplatný API token CourtListener. CourtListener prevádzkuje nezisková organizácia Free Law Project; nie je oficiálnym zdrojom a každá odpoveď to uvádza.
+- **Nový Zéland:** voliteľné. Bez kľúča zákony Nového Zélandu stále odpovedajú zo záznamu Lexifiny, ako predtým. S `WLM_NZ_LEGISLATION_KEY` (vaším vlastným bezplatným kľúčom z Parliamentary Counsel Office, e-mailom na contact@pco.govt.nz) ich Fontes číta z legislation.govt.nz. Kľúč je osobný a posiela sa len na túto stránku a jej API.
 
 Nastavte ich ako premenné prostredia pre server Fontes v MCP nastaveniach svojej aplikácie. Inštalátory sa na ne po inštalácii pýtajú a spúšťač **Add or change keys** ich
 neskôr zmení.

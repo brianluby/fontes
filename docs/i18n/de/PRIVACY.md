@@ -50,6 +50,8 @@ nicht prüfen, und es gelten Lexifinas eigene Bedingungen. Lexifina sieht Ihre I
 Webserver. Um Lexifina vollständig abzuschalten, setzen Sie `WLM_LEXIFINA=0`; diese beiden Tools und
 Länder funktionieren dann nicht mehr, und dorthin wird nichts gesendet.
 
+**5. Der Schlüssel für Neuseeland (nur wenn Sie einen gesetzt haben).** `WLM_NZ_LEGISLATION_KEY` wird nur an `api.legislation.govt.nz` und `www.legislation.govt.nz` gesendet, in einem Request-Header und nie in einer Web-Adresse. Fontes folgt mit ihm keiner Weiterleitung, und die eigenen Fehlermeldungen wiederholen ihn nicht.
+
 ## Wohin die Daten gehen und wie lange sie aufbewahrt werden
 
 Nutzungszahlen und Fehlerberichte gehen an einen kleinen Server, den der Fontes-Entwickler betreibt

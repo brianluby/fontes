@@ -46,6 +46,7 @@ Ku mafasi y'ubutabera hafi ya yose, oya. Inkomoko zimwe zikenera urufunguzo rw'u
   rwa demo rusangiwe rwemera gusa ishakisha rigera ku 10 ku munsi kuri buri aderesi IP. Urufunguzo
   rw'ubuntu rwa api.data.gov muri `WLM_US_GOVINFO_KEY` ruzamura uwo mubare ntarengwa.
 - **Inkiko za Leta zigize Leta Zunze Ubumwe za Amerika:** yego. Imanza z'inkiko za Leta (`us-states`) zirafunze kugeza ushyizeho `WLM_US_COURTLISTENER_KEY` ukoresheje API token yawe bwite y'ubuntu ya CourtListener. CourtListener iyoborwa n'umuryango udaharanira indonke Free Law Project; si inkomoko y'ubuyobozi, kandi buri gisubizo kibivuga.
+- **Nyuzelande:** ni ihitamo. Nta rufunguzo, amategeko ya Nyuzelande asubiza nk'uko byari bisanzwe, mu ibaruramakuru rya Lexifina. Hamwe na `WLM_NZ_LEGISLATION_KEY` (urufunguzo rwawe rw'ubuntu ruva kuri New Zealand Parliamentary Counsel Office, binyuze kuri imeyili contact@pco.govt.nz), Fontes iyisoma kuri legislation.govt.nz. Urufunguzo ni urwawe bwite kandi rwoherezwa gusa kuri urwo rubuga na API yarwo.
 
 Zishyireho nk'environment variables za seriveri ya Fontes mu igenamiterere rya MCP rya porogaramu yawe.
 Porogaramu zo gushyiraho zirazigusaba nyuma yo gushyiraho, kandi **Ongeraho cyangwa uhindure

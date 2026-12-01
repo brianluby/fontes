@@ -112,7 +112,7 @@ VS Code، Windsurf، Gemini CLI، Zed، LM Studio و Cline ڕێکدەخات، ل
 
 **Windows:** دامەزرێنەرەکە هێشتا بە واژووی کۆد واژوو نەکراوە، بۆیە Windows پێش ئەوەی کاری پێ بکات "Windows protected your PC" پیشان دەدات. کلیک لەسەر **More info** بکەن، پاشان **Run anyway** ([بۆچی](../../CODE_SIGNING.md)). ئەگەر تەنها Claude Desktop بەکاردەهێنن، فایلی `.mcpb` ئەم پەڕەیە نیشان نادات.
 
-هەندێک سەرچاوە پێویستیان بە کلیلێکی (key) خۆڕایی هەیە: سەیری [KEYS.md](KEYS.md) بکەن.
+هەندێک سەرچاوە پێویستیان بە کلیلێکی (key) خۆڕایی هەیە: سەیری [KEYS.md](KEYS.md) بکەن. نیوزیلەندا بە کلیلی خۆڕایی و تایبەتی خۆتان کار دەکات (بەبێ ئەو لە تۆمارەکەی Lexifina وەڵام دەداتەوە).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="کەتەلۆگی داپۆشینی Fontes: داپۆشراو: 72 لە 125." width="880"></picture></a></p>
@@ -373,7 +373,7 @@ Fontes ڕاژەکارێکی MCPی stdioیە: ڕاژەخوازێکی (client) MCP
 <summary>گۆڕاوە ژینگەییە ئارەزوومەندانەکان (environment variables)</summary>
 
 گۆڕاوە ژینگەییە ئارەزوومەندانەکان: `WLM_US_GOVINFO_KEY` (کلیلێکی خۆڕایی api.data.gov بۆ گەڕان لە بڕیارەکانی دادگای ئەمریکا)، `WLM_US_COURTLISTENER_KEY` (تۆکنی خۆڕاییی CourtListenerی خۆتان: بڕیارە دادوەرییەکانی ویلایەتەکانی ئەمریکا، بەبێ ئەمە کوژاوەیە)،
-`WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (بەبێ ئەوانە فەرەنسا کوژاوەیە:
+`WLM_NZ_LEGISLATION_KEY` (کلیلی خۆڕایی و تایبەتی خۆتان لە Parliamentary Counsel Office ی نیوزیلەندا: نیوزیلەندا لە ماڵپەڕی فەرمییەوە دەخوێنرێتەوە؛ بەبێ ئەو، لە تۆمارەکەی Lexifina), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (بەبێ ئەوانە فەرەنسا کوژاوەیە:
 بەرنامەیەکی خۆڕایی لە piste.gouv.fr کە بەشداری Judilibre و Légifrance کرابێت، هەنگاوەکان لە `research/fr.md`دان)،
 `WLM_PERMITTED=<codes>` (ئەو سەرچاوانە چالاک دەکات کە مەرجەکانیان پێویستیان بە ڕێگەپێدان هەیە، تەنها کاتێک کە
 ئەو ڕێگەپێدانەتان هەبێت)، `FONTES_NO_UPDATE_CHECK=1`، `WLM_LEXIFINA=0` (تۆمارەکەی Lexifina بکوژێنەوە: `get_law_on_date`، `get_law_history` و 91 وڵاتەکە کە بە ڕێگەیەوە دەخوێندرێنەوە).

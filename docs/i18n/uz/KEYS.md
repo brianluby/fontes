@@ -2,13 +2,14 @@
 
 # API kalitlari
 
-Fontes’ning deyarli har bir manbasi kalitsiz ishlaydi. Uchtasiga bepul kalit kerak:
+Fontes’ning deyarli har bir manbasi kalitsiz ishlaydi. Toʻrtasiga bepul kalit kerak:
 
 | Kalit | Nimani ochadi | Usiz |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Fransiya: Judilibre (sud qarorlari) va Légifrance (qonunchilik) | Fransiya oʻchiq. `list_jurisdictions` uni nofaol deb koʻrsatadi. |
 | `WLM_US_GOVINFO_KEY` | Amerika Qoʻshma Shtatlari: govinfo qidiruvi (federal sud qarorlari, Statutes at Large, public laws) | Fontes umumiy `DEMO_KEY` dan foydalanadi: har bir IP manzil uchun kuniga taxminan 10 ta qidiruv. Maʼlum qarorni ochish va US Code uchun kalit kerak emas. |
 | `WLM_US_COURTLISTENER_KEY` | AQSh shtatlari sudlari (`us-states`): CourtListener’dan barcha 50 shtat va DC ning oliy va apellyatsiya sudlari qarorlari | AQSh shtatlari sud amaliyoti oʻchiq. `list_jurisdictions` uni nofaol deb koʻrsatadi. |
+| `WLM_NZ_LEGISLATION_KEY` | Yangi Zelandiya: qonunchilik Parliamentary Counsel Office dan (legislation.govt.nz), rasmiy nashriyotdan | Yangi Zelandiya hali ham Lexifina yozuvidan javob beradi, oldingidek (rasmiy nashriyot emas, va u kechikishi mumkin). |
 
 Kalitlar ixtiyoriy. Ularni keyinroq qoʻshishingiz mumkin.
 
@@ -99,6 +100,23 @@ Shartlar qisqacha ([toʻliq shartlar](https://wiki.free.law/c/terms/courtlistene
 - Bepul hisob daqiqasiga 5 ta, soatiga 50 ta va kuniga 125 ta soʻrovga ruxsat beradi. Bitta qidiruv bitta soʻrov; qarorni ochish ikkita soʻrov. Free Law Project aʼzoligi cheklovlarni oshiradi.
 - CourtListener aniqlikka kafolat bermaydi. Qarorga tayanishdan oldin uni sudning nusxasi bilan solishtiring.
 
+## Yangi Zelandiya: Parliamentary Counsel Office (bepul)
+
+Shu kalit bilan Yangi Zelandiya qonunchiligi (Acts va regulations) rasmiy nashriyot legislation.govt.nz dan oʻqiladi. Usiz, Yangi Zelandiya Lexifina yozuvidan javob berishda davom etadi.
+
+1. contact@pco.govt.nz ga ismingiz va kalit nima uchun kerakligi bilan xat yozing (masalan, "AI yordamchisi bilan huquqiy tadqiqot").
+2. Kalit elektron pochta orqali keladi. Muallif (maintainer) kaliti ikki kun ichida keldi; bu va’da emas.
+3. Uni ishlatish orqali siz PCO ning [API terms of use](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) shartlariga rozilik bildirasiz.
+4. **Add or change keys** ni ishga tushiring va uni Yangi Zelandiya kaliti sifatida joylashtiring.
+
+Qisqacha shartlar:
+
+- Kalit sizga shaxsiy: uni hech qachon ulashmang va boshqalar uchun dasturiy taʼminot bilan birga joylashtirmang.
+- Limit har bir kalit uchun kuniga 10 000 so’rov (Yangi Zelandiya vaqti bilan yarim tunda yangilanadi) va 5 daqiqada har bir IP manzil uchun 2 000 so’rov.
+- Agentlik tomonidan nashr etilgan ikkilamchi qonunchilik (PCO tomonidan emas) pilot xizmatdan keladi va noto’g’ri yoki to’liq bo’lmasligi mumkin (clause 8). Fontes bunday hujjatlarni ularning havolalari bilan ko’rsatadi. U faqat matni legislation.govt.nz da bo’lganda o’qiydi va buni ogohlantirish bilan aytadi; matn agentlikning o’z saytida bo’lsa, faqat havolalarni ko’rsatadi va uni o’qimaydi.
+- Fontes qonunning eng so’nggi versiyasini o’qiydi. O’tgan versiyalar (`get_law_on_date`, `get_law_history`) hali ham Lexifina yozuvidan keladi.
+- Kalit faqat `api.legislation.govt.nz` va `www.legislation.govt.nz` ga, sarlavhada, https orqali yuboriladi. U boshqa manzilga, hatto qayta yo’naltirishdan keyin ham yuborilmaydi.
+
 ## Kalitlar qayerda saqlanadi
 
 - **Oʻrnatuvchi bilan yoki qoʻlda:** oddiy matn sifatida har bir ilovaning MCP sozlamalar faylida,
@@ -143,6 +161,10 @@ boʻladi. Kerak boʻlmagan eski nusxalarni oʻchiring.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | AQSh kaliti yoʻq. Qidiruv kuniga bir necha chaqiruv uchun ishlaydi. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Namoyish kaliti tugadi. Oʻz kalitingizni qoʻshing. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Kalit notoʻgʻri yoki hali elektron xatdan faollashtirilmagan. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Kalit yoʻq, notoʻgʻri yoki bekor qilingan. Uni qayta nusxalang yoki contact@pco.govt.nz dan soʻrang. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | Kalitda boʻsh joy yoki kalitda boʻlmaydigan boshqa belgi bor. Qoʻshimcha matnsiz qayta joylang. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Sayt soʻrovni rad etdi. Fontes buni aylanib oʻtmaydi; sahifani brauzerda oching. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Yangi Zelandiya vaqti bilan yarim tungacha kuting. |
 
 Boʻsh qiymat kalit yoʻqligi bilan bir xil.
 

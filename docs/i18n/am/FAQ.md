@@ -39,6 +39,7 @@ Fontes ከእነዚህ ከአንዱ በሚመጣ በእያንዳንዱ መልስ
   የ IP አድራሻ በቀን ወደ 10 ፍለጋዎች ብቻ ይፈቅዳል። በ `WLM_US_GOVINFO_KEY` ውስጥ ያለ ነፃ የ api.data.gov ቁልፍ ይህን
   ገደብ ያሳድገዋል።
 - **የአሜሪካ ግዛት ፍርድ ቤቶች:** አዎ። የግዛት የፍርድ ውሳኔዎች (`us-states`) `WLM_US_COURTLISTENER_KEY` ን ወደ የራስዎ ነፃ የ CourtListener API ቶከን እስካላዘጋጁ ድረስ ጠፍተዋል። CourtListener የሚተዳደረው ትርፍ በማይፈልግ ድርጅት (non-profit) በ Free Law Project ነው፤ ይፋዊ ምንጭ አይደለም፣ እያንዳንዱ መልስም ይህንኑ ይናገራል።
+- **ኒውዚላንድ:** አማራጭ ነው። ቁልፍ ከሌለ የኒውዚላንድ ሕጎች እንደ ቀድሞው ከ Lexifina መዝገብ ምላሽ ይሰጣሉ። `WLM_NZ_LEGISLATION_KEY` ን (ከ Parliamentary Counsel Office የራስዎ ነፃ ቁልፍ፣ በኢሜይል contact@pco.govt.nz) ካስቀመጡ Fontes ከ legislation.govt.nz ያነባቸዋል። ቁልፉ የግል ነው፣ የሚላከውም ወደዚያ ድረ ገጽና ኤፒአይው ብቻ ነው።
 
 እነዚህን በመተግበሪያዎ የ MCP ቅንብሮች ውስጥ ለ Fontes አገልጋይ እንደ አካባቢ ተለዋዋጮች (environment variables) ያዘጋጁ።
 መጫኛዎቹ (installers) ከተጫኑ በኋላ ይጠይቁዎታል፣ የ **ቁልፎችን አክል ወይም ቀይር** ማስጀመሪያቸውም በኋላ ይቀይራቸዋል።

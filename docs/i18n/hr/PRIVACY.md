@@ -44,6 +44,8 @@ se zamjenjuje); ona se nikada ne šalje sama.
 
 **4. Lexifina (zadano uključena).** `get_law_on_date`, `get_law_history`, 91 država i indijski akti čitaju se kroz Lexifinin zapis zakona, pa tako idu na Lexifinu, uz službene stranice ili umjesto njih. Vaši pojmovi za pretraživanje, citati i datumi idu na Lexifinin besplatni poslužitelj, `global-law.lexifina.com`, koji vodi Lexifina, a ne razvojni programeri projekta Fontes. Lexifina dokumentira da njezin poslužitelj bilježi koji je alat pozvan i koliko je trajao, nikada što je traženo; Fontes to ne može provjeriti, a primjenjuju se Lexifinini vlastiti uvjeti. Lexifina vidi vašu IP adresu, kao i svaki web-poslužitelj. Da biste to potpuno isključili, postavite `WLM_LEXIFINA=0`; ta dva alata i te države tada prestaju raditi i ništa se tamo ne šalje.
 
+**5. Ključ za Novi Zeland (samo ako postavite jedan).** `WLM_NZ_LEGISLATION_KEY` šalje se samo na `api.legislation.govt.nz` i `www.legislation.govt.nz`, u zaglavlju zahtjeva, a nikad u web-adresi. Fontes ne slijedi preusmjeravanje s ključem, a njegove vlastite poruke o pogreškama ne ponavljaju ključ.
+
 ## Kamo podaci idu i koliko se dugo čuvaju
 
 Brojevi korištenja i prijave pogrešaka šalju se na mali poslužitelj kojim upravlja razvojni

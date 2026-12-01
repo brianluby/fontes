@@ -43,6 +43,8 @@ tiegħu, jinbidel kull darba); qatt ma jintbagħat waħdu.
 
 **4. Lexifina (mixgħula b'mod awtomatiku).** `get_law_on_date`, `get_law_history`, il-91 pajjiż u l-Atti tal-Indja jinqraw mir-rekord ta' Lexifina, u għalhekk jmorru għand Lexifina kemm flimkien mas-sit uffiċjali kif ukoll minflok. Il-kliem tat-tfittxija, iċ-ċitazzjonijiet u d-dati tiegħek jmorru għas-server b'xejn ta' Lexifina, `global-law.lexifina.com`, li jmexxih Lexifina, mhux l-iżviluppaturi ta' Fontes. Lexifina tiddokumenta li s-server tagħha jirrekordja liema għodda ntużat u kemm damet, qatt mhux x'intalab; Fontes ma jistax jivverifika dan, u t-termini ta' Lexifina japplikaw. Lexifina jara l-indirizz IP tiegħek, bħal kwalunkwe server tal-web. Biex titfiha għalkollox, issettja `WLM_LEXIFINA=0`; dawk iż-żewġ għodod u dawk il-pajjiżi jieqfu jaħdmu u xejn ma jintbagħat hemm.
 
+**5. Iċ-ċavetta ta' New Zealand (biss jekk tissettjaha).** `WLM_NZ_LEGISLATION_KEY` tintbagħat biss lil `api.legislation.govt.nz` u `www.legislation.govt.nz`, f'header ta' talba u qatt f'indirizz web. Fontes ma jsegwix redirect bih, u l-messaġġi ta' żball tiegħu stess ma jerġgħux jgħiduha.
+
 ## Fejn imur u kemm jinżamm
 
 L-għadd tal-użu u r-rapporti ta' żbalji jmorru għal server żgħir immexxi mill-iżviluppatur ta'

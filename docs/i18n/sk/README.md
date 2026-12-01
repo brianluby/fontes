@@ -119,7 +119,7 @@ tieto aplikácie ukončite. Podrobnosti:
 
 **Windows:** inštalátor zatiaľ nie je podpísaný kódom, preto Windows pred spustením zobrazí hlásenie „Windows protected your PC“. Kliknite na **More info** a potom na **Run anyway** ([prečo](../../CODE_SIGNING.md)). Ak používate iba Claude Desktop, súbor `.mcpb` túto obrazovku obíde.
 
-Niektoré zdroje vyžadujú bezplatný kľúč: pozri [KEYS.md](KEYS.md).
+Niektoré zdroje vyžadujú bezplatný kľúč: pozri [KEYS.md](KEYS.md). Nový Zéland je dostupný s vlastným bezplatným kľúčom (bez neho odpovedá zo záznamu Lexifiny).
 
 <!-- map:start -->
 <p align="center"><a href="COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/coverage-map-dark.svg"><img src="../../assets/coverage-map.svg" alt="Katalóg pokrytia Fontes: Pokryté: 72 z 125." width="880"></picture></a></p>
@@ -407,7 +407,7 @@ Fontes je stdio MCP server: spúšťa ho MCP klient, nespúšťate ho ručne.
 <summary>Voliteľné premenné prostredia</summary>
 
 Voliteľné premenné prostredia: `WLM_US_GOVINFO_KEY` (bezplatný kľúč api.data.gov na
-vyhľadávanie v judikatúre USA), `WLM_US_COURTLISTENER_KEY` (váš vlastný bezplatný token CourtListener: judikatúra amerických štátov, bez neho vypnutá), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
+vyhľadávanie v judikatúre USA), `WLM_US_COURTLISTENER_KEY` (váš vlastný bezplatný token CourtListener: judikatúra amerických štátov, bez neho vypnutá), `WLM_NZ_LEGISLATION_KEY` (váš vlastný bezplatný kľúč z kancelárie Parliamentary Counsel Office pre Nový Zéland: Nový Zéland sa číta z oficiálnej stránky; bez neho zo záznamu Lexifiny), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET`
 (bez nich je Francúzsko vypnuté: bezplatná aplikácia na piste.gouv.fr prihlásená k odberu
 Judilibre a Légifrance, postup v `research/fr.md`), `WLM_PERMITTED=<codes>` (zapne zdroje,
 ktorých podmienky vyžadujú povolenie, až keď ho máte), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (vypne záznam Lexifina: `get_law_on_date`, `get_law_history` a 91 krajín čítaných cez neho).

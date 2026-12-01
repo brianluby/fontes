@@ -3,7 +3,7 @@
 Fontes fetches court decisions and legislation live from official sources at the moment you ask, and every result links to the original. It is a research tool, not legal advice.
 
 This plugin adds the Fontes MCP server to Claude. It runs on your computer with
-`uvx fontes-mcp==0.1.4` (needs [uv](https://docs.astral.sh/uv/)): no account and no hosted
+`uvx fontes-mcp==0.1.5` (needs [uv](https://docs.astral.sh/uv/)): no account and no hosted
 service. Source code, licence (Apache 2.0) and full documentation: https://github.com/ykarapazar/fontes
 
 Install in Claude Code:
@@ -29,8 +29,8 @@ check and, if you opt in, usage counts).
 ## Settings
 
 All optional, all stored as secrets: a PISTE client ID and secret turn France on; an
-api.data.gov key lifts the United States search limit; a CourtListener token turns US state courts on. How to get them:
-https://github.com/ykarapazar/fontes/blob/main/docs/KEYS.md. They are sent only to the French and US government APIs and to courtlistener.com.
+api.data.gov key lifts the United States search limit; a CourtListener token turns US state courts on; a New Zealand Legislation key reads New Zealand from the official site (without it New Zealand answers from Lexifina's record). How to get them:
+https://github.com/ykarapazar/fontes/blob/main/docs/KEYS.md. They are sent only to the French and US government APIs, to courtlistener.com, and (the New Zealand key) to api.legislation.govt.nz and www.legislation.govt.nz.
 
 ## What it sends, and where
 
@@ -45,7 +45,7 @@ with a `Fontes/<version>` User-Agent that names the repository and a contact add
 
 Privacy notice: https://github.com/ykarapazar/fontes/blob/main/docs/PRIVACY.md
 
-### Every source host in the code (318)
+### Every source host in the code (320)
 
 Generated from the adapters' source by `scripts/plugin_bundle.py`: every host an adapter
 fetches from or links to. A host is contacted only when you ask about its jurisdiction.
@@ -61,6 +61,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `api.e-qanun.az`
 - `api.eftacourt.int`
 - `api.govinfo.gov`
+- `api.legislation.govt.nz`
 - `api.normattiva.it`
 - `api.piste.gouv.fr`
 - `api.prod.legislation.gov.au`
@@ -320,6 +321,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.legislation.gov.au`
 - `www.legislation.gov.bt`
 - `www.legislation.gov.uk`
+- `www.legislation.govt.nz`
 - `www.lexivox.org`
 - `www.leychile.cl`
 - `www.lloc.gov.bh`

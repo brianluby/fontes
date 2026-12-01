@@ -2,13 +2,14 @@
 
 # API کیز
 
-Fontes کا تقریباً ہر ماخذ کی (key) کے بغیر کام کرتا ہے۔ تین کو ایک مفت کی درکار ہے:
+Fontes کا تقریباً ہر ماخذ کی (key) کے بغیر کام کرتا ہے۔ چار کو ایک مفت کی درکار ہے:
 
 | کی | کیا کھولتی ہے | اس کے بغیر |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | فرانس: Judilibre (عدالتی فیصلے) اور Légifrance (قانون سازی) | فرانس بند ہے۔ `list_jurisdictions` اسے غیر فعال دکھاتا ہے۔ |
 | `WLM_US_GOVINFO_KEY` | امریکہ: govinfo تلاش (وفاقی عدالتوں کی آراء، Statutes at Large، عوامی قوانین) | Fontes مشترکہ `DEMO_KEY` استعمال کرتا ہے: ہر IP ایڈریس کے لیے دن میں تقریباً 10 تلاشیں۔ کسی معلوم فیصلے کو کھولنے اور US Code کے لیے کی درکار نہیں۔ |
 | `WLM_US_COURTLISTENER_KEY` | امریکی ریاستی عدالتیں (`us-states`): CourtListener سے، تمام 50 ریاستوں اور DC کی اعلیٰ اور اپیلی عدالتوں کے فیصلے | امریکی ریاستوں کا کیس لا بند ہے۔ `list_jurisdictions` اسے غیر فعال دکھاتا ہے۔ |
+| `WLM_NZ_LEGISLATION_KEY` | نیوزی لینڈ: قانون سازی Parliamentary Counsel Office (legislation.govt.nz) سے، سرکاری ناشر | نیوزی لینڈ اب بھی Lexifina کے ریکارڈ سے جواب دیتا ہے، پہلے کی طرح (سرکاری ناشر نہیں، اور یہ اس سے پیچھے رہ سکتا ہے)۔ |
 
 کیز اختیاری ہیں۔ آپ انہیں بعد میں شامل کر سکتے ہیں۔
 
@@ -92,6 +93,23 @@ CourtListener کو [Free Law Project](https://free.law) چلاتا ہے، جو �
 - ایک مفت اکاؤنٹ فی منٹ 5، فی گھنٹہ 50 اور روزانہ 125 درخواستوں کی اجازت دیتا ہے۔ ایک تلاش ایک درخواست ہے؛ ایک فیصلہ کھولنا دو درخواستیں ہیں۔ Free Law Project کی رکنیت حدوں کو بڑھا دیتی ہے۔
 - CourtListener درستی کی ضمانت نہیں دیتا۔ کسی فیصلے پر انحصار کرنے سے پہلے اسے عدالت کی نقل سے ملا کر دیکھیں۔
 
+## نیوزی لینڈ: Parliamentary Counsel Office (مفت)
+
+اس کی کے ساتھ، نیوزی لینڈ کی قانون سازی (Acts اور regulations) سرکاری ناشر legislation.govt.nz سے پڑھی جاتی ہے۔ اس کے بغیر، نیوزی لینڈ Lexifina کے ریکارڈ سے جواب دیتا رہتا ہے۔
+
+1. contact@pco.govt.nz کو ای میل کریں، اپنے نام اور اس کی وجہ کے ساتھ (مثلاً "AI اسسٹنٹ کے ساتھ قانونی تحقیق")۔
+2. کی ای میل کے ذریعے آتی ہے۔ مینٹینر کی دو دنوں میں آ گئی؛ یہ کوئی وعدہ نہیں ہے۔
+3. اسے استعمال کر کے آپ PCO کی [API terms of use](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) سے اتفاق کرتے ہیں۔
+4. **Add or change keys** چلائیں اور اسے نیوزی لینڈ کی کے طور پر پیسٹ کریں۔
+
+مختصراً شرائط:
+
+- کی آپ کی ذاتی ہے: اسے کبھی شیئر نہ کریں، اور دوسروں کے لیے سافٹ ویئر کے ساتھ اسے بنڈل نہ کریں۔
+- حد 10,000 درخواستیں فی دن فی کی ہے (نیوزی لینڈ کے وقت کے مطابق آدھی رات کو ری سیٹ ہوتی ہے)، اور فی IP ایڈریس 5 منٹ میں 2,000 درخواستیں۔
+- ایجنسی کی شائع کردہ ثانوی قانون سازی (PCO کی نہیں) ایک پائلٹ سروس سے آتی ہے اور غلط یا نامکمل ہو سکتی ہے (clause 8)۔ Fontes ایسے آلات ان کے لنکس کے ساتھ دکھاتا ہے۔ یہ اسے صرف تب پڑھتا ہے جب اس کا متن legislation.govt.nz پر ہو، اور انتباہ کے ساتھ بتاتا ہے؛ جب متن ایجنسی کی اپنی سائٹ پر ہو، تو یہ صرف لنکس دکھاتا ہے اور اسے نہیں پڑھتا۔
+- Fontes کسی قانون کا تازہ ترین ورژن پڑھتا ہے۔ پرانے ورژن (`get_law_on_date`, `get_law_history`) اب بھی Lexifina کے ریکارڈ سے آتے ہیں۔
+- یہ کی صرف `api.legislation.govt.nz` اور `www.legislation.govt.nz` کو، ہیڈر میں، https پر بھیجی جاتی ہے۔ یہ کسی اور پتے پر نہیں بھیجی جاتی، ری ڈائریکٹ کے بعد بھی نہیں۔
+
 ## کیز کہاں محفوظ ہوتی ہیں
 
 - **انسٹالر یا ہاتھ سے:** ہر ایپ کی MCP config فائل میں سادہ متن کے طور پر، `fontes` اندراج کے
@@ -134,6 +152,10 @@ CourtListener کو [Free Law Project](https://free.law) چلاتا ہے، جو �
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | امریکہ کی کوئی کی نہیں۔ تلاش دن میں چند کالز کے لیے کام کرتی ہے۔ |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | demo key استعمال ہو چکی ہے۔ اپنی کی شامل کریں۔ |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | کی غلط ہے، یا ای میل سے ابھی تصدیق نہیں ہوئی۔ |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | کی غائب، غلط یا منسوخ ہے۔ دوبارہ کاپی کریں، یا contact@pco.govt.nz سے پوچھیں۔ |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | کی میں ایسا حرف یا جگہ ہے جو کی میں نہیں ہوتی۔ اضافی متن کے بغیر دوبارہ پیسٹ کریں۔ |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | سائٹ نے درخواست روک دی۔ Fontes اسے نظرانداز کرنے کا راستہ نہیں نکالتا؛ صفحہ براؤزر میں کھولیں۔ |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | نیوزی لینڈ کے وقت کے مطابق آدھی رات تک انتظار کریں۔ |
 
 خالی قدر کو کی نہ ہونا شمار کیا جاتا ہے۔
 

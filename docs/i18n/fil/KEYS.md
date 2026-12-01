@@ -2,13 +2,14 @@
 
 # Mga API key
 
-Gumagana nang walang key ang halos bawat sanggunian sa Fontes. Tatlo ang nangangailangan ng libreng key:
+Gumagana nang walang key ang halos bawat sanggunian sa Fontes. Apat ang nangangailangan ng libreng key:
 
 | Key | Binubuksan | Kung wala ito |
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | France: Judilibre (mga desisyon ng korte) at Légifrance (lehislasyon) | Naka-off ang France. Ipinapakita ito ng `list_jurisdictions` bilang hindi aktibo. |
 | `WLM_US_GOVINFO_KEY` | United States: paghahanap sa govinfo (mga opinyon ng federal court, Statutes at Large, public laws) | Ginagamit ng Fontes ang shared na `DEMO_KEY`: mga 10 paghahanap bawat araw bawat IP address. Hindi kailangan ng key para magbukas ng kilalang desisyon at ng US Code. |
 | `WLM_US_COURTLISTENER_KEY` | Mga state court ng US (`us-states`): mga opinyon ng mga supreme at appellate court ng lahat ng 50 estado at ng DC, mula sa CourtListener | Naka-off ang jurisprudence ng mga estado ng US. Ipinapakita ito ng `list_jurisdictions` bilang hindi aktibo. |
+| `WLM_NZ_LEGISLATION_KEY` | New Zealand: legislation mula sa Parliamentary Counsel Office (legislation.govt.nz), ang opisyal na publisher | Sumasagot pa rin ang New Zealand mula sa rekord ng Lexifina, gaya ng dati (hindi ang opisyal na publisher, at maaaring mahuli ito). |
 
 Opsyonal ang mga key. Maaari mo itong idagdag sa ibang pagkakataon.
 
@@ -99,6 +100,23 @@ Ang mga tuntunin, sa madaling sabi ([buong tuntunin](https://wiki.free.law/c/ter
 - Pinapayagan ng libreng account ang 5 request kada minuto, 50 kada oras at 125 kada araw. Isang request ang isang paghahanap; dalawa ang pagbubukas ng isang desisyon. Mas mataas ang limitasyon sa membership sa Free Law Project.
 - Hindi ginagarantiya ng CourtListener ang katumpakan. Ihambing ang isang opinyon sa kopya ng korte bago ka umasa rito.
 
+## New Zealand: Parliamentary Counsel Office (libre)
+
+Gamit ang key na ito, binabasa ang batas ng New Zealand (mga Act at regulasyon) mula sa opisyal na publisher, legislation.govt.nz. Kung wala ito, patuloy na sumasagot ang New Zealand mula sa rekord ng Lexifina.
+
+1. Mag-email sa contact@pco.govt.nz kasama ang pangalan mo at kung bakit gusto mo ng key (halimbawa, "legal research with an AI assistant").
+2. Dumating ang key sa email. Dumating ang sa maintainer sa loob ng dalawang araw; hindi ito pangako.
+3. Sa paggamit nito, sumasang-ayon ka sa [API terms of use](https://legislation.govt.nz/learn-more/legislation-data/api-terms-of-use/) ng PCO.
+4. Patakbuhin ang **Magdagdag o magpalit ng mga key** at i-paste ito bilang New Zealand key.
+
+Mga tuntunin, sa madaling sabi:
+
+- Personal sa iyo ang key: huwag itong ibahagi kailanman, at huwag itong ibundle sa software para sa iba.
+- Ang limitasyon ay 10,000 request bawat araw bawat key (nire-reset ito sa hatinggabi ayon sa oras sa New Zealand), at 2,000 request bawat IP address sa loob ng 5 minuto.
+- Ang secondary legislation na inilathala ng isang ahensya (hindi ng PCO) ay mula sa pilot service at maaaring hindi tumpak o kumpleto (clause 8). Inililista ito ng Fontes kasama ang mga link. Binabasa lamang ito kapag nasa legislation.govt.nz ang teksto nito, at sinasabi ito kasama ang babala; kapag nasa sariling site ng ahensya ang teksto, ipinapakita nito ang mga link at hindi ito binabasa.
+- Binabasa ng Fontes ang pinakabagong bersyon ng batas. Ang mga nakaraang bersyon (`get_law_on_date`, `get_law_history`) ay galing pa rin sa rekord ng Lexifina.
+- Ipinapadala lamang ang key sa `api.legislation.govt.nz` at `www.legislation.govt.nz`, sa isang header, sa https. Hindi ito ipinapadala sa anumang ibang address, kahit pagkatapos ng redirect.
+
 ## Saan iniimbak ang mga key
 
 - **Installer o mano-mano:** bilang plain text sa MCP config file ng bawat app, sa `env` block ng `fontes`
@@ -144,6 +162,10 @@ mga key. Burahin ang mga lumang kopya na hindi mo kailangan.
 | `Using govinfo DEMO_KEY (about 10 searches/day per IP) ...` | Walang US key. Gumagana ang paghahanap para sa ilang tawag bawat araw. |
 | `govinfo rate limit reached (Retry-After ...). DEMO_KEY allows only about 10 searches a day per IP ...` | Naubos na ang demo key. Idagdag ang sarili mong key. |
 | `govinfo refused the API key (WLM_US_GOVINFO_KEY).` | Mali ang key, o hindi pa nakukumpirma mula sa email. |
+| `New Zealand Legislation refused the API key in WLM_NZ_LEGISLATION_KEY ...` | Nawawala, mali o binawi ang key. Kopyahin itong muli, o magtanong sa contact@pco.govt.nz. |
+| `The value in WLM_NZ_LEGISLATION_KEY is not a valid API key ...` | May espasyo o ibang karakter ang value na wala sa isang key. I-paste itong muli nang walang dagdag na teksto. |
+| `The New Zealand Legislation website's firewall (AWS WAF) answered with a challenge or block ...` | Tinanggihan ng site ang request. Hindi ito nilalampasan ng Fontes; buksan ang pahina sa browser. |
+| `New Zealand Legislation's daily limit for this key (10,000 requests) is reached ...` | Maghintay hanggang hatinggabi ayon sa oras sa New Zealand. |
 
 Ang walang lamang value ay itinuturing na walang key.
 

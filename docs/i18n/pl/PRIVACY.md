@@ -50,6 +50,8 @@ samej Lexifiny. Lexifina widzi Twój adres IP, tak jak każdy serwer internetowy
 wyłączyć Lexifinę, ustaw `WLM_LEXIFINA=0`; wtedy te dwa narzędzia i kraje przestają działać, a nic
 nie jest tam wysyłane.
 
+**5. Klucz Nowej Zelandii (tylko jeśli go ustawisz).** `WLM_NZ_LEGISLATION_KEY` jest wysyłany wyłącznie do `api.legislation.govt.nz` i `www.legislation.govt.nz`, w nagłówku żądania, nigdy w adresie internetowym. Fontes nie podąża za przekierowaniem z tym kluczem, a jego własne komunikaty o błędach go nie powtarzają.
+
 ## Dokąd trafiają dane i jak długo są przechowywane
 
 Liczniki użycia i zgłoszenia błędów trafiają na mały serwer prowadzony przez twórcę Fontes
