@@ -248,9 +248,32 @@ def _live(id) -> tuple[object, str, str] | None:
     return mod, m[1], m[2]
 
 
+# words in a module's name or warning that say its text is a web copy, not the official version
+_NOT_OFFICIAL = re.compile(
+    r"web (?:copy|version|text)|unofficial|not (?:the |an |be )?(?:official|authoritative)|not intended to replace official"
+    r"|(?:does|do) not say whether[^.]*official", re.I)
+
+
+def _kind(mod) -> str:
+    """'official', 'web copy' or 'unofficial': "official" only when the module says so and says nothing that makes its
+    copy a web copy or unofficial (SOURCE.official has no 'unknown', so the warning is read too)."""
+    src = mod.SOURCE
+    if not src.official:
+        return "unofficial"
+    return "web copy" if _NOT_OFFICIAL.search(f"{src.name} {src.warning}") else "official"
+
+
 def _official(mod, note: str = "") -> str:
-    """Label for an answer read from the state's own site."""
-    return " ".join(x for x in (f"Official source, read live: {mod.SOURCE.name} ({mod.SOURCE.url}).", note) if x)
+    """Label for an answer read from the state's own site, by _kind."""
+    src = mod.SOURCE
+    kind = _kind(mod)
+    if kind == "unofficial":
+        head = f"Unofficial source, read live: {src.name} ({src.url})."
+    elif kind == "web copy":
+        head = f"Read live from the state's own site (web copy, not always the official version): {src.name} ({src.url})."
+    else:
+        head = f"Official source, read live: {src.name} ({src.url})."
+    return " ".join(x for x in (head, note) if x)
 
 
 async def _live_call(mod, fn: str, *a, **kw):
@@ -323,7 +346,7 @@ class UnitedStatesStates(Jurisdiction):
                     **(_REC.MIN_INTERVAL if _REC else {})}
     gaps = (
         ("State statutes and codes: most states' come from Lexifina's record (not the official publisher), not "
-         "live; the notes name the states read live from the official site. Not New Mexico; Arkansas, Hawaii, Mississippi and Rhode Island only in small part. "
+         "live; the notes name the states read live from the state's own site (not always the official version). Not New Mexico; Arkansas, Hawaii, Mississippi and Rhode Island only in small part. "
          "A citation may find nothing there or in Maine and Vermont: search by words instead"),
         ("State trial courts: mostly not published online, so mostly not covered (a few are: "
          "e.g. Delaware Chancery and Superior Court, Massachusetts Superior Court)"),
@@ -517,7 +540,7 @@ class UnitedStatesStates(Jurisdiction):
             except SourceError as e:
                 raise SourceError(f"{mod.SOURCE.name} failed: {str(e).rstrip().rstrip('.')}.{_record_hint(slug)}", getattr(e, "status", "")) from e
             if p is not None:
-                hit = LawHit(id=f"us-live/{slug}/{chapter}", title=p.law_title, type="official, live",
+                hit = LawHit(id=f"us-live/{slug}/{chapter}", title=p.law_title, type=f"{_kind(mod)}, live",
                              snippet=f"provision: {p.provision}", url=p.url)
                 rec_hits, rec_note = await self._record_for_citation(slug, cite, limit - 1)
                 return Results(items=[hit, *rec_hits], total=1 + len(rec_hits), note=_official(
@@ -608,7 +631,7 @@ class UnitedStatesStates(Jurisdiction):
                "From Lexifina's record, not live from the states. " if lexifina.enabled() else
                "Statutes: off, WLM_LEXIFINA=0 turns off Lexifina. ")
         if us_law.live():
-            law += ("Live from the official site: " + ", ".join(sorted(us_law.live())) + " (ids 'us-live/<state>/...'). ")
+            law += ("Live from the state's own site, not always the official version: " + ", ".join(sorted(us_law.live())) + " (ids 'us-live/<state>/...'). ")
         if "new-york" in us_law.LAW:
             law += ("New York live text needs a free key from the NY Senate Open Legislation site, set as "
                     f"{us_law.LAW['new-york'].ENV} (ids 'us-live/new-york/<law id>' with the location id as the provision, "

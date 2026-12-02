@@ -33,7 +33,7 @@ async def test_live_id_provision_and_toc_are_labelled_official(monkeypatch):
     serve(monkeypatch)
     j = U.UnitedStatesStates()
     p = await j.get_legislation_provision("us-live/montana/1", "1-1-101")
-    assert p.note.startswith("Official source, read live: Montana Code Annotated") and "printed version" in p.note
+    assert p.note.startswith("Read live from the state's own site (web copy, not always the official version): Montana Code Annotated") and "printed version" in p.note
     t = await j.get_legislation_toc("us-live/montana/1-1")
     assert t.id == "us-live/montana/1-1" and t.entries[0].title.endswith("[1-1-1]")
     with pytest.raises(NotFound):
@@ -51,7 +51,7 @@ async def test_citation_search_gives_the_live_hit_first(monkeypatch):
     r = await U.UnitedStatesStates().search_legislation("Mont. Code Ann. 1-1-101", limit=5, page=1,
                                                        filters={"state": "MT"})
     assert [h.id for h in r.items] == ["us-live/montana/1"] and r.items[0].snippet == "provision: 1-1-101"
-    assert r.note.startswith("Official source, read live: Montana Code Annotated")
+    assert r.note.startswith("Read live from the state's own site (web copy, not always the official version): Montana Code Annotated")
 
 
 async def test_word_search_is_not_answered_live(monkeypatch):

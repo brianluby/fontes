@@ -1,0 +1,48 @@
+{
+"parents": [
+{
+"StatuteId": 2046918,
+"Type": "Title",
+"Statute": "22"
+},
+{
+"StatuteId": 2047250,
+"Type": "Chapter",
+"Statute": "18"
+},
+{
+"StatuteId": 2047233,
+"Type": "Section",
+"Statute": "7"
+}
+],
+"Previous": "22-18-6",
+"Next": "22-18-26",
+"StatuteId": 2047233,
+"Statute": "22-18-7",
+"Type": "Section",
+"CatchLine": "22-18-7 to 22-18-25. Repealed by SL 1976, ch 158, § 18-5",
+"FilePath": null,
+"FileName": null,
+"Htmlpath": null,
+"Htmlfilename": null,
+"Title": 22,
+"TitleLetter": null,
+"Chapter": 18,
+"ChapterLetter": null,
+"Section": 7,
+"SubSec": 0,
+"SubSection": null,
+"Word": null,
+"Html": "                                                                   \r\n                                                                          \r\n                                                                          \r\n                                                                          \r\n                                                                          \r\n<html>\r\n<head>\r\n<html>\r\n<head>\r\n<title>22-18-7 </title>\r\n<meta name=\"Keywords\" content=\"South Dakota Codified Laws SDCL 22-18-7 \">\r\n<meta name=\"Description\" content=\"South Dakota Codified Laws 22-18-7\">\r\n</head>\r\n<body><div style=\"font-family: 'Times New Roman', 'serif'; font-size: 12pt; line-height: 1;\">\r\n\r\n<!-- File converted by Wp2Html Version 4.0  -->\r\n<!-- Email Andrew@brackenbeds.co.uk for more details  -->\r\n\r\n<!-- WP Style Open: System_34 --><!-- WP Style End: System_34 -->\r\n<div align=\"full\">\r\n<!-- WP Paired Style On: SENU -->    <!-- WP Style End: SENU -->\r\n22-18-7 to 22-18-25.\r\n<!-- WP Paired Style Off: SENU --> <!-- WP Style End: SENU -->\r\nRepealed by <a rel=\"noopener\" href=\"/api/SessionLaws/1976/158/null\" aria-label=\"SL 1976, ch 158\"><a rel=\"noopener\" href=\"/api/SessionLaws/1976/158/null\" aria-label=\"SL 1976, ch 158\">SL 1976, ch 158</a></a>, &#167; 18-5<p>\r\n</p></div></div></body>\r\n</html>\r\n</head></html>",
+"Credits": null,
+"StatuteText": null,
+"Article": null,
+"Created": null,
+"CreatedById": null,
+"LastUpdated": null,
+"LastUpdatedBy": null,
+"Repealed": false,
+"StatuteReferencesReferencesStatute": [],
+"StatuteReferencesStatute": []
+}

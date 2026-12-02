@@ -19,11 +19,11 @@ _NUM = r"\d+[A-Za-z]{0,2}(?:[.:/-]\d*[A-Za-z]{0,2}\d*)*(?<![.:/-])"
 # Short forms, dots and case ignored. State forms first, then the codes of the states that number each code anew.
 _STATE = {
     "ala code": "alabama", "alaska stat": "alaska", "ars": "arizona", "ariz rev stat": "arizona", "cal": "california",
-    "crs": "colorado", "colo rev stat": "colorado", "conn gen stat": "connecticut", "del c": "delaware",
+    "crs": "colorado", "colo rev stat": "colorado", "conn gen stat": "connecticut", "cgs": "connecticut", "cgsa": "connecticut", "del c": "delaware",
     "delc": "delaware", "del code": "delaware", "dc code": "district-of-columbia", "fla stat": "florida", "ocga": "georgia",
     "ga code": "georgia", "haw rev stat": "hawaii", "hrs": "hawaii", "ark code": "arkansas", "idaho code": "idaho", "ilcs": "illinois", "ind code": "indiana", "iowa code": "iowa",
     "ksa": "kansas", "kan stat": "kansas", "krs": "kentucky", "ky rev stat": "kentucky", "la rs": "louisiana", "lars": "louisiana",
-    "la rev stat": "louisiana", "mrs": "maine", "me rev stat": "maine", "md code": "maryland", "md": "maryland",
+    "la rev stat": "louisiana", "lsa rs": "louisiana", "mrs": "maine", "mrsa": "maine", "me rev stat": "maine", "md code": "maryland", "md": "maryland",
     "mgl": "massachusetts", "mass gen laws": "massachusetts", "mcl": "michigan", "mich comp laws": "michigan",
     "minn stat": "minnesota", "miss code": "mississippi", "mo rev stat": "missouri", "rsmo": "missouri",
     "mca": "montana", "mont code": "montana", "neb rev stat": "nebraska", "nrs": "nevada", "nev rev stat": "nevada",
@@ -73,7 +73,7 @@ THIN = {
 
 
 # A known section's citation found nothing here (tested 2026-12-01); word search works where the text is held.
-NO_CITATION = {"arkansas", "hawaii", "maine", "mississippi", "rhode-island"}
+NO_CITATION = {"arkansas", "mississippi", "rhode-island"}
 
 
 def note(slug: str) -> str:
@@ -118,6 +118,7 @@ def parse(cite: str, slug: str = "") -> tuple[str, list[str], list[str], str] | 
         return None
     words = [_WORDS.get(w, w) for w in flat.split()]
     if not found and not (_MARK.search(cite) or _CODE_WORD & (set(words) | set(flat.split()))
+                          or (slug == "louisiana" and "rs" in flat.split())      # "R.S. 14:30", "RS 14:30"
                           or (slug and re.search(r"[.:/-]", number) and set(flat.split()) <= _SECTION_ONLY)):
         return None
     return slug or found, [w for w in words if w not in _DROP], lead, number

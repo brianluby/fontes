@@ -45,18 +45,42 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <li><a href="https://law.lis.virginia.gov/vacode">Virginia Law, Code of Virginia (Virginia General Assembly, Division of Legislative Automated Systems)</a>: legislation</li>
 <li><a href="https://www.revisor.mn.gov/statutes/">Minnesota Statutes (Office of the Revisor of Statutes)</a>: legislation</li>
 <li><a href="https://mca.legmt.gov/">Montana Code Annotated, web version (Montana Legislature)</a>: legislation</li>
+<li><a href="https://code.wvlegislature.gov/">West Virginia Code, web copy (West Virginia Legislature)</a>: legislation</li>
+<li><a href="https://sdlegislature.gov/Statutes">South Dakota Codified Laws, web version (South Dakota Legislature)</a>: legislation</li>
+<li><a href="https://mgaleg.maryland.gov/mgawebsite/Laws/Statutes">Code of Maryland (Maryland General Assembly, Department of Legislative Services)</a>: legislation</li>
+<li><a href="https://wyoleg.gov/StateStatutes/StatutesDownload">Wyoming Statutes, title PDFs (Legislative Service Office)</a>: legislation</li>
+<li><a href="https://www.scstatehouse.gov/code/statmast.php">South Carolina Code of Laws (General Assembly, Legislative Services Agency)</a>: legislation</li>
+<li><a href="https://le.utah.gov/xcode/code.html">Utah Code (Utah Legislature, Office of Legislative Research and General Counsel)</a>: legislation</li>
+<li><a href="https://delcode.delaware.gov/">Delaware Code (Delaware Code Revisors and Division of Legislative Services, delcode.delaware.gov)</a>: legislation</li>
+<li><a href="https://www.legis.iowa.gov/law/iowaCode">Iowa Code (Iowa Legislature website)</a>: legislation</li>
+<li><a href="https://ndlegis.gov/cencode/">North Dakota Century Code (North Dakota Legislative Branch website)</a>: legislation</li>
+<li><a href="https://legis.la.gov/Legis/LawSearch.aspx">Louisiana Revised Statutes (Louisiana Legislature website, unofficial)</a>: legislation (unofficial; every answer says so)</li>
+<li><a href="https://lawfilesext.leg.wa.gov/Law/RCW/">Revised Code of Washington, web copy (Washington State Legislature)</a>: legislation</li>
+<li><a href="https://data.capitol.hawaii.gov/">Hawaii Revised Statutes, web copy (Hawaii State Legislature)</a>: legislation</li>
+<li><a href="https://revisor.mo.gov/main/Home.aspx">Revised Statutes of Missouri (Missouri Revisor of Statutes website, unofficial)</a>: legislation (unofficial; every answer says so)</li>
+<li><a href="https://www.cga.ct.gov/lco/statutes.asp">Connecticut General Statutes (Connecticut General Assembly website)</a>: legislation</li>
+<li><a href="https://legislature.maine.gov/statutes/">Maine Revised Statutes, web version (Maine Legislature)</a>: legislation</li>
+<li><a href="https://apps.legislature.ky.gov/law/statutes/">Kentucky Revised Statutes (Legislative Research Commission website, unverified as official)</a>: legislation (unofficial; every answer says so)</li>
 <li><a href="https://www.illinoiscourts.gov/top-level-opinions">Illinois Courts (illinoiscourts.gov), Supreme and Appellate Court opinions</a>: case law</li>
 <li><a href="https://ujs.sd.gov/supreme-court/opinions/">South Dakota Unified Judicial System: Supreme Court opinions</a>: case law</li>
 <li><a href="https://www.courts.wa.gov/opinions/">Washington Courts: Supreme Court and Court of Appeals slip opinions</a>: case law</li>
 <li><a href="https://www.courtswv.gov/appellate-courts/supreme-court-of-appeals/opinions">West Virginia Judiciary: Supreme Court of Appeals and Intermediate Court of Appeals opinions</a>: case law</li>
 <li><a href="https://www.vacourts.gov/opinions/home">Virginia Judicial System (vacourts.gov): Supreme Court and Court of Appeals opinions</a>: case law</li>
+<li><a href="https://courts.mt.gov/courts/supreme/Summaries/">Montana Supreme Court: published opinions</a>: case law</li>
+<li><a href="https://www.courts.maine.gov/courts/sjc/opinions.html">Maine Judicial Branch: Supreme Judicial Court published opinions</a>: case law</li>
+<li><a href="https://www.iowacourts.gov/iowa-courts/supreme-court/supreme-court-opinions/">Iowa Judicial Branch: Supreme Court and Court of Appeals opinions</a>: case law</li>
+<li><a href="https://nmonesource.com/nmos/en/nav.do">NMOneSource (New Mexico Compilation Commission): Supreme Court and Court of Appeals opinions</a>: case law</li>
+<li><a href="https://www.courts.ri.gov/Courts/SupremeCourt/Pages/opinions-orders.aspx">Rhode Island Judiciary: Supreme Court opinions</a>: case law</li>
+<li><a href="https://www.dccourts.gov/court-of-appeals/opinions-and-memorandum-of-judgments">District of Columbia Courts: Court of Appeals opinions</a>: case law</li>
+<li><a href="https://www.coloradojudicial.gov/supreme-court/opinions">Colorado Judicial Branch: Supreme Court opinions</a>: case law</li>
+<li><a href="https://www.jud.ct.gov/external/supapp/aro.htm">Connecticut Judicial Branch: Supreme and Appellate Court advance release opinions</a>: case law</li>
 <li><a href="https://github.com/lexifina/global-law">Lexifina record of older US state court decisions (Caselaw Access Project scans)</a>: case law (not the official publisher; every answer says so)</li>
 </ul>
 <h2>What it covers</h2>
-<p>Statutes of 49 states and DC: filter state is required; a citation works as the query (&#x27;Penal Code 19.02&#x27;). From Lexifina&#x27;s record, not live from the states. Live from the official site: florida, minnesota, montana, pennsylvania, virginia (ids &#x27;us-live/&lt;state&gt;/...&#x27;). New York live text needs a free key from the NY Senate Open Legislation site, set as WLM_US_NY_KEY (ids &#x27;us-live/new-york/&lt;law id&gt;&#x27; with the location id as the provision, or &#x27;us-live/new-york/&lt;law id&gt;/&lt;location id&gt;&#x27;, e.g. PEN; no search and no citation lookup). Without the key, and for New York citations and searches, Lexifina&#x27;s record answers. Court opinions live from the court&#x27;s own site: illinois, south-dakota, virginia, washington, west-virginia. CourtListener (other states&#x27; opinions): Inactive, need your own free CourtListener API token. Create an account at courtlistener.com and set WLM_US_COURTLISTENER_KEY (see docs/KEYS.md).</p>
+<p>Statutes of 49 states and DC: filter state is required; a citation works as the query (&#x27;Penal Code 19.02&#x27;). From Lexifina&#x27;s record, not live from the states. Live from the state&#x27;s own site, not always the official version: connecticut, delaware, florida, hawaii, iowa, kentucky, louisiana, maine, maryland, minnesota, missouri, montana, north-dakota, pennsylvania, south-carolina, south-dakota, utah, virginia, washington, west-virginia, wyoming (ids &#x27;us-live/&lt;state&gt;/...&#x27;). New York live text needs a free key from the NY Senate Open Legislation site, set as WLM_US_NY_KEY (ids &#x27;us-live/new-york/&lt;law id&gt;&#x27; with the location id as the provision, or &#x27;us-live/new-york/&lt;law id&gt;/&lt;location id&gt;&#x27;, e.g. PEN; no search and no citation lookup). Without the key, and for New York citations and searches, Lexifina&#x27;s record answers. Court opinions live from the court&#x27;s own site: colorado, connecticut, district-of-columbia, illinois, iowa, maine, montana, new-mexico, rhode-island, south-dakota, virginia, washington, west-virginia. CourtListener (other states&#x27; opinions): Inactive, need your own free CourtListener API token. Create an account at courtlistener.com and set WLM_US_COURTLISTENER_KEY (see docs/KEYS.md).</p>
 <h2>What it does not cover</h2>
 <ul>
-<li>State statutes and codes: most states&#x27; come from Lexifina&#x27;s record (not the official publisher), not live; the notes name the states read live from the official site. Not New Mexico; Arkansas, Hawaii, Mississippi and Rhode Island only in small part. A citation may find nothing there or in Maine and Vermont: search by words instead</li>
+<li>State statutes and codes: most states&#x27; come from Lexifina&#x27;s record (not the official publisher), not live; the notes name the states read live from the state&#x27;s own site (not always the official version). Not New Mexico; Arkansas, Hawaii, Mississippi and Rhode Island only in small part. A citation may find nothing there or in Maine and Vermont: search by words instead</li>
 <li>State trial courts: mostly not published online, so mostly not covered (a few are: e.g. Delaware Chancery and Superior Court, Massachusetts Superior Court)</li>
 <li>Free accounts allow 5 requests a minute and 125 a day: a search is 1 request, a decision 2</li>
 <li>Federal courts: use jurisdiction &#x27;us&#x27; (official sources: govinfo, supremecourt.gov)</li>

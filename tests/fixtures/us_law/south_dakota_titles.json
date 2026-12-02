@@ -1,0 +1,54 @@
+[
+{
+"StatuteId": 2030342,
+"Statute": "1",
+"Type": "Title",
+"CatchLine": "STATE AFFAIRS AND GOVERNMENT",
+"Title": 1,
+"TitleLetter": null,
+"Chapter": null,
+"ChapterLetter": null,
+"Section": null,
+"SubSec": null,
+"SubSection": null
+},
+{
+"StatuteId": 2046918,
+"Statute": "22",
+"Type": "Title",
+"CatchLine": "CRIMES ",
+"Title": 22,
+"TitleLetter": null,
+"Chapter": null,
+"ChapterLetter": null,
+"Section": null,
+"SubSec": null,
+"SubSection": null
+},
+{
+"StatuteId": 2047815,
+"Statute": "23",
+"Type": "Title",
+"CatchLine": "LAW ENFORCEMENT ",
+"Title": 23,
+"TitleLetter": null,
+"Chapter": 0,
+"ChapterLetter": null,
+"Section": 0,
+"SubSec": 0,
+"SubSection": null
+},
+{
+"StatuteId": 2048328,
+"Statute": "23A",
+"Type": "Title",
+"CatchLine": "CRIMINAL PROCEDURE",
+"Title": 23,
+"TitleLetter": "A",
+"Chapter": null,
+"ChapterLetter": null,
+"Section": null,
+"SubSec": null,
+"SubSection": null
+}
+]

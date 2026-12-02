@@ -1,0 +1,38 @@
+{
+"parents": [
+{
+"StatuteId": 2046918,
+"Type": "Title",
+"Statute": "22"
+}
+],
+"Previous": "21-68-6",
+"Next": "22-1",
+"StatuteId": 2046918,
+"Statute": "22",
+"Type": "Title",
+"CatchLine": "CRIMES ",
+"FilePath": null,
+"FileName": null,
+"Htmlpath": null,
+"Htmlfilename": null,
+"Title": 22,
+"TitleLetter": null,
+"Chapter": null,
+"ChapterLetter": null,
+"Section": null,
+"SubSec": null,
+"SubSection": null,
+"Word": null,
+"Html": "<html><head></head><body><div><div><p dir=\"ltr\" class=\"s2081552Normal\"><span xml:space=\"preserve\" class=\"s2081552HG4\">TITLE </span><span class=\"s2081552DefaultParagraphFont\">22</span></p><p dir=\"ltr\" class=\"s2081552Normal\"><span xml:space=\"preserve\" class=\"s2081552HG4C\">CRIMES </span></p><p dir=\"ltr\" class=\"s2081552Normal-000000\"><span class=\"s2081552DefaultParagraphFont\">Chapter</span></p><p dir=\"ltr\" class=\"s2081552B\"><a href=\"https://sdlegislature.gov/Statutes/Codified_Laws/DisplayStatute.aspx?Type=Statute&amp;Statute=22-1\"><span class=\"s2081552DefaultParagraphFont\">01</span></a><span xml:space=\"preserve\" class=\"s2081552DefaultParagraphFont\">    Definitions And General Provisions </span></p><p dir=\"ltr\" class=\"s2081552B\"><a href=\"https://sdlegislature.gov/Statutes/Codified_Laws/DisplayStatute.aspx?Type=Statute&amp;Statute=22-2\"><span class=\"s2081552DefaultParagraphFont\">02</span></a><span xml:space=\"preserve\" class=\"s2081552DefaultParagraphFont\">    Remedies Other Than Criminal Prosecution </span></p><p dir=\"ltr\" class=\"s2081552B\"><a href=\"https://sdlegislature.gov/Statutes/Codified_Laws/DisplayStatute.aspx?Type=Statute&amp;Statute=22-18\"><span class=\"s2081552DefaultParagraphFont\">18</span></a><span xml:space=\"preserve\" class=\"s2081552DefaultParagraphFont\">    Assaults And Personal Injuries </span></p><p dir=\"ltr\" class=\"s2081552B\"><a href=\"https://sdlegislature.gov/Statutes/Codified_Laws/DisplayStatute.aspx?Type=Statute&amp;Statute=22-20\"><span class=\"s2081552DefaultParagraphFont\">20</span></a><span xml:space=\"preserve\" class=\"s2081552DefaultParagraphFont\">    Hypnotism [Repealed] </span></p><p dir=\"ltr\" class=\"s2081552B\"><a href=\"https://sdlegislature.gov/Statutes/Codified_Laws/DisplayStatute.aspx?Type=Statute&amp;Statute=22-27\"><span class=\"s2081552DefaultParagraphFont\">27</span></a><span xml:space=\"preserve\" class=\"s2081552DefaultParagraphFont\">    Interference With Religious Practices [Repealed And Transferred] </span></p><p dir=\"ltr\" class=\"se70a139121404d1aa824630df398b2dbNormal\"><span xml:space=\"preserve\" class=\"se70a139121404d1aa824630df398b2dbHG4\">CHAPTER </span><a href=\"https://sdlegislature.gov/Statutes?Statute=22-1\" rel=\"noopener\"><span class=\"se70a139121404d1aa824630df398b2dbDefaultParagraphFont\">22-1</span></a></p></div></div></body></html>",
+"Credits": null,
+"StatuteText": null,
+"Article": null,
+"Created": null,
+"CreatedById": null,
+"LastUpdated": null,
+"LastUpdatedBy": null,
+"Repealed": false,
+"StatuteReferencesReferencesStatute": [],
+"StatuteReferencesStatute": []
+}

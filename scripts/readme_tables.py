@@ -352,8 +352,6 @@ def source_rows(L: dict[str, str] | None = None) -> list[str]:
 # What was checked against the record and the official sites on 2026-12-01 (raw evidence kept with the janitor
 # notes); these replace the generic text of the state. kind: cite | words | key (see us_map.py).
 STATE_NOTES = {
-    "iowa": ("Partly: some chapters (e.g. 562A) are one file in the record, so a section number in them finds "
-             "nothing, but the whole chapter is held at united-states/iowa/acts/ch-562a/text.md", "words"),
     "idaho": ("Partly: about 5,300 files; of Title 28 the record holds only chapters 49, 50 and 51 "
               "(chapter 2 has 0 files); other titles not checked", "words"),
     "new-hampshire": ("Partly: chapter 540-A is missing from the record (it lists 540, 540-b, 540-c, 541); "
@@ -362,22 +360,53 @@ STATE_NOTES = {
                  "legislation.nysenate.gov; the Fontes maintainer read New York's terms page on 2026-12-02 and found nothing restricting this use). "
                  "Without the key Lexifina's record answers", "key"),
     "florida": ("Yes, official text read live", "cite"),
-    "virginia": ("Yes, official text read live; the site's crawl delay of 10 s is honoured", "cite"),
+    "virginia": ("Yes, official text read live; no word search; the site's crawl delay of 10 s is honoured", "cite"),
     "minnesota": ("Yes, read live; no word search; web text not official", "cite"),
     "montana": ("Yes, read live; no word search; printed version prevails", "cite"),
-    "pennsylvania": ("Yes, official text read live; its licence is not stated (the site's /legal page has no "
+    "kentucky": ("Yes, read live; no word search; unverified as official (treat as unofficial); the PDF text can have "
+                 "stray spaces inside words", "cite"),
+    "maine": ("Yes, read live; no word search; web version, not certified by the Secretary of State (the certified "
+              "text is the Maine Revised Statutes Annotated); all rights reserved by the State of Maine, no licence "
+              "stated", "cite"),
+    "iowa": ("Yes, read live; no word search; web copy, the official editions are the PDF and print ones", "cite"),
+    "connecticut": ("Yes, read live; no word search; the site does not say if it is official; may be a supplement "
+                    "behind (revised to 1 January 2025 when checked)", "cite"),
+    "delaware": ("Yes, read live; no word search; the site calls it an official version", "cite"),
+    "hawaii": ("Yes, read live; no word search; web copy, the site does not say if it is official", "cite"),
+    "louisiana": ("Yes, read live; no word search; Revised Statutes only; unofficial (the site says so)", "cite"),
+    "maryland": ("Yes, read live; no word search; the Code is not the official law (the Session Laws prevail); "
+                 "repealed sections read as not found", "cite"),
+    "missouri": ("Yes, read live; no word search; unofficial (the site says so)", "cite"),
+    "north-dakota": ("Yes, read live; no word search; the site does not say if it is official", "cite"),
+    "south-carolina": ("Yes, read live; no word search; web text, not official", "cite"),
+    "south-dakota": ("Yes, read live; no word search; web text, the printed Code prevails", "cite"),
+    "utah": ("Yes, read live; no word search; the site calls it the official electronic record; 10 s between "
+             "requests", "cite"),
+    "washington": ("Yes, read live; no word search; web copy; the site does not say if this copy is official "
+                   "(the Code Reviser publishes the official version)", "cite"),
+    "west-virginia": ("Yes, read live; no word search; web copy, not the official version", "cite"),
+    "wyoming": ("Yes, read live from title PDFs; no word search; the site says it is not the official record",
+                "cite"),
+    "pennsylvania": ("Yes, the General Assembly's online text, read live; no word search; the site says it is not "
+                     "intended to replace official versions; its licence is not stated (the site's /legal page has no "
                      "clause on automated access or reuse)", "cite"),
 }
 
 
-# Court cells of states read live with no key: the limit goes in the cell (Illinois and South Dakota have none).
-COURT_LIMITS = {"washington": "last 14 days", "west-virginia": "case name or docket", "virginia": "no text search"}
+# Court cells of states read live with no key: the limit goes in the cell.
+COURT_LIMITS = {"washington": "last 14 days", "west-virginia": "case name or docket", "virginia": "no text search",
+                "montana": "only opinions the court wrote a summary for", "maine": "Supreme Judicial Court only, 2017 on; case names and citations, not text",
+                "iowa": "30 s between requests, no full-text search", "new-mexico": "case names, not text",
+                "rhode-island": "short list of recent items", "district-of-columbia": "Court of Appeals, case names, not text",
+                "colorado": "Supreme Court only, mid-2025 on", "connecticut": "case names and dockets, not text",
+                "illinois": "newest 100 opinions of each court feed, Supreme and Appellate; no full-text search",
+                "south-dakota": "Supreme Court only, latest 1000 items of the feed, 2014 on; names, not text"}
 
 
 def us_state_status() -> list[dict]:
     """One dict per state (and DC), from the data the README state table is built from."""
     from world_legal_mcp import us_cite
-    from world_legal_mcp import us_courts
+    from world_legal_mcp import us_courts, us_law
     from world_legal_mcp.jurisdictions.us_states import _COURTS, _NAMES
     out = []
     for name, code in sorted(_NAMES.items(), key=lambda x: x[0]):
@@ -392,11 +421,22 @@ def us_state_status() -> list[dict]:
             if slug in STATE_NOTES:
                 law, kind = STATE_NOTES[slug]
                 if slug == "iowa":
-                    cite = "Partly"      # 562A.9 and 562A.12 found nothing; 614.1, 714.16, 668.3 were found
+                    cite = "Partly"      # old record result: 562A.9 and 562A.12 found nothing; 614.1, 714.16, 668.3 were found. The live module reads a
+                    # section by its number (tests: 714.16 and 2.4 map to it; live: 1.1, 2.4, 2.12B); 562A.* is not tested
+                if slug == "maine":
+                    cite = "Partly (needs the title, e.g. 17-A MRSA 201)"   # a bare section number has no title and resolves nothing
                 if kind == "cite" and cite != "Yes":
                     kind = "words"
+        if slug in us_law.STATES:   # read live: from the registry, never listed by hand (see us_map.py)
+            m = us_law.LAW[slug]
+            kind = "key" if hasattr(m, "enabled") or hasattr(m, "ENV") else "live"
+        # courts: a state module that declares a user key (ENV or enabled()) is live with a key, like CourtListener
+        cm = us_courts.COURTS.get(slug)
+        court = ("none" if code not in _COURTS else "key" if cm is None or hasattr(cm, "enabled") or hasattr(cm, "ENV")
+                 else "live")
         title = " ".join(w if w == "of" else w.capitalize() for w in name.split())
         out.append({"title": title, "code": code, "slug": slug, "law": law, "cite": cite, "kind": kind,
+                    "court_kind": court,
                     "courts": (("Yes, no key" + (f" ({COURT_LIMITS[slug]})" if slug in COURT_LIMITS else ""))
                                if slug in us_courts.COURTS else "Yes, your free key")
                     if code in _COURTS else "No"})

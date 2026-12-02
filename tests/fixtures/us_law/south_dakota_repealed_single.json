@@ -1,0 +1,48 @@
+{
+"parents": [
+{
+"StatuteId": 2046918,
+"Type": "Title",
+"Statute": "22"
+},
+{
+"StatuteId": 2046966,
+"Type": "Chapter",
+"Statute": "5"
+},
+{
+"StatuteId": 2046964,
+"Type": "Section",
+"Statute": "9"
+}
+],
+"Previous": "22-5-8",
+"Next": "22-5-10",
+"StatuteId": 2046964,
+"Statute": "22-5-9",
+"Type": "Section",
+"CatchLine": "Repealed",
+"FilePath": null,
+"FileName": null,
+"Htmlpath": null,
+"Htmlfilename": null,
+"Title": 22,
+"TitleLetter": null,
+"Chapter": 5,
+"ChapterLetter": null,
+"Section": 9,
+"SubSec": 0,
+"SubSection": null,
+"Word": null,
+"Html": "<html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-US\"><head><meta charset=\"UTF-8\"><title></title><meta name=\"Generator\" content=\"PowerTools for Open XML\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"twitter:card\" content=\"summary\"><meta property=\"og:title\" content=\"SD 22-5-9 - Repealed\"><meta property=\"og:description\" content=\"SDLRC Codified Law 22-5-9 - Repealed\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:url\" content=\"https://sdlegislature.gov/Statutes?Statute=22-5-9\"><meta property=\"og:image\" content=\"https://lawmakerdocuments.blob.core.usgovcloudapi.net/photos/logoshape.webp\"><meta property=\"og:site_name\" content=\"South Dakota Legislature\"></head><body><div style=\"font-family: 'Times New Roman', 'serif'; font-size: 12pt; line-height: 1;\"><div><p dir=\"ltr\" class=\"s2082733Normal\"><a href=\"https://sdlegislature.gov/Statutes/Codified_Laws/DisplayStatute.aspx?Type=Statute&amp;Statute=22-5-9\" rel=\"noopener\"><span class=\"s2082733SENU\">22-5-9</span></a><span xml:space=\"preserve\" class=\"s2082733SENU\">. </span><span class=\"s2082733CL\">Repealed.</span><span class=\"s2082733DefaultParagraphFont\"></span></p><p dir=\"ltr\" class=\"s2082733Normal\"><span xml:space=\"preserve\" class=\"s2082733000000\"> </span></p><p dir=\"ltr\" class=\"s2082733Normal\"><span xml:space=\"preserve\" class=\"s2082733DefaultParagraphFont-000001\">Source:  </span><span xml:space=\"preserve\" class=\"s2082733SCL\">SDC 1939 &amp; Supp 1960, § 34.0101; SDCL, § </span><span class=\"s2082733SCL\">23-13-3</span><span class=\"s2082733SCL\"><span>; <a rel=\"noopener nofollow\" target=\"_blank\" href=\"/api/SessionLaws/1978/185/null/null\" aria-label=\"SL 1978, ch 185\">SL 1978, ch 185</a>, § 4; <a rel=\"noopener nofollow\" target=\"_blank\" href=\"/api/SessionLaws/2005/120/null/null\" aria-label=\"SL 2005, ch 120\">SL 2005, ch 120</a>, § 382; <a rel=\"noopener nofollow\" target=\"_blank\" href=\"/api/SessionLaws/2006/116/null/null\" aria-label=\"SL 2006, ch 116\">SL 2006, ch 116</a>, § 1; <a rel=\"noopener nofollow\" target=\"_blank\" href=\"/api/SessionLaws/2021/93/null/null\" aria-label=\"SL 2021, ch 93\">SL 2021, ch 93</a>, § 13.</span></span></p></div></div></body></html>",
+"Credits": null,
+"StatuteText": null,
+"Article": null,
+"Created": null,
+"CreatedById": null,
+"LastUpdated": null,
+"LastUpdatedBy": null,
+"Repealed": false,
+"StatuteReferencesReferencesStatute": [],
+"StatuteReferencesStatute": []
+}

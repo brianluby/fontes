@@ -266,4 +266,43 @@ async def test_vermont_provision_points_to_the_legislatures_page_when_the_record
 
 
 def test_vermont_is_no_longer_listed_as_without_citation():
-    assert "vermont" not in C.NO_CITATION and "maine" in C.NO_CITATION
+    assert "vermont" not in C.NO_CITATION and "maine" not in C.NO_CITATION
+
+
+@pytest.mark.parametrize("cite,lead,section", [
+    ("17-A MRSA 201", ["17-A"], "201"), ("17-A M.R.S.A. § 201", ["17-A"], "201"),
+    ("17-A M.R.S. § 201", ["17-A"], "201"), ("17-A M.R.S. 201", ["17-A"], "201"),
+    ("17 MRSA 3151", ["17"], "3151"), ("1 M.R.S.A. § 302", ["1"], "302"),
+    ("17-A M.R.S.A. section 201", ["17-A"], "201"), ("5-B M.R.S.A. § 207-A", ["5-B"], "207-A"),
+    ("17-A M.R.S.A. § 1711-C", ["17-A"], "1711-C"),
+    ("Me. Rev. Stat. tit. 17-A, 201", ["17-A"], "201"), ("Maine 17-A 207-A", ["17-A"], "207-A"),
+])
+def test_maine_citations_parse_to_the_live_shape(cite, lead, section):
+    assert C.parse(cite, "maine") == ("maine", [], lead, section)
+    assert C.parse(cite) == ("maine", [], lead, section)
+
+
+def test_maine_forms_do_not_leak_to_other_states():
+    assert C.parse("17-A 201") is None and C.parse("17-A 201", "maine") is None
+    assert C.parse("17-A MRSA 201", "massachusetts") is None
+    assert C.parse("18 Pa.C.S. 2502") == ("pennsylvania", [], ["18"], "2502")
+    assert C.parse("720 ILCS 5/9-1") == ("illinois", [], ["720", "5"], "9-1")
+    assert C.parse("Miss. Code 97-3-19") == ("mississippi", [], [], "97-3-19")
+    assert C.parse("M.G.L. c. 265, § 1") == ("massachusetts", [], ["265"], "1")
+
+
+async def test_maine_mrsa_citation_reaches_the_live_module(monkeypatch):
+    from world_legal_mcp import _http, us_law
+    from world_legal_mcp.models import Provision
+
+    def boom(*a, **k):
+        raise AssertionError("a request was made")
+    monkeypatch.setattr(_http, "get", boom)
+    seen = []
+
+    async def prov(id, provision):
+        seen.append((id, provision))
+        return Provision(law_id=id, law_title=f"maine {id}", provision=provision, text="x", url="https://example.gov/p")
+    monkeypatch.setattr(us_law.LAW["maine"], "get_legislation_provision", prov)
+    r = await U.UnitedStatesStates().search_legislation("17-A MRSA 201", limit=5, page=1, filters={"state": "ME"})
+    assert seen == [("17-A", "201")] and r.items

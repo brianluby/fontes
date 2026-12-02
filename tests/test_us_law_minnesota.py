@@ -258,7 +258,7 @@ async def test_minnesota_citation_routes_to_the_live_module(monkeypatch, no_reco
     calls = _fake_site(monkeypatch)
     r = await U.UnitedStatesStates().search_legislation(q, limit=10, page=1, filters={"state": "MN"})
     assert [h.id for h in r.items] == [f"us-live/minnesota/{chapter}"] and calls[0][0] == chapter
-    assert "Official source, read live" in r.note
+    assert "web copy, not always the official version" in r.note and "Official source" not in r.note
 
 
 async def test_non_minnesota_code_word_is_not_answered_live(monkeypatch, no_record):

@@ -2,6 +2,28 @@
 
 Plain-language notes for each release. Newest first.
 
+## 0.1.7 (2026-12-02)
+
+**New**
+
+- US state statutes read live, with no key, in 21 states (up from 5), and New York with your own key. New this
+  release: Connecticut, Delaware, Hawaii, Iowa, Kentucky, Louisiana, Maine, Maryland, Missouri, North Dakota, South
+  Carolina, South Dakota, Utah, Washington, West Virginia and Wyoming. Each answer says what the source is:
+  "Official source", "web copy, not always the official version" (the state's own site does not say its text is
+  official), or "Unofficial source" (Kentucky, Louisiana and Missouri). Where a site reserves its rights, the
+  answer quotes the notice. Most of these have no word search; look a section up by its citation.
+- State court opinions read live, with no key, in 13 states (up from 5). New this release: Colorado (Supreme Court,
+  current list), Connecticut (Supreme and Appellate Courts; the copyrighted syllabus is left out), DC Court of
+  Appeals, Iowa, Maine, Montana, New Mexico and Rhode Island. The other states still use your own CourtListener
+  token, and older decisions come from Lexifina's record, which is not the official publisher.
+- The README has two US maps, one for statutes and one for court opinions, showing which states are read live.
+- Maine citations such as "17-A MRSA 201" and "17-A M.R.S.A. § 201", and Louisiana's "R.S. 14:30" form, are now
+  found by section number.
+
+**Fixed**
+
+- US state answers no longer call a state's web copy an "Official source" when the site does not say so.
+
 ## 0.1.6 (2026-12-02)
 
 **New**

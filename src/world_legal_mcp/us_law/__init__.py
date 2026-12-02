@@ -11,7 +11,14 @@ from importlib import import_module
 
 # slug -> module name; a state is added here once its module and tests are checked.
 STATES: dict[str, str] = {"florida": "florida", "new-york": "new_york", "pennsylvania": "pennsylvania",
-                          "virginia": "virginia", "minnesota": "minnesota", "montana": "montana"}
+                          "virginia": "virginia", "minnesota": "minnesota", "montana": "montana",
+                          "west-virginia": "west_virginia",
+                          "south-dakota": "south_dakota", "maryland": "maryland", "wyoming": "wyoming",
+                          "south-carolina": "south_carolina", "utah": "utah",
+                          "delaware": "delaware", "iowa": "iowa", "north-dakota": "north_dakota",
+                          "louisiana": "louisiana", "washington": "washington", "hawaii": "hawaii",
+                          "missouri": "missouri", "connecticut": "connecticut", "maine": "maine",
+                          "kentucky": "kentucky"}
 # new-york is live only while the user's own key is set; see enabled() in new_york.py and live() below. Its SOURCE and
 # MIN_INTERVAL are merged always.
 
@@ -35,7 +42,69 @@ CITE_TO_ID: dict[str, object] = {"florida": lambda section: re.sub(r"^0+(?=\d)",
                                  # montana: "1-13-101" -> title "1" (the module finds chapter, part and section from the
                                  # site's index pages); any other shape is "" and stays on the record
                                  "montana": lambda section: (section.split("-")[0] if import_module(
-                                     f"{__name__}.montana")._SECTION.fullmatch(section) else "")}
+                                     f"{__name__}.montana")._SECTION.fullmatch(section) else ""),
+                                 # west-virginia: "11-21-1" -> chapter "11", "5A-3-1" -> "5A"; any other shape is ""
+                                 "west-virginia": lambda section: (section.split("-")[0].upper() if import_module(
+                                     f"{__name__}.west_virginia")._SECTION.fullmatch(section) else ""),
+                                 # south-dakota: "22-18-1" -> title "22" ("23A-1-1" -> "23A"); any other shape is ""
+                                 "south-dakota": lambda section: (section.split("-")[0].upper() if import_module(
+                                     f"{__name__}.south_dakota")._SECTION.fullmatch(section.upper()) else ""),
+                                 # maryland: no entry. The id is an article code (gcr = Criminal Law) and the section
+                                 # number alone never names the article ("3-202" is in several), so its citations
+                                 # stay on the record.
+                                 # wyoming: "35-11-318" -> title "35" (one title PDF per lookup); a title the module
+                                 # does not hold (34.1, 97, 99) or any other shape is ""
+                                 "wyoming": lambda section: (section.split("-")[0] if (
+                                     m := import_module(f"{__name__}.wyoming"))._SECTION.fullmatch(section)
+                                     and int(section.split("-")[0]) in m.TITLES else ""),
+                                 # south-carolina: "15-3-90" -> chapter "15-3", "36-2A-101" -> "36-2A" (the page is a
+                                 # chapter); any other shape is ""
+                                 "south-carolina": lambda section: (
+                                     f"{int(m[1])}-{m[2].lstrip('0') or '0'}" if (m := import_module(
+                                         f"{__name__}.south_carolina")._SEC_ID.fullmatch(section.upper())) else ""),
+                                 # utah: "78B-6-201" -> title "78B" (the module reads shell and content file of the
+                                 # section); any other shape is ""
+                                 "utah": lambda section: (section.split("-")[0].upper() if import_module(
+                                     f"{__name__}.utah")._SECTION.fullmatch(section) else ""),
+                                 # delaware: "8 Del. C. 102" -> title "8" (CITE_LEAD: the one number before the code's
+                                 # name); no title number, several, or a leading zero is ""
+                                 "delaware": lambda section, lead: (lead[0] if len(lead) == 1 and re.fullmatch(
+                                     r"[1-9][0-9]?", lead[0]) and import_module(f"{__name__}.delaware")._SECTION.fullmatch(
+                                     section.upper()) else ""),
+                                 # iowa: "714.16" -> chapter "714" (2A.1 -> "2A"); any other shape is ""
+                                 "iowa": lambda section: (section.split(".")[0].upper() if import_module(
+                                     f"{__name__}.iowa")._SECTION.fullmatch(section.upper()) else ""),
+                                 # north-dakota: "12.1-16-01" -> chapter "12.1-16"; any other shape is ""
+                                 "north-dakota": lambda section: ("-".join(section.split("-")[:2]) if import_module(
+                                     f"{__name__}.north_dakota")._SECTION.fullmatch(section) else ""),
+                                 # louisiana: "14:30" -> title "14"; any other shape is ""
+                                 "louisiana": lambda section: (section.split(":")[0] if re.fullmatch(
+                                     r"\d{1,2}:\S+", section) else ""),
+                                 # washington: "9A.36.031" -> chapter "9A.36" (title 9A, chapter 36); any other shape is ""
+                                 "washington": lambda section: (".".join(section.upper().split(".")[:2]) if import_module(
+                                     f"{__name__}.washington")._SECTION.fullmatch(section.upper()) else ""),
+                                 # hawaii: "707-701" -> chapter "707" ("103D-101" -> "103D"); any other shape (colon
+                                 # numbers, two-digit decimals) is ""
+                                 "hawaii": lambda section: (section.split("-")[0].upper().lstrip("0") if import_module(
+                                     f"{__name__}.hawaii")._SECTION.fullmatch(section) else ""),
+                                 # missouri: "565.020" -> chapter "565" ("400.2A-103" -> "400"; a trailing subsection
+                                 # "565.020.2" is kept for the module); any other shape is ""
+                                 "missouri": lambda section: (section.split(".")[0] if re.fullmatch(
+                                     r"\d{1,3}\.[0-9][0-9A-Za-z-]{2,9}(?:\.\d{1,2})?", section) else ""),
+                                 # connecticut: "53a-54a" -> title "53a"; title 42a (the module raises BadRequest
+                                 # for it) and any other shape is "", so the citation stays on the record
+                                 "connecticut": lambda section: (section.split("-")[0].lower() if import_module(
+                                     f"{__name__}.connecticut")._SECTION.fullmatch(section.lower()) and not section.lower(
+                                     ).startswith("42a-") else ""),
+                                 # maine: "tit. 17-A, 201" -> title "17-A" (CITE_LEAD: the one title before the code's
+                                 # name); no title, several, a leading zero or a bad section is ""
+                                 "maine": lambda section, lead: (lead[0].upper() if len(lead) == 1 and (
+                                     m := import_module(f"{__name__}.maine"))._TITLE.fullmatch(lead[0].upper()) and
+                                     lead[0][0] != "0" and m._SECTION.fullmatch(section.upper()) else ""),
+                                 # kentucky: "507.020" -> chapter "507" ("304.12-230" -> "304", "202A.011" -> "202A"; the
+                                 # module finds the subtitle itself); any other shape is ""
+                                 "kentucky": lambda section: (section.split(".")[0].upper() if import_module(
+                                     f"{__name__}.kentucky")._SECTION.fullmatch(section.upper()) else "")}
 
 # slugs whose live id may end in "/<provision>" ('us-live/new-york/PEN/125.25'); Virginia's "18.2/4" is title/chapter.
 # New York has no citation mapping: its code names are many, so its citations stay on the record.
@@ -43,7 +112,7 @@ PROVISION_IN_ID: frozenset = frozenset({"new-york"})
 
 # slugs whose live id needs the leading numbers of the citation too ("18" in "18 Pa.C.S. 2502"): CITE_TO_ID gets
 # (section, lead) and "" means the citation names no usable title, so it is not answered live
-CITE_LEAD: frozenset = frozenset({"pennsylvania"})
+CITE_LEAD: frozenset = frozenset({"pennsylvania", "delaware", "maine"})
 
 # slugs whose bare number in a query ("768") is a chapter, not a section (Florida chapters run 1 to 1999)
 CHAPTER_ONLY: frozenset = frozenset({"florida"})
@@ -51,7 +120,11 @@ CHAPTER_ONLY: frozenset = frozenset({"florida"})
 # slug -> code-name words (as us_cite.parse returns them) a live citation may carry beside the state's name;
 # any other word means another code ("Fla. Penal Code 782.04") and is not answered from the live statutes.
 CITE_WORDS: dict[str, frozenset] = {"florida": frozenset({"fs", "fsa"}), "virginia": frozenset({"virginia"}),
-                                    "pennsylvania": frozenset({"pacs", "pacsa"})}
+                                    "pennsylvania": frozenset({"pacs", "pacsa"}),
+                                    "iowa": frozenset({"ica"}), "north-dakota": frozenset({"century"}),
+                                    "louisiana": frozenset({"rs"}),
+                                    "washington": frozenset({"revenue", "washington"}),
+                                    "missouri": frozenset({"mo"})}
 
 LAW: dict[str, object] = {s: import_module(f"{__name__}.{m}") for s, m in STATES.items()}
 MIN_INTERVALS: dict[str, float] = {}

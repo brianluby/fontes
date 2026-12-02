@@ -1,25 +1,31 @@
-"""Draw the US state tile map from the same data as the state table in README.md.
+"""Draw two US state tile maps from the same data as the state table in README.md.
 
     uv run python scripts/us_map.py
 
-Writes docs/assets/us-map.svg and us-map-dark.svg (static, no script). One square tile per
-state plus DC, in a fixed grid (no map data). Each tile's category comes from
-readme_tables.us_state_status(), the function behind the README table:
+Writes docs/assets/us-map-statutes{,-dark}.svg and us-map-courts{,-dark}.svg (static, no script).
+One square tile per state plus DC, in a fixed grid (no map data). Categories come from
+readme_tables.us_state_status(), which reads the registries, never a hand-kept list:
 
-  cite   statutes held, and a citation finds the section (table: Statutes "Yes", Find by citation "Yes")
-  words  statutes held with a caveat (thin record, or text taken from another copy), or a citation
-         does not find the section yet (the table's "Partly", "Yes, but" or "Not yet")
-  none   statutes not held (the table's "Not held")
-  key    official text read live only with the user's own key, the record answers without one (the table's
-         "Needs your own key"; New York)
+Statutes ("kind"; a state is live when its slug is in us_law.STATES)
+  live   read live from the state's own site, no key (not always the official version)
+  key    read live with the user's own free key (the module declares ENV or enabled(); New York)
+  cite   not live; the record holds it and a citation finds the section (Lexifina)
+  words  not live; the record holds it with a caveat, or finds it by words only
+  none   not held
+Court opinions ("court_kind"; live when the slug is in us_courts.COURTS)
+  live   read live from the court, no key
+  key    read live with the user's own free key (CourtListener, or a court module that declares a key)
+  none   no court source
 
-Categories differ by fill, border and a mark on the tile, not by colour alone. Also fills the
-<!-- us-map:start/end --> block of README.md, directly above the us-states table (English README
-only: the translations have no US section), and prints the alt text.
+Categories differ by fill and outline (and a * on caveat tiles, + on the statutes key tile), not by colour alone.
+Legend and alt text name Lexifina (unofficial record) and CourtListener (unofficial copy); empty categories are left out.
+Also fills the <!-- us-map:start/end --> block of README.md, directly above the us-states table (English
+README only), and prints the alt texts. render(out_dir) writes the four SVGs anywhere (for tests).
 """
 from __future__ import annotations
 
 import sys
+import textwrap
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -46,111 +52,164 @@ GRID = {
     "HI": (0, 7), "TX": (3, 7), "FL": (8, 7),
 }
 
-# Same blue ramp and surfaces as coverage_map.py. text = tile code colour, chosen per fill.
+# Same blue ramp and surfaces as coverage_map.py. t_* = tile code colour, chosen per fill.
+# edge = outline of the "none" tile and its key (at least 3:1 against the surface); hatch = the stripes.
 THEMES = {
-    "light": {"surface": "#fcfcfb", "ink": "#0b0b0b", "ink2": "#52514e", "line": "#1c5cab",
-              "cite": "#1c5cab", "words": "#d3e4f9", "none": "#e9e8e3", "key": "#fcfcfb",
-              "t_cite": "#ffffff", "t_words": "#0b0b0b", "t_none": "#52514e", "t_key": "#0b0b0b", "hatch": "#a8a69d"},
-    "dark": {"surface": "#1a1a19", "ink": "#f0efec", "ink2": "#c3c2b7", "line": "#6da7ec",
-             "cite": "#6da7ec", "words": "#23394f", "none": "#2c2c2a", "key": "#1a1a19",
-             "t_cite": "#0b0b0b", "t_words": "#f0efec", "t_none": "#c3c2b7", "t_key": "#f0efec", "hatch": "#5b5a55"},
+    "light": {"surface": "#fcfcfb", "ink": "#0b0b0b", "ink2": "#52514e", "line": "#1c5cab", "hatch": "#a8a69d",
+              "edge": "#767469",
+              "live": "#1c5cab", "cite": "#a9c9f2", "words": "#e6eefa", "key": "#fcfcfb", "none": "#e9e8e3",
+              "t_live": "#ffffff", "t_cite": "#0b0b0b", "t_words": "#0b0b0b", "t_key": "#0b0b0b", "t_none": "#52514e"},
+    "dark": {"surface": "#1a1a19", "ink": "#f0efec", "ink2": "#c3c2b7", "line": "#6da7ec", "hatch": "#5b5a55",
+             "edge": "#8d8c83",
+             "live": "#6da7ec", "cite": "#2f5580", "words": "#222e3b", "key": "#1a1a19", "none": "#2c2c2a",
+             "t_live": "#0b0b0b", "t_cite": "#f0efec", "t_words": "#f0efec", "t_key": "#f0efec", "t_none": "#c3c2b7"},
 }
 FONT = 'system-ui,-apple-system,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif'
-TILE, GAP, PAD = 54, 5, 16
+# 552 units wide: at 375px the SVG is shown at about 0.68, so 16-17 unit text is about 11px.
+TILE, GAP, PAD = 44, 4, 14
 W = 2 * PAD + 11 * (TILE + GAP) - GAP
-LEGEND = {
-    "cite": "Statutes searchable by citation",
-    "words": "Statutes held with a caveat, or found by words only",
-    "none": "Statutes not held",
-    "key": "Official text needs your own key (the record answers without)",
+HOW = {"live": "solid fill, no outline", "cite": "thin outline", "words": "dashed outline",
+       "key": "heavy outline", "none": "hatched"}
+
+# field of us_state_status(), title, legend (category -> label; empty categories are left out), marks on the tile
+MAPS = {
+    "statutes": {"field": "kind", "title": "US state statutes in Fontes",
+                 "sub": "One tile per state and DC, same data as the README table.",
+                 "marks": {"words": "*", "key": "+"},
+                 "legend": {"live": "Read live from the state's site (not always official)",
+                            "key": "Read live with your own free key",
+                            "cite": "Record found by citation (Lexifina, unofficial)",
+                            "words": "Record with a caveat or by words only (Lexifina, unofficial)",
+                            "none": "Not held"}},
+    # The 46 CourtListener states carry no per-tile mark, so the 5 live states stand out; fill and outline tell them apart.
+    "courts": {"field": "court_kind", "title": "US state court opinions in Fontes",
+               "sub": "One tile per state and DC, same data as the README table.",
+               "marks": {},
+               "legend": {"live": "Read live from the court, no key",
+                          "key": "Read live with your own free key (CourtListener, unofficial)",
+                          "none": "No court source"}},
 }
 
 
-def categories() -> dict[str, str]:
-    """code -> 'cite' | 'words' | 'none' | 'key', from the README table's data."""
-    return {s["code"]: s["kind"] for s in readme_tables.us_state_status()}
+def categories(which: str, status: list[dict] | None = None) -> dict[str, str]:
+    """code -> category of one map ('statutes' or 'courts'), from the README table's data."""
+    status = status if status is not None else readme_tables.us_state_status()
+    return {s["code"]: s[MAPS[which]["field"]] for s in status}
 
 
-def alt(cat: dict[str, str]) -> str:
-    n = {k: sum(v == k for v in cat.values()) for k in LEGEND}
-    return (f"Tile map of the 50 states and DC. {n['cite']} have statutes you can look up by citation, "
-            f"{n['words']} have statutes held with a caveat or findable by words only, "
-            f"{n['none']} {'has' if n['none'] == 1 else 'have'} no statutes held, "
-            f"{n['key']} {'needs' if n['key'] == 1 else 'need'} your own key for live official text (the record answers without).")
+def counts(which: str, cat: dict[str, str]) -> dict[str, int]:
+    return {k: sum(v == k for v in cat.values()) for k in MAPS[which]["legend"]}
 
 
-def build(theme: str, cat: dict[str, str]) -> str:
-    c = THEMES[theme]
-    assert len(GRID) == 51 and len(set(GRID.values())) == 51 and set(GRID) == set(cat), "grid does not match states"
-    names = {s["code"]: s["title"] for s in readme_tables.us_state_status()}
-    step, top = TILE + GAP, 70
-    out = [f'<text x="{PAD}" y="30" font-size="19" font-weight="600" fill="{c["ink"]}">US state statutes in Fontes</text>',
-           f'<text x="{PAD}" y="50" font-size="12.5" fill="{c["ink2"]}">One tile per state and DC. '
-           f'Same data as the state table in the README.</text>']
-    mark = {"cite": "", "words": "*", "none": "", "key": "+"}
+def shown(which: str, cat: dict[str, str]) -> list[str]:
+    """Categories that have at least one state, in legend order."""
+    n = counts(which, cat)
+    return [k for k in MAPS[which]["legend"] if n[k]]
+
+
+def alt(which: str, cat: dict[str, str], names: dict[str, str] | None = None) -> str:
+    n = counts(which, cat)
+    parts = []
+    for k in shown(which, cat):
+        text = MAPS[which]["legend"][k]
+        part = f"{n[k]} {'state' if n[k] == 1 else 'states'}: {text[0].lower() + text[1:]}"
+        if k == "live" and names:
+            part += " (" + ", ".join(sorted(names[c] for c, v in cat.items() if v == k)) + ")"
+        parts.append(part)
+    return f"{MAPS[which]['title'].replace('US state', 'Tile map of US state')}, 50 states and DC. " + "; ".join(parts) + "."
+
+
+def _style(k: str, c: dict) -> str:
+    return (f'stroke="{c["line"]}" stroke-width="2.5" stroke-dasharray="6 3"' if k == "words" else
+            f'stroke="{c["line"]}" stroke-width="1.5"' if k == "cite" else
+            f'stroke="{c["edge"]}" stroke-width="1.5"' if k == "none" else
+            f'stroke="{c["line"]}" stroke-width="3"' if k == "key" else "")
+
+
+def build(which: str, theme: str, cat: dict[str, str], names: dict[str, str]) -> str:
+    c, spec = THEMES[theme], MAPS[which]
+    if len(GRID) != 51 or len(set(GRID.values())) != 51 or set(GRID) != set(cat):
+        raise ValueError("the grid does not match the 50 states and DC")
+    n = counts(which, cat)
+    step, top = TILE + GAP, 72
+    out = [f'<text x="{PAD}" y="30" font-size="21" font-weight="600" fill="{c["ink"]}">{escape(spec["title"])}</text>',
+           f'<text x="{PAD}" y="53" font-size="16" fill="{c["ink2"]}">{escape(spec["sub"])}</text>']
     for code, (col, row) in GRID.items():
         k = cat[code]
         x, y = PAD + col * step, top + row * step
-        stroke = (f'stroke="{c["line"]}" stroke-width="2" stroke-dasharray="5 3"' if k == "words" else
-                  f'stroke="{c["hatch"]}" stroke-width="1"' if k == "none" else
-                  f'stroke="{c["line"]}" stroke-width="2"' if k == "key" else "")
-        fill = f'fill="url(#h)"' if k == "none" else f'fill="{c[k]}"'
-        label = names[code] + ": " + LEGEND[k].lower()
-        out.append(f'<g data-code="{code.lower()}" data-kind="{k}"><title>{escape(label)}</title>'
-                   f'<rect x="{x}" y="{y}" width="{TILE}" height="{TILE}" rx="4" {fill} {stroke}/>'
-                   f'<text x="{x + TILE / 2}" y="{y + TILE / 2 + 5.5}" font-size="16" font-weight="700" '
-                   f'text-anchor="middle" fill="{c["t_" + k]}">{code}{mark[k]}</text></g>')
-    # Legend: sample tile, then text; the sample repeats the tile's fill, border and mark.
-    y = top + 8 * step + 14
-    for k in ("cite", "words", "none", "key"):
-        stroke = (f'stroke="{c["line"]}" stroke-width="2" stroke-dasharray="5 3"' if k == "words" else
-                  f'stroke="{c["hatch"]}" stroke-width="1"' if k == "none" else
-                  f'stroke="{c["line"]}" stroke-width="2"' if k == "key" else "")
         fill = 'fill="url(#h)"' if k == "none" else f'fill="{c[k]}"'
-        text = LEGEND[k] + (" (tile code ends in *)" if k == "words" else " (hatched)" if k == "none" else
-                                  " (tile code ends in +, outlined)" if k == "key" else " (solid)")
-        out.append(f'<rect x="{PAD}" y="{y}" width="26" height="26" rx="3" {fill} {stroke}/>'
-                   f'<text x="{PAD + 38}" y="{y + 18}" font-size="13" fill="{c["ink"]}">{escape(text)}</text>')
-        y += 34
-    out.append(f'<text x="{PAD}" y="{y + 4}" font-size="11.5" fill="{c["ink2"]}">Placement is a fixed grid, not geography. '
-               f'Court opinions are listed in the table.</text>')
-    h = y + 20
+        label = names[code] + ": " + spec["legend"][k][0].lower() + spec["legend"][k][1:]
+        out.append(f'<g data-code="{code.lower()}" data-kind="{k}"><title>{escape(label)}</title>'
+                   f'<rect x="{x}" y="{y}" width="{TILE}" height="{TILE}" rx="4" {fill} {_style(k, c)}/>'
+                   f'<text x="{x + TILE / 2}" y="{y + TILE / 2 + 6}" font-size="17" font-weight="700" '
+                   f'text-anchor="middle" fill="{c["t_" + k]}">{code}{spec["marks"].get(k, "")}</text></g>')
+    # Legend, one entry per category that has states: sample tile (same fill and outline), count and label, then
+    # how the tile looks. Lines are wrapped so the text stays large when the SVG is scaled down on a phone.
+    y = top + 8 * step + 12
+    for k in shown(which, cat):
+        fill = 'fill="url(#h)"' if k == "none" else f'fill="{c[k]}"'
+        lines = textwrap.wrap(f"{n[k]}  {spec['legend'][k]}", 46) + [(HOW[k] + (f", code ends in {spec['marks'][k]}" if k in spec["marks"] else "")).capitalize()]
+        out.append(f'<rect x="{PAD + 2}" y="{y + 2}" width="30" height="30" rx="3" {fill} {_style(k, c)}/>')
+        for i, line in enumerate(lines):
+            out.append(f'<text x="{PAD + 46}" y="{y + 16 + 21 * i}" font-size="17" '
+                       f'fill="{c["ink"] if i < len(lines) - 1 else c["ink2"]}"'
+                       f'{" font-weight=" + chr(34) + "600" + chr(34) if i == 0 else ""}>{escape(line)}</text>')
+        y += 21 * len(lines) + 14
+    out.append(f'<text x="{PAD}" y="{y + 6}" font-size="16" fill="{c["ink2"]}">Placement is a fixed grid, not geography.</text>')
+    h = y + 24
     defs = (f'<defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
             f'<rect width="6" height="6" fill="{c["none"]}"/><line x1="0" y1="0" x2="0" y2="6" stroke="{c["hatch"]}" stroke-width="1.5"/></pattern></defs>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" '
-            f'font-family="{FONT}" role="img" aria-labelledby="t d"><title id="t">US state statutes in Fontes</title>'
-            f'<desc id="d">{escape(alt(cat))}</desc>{defs}<rect width="{W}" height="{h}" rx="12" fill="{c["surface"]}"/>'
+            f'font-family="{FONT}" role="img" aria-labelledby="t d"><title id="t">{escape(spec["title"])}</title>'
+            f'<desc id="d">{escape(alt(which, cat, names))}</desc>{defs}<rect width="{W}" height="{h}" rx="12" fill="{c["surface"]}"/>'
             + "".join(out) + "</svg>\n")
 
 
-def block_md(a: str) -> str:
-    return (f'<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/us-map-dark.svg">'
-            f'<img src="docs/assets/us-map.svg" alt="{escape(a, {chr(34): "&quot;"})}" width="{W}"></picture></p>')
+def filename(which: str, theme: str) -> str:
+    return f"us-map-{which}{'-dark' if theme == 'dark' else ''}.svg"
 
 
-def fill_readme(cat: dict[str, str]) -> None:
+def block_md(alts: dict[str, str]) -> str:
+    q = {chr(34): "&quot;"}
+    return "\n".join(
+        f'<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/{filename(w, "dark")}">'
+        f'<img src="docs/assets/{filename(w, "light")}" alt="{escape(alts[w], q)}" width="{W}"></picture></p>' for w in MAPS)
+
+
+def render(out_dir: Path, status: list[dict] | None = None) -> dict[str, dict[str, str]]:
+    """Write the four SVGs into out_dir; return {map: category of each code}."""
+    status = status if status is not None else readme_tables.us_state_status()
+    names = {s["code"]: s["title"] for s in status}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cats = {w: categories(w, status) for w in MAPS}
+    for w in MAPS:
+        for theme in THEMES:
+            (out_dir / filename(w, theme)).write_text(build(w, theme, cats[w], names), encoding="utf-8")
+    return cats
+
+
+def fill_readme(alts: dict[str, str]) -> None:
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")
-    body = block_md(alt(cat))
+    body = block_md(alts)
     new = i18n_docs.replace_block(text, "us-map", body)
-    if new is None:  # first run: put the block directly above the table
-        marker = "<!-- us-states:start -->"
-        if text.count(marker) != 1:
-            raise SystemExit("README.md needs exactly one <!-- us-states:start --> marker")
-        new = text.replace(marker, f"<!-- us-map:start -->\n{body}\n<!-- us-map:end -->\n\n{marker}")
+    if new is None:
+        raise SystemExit("README.md has no <!-- us-map:start/end --> markers")
     if new != text:
         path.write_text(new, encoding="utf-8")
 
 
 def main() -> None:
-    cat = categories()
-    OUT.mkdir(parents=True, exist_ok=True)
-    for theme, name in (("light", "us-map.svg"), ("dark", "us-map-dark.svg")):
-        (OUT / name).write_text(build(theme, cat), encoding="utf-8")
-        print(f"wrote {(OUT / name).relative_to(ROOT)}")
-    fill_readme(cat)
-    print("counts:", {k: sum(v == k for v in cat.values()) for k in LEGEND})
-    print("alt:", alt(cat))
+    status = readme_tables.us_state_status()
+    names = {s["code"]: s["title"] for s in status}
+    cats = render(OUT, status)
+    for old in ("us-map.svg", "us-map-dark.svg"):   # the single map this replaced
+        (OUT / old).unlink(missing_ok=True)
+    alts = {w: alt(w, cats[w], names) for w in MAPS}
+    fill_readme(alts)
+    for w in MAPS:
+        print(w, counts(w, cats[w]))
+        print("alt:", alts[w])
 
 
 if __name__ == "__main__":

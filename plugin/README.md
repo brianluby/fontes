@@ -3,7 +3,7 @@
 Fontes fetches court decisions and legislation live from official sources at the moment you ask, and every result links to the original. It is a research tool, not legal advice.
 
 This plugin adds the Fontes MCP server to Claude. It runs on your computer with
-`uvx fontes-mcp==0.1.6` (needs [uv](https://docs.astral.sh/uv/)): no account and no hosted
+`uvx fontes-mcp==0.1.7` (needs [uv](https://docs.astral.sh/uv/)): no account and no hosted
 service. Source code, licence (Apache 2.0) and full documentation: https://github.com/ykarapazar/fontes
 
 Install in Claude Code:
@@ -45,7 +45,7 @@ with a `Fontes/<version>` User-Agent that names the repository and a contact add
 
 Privacy notice: https://github.com/ykarapazar/fontes/blob/main/docs/PRIVACY.md
 
-### Every source host in the code (336)
+### Every source host in the code (367)
 
 Generated from the adapters' source by `scripts/plugin_bundle.py`: every host an adapter
 fetches from or links to. A host is contacted only when you ask about its jurisdiction.
@@ -69,6 +69,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `api.sejm.gov.pl`
 - `api.webgjk-ks.org`
 - `apis.amategeko.gov.rw`
+- `apps.legislature.ky.gov`
 - `arbol.tribunalagroambiental.bo`
 - `attorneygeneral.govmu.org`
 - `au.int`
@@ -83,6 +84,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `ccj.org`
 - `cconstitucional.org.mz`
 - `cdc.gov.kh`
+- `code.wvlegislature.gov`
 - `conseilconstitutionnel.sn`
 - `constcourt.tj`
 - `constsot.kg`
@@ -96,9 +98,11 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `courtecowas.org`
 - `courtofappeal.gov.jm`
 - `courts.bs`
+- `courts.mt.gov`
 - `creativecommons.org`
 - `cspj.ht`
 - `data.bka.gv.at`
+- `data.capitol.hawaii.gov`
 - `data.finlex.fi`
 - `data.gov.cz`
 - `data.gov.hk`
@@ -109,6 +113,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `data.riksdagen.se`
 - `dati.normattiva.it`
 - `decisions.scc-csc.ca`
+- `delcode.delaware.gov`
 - `diputados.gob.bo`
 - `docs.oasis-open.org`
 - `docs.rechtsinformationen.bund.de`
@@ -148,6 +153,8 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `isap.sejm.gov.pl`
 - `island.is`
 - `jdih.setneg.go.id`
+- `jud.ct.gov`
+- `juddocumentservice.mt.gov`
 - `judgment.judicial.gov.tw`
 - `juricaf.org`
 - `jurisprudencia.cc.gob.gt`
@@ -161,6 +168,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `knesset.gov.il`
 - `law.lis.virginia.gov`
 - `law.moj.gov.tw`
+- `lawfilesext.leg.wa.gov`
 - `lawphil.net`
 - `laws-lois.justice.gc.ca`
 - `laws.bahamas.gov.bs`
@@ -168,13 +176,18 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `laws.gov.tt`
 - `laws.moj.gov.af`
 - `lawsofnigeria.placng.org`
+- `le.utah.gov`
+- `leg.wa.gov`
 - `legilux.public.lu`
 - `legimonaco.mc`
+- `legis.la.gov`
 - `legis.senado.leg.br`
 - `legislation.gov.bt`
 - `legislation.krd`
 - `legislation.mt`
 - `legislation.nysenate.gov`
+- `legislature.ky.gov`
+- `legislature.maine.gov`
 - `legispan.asamblea.gob.pa`
 - `lex.uz`
 - `likumi.lv`
@@ -187,14 +200,18 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `mededeling.rechtspraak.nl`
 - `mejlis.gov.tm`
 - `mevzuat.adalet.gov.tr`
+- `mgaleg.maryland.gov`
 - `mis.ihc.gov.pk`
 - `moj.gov.af`
 - `mola.gov.gy`
+- `mt.gov`
 - `mvlaw.gov.mv`
 - `narodne-novine.nn.hr`
 - `nass.gov.ng`
+- `ndlegis.gov`
 - `nipc.gov.ng`
 - `nkp.gov.np`
+- `nmonesource.com`
 - `normas.leg.br`
 - `nuevo.leychile.cl`
 - `oauth.piste.gouv.fr`
@@ -222,6 +239,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `repository.officiele-overheidspublicaties.nl`
 - `resource.data.one.gov.hk`
 - `revisedacts.lawreform.ie`
+- `revisor.mo.gov`
 - `rozhodnuti.justice.cz`
 - `s3-ap-southeast-2.amazonaws.com`
 - `sandbox-api.piste.gouv.fr`
@@ -229,6 +247,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `sbirka.nsoud.cz`
 - `scc-csc.ca`
 - `schemas.openxmlformats.org`
+- `sdlegislature.gov`
 - `search.bger.ch`
 - `search.et.gr`
 - `searchetv99.azurewebsites.net`
@@ -276,7 +295,9 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.cc.gov.lb`
 - `www.cco.gov.jo`
 - `www.cdep.ro`
+- `www.cga.ct.gov`
 - `www.cnlegis.gov.mg`
+- `www.coloradojudicial.gov`
 - `www.congreso.gob.pe`
 - `www.consellgeneral.ad`
 - `www.constcourt.bg`
@@ -288,11 +309,14 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.courtlistener.com`
 - `www.courtofappeal.org.bs`
 - `www.courts.go.jp`
+- `www.courts.maine.gov`
+- `www.courts.ri.gov`
 - `www.courts.wa.gov`
 - `www.courtswv.gov`
 - `www.csj.md`
 - `www.daisy.org`
 - `www.datos.gov.co`
+- `www.dccourts.gov`
 - `www.dgsi.pt`
 - `www.difccourts.ae`
 - `www.dna.sr`
@@ -320,15 +344,18 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.illinoiscourts.gov`
 - `www.impo.com.uy`
 - `www.infoleg.gob.ar`
+- `www.iowacourts.gov`
 - `www.irishstatutebook.ie`
 - `www.itlos.org`
 - `www.joradp.dz`
+- `www.jud.ct.gov`
 - `www.judicial.gov.tw`
 - `www.judiciary.gov.sg`
 - `www.judiciary.sc`
 - `www.laoofficialgazette.gov.la`
 - `www.leg.state.fl.us`
 - `www.legifrance.gouv.fr`
+- `www.legis.iowa.gov`
 - `www.legislation.gov.au`
 - `www.legislation.gov.bt`
 - `www.legislation.gov.uk`
@@ -340,6 +367,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.mevzuat.gov.tr`
 - `www.minjus.gob.cu`
 - `www.mpr.go.id`
+- `www.nmcompcomm.us`
 - `www.normattiva.it`
 - `www.nsud.sk`
 - `www.ogh.li`
@@ -359,6 +387,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.sccourt.gov.eg`
 - `www.scj.ro`
 - `www.scl.lu`
+- `www.scstatehouse.gov`
 - `www.sd.gov`
 - `www.slov-lex.sk`
 - `www.sodnapraksa.si`
@@ -383,6 +412,8 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.w3.org`
 - `www.worldbank.org`
 - `www.wto.org`
+- `www.wvlegislature.gov`
 - `www12.senado.leg.br`
 - `www3.congreso.gob.pe`
+- `wyoleg.gov`
 - `zoekservice.overheid.nl`
