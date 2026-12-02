@@ -29,6 +29,8 @@
  "key_us": "Estados Unidos: clave de api.data.gov",
  "key_us_cl": "Estados Unidos: clave de CourtListener",
  "key_nz": "Nueva Zelanda: clave de legislación",
+ "key_nz_openlaw": "Nueva Zelanda: clave de OpenLaw (decisiones judiciales)",
+ "key_us_ny": "Nueva York: clave de Open Legislation (leyes)",
  "keys_saved": "Claves guardadas. Cierre y vuelva a abrir sus aplicaciones para usarlas.",
  "keys_unchanged": "No se cambió ninguna clave.",
  "keys_no_apps": "Fontes aún no está configurado en ninguna aplicación. Instálelo primero.",

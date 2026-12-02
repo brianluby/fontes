@@ -8,8 +8,10 @@ Fontes のほとんどすべての情報源はキーなしで動作します。�
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | フランス: Judilibre（裁判例）と Légifrance（法令） | フランスはオフです。`list_jurisdictions` では無効と表示されます。 |
 | `WLM_US_GOVINFO_KEY` | 米国: govinfo 検索（連邦裁判所の判決意見、Statutes at Large、公法） | Fontes は共有の `DEMO_KEY` を使います: IP アドレスごとに 1 日約 10 回の検索。既知の裁判例と US Code を開くのにキーは不要です。 |
-| `WLM_US_COURTLISTENER_KEY` | 米国の州裁判所（`us-states`）: 50 州すべてと DC の最高裁判所・控訴裁判所の判決意見（CourtListener 提供） | 米国の州の判例はオフです。`list_jurisdictions` では無効と表示されます。 |
+| `WLM_US_COURTLISTENER_KEY` | 米国の州裁判所（`us-states`）: 50 州すべてと DC の最高裁判所・控訴裁判所の判決意見（CourtListener 提供） | CourtListener の判決意見はオフです（`list_jurisdictions` では無効と表示されます）。Illinois、South Dakota、Washington、West Virginia、Virginia の裁判所、および Lexifina の記録による古い判例は引き続き回答します。 |
 | `WLM_NZ_LEGISLATION_KEY` | ニュージーランド: Parliamentary Counsel Office による法令（legislation.govt.nz、公式の発行元） | ニュージーランドは従来どおり Lexifina の記録から回答します（公式の発行元ではなく、遅れることがあります）。 |
+| `WLM_NZ_OPENLAW_KEY` | OpenLaw NZ によるニュージーランドの裁判所判決（非公式。OpenLaw の利用規約が適用。非商用利用に限る）。このコピーは2024年1月で終わります（地方裁判所での ACC 控訴：2019年8月） | ニュージーランドの裁判所判決はオフです。 |
+| `WLM_US_NY_KEY` | NY Senate Open Legislation サイト（legislation.nysenate.gov）からのニューヨークの法令（NYS Laws） | ニューヨークの制定法は従来どおり Lexifina の記録から回答します（公式の発行元ではなく、遅れることがあります）。 |
 
 キーは任意です。後から追加できます。
 
@@ -113,6 +115,18 @@ CourtListener は [Free Law Project](https://free.law) が運営しています�
 - Fontes は法律の最新版を読み込みます。過去の版（`get_law_on_date`、`get_law_history`）は従来どおり Lexifina の記録から提供されます。
 - キーは、https を使うヘッダーで、`api.legislation.govt.nz` と `www.legislation.govt.nz` にのみ送信されます。リダイレクト後も、他のアドレスには送信されません。
 
+## ニューヨーク: Open Legislation（無料）
+
+ニューヨークにはご自身の無料キーが必要です。このキーがあると、ニューヨークの制定法（NYS Laws）は NY Senate Open Legislation サイト legislation.nysenate.gov から読み込まれます。キーがない場合、ニューヨークは従来どおり Lexifina の記録から回答します。
+
+1. NY Senate Open Legislation サイト（legislation.nysenate.gov）で、ご自身の無料キーを取得してください。
+2. **Add or change keys** を実行し、ニューヨークのキーとして貼り付けます。
+
+知っておくこと:
+
+- キーは Web アドレス（URL クエリ）に含めて legislation.nysenate.gov に送信されます。これは API が唯一文書化している方法です。リダイレクト後も、他のアドレスには送信されません。
+- Fontes の保守担当者は 2026-12-02 にニューヨークの利用規約のページを読み、この利用を制限する内容は見つからなかった。
+
 ## キーの保存場所
 
 - **インストーラーまたは手動:** 各アプリの MCP 設定ファイル内の、`fontes` エントリーの `env` ブロックに
@@ -167,7 +181,7 @@ CourtListener は [Free Law Project](https://free.law) が運営しています�
 これは API キーではなく、インストーラーでは設定されません。**その許可をあなた自身が得ている場合にのみ
 設定してください。**
 
-一部の情報源は、利用条件または robots.txt が許可のない自動利用を禁じているため、デフォルトでオフです。
+一部の情報源は、利用条件、またはウェブページの robots.txt が許可のない自動利用を禁じているため、デフォルトでオフです。
 発行元から許可を得ている場合は、`env` ブロックの `WLM_PERMITTED` にその情報源のコードをカンマ区切りで
 追加すると、オンになります: `"WLM_PERMITTED": "in,de"`。
 

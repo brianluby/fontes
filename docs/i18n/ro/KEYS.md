@@ -8,8 +8,10 @@ Aproape toate sursele din Fontes funcționează fără cheie. Patru necesită o 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Franța: Judilibre (hotărâri judecătorești) și Légifrance (legislație) | Franța este dezactivată. `list_jurisdictions` o afișează ca inactivă. |
 | `WLM_US_GOVINFO_KEY` | Statele Unite: căutarea govinfo (opinii ale instanțelor federale, Statutes at Large, legi publice) | Fontes folosește cheia comună `DEMO_KEY`: aproximativ 10 căutări pe zi pentru fiecare adresă IP. Deschiderea unei hotărâri cunoscute și US Code nu necesită cheie. |
-| `WLM_US_COURTLISTENER_KEY` | Instanțele statale din SUA (`us-states`): hotărâri ale curților supreme și de apel din toate cele 50 de state și din DC, de la CourtListener | Jurisprudența instanțelor statale din SUA este dezactivată. `list_jurisdictions` o afișează ca inactivă. |
+| `WLM_US_COURTLISTENER_KEY` | Instanțele statale din SUA (`us-states`): hotărâri ale curților supreme și de apel din toate cele 50 de state și din DC, de la CourtListener | Hotărârile CourtListener sunt dezactivate (`list_jurisdictions` le afișează ca inactive). Instanțele din Illinois, South Dakota, Washington, West Virginia și Virginia și hotărârile mai vechi din înregistrarea Lexifina încă răspund. |
 | `WLM_NZ_LEGISLATION_KEY` | Noua Zeelandă: legislația de la Parliamentary Counsel Office (legislation.govt.nz), editorul oficial | Noua Zeelandă răspunde în continuare din registrul legii al Lexifina, ca înainte (nu este editorul oficial și poate întârzia). |
+| `WLM_NZ_OPENLAW_KEY` | Noua Zeelandă: hotărâri judecătorești de la OpenLaw NZ (neoficial; se aplică termenii OpenLaw; utilizare necomercială). Copia se încheie în ianuarie 2024 (apelurile ACC la District Court: august 2019) | Hotărârile din Noua Zeelandă sunt dezactivate. |
+| `WLM_US_NY_KEY` | Legislația New York (NYS Laws) de pe site-ul NY Senate Open Legislation, legislation.nysenate.gov | Legislația din New York răspunde în continuare din înregistrarea Lexifina (nu de la editorul oficial, și poate întârzia față de acesta). |
 
 Cheile sunt opționale. Le puteți adăuga mai târziu.
 
@@ -111,6 +113,18 @@ Pe scurt:
 - Fontes citește cea mai nouă versiune a unei legi. Versiunile anterioare (`get_law_on_date`, `get_law_history`) provin în continuare din registrul legii al Lexifina.
 - Cheia este trimisă doar către `api.legislation.govt.nz` și `www.legislation.govt.nz`, într-un antet, prin https. Nu este trimisă niciunei alte adrese, nici după o redirecționare.
 
+## New York: Open Legislation (gratuit)
+
+New York are nevoie de propria cheie gratuită. Cu ea, legislația New York (NYS Laws) este citită de pe site-ul NY Senate Open Legislation, legislation.nysenate.gov. Fără ea, New York continuă să răspundă din înregistrarea Lexifina.
+
+1. Obțineți propria cheie gratuită de pe site-ul NY Senate Open Legislation (legislation.nysenate.gov).
+2. Rulați **Adăugați sau modificați cheile** și lipiți-o ca cheie pentru New York.
+
+Ce trebuie să știți:
+
+- Cheia este trimisă în adresa web (interogarea URL) către legislation.nysenate.gov, singura metodă documentată a API-ului. Nu este trimisă către nicio altă adresă, nici după o redirecționare.
+- Întreținătorul Fontes a citit pagina de termeni a New York la 2026-12-02 și nu a găsit nimic care să restricționeze această utilizare.
+
 ## Unde sunt stocate cheile
 
 - **Prin programul de instalare sau manual:** ca text simplu în fișierul de configurare MCP al fiecărei
@@ -167,7 +181,7 @@ O valoare goală este considerată lipsă de cheie.
 Aceasta nu este o cheie API, iar programul de instalare nu o setează. **Setați-o doar dacă dețineți
 dumneavoastră înșivă acea permisiune.**
 
-Unele surse sunt dezactivate implicit deoarece condițiile lor sau robots.txt interzic utilizarea automatizată
+Unele surse sunt dezactivate implicit deoarece condițiile lor, sau robots.txt pentru o pagină web, interzic utilizarea automatizată
 fără permisiune. Dacă aveți permisiunea editorului, activați o sursă adăugând codul ei în `WLM_PERMITTED`,
 separat prin virgule, în blocul `env`: `"WLM_PERMITTED": "in,de"`.
 

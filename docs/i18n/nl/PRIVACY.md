@@ -51,6 +51,10 @@ twee tools en landen werken dan niet meer, en er wordt daarheen niets verzonden.
 
 **5. De Nieuw-Zeelandse sleutel (alleen als u er een instelt).** `WLM_NZ_LEGISLATION_KEY` wordt alleen verstuurd naar `api.legislation.govt.nz` en `www.legislation.govt.nz`, in een verzoekheader en nooit in een webadres. Fontes volgt een redirect niet met die sleutel, en de eigen foutmeldingen herhalen hem niet.
 
+**6. De OpenLaw-sleutel (alleen als u er een instelt).** `WLM_NZ_OPENLAW_KEY` is uw eigen gratis sleutel van https://www.openlaw.nz/api-key. Hij wordt alleen verstuurd naar `api.openlaw.nz`, nooit naar een andere host. Uw zoekopdrachten en verwijzingen voor Nieuw-Zeelandse rechterlijke uitspraken gaan er ook naartoe. OpenLaw NZ wordt beheerd door een liefdadigheidsorganisatie, niet door de ontwikkelaars van Fontes, en de voorwaarden ervan zijn van toepassing.
+
+**7. De sleutel voor New York (alleen als u er een instelt).** `WLM_US_NY_KEY` is uw eigen gratis sleutel van de site NY Senate Open Legislation. Hij wordt alleen verstuurd naar `legislation.nysenate.gov`. Hij reist mee in het webadres (de URL-query), omdat dat de enige gedocumenteerde methode van de API is. Fontes volgt er geen redirect mee, en de eigen foutmeldingen herhalen hem niet. De beheerder van Fontes heeft de voorwaardenpagina van New York op 2026-12-02 gelezen en niets gevonden dat dit gebruik beperkt.
+
 ## Waar het naartoe gaat en hoe lang het wordt bewaard
 
 Gebruiksaantallen en foutrapporten gaan naar een kleine server die wordt beheerd door de

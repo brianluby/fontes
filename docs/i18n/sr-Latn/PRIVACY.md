@@ -45,6 +45,10 @@ računaru (`last-error.json` u svojoj keš fascikli, zamenjuje se svaki put); on
 
 **5. Ključ za Novi Zeland (samo ako ga podesite).** `WLM_NZ_LEGISLATION_KEY` se šalje samo na `api.legislation.govt.nz` i `www.legislation.govt.nz`, u zaglavlju zahteva i nikada u veb adresi. Fontes ne prati preusmeravanje s njim, a njegove poruke o greškama ga ne ponavljaju.
 
+**6. Ključ za OpenLaw (samo ako ga podesite).** `WLM_NZ_OPENLAW_KEY` je vaš besplatan ključ sa https://www.openlaw.nz/api-key. Šalje se samo na `api.openlaw.nz`, nikada na neki drugi host. Vaše pretrage i citati sudskih odluka Novog Zelanda takođe idu tamo. OpenLaw NZ vodi dobrotvorna organizacija, a ne programeri projekta Fontes, i važe njeni uslovi.
+
+**7. Ključ za Njujork (samo ako ga podesite).** `WLM_US_NY_KEY` je vaš besplatan ključ sa sajta NY Senate Open Legislation. Šalje se samo na `legislation.nysenate.gov`. Putuje u veb adresi (query deo URL-a), jer je to jedini dokumentovani način API-ja. Fontes sa njim ne prati preusmerenje, a njegove sopstvene poruke o greškama ga ne ponavljaju. Održavalac Fontes-a pročitao je stranicu sa uslovima za Njujork 2026-12-02 i nije našao ništa što ograničava ovu upotrebu.
+
 ## Gde se šalje i koliko dugo se čuva
 
 Brojevi korišćenja i prijave grešaka šalju se na mali server kojim upravlja programer projekta

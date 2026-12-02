@@ -8,8 +8,10 @@ Bal all Quell a Fontes funktionéiert ouni Schlëssel. Véier brauchen e gratis 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frankräich: Judilibre (Geriichtsentscheedungen) a Légifrance (Gesetzgebung) | Frankräich ass aus. `list_jurisdictions` weist et als inaktiv. |
 | `WLM_US_GOVINFO_KEY` | Vereenegt Staaten: Sich a govinfo (Uerteeler vu Bundesgeriichter, Statutes at Large, public laws) | Fontes benotzt de gedeelten `DEMO_KEY`: ongeféier 10 Sichen den Dag pro IP-Adress. Fir eng bekannt Entscheedung opzemaachen a fir den US Code brauch een kee Schlëssel. |
-| `WLM_US_COURTLISTENER_KEY` | US-Staatsgeriichter (`us-states`): Uerteeler vun den ieweschte Geriichter an Appellgeriichter vun allen 50 Staaten an dem DC, vu CourtListener | D'Rechtsprechung vun den US-Staaten ass aus. `list_jurisdictions` weist se als inaktiv. |
+| `WLM_US_COURTLISTENER_KEY` | US-Staatsgeriichter (`us-states`): Uerteeler vun den ieweschte Geriichter an Appellgeriichter vun allen 50 Staaten an dem DC, vu CourtListener | CourtListener-Uerteeler sinn aus (`list_jurisdictions` weist se als inaktiv). D'Geriichter vun Illinois, South Dakota, Washington, West Virginia a Virginia, souwéi eeler Entscheedungen aus dem Lexifina-Rekord, äntwerten nach ëmmer. |
 | `WLM_NZ_LEGISLATION_KEY` | Neiseeland: Gesetzgebung vum Parliamentary Counsel Office (legislation.govt.nz), dem offiziellen Editeur | Neiseeland äntwert wéi virdrun aus dem Lexifina-Rekord (net den offiziellen Editeur, a kann hannendrun sinn) |
+| `WLM_NZ_OPENLAW_KEY` | Geriichtsentscheedungen aus Neiseeland vum OpenLaw NZ (net offiziell; d'Konditioune vun OpenLaw gëllen; net kommerziell Notzung). D'Kopie endt am Januar 2024 (ACC-Rekursen beim District Court: August 2019) | Geriichtsentscheedungen aus Neiseeland sinn aus. |
+| `WLM_US_NY_KEY` | New York: Gesetzgebung (NYS Laws) vun der NY Senate Open Legislation-Säit, legislation.nysenate.gov | New York äntwert wéi virdrun aus dem Lexifina-Rekord (net den offiziellen Editeur, a kann hannendrun sinn). |
 
 Schlëssele sinn fakultativ. Dir kënnt se méi spéit derbäisetzen.
 
@@ -122,6 +124,18 @@ Bedéngungen, kuerz:
 - Fontes liest déi neiste Versioun vun engem Gesetz. Fréier Versioune (`get_law_on_date`, `get_law_history`) kommen nach ëmmer aus dem Lexifina-Rekord.
 - De Schlëssel gëtt nëmmen un `api.legislation.govt.nz` an `www.legislation.govt.nz` geschéckt, an engem Header, iwwer https. Et gëtt un keng aner Adress geschéckt, och net nach no enger Viruleedung.
 
+## New York: Open Legislation (gratis)
+
+New York brauch Ären eegenen gratis Schlëssel. Domat gëtt d'Gesetzgebung vun New York (NYS Laws) vun der NY Senate Open Legislation-Säit gelies, legislation.nysenate.gov. Ouni en äntwert New York weider aus dem Lexifina-Rekord.
+
+1. Hellt Iech Ären eegenen gratis Schlëssel vun der NY Senate Open Legislation-Säit (legislation.nysenate.gov).
+2. Lafen **Add or change keys** a fügt en als New-York-Schlëssel an.
+
+Wat Dir wësse sollt:
+
+- De Schlëssel gëtt an der Webadress (der URL-Query) un legislation.nysenate.gov geschéckt (déi eenzeg dokumentéiert Method vun der API). Hie gëtt un keng aner Adress geschéckt, och net nach no enger Viruleedung.
+- De Fontes-Ënnerhalter huet d'Konditiounssäit vun New York den 2026-12-02 gelies a keng Saach fonnt, déi dës Benotzung aschränkt.
+
 ## Wou d'Schlësselen gespäichert ginn
 
 - **Installatiounsprogramm oder mat der Hand:** als Kloertext am MCP-Konfiguratiounsfichier vun all
@@ -179,7 +193,7 @@ En eidele Wäert gëllt als kee Schlëssel.
 Dat ass keen API-Schlëssel, an den Installatiounsprogramm setzt en net. **Setzt en just, wann Dir
 dës Erlaabnes selwer hutt.**
 
-E puer Quelle sinn standardméisseg aus, well hir Konditiounen oder hir robots.txt eng automatiséiert
+E puer Quelle sinn standardméisseg aus, well hir Konditiounen, oder de robots.txt vun enger Websäit, eng automatiséiert
 Notzung ouni Erlaabnes verbidden. Wann Dir d'Erlaabnes vum Editeur hutt, schalt eng Quell an,
 andeems Dir hire Code, mat Kommaen getrennt, an `WLM_PERMITTED` am `env`-Block derbäisetzt:
 `"WLM_PERMITTED": "in,de"`.

@@ -8,8 +8,10 @@ Gandrīz visi Fontes avoti darbojas bez atslēgas. Četriem nepieciešama bezmak
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francija: Judilibre (tiesu nolēmumi) un Légifrance (tiesību akti) | Francija ir izslēgta. `list_jurisdictions` to rāda kā neaktīvu. |
 | `WLM_US_GOVINFO_KEY` | Amerikas Savienotās Valstis: govinfo meklēšana (federālo tiesu nolēmumi, Statutes at Large, public laws) | Fontes izmanto koplietoto `DEMO_KEY`: aptuveni 10 meklējumi dienā no vienas IP adreses. Zināma nolēmuma atvēršanai un US Code atslēga nav vajadzīga. |
-| `WLM_US_COURTLISTENER_KEY` | ASV štatu tiesas (`us-states`): visu 50 štatu un Kolumbijas apgabala augstāko un apelāciju tiesu spriedumi no CourtListener | ASV štatu tiesu prakse ir izslēgta. `list_jurisdictions` to rāda kā neaktīvu. |
+| `WLM_US_COURTLISTENER_KEY` | ASV štatu tiesas (`us-states`): visu 50 štatu un Kolumbijas apgabala augstāko un apelāciju tiesu spriedumi no CourtListener | CourtListener spriedumi ir izslēgti (`list_jurisdictions` tos rāda kā neaktīvus). Illinois, South Dakota, Washington, West Virginia un Virginia tiesas un vecākie Lexifina ieraksta spriedumi joprojām atbild. |
 | `WLM_NZ_LEGISLATION_KEY` | Jaunzēlande: tiesību akti no Parliamentary Counsel Office (legislation.govt.nz), oficiālā izdevēja | Jaunzēlande joprojām atbild no Lexifina ieraksta, kā agrāk (nav oficiālais izdevējs, un var atpalikt). |
+| `WLM_NZ_OPENLAW_KEY` | Jaunzēlandes tiesas nolēmumi no OpenLaw NZ (neoficiāls; piemērojami OpenLaw noteikumi; nekomerciāla izmantošana). Kopija beidzas 2024. gada janvārī (ACC apelācijas apgabaltiesā: 2019. gada augusts) | Jaunzēlandes tiesas nolēmumi ir izslēgti. |
+| `WLM_US_NY_KEY` | Ņujorkas tiesību akti (NYS Laws) no NY Senate Open Legislation vietnes, legislation.nysenate.gov | Ņujorka joprojām atbild no Lexifina ieraksta (nav oficiālais izdevējs, un var atpalikt). |
 
 Atslēgas nav obligātas. Tās var pievienot vēlāk.
 
@@ -113,6 +115,18 @@ Noteikumi īsumā:
 - Fontes lasa likuma jaunāko versiju. Iepriekšējās versijas (`get_law_on_date`, `get_law_history`) joprojām nāk no Lexifina ieraksta.
 - Atslēga tiek sūtīta tikai uz `api.legislation.govt.nz` un `www.legislation.govt.nz`, galvenē, pa https. Tā netiek sūtīta uz citu adresi, pat pēc pāradresācijas.
 
+## Ņujorka: Open Legislation (bezmaksas)
+
+Ņujorkai vajadzīga jūsu pašu bezmaksas atslēga. Ar to Ņujorkas likumi (NYS Laws) tiek lasīti no NY Senate Open Legislation vietnes, legislation.nysenate.gov. Bez tās Ņujorka joprojām atbild no Lexifina ieraksta.
+
+1. Iegūstiet savu bezmaksas atslēgu NY Senate Open Legislation vietnē (legislation.nysenate.gov).
+2. Palaidiet **Add or change keys** un ielīmējiet to kā Ņujorkas atslēgu.
+
+Kas jāzina:
+
+- Atslēga tiek sūtīta tīmekļa adresē (URL vaicājumā) uz legislation.nysenate.gov (vienīgā API dokumentētā metode). Tā netiek sūtīta uz citu adresi, pat pēc pāradresācijas.
+- Fontes uzturētājs 2026-12-02 izlasīja Ņujorkas noteikumu lapu un neatrada nekā, kas ierobežotu šo lietojumu.
+
 ## Kur tiek glabātas atslēgas
 
 - **Instalētājs vai manuāli:** kā vienkāršs teksts katras lietotnes MCP konfigurācijas failā,
@@ -171,7 +185,7 @@ Tukša vērtība tiek uzskatīta par atslēgas neesamību.
 Šī nav API atslēga, un instalētājs to neiestata. **Iestatiet to tikai tad, ja šī atļauja ir
 jums pašam.**
 
-Daži avoti pēc noklusējuma ir izslēgti, jo to noteikumi vai robots.txt aizliedz automatizētu
+Daži avoti pēc noklusējuma ir izslēgti, jo to noteikumi vai tīmekļa lapas robots.txt aizliedz automatizētu
 izmantošanu bez atļaujas. Ja jums ir izdevēja atļauja, ieslēdziet avotu, pievienojot tā kodu
 mainīgajam `WLM_PERMITTED`, atdalot ar komatiem, blokā `env`: `"WLM_PERMITTED": "in,de"`.
 

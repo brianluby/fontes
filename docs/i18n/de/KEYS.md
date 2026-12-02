@@ -8,8 +8,10 @@ Fast jede Quelle in Fontes funktioniert ohne Schlüssel. Vier benötigen einen k
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frankreich: Judilibre (Gerichtsentscheidungen) und Légifrance (Rechtsvorschriften) | Frankreich ist aus. `list_jurisdictions` zeigt es als inaktiv an. |
 | `WLM_US_GOVINFO_KEY` | Vereinigte Staaten: govinfo-Suche (Entscheidungen der Bundesgerichte, Statutes at Large, public laws) | Fontes verwendet den gemeinsamen `DEMO_KEY`: etwa 10 Suchen pro Tag und IP-Adresse. Das Öffnen einer bekannten Entscheidung und der US Code benötigen keinen Schlüssel. |
-| `WLM_US_COURTLISTENER_KEY` | Gerichte der US-Bundesstaaten (`us-states`): Entscheidungen der obersten Gerichte und Berufungsgerichte aller 50 Bundesstaaten und von DC, von CourtListener | Die Rechtsprechung der US-Bundesstaaten ist aus. `list_jurisdictions` zeigt sie als inaktiv an. |
+| `WLM_US_COURTLISTENER_KEY` | Gerichte der US-Bundesstaaten (`us-states`): Entscheidungen der obersten Gerichte und Berufungsgerichte aller 50 Bundesstaaten und von DC, von CourtListener | CourtListener-Entscheidungen sind aus (`list_jurisdictions` zeigt sie als inaktiv an). Die Gerichte in Illinois, South Dakota, Washington, West Virginia und Virginia sowie ältere Entscheidungen aus Lexifinas Rechtsbestand antworten weiterhin. |
 | `WLM_NZ_LEGISLATION_KEY` | Neuseeland: Gesetzgebung des Parliamentary Counsel Office (legislation.govt.nz), dem amtlichen Herausgeber | Neuseeland wird weiterhin aus Lexifinas Rechtsbestand beantwortet, wie bisher (nicht der amtliche Herausgeber, und er kann hinterherhinken). |
+| `WLM_NZ_OPENLAW_KEY` | Gerichtsentscheidungen aus Neuseeland von OpenLaw NZ (inoffiziell; die Bedingungen von OpenLaw gelten; nicht kommerzielle Nutzung). Der Bestand endet im Januar 2024 (ACC-Berufungen beim District Court: August 2019) | Gerichtsentscheidungen aus Neuseeland sind aus. |
+| `WLM_US_NY_KEY` | New Yorker Gesetze (NYS Laws) von der Seite NY Senate Open Legislation, legislation.nysenate.gov | New Yorker Gesetze werden weiterhin aus Lexifinas Bestand beantwortet (nicht vom amtlichen Herausgeber, und sie können hinterherhinken). |
 
 Schlüssel sind optional. Sie können sie später hinzufügen.
 
@@ -123,6 +125,18 @@ Bedingungen in Kürze:
 - Fontes liest die neueste Fassung eines Gesetzes. Frühere Fassungen (`get_law_on_date`, `get_law_history`) kommen weiterhin aus Lexifinas Rechtsbestand.
 - Der Schlüssel wird nur an `api.legislation.govt.nz` und `www.legislation.govt.nz` gesendet, in einem Header, über https. Er wird an keine andere Adresse gesendet, auch nicht nach einer Weiterleitung.
 
+## New York: Open Legislation (kostenlos)
+
+New York braucht Ihren eigenen kostenlosen Schlüssel. Mit ihm werden die New Yorker Gesetze (NYS Laws) von der Seite NY Senate Open Legislation, legislation.nysenate.gov, gelesen. Ohne ihn beantwortet New York weiterhin aus Lexifinas Rechtsbestand.
+
+1. Holen Sie sich Ihren eigenen kostenlosen Schlüssel von der Seite NY Senate Open Legislation (legislation.nysenate.gov).
+2. Führen Sie **Schlüssel hinzufügen oder ändern** aus und fügen Sie ihn als New-York-Schlüssel ein.
+
+Wissenswertes:
+
+- Der Schlüssel wird in der Webadresse (der URL-Abfrage) an legislation.nysenate.gov gesendet, die einzige dokumentierte Methode der API. Er wird an keine andere Adresse gesendet, auch nicht nach einer Weiterleitung.
+- Der Betreuer von Fontes hat die Nutzungsbedingungen von New York am 2026-12-02 gelesen und nichts gefunden, was diese Nutzung einschränkt.
+
 ## Wo die Schlüssel gespeichert werden
 
 - **Mit dem Installationsprogramm oder von Hand:** als Klartext in der MCP-Konfigurationsdatei jeder
@@ -182,7 +196,7 @@ Ein leerer Wert gilt als kein Schlüssel.
 Dies ist kein API-Schlüssel, und das Installationsprogramm setzt ihn nicht. **Setzen Sie ihn nur,
 wenn Sie diese Erlaubnis selbst haben.**
 
-Einige Quellen sind standardmäßig aus, weil ihre Nutzungsbedingungen oder ihre robots.txt die
+Einige Quellen sind standardmäßig aus, weil ihre Nutzungsbedingungen oder die robots.txt einer Webseite die
 automatisierte Nutzung ohne Erlaubnis verbieten. Wenn Sie die Erlaubnis des Herausgebers haben,
 schalten Sie eine Quelle ein, indem Sie ihren Code durch Kommas getrennt zu `WLM_PERMITTED` im
 `env`-Block hinzufügen: `"WLM_PERMITTED": "in,de"`.

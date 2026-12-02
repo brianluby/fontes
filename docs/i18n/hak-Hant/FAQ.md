@@ -36,8 +36,10 @@ Codex、Cursor、VS Code、Gemini CLI 等等）在法院同政府个網站頂即
   應用程式。
 - **美國：** 選用。裁判檢索無金鑰也做得用，毋過共用个示範金鑰每一个 IP 位址逐日單淨允許大約 10 擺檢索。
   將免費个 api.data.gov 金鑰設定在 `WLM_US_GOVINFO_KEY` 肚項，做得提高這个限額。
-- **美國州法院：** 需要。在你將 `WLM_US_COURTLISTENER_KEY` 設定做你自家免費个 CourtListener API token 以前，州裁判檢索（`us-states`）係關忒个。CourtListener 由非營利組織 Free Law Project 營運；佢毋係官方來源，每一个回答都會講明這點。
+- **美國州法院：** 部分。州最高法院同上訴法院嘅判決意見（`us-states`）係你將 `WLM_US_COURTLISTENER_KEY` 設定做你自家免費个 API token 以後，由 CourtListener 提供。Illinois、South Dakota、Washington、West Virginia 同 Virginia 直接由法院網站讀取，較舊个判決來自 Lexifina 个記錄，毋須 key。CourtListener 由非營利組織 Free Law Project 營運；佢毋係官方來源，每一个回答都會講明這點。
 - **紐西蘭：** 選用。無金鑰个時節，紐西蘭个法律仍然係從 Lexifina 个法律記錄來答，同以前共樣。若有 `WLM_NZ_LEGISLATION_KEY`（你自家免費个金鑰，透過電子郵件向 contact@pco.govt.nz 申請），Fontes 會從 legislation.govt.nz 讀取。金鑰係你个人个，淨會送到該網站同佢个 API。
+- **紐西蘭法院判決：** 選用。用 `WLM_NZ_OPENLAW_KEY`（你家己个免費金鑰，到 https://www.openlaw.nz/api-key 申請），Fontes 會當搜尋同讀紐西蘭法院判決，資料來源係 OpenLaw NZ。OpenLaw 个條款會適用，使用唔可以商業用途，資料來源唔係官方个。副本到 2024 年 1 月為止（地區法院 ACC 上訴：2019 年 8 月）。金鑰只會送到 api.openlaw.nz。
+- **紐約州法律：** 選用。紐約州需要你自家來自 NY Senate Open Legislation 網站（legislation.nysenate.gov）个免費金鑰。將佢設定做 `WLM_US_NY_KEY`，Fontes 就會從該網站讀紐約州法規；無金鑰，佢就仍然係從 Lexifina 个記錄來答。金鑰會放在網址送到 legislation.nysenate.gov（這係該 API 唯一有文件說明个方法），毋會送到別位。Fontes 个維護者佢喺 2026-12-02 讀過紐約州个條款頁面，揾無發現任何限制這用途个內容。
 
 請在你應用程式个 MCP 設定肚項，將這兜設定做 Fontes 伺服器个環境變數。安裝程式會在安裝好个時節
 問你這兜金鑰，以後也做得透過佢个 **Add or change keys** 啟動器來改。
@@ -51,7 +53,7 @@ Codex、Cursor、VS Code、Gemini CLI 等等）在法院同政府个網站頂即
 
 Lexifina 毋係官方發布者，佢个記錄也毋係即時个：Lexifina 會時常對每一个國家重新檢查，佢 2026-11-26 个報告計，383 个國家法律機構入面，有 338 个毋曾在頭先 7 日內檢查。每一个答案都會寫明 Lexifina 係來源，附官方發布者个頁面連結，講明記錄涵蓋到幾遠。
 
-Lexifina 認為官方法律文本無受著版權保護，所以有兜國家佢會複製 Fontes 自家會尊重其條款或者 robots.txt 个網站。Fontes 對佢自家檢索个內容，仍然尊重佢兜；經過 Lexifina 來个內容，就跟 Lexifina 自家个判斷，記錄在佢个儲存庫入面每一个國家。有幾个限制使用（肯亞个發布者：CC BY-NC）。呢兩个工具同呢兜國家个檢索字詞、引用同日期，會送到 Lexifina 个伺服器。設定 `WLM_LEXIFINA=0` 就會關忒。免費伺服器一分鐘允許 60 擺呼叫，每个網路位址一日允許 10,000 擺；毋使金鑰，也毋使帳號。Fontes 同 Lexifina 無隸屬關係。
+Lexifina 認為官方法律文本無受著版權保護，所以有兜國家佢會複製 Fontes 自家會尊重其條款或者 robots.txt 个網站。Fontes 對網頁仍然尊重 robots.txt，對佢自家檢索个內容，仍然尊重各來源个條款；經過 Lexifina 來个內容，就跟 Lexifina 自家个判斷，記錄在佢个儲存庫入面每一个國家。有幾个限制使用（肯亞个發布者：CC BY-NC）。呢兩个工具同呢兜國家个檢索字詞、引用同日期，會送到 Lexifina 个伺服器。設定 `WLM_LEXIFINA=0` 就會關忒。免費伺服器一分鐘允許 60 擺呼叫，每个網路位址一日允許 10,000 擺；毋使金鑰，也毋使帳號。Fontes 同 Lexifina 無隸屬關係。
 
 ## 哪兜東西會離開𠊎个電腦？
 

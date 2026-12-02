@@ -51,6 +51,10 @@ stopfaidh an dá uirlis agus na tíortha sin ag obair, agus ní sheoltar aon rud
 
 **5. An eochair don Nua-Shéalainn (ach amháin má shocraíonn tú ceann).** Ní sheoltar `WLM_NZ_LEGISLATION_KEY` ach chuig `api.legislation.govt.nz` agus `www.legislation.govt.nz`, i gceanntásc iarratais, agus ní riamh i seoladh gréasáin. Ní leanann Fontes athsheoladh leis an eochair, agus ní athrá a theachtaireachtaí earráide féin an eochair.
 
+**6. An eochair OpenLaw (ach amháin má shocraíonn tú ceann).** Is í `WLM_NZ_OPENLAW_KEY` d'eochair saor in aisce féin ó https://www.openlaw.nz/api-key. Ní sheoltar ach chuig `api.openlaw.nz` í, agus ní riamh chuig aon óstach eile. Téann do chuardaigh agus do thagairtí do chinntí cúirte na Nua-Shéalainne ansin freisin. Is carthanas a reáchtálann OpenLaw NZ, ní forbróirí Fontes, agus bíonn a théarmaí féin i bhfeidhm.
+
+**7. An eochair Nua-Eabhrac (ach amháin má shocraíonn tú ceann).** Is í `WLM_US_NY_KEY` d'eochair saor in aisce féin ó shuíomh NY Senate Open Legislation. Ní sheoltar ach chuig `legislation.nysenate.gov` í. Téann sí sa seoladh gréasáin (an iarratas URL), toisc gurb é sin an t-aon mhodh atá doiciméadaithe ag an API. Ní leanann Fontes athsheoladh léi, agus ní athdhéanann a theachtaireachtaí earráide féin í. Léigh riarthóir Fontes leathanach téarmaí Nua-Eabhrac an 2026-12-02 agus ní raibh aon srian ann ar an úsáid seo.
+
 ## Cá dtéann sé agus cá fhad a choinnítear é
 
 Téann comhairimh úsáide agus tuairiscí ar fhabhtanna chuig freastalaí beag a ritheann forbróir

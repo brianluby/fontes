@@ -45,6 +45,10 @@ tiegħu, jinbidel kull darba); qatt ma jintbagħat waħdu.
 
 **5. Iċ-ċavetta ta' New Zealand (biss jekk tissettjaha).** `WLM_NZ_LEGISLATION_KEY` tintbagħat biss lil `api.legislation.govt.nz` u `www.legislation.govt.nz`, f'header ta' talba u qatt f'indirizz web. Fontes ma jsegwix redirect bih, u l-messaġġi ta' żball tiegħu stess ma jerġgħux jgħiduha.
 
+**6. Iċ-ċavetta ta' OpenLaw (biss jekk tissettjaha).** `WLM_NZ_OPENLAW_KEY` hija ċ-ċavetta b'xejn tiegħek stess minn https://www.openlaw.nz/api-key. Tintbagħat biss lil `api.openlaw.nz`, qatt lil xi host ieħor. It-tfittxijiet u ċ-ċitazzjonijiet tiegħek għal deċiżjonijiet tal-qrati ta' New Zealand imorru hemm ukoll. OpenLaw NZ huwa mmexxi minn organizzazzjoni tal-karità, mhux mill-iżviluppaturi ta' Fontes, u japplikaw it-termini tiegħu.
+
+**7. Iċ-ċavetta ta' New York (biss jekk tissettjaha).** `WLM_US_NY_KEY` hija ċ-ċavetta b'xejn tiegħek stess mis-sit NY Senate Open Legislation. Tintbagħat biss lil `legislation.nysenate.gov`. Tivvjaġġa fl-indirizz tal-web (il-URL query), minħabba li dak huwa l-uniku metodu dokumentat tal-API. Fontes ma jsegwix redirect magħha, u l-messaġġi tal-iżbalji tiegħu stess ma jirrepetuhiex. Il-manutentur ta' Fontes qara l-paġna tat-termini ta' New York fit-2026-12-02 u ma sab xejn li jillimita dan l-użu.
+
 ## Fejn imur u kemm jinżamm
 
 L-għadd tal-użu u r-rapporti ta' żbalji jmorru għal server żgħir immexxi mill-iżviluppatur ta'

@@ -41,6 +41,10 @@ seda ei saadeta kunagi eraldi.
 
 **5. Uus-Meremaa võti (ainult siis, kui olete selle määranud).** `WLM_NZ_LEGISLATION_KEY` saadetakse ainult aadressidele `api.legislation.govt.nz` ja `www.legislation.govt.nz`, päringu päises, mitte kunagi veebiaadressis. Fontes ei järgi selle võtmega ümbersuunamist ning tema enda veateated seda ei korda.
 
+**6. OpenLaw võti (ainult siis, kui olete selle määranud).** `WLM_NZ_OPENLAW_KEY` on teie enda tasuta võti aadressilt https://www.openlaw.nz/api-key. Seda saadetakse ainult aadressile `api.openlaw.nz`, mitte kunagi mõnele teisele hostile. Sinna lähevad ka teie Uus-Meremaa kohtulahendite otsingud ja viited. OpenLaw NZ-d haldab heategevusorganisatsioon, mitte Fontese arendajad, ja selle tingimused kehtivad.
+
+**7. New Yorgi võti (ainult siis, kui olete selle määranud).** `WLM_US_NY_KEY` on teie enda tasuta võti saidilt NY Senate Open Legislation. See saadetakse ainult aadressile `legislation.nysenate.gov`. See liigub veebiaadressis (URL-i päringus), sest see on API ainus dokumenteeritud meetod. Fontes ei järgi selle võtmega ümbersuunamist ja selle enda veateated seda ei korda. Fontes'i hooldaja luges 2026-12-02 New Yorgi kasutustingimuste lehte ega leidnud midagi, mis seda kasutust piiraks.
+
 ## Kuhu andmed lähevad ja kui kaua neid säilitatakse
 
 Kasutuskordade arvud ja veateated lähevad väikesesse serverisse, mida haldab Fontese arendaja

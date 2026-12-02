@@ -52,6 +52,10 @@ iberilmeýär.
 
 **5. Täze Zelandiýanyň açary (diňe siz düzseňiz).** `WLM_NZ_LEGISLATION_KEY` diňe `api.legislation.govt.nz` we `www.legislation.govt.nz`-a iberilýär, haýyşyň sähelçesinde, hiç wagt web salgysynda däl. Fontes onuň bilen gaýtadan ugrama yzarlamaýar we öz ýalňyşlyk habarlary ony gaýtalamaýar.
 
+**6. OpenLaw açary (diňe siz düzseňiz).** `WLM_NZ_OPENLAW_KEY` https://www.openlaw.nz/api-key adresinden alan öz mugt açaryňyzdyr. Ol diňe `api.openlaw.nz`-a iberilýär, hiç wagt başga serwere däl. Täze Zelandiýanyň kazyýet kararlary boýunça gözlegleriňiz we salgylamalaryňyz hem şol ýere gidýär. OpenLaw NZ heriji guramasy tarapyndan dolandyrylýar, Fontes işläp düzüjileri tarapyndan däl, we onuň şertleri güýjünde.
+
+**7. Nýu-Yorkuň açary (diňe bir açar goýsaňyz).** `WLM_US_NY_KEY` NY Senate Open Legislation sahypasyndan öz mugt açaryňyz. Ol diňe `legislation.nysenate.gov`-a iberilýär. Ol web salgysynda (URL-iň query bölegi) geçýär, sebäbi bu API-niň ýeke resminama görnüşli usuly. Fontes onuň bilen gaýtadan ugrukdyrmany yzarlamaýar, onuň öz ýalňyşlyk habarlary bolsa ony gaýtalamaýar. Fontes-iň saklaýjysy 2026-12-02-de Nýu-Yorkuň şertleri sahypasyny okady we bu ulanylyşy çäklendirýän hiç zat tapmady.
+
 ## Maglumatlar nirä gidýär we näçe wagt saklanýar
 
 Ulanyş sanlary we ýalňyşlyk hasabatlary Fontes işläp düzüjisiniň dolandyrýan kiçi serwerine

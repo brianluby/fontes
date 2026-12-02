@@ -51,6 +51,10 @@ due strumenti e questi paesi smettono allora di funzionare e non viene inviato n
 
 **5. La chiave della Nuova Zelanda (solo se la imposta).** `WLM_NZ_LEGISLATION_KEY` viene inviata solo a `api.legislation.govt.nz` e `www.legislation.govt.nz`, in un'intestazione della richiesta e mai in un indirizzo web. Fontes non segue un reindirizzamento con essa, e i propri messaggi di errore non la ripetono.
 
+**6. La chiave OpenLaw (solo se la imposta).** `WLM_NZ_OPENLAW_KEY` è la sua chiave gratuita personale, da https://www.openlaw.nz/api-key. Viene inviata solo a `api.openlaw.nz`, mai a un altro host. Anche le sue ricerche e citazioni per le decisioni dei tribunali della Nuova Zelanda vanno lì. OpenLaw NZ è gestito da un ente di beneficenza, non dagli sviluppatori di Fontes, e si applicano i suoi termini.
+
+**7. La chiave di New York (solo se la imposta).** `WLM_US_NY_KEY` è la sua chiave gratuita personale del sito NY Senate Open Legislation. Viene inviata solo a `legislation.nysenate.gov`. Viaggia nell'indirizzo web (la query dell'URL), perché è l'unico metodo documentato dell'API. Fontes non segue un reindirizzamento con essa, e i suoi messaggi di errore non la ripetono. Il responsabile di Fontes ha letto la pagina dei termini di New York il 2026-12-02 e non vi ha trovato nulla che limiti questo uso.
+
 ## Dove vanno i dati e per quanto tempo sono conservati
 
 I conteggi di utilizzo e le segnalazioni di errore vanno a un piccolo server gestito dallo

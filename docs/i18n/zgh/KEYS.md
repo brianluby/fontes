@@ -8,8 +8,10 @@
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | ⴼⵔⴰⵏⵚⴰ: Judilibre (ⵜⵉⴳⵜⵜⴰⵡⵉⵏ ⵏ ⵜⵎⵃⴽⵎⵉⵏ) ⴷ Légifrance (ⵉⵣⵔⴼⴰⵏ) | ⴼⵔⴰⵏⵚⴰ ⵜⵇⵇⵏ. `list_jurisdictions` ⵉⵙⵎⴰⵍⴰ ⵜⵜ ⵓⵔ ⵜⵅⴷⴷⵎ. |
 | `WLM_US_GOVINFO_KEY` | ⵜⵉⵡⵉⵍⴰⵢⵉⵏ ⵉⵎⵓⵏⵏ: ⴰⵔⵣⵣⵓ ⴳ govinfo (ⵜⵉⴳⵜⵜⴰⵡⵉⵏ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⵜⵉⴼⵉⴷⵉⵔⴰⵍⵉⵏ, Statutes at Large, public laws) | Fontes ⵉⵙⵙⵎⵔⴰⵙ `DEMO_KEY` ⵉⵜⵜⵓⴱⴹⴰⵏ: ⵎⴰⵙⵙⴰ 10 ⵏ ⵓⵔⵣⵣⵓ ⴳ ⵡⴰⵙⵙ ⵉ ⴽⵓ ⵜⴰⵏⵙⴰ IP. ⴰⵕⵥⵎ ⵏ ⵢⴰⵜ ⵜⴳⵜⵜⴰⵡⵜ ⵉⵜⵜⵓⵙⵙⵏⵏ ⴷ US Code ⵓⵔ ⵔⴰⵏ ⵜⴰⵙⴰⵔⵓⵜ. |
-| `WLM_US_COURTLISTENER_KEY` | ⵜⵎⵃⴽⵎⵉⵏ ⵏ ⵜⵡⵉⵍⴰⵢⵉⵏ ⵏ US (`us-states`): ⵉⵣⵔⴼⴰⵏ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⵜⵉⵎⵥⵥⵉⵢⵉⵏ ⴷ ⵜⵉⵏⴰ ⵏ ⵓⵙⵏⴼⵍ ⵏ ⵜⵡⵉⵍⴰⵢⵉⵏ 50 ⴷ DC, ⵙⴳ CourtListener | ⵜⵓⴳⵜ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⵏ ⵜⵡⵉⵍⴰⵢⵉⵏ ⵏ US ⵜⵙⵙⵓⵙⴼ. `list_jurisdictions` ⵜⵙⵙⴽⵏ ⵜⵜ ⴰⵎⵎ ⵓⵔ ⵜⵙⵙⴰⵡⴰⵍ. |
+| `WLM_US_COURTLISTENER_KEY` | ⵜⵎⵃⴽⵎⵉⵏ ⵏ ⵜⵡⵉⵍⴰⵢⵉⵏ ⵏ US (`us-states`): ⵉⵣⵔⴼⴰⵏ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⵜⵉⵎⵥⵥⵉⵢⵉⵏ ⴷ ⵜⵉⵏⴰ ⵏ ⵓⵙⵏⴼⵍ ⵏ ⵜⵡⵉⵍⴰⵢⵉⵏ 50 ⴷ DC, ⵙⴳ CourtListener | ⵓⵔ ⵜⵉⵏⵉ, ⵜⵉⵎⵥⵥⵉⵢⵉⵏ ⵏ CourtListener ⵜⵙⵙⵓⵙⴼⴰⵏ (`list_jurisdictions` ⵜⵙⵙⴽⵏ ⵜⵜ ⴰⵎⵎ ⵓⵔ ⵜⵙⵙⴰⵡⴰⵍ). ⵜⵉⵎⵥⵥⵉⵢⵉⵏ ⵏ Illinois, South Dakota, Washington, West Virginia ⴷ Virginia, ⴷ ⵉⵥⵥⵉⵢⵏ ⵜⴰⵙⴰⵔⵉⵏ ⵙⴳ Lexifina, ⴷⴰⵜⵜⴰⵡⴰⵍ ⴰⴷ. |
 | `WLM_NZ_LEGISLATION_KEY` | ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ: ⵉⵙⵙⵎⵔⴰⵙⵏ ⵏ ⵜⵉⵡⵉⵍⴰⵢⵉⵏ ⵙⴳ Parliamentary Counsel Office (legislation.govt.nz), ⴰⵎⴰⵙⴰⵢ ⵓⵎⵓⵔⴰⵏ ⵏ ⵜⵓⵙⵙⵓⵜ | ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ ⵜⵜⵓⵔⵔⴰ ⴷⴰⵔⴷ ⵙ ⵜⵓⵔⵏⴰ ⵏ Lexifina ⴰⵎ ⴷⴼⴼⵉⵔ (ⵓⵔ ⴷ ⴰⵎⴰⵙⴰⵢ ⵓⵎⵓⵔⴰⵏ, ⴷ ⵖⵔ ⵙⴳ ⴳ ⵓⵔⴰ). |
+| `WLM_NZ_OPENLAW_KEY` | ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ: ⵉⵙⵙⵎⵔⴰⵙⵏ ⵏ ⵜⵓⵔⵎⴰⵏⵜ ⵙⴳ OpenLaw NZ (ⵓⵔ ⵜⵉⵙⵉ ⵓⵔ ⵜⵙⵓⵍⵜ; ⵉⵙⵙⵓⵎⵙⵏ ⵏ OpenLaw ⵜⵜⵓⵙⵙⵓⵏ; ⵓⵔ ⵜⵙⵙⵏⴰⵢ ⵙ ⵜⴳⵔⴰⵔⵜ. copy ⵜⵙⵎⵎⵓⵔ ⴰⵔ ⵢⴰⵏⴰⵢⵔ 2024, ACC appeals ⴳ District Court: ⵖⵓⵛⵜ 2019) | ⵉⵙⵙⵎⵔⴰⵙⵏ ⵏ ⵜⵓⵔⵎⴰⵏⵜ ⵏ ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ ⵜⵜⵓⵙⵙⵓⵏ. |
+| `WLM_US_NY_KEY` | ⵉⵙⵙⵎⵔⴰⵙⵏ ⵏ ⵏⵢⵓ ⵢⵓⵔⴽ (NYS Laws) ⵙⴳ NY Senate Open Legislation, legislation.nysenate.gov | ⵉⵙⵙⵎⵔⴰⵙⵏ ⵏ ⵏⵢⵓ ⵢⵓⵔⴽ ⴳⴰⵏⵜ ⴰⴷ ⵜⵙⵓⵔⵔⴰ ⵙ ⵜⵓⵔⵏⴰ ⵏ Lexifina (ⵓⵔ ⵜⵉⵙⵉ ⴰⵙⴼⵓⵔ ⴰⵎⴰⵢⵏⵓ, ⴷ ⵢⴰⵏⵉ ⵉⵎⵉⵏ ⴰⵙⵓⵔⴰⵏ). |
 
 ⵜⵉⵙⴰⵔⵓⵜⵉⵏ ⵓⵔ ⴳⵉⵏⵜ ⵜⵉⵎⵍⵣⴰⵎⵉⵏ. ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⵏⵜ ⵜⵔⵏⵓⴷ ⴷⴼⴼⵉⵔ.
 
@@ -110,6 +112,18 @@ CourtListener ⵉⵙⵙⵎⵔⴰⵙ ⵜⵜ [Free Law Project](https://free.law),
 - Fontes ⵜⵜⵓⵔⵔⴰ ⵜⴰⵙⵉⵏⴰⵜ ⵜⴰⵎⴰⵢⵏⵓⵜ ⵏ ⵉⵙⴰⴳⵎⵏ. ⵜⵉⵎⵓⵔⴰⵙⵉⵏ ⵜⵉⵎⵏⵉⴷⵉⵏ (`get_law_on_date`, `get_law_history`) ⵜⵜⵓⵔⵔⴰⵏ ⵙⴳ ⵜⵓⵔⵏⴰ ⵏ Lexifina.
 - ⴰⵙⴰⵔⵓⵜ ⵜⵜⵓⵙⵙⵓⵏ ⵙ `api.legislation.govt.nz` ⴷ `www.legislation.govt.nz` ⴰⴽⴽⵏ, ⴳ ⵜⴰⵔⵔⵓⵜ, ⵙ https. ⵓⵔ ⵜⵜⵓⵙⵙⵓⵏ ⴳ ⵜⵙⵏⵙⵏⵜ ⵏⵏⵙⵏ ⴰⴽⴽⵏ ⴳ ⵓⴷⴷⵓⵏ ⴰⵙⵎⵏⵓⵔ.
 
+## ⵏⵢⵓ ⵢⵓⵔⴽ: Open Legislation (ⵙ ⵓⵖⴰⵔ)
+
+ⵏⵢⵓ ⵢⵓⵔⴽ ⵜⵓⵙⵙⵓⵍ ⴰⵙⴰⵔⵓⵜ ⵏⵏⴽ ⵜⴰⵎⵓⵔⴰⵏⵜ. ⴷⴼⴼⵓⵔ ⵏⵏⵙ, ⵉⵙⵙⵎⵔⴰⵙⵏ ⵏ ⵏⵢⵓ ⵢⵓⵔⴽ (NYS Laws) ⵜⵜⵓⵔⵔⴰⵏ ⵙⴳ NY Senate Open Legislation, legislation.nysenate.gov. ⵓⵔ ⵜⵙⵏⴰⵢ ⵙ ⵓⵙⴰⵔⵓⵜ, ⵏⵢⵓ ⵢⵓⵔⴽ ⴰⴽⴽⴰ ⵜⵙⵓⵔⵔⴰ ⵙ ⵜⵓⵔⵏⴰ ⵏ Lexifina.
+
+1. ⵙⵙⵓⵍ ⴰⵙⴰⵔⵓⵜ ⵏⵏⴽ ⵜⴰⵎⵓⵔⴰⵏⵜ ⵙⴳ NY Senate Open Legislation ⴷ legislation.nysenate.gov ⵙ ⵓⵙⵏⵙⵉ ⵏ ⵜⵙⵓⵍⵜ .
+2. ⴷⴼⴼⵓⵔ **ⵔⵏⵓ ⵏⵖ ⵙⵏⴼⵍ ⵜⵉⵙⵓⵔⴰ** ⴷ ⵙⴳⴰⵍ ⴰⵙⴰⵔⵓⵜ ⴰⵢ ⴰⵙⴰⵔⵓⵜ ⵏ ⵏⵢⵓ ⵢⵓⵔⴽ.
+
+ⵙ ⵉⵎⴰⵙⵙⵓⵏ ⵏ ⵜⵡⵉⵍⴰⵢⵉⵏ:
+
+- ⴰⵙⴰⵔⵓⵜ ⵜⵜⵓⵙⵙⵓⵏ ⴳ ⵜⴰⵙⵙⵓⵏⵜ ⵏ ⵡⴰⵏⵓ (URL query) ⵙ legislation.nysenate.gov ⵓⵔ ⵜⵉⵎⴰⵙⵙⵓⵏ ⵏ ⵜⴰⵏⴰ ⵓⵍⴰ. ⵓⵔ ⵜⵜⵓⵙⵙⵓⵏ ⴳ ⵜⵙⵏⵙⵏⵜ ⵏⵏⵙⵏ, ⴷ ⴰⴷ ⴰⵙⵙⵏⵓⵍ ⵉⵙⵓⴳⴳⵍⵏ.
+- ⵓⵙⵙⵓⵍ ⵏ Fontes ⵙⵓⵔⵔⴷ ⵜⴰⵙⵏⴼⵍⵜ ⵏ ⵏⵢⵓ ⵢⵓⵔⴽ ⴳ 2026-12-02 ⴷ ⵓⵔ ⴳⵉⵍ ⴰⵡⴰⵍ ⵢⴰⵏ ⵉⵙⵙⵓⵎⵙⵏ ⵏ ⵓⵙⵎⵙⵓⵔ ⴰⵢⴰ.
+
 ## ⵎⴰⵏⵉ ⴳ ⵜⵜⵓⵃⴹⴰⵏⵜ ⵜⵙⴰⵔⵓⵜⵉⵏ
 
 - **ⵙ ⵓⵎⵙⵔⵙ ⵏⵖ ⵙ ⵓⴼⵓⵙ:** ⴰⵎⵎ ⴰⴹⵕⵉⵚ ⴰⵎⴰⴳⵓ ⴳ ⵓⴼⴰⵢⵍⵓ ⵏ ⵜⵡⵍⴰ MCP ⵏ ⴽⵓ ⴰⵙⵏⵙ, ⴳ ⵓⵃⵔⵉⴼ `env` ⵏ ⵓⴽⵛⵛⵓⵎ
@@ -162,7 +176,7 @@ CourtListener ⵉⵙⵙⵎⵔⴰⵙ ⵜⵜ [Free Law Project](https://free.law),
 
 ⵡⴰ ⵓⵔ ⵉⴳⵉ ⵜⴰⵙⴰⵔⵓⵜ API, ⴷ ⴰⵎⵙⵔⵙ ⵓⵔ ⵜ ⵉⵙⵖⵜⴰⵢ. **ⵙⵖⵜⵉ ⵜ ⵖⴰⵙ ⵎⴰ ⵖⵓⵔⴽ ⵜⴰⵙⵓⵔⵔⴰ ⴰⵏⵏ ⵙ ⵢⵉⵅⴼ ⵏⵏⴽ.**
 
-ⴽⵔⴰ ⵏ ⵉⵙⴰⴳⵎⵏ ⵇⵇⵏⵏ ⵙ ⵓⵙⵍⵖⵓ ⴰⵛⴽⵓ ⵜⵉⵡⵜⵉⵍⵉⵏ ⵏⵏⵙⵏ ⵏⵖ robots.txt ⵏⵏⵙⵏ ⵜⵜⴳⴷⵍⵏ ⴰⵙⵙⵎⵔⵙ ⴰⵡⵓⵔⵎⴰⵏ ⴱⵍⴰ ⵜⴰⵙⵓⵔⵔⴰ.
+ⴽⵔⴰ ⵏ ⵉⵙⴰⴳⵎⵏ ⵇⵇⵏⵏ ⵙ ⵓⵙⵍⵖⵓ ⴰⵛⴽⵓ ⵜⵉⵡⵜⵉⵍⵉⵏ ⵏⵏⵙⵏ ⵏⵖ ⴳ ⵉⵙⵏⴼⵍⵏ ⵏ ⵡⴻⴱ robots.txt ⵏⵏⵙⵏ ⵜⵜⴳⴷⵍⵏ ⴰⵙⵙⵎⵔⵙ ⴰⵡⵓⵔⵎⴰⵏ ⴱⵍⴰ ⵜⴰⵙⵓⵔⵔⴰ.
 ⵎⴰ ⵖⵓⵔⴽ ⵜⴰⵙⵓⵔⵔⴰ ⵙⴳ ⵓⵎⵙⵙⵓⴼⵖ, ⵕⵥⵎ ⴰⵙⴰⴳⵎ ⵙ ⵓⵔⵏⵓ ⵏ ⵓⵏⴳⵍ ⵏⵏⵙ ⵖⵔ `WLM_PERMITTED`, ⵙ ⵜⵉⵍⴽⵉⵎⵜ ⴳⵔⴰⵙⵏ, ⴳ ⵓⵃⵔⵉⴼ
 `env`: `"WLM_PERMITTED": "in,de"`.
 

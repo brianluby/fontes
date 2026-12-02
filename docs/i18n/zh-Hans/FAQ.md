@@ -36,8 +36,10 @@ Cursor、VS Code、Gemini CLI 等）在法院和政府网站上实时检索裁�
   Légifrance 的应用。
 - **美国：** 可选。判例检索无需密钥即可使用，但共享的演示密钥每个 IP 地址每天只允许约 10 次检索。将免费的
   api.data.gov 密钥设置在 `WLM_US_GOVINFO_KEY` 中可提高这一限额。
-- **美国州法院：** 需要。在您将 `WLM_US_COURTLISTENER_KEY` 设置为您自己的免费 CourtListener API 令牌之前，州判例（`us-states`）处于关闭状态。CourtListener 由非营利组织 Free Law Project 运营；它不是官方来源，每条回答都会说明这一点。
+- **美国州法院：** 部分支持。州最高法院和上诉法院的裁判意见（`us-states`）在您将 `WLM_US_COURTLISTENER_KEY` 设置为您自己的免费 API 令牌后，从 CourtListener 获取。伊利诺伊州、南达科他州、华盛顿州、西弗吉尼亚州和弗吉尼亚州的法院直接从法院网站读取，较早的裁判则来自 Lexifina 的记录，无需密钥。CourtListener 由非营利组织 Free Law Project 运营；它不是官方来源，每条回答都会说明这一点。
 - **新西兰：** 可选。没有密钥时，新西兰法律仍像以前一样从 Lexifina 的记录中回答。使用 `WLM_NZ_LEGISLATION_KEY`（您自己的免费密钥，通过电子邮件发送至 contact@pco.govt.nz 向 Parliamentary Counsel Office 申请）时，Fontes 会从 legislation.govt.nz 读取。该密钥属于您个人，仅发送至该网站及其 API。
+- **新西兰法院判决：** 可选。使用 `WLM_NZ_OPENLAW_KEY`（您自己的免费密钥，可在 https://www.openlaw.nz/api-key 获取）时，Fontes 可以从 OpenLaw NZ 搜索和读取新西兰法院判决。适用 OpenLaw 的条款，仅限非商业用途，且该来源并非官方。该副本止于 2024 年 1 月（地区法院 ACC 上诉：2019 年 8 月）。密钥仅发送至 api.openlaw.nz。
+- **纽约法规：** 可选。纽约需要您从 NY Senate Open Legislation 网站 legislation.nysenate.gov 获取的免费密钥。将其设为 `WLM_US_NY_KEY` 后，Fontes 会从该网站读取纽约法规；没有它，纽约法规仍从 Lexifina 的记录中作答。密钥以网址参数的形式发送到 legislation.nysenate.gov ，这是 API 唯一有文档记载的方式，不会发送到其他任何地方。Fontes 维护者于 2026-12-02 阅读了纽约的条款页面，未发现任何限制此用途的内容。
 
 请在您应用的 MCP 设置中将这些设置为 Fontes 服务器的环境变量。安装程序会在安装完成后询问这些
 密钥，以后也可以通过其 **Add or change keys** 启动器进行更改。
@@ -51,7 +53,7 @@ Cursor、VS Code、Gemini CLI 等）在法院和政府网站上实时检索裁�
 
 Lexifina 不是官方发布者，其记录也不是实时的：Lexifina 会不时核对每个国家，其 2026-11-26 的报告统计，383 个国家级法律机构中有 338 个在过去 7 天内未被核对。每条答案都会将 Lexifina 注明为来源，附上官方发布者的页面，并说明记录覆盖到什么程度。
 
-Lexifina 认为官方法律文本不受版权保护，因此在某些国家，它会复制一些网站，而这些网站的条款或 robots.txt 是 Fontes 自身遵守的。对于 Fontes 自己获取的内容，Fontes 仍然遵守它们；通过 Lexifina 获取的内容则遵循 Lexifina 自己的判断，并在其仓库中按国家记录。少数内容有使用限制（肯尼亚的发布者：CC BY-NC）。对于这些内容，您的检索词、引注和日期会发送到 Lexifina 的服务器。设置 `WLM_LEXIFINA=0` 即可关闭。免费服务器每个互联网地址每分钟允许 60 次调用，每天 10,000 次；无需密钥或账户。Fontes 与 Lexifina 无关联。
+Lexifina 认为官方法律文本不受版权保护，因此在某些国家，它会复制一些网站，而这些网站的条款或 robots.txt 是 Fontes 自身遵守的。对于网页，Fontes 仍然遵守 robots.txt；对于 Fontes 自己获取的内容，Fontes 仍然遵守各来源的条款；通过 Lexifina 获取的内容则遵循 Lexifina 自己的判断，并在其仓库中按国家记录。少数内容有使用限制（肯尼亚的发布者：CC BY-NC）。对于这些内容，您的检索词、引注和日期会发送到 Lexifina 的服务器。设置 `WLM_LEXIFINA=0` 即可关闭。免费服务器每个互联网地址每分钟允许 60 次调用，每天 10,000 次；无需密钥或账户。Fontes 与 Lexifina 无关联。
 
 ## 什么内容会离开我的电脑？
 

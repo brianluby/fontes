@@ -46,8 +46,10 @@ Do bheagnach gach dlínse, ní theastaíonn. Teastaíonn eochair saor in aisce �
 - **Na Stáit Aontaithe:** roghnach. Oibríonn cuardach cásdlí gan eochair, ach ní cheadaíonn an
   eochair taispeána chomhroinnte ach thart ar 10 gcuardach sa lá in aghaidh an tseolta IP. Ardaíonn
   eochair api.data.gov saor in aisce in `WLM_US_GOVINFO_KEY` é.
-- **Cúirteanna stáit na SA:** teastaíonn. Tá cásdlí stáit (`us-states`) múchta go dtí go socraíonn tú `WLM_US_COURTLISTENER_KEY` do chomhartha API CourtListener saor in aisce féin. Reáchtálann an eagraíocht neamhbhrabúis Free Law Project CourtListener; ní foinse oifigiúil é, agus deir gach freagra amhlaidh.
+- **Cúirteanna stáit na SA:** go páirteach. Tuairimí ó chúirteanna uachtaracha agus achomhairc na stát (`us-states`) tagann ó CourtListener nuair a shocraíonn tú `WLM_US_COURTLISTENER_KEY` do chomhartha API saor in aisce féin. Léitear Illinois, South Dakota, Washington, West Virginia agus Virginia beo ó shuíomhanna na gcúirteanna, agus tagann cinntí níos sine ó thaifead Lexifina, gan eochair. Reáchtálann an eagraíocht neamhbhrabúis Free Law Project CourtListener; ní foinse oifigiúil é, agus deir gach freagra amhlaidh.
 - **An Nua-Shéalainn:** roghnach. Gan eochair, freagraíonn reachtaíocht na Nua-Shéalainne fós as taifead Lexifina, mar a rinne sí roimhe seo. Le `WLM_NZ_LEGISLATION_KEY` (d'eochair saor in aisce féin ó Oifig an Chomhairleora Parlaiminte, trí ríomhphost chuig contact@pco.govt.nz), léann Fontes é ó legislation.govt.nz. Is pearsanta an eochair agus ní sheoltar ach chuig an suíomh sin agus chuig a API.
+- **Cinntí cúirte na Nua-Shéalainne:** roghnach. Leis an `WLM_NZ_OPENLAW_KEY` (do eochair saor in aisce féin ó https://www.openlaw.nz/api-key), is féidir le Fontes cinntí cúirte na Nua-Shéalainne a chuardach agus a léamh ó OpenLaw NZ. Baineann téarmaí OpenLaw leis, tá an úsáid neamhthráchtála, agus níl an foinse oifigiúil. Críochnaíonn an chóip i mí Eanáir 2024 (achomhairc ACC sa Chúirt Dúiche: Lúnasa 2019). Ní sheoltar an eochair ach chuig api.openlaw.nz.
+- **Reachtaíocht Nua-Eabhrac:** roghnach. Teastaíonn d'eochair saor in aisce féin ó Nua-Eabhrac ó shuíomh NY Senate Open Legislation (legislation.nysenate.gov). Socraigh í mar `WLM_US_NY_KEY` agus léann Fontes reachtanna Nua-Eabhrac ón suíomh sin; gan í, freagraíonn siad as taifead Lexifina fós. Seoltar an eochair sa seoladh gréasáin chuig legislation.nysenate.gov, an t-aon mhodh atá doiciméadaithe ag an API, agus ní chuig áit ar bith eile. Léigh riarthóir Fontes leathanach téarmaí Nua-Eabhrac an 2026-12-02 agus ní raibh aon srian ann ar an úsáid seo.
 
 Socraigh iad seo mar athróga timpeallachta don fhreastalaí Fontes i socruithe MCP d'aipe. Iarrann na suiteálaithe iad tar éis na suiteála, agus athraíonn a dtosaitheoir
 **Add or change keys** iad níos déanaí.
@@ -78,7 +80,7 @@ leathanach an fhoilsitheora oifigiúil, agus deir sé cé chomh fada is a shíne
 
 Glacann Lexifina leis nach bhfuil téacsanna dlí oifigiúla faoi chosaint cóipchirt, agus mar sin i
 roinnt tíortha cóipeálann sé suíomhanna a bhfuil a dtéarmaí nó robots.txt á n-urramú ag Fontes féin.
-Urramaíonn Fontes iad fós i gcás gach rud a fhaigheann sé é féin; leanann an méid a thagann trí
+Urramaíonn Fontes robots.txt do leathanaigh ghréasáin agus téarmaí gach foinse i gcás gach rud a fhaigheann sé é féin; leanann an méid a thagann trí
 Lexifina breithiúnas dlí Lexifina féin, arna thaifeadadh do gach tír ina stóir. Cuireann cuid acu
 srian ar úsáid (foilsitheoir na Céinia: CC BY-NC). Téann d'fhocail chuardaigh, do chuid tagairtí
 agus do dhátaí chuig freastalaí Lexifina don dá uirlis agus na tíortha seo. Socraigh `WLM_LEXIFINA=0`

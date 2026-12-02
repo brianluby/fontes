@@ -29,6 +29,8 @@
  "key_us": "Amerika Serikat: kunci api.data.gov",
  "key_us_cl": "Amerika Serikat: kunci CourtListener",
  "key_nz": "Selandia Baru: kunci perundang-undangan",
+ "key_nz_openlaw": "Selandia Baru: kunci OpenLaw (putusan pengadilan)",
+ "key_us_ny": "New York: kunci Open Legislation (undang-undang)",
  "keys_saved": "Kunci disimpan. Tutup lalu buka kembali aplikasi Anda untuk menggunakannya.",
  "keys_unchanged": "Tidak ada kunci yang diubah.",
  "keys_no_apps": "Fontes belum disiapkan di aplikasi mana pun. Instal terlebih dahulu.",

@@ -43,6 +43,10 @@ a ń rọ́pò rẹ̀ ní ìgbà kọ̀ọ̀kan); a kì í fi ránṣẹ́ fúnr
 
 **5. Kọ́kọ́rọ́ New Zealand (kìkì tí o bá ti ṣètò ọ̀kan).** `WLM_NZ_LEGISLATION_KEY` ni a ń fi ránṣẹ́ sí `api.legislation.govt.nz` àti `www.legislation.govt.nz` nìkan, nínú header ìbéèrè, kì í sì í ṣe nínú àdírẹ́sì wẹ́ẹ̀bù. Fontes kì í tẹ̀lé redirect pẹ̀lú rẹ̀, àwọn ìfiránṣẹ́ àṣìṣe rẹ̀ kì í sì í tún un ṣe.
 
+**6. Kọ́kọ́rọ́ OpenLaw (kìkì tí o bá ti ṣètò ọ̀kan).** `WLM_NZ_OPENLAW_KEY` jẹ́ kọ́kọ́rọ́ ọ̀fẹ́ tìrẹ láti https://www.openlaw.nz/api-key. A ń fi ránṣẹ́ sí `api.openlaw.nz` nìkan, kì í ṣe sí ibìkankan mìíràn. Àwọn wíwá àti ìtọ́kasí rẹ fún ìdájọ́ ilé-ẹjọ́ New Zealand náà ń lọ síbẹ̀ pẹ̀lú. OpenLaw NZ jẹ́ ti àjọ aláànú kan, kì í ṣe ti àwọn olùgbéejáde Fontes, òfin rẹ̀ sì kan.
+
+**7. Kọ́kọ́rọ́ New York (tí o bá ṣètò ọ̀kan nìkan).** `WLM_US_NY_KEY` jẹ́ kọ́kọ́rọ́ ọ̀fẹ́ tirẹ̀ láti ojúlé NY Senate Open Legislation. A fi ránṣẹ́ sí `legislation.nysenate.gov` nìkan. Ó ń rin ìrìn àjò nínú àdírẹ́sì wẹ́ẹ̀bù (ìbéèrè URL), nítorí pé ọ̀nà kan ṣoṣo tí API ti ṣàlàyé nìyẹn. Fontes kì í tẹ̀ lé àtúnṣe ọ̀nà pẹ̀lú rẹ̀, àwọn ìfiránṣẹ́ àṣìṣe rẹ̀ fúnra wọn kì í sì í tún un ṣe. Olùtọ́jú Fontes ka ojú ìwé ìpèsè New York ní 2026-12-02, kò sì rí ohunkóhun tó ń dí lílo yìí lọ́wọ́.
+
 ## Ibi tí ó ń lọ àti bí a ṣe ń pẹ́ tó tọ́jú rẹ̀
 
 Iye ìlò àti ìròyìn àṣìṣe ń lọ sí sáfà kékeré kan tí olùgbéejáde Fontes ń ṣiṣẹ́ (`relay.kinetra.fit`). Kò

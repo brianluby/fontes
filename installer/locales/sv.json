@@ -29,6 +29,8 @@
  "key_us": "USA: api.data.gov-nyckel",
  "key_us_cl": "USA: CourtListener-nyckel",
  "key_nz": "Nya Zeeland: nyckel för lagstiftning",
+ "key_nz_openlaw": "Nya Zeeland: nyckel för OpenLaw (domstolsavgöranden)",
+ "key_us_ny": "New York: nyckel för Open Legislation (lagar)",
  "keys_saved": "Nycklarna har sparats. Avsluta och öppna dina appar igen för att använda dem.",
  "keys_unchanged": "Inga nycklar ändrades.",
  "keys_no_apps": "Fontes är inte konfigurerat i någon app ännu. Installera det först.",

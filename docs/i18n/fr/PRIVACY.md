@@ -45,6 +45,10 @@ elle n'est jamais envoyée seule.
 
 **5. La clé de Nouvelle-Zélande (seulement si vous en définissez une).** `WLM_NZ_LEGISLATION_KEY` n'est envoyée qu'à `api.legislation.govt.nz` et `www.legislation.govt.nz`, dans un en-tête de requête, et jamais dans une adresse web. Fontes ne suit pas une redirection avec cette clé, et ses propres messages d'erreur ne la répètent pas.
 
+**6. La clé OpenLaw (seulement si vous en définissez une).** `WLM_NZ_OPENLAW_KEY` est votre propre clé gratuite, obtenue sur https://www.openlaw.nz/api-key. Elle n'est envoyée qu'à `api.openlaw.nz`, jamais à un autre hôte. Vos recherches et vos citations de décisions de justice néo-zélandaises y vont aussi. OpenLaw NZ est géré par une association caritative, et non par les développeurs de Fontes, et ses conditions s'appliquent.
+
+**7. La clé de New York (seulement si vous en définissez une).** `WLM_US_NY_KEY` est votre propre clé gratuite du site NY Senate Open Legislation. Elle n'est envoyée qu'à `legislation.nysenate.gov`. Elle circule dans l'adresse web (la requête d'URL), car c'est la seule méthode documentée de l'API. Fontes ne suit pas de redirection avec elle, et ses propres messages d'erreur ne la répètent pas. Le responsable de Fontes a lu la page des conditions de New York le 2026-12-02 et n'y a trouvé aucune restriction à cet usage.
+
 ## Où cela va et combien de temps c'est conservé
 
 Les comptages d'utilisation et les rapports de bogue sont envoyés à un petit serveur géré par le développeur de

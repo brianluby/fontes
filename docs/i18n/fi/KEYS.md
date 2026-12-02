@@ -8,8 +8,10 @@ Lähes kaikki Fontesin lähteet toimivat ilman avainta. Neljä tarvitsee maksutt
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Ranska: Judilibre (tuomioistuinten ratkaisut) ja Légifrance (lainsäädäntö) | Ranska on pois päältä. `list_jurisdictions` näyttää sen ei-aktiivisena. |
 | `WLM_US_GOVINFO_KEY` | Yhdysvallat: govinfo-haku (liittovaltion tuomioistuinten ratkaisut, Statutes at Large, public laws) | Fontes käyttää jaettua `DEMO_KEY`-avainta: noin 10 hakua päivässä IP-osoitetta kohden. Tunnetun ratkaisun avaaminen ja US Code eivät tarvitse avainta. |
-| `WLM_US_COURTLISTENER_KEY` | Yhdysvaltojen osavaltioiden tuomioistuimet (`us-states`): kaikkien 50 osavaltion ja DC:n ylimpien ja muutoksenhakutuomioistuinten ratkaisut, CourtListenerista | Yhdysvaltojen osavaltioiden oikeuskäytäntö on pois päältä. `list_jurisdictions` näyttää sen ei-aktiivisena. |
+| `WLM_US_COURTLISTENER_KEY` | Yhdysvaltojen osavaltioiden tuomioistuimet (`us-states`): kaikkien 50 osavaltion ja DC:n ylimpien ja muutoksenhakutuomioistuinten ratkaisut, CourtListenerista | CourtListenerin ratkaisut ovat pois päältä (`list_jurisdictions` näyttää ne ei-aktiivisina). Illinoisin, South Dakotan, Washingtonin, West Virginian ja Virginian tuomioistuimet sekä vanhemmat ratkaisut Lexifinan tietueesta vastaavat yhä. |
 | `WLM_NZ_LEGISLATION_KEY` | Uusi-Seelanti: Parliamentary Counsel Officen lainsäädäntö (legislation.govt.nz), virallinen julkaisija | Uuteen-Seelantiin vastataan edelleen Lexifinan tietueesta kuten ennen (ei virallinen julkaisija, ja se voi jäädä jälkeen). |
+| `WLM_NZ_OPENLAW_KEY` | Uuden-Seelannin oikeuspäätökset OpenLaw NZ:stä (ei virallinen; OpenLawn ehdot pätevät; ei-kaupallinen käyttö). Kopio päättyy tammikuussa 2024 (ACC-valitukset käräjäoikeudessa: elokuu 2019) | Uuden-Seelannin oikeuspäätökset ovat pois päältä. |
+| `WLM_US_NY_KEY` | New Yorkin lainsäädäntö (NYS Laws) NY Senate Open Legislation -sivustolta, legislation.nysenate.gov | New Yorkin lait vastaavat edelleen Lexifinan tietueesta (se ei ole virallinen julkaisija, ja se voi olla jäljessä). |
 
 Avaimet ovat valinnaisia. Voit lisätä ne myöhemmin.
 
@@ -111,6 +113,18 @@ Ehdot lyhyesti:
 - Fontes lukee lain uusimman version. Aiemmat versiot (`get_law_on_date`, `get_law_history`) tulevat edelleen Lexifinan tietueesta.
 - Avain lähetetään vain osoitteisiin `api.legislation.govt.nz` ja `www.legislation.govt.nz`, otsakkeessa, https:n kautta. Sitä ei lähetetä mihinkään muuhun osoitteeseen, ei edes uudelleenohjauksen jälkeen.
 
+## New York: Open Legislation (maksuton)
+
+New York edellyttää omaa maksutonta avainta. Sen avulla New Yorkin lait (NYS Laws) luetaan NY Senate Open Legislation -sivustolta, legislation.nysenate.gov. Ilman sitä New Yorkiin vastataan edelleen Lexifinan tietueesta.
+
+1. Hanki oma maksuton avaimesi NY Senate Open Legislation -sivustolta (legislation.nysenate.gov).
+2. Suorita **Add or change keys** ja liitä se New Yorkin avaimeksi.
+
+Hyvä tietää:
+
+- Avain lähetetään verkko-osoitteessa (URL-kyselyssä) osoitteeseen legislation.nysenate.gov, joka on API:n ainoa dokumentoitu tapa. Sitä ei lähetetä mihinkään muuhun osoitteeseen, ei edes uudelleenohjauksen jälkeen.
+- Fontesin ylläpitäjä luki New Yorkin käyttöehtosivun 2026-12-02 eikä löytänyt mitään, mikä rajoittaisi tätä käyttöä.
+
 ## Missä avaimet säilytetään
 
 - **Asennusohjelma tai käsin:** pelkkänä tekstinä kunkin sovelluksen MCP-asetustiedostossa, `fontes`-merkinnän
@@ -165,7 +179,7 @@ Tyhjä arvo tarkoittaa, ettei avainta ole.
 Tämä ei ole API-avain, eikä asennusohjelma aseta sitä. **Aseta se vain, jos sinulla itselläsi on
 tämä lupa.**
 
-Jotkin lähteet ovat oletuksena pois päältä, koska niiden käyttöehdot tai robots.txt kieltävät automaattisen käytön ilman
+Jotkin lähteet ovat oletuksena pois päältä, koska niiden käyttöehdot tai verkkosivun robots.txt kieltävät automaattisen käytön ilman
 lupaa. Jos sinulla on julkaisijan lupa, ota lähde käyttöön lisäämällä sen koodi
 muuttujaan `WLM_PERMITTED` pilkuilla erotettuna `env`-lohkossa: `"WLM_PERMITTED": "in,de"`.
 

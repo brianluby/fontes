@@ -29,6 +29,8 @@
  "key_us": "USA: api.data.gov-nøkkel",
  "key_us_cl": "USA: CourtListener-nøkkel",
  "key_nz": "New Zealand: lovgjevingsnøkkel",
+ "key_nz_openlaw": "New Zealand: OpenLaw-nøkkel (rettsavgjerder)",
+ "key_us_ny": "New York: Open Legislation-nøkkel (lover)",
  "keys_saved": "Nøklane er lagra. Avslutt og opne appane dine på nytt for å bruke dei.",
  "keys_unchanged": "Ingen nøklar vart endra.",
  "keys_no_apps": "Fontes er ikkje sett opp i nokon app enno. Installer det først.",

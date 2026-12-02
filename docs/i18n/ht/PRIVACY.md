@@ -39,6 +39,13 @@ chak fwa); li pa janm voye apa.
 
 **5. Kle Nouvèl Zelann lan (sèlman si ou mete yon kle).** `WLM_NZ_LEGISLATION_KEY` voye sèlman bay `api.legislation.govt.nz` ak `www.legislation.govt.nz`, nan yon header demann, e jamè nan yon adrès web. Fontes pa swiv yon redirection ak kle a, e mesaj erè pwòp li yo pa repete kle a.
 
+**6. Kle OpenLaw la (sèlman si ou mete yon kle).** `WLM_NZ_OPENLAW_KEY` se pwòp kle gratis ou soti nan
+https://www.openlaw.nz/api-key. Li voye sèlman bay `api.openlaw.nz`, jamè bay nenpòt lòt host.
+Rechèch ak sitasyon ou yo pou jijman tribinal Nouvèl Zelann yo ale tou la. OpenLaw NZ se yon charity ki dirije li,
+pa developè Fontes yo, e kondisyon li yo aplike.
+
+**7. Kle New York la (sèlman si ou mete yon kle).** `WLM_US_NY_KEY` se pwòp kle gratis ou soti nan sit NY Senate Open Legislation. Li voye sèlman bay `legislation.nysenate.gov`. Li vwayaje nan adrès entènèt la (kèsyon URL la), paske se sèl metòd API a dokimante. Fontes pa swiv yon redirection ak kle a, e mesaj erè pwòp li yo pa repete kle a. Moun ki okipe Fontes la li paj kondisyon New York la sou 2026-12-02 e li pa jwenn anyen ki limite itilizasyon sa a.
+
 ## Ki kote li ale ak konbyen tan yo kenbe l
 
 Kantite itilizasyon ak rapò erè ale sou yon ti sèvè devlopè Fontes la jere (`relay.kinetra.fit`). Li pa

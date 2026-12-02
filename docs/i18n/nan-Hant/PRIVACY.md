@@ -36,6 +36,10 @@ Fontes 佇你的電腦頂執行。你的檢索佮你拍開的文件，干焦佇�
 
 **5. 紐西蘭金鑰（干焦當你有設定的時）。** `WLM_NZ_LEGISLATION_KEY` 干焦送去 `api.legislation.govt.nz` 佮 `www.legislation.govt.nz`，佇請求的標頭，絕對無佇網址內底。Fontes 袂用伊跟著改向，伊家己的錯誤訊息嘛毋會重複講伊。
 
+**6. OpenLaw 金鑰（干焦當你有設定的時）。** `WLM_NZ_OPENLAW_KEY` 是你家己的免費金鑰，對 https://www.openlaw.nz/api-key 來。伊干焦送去 `api.openlaw.nz`，絕對毋會送去別的主機。你搜尋紐西蘭法院判決的內容佮引用嘛會送去彼。OpenLaw NZ 是慈善團體咧營運，毋是 Fontes 開發者，伊的條款適用。
+
+**7. 紐約金鑰（干焦當你有設定的時）。** `WLM_US_NY_KEY` 是你家己的免費金鑰，對 NY Senate Open Legislation 網站來。伊干焦送去 `legislation.nysenate.gov`。伊佇網址（URL query）內底傳送，因為這是 API 唯一有文件記載的方法。Fontes 袂紲伊跟著改向，伊家己的錯誤訊息嘛袂重複金鑰。Fontes 的維護者佇 2026-12-02 讀過紐約的條款頁面，無看著任何限制這个用途的內容。
+
 ## 資料送去佗位，佮保存偌久
 
 使用次數統計佮錯誤回報會送去 Fontes 開發者營運的一台細細仔伺服器（`relay.kinetra.fit`）。伊袂儲存 IP

@@ -8,8 +8,10 @@ Fontespi yaqa llapan pukyukunam mana llaveyuq llamk'an. Tawaymi mana qullqiyuq l
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francia: Judilibre (taripana wasikunap taripayninkuna), Légifrance (kamachiykuna) | Franciaqa wañusqam. `list_jurisdictions` nisqaqa mana llamk'aq hinam rikuchin. |
 | `WLM_US_GOVINFO_KEY` | Estados Unidos: govinfo maskay (federal taripana wasikunap opinionninkuna, Statutes at Large, public laws) | Fontesqa rakinakusqa `DEMO_KEY` nisqatam llamk'achin: sapa IP direcciónpaq p'unchawpi yaqa 10 maskaykuna. Riqsisqa taripayta kichanapaq, US Code nisqapaqpas manam llave necesitakunchu. |
-| `WLM_US_COURTLISTENER_KEY` | Estados Unidospa estado taripana wasikuna (`us-states`): llapan 50 estadokunap DC nisqapas aswan hatun taripana wasikunap apelación taripana wasikunapas opinionninkuna, CourtListener nisqamanta | Estados Unidospa estado taripana wasikunap jurisprudencian wañusqam. `list_jurisdictions` nisqaqa mana llamk'aqta rikuchin. |
+| `WLM_US_COURTLISTENER_KEY` | Estados Unidospa estado taripana wasikuna (`us-states`): llapan 50 estadokunap DC nisqapas aswan hatun taripana wasikunap apelación taripana wasikunapas opinionninkuna, CourtListener nisqamanta | CourtListener taripaykunaqa wañusqam (`list_jurisdictions` nisqaqa mana llamk'aqta rikuchin). Illinois, South Dakota, Washington, West Virginia hinaspa Virginia taripana wasikunaqa, Lexifinap recordninmanta qhipa taripaykunapas ñaqhallapas kutichinku. |
 | `WLM_NZ_LEGISLATION_KEY` | Nueva Zelanda: Parliamentary Counsel Office nisqamanta kamachikuykuna (legislation.govt.nz), oficial editor | Nueva Zelandaqa Lexifinap recordninmanta kutichin, ñawpaqhina hina (manam oficial editormi, chaymi qhipakunman chayan). |
+| `WLM_NZ_OPENLAW_KEY` | Nueva Zelandap tribunalninkunapa sentenciankuna, OpenLaw NZ nisqamanta (mana oficial; OpenLaw nisqap kamachikuyninkunan rantin; uso non comercial). Kopiyqa enero de 2024 tukukun (District Court ACC apelacionkuna: agosto de 2019) | Nueva Zelandap sentenciankuna mana llankanqachu. |
+| `WLM_US_NY_KEY` | Nueva York kamachikuykuna (NYS Laws) NY Senate Open Legislation p'anqamanta, legislation.nysenate.gov | Nueva York kamachikuykunaqa Lexifinap recordninmanta kutichinmanmi (manam oficial editorchu, qhipakunmanmi). |
 
 Llavekunaqa akllanapaqmi. Qhipamanpas yapayta atinki.
 
@@ -113,6 +115,18 @@ Pisillapi:
 - Fontes kamachikuyta musuq versionta ñawinchan. Ñawpaq versionkunaqa (`get_law_on_date`, `get_law_history`) Lexifinap recordninmanta kutichinmi.
 - Llaveqa `api.legislation.govt.nz` y `www.legislation.govt.nz` nisqallaman kachasqa, header ukhupi, https nisqawan. Mana huk chay hawaman kachasqachu, redirect qhipakuspapas mana.
 
+## Nueva York: Open Legislation (mana qullqiyuq)
+
+Nueva Yorkqa kikiykip mana qullqiyuq llaventa munan. Chaywan Nueva Yorkpa kamachikuyninkuna (NYS Laws) NY Senate Open Legislation p'anqamanta, legislation.nysenate.gov nisqamanta ñawinchakun. Mana chaywanqa, Nueva Yorkqa Lexifinap recordninmanta kutichinmanmi.
+
+1. Kikiykip mana qullqiyuq llavetaqa NY Senate Open Legislation p'anqamanta (legislation.nysenate.gov) chaskiy.
+2. **Add or change keys** purichiy hinaspa Nueva York llavenman churay.
+
+Yachanayki:
+
+- Llaveqa web direccionpi (URL tapuynin) legislation.nysenate.gov nisqaman apachikun, API-pa sapallan willasqa ñanninmi. Manam huk direccionmanpas apachikunchu, redireccion qhipapipas.
+- Fontes-pa kamachiqninmi 2026-12-02 p'unchawpi Nueva Yorkpa condicion p'anqanta ñawinchaspa, manan ima ch'aqwichiq rurasqatapas tarirqanchu.
+
 ## Maypitaq llavekuna waqaychakun
 
 - **Instalador utaq makiwan:** ch'uya qillqa hina sapa aplicacionpa MCP configuración archivonpi,
@@ -168,7 +182,7 @@ Ch'usaq valorqa mana llave hinam yupakun.
 Kayqa manam API llavechu, instaladortaq manam churanchu. **Kikiyki chay permisoyuq kaspallaña
 churay.**
 
-Wakin pukyukunaqa ñawpaqmantapacha wañusqam, condicionninkuna utaq robots.txt nisqanku mana
+Wakin pukyukunaqa ñawpaqmantapacha wañusqam, condicionninkuna, utaq web paginapa robots.txt nisqanku, mana
 permisoyuq automatizado llamk'achiyta hark'asqanrayku. Uyarichiqpa permisonta hap'inki chayqa,
 huk pukyuta hap'ichiy códigonta `WLM_PERMITTED` nisqaman yapaspa, comakunawan t'aqasqa,
 `env` bloquepi: `"WLM_PERMITTED": "in,de"`.

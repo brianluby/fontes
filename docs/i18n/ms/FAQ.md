@@ -41,8 +41,10 @@ Bagi hampir setiap bidang kuasa, tidak. Sesetengah sumber memerlukan kunci percu
 - **Amerika Syarikat:** pilihan. Carian undang-undang kes berfungsi tanpa kunci, tetapi kunci demo yang
   dikongsi hanya membenarkan kira-kira 10 carian sehari bagi setiap alamat IP. Kunci api.data.gov percuma
   dalam `WLM_US_GOVINFO_KEY` meningkatkannya.
-- **Mahkamah negeri AS:** ya. Undang-undang kes negeri (`us-states`) dimatikan sehingga anda menetapkan `WLM_US_COURTLISTENER_KEY` kepada token API CourtListener percuma anda sendiri. CourtListener dikendalikan oleh Free Law Project, sebuah organisasi bukan untung; ia bukan sumber rasmi, dan setiap jawapan menyatakannya.
+- **Mahkamah negeri AS:** sebahagian. Keputusan mahkamah agung dan rayuan negeri (`us-states`) datang daripada CourtListener apabila anda menetapkan `WLM_US_COURTLISTENER_KEY` kepada token API percuma anda sendiri. Illinois, South Dakota, Washington, West Virginia dan Virginia dibaca secara langsung daripada laman mahkamah, dan keputusan lama datang daripada rekod Lexifina, tanpa kunci. CourtListener dikendalikan oleh Free Law Project, sebuah organisasi bukan untung; ia bukan sumber rasmi, dan setiap jawapan menyatakannya.
 - **New Zealand:** pilihan. Tanpa kunci, perundangan New Zealand masih dijawab daripada rekod Lexifina, seperti dahulu. Dengan `WLM_NZ_LEGISLATION_KEY` (kunci percuma anda sendiri daripada Parliamentary Counsel Office, melalui e-mel ke contact@pco.govt.nz), Fontes membacanya daripada legislation.govt.nz. Kunci itu peribadi dan hanya dihantar ke laman itu dan API-nya.
+- **Keputusan mahkamah New Zealand:** pilihan. Dengan `WLM_NZ_OPENLAW_KEY` (kunci percuma anda sendiri dari https://www.openlaw.nz/api-key), Fontes boleh mencari dan membaca keputusan mahkamah New Zealand daripada OpenLaw NZ. Terma OpenLaw terpakai, penggunaan adalah bukan komersial, dan sumbernya tidak rasmi. Salinan berakhir pada Januari 2024 (rayuan ACC di Mahkamah Daerah: Ogos 2019). Kunci hanya dihantar ke api.openlaw.nz.
+- **Perundangan New York:** pilihan. New York memerlukan kunci percuma anda sendiri daripada laman NY Senate Open Legislation (legislation.nysenate.gov). Tetapkan sebagai `WLM_US_NY_KEY` dan Fontes membaca statut New York daripada laman itu; tanpanya, statut itu masih dijawab daripada rekod Lexifina. Kunci dihantar dalam alamat web ke legislation.nysenate.gov, satu-satunya kaedah yang didokumenkan oleh API, dan tidak ke tempat lain. Penyelenggara Fontes telah membaca halaman terma New York pada 2026-12-02 dan tidak mendapati apa-apa yang menghadkan penggunaan ini.
 
 Tetapkan ini sebagai pemboleh ubah persekitaran untuk pelayan Fontes dalam tetapan MCP aplikasi anda.
 Pemasang memintanya selepas pemasangan, dan pelancar **Add or change
@@ -71,7 +73,7 @@ dalam 7 hari terakhir. Setiap jawapan menamakan Lexifina sebagai sumber, memaut 
 menyatakan sejauh mana rekod itu merangkumi.
 
 Lexifina berpendapat bahawa teks undang-undang rasmi tidak dilindungi hak cipta, maka di sesetengah negara ia
-menyalin laman yang syarat atau robots.txt-nya Fontes sendiri patuhi. Fontes tetap mematuhi robots.txt dan syarat
+menyalin laman yang syarat atau robots.txt-nya Fontes sendiri patuhi. Fontes tetap mematuhi robots.txt bagi laman web dan syarat setiap sumber
 bagi apa yang diambilnya sendiri; apa yang datang melalui Lexifina mengikut pertimbangan Lexifina sendiri,
 direkodkan bagi setiap negara dalam repositorinya. Beberapa sumber mengehadkan penggunaan (penerbit Kenya:
 CC BY-NC). Kata carian, petikan dan tarikh anda dihantar ke pelayan Lexifina untuk ini. Tetapkan

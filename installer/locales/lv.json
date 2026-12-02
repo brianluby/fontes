@@ -29,6 +29,8 @@
  "key_us": "ASV: api.data.gov atslēga",
  "key_us_cl": "ASV: CourtListener atslēga",
  "key_nz": "Jaunzēlande: tiesību aktu atslēga",
+ "key_nz_openlaw": "Jaunzēlande: OpenLaw atslēga (tiesu nolēmumi)",
+ "key_us_ny": "Ņujorka: Open Legislation atslēga (likumi)",
  "keys_saved": "Atslēgas saglabātas. Aizveriet un atkal atveriet lietotnes, lai tās izmantotu.",
  "keys_unchanged": "Neviena atslēga netika mainīta.",
  "keys_no_apps": "Fontes vēl nav iestatīts nevienā lietotnē. Vispirms instalējiet to.",

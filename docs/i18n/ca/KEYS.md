@@ -8,8 +8,10 @@ Gairebé totes les fonts de Fontes funcionen sense clau. Quatre necessiten una c
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | França: Judilibre (resolucions judicials) i Légifrance (legislació) | França queda desactivada. `list_jurisdictions` la mostra com a inactiva. |
 | `WLM_US_GOVINFO_KEY` | Estats Units: cerca a govinfo (resolucions de tribunals federals, Statutes at Large, public laws) | Fontes fa servir la `DEMO_KEY` compartida: unes 10 cerques al dia per adreça IP. Obrir una resolució coneguda i el US Code no necessiten clau. |
-| `WLM_US_COURTLISTENER_KEY` | Tribunals estatals dels EUA (`us-states`): opinions dels tribunals supremes i d'apel·lació dels 50 estats i del DC, de CourtListener | La jurisprudència estatal dels EUA queda desactivada. `list_jurisdictions` la mostra com a inactiva. |
+| `WLM_US_COURTLISTENER_KEY` | Tribunals estatals dels EUA (`us-states`): opinions dels tribunals supremes i d'apel·lació dels 50 estats i del DC, de CourtListener | Les opinions de CourtListener queden desactivades (`list_jurisdictions` les mostra com a inactives). Els tribunals d'Illinois, South Dakota, Washington, West Virginia i Virginia, i les decisions més antigues del registre de Lexifina, encara responen. |
 | `WLM_NZ_LEGISLATION_KEY` | Nova Zelanda: legislació del Parliamentary Counsel Office (legislation.govt.nz), l'editor oficial | Nova Zelanda continua responent des del registre de Lexifina, com abans (no és l'editor oficial i pot anar amb retard). |
+| `WLM_NZ_OPENLAW_KEY` | Sentències de Nova Zelanda des d'OpenLaw NZ (no oficial; s'apliquen les condicions d'OpenLaw; ús no comercial). La còpia acaba el gener de 2024 (apel·lacions ACC al Tribunal de Districte: agost de 2019) | Les sentències de Nova Zelanda estan desactivades. |
+| `WLM_US_NY_KEY` | Legislació de Nova York (NYS Laws) del lloc NY Senate Open Legislation, legislation.nysenate.gov | Les lleis de Nova York continuen responent-se des del registre de Lexifina (no és l'editor oficial i pot anar endarrerit). |
 
 Les claus són opcionals. Les podeu afegir més tard.
 
@@ -116,6 +118,18 @@ Condicions, en resum:
 - Fontes llegeix la versió més recent d'una llei. Les versions anteriors (`get_law_on_date`, `get_law_history`) encara provenen del registre de Lexifina.
 - La clau només s'envia a `api.legislation.govt.nz` i `www.legislation.govt.nz`, en una capçalera, per https. No s'envia a cap altra adreça, ni tan sols després d'una redirecció.
 
+## Nova York: Open Legislation (gratuït)
+
+Nova York necessita la vostra pròpia clau gratuïta. Amb ella, les lleis de Nova York (NYS Laws) es llegeixen del lloc NY Senate Open Legislation, legislation.nysenate.gov. Sense ella, Nova York continua responent des del registre de Lexifina.
+
+1. Obteniu la vostra pròpia clau gratuïta del lloc NY Senate Open Legislation (legislation.nysenate.gov).
+2. Executeu **Afegeix o canvia claus** i enganxeu-la com a clau de Nova York.
+
+Què cal saber:
+
+- La clau s'envia a l'adreça web (la consulta URL) a legislation.nysenate.gov, que és l'únic mètode documentat de l'API. No s'envia a cap altra adreça, ni tan sols després d'una redirecció.
+- El mantenidor de Fontes va llegir la pàgina de condicions de Nova York el 2026-12-02 i no hi va trobar res que restringeixi aquest ús.
+
 ## On es desen les claus
 
 - **Instal·lador o manualment:** en text pla al fitxer de configuració MCP de cada aplicació, al bloc
@@ -174,7 +188,7 @@ Un valor buit compta com a absència de clau.
 Això no és una clau d'API, i l'instal·lador no el defineix. **Definiu-lo només si teniu vosaltres
 mateixos aquest permís.**
 
-Algunes fonts estan desactivades per defecte perquè les seves condicions o el seu robots.txt
+Algunes fonts estan desactivades per defecte perquè les seves condicions, o el robots.txt d'una pàgina web,
 prohibeixen l'ús automatitzat sense permís. Si teniu el permís de l'editor, activeu una font afegint
 el seu codi a `WLM_PERMITTED`, separat per comes, al bloc `env`: `"WLM_PERMITTED": "in,de"`.
 

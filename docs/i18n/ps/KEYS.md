@@ -8,8 +8,10 @@
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | فرانسه: Judilibre (د محکمو فیصلې) او Légifrance (قوانین او مقررې) | فرانسه بنده ده. `list_jurisdictions` یې غیر فعاله ښيي. |
 | `WLM_US_GOVINFO_KEY` | متحده ایالات: د govinfo لټون (د فدرالي محکمو نظرونه، Statutes at Large، عامه قوانین) | Fontes ګډه `DEMO_KEY` کاروي: د هرې IP پتې لپاره په ورځ کې شاوخوا 10 لټونونه. د یوې معلومې فیصلې پرانیستل او US Code کیلي ته اړتیا نه لري. |
-| `WLM_US_COURTLISTENER_KEY` | د متحده ایالاتو ایالتي محکمې (`us-states`): د ټولو 50 ایالتونو او DC د عالي او استیناف محکمو نظرونه، له CourtListener څخه | د متحده ایالاتو د ایالتي محکمو قضايي رویه بنده ده. `list_jurisdictions` یې غیرفعاله ښيي. |
+| `WLM_US_COURTLISTENER_KEY` | د متحده ایالاتو ایالتي محکمې (`us-states`): د ټولو 50 ایالتونو او DC د عالي او استیناف محکمو نظرونه، له CourtListener څخه | د CourtListener نظرونه بند دي (`list_jurisdictions` یې غیرفعاله ښيي). د Illinois، South Dakota، Washington، West Virginia او Virginia محکمې، او د Lexifina ریکارډ زړې پریکړې لا هم ځواب ورکوي. |
 | `WLM_NZ_LEGISLATION_KEY` | نیوزیلینډ: د Parliamentary Counsel Office (legislation.govt.nz) قانون، رسمي خپرونکی | نیوزیلینډ لا هم لکه پخوا د Lexifina د ریکارډ څخه ځواب ورکوي (رسمي خپرونکی نه دی، او شاید ور وروسته وي). |
+| `WLM_NZ_OPENLAW_KEY` | نیوزیلینډ د محکمو پریکړې د OpenLaw NZ څخه (غیر رسمي؛ د OpenLaw شرایط پلي کیږي؛ غیر سوداګریز کارول). کاپي د 2024 کال د جنوري میاشتې کې پای ته رسیږي (د District Court ACC استیناف: د 2019 کال اګست) | د نیوزیلینډ د محکمو پریکړې بندې دي. |
+| `WLM_US_NY_KEY` | د نیویارک قوانین (NYS Laws) د NY Senate Open Legislation له سایټ څخه، legislation.nysenate.gov | د نیویارک قوانین لا هم د Lexifina د ریکارډ څخه ځواب ورکوي (رسمي خپرونکی نه دی، او ښايي وروسته پاتې شي). |
 
 کیلي اختیاري دي. تاسو یې وروسته هم ور زیاتولای شئ.
 
@@ -110,6 +112,18 @@ CourtListener د [Free Law Project](https://free.law) لخوا پرمخ وړل �
 - Fontes د قانون نوې نسخه لولي. پخوانۍ نسخې (`get_law_on_date`, `get_law_history`) لا هم د Lexifina د ریکارډ څخه راځي.
 - کیلي یوازې `api.legislation.govt.nz` او `www.legislation.govt.nz` ته، په یوه header کې، په https باندې لیږل کېږي. دا د بل هېڅ پته ته نه لیږل کېږي، حتی د redirect وروسته هم.
 
+## نیویارک: Open Legislation (وړیا)
+
+نیویارک ستاسو خپله وړیا کیلي غواړي. د دې کیلي سره د نیویارک قوانین (NYS Laws) د NY Senate Open Legislation له سایټ (legislation.nysenate.gov) څخه لوستل کېږي. بې له هغې نیویارک لا هم د Lexifina د ریکارډ څخه ځواب ورکوي.
+
+1. د NY Senate Open Legislation له سایټ (legislation.nysenate.gov) څخه خپله وړیا کیلي ترلاسه کړئ.
+2. **Add or change keys** وچلوئ او دا د نیویارک کیلي په توګه ونښلوئ.
+
+د پوهېدو وړ:
+
+- کیلي د ویب پتې (د URL پوښتنې) په ډول legislation.nysenate.gov ته لیږل کېږي، چې د API یوازینۍ مستنده طریقه ده. دا بل هېڅ پتې ته نه لیږل کېږي، حتی د ریډایرېکټ وروسته هم نه.
+- د Fontes ساتونکي د 2026-12-02 په نیټه د نیویارک د شرایطو پاڼه ولوستله او دا کارول محدودوونکی هېڅ شی ونه موند.
+
 ## کیلي چېرته ساتل کېږي
 
 - **نصبوونکی یا په لاس:** د ساده متن په توګه د هر اپ د MCP تنظیماتو په فایل کې، د
@@ -164,7 +178,7 @@ CourtListener د [Free Law Project](https://free.law) لخوا پرمخ وړل �
 دا API کیلي نه ده، او نصبوونکی یې نه ټاکي. **یوازې هغه وخت یې وټاکئ چې هغه
 اجازه پخپله ولرئ.**
 
-ځینې سرچینې په ډیفالټ ډول بندې دي ځکه چې د هغوی شرطونه یا robots.txt پرته له اجازې اتومات کارونه
+ځینې سرچینې په ډیفالټ ډول بندې دي ځکه چې د هغوی شرطونه، یا د ویب پاڼې لپاره robots.txt، پرته له اجازې اتومات کارونه
 منع کوي. که تاسو د خپرونکي اجازه لرئ، یوه سرچینه د هغې د کوډ په ور زیاتولو سره روښانه کړئ
 `WLM_PERMITTED` ته، د کامې په جلا کولو، په `env` بلاک کې: `"WLM_PERMITTED": "in,de"`.
 

@@ -8,8 +8,10 @@ Mandeha tsy misy fanalahidy ny saika loharano rehetra ao amin'ny Fontes. Efatra 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frantsa: Judilibre (didim-pitsarana) sy Légifrance (lalàna) | Maty i Frantsa. Asehon'ny `list_jurisdictions` ho tsy mavitrika izy. |
 | `WLM_US_GOVINFO_KEY` | Etazonia: fikarohana govinfo (heviny navoakan'ny fitsarana federaly, Statutes at Large, public laws) | Mampiasa ny `DEMO_KEY` iombonana ny Fontes: fikarohana 10 eo ho eo isan'andro isaky ny adiresy IP. Tsy ilaina ny fanalahidy hanokafana didim-pitsarana fantatra sy ny US Code. |
-| `WLM_US_COURTLISTENER_KEY` | Fitsarana ao amin'ny fanjakana Amerikana (`us-states`): didim-pitsarana avy amin'ny fitsarana tampony sy fitsarana ambony ao amin'ny fanjakana 50 sy DC rehetra, avy amin'ny CourtListener | Maty ny jurisprudence an'ny fitsarana ao amin'ny fanjakana Amerikana. Aseho ho tsy mavitrika ao amin'ny `list_jurisdictions` izy. |
+| `WLM_US_COURTLISTENER_KEY` | Fitsarana ao amin'ny fanjakana Amerikana (`us-states`): didim-pitsarana avy amin'ny fitsarana tampony sy fitsarana ambony ao amin'ny fanjakana 50 sy DC rehetra, avy amin'ny CourtListener | Maty ny didim-pitsarana CourtListener (aseho ho tsy mavitrika ao amin'ny `list_jurisdictions` izy). Ny fitsarana Illinois, South Dakota, Washington, West Virginia sy Virginia ary ny didim-pitsarana taloha avy amin'ny tahiry an'i Lexifina dia mbola mamaly. |
 | `WLM_NZ_LEGISLATION_KEY` | Zelandy Vaovao: lalàna avy amin'ny Parliamentary Counsel Office (legislation.govt.nz), mpamoaka ofisialy | Mbola mamaly avy amin'ny tahiry an'i Lexifina ny Zelandy Vaovao, toy ny teo aloha (tsy mpamoaka ofisialy izy, ary mety ho ela kokoa). |
+| `WLM_NZ_OPENLAW_KEY` | Fitsarana Zelandy Vaovao avy amin'ny OpenLaw NZ (tsy ofisialy; mihatra ny fepetra an'i OpenLaw; fampiasana tsy ho an'ny varotra). Mifarana amin'ny Janoary 2024 ny kopia (fanoherana ACC any amin'ny Fitsarana Distrika: Aogositra 2019) | Miala ny fitsarana Zelandy Vaovao. |
+| `WLM_US_NY_KEY` | Lalàna New York (NYS Laws) avy amin'ny tranonkala NY Senate Open Legislation, legislation.nysenate.gov | Mbola mamaly avy amin'ny tahiry an'i Lexifina ny lalàna New York (tsy mpamoaka ofisialy izy, ary mety ho ela kokoa). |
 
 Tsy voatery ireo fanalahidy. Azonao ampiana any aoriana izy ireo.
 
@@ -120,6 +122,18 @@ Fepetra, amin'ny fomba fohy:
 - Fontes dia mamaky ny dikan-teny farany indrindra amin'ny lalàna. Ny dikan-teny teo aloha (`get_law_on_date`, `get_law_history`) mbola avy amin'ny tahiry an'i Lexifina ihany.
 - Alefa amin'ny `api.legislation.govt.nz` sy `www.legislation.govt.nz` ihany ny fanalahidy, ao amin'ny header, amin'ny https. Tsy alefa any amin'ny adiresy hafa izy, na dia taorian'ny redirect aza.
 
+## New York: Open Legislation (maimaim-poana)
+
+Mila ny fanalahidy maimaim-poana anao manokana i New York. Miaraka amin'izany, ny lalàna New York (NYS Laws) dia novakiana avy amin'ny tranonkala NY Senate Open Legislation, legislation.nysenate.gov. Raha tsy misy izany, mbola mamaly avy amin'ny tahiry an'i Lexifina ihany i New York.
+
+1. Alao ny fanalahidy maimaim-poana anao manokana avy amin'ny tranonkala NY Senate Open Legislation (legislation.nysenate.gov).
+2. Mandehana amin'ny **Add or change keys** ary apetraho izy ho fanalahidy New York.
+
+Zavatra tokony ho fantatra:
+
+- Alefa ao amin'ny adiresy tranonkala (ny URL query) any amin'ny legislation.nysenate.gov ny fanalahidy (izany no hany fomba voasoratra ao amin'ny API). Tsy alefa any amin'ny adiresy hafa izy, na dia taorian'ny redirect aza.
+- Ny mpitandrina an'i Fontes namaky ny pejin'ny fepetra an'i New York tamin'ny 2026-12-02 ka tsy nahita zavatra mametra an'io fampiasana io.
+
 ## Aiza no itahirizana ireo fanalahidy
 
 - **Mpametraka na amin'ny tanana:** ho lahatsoratra tsotra ao amin'ny rakitra fandrindrana MCP an'ny
@@ -179,7 +193,7 @@ Tsy fanalahidy API ity, ary tsy apetraky ny mpametraka. **Apetraho ihany raha ia
 fahazoan-dalana io.**
 
 Maty raha tsy misy fanovana ny loharano sasany satria mandrara ny fampiasana mandeha ho azy tsy misy
-fahazoan-dalana ny fepetrany na ny robots.txt-ny. Raha manana fahazoan-dalana avy amin'ny mpamoaka ianao,
+fahazoan-dalana ny fepetrany, na ny robots.txt-n'ny pejy web. Raha manana fahazoan-dalana avy amin'ny mpamoaka ianao,
 alefaso ny loharano iray amin'ny fanampiana ny kaodiny ao amin'ny `WLM_PERMITTED`, sarahina faingo, ao
 amin'ny bloc `env`: `"WLM_PERMITTED": "in,de"`.
 

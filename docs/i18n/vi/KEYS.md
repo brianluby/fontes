@@ -8,8 +8,10 @@ Hầu hết mọi nguồn trong Fontes đều hoạt động không cần khóa.
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Pháp: Judilibre (bản án) và Légifrance (văn bản quy phạm pháp luật) | Pháp bị tắt. `list_jurisdictions` hiển thị Pháp là không hoạt động. |
 | `WLM_US_GOVINFO_KEY` | Hoa Kỳ: tìm kiếm govinfo (phán quyết của tòa án liên bang, Statutes at Large, public laws) | Fontes dùng `DEMO_KEY` dùng chung: khoảng 10 lượt tìm kiếm mỗi ngày cho mỗi địa chỉ IP. Mở một bản án đã biết và US Code không cần khóa. |
-| `WLM_US_COURTLISTENER_KEY` | Tòa án tiểu bang Hoa Kỳ (`us-states`): các phán quyết của tòa tối cao và tòa phúc thẩm của cả 50 tiểu bang và DC, từ CourtListener | Án lệ tiểu bang Hoa Kỳ bị tắt. `list_jurisdictions` hiển thị nó là không hoạt động. |
+| `WLM_US_COURTLISTENER_KEY` | Tòa án tiểu bang Hoa Kỳ (`us-states`): các phán quyết của tòa tối cao và tòa phúc thẩm của cả 50 tiểu bang và DC, từ CourtListener | Thiếu nó thì phán quyết CourtListener bị tắt (`list_jurisdictions` hiển thị chúng là không hoạt động). Tòa án Illinois, South Dakota, Washington, West Virginia và Virginia, cùng các quyết định cũ hơn từ bản ghi của Lexifina, vẫn trả lời. |
 | `WLM_NZ_LEGISLATION_KEY` | New Zealand: văn bản pháp luật từ Parliamentary Counsel Office (legislation.govt.nz), cơ quan xuất bản chính thức | New Zealand vẫn trả lời từ bản ghi của Lexifina như trước (không phải cơ quan xuất bản chính thức, và có thể chậm hơn). |
+| `WLM_NZ_OPENLAW_KEY` | New Zealand: phán quyết của tòa án từ OpenLaw NZ (không chính thức; áp dụng điều khoản của OpenLaw; sử dụng phi thương mại). Bản sao kết thúc vào tháng 1 năm 2024 (kháng cáo ACC tại District Court: tháng 8 năm 2019) | Phán quyết của tòa án New Zealand bị tắt. |
+| `WLM_US_NY_KEY` | Luật New York (NYS Laws) từ trang NY Senate Open Legislation, legislation.nysenate.gov | Các đạo luật New York vẫn được trả lời từ hồ sơ của Lexifina (không phải nhà xuất bản chính thức, và có thể chậm cập nhật). |
 
 Khóa là tùy chọn. Bạn có thể thêm sau.
 
@@ -109,6 +111,18 @@ Tóm tắt điều khoản:
 - Fontes đọc phiên bản mới nhất của một đạo luật. Các phiên bản cũ (`get_law_on_date`, `get_law_history`) vẫn lấy từ bản ghi của Lexifina.
 - Khóa chỉ được gửi tới `api.legislation.govt.nz` và `www.legislation.govt.nz`, trong header, qua https. Khóa không được gửi tới địa chỉ nào khác, kể cả sau khi chuyển hướng.
 
+## New York: Open Legislation (miễn phí)
+
+New York cần khóa miễn phí riêng của bạn. Với khóa này, các đạo luật New York (NYS Laws) được đọc từ trang NY Senate Open Legislation, legislation.nysenate.gov. Không có khóa, New York vẫn trả lời từ hồ sơ của Lexifina.
+
+1. Lấy khóa miễn phí riêng của bạn từ trang NY Senate Open Legislation (legislation.nysenate.gov).
+2. Chạy **Thêm hoặc đổi khóa** và dán khóa đó làm khóa New York.
+
+Điều cần biết:
+
+- Khóa được gửi trong địa chỉ web (chuỗi truy vấn URL) tới legislation.nysenate.gov, phương thức duy nhất được API ghi chép. Khóa không được gửi tới bất kỳ địa chỉ nào khác, kể cả sau khi chuyển hướng.
+- Người duy trì Fontes đã đọc trang điều khoản của New York vào ngày 2026-12-02 và không thấy điều gì hạn chế việc sử dụng này.
+
 ## Nơi lưu khóa
 
 - **Trình cài đặt hoặc thủ công:** dưới dạng văn bản thuần trong tệp cấu hình MCP của từng ứng dụng, trong khối `env` của
@@ -163,7 +177,7 @@ Giá trị rỗng được tính là không có khóa.
 Đây không phải là khóa API, và trình cài đặt không đặt giá trị này. **Chỉ đặt nếu chính bạn có
 sự cho phép đó.**
 
-Một số nguồn mặc định bị tắt vì điều khoản hoặc robots.txt của chúng cấm sử dụng tự động khi chưa được
+Một số nguồn mặc định bị tắt vì điều khoản của chúng, hoặc robots.txt của trang web, cấm sử dụng tự động khi chưa được
 phép. Nếu bạn được bên công bố cho phép, hãy bật một nguồn bằng cách thêm mã của nguồn đó vào
 `WLM_PERMITTED`, phân tách bằng dấu phẩy, trong khối `env`: `"WLM_PERMITTED": "in,de"`.
 

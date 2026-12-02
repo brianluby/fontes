@@ -47,6 +47,10 @@ liggéey, te dara du dem fa.
 
 **5. Caabi Nouvelle-Zélande (su ko nga defee rekk).** `WLM_NZ_LEGISLATION_KEY` dafay yónnee rekk ci `api.legislation.govt.nz` ak `www.legislation.govt.nz`, ci kanam bu requête bi, te du yónnee ci adresse web benn yoon. Fontes du toog ci redirection ak moo, te ay erreur yu sàmm yépp du ko dellu.
 
+**6. Caabi OpenLaw (su ko nga defee rekk).** `WLM_NZ_OPENLAW_KEY` mooy sa caabi bu ñu joxe ci neen bu nga jënd ci https://www.openlaw.nz/api-key. Dafay yónnee rekk ci `api.openlaw.nz`, te du yónnee ci benn serwëer bu des. Sa wut ak sa citation yi ci àtte yi Nouvelle-Zélande dañuy dem foofu itam. OpenLaw NZ dafa jëfandikoo ko benn organisasiyon bu ñu defar ci xérê, waaye du ci ñi defar Fontes, te sàrt yi ci mooy topp.
+
+**7. Caabi bu New York (rekk bu nga ko defee).** `WLM_US_NY_KEY` mooy sa caabi bu amul fay ci sit bi NY Senate Open Legislation. Ñu yonnee ko rekk ba `legislation.nysenate.gov`. Mu jaare ci adrês web bi (URL query), ndaxte mooy kaw yoon bu API bi ñu bind. Fontes du topp redirect bi ak ko, te bu ñu dégg ko ci sam bopp, du ko tëral. Njiitu Fontes bi dafa jàng sahifa bu New York bi ci kàddu yi (terms) 2026-12-02, te gisul dara bu tëral lii.
+
 ## Fu muy dem ak ñaata diir lañu koy denc
 
 Limu jëfandikoo yi ak yégle njuumte yi dañuy dem ci ab serwëer bu tuuti bu defarkatu Fontes bi di

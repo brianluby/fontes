@@ -8,8 +8,10 @@ Fontes-daky çeşmeleriň hemmesi diýen ýaly açarsyz işleýär. Dördüsine 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Fransiýa: Judilibre (kazyýet çözgütleri) we Légifrance (kanunçylyk) | Fransiýa öçük. `list_jurisdictions` ony işjeň däl diýip görkezýär. |
 | `WLM_US_GOVINFO_KEY` | Amerikanyň Birleşen Ştatlary: govinfo gözlegi (federal kazyýet çözgütleri, Statutes at Large, public laws) | Fontes umumy `DEMO_KEY` ulanýar: bir IP salgy üçin günde takmynan 10 gözleg. Belli bir çözgüdi açmak we US Code üçin açar gerek däl. |
-| `WLM_US_COURTLISTENER_KEY` | ABŞ-nyň ştat kazyýetleri (`us-states`): CourtListener-den ähli 50 ştatyň we DC-niň ýokary we apellýasiýa kazyýetleriniň çözgütleri | ABŞ ştatlarynyň kazyýet tejribesi öçük. `list_jurisdictions` ony işjeň däl hökmünde görkezýär. |
+| `WLM_US_COURTLISTENER_KEY` | ABŞ-nyň ştat kazyýetleri (`us-states`): CourtListener-den ähli 50 ştatyň we DC-niň ýokary we apellýasiýa kazyýetleriniň çözgütleri | Onsuz CourtListener çözgütleri öçük (`list_jurisdictions` olary işjeň däl hökmünde görkezýär). Illinoýs, Günorta Dakota, Washington, West Virginia we Virginia kazyýetleri we Lexifina-nyň ýazgysyndan gelýän köne çözgütler entek jogap berýär. |
 | `WLM_NZ_LEGISLATION_KEY` | Täze Zelandiýa: Parliamentary Counsel Office-iň kanunlary (legislation.govt.nz), resmi neşirýat | Täze Zelandiýa öňki ýaly entek Lexifina-nyň ýazgysyndan jogap berýär (resmi neşirýat däl we yza galyp biler). |
+| `WLM_NZ_OPENLAW_KEY` | Täze Zelandiýa kazyýet kararlary: OpenLaw NZ (resmi däl; OpenLaw-yň şertleri ulanylýar; kommersiýa däl ulanylyş). Nusga 2024-nji ýylyň ýanwarynda gutarýar (District Court-da ACC şikaýatlary: 2019-njy ýylyň awgusty) | Täze Zelandiýanyň kazyýet kararlary öçürilen. |
+| `WLM_US_NY_KEY` | Nýu-Yorkuň kanunçylygy (NYS Laws) NY Senate Open Legislation sahypasyndan, legislation.nysenate.gov | Nýu-Yorkuň kanunlary entek Lexifina ýazgysyndan jogap berýär (resmi neşirçi däl we gijikdirilip biler). |
 
 Açarlar islege bagly. Olary soňra goşup bilersiňiz.
 
@@ -119,6 +121,18 @@ Bu açar bilen Täze Zelandiýanyň kanunçylygy (kanunlar we düzgünler) resmi
 - Fontes kanunyň iň täze wersiýasyny okaýar. Öňki wersiýalar (`get_law_on_date`, `get_law_history`) entek Lexifina-nyň ýazgysyndan gelýär.
 - Açar diňe `api.legislation.govt.nz` we `www.legislation.govt.nz`-a, sähelçede, https arkaly iberilýär. Gaýtadan ugradylandan soň-da başga salgylara iberilmeýär.
 
+## Nýu-York: Open Legislation (mugt)
+
+Nýu-Yorka öz mugt açaryňyz gerek. Onuň bilen Nýu-Yorkuň kanunlary (NYS Laws) NY Senate Open Legislation sahypasyndan, legislation.nysenate.gov okalýar. Onsuz Nýu-York entek Lexifina ýazgysyndan jogap berýär.
+
+1. NY Senate Open Legislation sahypasyndan (legislation.nysenate.gov) öz mugt açaryňyzy alyň.
+2. **Açarlary goş ýa-da üýtget** işlediň we ony Nýu-Yorkuň açary hökmünde giriziň.
+
+Bilmeli zatlar:
+
+- Açar web salgysynda (URL-iň query bölegi) legislation.nysenate.gov-a iberilýär, bu API-niň ýeke resminama görnüşli usuly. Başga hiç bir salgya, hatda gaýtadan ugrukdyrmadan soňam iberilmeýär.
+- Fontes-iň saklaýjysy 2026-12-02-de Nýu-Yorkuň şertleri sahypasyny okady we bu ulanylyşy çäklendirýän hiç zat tapmady.
+
 ## Açarlar nirede saklanýar
 
 - **Gurnaýjy arkaly ýa-da el bilen:** her programmanyň MCP sazlama faýlynda, `fontes`
@@ -176,7 +190,7 @@ Boş baha açar ýok hasaplanýar.
 
 Bu API açary däl we gurnaýjy ony sazlamaýar. **Ony diňe özüňizde şol rugsat bar bolsa goýuň.**
 
-Käbir çeşmeler adaty ýagdaýda öçük, sebäbi olaryň şertleri ýa-da robots.txt faýly rugsatsyz
+Käbir çeşmeler adaty ýagdaýda öçük, sebäbi olaryň şertleri, ýa-da web sahypasynyň robots.txt faýly, rugsatsyz
 awtomatik ulanylyşy gadagan edýär. Eger neşir edijiden rugsadyňyz bar bolsa, çeşmäniň kodyny
 `env` blokundaky `WLM_PERMITTED` içine otur bilen bölüp goşup, ony açyň:
 `"WLM_PERMITTED": "in,de"`.

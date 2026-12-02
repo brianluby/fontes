@@ -29,6 +29,8 @@
  "key_us": "Ameerika Ühendriigid: api.data.gov võti",
  "key_us_cl": "Ameerika Ühendriigid: CourtListener võti",
  "key_nz": "Uus-Meremaa: õigusaktide võti",
+ "key_nz_openlaw": "Uus-Meremaa: OpenLaw võti (kohtulahendid)",
+ "key_us_ny": "New York: Open Legislation võti (seadused)",
  "keys_saved": "Võtmed salvestati. Nende kasutamiseks sulgege oma rakendused ja avage need uuesti.",
  "keys_unchanged": "Ühtegi võtit ei muudetud.",
  "keys_no_apps": "Fontes pole veel üheski rakenduses seadistatud. Paigaldage see kõigepealt.",

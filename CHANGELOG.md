@@ -2,6 +2,38 @@
 
 Plain-language notes for each release. Newest first.
 
+## 0.1.6 (2026-12-02)
+
+**New**
+
+- New York legislation, live from the NY Senate Open Legislation site (legislation.nysenate.gov), with
+  your own free key (`WLM_US_NY_KEY`; the installers ask for it). The key is sent only to
+  legislation.nysenate.gov, in the web address, the API's only documented method. The Fontes maintainer read New York's
+  terms page on 2026-12-02 and found nothing restricting this use. Without a key, New York
+  answers from Lexifina's record as before.
+- New Zealand court decisions from OpenLaw NZ, with your own free key (`WLM_NZ_OPENLAW_KEY`, from
+  https://www.openlaw.nz/api-key; the installers ask for it). OpenLaw's terms apply, use is non-commercial, and the
+  source is unofficial. Its copy of court decisions ends in January 2024 (District Court ACC appeals: August 2019).
+  The key is sent only to api.openlaw.nz.
+- US state statutes: `us-states` now searches and reads the statutes of 49 states and DC (not New Mexico) without a
+  key. Five states are read live (below), and New York with your own key. The other states come from Lexifina's
+  record, which is not the official publisher and can be behind it. Pass the state as a filter. Some states are only
+  partly held or come from older copies; those answers say so.
+- Statutes read live, with no key: Florida, Pennsylvania and Virginia from the official sites, and Minnesota and
+  Montana from the legislatures' web sites. Minnesota and Montana have no word search, that web text is not the
+  official version, and the printed one prevails.
+- State court opinions read live, with no key, from the courts' own sites: Illinois, South Dakota, Washington (about
+  the last 14 days), West Virginia (by case name or docket) and Virginia (no text search). Older state decisions come
+  from Lexifina's record, which is not the official publisher. Other states still need your own CourtListener token.
+- A citation that names two or more sections of a state read live now answers the first one and lists the sections
+  it did not read.
+- Vermont citations are now found by section number.
+- The README has a US map of what each state offers.
+- When a search result is cut short, it now says "showing N of M entries; pass `keyword` to narrow the list".
+- State citations such as "Cal. Bus. & Prof. Code § 16600", "N.Y. Penal Law § 125.25" and "720 ILCS 5/9-1" are
+  understood in `search_legislation` and `get_law_on_date`. Only a section with exactly that number, in the code or
+  title named, is given as the answer.
+
 ## 0.1.5 (2026-12-01)
 
 **New**

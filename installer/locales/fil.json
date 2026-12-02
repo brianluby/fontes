@@ -29,6 +29,8 @@
  "key_us": "United States: api.data.gov key",
  "key_us_cl": "United States: CourtListener key",
  "key_nz": "New Zealand: key ng legislation",
+ "key_nz_openlaw": "New Zealand: OpenLaw key (mga desisyon ng hukuman)",
+ "key_us_ny": "New York: Open Legislation key (mga batas)",
  "keys_saved": "Na-save ang mga key. Isara at buksan muli ang iyong mga app para magamit ang mga ito.",
  "keys_unchanged": "Walang binagong key.",
  "keys_no_apps": "Hindi pa naka-set up ang Fontes sa anumang app. I-install muna ito.",

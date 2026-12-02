@@ -29,6 +29,8 @@
  "key_us": "ABŞ: api.data.gov açarı",
  "key_us_cl": "ABŞ: CourtListener açarı",
  "key_nz": "Yeni Zelandiya: qanunvericilik açarı",
+ "key_nz_openlaw": "Yeni Zelandiya: OpenLaw açarı (məhkəmə qərarları)",
+ "key_us_ny": "Nyu-York: Open Legislation açarı (qanunlar)",
  "keys_saved": "Açarlar saxlanıldı. Onlardan istifadə etmək üçün proqramlarınızı bağlayıb yenidən açın.",
  "keys_unchanged": "Heç bir açar dəyişdirilmədi.",
  "keys_no_apps": "Fontes hələ heç bir proqramda quraşdırılmayıb. Əvvəlcə onu quraşdırın.",

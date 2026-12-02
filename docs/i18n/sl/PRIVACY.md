@@ -45,6 +45,10 @@ sama od sebe.
 
 **5. Novozelandski ključ (samo če ga nastavite).** `WLM_NZ_LEGISLATION_KEY` se pošlje samo na `api.legislation.govt.nz` in `www.legislation.govt.nz`, v glavi zahtevka in nikoli v spletnem naslovu. Fontes z njim ne sledi nobeni preusmeritvi, njegova lastna sporočila o napakah pa ga ne ponavljajo.
 
+**6. Ključ OpenLaw (samo če ga nastavite).** `WLM_NZ_OPENLAW_KEY` je vaš lasten brezplačen ključ z https://www.openlaw.nz/api-key. Pošlje se samo na `api.openlaw.nz`, nikoli na kateri koli drug gostitelj. Vaša iskanja in navedbe sodnih odločb Nove Zelandije gredo prav tako tja. OpenLaw NZ upravlja dobrodelna organizacija, ne razvijalci orodja Fontes, in veljajo njegovi pogoji.
+
+**7. Ključ za New York (samo če ga nastavite).** `WLM_US_NY_KEY` je vaš lasten brezplačen ključ s spletnega mesta NY Senate Open Legislation. Pošlje se samo na `legislation.nysenate.gov`. Potuje v spletnem naslovu (poizvedbeni niz URL), ker je to edini dokumentirani način API-ja. Fontes z njim ne sledi preusmeritvi, njegova lastna sporočila o napakah ga ne ponavljajo. Vzdrževalec Fontes je 2026-12-02 prebral strani s pogoji za New York in ni našel ničesar, kar bi to uporabo omejevalo.
+
 ## Kam gredo podatki in kako dolgo se hranijo
 
 Števci uporabe in prijave napak gredo na majhen strežnik, ki ga upravlja razvijalec orodja

@@ -45,8 +45,10 @@ Für fast jede Rechtsordnung nicht. Einige Quellen benötigen einen kostenlosen 
 - **Vereinigte Staaten:** optional. Die Suche in der Rechtsprechung funktioniert ohne Schlüssel, aber
   der gemeinsame Demo-Schlüssel erlaubt nur etwa 10 Suchen pro Tag und IP-Adresse. Ein kostenloser
   api.data.gov-Schlüssel in `WLM_US_GOVINFO_KEY` erhöht diese Grenze.
-- **Gerichte der US-Bundesstaaten:** ja. Die Rechtsprechung der Bundesstaaten (`us-states`) ist aus, bis Sie `WLM_US_COURTLISTENER_KEY` auf Ihr eigenes kostenloses CourtListener-API-Token setzen. CourtListener wird von der gemeinnützigen Organisation Free Law Project betrieben; es ist keine amtliche Quelle, und jede Antwort sagt das.
+- **Gerichte der US-Bundesstaaten:** teilweise. Entscheidungen der obersten und Berufungsgerichte der Bundesstaaten (`us-states`) kommen von CourtListener, sobald Sie `WLM_US_COURTLISTENER_KEY` auf Ihr eigenes kostenloses API-Token setzen. Illinois, South Dakota, Washington, West Virginia und Virginia werden direkt von den Websites der Gerichte gelesen, ältere Entscheidungen stammen aus Lexifinas Rechtsbestand, ohne Schlüssel. CourtListener wird von der gemeinnützigen Organisation Free Law Project betrieben; es ist keine amtliche Quelle, und jede Antwort sagt das.
 - **Neuseeland:** optional. Ohne Schlüssel wird die neuseeländische Gesetzgebung weiterhin aus Lexifinas Rechtsbestand beantwortet, wie bisher. Mit `WLM_NZ_LEGISLATION_KEY` (Ihr eigener kostenloser Schlüssel des Parliamentary Counsel Office, per E-Mail an contact@pco.govt.nz) liest Fontes die Gesetze von legislation.govt.nz. Der Schlüssel ist persönlich und wird nur an diese Website und ihre API gesendet.
+- **Gerichtsentscheidungen aus Neuseeland:** optional. Mit `WLM_NZ_OPENLAW_KEY` (Ihr eigener kostenloser Schlüssel von https://www.openlaw.nz/api-key) kann Fontes Gerichtsentscheidungen aus Neuseeland bei OpenLaw NZ suchen und lesen. Es gelten die Bedingungen von OpenLaw, die Nutzung ist nicht kommerziell, und die Quelle ist inoffiziell. Der Bestand endet im Januar 2024 (ACC-Berufungen beim District Court: August 2019). Der Schlüssel wird nur an api.openlaw.nz gesendet.
+- **New Yorker Gesetze:** optional. New York braucht Ihren eigenen kostenlosen Schlüssel von der Seite NY Senate Open Legislation (legislation.nysenate.gov). Setzen Sie ihn als `WLM_US_NY_KEY`, dann liest Fontes die New Yorker Gesetze von dieser Seite; ohne ihn beantworten sie weiterhin aus Lexifinas Rechtsbestand. Der Schlüssel wird in der Webadresse an legislation.nysenate.gov gesendet, die einzige dokumentierte Methode der API, und sonst nirgends hin. Der Betreuer von Fontes hat die Nutzungsbedingungen von New York am 2026-12-02 gelesen und nichts gefunden, was diese Nutzung einschränkt.
 
 Setzen Sie diese als Umgebungsvariablen für den Fontes-Server in den MCP-Einstellungen Ihrer App.
 Die Installationsprogramme fragen nach der Installation danach, und ihr Starter
@@ -80,7 +82,7 @@ reicht.
 
 Lexifina vertritt die Auffassung, dass amtliche Rechtstexte nicht urheberrechtlich geschützt sind;
 deshalb kopiert es in einigen Ländern Websites, deren Nutzungsbedingungen oder robots.txt Fontes selbst
-respektiert. Fontes respektiert sie weiterhin für alles, was es selbst abruft; was über Lexifina kommt,
+respektiert. Fontes respektiert weiterhin robots.txt für Webseiten und die Nutzungsbedingungen jeder Quelle für alles, was es selbst abruft; was über Lexifina kommt,
 folgt Lexifinas eigener Einschätzung, die für jedes Land in deren Repositories festgehalten ist. Einige
 schränken die Nutzung ein (Kenias Herausgeber: CC BY-NC). Für diese Quellen gehen Ihre Suchbegriffe,
 Zitate und Daten an den Server von Lexifina. Setzen Sie `WLM_LEXIFINA=0`, um es abzuschalten. Der

@@ -1,4 +1,4 @@
-"""United States, state courts: opinions of the supreme and appellate courts of all 50 states
+"""United States, states: statutes from Lexifina's record (not the official publishers) and opinions of the supreme and appellate courts of all 50 states
 and DC from CourtListener (Free Law Project). NON-OFFICIAL source: there is no official
 source that covers state case law; each state court posts its own opinions, mostly as PDFs.
 
@@ -29,9 +29,10 @@ import os
 import re
 from urllib.parse import parse_qs, urlparse
 
-from .. import _http
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
-from ..models import Decision, DecisionHit, Results
+from .. import _http, lexifina, us_cite, us_courts, us_law
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, kind_of
+from ..models import Decision, DecisionHit, LawHit, Provision, Results
+from .lexifina_countries import _as_of, _Lexifina
 
 ROOT = "https://www.courtlistener.com"
 API = f"{ROOT}/api/rest/v4"
@@ -87,7 +88,7 @@ def _key() -> str:
 
 
 def _state(v) -> str:
-    s = re.sub(r"\s+", " ", str(v or "")).strip()
+    s = re.sub(r"[\s-]+", " ", str(v or "")).strip()   # "new-york" is "New York"
     code = s.upper() if s.upper() in _COURTS else _NAMES.get(s.lower(), "")
     if not code:
         raise BadRequest("state must be a US state or DC, as a two-letter code or a name "
@@ -172,42 +173,456 @@ SOURCE = Source(
 )
 
 
+LAW_SOURCE = Source(
+    "Lexifina global law record (publishers: the state legislatures and code commissions)",
+    lexifina.REPO, covers=("legislation",), official=False,
+    licence="Lexifina's tools and tables CC0; the law text under each publisher's terms",
+    warning=lexifina.CREDIT,
+    rate_limit="60 calls/min and 10,000/day per address, one at a time (documented 2026-11-27)",
+    terms_url="https://github.com/lexifina/global-law/blob/main/LICENSE.md")
+
+class _StateLaw(_Lexifina):
+    def __init__(self, slug: str):
+        self._slug = f"united-states/{slug}"
+
+
+_LAWS = {}      # state slug -> _StateLaw
+
+
+def _law(slug: str) -> _StateLaw:
+    if slug == "new-mexico":
+        raise BadRequest("New Mexico's statutes are not in Lexifina's record; see nmonesource.com.")
+    return _LAWS.setdefault(slug, _StateLaw(slug))
+
+
+def _key_hint(slug: str) -> str:
+    """For a state whose live text needs the user's own key and that key is not set: say so, on the record's answers."""
+    m = us_law.LAW.get(slug)
+    if m is None or getattr(m, "enabled", lambda: True)():
+        return ""
+    return (f"A free key from the {m.SOURCE.name} site, set as {m.ENV}, gives the live official text of "
+            f"{slug.replace('-', ' ').title()} statutes.")
+
+
+def _live_id_hint(slug: str, cite) -> str:
+    """For a citation on a state whose live id carries its provision (New York) while the user's key is set: how to read
+    the live text. Says what the module accepts and makes no request; the code is never guessed from the citation."""
+    m = us_law.live(slug)
+    if not cite or m is None or slug not in us_law.PROVISION_IN_ID:
+        return ""
+    return (f"Your {m.ENV} key is set, so the live official text of {slug.replace('-', ' ').title()} is available from "
+            f"{m.SOURCE.name}. Read a section with get_legislation_provision, with the id {_LIVE_ID_FORM.format(slug=slug)}, "
+            "where <code> is the law's three-letter code and <section> is the section number as the table of contents shows "
+            f"it (for example us-live/{slug}/PEN/130.35). List a law's sections with get_legislation_toc with the id "
+            f"us-live/{slug}/<code>. This tool has no list of the law codes, and none was guessed from your citation.")
+
+
+_LIVE_ID_FORM = "us-live/{slug}/<code>/<section>"
+
+
+def _note(slug: str, note: str = "") -> str:
+    return " ".join(x for x in (us_cite.note(slug), _key_hint(slug), note) if x)
+
+
+def _act(id) -> tuple[str, str]:
+    """(act folder, state slug) of an id from search_legislation."""
+    if not lexifina.enabled():
+        raise BadRequest("Lexifina's record is off (WLM_LEXIFINA=0); only live ids 'us-live/<state>/...' work.")
+    m = re.fullmatch(r"(united-states/([a-z-]+)/(?:acts|statutes)/[\w./-]+?)(?:\.md)?/?", str(id or "").strip())
+    if not m or m[2] not in {n.replace(" ", "-") for n in _NAMES} or ".." in m[1]:
+        raise BadRequest("id is a state act's path from search_legislation, e.g. 'united-states/texas/acts/penal-code'.")
+    return m[1], m[2]
+
+
+def _live(id) -> tuple[object, str, str] | None:
+    """(module, slug, id inside the module) of a live id "us-live/<slug>/<id>", or None for any other id."""
+    ref = str(id or "").strip()
+    if not ref.startswith("us-live/"):
+        return None
+    m = re.fullmatch(r"us-live/([a-z-]+)/([\w./-]+)", ref)
+    if not m or ".." in m[2]:
+        raise BadRequest("a live id looks like 'us-live/florida/768', as returned by search_legislation.")
+    mod = us_law.LAW.get(m[1])
+    if mod is None:
+        raise BadRequest(f"no live source for '{m[1]}'; live states: {', '.join(sorted(us_law.live())) or 'none'}.")
+    return mod, m[1], m[2]
+
+
+def _official(mod, note: str = "") -> str:
+    """Label for an answer read from the state's own site."""
+    return " ".join(x for x in (f"Official source, read live: {mod.SOURCE.name} ({mod.SOURCE.url}).", note) if x)
+
+
+async def _live_call(mod, fn: str, *a, **kw):
+    f = getattr(mod, fn, None)
+    if f is None:
+        raise BadRequest(f"{mod.SOURCE.name} has no '{fn}'; this is not faked from the record.")
+    return await f(*a, **kw)
+
+
+def _chapter_only(slug: str, section: str) -> BadRequest:
+    """The answer to a chapter number given where a section was needed (Florida: 1 to 1999)."""
+    n = int(section)
+    if 1 <= n <= 1999:
+        return BadRequest(f"'{n}' is a chapter, not a section. Read the chapter with get_legislation_toc or "
+                          f"get_legislation_text on the id 'us-live/{slug}/{n}', or search a section number such as {n}.81.")
+    return BadRequest(f"'{n}' is a chapter number out of range (chapters run from 1 to 1999), and a chapter is not a "
+                      "section anyway. Search a section number such as 768.81.")
+
+
+def _record_hint(slug: str) -> str:
+    return (f" Lexifina's record of {slug.replace('-', ' ').title()} is a separate, unofficial option: "
+            f"search_legislation with the same words on a record id 'united-states/{slug}/acts/...'.")
+
+
+_RECORD_TAG = "[Lexifina's record, not official] "
+
+
+def _mark_record(items) -> None:
+    """Prefix each Lexifina hit's title with the record tag, once."""
+    for h in items:
+        if not h.title.startswith(_RECORD_TAG):
+            h.title = _RECORD_TAG + h.title
+
+
+_REC = us_courts.LEXIFINA_STATE     # Lexifina's record of older state decisions (not official), or None
+
+
 class UnitedStatesStates(Jurisdiction):
     code = "us-states"
-    name = "United States (state courts)"
+    name = "United States (states)"
     languages = ("en",)
     aliases = ("us states", "us-state", "state courts")
-    sources = (SOURCE,)
+
+    @property
+    def sources(self):
+        """Every source in play."""
+        if "_narrowed" in self.__dict__:
+            return self.__dict__["_narrowed"]
+        return (SOURCE, LAW_SOURCE, *(m.SOURCE for m in us_law.live().values()), *us_courts.SOURCES,
+                *([_REC.SOURCE] if _REC else []))
+
+    @sources.setter
+    def sources(self, value):         # server._scoped narrows a copy to the sources that answered
+        self.__dict__["_narrowed"] = tuple(value)
+
+    lexifina_legislation = True    # the statutes; the court opinions are CourtListener's
+    via_lexifina = False
+    legislation_filters = {"state": "required: a state or DC, two-letter code or name ('CA', 'New York')"}
     caselaw_filters = {
         "state": "a state or DC, two-letter code or name ('TX', 'New York'): its supreme court "
                  "and appellate courts. Default: all 50 states and DC",
+        "court": "with Lexifina's record only: 'appellate' or 'other-courts'",
+        "source": "'lexifina' asks for Lexifina's record of older decisions (not official; its end date is "
+                  "in every answer; the state is then required). Default: the state's own court site if "
+                  "Fontes reads one, else CourtListener with your key, else Lexifina's record",
         "year_from": "YYYY, filed on or after",
         "year_to": "YYYY, filed on or before",
     }
-    min_interval = {"www.courtlistener.com": 1.0}
+    min_interval = {"www.courtlistener.com": 1.0, **us_law.MIN_INTERVALS, **us_courts.MIN_INTERVALS,
+                    **(_REC.MIN_INTERVAL if _REC else {})}
     gaps = (
-        ("State statutes and codes: not in CourtListener, and not live from the legislatures. "
-         "Lexifina's record (not the official publisher) has statutes for 49 states (not New Mexico), "
-         "DC, American Samoa, Guam and the Northern Mariana Islands, readable with get_law_on_date "
-         "and get_law_history (Arkansas: catalogue entries only; Wyoming: as enacted)"),
+        ("State statutes and codes: most states' come from Lexifina's record (not the official publisher), not "
+         "live; the notes name the states read live from the official site. Not New Mexico; Arkansas, Hawaii, Mississippi and Rhode Island only in small part. "
+         "A citation may find nothing there or in Maine and Vermont: search by words instead"),
         ("State trial courts: mostly not published online, so mostly not covered (a few are: "
          "e.g. Delaware Chancery and Superior Court, Massachusetts Superior Court)"),
         ("Free accounts allow 5 requests a minute and 125 a day: a search is 1 request, a "
          "decision 2"),
         "Federal courts: use jurisdiction 'us' (official sources: govinfo, supremecourt.gov)",
     )
-    samples = {"caselaw_query": "duty of care", "decision_id": "10348460"}
+    samples = {"caselaw_query": "duty of care", "decision_id": "10348460",
+               "legislation_query": "murder", "law_id": "united-states/texas/acts/penal-code", "provision": "19.02",
+               "legislation_filters": {"state": "TX"}}
 
-    # Off until the user's own token is set: no tool is offered and list_jurisdictions says why.
+    # Case law is off until the user's own token is set; statutes are off with WLM_LEXIFINA=0.
     def supports(self, method: str) -> bool:
-        return bool(_key()) and super().supports(method)
+        if kind_of(method) == "legislation":
+            on = lexifina.enabled() or bool(us_law.live())
+        else:
+            on = bool(_key()) or bool(us_courts.COURTS) or (_REC is not None and lexifina.enabled())
+        return on and super().supports(method)
+
+    def sources_used(self, method, args, result):
+        """The sources that answered this call, so the warnings name only those (None: all)."""
+        search = method.startswith("search_")
+        refs = [str(h.id) for h in result.items] if search else [str(args[0])]
+        used = []
+        live = None
+        if search and "Official court site, read live" in result.note:   # the live court answered too, even if only record ids came back
+            live = next((m for m in us_courts.COURTS.values() if m.SOURCE.name in result.note), None)
+            if live is not None:
+                used.append(live.SOURCE)
+        record_off = "Lexifina's record of older decisions was NOT searched" in result.note
+        for ref in refs or [""]:
+            ref = ref.strip()
+            if ref.startswith("us-live/"):
+                mod = us_law.LAW.get(ref.split("/")[1])
+            elif ref.startswith("us-court/"):
+                mod = us_courts.COURTS.get(ref.split("/")[1])
+            elif search and not refs and kind_of(method) == "legislation":
+                mod = None      # no hits: search_legislation recorded which path answered (answered_by)
+            elif search and not refs and "Lexifina's record" in result.note and any(
+                    m.SOURCE.name in result.note for m in us_courts.COURTS.values()):   # live and record, no hits
+                for m in (next(m for m in us_courts.COURTS.values() if m.SOURCE.name in result.note),
+                          None if record_off else _REC):
+                    if m is not None and m.SOURCE not in used:
+                        used.append(m.SOURCE)
+                continue
+            elif ref.startswith("lexifina-court/") or (search and not refs and "Lexifina's record" in result.note):
+                mod = _REC
+            elif search and not refs:   # no hits: the label the answer carries says which source it read
+                mod = next((m for m in (*us_law.LAW.values(), *us_courts.COURTS.values())
+                            if m.SOURCE.name in result.note), None)
+            else:
+                mod = None
+            src = mod.SOURCE if mod is not None else (
+                (getattr(result, "answered_by", None) if search and not refs else None)
+                or (LAW_SOURCE if kind_of(method) == "legislation" else SOURCE))
+            if src not in used:
+                used.append(src)
+        return used
+
+    async def search_legislation(self, query, *, limit, page, filters):
+        """A citation naming several sections of a live state answers the first and says the others were not read."""
+        code = _state(filters["state"]) if filters.get("state") else ""
+        slug = next((n for n, c in _NAMES.items() if c == code), "").replace(" ", "-")
+        several = us_cite.several(query or "", slug in us_law.CITE_LEAD) if us_law.live(slug) is not None and us_cite.parse(query or "", slug) else None
+        if not several:
+            return await self._search_legislation(query, limit=limit, page=page, filters=filters)
+        first_query, first, others = several
+        r = await self._search_legislation(first_query, limit=limit, page=page, filters=filters)
+        r.note = (f"The citation names more than one section and only the first, {first}, was read. "
+                  f"Not read: {', '.join(others)}. Search again for each of them. " + (r.note or "")).strip()
+        return r
+
+    async def _search_legislation(self, query, *, limit, page, filters):
+        if not filters.get("state"):
+            raise BadRequest("filters must name one state, e.g. {'state': 'CA'}.")
+        if not (query or "").strip():
+            raise BadRequest("give search words or a citation, e.g. 'noncompete' or 'Penal Code 19.02'.")
+        code = _state(filters["state"])
+        slug = next(n for n, c in _NAMES.items() if c == code).replace(" ", "-")
+        cite = us_cite.parse(query, slug)
+        live = us_law.live(slug)
+        if live is not None and slug in us_law.CHAPTER_ONLY:       # a chapter number alone, with or without "section"
+            m = re.fullmatch(r"(?:(?:section|sec|s)\.?\s*|§\s*)?(\d{1,4})\.?", query.strip(), flags=re.I)
+            if m:
+                raise _chapter_only(slug, m[1])
+        if live is not None:
+            live_res = await self._search_live(live, slug, query, cite, limit, page)
+            if live_res is not None:
+                live_res.answered_by = live.SOURCE
+                return live_res
+        other_code = bool(cite and live is not None and us_law.CITE_TO_ID.get(slug)
+                          and not set(cite[1]) <= us_law.CITE_WORDS.get(slug, frozenset()))
+        if not lexifina.enabled():
+            state = slug.replace('-', ' ').title()
+            if live is None or hasattr(live, "ENV"):      # no live source, or one that needs the user's own key (New York)
+                raise BadRequest(f"no key-free live source for {state} and Lexifina's record is off (WLM_LEXIFINA=0).")
+            src = live.SOURCE.name.split(' (')[0]
+            if other_code:
+                raise BadRequest(f"the citation names a code that {src}, the live source for {state}, does not hold, and "
+                                 "Lexifina's record is off (WLM_LEXIFINA=0), so nothing answers it.")
+            raise BadRequest(f"{src}, the live source for {state}, did not answer this search, and Lexifina's record is "
+                             "off (WLM_LEXIFINA=0), so nothing else answers it.")
+        law = _law(slug)
+        other = ""
+        if other_code:
+            named = query[:max(query.rfind(cite[3]), 0)].strip(" \u00a7.,:;-") or " ".join(cite[1])
+            other = ("No live lookup was made: the citation names the \"" + named + "\", which is not the code this "
+                     f"source holds ({live.SOURCE.name.split(' (')[0]}), so nothing was looked up there for that number. "
+                     "Search again with the state's own citation form, or with words from the section.")
+        found = await us_cite.rows(*cite) if cite and page == 1 else []
+        if found:
+            many = "" if len(found) == 1 else (f"{len(found)} codes or titles have a section with that number: check which "
+                                               "one was meant (add the code's name or title to the query). ")
+            res = Results(items=[LawHit(id=r["path"].rsplit("/", 1)[0], title=r["heading"] or r["path"],
+                                        snippet=f"provision: {r['path'].rsplit('/', 1)[-1].removesuffix('.md')}",
+                                        url=lexifina.REPO) for r in found[:limit]],
+                          total=None, note=_note(slug, " ".join(x for x in (other, many + "Matched by section number in Lexifina's record. "
+                                                  + _live_id_hint(slug, cite)) if x)))
+            res.answered_by = LAW_SOURCE
+            return res
+        r = await law.search_legislation(query, limit=limit, page=page, filters={})
+        r.answered_by = LAW_SOURCE
+        if cite:
+            # the record may hold the section only inside its whole-chapter file ('562A.12' inside ch-562a): say so, and say
+            # that the section itself was not found by its number
+            head = re.split(r"[.:\-]", cite[3])[0].lower()
+            chap = [h for h in r.items if head and str(h.id).rstrip("/").rsplit("/", 1)[-1].lower().split("-")[-1] == head]
+            for h in chap:
+                h.snippet = ("chapter containing this number may hold it; the section was not found by its number. Read the "
+                             "chapter with get_legislation_text on this id and look for it there. " + h.snippet).strip()
+            r.items = [*chap, *(h for h in r.items if h not in chap)]
+        first = other
+        if not other and cite and page == 1:       # the record was asked for the number (page 1) and holds no such section
+            first = ("No section with that number was found in Lexifina's record; these only contain the words."
+                     if slug in us_law.PROVISION_IN_ID else
+                     "No section with that number was found; these only contain the words.")
+        r.note = _note(slug, " ".join(x for x in (first, r.note, _live_id_hint(slug, cite)) if x))
+        return r
+
+    async def _live_read(self, mod, slug, fn, *a):
+        """A live read: a failure is reported as one, never swapped for the record."""
+        try:
+            return await _live_call(mod, fn, *a)
+        except SourceError as e:
+            raise SourceError(f"{mod.SOURCE.name} failed: {str(e).rstrip().rstrip('.')}.{_record_hint(slug)}", getattr(e, "status", "")) from e
+
+    async def _record_for_citation(self, slug, cite, room):
+        """(hits, note) from Lexifina's record for the section a live citation named: labelled as the record, never
+        official. A failure or no hit only adds a note; it never fails the live answer."""
+        if not lexifina.enabled():
+            return [], "Lexifina's record was not asked (WLM_LEXIFINA=0)."
+        try:
+            found = await us_cite.rows(cite[0], [], cite[2], cite[3])
+        except (SourceError, NotFound, BadRequest):
+            return [], "Lexifina's record could not be checked just now (it is a separate, unofficial source)."
+        if not found:
+            return [], "Lexifina's record has no hit for it (unofficial source)."
+        listed = min(len(found), max(room, 0))
+        many = ("" if len(found) == 1 else f"{len(found)} codes or titles in the record have a section with that number"
+                + (". " if listed == len(found) else f"; {listed} {'is' if listed == 1 else 'are'} listed here and "
+                   f"{len(found) - listed} {'is' if len(found) - listed == 1 else 'are'} hidden by the limit. "))
+        hits = [LawHit(id=r["path"].rsplit("/", 1)[0], title=r["heading"] or r["path"], type="Lexifina's record, not official",
+                       snippet=f"provision: {r['path'].rsplit('/', 1)[-1].removesuffix('.md')} "
+                               "(Lexifina's record, not the official publisher)", url=lexifina.REPO)
+                for r in found[:max(room, 0)]]
+        return hits, (f"{many}The hits after the first are Lexifina's record, not official, and may lag the official "
+                      "text." if hits else "Lexifina's record also holds it" + (f" ({len(found)} codes or titles)" if len(found) > 1 else "")
+                      + ", not listed (limit reached).")
+
+    async def _search_live(self, mod, slug, query, cite, limit, page):
+        """Hits from the state's own site: the citation's section first, else its word search. None: not answered live."""
+        to_id = us_law.CITE_TO_ID.get(slug)
+        if cite and to_id and not set(cite[1]) <= us_law.CITE_WORDS.get(slug, frozenset()):
+            return None        # another code's name ("Fla. Penal Code 782.04"): the record checks code names
+        if cite and to_id:
+            if page != 1:
+                return Results(items=[], total=0, note=_official(mod, "A citation has one answer; there is no further page."))
+            section = cite[3]
+            if slug in us_law.CHAPTER_ONLY and section.isdigit() and len(section) <= 4:   # a chapter number, not a section
+                raise _chapter_only(slug, section)
+            chapter = to_id(section, cite[2]) if slug in us_law.CITE_LEAD else to_id(section)
+            if not chapter:        # the citation names no usable title ("§ 2502" alone): the record checks it
+                return None
+            try:
+                p = await mod.get_legislation_provision(chapter, section)
+            except NotFound:
+                return Results(items=[], total=0, note=_official(
+                    mod, f"The cited section {section} was not found on the official site, so nothing is listed "
+                         "(the site's word search is not run for a citation: it would return unrelated sections). "
+                         "Check the number." + _record_hint(slug)))
+            except SourceError as e:
+                raise SourceError(f"{mod.SOURCE.name} failed: {str(e).rstrip().rstrip('.')}.{_record_hint(slug)}", getattr(e, "status", "")) from e
+            if p is not None:
+                hit = LawHit(id=f"us-live/{slug}/{chapter}", title=p.law_title, type="official, live",
+                             snippet=f"provision: {p.provision}", url=p.url)
+                rec_hits, rec_note = await self._record_for_citation(slug, cite, limit - 1)
+                return Results(items=[hit, *rec_hits], total=1 + len(rec_hits), note=_official(
+                    mod, "Matched by section number; read it with get_legislation_provision. " + rec_note))
+        if getattr(mod, "search_legislation", None) is None or not (query or "").strip():
+            return None
+        try:
+            r = await mod.search_legislation(query, limit=limit, page=page, filters={})
+        except SourceError as e:
+            raise SourceError(f"{mod.SOURCE.name} failed: {str(e).rstrip().rstrip('.')}.{_record_hint(slug)}", getattr(e, "status", "")) from e
+        for h in r.items:
+            h.id = f"us-live/{slug}/{h.id}"
+            if h.number:
+                h.snippet = f"provision: {h.number}. {h.snippet}".strip()
+        r.note = _official(mod, r.note)
+        return r
+
+    async def get_legislation_toc(self, id):
+        live = _live(id)
+        if live:
+            t = await self._live_read(live[0], live[1], "get_legislation_toc", live[2])
+            t.id = f"us-live/{live[1]}/{t.id}"      # the id the "Read one" hint must give back
+            t.note = _official(live[0], t.note)
+            return t
+        act, slug = _act(id)
+        res = (await lexifina.call("list_provisions", path=act))["structuredContent"]
+        total = (res.get("page") or {}).get("total") or 0
+        t = await _law(slug).get_legislation_toc(act)
+        if total > len(t.entries):
+            t.note = (f"INCOMPLETE: lists the first {len(t.entries):,} of {total:,} sections. Read any section by its "
+                      "number with get_legislation_provision, or use search_legislation. " + t.note)
+        t.note = _note(slug, t.note)
+        return t
+
+    async def get_legislation_provision(self, id, provision):
+        live = _live(id)
+        if live:
+            ident, _, at = live[2].partition("/") if live[1] in us_law.PROVISION_IN_ID else (live[2], "", "")
+            # 'us-live/new-york/PEN/125.25' names its provision itself
+            if at and (provision or "").strip() not in ("", at):
+                raise BadRequest(f"the id already names the provision '{at}'; give the id 'us-live/{live[1]}/{ident}' "
+                                 "with the provision, or the same provision twice.")
+            p = await self._live_read(live[0], live[1], "get_legislation_provision", ident, at or provision)
+            p.note = _official(live[0], p.note)
+            return p
+        act, slug = _act(id)
+        p = re.sub(r"^(?:section|sec|s)(?:\.\s*|\s+)|^§+\s*", "", (provision or "").strip(), flags=re.I)
+        if not re.fullmatch(r"[\w.:()-]+", p):
+            raise BadRequest("give one section number or a label from get_legislation_toc, e.g. '19.02'.")
+        _law(slug)
+        path = ""
+        try:
+            res = await lexifina.call("read_law", path=f"{act}/{p}.md")
+            path = f"{act}/{p}.md"
+            if not res["structuredContent"].get("text"):   # a missing file is answered as a success without text
+                raise NotFound(p)
+        except (NotFound, BadRequest):
+            found = await us_cite.rows(slug, [], [], p, act)
+            if len(found) != 1:
+                raise NotFound(f"no single section '{lexifina.esc(p)}' in {act}; "
+                               + (f"candidates: {', '.join(r['path'] for r in found)}" if found
+                                  else "get_legislation_toc lists its sections.")) from None
+            path = found[0]["path"]
+            res = await lexifina.call("read_law", path=path)
+            if not res["structuredContent"].get("text"):
+                raise NotFound(f"'{lexifina.esc(p)}' in {act} has no text in force today in Lexifina's record; "
+                               "get_law_history shows its past.") from None
+        s = res["structuredContent"]
+        as_of, body = _as_of(s, lexifina.text(res))
+        return Provision(law_id=act, law_title=s.get("act") or act, provision=path.rsplit("/", 1)[-1].removesuffix(".md"),
+                         text=body, url=(s.get("cite") or {}).get("official_url") or lexifina.REPO,
+                         as_of=as_of, note=_note(slug))
+
+    async def get_legislation_text(self, id):
+        live = _live(id)
+        if live:
+            t = await self._live_read(live[0], live[1], "get_legislation_text", live[2])
+            t.note = _official(live[0], t.note)
+            return t
+        act, slug = _act(id)
+        t = await _law(slug).get_legislation_text(act)
+        t.note = _note(slug, t.note)
+        return t
 
     @property
     def notes(self) -> str:
+        law = ("Statutes of 49 states and DC: filter state is required; a citation works as the query ('Penal Code 19.02'). "
+               "From Lexifina's record, not live from the states. " if lexifina.enabled() else
+               "Statutes: off, WLM_LEXIFINA=0 turns off Lexifina. ")
+        if us_law.live():
+            law += ("Live from the official site: " + ", ".join(sorted(us_law.live())) + " (ids 'us-live/<state>/...'). ")
+        if "new-york" in us_law.LAW:
+            law += ("New York live text needs a free key from the NY Senate Open Legislation site, set as "
+                    f"{us_law.LAW['new-york'].ENV} (ids 'us-live/new-york/<law id>' with the location id as the provision, "
+                    "or 'us-live/new-york/<law id>/<location id>', e.g. PEN; no search and no citation lookup). Without "
+                    "the key, and for New York citations and searches, "
+                    + ("Lexifina's record answers. " if lexifina.enabled() else
+                       "nothing answers while Lexifina's record is off (WLM_LEXIFINA=0). "))
+        if us_courts.COURTS:
+            law += ("Court opinions live from the court's own site: " + ", ".join(sorted(us_courts.COURTS)) + ". ")
         if not _key():
-            return (f"Inactive: needs your own free CourtListener API token. Create an account at "
-                    f"courtlistener.com and set {ENV} (see docs/KEYS.md).")
-        return ("Opinions of the supreme and appellate courts of all 50 states and DC, from "
+            return (law + f"CourtListener (other states' opinions): Inactive, need your own free CourtListener API "
+                    f"token. Create an account at courtlistener.com and set {ENV} (see docs/KEYS.md).")
+        return law + (
+"Opinions of the supreme and appellate courts of all 50 states and DC, from "
                 "CourtListener (Free Law Project, non-profit; not an official source). Filter "
                 "state ('TX', 'New York') narrows a search to one state; ids are CourtListener "
                 "cluster ids.")
@@ -216,6 +631,40 @@ class UnitedStatesStates(Jurisdiction):
         if not (query or "").strip():
             raise BadRequest("give search words, e.g. 'duty of care'.")
         st = _state(filters["state"]) if filters.get("state") else ""
+        slug = next((n.replace(" ", "-") for n, c in _NAMES.items() if c == st), "")
+        court = us_courts.COURTS.get(slug)
+        if court is not None:
+            if getattr(court, "search_caselaw", None) is None:
+                raise BadRequest(f"{court.SOURCE.name} has no search; read a decision by its id with get_decision.")
+            live_filters = {k: v for k, v in filters.items() if k != "court"}   # the court filter is Lexifina's
+            r = await court.search_caselaw(query, limit=limit, page=page, filters=live_filters)
+            for h in r.items:
+                if not str(h.id).startswith("us-court/"):
+                    h.id = f"us-court/{slug}/{h.id}"
+            r.note = f"Official court site, read live: {court.SOURCE.name} ({court.SOURCE.url}). " + r.note
+            if r.incomplete:   # the court's site has no text search: Lexifina's older decisions are searched too
+                await self._with_record(r, court, slug, query, limit, page, filters.get("court"))
+            return r
+        want = str(filters.get("source") or "").strip().lower()
+        if want not in ("", "lexifina", "courtlistener"):
+            raise BadRequest("filter source is 'lexifina' or 'courtlistener'.")
+        if want == "lexifina" or (not _key() and want != "courtlistener"):
+            if _REC is None or not lexifina.enabled():
+                raise BadRequest("Lexifina's record of state decisions is off or missing; set " + ENV +
+                                 " for CourtListener, or pick a state with a live court source "
+                                 f"({', '.join(sorted(us_courts.COURTS)) or 'none yet'}).")
+            if not st:
+                raise BadRequest("Lexifina's record is searched one state at a time: give filters state.")
+            f = {"state": slug}
+            if filters.get("court"):
+                f["court"] = filters["court"]
+            r = await _REC.search_caselaw(query, limit=limit, page=page, filters=f)
+            _mark_record(r.items)
+            r.note = ("Lexifina's record of OLDER decisions (not the official publisher; see the end date below). "
+                      + r.note)
+            return r
+        if not _key():
+            raise BadRequest(f"set {ENV} for CourtListener.")
         y_from, y_to = (_year(filters.get(k), k) for k in ("year_from", "year_to"))
         if y_from and y_to and y_from > y_to:
             raise BadRequest(f"year_from ({y_from}) is after year_to ({y_to}).")
@@ -242,8 +691,75 @@ class UnitedStatesStates(Jurisdiction):
             f"{st or 'All states and DC'}: supreme and appellate courts, CourtListener relevance order. Free accounts "
             "allow 5 requests a minute and 125 a day."))
 
+    async def _with_record(self, r, court, slug, query, limit, page, rec_court=None):
+        """Add Lexifina's record of older decisions to a listing-only live answer (r), in place. The live hits stay
+        first and official; the record's hits are marked in their titles; the note says what the record did."""
+        who = court.SOURCE.name
+        if _REC is None or not lexifina.enabled():
+            r.note += (f" Lexifina's record of older decisions was NOT searched ({'switched off, WLM_LEXIFINA=0'
+                       if _REC is not None else 'not available'}); {who} has no text search, so words inside "
+                       "decisions were not searched at all.")
+            return
+        try:
+            rf = {"state": slug, **({"court": rec_court} if rec_court else {})}
+            rec = await _REC.search_caselaw(query, limit=limit, page=page, filters=rf)
+        except Exception as e:   # disclosed, never swallowed; the live answer is still returned
+            r.note += (f" Lexifina's record of older decisions was searched too but FAILED ({type(e).__name__}: {e}); "
+                       f"it is a separate, unofficial source, so this answer holds only the part {who} can search.")
+            return
+        _mark_record(rec.items)
+        n = len(rec.items)
+        found = f"shows {n} on this page" if n else "found nothing"
+        r.note += (f" Lexifina's record was searched too and {found}. "
+                   + (f"Your court={rec_court} filter went to Lexifina's record only; {who} was searched "
+                      "as usual and has no court filter. " if rec_court else "")
+                   + ("The hits whose ids start with lexifina-court/ come from Lexifina's record, not the official publisher. "
+                      if n else "Lexifina's record is not the official publisher. ")
+                   + f"Ids starting with us-court/ come from {who}. Lexifina's record: {rec.note}")
+        live_total = r.total
+        r.items = list(r.items) + list(rec.items)
+        if n:
+            # Two sources in one list: no single total is true, so none is given; each count keeps its source.
+            r.total = None
+            # render's None-total header branch comes before its INCOMPLETE branch, so say it first in the note.
+            others = [c for c in getattr(us_courts.LEXIFINA_STATE, "_CORPORA", {}).get(slug, ("?",))
+                      if c != (rec_court or "main")]
+            live_partial = bool(r.incomplete)
+            rec_partial = bool(rec.incomplete) or bool(others)
+            if live_partial and rec_partial:
+                r.note = "INCOMPLETE: only part of each source was searched. " + r.note
+            elif live_partial:
+                r.note = (f"INCOMPLETE: only part of {who} was searched (its listing covers case names and "
+                          "citations only). " + r.note)
+            elif rec_partial:
+                r.note = "INCOMPLETE: Lexifina's record searched one corpus only. " + r.note
+            r.note += (f" No total is given for this mixed list; the two counts are separate: "
+                       f"{who}: {'not counted' if live_total is None else f'{live_total:,} matched'}; "
+                       f"Lexifina's corpus: {'not counted' if rec.total is None else f'{rec.total:,}'}.")
+        elif rec.total is not None and "in this corpus contain" not in (rec.note or ""):
+            r.note += (f" Lexifina's corpus holds {rec.total:,} decisions containing the phrase; that count is "
+                       f"Lexifina's, not {who}'s, and it is not part of the total above.")
+        # With no record items added, r.total stays the live (official) count.
+        r.incomplete = r.incomplete or rec.incomplete
+
     async def get_decision(self, id):
         ref = _http.clean(id)
+        lm = re.fullmatch(r"us-court/([a-z-]+)/(.+)", ref)
+        if lm:
+            court = us_courts.COURTS.get(lm[1])
+            if court is None or getattr(court, "get_decision", None) is None:
+                raise BadRequest(f"no live court source for '{lm[1]}'.")
+            d = await court.get_decision(lm[2])
+            d.metadata = {"Source": f"Official court site, read live: {court.SOURCE.name} ({court.SOURCE.url})",
+                          **(d.metadata or {})}
+            return d
+        if ref.startswith("lexifina-court/"):
+            if _REC is None or not lexifina.enabled():
+                raise BadRequest("Lexifina's record of state decisions is off or missing (WLM_LEXIFINA=0).")
+            return await _REC.get_decision(ref)
+        if not _key():
+            raise BadRequest("a CourtListener id needs your own key (" + ENV + "); live court ids look like "
+                             "'us-court/illinois/<id>'.")
         m = re.fullmatch(r"(?:https?://(?:www\.)?courtlistener\.com)?/?(?:opinion/)?(\d{1,12})(?:/.*)?", ref)
         if not m:
             raise BadRequest("id is a CourtListener cluster id from search_caselaw, e.g. '10348460' "

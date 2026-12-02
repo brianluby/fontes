@@ -8,8 +8,10 @@ Haimete opaite ypykue Fontes-pe oiko clave'ỹre. Irundy oikotevẽ peteĩ reigu
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francia: Judilibre (tribunalkuéra sentencia) ha Légifrance (léikuéra) | Francia oĩ mbogue. `list_jurisdictions` ohechauka ndoikóiháicha. |
 | `WLM_US_GOVINFO_KEY` | Estados Unidos: govinfo jeheka (tribunal federal opinión, Statutes at Large, public laws) | Fontes oipuru `DEMO_KEY` ojepurúva oñondive: 10 jeheka rupi ára ha ára peteĩteĩ IP dirección-pe g̃uarã. Peteĩ sentencia ojekuaáva jeipe'a ha US Code noikotevẽi clave. |
-| `WLM_US_COURTLISTENER_KEY` | Estados Unidos estado-kuéra tribunal (`us-states`): opinión tribunal supremo ha de apelación 50 estado ha DC-pegua, CourtListener-gui | Estados Unidos estado-kuéra jurisprudencia oĩ mbogue. `list_jurisdictions` ohechauka ndoikóiháicha. |
+| `WLM_US_COURTLISTENER_KEY` | Estados Unidos estado-kuéra tribunal (`us-states`): opinión tribunal supremo ha de apelación 50 estado ha DC-pegua, CourtListener-gui | CourtListener opinión-kuéra oĩ mbogue (`list_jurisdictions` ohechauka ndoikóiháicha). Illinois, South Dakota, Washington, West Virginia ha Virginia tribunal-kuéra, ha Lexifina registro-gui mboyve decisión-kuéra, oñemboja'o ainda. |
 | `WLM_NZ_LEGISLATION_KEY` | Nueva Zelanda: legislation Parliamentary Counsel Office-gui (legislation.govt.nz), oficial publicador | Nueva Zelanda oiko ainda Lexifina registro-gui, umi ára yma guare ichupe (ndaha'éi oficial publicador, ha oĩ mbohapy ára hoy aja hese). |
+| `WLM_NZ_OPENLAW_KEY` | Nueva Zelanda ñemboheko OpenLaw NZ-gui (oficial ndaha'éi; OpenLaw-pe ñe'ẽ ojapo; ojoguaʼỹ comercial ndaha'éi). Kopia oñemboty 2024 jasyo (ACC apelación Distrito Tribunal-pe: 2019 agosto) | Nueva Zelanda ñemboheko ndaipóri. |
+| `WLM_US_NY_KEY` | New York legislation (NYS Laws) NY Senate Open Legislation sitio-gui, legislation.nysenate.gov | New York estatuto-kuéra oikuaa ainda Lexifina registro-gui (ndaha'éi publicador oficial, ha ikatu oĩ tapykuépe). |
 
 Clave-kuéra ojeiporavo hag̃ua. Ikatu rembojoapy upéi.
 
@@ -117,6 +119,18 @@ Términos, mbykipaite:
 - Fontes ohenda versión pyahúva léi-kuéra. Versión yma guare (`get_law_on_date`, `get_law_history`) oúva ainda Lexifina registro-gui.
 - Clave oñemondo añónte `api.legislation.govt.nz` ha `www.legislation.govt.nz`-pe, header-pe, https-pe. Ndoñemondói ambue dirección-pe, ndaipórigui redirect rire.
 
+## New York: Open Legislation (reigua)
+
+New York oipota nde clave hepy'ỹ ha tee. Ko clave ndive, New York estatuto-kuéra (NYS Laws) ojeleʼi NY Senate Open Legislation sitio-gui, legislation.nysenate.gov. Clave'ỹre, New York oiko ainda Lexifina registro-gui.
+
+1. Eju nde clave hepy'ỹ ha tee NY Senate Open Legislation sitio-gui (legislation.nysenate.gov).
+2. Eja **Embojoapy térã emoambue clave** ha eñonde New York clave-ramo.
+
+Eikuaa haguã:
+
+- Clave oñemondo web dirección-pe (URL query) legislation.nysenate.gov-pe, API ojeikuaauka añónte hague. Ndoñemondói ambue dirección-pe, ndaipórigui redirect rire.
+- Fontes ohenduhára ohecha New York términos página 2026-12-02-pe ha ndojuhúi ningo ojerrestrinjíva ko mba'apo rehe.
+
 ## Moõpa oñeñongatu clave-kuéra
 
 - **Instalador térã nde pópe:** jehaipy hesakãháicha peteĩteĩ aplicación archivo configuración
@@ -174,7 +188,7 @@ Peteĩ valor nandi ojepapa clave'ỹ ramo.
 Kóva ndaha'éi peteĩ clave API, ha instalador nomoĩri. **Emoĩ reguerekóramo upe permiso
 nde ae añoite.**
 
-Oĩ ypykue oĩva mbogue ijypýpe ihembiapoukapy térã robots.txt ombotove rupi jeporu automático
+Oĩ ypykue oĩva mbogue ijypýpe ihembiapoukapy térã páginas web-pe robots.txt ombotove rupi jeporu automático
 permiso'ỹre. Reguerekóramo ijára permiso, emyandy peteĩ ypykue rembojoapývo hi'código
 `WLM_PERMITTED`-pe, coma reheve oñembojojáva, bloque `env`-pe: `"WLM_PERMITTED": "in,de"`.
 

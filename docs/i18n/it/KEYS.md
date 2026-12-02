@@ -8,8 +8,10 @@ Quasi tutte le fonti di Fontes funzionano senza chiave. Quattro richiedono una c
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francia: Judilibre (decisioni giudiziarie) e Légifrance (normativa) | La Francia è disattivata. `list_jurisdictions` la mostra come inattiva. |
 | `WLM_US_GOVINFO_KEY` | Stati Uniti: ricerca su govinfo (decisioni dei tribunali federali, Statutes at Large, public laws) | Fontes usa la `DEMO_KEY` condivisa: circa 10 ricerche al giorno per indirizzo IP. Aprire una decisione nota e lo US Code non richiede chiave. |
-| `WLM_US_COURTLISTENER_KEY` | Tribunali statali degli Stati Uniti (`us-states`): decisioni delle corti supreme e d'appello di tutti i 50 Stati e del DC, da CourtListener | La giurisprudenza statale degli Stati Uniti è disattivata. `list_jurisdictions` la mostra come inattiva. |
+| `WLM_US_COURTLISTENER_KEY` | Tribunali statali degli Stati Uniti (`us-states`): decisioni delle corti supreme e d'appello di tutti i 50 Stati e del DC, da CourtListener | Le opinioni di CourtListener sono disattivate (`list_jurisdictions` le mostra come inattive). Le corti dell'Illinois, del South Dakota, di Washington, della West Virginia e della Virginia, e le decisioni più vecchie della raccolta di Lexifina, continuano a rispondere. |
 | `WLM_NZ_LEGISLATION_KEY` | Nuova Zelanda: normativa dal Parliamentary Counsel Office (legislation.govt.nz), l'editore ufficiale | La Nuova Zelanda risponde ancora dalla raccolta di Lexifina, come prima (non è l'editore ufficiale e può essere in ritardo) |
+| `WLM_NZ_OPENLAW_KEY` | Sentenze della Nuova Zelanda da OpenLaw NZ (non ufficiale; si applicano i termini di OpenLaw; uso non commerciale). La copia termina a gennaio 2024 (ricorsi ACC presso il District Court: agosto 2019) | Le sentenze della Nuova Zelanda sono disattivate. |
+| `WLM_US_NY_KEY` | Normativa di New York (NYS Laws) dal sito NY Senate Open Legislation, legislation.nysenate.gov | Le leggi di New York continuano a rispondere dalla raccolta di Lexifina (non è l'editore ufficiale e può essere in ritardo rispetto a esso). |
 
 Le chiavi sono facoltative. Può aggiungerle in seguito.
 
@@ -118,6 +120,18 @@ Condizioni, in breve:
 - Fontes legge la versione più recente di una legge. Le versioni passate (`get_law_on_date`, `get_law_history`) provengono ancora dalla raccolta di Lexifina.
 - La chiave viene inviata solo a `api.legislation.govt.nz` e `www.legislation.govt.nz`, in un'intestazione, via https. Non viene inviata a nessun altro indirizzo, nemmeno dopo un reindirizzamento.
 
+## New York: Open Legislation (gratuita)
+
+New York richiede una chiave gratuita personale. Con questa chiave, le leggi di New York (NYS Laws) vengono lette dal sito NY Senate Open Legislation, legislation.nysenate.gov. Senza, New York continua a rispondere dalla raccolta di Lexifina.
+
+1. Ottenga una chiave gratuita personale dal sito NY Senate Open Legislation (legislation.nysenate.gov).
+2. Esegua **Add or change keys** e la incolli come chiave per New York.
+
+Da sapere:
+
+- La chiave viene inviata nell'indirizzo web (la query dell'URL) a legislation.nysenate.gov, l'unico metodo documentato dell'API. Non viene inviata a nessun altro indirizzo, nemmeno dopo un reindirizzamento.
+- Il responsabile di Fontes ha letto la pagina dei termini di New York il 2026-12-02 e non vi ha trovato nulla che limiti questo uso.
+
 ## Dove vengono salvate le chiavi
 
 - **Programma di installazione o manualmente:** in testo semplice nel file di configurazione MCP di
@@ -174,8 +188,7 @@ Un valore vuoto equivale all'assenza di chiave.
 Questa non è una chiave API, e il programma di installazione non la imposta. **La imposti solo se
 dispone Lei stesso di tale autorizzazione.**
 
-Alcune fonti sono disattivate per impostazione predefinita perché le loro condizioni o il loro
-robots.txt vietano l'uso automatizzato senza autorizzazione. Se dispone dell'autorizzazione
+Alcune fonti sono disattivate per impostazione predefinita perché le loro condizioni, o il robots.txt di una pagina web, vietano l'uso automatizzato senza autorizzazione. Se dispone dell'autorizzazione
 dell'editore, attivi una fonte aggiungendo il suo codice a `WLM_PERMITTED`, separato da virgole, nel
 blocco `env`: `"WLM_PERMITTED": "in,de"`.
 

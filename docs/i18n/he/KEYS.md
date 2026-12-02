@@ -8,8 +8,10 @@
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | צרפת: Judilibre (פסקי דין) ו-Légifrance (חקיקה) | צרפת כבויה. `list_jurisdictions` מציג אותה כלא פעילה. |
 | `WLM_US_GOVINFO_KEY` | ארצות הברית: חיפוש govinfo (פסקי דין של בתי משפט פדרליים, Statutes at Large, חוקים ציבוריים) | Fontes משתמש ב-`DEMO_KEY` המשותף: כ-10 חיפושים ביום לכל כתובת IP. פתיחת פסק דין ידוע וה-US Code אינם דורשים מפתח. |
-| `WLM_US_COURTLISTENER_KEY` | בתי המשפט של מדינות ארצות הברית (`us-states`): פסקי דין של בתי המשפט העליונים ושל ערכאות הערעור בכל 50 המדינות וב-DC, מתוך CourtListener | פסיקת המדינות בארצות הברית כבויה. `list_jurisdictions` מציג אותה כלא פעילה. |
+| `WLM_US_COURTLISTENER_KEY` | בתי המשפט של מדינות ארצות הברית (`us-states`): פסקי דין של בתי המשפט העליונים ושל ערכאות הערעור בכל 50 המדינות וב-DC, מתוך CourtListener | פסקי הדין של CourtListener כבויים (`list_jurisdictions` מציג אותם כלא פעילים). בתי המשפט של Illinois, South Dakota, Washington, West Virginia ו-Virginia, וכן החלטות ישנות יותר מהרישום של Lexifina, עדיין עונים. |
 | `WLM_NZ_LEGISLATION_KEY` | ניו זילנד: חקיקה מ-Parliamentary Counsel Office (legislation.govt.nz), המפרסם הרשמי | ניו זילנד עדיין נענית מהרישום של Lexifina, כמו קודם (לא המפרסם הרשמי, ועלול להיות מאחוריו). |
+| `WLM_NZ_OPENLAW_KEY` | פסקי דין מניו זילנד מ-OpenLaw NZ (לא רשמי; תנאי OpenLaw חלים; שימוש שאינו מסחרי). העותק מסתיים בינואר 2024 (ערעורי ACC בבית המשפט המחוזי: אוגוסט 2019) | פסקי הדין מניו זילנד כבויים. |
+| `WLM_US_NY_KEY` | חקיקה של ניו יורק (NYS Laws) מאתר NY Senate Open Legislation, legislation.nysenate.gov | חוקי ניו יורק ממשיכים להיענות מהרישום של Lexifina (לא המפרסם הרשמי, ועלול לפגר אחריו). |
 
 המפתחות אופציונליים. אפשר להוסיף אותם מאוחר יותר.
 
@@ -110,6 +112,18 @@ CourtListener מופעל בידי [Free Law Project](https://free.law), ארגו
 - Fontes קורא את הגרסה העדכנית ביותר של חוק. גרסאות קודמות (`get_law_on_date`, `get_law_history`) עדיין מגיעות מהרישום של Lexifina.
 - המפתח נשלח רק אל `api.legislation.govt.nz` ואל `www.legislation.govt.nz`, בכותרת, דרך https. הוא לא נשלח לשום כתובת אחרת, גם לא אחרי הפניה מחדש.
 
+## ניו יורק: Open Legislation (חינם)
+
+ניו יורק דורשת מפתח חינמי משלכם. איתו, חוקי ניו יורק (NYS Laws) נקראים מאתר NY Senate Open Legislation, legislation.nysenate.gov. בלעדיו, ניו יורק ממשיכה להיענות מהרישום של Lexifina.
+
+1. קבלו מפתח חינמי משלכם מאתר NY Senate Open Legislation (legislation.nysenate.gov).
+2. הפעילו את **הוספה או שינוי של מפתחות** והדביקו אותו כמפתח של ניו יורק.
+
+מה כדאי לדעת:
+
+- המפתח נשלח בכתובת האינטרנט (שאילתת ה-URL) אל legislation.nysenate.gov, השיטה התיעודית היחידה של ה-API. הוא לא נשלח לשום כתובת אחרת, גם לא אחרי הפניה מחדש.
+- מתחזק Fontes קרא את דף התנאים של ניו יורק ב-2026-12-02 ולא מצא בו דבר שמגביל את השימוש הזה.
+
 ## היכן נשמרים המפתחות
 
 - **תוכנית ההתקנה או ידנית:** כטקסט רגיל בקובץ הגדרות ה-MCP של כל יישום, בבלוק `env` של
@@ -164,7 +178,7 @@ CourtListener מופעל בידי [Free Law Project](https://free.law), ארגו
 זה אינו מפתח API, ותוכנית ההתקנה אינה מגדירה אותו. **הגדירו אותו רק אם אתם עצמכם מחזיקים
 ברשות זו.**
 
-חלק מהמקורות כבויים כברירת מחדל משום שהתנאים או ה-robots.txt שלהם אוסרים שימוש אוטומטי ללא
+חלק מהמקורות כבויים כברירת מחדל משום שהתנאים שלהם, או ה-robots.txt של דף אינטרנט, אוסרים שימוש אוטומטי ללא
 רשות. אם יש לכם רשות מהמפרסם, הפעילו מקור על ידי הוספת הקוד שלו ל-`WLM_PERMITTED`, מופרד
 בפסיקים, בבלוק `env`: `"WLM_PERMITTED": "in,de"`.
 

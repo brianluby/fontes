@@ -3,7 +3,7 @@
 Fontes fetches court decisions and legislation live from official sources at the moment you ask, and every result links to the original. It is a research tool, not legal advice.
 
 This plugin adds the Fontes MCP server to Claude. It runs on your computer with
-`uvx fontes-mcp==0.1.5` (needs [uv](https://docs.astral.sh/uv/)): no account and no hosted
+`uvx fontes-mcp==0.1.6` (needs [uv](https://docs.astral.sh/uv/)): no account and no hosted
 service. Source code, licence (Apache 2.0) and full documentation: https://github.com/ykarapazar/fontes
 
 Install in Claude Code:
@@ -29,8 +29,8 @@ check and, if you opt in, usage counts).
 ## Settings
 
 All optional, all stored as secrets: a PISTE client ID and secret turn France on; an
-api.data.gov key lifts the United States search limit; a CourtListener token turns US state courts on; a New Zealand Legislation key reads New Zealand from the official site (without it New Zealand answers from Lexifina's record). How to get them:
-https://github.com/ykarapazar/fontes/blob/main/docs/KEYS.md. They are sent only to the French and US government APIs, to courtlistener.com, and (the New Zealand key) to api.legislation.govt.nz and www.legislation.govt.nz.
+api.data.gov key lifts the United States search limit; a CourtListener token turns US state courts on; a New Zealand Legislation key reads New Zealand from the official site (without it New Zealand answers from Lexifina's record); an OpenLaw key turns on New Zealand court decisions from OpenLaw NZ (unofficial, non-commercial, its copy ends in January 2024). How to get them:
+https://github.com/ykarapazar/fontes/blob/main/docs/KEYS.md. They are sent only to the French and US government APIs, to courtlistener.com, and (the New Zealand key) to api.legislation.govt.nz and www.legislation.govt.nz, and (the OpenLaw key) to api.openlaw.nz.
 
 ## What it sends, and where
 
@@ -45,7 +45,7 @@ with a `Fontes/<version>` User-Agent that names the repository and a contact add
 
 Privacy notice: https://github.com/ykarapazar/fontes/blob/main/docs/PRIVACY.md
 
-### Every source host in the code (320)
+### Every source host in the code (336)
 
 Generated from the adapters' source by `scripts/plugin_bundle.py`: every host an adapter
 fetches from or links to. A host is contacted only when you ask about its jurisdiction.
@@ -63,6 +63,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `api.govinfo.gov`
 - `api.legislation.govt.nz`
 - `api.normattiva.it`
+- `api.openlaw.nz`
 - `api.piste.gouv.fr`
 - `api.prod.legislation.gov.au`
 - `api.sejm.gov.pl`
@@ -141,6 +142,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `ia37rg02wpsa01.blob.core.windows.net`
 - `icsid.worldbank.org`
 - `icsidfiles.worldbank.org`
+- `ilcourtsaudio.blob.core.windows.net`
 - `indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com`
 - `instante.justice.md`
 - `isap.sejm.gov.pl`
@@ -157,6 +159,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `kararlar.uyusmazlik.gov.tr`
 - `kararlarbilgibankasi.anayasa.gov.tr`
 - `knesset.gov.il`
+- `law.lis.virginia.gov`
 - `law.moj.gov.tw`
 - `lawphil.net`
 - `laws-lois.justice.gc.ca`
@@ -171,6 +174,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `legislation.gov.bt`
 - `legislation.krd`
 - `legislation.mt`
+- `legislation.nysenate.gov`
 - `legispan.asamblea.gob.pa`
 - `lex.uz`
 - `likumi.lv`
@@ -179,6 +183,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `maqam.najah.edu`
 - `matsne.gov.ge`
 - `mauritiusassembly.govmu.org`
+- `mca.legmt.gov`
 - `mededeling.rechtspraak.nl`
 - `mejlis.gov.tm`
 - `mevzuat.adalet.gov.tr`
@@ -218,6 +223,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `resource.data.one.gov.hk`
 - `revisedacts.lawreform.ie`
 - `rozhodnuti.justice.cz`
+- `s3-ap-southeast-2.amazonaws.com`
 - `sandbox-api.piste.gouv.fr`
 - `sandbox-oauth.piste.gouv.fr`
 - `sbirka.nsoud.cz`
@@ -245,6 +251,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `ts.gov.mz`
 - `tse.do`
 - `uitspraken.rechtspraak.nl`
+- `ujs.sd.gov`
 - `uscode.house.gov`
 - `vanban.chinhphu.vn`
 - `vbpl.vn`
@@ -281,6 +288,8 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.courtlistener.com`
 - `www.courtofappeal.org.bs`
 - `www.courts.go.jp`
+- `www.courts.wa.gov`
+- `www.courtswv.gov`
 - `www.csj.md`
 - `www.daisy.org`
 - `www.datos.gov.co`
@@ -308,6 +317,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.hcc.gov.mg`
 - `www.hopr.gov.et`
 - `www.icj-cij.org`
+- `www.illinoiscourts.gov`
 - `www.impo.com.uy`
 - `www.infoleg.gob.ar`
 - `www.irishstatutebook.ie`
@@ -317,6 +327,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.judiciary.gov.sg`
 - `www.judiciary.sc`
 - `www.laoofficialgazette.gov.la`
+- `www.leg.state.fl.us`
 - `www.legifrance.gouv.fr`
 - `www.legislation.gov.au`
 - `www.legislation.gov.bt`
@@ -332,6 +343,8 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.normattiva.it`
 - `www.nsud.sk`
 - `www.ogh.li`
+- `www.openlaw.nz`
+- `www.palegis.us`
 - `www.parlament.ba`
 - `www.parliament.bg`
 - `www.pgdlisboa.pt`
@@ -339,12 +352,14 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.rechtspraak.nl`
 - `www.rekabet.gov.tr`
 - `www.retsinformation.dk`
+- `www.revisor.mn.gov`
 - `www.riigiteataja.ee`
 - `www.riksdagen.se`
 - `www.sayistay.gov.tr`
 - `www.sccourt.gov.eg`
 - `www.scj.ro`
 - `www.scl.lu`
+- `www.sd.gov`
 - `www.slov-lex.sk`
 - `www.sodnapraksa.si`
 - `www.stj.cv`
@@ -363,6 +378,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.ustavnisud.ba`
 - `www.ustavnisud.me`
 - `www.uyusmazlik.gov.tr`
+- `www.vacourts.gov`
 - `www.vrh.sud.rs`
 - `www.w3.org`
 - `www.worldbank.org`

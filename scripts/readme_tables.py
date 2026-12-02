@@ -349,6 +349,68 @@ def source_rows(L: dict[str, str] | None = None) -> list[str]:
     return rows
 
 
+# What was checked against the record and the official sites on 2026-12-01 (raw evidence kept with the janitor
+# notes); these replace the generic text of the state. kind: cite | words | key (see us_map.py).
+STATE_NOTES = {
+    "iowa": ("Partly: some chapters (e.g. 562A) are one file in the record, so a section number in them finds "
+             "nothing, but the whole chapter is held at united-states/iowa/acts/ch-562a/text.md", "words"),
+    "idaho": ("Partly: about 5,300 files; of Title 28 the record holds only chapters 49, 50 and 51 "
+              "(chapter 2 has 0 files); other titles not checked", "words"),
+    "new-hampshire": ("Partly: chapter 540-A is missing from the record (it lists 540, 540-b, 540-c, 541); "
+                      "other chapters not checked", "words"),
+    "new-york": ("Needs your own key: live official text via WLM_US_NY_KEY (the key is sent in the web address to "
+                 "legislation.nysenate.gov; the Fontes maintainer read New York's terms page on 2026-12-02 and found nothing restricting this use). "
+                 "Without the key Lexifina's record answers", "key"),
+    "florida": ("Yes, official text read live", "cite"),
+    "virginia": ("Yes, official text read live; the site's crawl delay of 10 s is honoured", "cite"),
+    "minnesota": ("Yes, read live; no word search; web text not official", "cite"),
+    "montana": ("Yes, read live; no word search; printed version prevails", "cite"),
+    "pennsylvania": ("Yes, official text read live; its licence is not stated (the site's /legal page has no "
+                     "clause on automated access or reuse)", "cite"),
+}
+
+
+# Court cells of states read live with no key: the limit goes in the cell (Illinois and South Dakota have none).
+COURT_LIMITS = {"washington": "last 14 days", "west-virginia": "case name or docket", "virginia": "no text search"}
+
+
+def us_state_status() -> list[dict]:
+    """One dict per state (and DC), from the data the README state table is built from."""
+    from world_legal_mcp import us_cite
+    from world_legal_mcp import us_courts
+    from world_legal_mcp.jurisdictions.us_states import _COURTS, _NAMES
+    out = []
+    for name, code in sorted(_NAMES.items(), key=lambda x: x[0]):
+        slug = name.replace(" ", "-")
+        if slug == "new-mexico":
+            law, cite, kind = "Not held", "–", "none"
+        else:
+            thin = us_cite.THIN.get(slug)
+            law = ("Partly: " if "files" in thin else "Yes, but ") + thin if thin else "Yes"
+            cite = "Not yet" if slug in us_cite.NO_CITATION else "Yes"
+            kind = "cite" if law == "Yes" and cite == "Yes" else "words"
+            if slug in STATE_NOTES:
+                law, kind = STATE_NOTES[slug]
+                if slug == "iowa":
+                    cite = "Partly"      # 562A.9 and 562A.12 found nothing; 614.1, 714.16, 668.3 were found
+                if kind == "cite" and cite != "Yes":
+                    kind = "words"
+        title = " ".join(w if w == "of" else w.capitalize() for w in name.split())
+        out.append({"title": title, "code": code, "slug": slug, "law": law, "cite": cite, "kind": kind,
+                    "courts": (("Yes, no key" + (f" ({COURT_LIMITS[slug]})" if slug in COURT_LIMITS else ""))
+                               if slug in us_courts.COURTS else "Yes, your free key")
+                    if code in _COURTS else "No"})
+    return out
+
+
+def us_state_rows() -> list[str]:
+    rows = ["| State | Filter | Statutes (no key) | Find by citation | Court opinions |",
+            "|---|---|---|---|---|"]
+    for s in us_state_status():
+        rows.append(f"| {s['title']} | `{s['code']}` | {s['law']} | {s['cite']} | {s['courts']} |")
+    return rows
+
+
 def replace_block(text: str, name: str, rows: list[str]) -> str:
     pat = re.compile(rf"(<!-- {name}:start -->\n).*?(\n<!-- {name}:end -->)", re.S)
     if not pat.search(text):
@@ -360,6 +422,7 @@ def main() -> None:
     text = README.read_text()
     text = replace_block(text, "coverage", coverage_rows())
     text = replace_block(text, "sources", source_rows())
+    text = replace_block(text, "us-states", us_state_rows())
     README.write_text(text)
     print(f"coverage: {len(coverage_rows()) - 2} rows, sources: {len(source_rows()) - 2} rows")
     for lang in i18n_docs.translations():

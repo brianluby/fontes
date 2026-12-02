@@ -48,6 +48,16 @@ those two tools and countries then stop working and nothing is sent there.
 `api.legislation.govt.nz` and `www.legislation.govt.nz`, in a request header and never in a web
 address. Fontes does not follow a redirect with it, and its own error messages do not repeat it.
 
+**6. The OpenLaw key (only if you set one).** `WLM_NZ_OPENLAW_KEY` is your own free key from
+https://www.openlaw.nz/api-key. It is sent only to `api.openlaw.nz`, never to any other host.
+Your searches and citations for New Zealand court decisions go there too. OpenLaw NZ is run by a
+charity, not by the Fontes developers, and its terms apply.
+
+**7. The New York key (only if you set one).** `WLM_US_NY_KEY` is your own free key from the NY
+Senate Open Legislation site. It is sent only to `legislation.nysenate.gov`. It travels in the web address (the URL query), because that is the API's only documented method. Fontes
+does not follow a redirect with it, and its own error messages do not repeat it. The Fontes maintainer read New York's terms
+page on 2026-12-02 and found nothing restricting this use.
+
 ## Where it goes and how long it is kept
 
 Usage counts and bug reports go to a small server run by the Fontes developer

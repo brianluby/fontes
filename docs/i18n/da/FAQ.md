@@ -45,8 +45,10 @@ Ikke for næsten alle jurisdiktioner. Nogle få kilder kræver en gratis nøgle:
 - **USA:** valgfrit. Søgning i retspraksis virker uden nøgle, men den delte demonøgle tillader kun
   omkring 10 søgninger om dagen pr. IP-adresse. En gratis api.data.gov-nøgle i
   `WLM_US_GOVINFO_KEY` hæver det.
-- **De amerikanske delstaters domstole:** ja. Delstaternes retspraksis (`us-states`) er slået fra, indtil du sætter `WLM_US_COURTLISTENER_KEY` til dit eget gratis CourtListener API-token. CourtListener drives af non-profitorganisationen Free Law Project; det er ikke en officiel kilde, og hvert svar siger det.
+- **De amerikanske delstaters domstole:** delvist. Afgørelser fra delstaternes øverste og appeldomstole (`us-states`) kommer fra CourtListener, når du sætter `WLM_US_COURTLISTENER_KEY` til dit eget gratis API-token. Illinois, South Dakota, Washington, West Virginia og Virginia læses direkte fra domstolenes hjemmesider, og ældre afgørelser kommer fra Lexifinas register, uden nøgle. CourtListener drives af non-profitorganisationen Free Law Project; det er ikke en officiel kilde, og hvert svar siger det.
 - **New Zealand:** valgfri. Uden nøgle besvares New Zealands lovgivning stadig fra Lexifinas register, som før. Med `WLM_NZ_LEGISLATION_KEY` (din egen gratis nøgle fra Parliamentary Counsel Office, pr. e-mail til contact@pco.govt.nz) læser Fontes lovene fra legislation.govt.nz. Nøglen er personlig og sendes kun til det websted og dets API.
+- **New Zealand-domme:** valgfri. Med `WLM_NZ_OPENLAW_KEY` (din egen gratis nøgle fra https://www.openlaw.nz/api-key) kan Fontes søge i og læse domme fra New Zealand fra OpenLaw NZ. OpenLaws vilkår gælder, brugen er ikke-kommerciel, og kilden er ikke officiel. Kopien slutter i januar 2024 (ACC-anke ved District Court: august 2019). Nøglen sendes kun til api.openlaw.nz.
+- **New York-lovgivning:** valgfri. New York kræver din egen gratis nøgle fra NY Senate Open Legislation-siden (legislation.nysenate.gov). Angiv den som `WLM_US_NY_KEY`, så læser Fontes New Yorks love fra siden; uden den besvares de stadig fra Lexifinas register. Nøglen sendes i webadressen til legislation.nysenate.gov, API'ens eneste dokumenterede metode, og ingen andre steder. Fontes-vedligeholderen læste New Yorks vilkårsside den 2026-12-02 og fandt intet, der begrænser denne brug.
 
 Sæt dem som miljøvariabler for Fontes-serveren i din apps MCP-indstillinger. Installationsprogrammerne
 spørger efter dem efter installationen, og med deres startfil **Add or change keys** kan du
@@ -76,8 +78,7 @@ lovsamlinger som ikke kontrolleret inden for de seneste 7 dage. Hvert svar nævn
 kilde, linker til den officielle udgivers side og siger, hvor langt registret rækker.
 
 Lexifina har den holdning, at officielle lovtekster ikke er beskyttet af ophavsret, så i nogle lande
-kopierer den sider, hvis vilkår eller robots.txt Fontes selv respekterer. Fontes respekterer dem
-stadig for alt, hvad Fontes selv henter; det, der kommer gennem Lexifina, følger Lexifinas egen
+kopierer den sider, hvis vilkår eller robots.txt Fontes selv respekterer. Fontes respekterer stadig robots.txt for websider og hver kildes vilkår for alt, hvad Fontes selv henter; det, der kommer gennem Lexifina, følger Lexifinas egen
 vurdering, registreret pr. land i dets arkiver. Nogle få begrænser brugen (Kenyas udgiver: CC
 BY-NC). Dine søgeord, citater og datoer går til Lexifinas server for disse. Sæt `WLM_LEXIFINA=0`
 for at slå det fra. Den gratis server tillader 60 kald i minuttet og 10.000 om dagen pr.

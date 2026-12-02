@@ -217,7 +217,7 @@ wheels = [
 
 [[package]]
 name = "fontes-mcp"
-version = "0.1.5"
+version = "0.1.6"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },

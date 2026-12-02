@@ -45,6 +45,10 @@ ayrılıqda göndərilmir.
 
 **5. Yeni Zelandiya açarı (yalnız təyin etsəniz).** `WLM_NZ_LEGISLATION_KEY` yalnız `api.legislation.govt.nz` və `www.legislation.govt.nz`-ə göndərilir, sorğu başlığında, heç vaxt veb ünvanında yox. Fontes bu açarla yönləndirməni izləmir və öz xəta mesajları açarı təkrarlamır.
 
+**6. OpenLaw açarı (yalnız təyin etsəniz).** `WLM_NZ_OPENLAW_KEY` https://www.openlaw.nz/api-key ünvanından aldığınız öz pulsuz açarınızdır. Yalnız `api.openlaw.nz`-ə göndərilir, heç vaxt başqa hosta göndərilmir. Yeni Zelandiya məhkəmə qərarları üzrə axtarışlarınız və istinadlarınız da oraya gedir. OpenLaw NZ-ni Fontes tərtibatçıları yox, xeyriyyə təşkilatı idarə edir və onun şərtləri tətbiq olunur.
+
+**7. Nyu-York açarı (yalnız təyin etsəniz).** `WLM_US_NY_KEY` NY Senate Open Legislation saytından aldığınız öz pulsuz açarınızdır. Yalnız `legislation.nysenate.gov` ünvanına göndərilir. Veb ünvanında (URL sorğusu) gedir, çünki API-nin yeganə sənədləşdirilmiş üsuludur. Fontes bu açarla yönləndirməni izləmir və öz xəta mesajları onu təkrar etmir. Fontes-in baxıcısı 2026-12-02 tarixində Nyu-York şərtlər səhifəsini oxudu və bu istifadəni məhdudlaşdıran heç nə tapmadı.
+
 ## Hara gedir və nə qədər saxlanılır
 
 İstifadə sayları və xəta hesabatları Fontes tərtibatçısının idarə etdiyi kiçik serverə gedir

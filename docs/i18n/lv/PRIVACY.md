@@ -44,6 +44,10 @@ nosūtīta atsevišķi.
 
 **5. Jaunzēlandes atslēga (tikai ja to iestatāt).** `WLM_NZ_LEGISLATION_KEY` tiek sūtīta tikai uz `api.legislation.govt.nz` un `www.legislation.govt.nz`, pieprasījuma galvenē un nekad tīmekļa adresē. Fontes neseko pāradresācijai ar to, un tā paša kļūdu ziņojumi to neatkārto.
 
+**6. OpenLaw atslēga (tikai ja to iestatāt).** `WLM_NZ_OPENLAW_KEY` ir jūsu pašu bezmaksas atslēga no https://www.openlaw.nz/api-key. Tā tiek sūtīta tikai uz `api.openlaw.nz`, nekad uz nevienu citu resursdatoru. Jūsu meklējumi un atsauces uz Jaunzēlandes tiesu nolēmumiem nonāk turpat. OpenLaw NZ uztur labdarības organizācija, nevis Fontes izstrādātāji, un tiek piemēroti tās noteikumi.
+
+**7. Ņujorkas atslēga (tikai ja to iestatāt).** `WLM_US_NY_KEY` ir jūsu pašu bezmaksas atslēga no NY Senate Open Legislation vietnes. Tā tiek sūtīta tikai uz `legislation.nysenate.gov`. Tā ceļo tīmekļa adresē (URL vaicājumā), jo tā ir vienīgā API dokumentētā metode. Fontes ar to neseko pāradresācijai, un tā paša kļūdu ziņojumi to neatkārto. Fontes uzturētājs 2026-12-02 izlasīja Ņujorkas noteikumu lapu un neatrada nekā, kas ierobežotu šo lietojumu.
+
 ## Kur tas nonāk un cik ilgi tiek glabāts
 
 Lietojuma skaitļi un kļūdu ziņojumi nonāk nelielā serverī, ko uztur Fontes izstrādātājs

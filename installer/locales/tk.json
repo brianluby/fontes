@@ -29,6 +29,8 @@
  "key_us": "ABŞ: api.data.gov açary",
  "key_us_cl": "ABŞ: CourtListener açary",
  "key_nz": "Täze Zelandiýa: kanunçylyk açary",
+ "key_nz_openlaw": "Täze Zelandiýa: OpenLaw açary (kazyýet kararlary)",
+ "key_us_ny": "Nýu-York: Open Legislation açary (kanunlar)",
  "keys_saved": "Açarlar ýatda saklandy. Olary ulanmak üçin programmalaryňyzy ýapyp, täzeden açyň.",
  "keys_unchanged": "Hiç bir açar üýtgedilmedi.",
  "keys_no_apps": "Fontes entek hiç bir programmada sazlanmady. Ilki ony gurnaň.",

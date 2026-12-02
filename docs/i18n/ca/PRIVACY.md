@@ -50,6 +50,10 @@ definiu `WLM_LEXIFINA=0`; aquestes dues eines i aquests països deixen de funcio
 
 **5. La clau de Nova Zelanda (només si n'heu definit una).** `WLM_NZ_LEGISLATION_KEY` només s'envia a `api.legislation.govt.nz` i `www.legislation.govt.nz`, en una capçalera de sol·licitud i mai en una adreça web. Fontes no segueix cap redirecció amb aquesta clau, i els seus missatges d'error no la repeteixen.
 
+**6. La clau d'OpenLaw (només si n'heu definit una).** `WLM_NZ_OPENLAW_KEY` és la vostra pròpia clau gratuïta de https://www.openlaw.nz/api-key. Només s'envia a `api.openlaw.nz`, mai a cap altre servidor. Les vostres cerques i cites de decisions judicials de Nova Zelanda també hi van. OpenLaw NZ el gestiona una entitat benèfica, no els desenvolupadors de Fontes, i s'apliquen les seves condicions.
+
+**7. La clau de Nova York (només si n'heu definit una).** `WLM_US_NY_KEY` és la vostra pròpia clau gratuïta del lloc NY Senate Open Legislation. S'envia només a `legislation.nysenate.gov`. Viatja a l'adreça web (la consulta URL), perquè és l'únic mètode documentat de l'API. Fontes no segueix una redirecció amb ella, i els seus propis missatges d'error no la repeteixen. El mantenidor de Fontes va llegir la pàgina de condicions de Nova York el 2026-12-02 i no hi va trobar res que restringeixi aquest ús.
+
 ## On va i quant de temps es conserva
 
 Els recomptes d'ús i els informes d'error van a un petit servidor gestionat pel desenvolupador de

@@ -8,8 +8,10 @@ Fontes 內底差不多所有的來源無金鑰攏會當用。有四个需要免�
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | 法國：Judilibre（法院裁判）佮 Légifrance（法規） | 法國是關掉的。`list_jurisdictions` 會顯示伊無啟用。 |
 | `WLM_US_GOVINFO_KEY` | 美國：govinfo 檢索（聯邦法院判決意見、Statutes at Large、公法） | Fontes 用共用的 `DEMO_KEY`：逐个 IP 位址逐工大約 10 擺檢索。拍開已知的裁判佮 US Code 免金鑰。 |
-| `WLM_US_COURTLISTENER_KEY` | 美國各州法院（`us-states`）：全部 50 州佮 DC 的最高法院佮上訴法院的裁判意見，來自 CourtListener | 美國各州法院的裁判是關掉的。`list_jurisdictions` 會共伊顯示做無啟用。 |
+| `WLM_US_COURTLISTENER_KEY` | 美國各州法院（`us-states`）：全部 50 州佮 DC 的最高法院佮上訴法院的裁判意見，來自 CourtListener | CourtListener 裁判意見是關掉的（`list_jurisdictions` 會共伊顯示做無啟用）。Illinois、South Dakota、Washington、West Virginia 佮 Virginia 法院，佮 Lexifina 記錄的較早裁判，猶原會回答。 |
 | `WLM_NZ_LEGISLATION_KEY` | 紐西蘭：Parliamentary Counsel Office（legislation.govt.nz）的法律，官方出版者 | 紐西蘭猶原照前，對 Lexifina 的記錄回答（毋是官方出版者，而且可能較慢更新）。 |
+| `WLM_NZ_OPENLAW_KEY` | OpenLaw NZ 的紐西蘭法院判決（非官方；適用 OpenLaw 條款；非商業使用）。副本佇 2024 年 1 月結束（地方法院 ACC 上訴：2019 年 8 月） | 紐西蘭法院判決關掉。 |
+| `WLM_US_NY_KEY` | 紐約的法規（NYS Laws），對 NY Senate Open Legislation 網站 legislation.nysenate.gov 讀 | 紐約的法規猶原對 Lexifina 的記錄回答（毋是官方出版者，而且可能較慢更新）。 |
 
 金鑰是選用的。你會當以後才加。
 
@@ -109,6 +111,18 @@ CourtListener 是由 [Free Law Project](https://free.law) 營運的，這是一�
 - Fontes 讀的是法律上新的版本。舊版本（`get_law_on_date`、`get_law_history`）猶原是對 Lexifina 的法律記錄來的。
 - 金鑰干焦會送去 `api.legislation.govt.nz` 佮 `www.legislation.govt.nz`，佇標頭，用 https。就算有改向，嘛無送去別个位址。
 
+## 紐約：Open Legislation（免費）
+
+紐約需要你家己的免費金鑰。用這支金鑰，紐約的法規（NYS Laws）會對 NY Senate Open Legislation 網站 legislation.nysenate.gov 讀。無這支金鑰，紐約猶原對 Lexifina 的法律記錄回答。
+
+1. 對 NY Senate Open Legislation 網站（legislation.nysenate.gov）提你家己的免費金鑰。
+2. 拍開 **Add or change keys**，共金鑰貼做紐約的金鑰。
+
+愛知影的代誌：
+
+- 金鑰是佇網址（URL query）內底送去 legislation.nysenate.gov，這是 API 唯一有文件記載的方法。就算有改向，嘛無送去別个位址。
+- Fontes 的維護者佇 2026-12-02 讀過紐約的條款頁面，無看著任何限制這个用途的內容。
+
 ## 金鑰囥佇佗位
 
 - **安裝程式抑是用手設定：** 用純文字的形式囥佇逐个應用程式的 MCP 設定檔內底，佇 `fontes` 項目的 `env`
@@ -161,7 +175,7 @@ CourtListener 是由 [Free Law Project](https://free.law) 營運的，這是一�
 
 這毋是 API 金鑰，安裝程式嘛袂設定伊。**干焦佇你本人有彼个許可的時才會使設定。**
 
-有一寡來源預設是關掉的，因為𪜶的條款抑是 robots.txt 禁止無許可的自動化使用。若是你已經提著發布者的許可，
+有一寡來源預設是關掉的，因為𪜶的條款，抑是網頁的 robots.txt 禁止無許可的自動化使用。若是你已經提著發布者的許可，
 會當共彼个來源的代碼用逗號分開加到 `env` 區塊內底的 `WLM_PERMITTED`，來拍開彼个來源：`"WLM_PERMITTED": "in,de"`。
 
 | 代碼 | 來源 |

@@ -8,8 +8,10 @@ Gumagana nang walang key ang halos bawat sanggunian sa Fontes. Apat ang nanganga
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | France: Judilibre (mga desisyon ng korte) at Légifrance (lehislasyon) | Naka-off ang France. Ipinapakita ito ng `list_jurisdictions` bilang hindi aktibo. |
 | `WLM_US_GOVINFO_KEY` | United States: paghahanap sa govinfo (mga opinyon ng federal court, Statutes at Large, public laws) | Ginagamit ng Fontes ang shared na `DEMO_KEY`: mga 10 paghahanap bawat araw bawat IP address. Hindi kailangan ng key para magbukas ng kilalang desisyon at ng US Code. |
-| `WLM_US_COURTLISTENER_KEY` | Mga state court ng US (`us-states`): mga opinyon ng mga supreme at appellate court ng lahat ng 50 estado at ng DC, mula sa CourtListener | Naka-off ang jurisprudence ng mga estado ng US. Ipinapakita ito ng `list_jurisdictions` bilang hindi aktibo. |
+| `WLM_US_COURTLISTENER_KEY` | Mga state court ng US (`us-states`): mga opinyon ng mga supreme at appellate court ng lahat ng 50 estado at ng DC, mula sa CourtListener | Naka-off ang mga opinyon ng CourtListener (ipinapakita ng `list_jurisdictions` bilang hindi aktibo). Sumasagot pa rin ang mga korte ng Illinois, South Dakota, Washington, West Virginia at Virginia, at ang mas lumang desisyon mula sa rekord ng Lexifina. |
 | `WLM_NZ_LEGISLATION_KEY` | New Zealand: legislation mula sa Parliamentary Counsel Office (legislation.govt.nz), ang opisyal na publisher | Sumasagot pa rin ang New Zealand mula sa rekord ng Lexifina, gaya ng dati (hindi ang opisyal na publisher, at maaaring mahuli ito). |
+| `WLM_NZ_OPENLAW_KEY` | Mga desisyon ng korte sa New Zealand mula sa OpenLaw NZ (hindi opisyal; nalalapat ang mga tuntunin ng OpenLaw; di-komersyal na paggamit). Nagtatapos ang kopya sa Enero 2024 (mga apela ng ACC sa District Court: Agosto 2019) | Naka-off ang mga desisyon ng korte sa New Zealand. |
+| `WLM_US_NY_KEY` | Batas ng New York (NYS Laws) mula sa NY Senate Open Legislation site, legislation.nysenate.gov | Patuloy na sumasagot ang mga batas ng New York mula sa rekord ng Lexifina (hindi ito ang opisyal na publisher, at maaari itong mahuli rito). |
 
 Opsyonal ang mga key. Maaari mo itong idagdag sa ibang pagkakataon.
 
@@ -117,6 +119,18 @@ Mga tuntunin, sa madaling sabi:
 - Binabasa ng Fontes ang pinakabagong bersyon ng batas. Ang mga nakaraang bersyon (`get_law_on_date`, `get_law_history`) ay galing pa rin sa rekord ng Lexifina.
 - Ipinapadala lamang ang key sa `api.legislation.govt.nz` at `www.legislation.govt.nz`, sa isang header, sa https. Hindi ito ipinapadala sa anumang ibang address, kahit pagkatapos ng redirect.
 
+## New York: Open Legislation (libre)
+
+Kailangan ng New York ng sarili mong libreng key. Gamit ito, binabasa ang mga batas ng New York (NYS Laws) mula sa NY Senate Open Legislation site, legislation.nysenate.gov. Kung wala ito, patuloy na sumasagot ang New York mula sa rekord ng Lexifina.
+
+1. Kumuha ng sarili mong libreng key mula sa NY Senate Open Legislation site (legislation.nysenate.gov).
+2. Patakbuhin ang **Magdagdag o magpalit ng mga key** at i-paste ito bilang New York key.
+
+Mga dapat malaman:
+
+- Ipinapadala ang key sa web address (ang URL query) papunta sa legislation.nysenate.gov, ang tanging dokumentadong paraan ng API. Hindi ito ipinapadala sa anumang ibang address, kahit pagkatapos ng redirect.
+- Binasa ng maintainer ng Fontes ang terms page ng New York noong 2026-12-02 at walang nakitang anumang naghihigpit sa paggamit na ito.
+
 ## Saan iniimbak ang mga key
 
 - **Installer o mano-mano:** bilang plain text sa MCP config file ng bawat app, sa `env` block ng `fontes`
@@ -174,7 +188,7 @@ Ang walang lamang value ay itinuturing na walang key.
 Hindi ito isang API key, at hindi ito itinatakda ng installer. **Itakda lamang ito kung ikaw mismo ang may
 hawak ng pahintulot na iyon.**
 
-Naka-off bilang default ang ilang sanggunian dahil ipinagbabawal ng kanilang mga tuntunin o robots.txt ang
+Naka-off bilang default ang ilang sanggunian dahil ipinagbabawal ng kanilang mga tuntunin, o robots.txt ng isang web page, ang
 awtomatikong paggamit nang walang pahintulot. Kung may pahintulot ka mula sa tagapaglathala, i-on ang isang
 sanggunian sa pamamagitan ng pagdaragdag ng code nito sa `WLM_PERMITTED`, na pinaghihiwalay ng kuwit, sa `env`
 block: `"WLM_PERMITTED": "in,de"`.

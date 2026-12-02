@@ -29,6 +29,8 @@
  "key_us": "Bandaríkin: api.data.gov-lykill",
  "key_us_cl": "Bandaríkin: CourtListener-lykill",
  "key_nz": "Nýja-Sjáland: lykill fyrir löggjöf",
+ "key_nz_openlaw": "Nýja-Sjáland: OpenLaw-lykill (dómar)",
+ "key_us_ny": "New York: Open Legislation-lykill (lög)",
  "keys_saved": "Lyklar vistaðir. Lokaðu forritunum þínum og opnaðu þau aftur til að nota þá.",
  "keys_unchanged": "Engum lyklum var breytt.",
  "keys_no_apps": "Fontes er ekki enn sett upp í neinu forriti. Settu það upp fyrst.",

@@ -161,7 +161,7 @@ text before you rely on it.
 Lexifina's sourcing policy differs from Fontes's. It takes the view that official legal texts are
 not protected by copyright, so in some countries it copies sites whose terms or robots.txt Fontes
 itself respects (sometimes through Internet Archive copies). Fontes still respects robots.txt
-and terms for everything it fetches itself; what comes through Lexifina follows Lexifina's own
+for web pages and each source's terms for everything it fetches itself; what comes through Lexifina follows Lexifina's own
 legal judgement, recorded per country in its repositories (LICENSE/SOURCES.md). A few restrict
 use: Kenya's publisher is CC BY-NC, and some sources ask for non-commercial use.
 
@@ -209,6 +209,82 @@ I believe every lawyer and every citizen, anywhere, should be able to look up th
 If something is broken, or a country you need is missing, please [open an issue](https://github.com/ykarapazar/fontes/issues). That is the most useful help there is.
 
 Yüce Karapazar
+
+## United States, state by state
+
+US federal law is `us`. State law is `us-states`: pass the state as a filter, for example `{"state": "CA"}`.
+Statutes of Florida, Pennsylvania and Virginia are read live from the official sites, with no key. Minnesota and
+Montana are read live from the legislatures' web sites, with no key, with no word search; that web text is not the
+official version, and the printed one prevails. New York is read
+live with [your own key](docs/KEYS.md) (`WLM_US_NY_KEY`). The other states, and New York without its key, come from
+Lexifina's record, which is not the official publisher and can be behind it; check the official text before relying
+on an answer. Opinions of each state's supreme and appellate courts come from CourtListener with
+[your own free token](docs/KEYS.md); Illinois, South Dakota, Washington, West Virginia and Virginia are read live from the courts' own sites with no key
+(Washington: about the last 14 days; West Virginia: by case name or docket; Virginia: no text search).
+Older decisions come from Lexifina's record with no key. CourtListener and Lexifina are unofficial.
+
+"Find by citation" is Yes where at least one known citation, such as `Cal. Penal Code § 187`, was tested and found the
+right section. Other sections may still fail. If nothing is found, search by words.
+
+<!-- us-map:start -->
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/us-map-dark.svg"><img src="docs/assets/us-map.svg" alt="Tile map of the 50 states and DC. 36 have statutes you can look up by citation, 13 have statutes held with a caveat or findable by words only, 1 has no statutes held, 1 needs your own key for live official text (the record answers without)." width="676"></picture></p>
+<!-- us-map:end -->
+
+<!-- us-states:start -->
+| State | Filter | Statutes (no key) | Find by citation | Court opinions |
+|---|---|---|---|---|
+| Alabama | `AL` | Yes | Yes | Yes, your free key |
+| Alaska | `AK` | Yes | Yes | Yes, your free key |
+| Arizona | `AZ` | Yes | Yes | Yes, your free key |
+| Arkansas | `AR` | Partly: only a catalogue of acts (about 300 files), not the code | Not yet | Yes, your free key |
+| California | `CA` | Yes | Yes | Yes, your free key |
+| Colorado | `CO` | Yes, but sampled text was taken from an archive.org copy of a 2023 edition, not from the state's site | Yes | Yes, your free key |
+| Connecticut | `CT` | Yes | Yes | Yes, your free key |
+| Delaware | `DE` | Yes | Yes | Yes, your free key |
+| District of Columbia | `DC` | Yes | Yes | Yes, your free key |
+| Florida | `FL` | Yes, official text read live | Yes | Yes, your free key |
+| Georgia | `GA` | Yes, but sampled text was taken from a third-party dataset on GitHub, not from the state's site | Yes | Yes, your free key |
+| Hawaii | `HI` | Partly: only about 170 files | Not yet | Yes, your free key |
+| Idaho | `ID` | Partly: about 5,300 files; of Title 28 the record holds only chapters 49, 50 and 51 (chapter 2 has 0 files); other titles not checked | Yes | Yes, your free key |
+| Illinois | `IL` | Yes | Yes | Yes, no key |
+| Indiana | `IN` | Yes | Yes | Yes, your free key |
+| Iowa | `IA` | Partly: some chapters (e.g. 562A) are one file in the record, so a section number in them finds nothing, but the whole chapter is held at united-states/iowa/acts/ch-562a/text.md | Partly | Yes, your free key |
+| Kansas | `KS` | Yes | Yes | Yes, your free key |
+| Kentucky | `KY` | Yes | Yes | Yes, your free key |
+| Louisiana | `LA` | Yes | Yes | Yes, your free key |
+| Maine | `ME` | Yes | Not yet | Yes, your free key |
+| Maryland | `MD` | Yes | Yes | Yes, your free key |
+| Massachusetts | `MA` | Yes | Yes | Yes, your free key |
+| Michigan | `MI` | Yes | Yes | Yes, your free key |
+| Minnesota | `MN` | Yes, read live; no word search; web text not official | Yes | Yes, your free key |
+| Mississippi | `MS` | Partly: about 4,400 files | Not yet | Yes, your free key |
+| Missouri | `MO` | Yes | Yes | Yes, your free key |
+| Montana | `MT` | Yes, read live; no word search; printed version prevails | Yes | Yes, your free key |
+| Nebraska | `NE` | Partly: about 5,300 files | Yes | Yes, your free key |
+| Nevada | `NV` | Yes | Yes | Yes, your free key |
+| New Hampshire | `NH` | Partly: chapter 540-A is missing from the record (it lists 540, 540-b, 540-c, 541); other chapters not checked | Yes | Yes, your free key |
+| New Jersey | `NJ` | Yes | Yes | Yes, your free key |
+| New Mexico | `NM` | Not held | – | Yes, your free key |
+| New York | `NY` | Needs your own key: live official text via WLM_US_NY_KEY (the key is sent in the web address to legislation.nysenate.gov; the Fontes maintainer read New York's terms page on 2026-12-02 and found nothing restricting this use). Without the key Lexifina's record answers | Yes | Yes, your free key |
+| North Carolina | `NC` | Yes | Yes | Yes, your free key |
+| North Dakota | `ND` | Yes | Yes | Yes, your free key |
+| Ohio | `OH` | Yes | Yes | Yes, your free key |
+| Oklahoma | `OK` | Yes | Yes | Yes, your free key |
+| Oregon | `OR` | Yes | Yes | Yes, your free key |
+| Pennsylvania | `PA` | Yes, official text read live; its licence is not stated (the site's /legal page has no clause on automated access or reuse) | Yes | Yes, your free key |
+| Rhode Island | `RI` | Partly: about 2,000 files, not the whole code | Not yet | Yes, your free key |
+| South Carolina | `SC` | Yes | Yes | Yes, your free key |
+| South Dakota | `SD` | Yes | Yes | Yes, no key |
+| Tennessee | `TN` | Yes, but sampled text was taken from an archive.org copy of a 2020 edition, not from the state's site | Yes | Yes, your free key |
+| Texas | `TX` | Yes | Yes | Yes, your free key |
+| Utah | `UT` | Yes | Yes | Yes, your free key |
+| Vermont | `VT` | Yes | Yes | Yes, your free key |
+| Virginia | `VA` | Yes, official text read live; the site's crawl delay of 10 s is honoured | Yes | Yes, no key (no text search) |
+| Washington | `WA` | Yes | Yes | Yes, no key (last 14 days) |
+| West Virginia | `WV` | Yes | Yes | Yes, no key (case name or docket) |
+| Wisconsin | `WI` | Yes | Yes | Yes, your free key |
+| Wyoming | `WY` | Yes, but acts as enacted; the code may not be fully consolidated | Yes | Yes, your free key |
+<!-- us-states:end -->
 
 ## Coverage
 
@@ -340,7 +416,7 @@ Each jurisdiction's case-law and legislation sources. `list_jurisdictions` and
 | `tw` | [Taiwan](https://ykarapazar.github.io/fontes/law/tw/) | Judicial Yuan (FJUD) | MOJ law texts by pcode (no search) |
 | `untc` | [UN Treaty Collection (multilateral treaties deposited with the UN Secretary-General)](https://ykarapazar.github.io/fontes/law/untc/) | — | United Nations Treaty Collection (treaties.un.org), MTDSG status records and certified true copies |
 | `us` | [United States (federal)](https://ykarapazar.github.io/fontes/law/us/) | govinfo | US Code (uscode.house.gov) |
-| `us-states` | [United States (state courts)](https://ykarapazar.github.io/fontes/law/us-states/) | CourtListener (Free Law Project, a non-profit): opinions of state supreme and appellate courts | — |
+| `us-states` | [United States (states)](https://ykarapazar.github.io/fontes/law/us-states/) | CourtListener (Free Law Project, a non-profit): opinions of state supreme and appellate courts, Illinois Courts (illinoiscourts.gov), Supreme and Appellate Court opinions, South Dakota Unified Judicial System: Supreme Court opinions, Washington Courts: Supreme Court and Court of Appeals slip opinions, West Virginia Judiciary: Supreme Court of Appeals and Intermediate Court of Appeals opinions, Virginia Judicial System (vacourts.gov): Supreme Court and Court of Appeals opinions, Lexifina record of older US state court decisions (Caselaw Access Project scans) | Lexifina global law record (publishers: the state legislatures and code commissions), Online Sunshine, Florida Statutes (The Florida Legislature), Pennsylvania Consolidated Statutes (General Assembly of Pennsylvania, Legislative Data Processing Center), Virginia Law, Code of Virginia (Virginia General Assembly, Division of Legislative Automated Systems), Minnesota Statutes (Office of the Revisor of Statutes), Montana Code Annotated, web version (Montana Legislature) |
 | `uy` | [Uruguay](https://ykarapazar.github.io/fontes/law/uy/) | BJN (Poder Judicial) | IMPO |
 | `uz` | [Uzbekistan](https://ykarapazar.github.io/fontes/law/uz/) | lex.uz, National Database of Legislation (Ministry of Justice, 'Adolat' National Legal Information Centre) | lex.uz, National Database of Legislation (Ministry of Justice, 'Adolat' National Legal Information Centre) |
 | `vn` | [Vietnam](https://ykarapazar.github.io/fontes/law/vn/) | Tòa án nhân dân tối cao: Trang tin điện tử về án lệ (anle.toaan.gov.vn) | Bộ Tư pháp: Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), Cổng Thông tin điện tử Chính phủ: Hệ thống văn bản (vanban.chinhphu.vn) |
@@ -398,9 +474,10 @@ Fontes is a stdio MCP server: an MCP client starts it, you don't run it by hand.
 <summary>Optional environment variables</summary>
 
 Optional environment variables: `WLM_US_GOVINFO_KEY` (free api.data.gov key for US case-law
-search), `WLM_US_COURTLISTENER_KEY` (your own free CourtListener token: US state case law,
-off without it), `WLM_NZ_LEGISLATION_KEY` (your own free key from the New Zealand Parliamentary Counsel
-Office: New Zealand is read from the official site; without it, from Lexifina's record), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (France is off without
+search), `WLM_US_COURTLISTENER_KEY` (your own free CourtListener token: US state court opinions;
+without it, answers come from the Illinois, South Dakota, Washington, West Virginia and Virginia courts and Lexifina's older decisions), `WLM_NZ_OPENLAW_KEY` (your own free key from https://www.openlaw.nz/api-key: New Zealand court
+decisions from OpenLaw NZ, unofficial, non-commercial, the copy ends in January 2024; off without it), `WLM_NZ_LEGISLATION_KEY` (your own free key from the New Zealand Parliamentary Counsel
+Office: New Zealand is read from the official site; without it, from Lexifina's record), `WLM_US_NY_KEY` (your own free key from the NY Senate Open Legislation site: New York statutes are read from the official site, the key is sent in the web address; without it, from Lexifina's record), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (France is off without
 them: free piste.gouv.fr app subscribed to Judilibre and Légifrance, steps in `research/fr.md`),
 `WLM_PERMITTED=<codes>` (turn on sources whose terms need permission, only once you
 have it), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (turn off Lexifina's record: `get_law_on_date`,
@@ -473,6 +550,8 @@ forbid; identifiers come from the source and are never invented. A source whose 
 permission for automated use gets `needs_permission=True` and a `warning`: the server never
 calls it unless the operator lists the code in `WLM_PERMITTED` (e.g. `WLM_PERMITTED=in,de`).
 
+For web pages, robots.txt and the site's terms are respected as before. For an API the publisher documents for public use, its documentation and terms decide, and any stated crawl delay is kept. Undocumented endpoints behind a website do not count as such an API.
+
 </details>
 
 ## Sources, terms and robots.txt
@@ -482,6 +561,9 @@ Every request names this project in its User-Agent
 poses as a browser. Requests are
 made one at a time when a user asks something, not by crawling. If you self-host, you are
 the operator each source sees, so check the column on the right before you deploy.
+
+For web pages, robots.txt and the site's terms are respected as before. For an API the publisher documents for public use, its documentation and terms decide, and any stated crawl delay is kept. Undocumented endpoints behind a website do not count as such an API.
+
 Checked 2026-11-05/06.
 
 **If you run one of these sources** and we got something wrong (your terms, your robots.txt,
@@ -729,6 +811,18 @@ source; everything else is our own spacing. `list_jurisdictions` returns the sam
 | us | govinfo (U.S. Government Publishing Office): Statutes at Large and Public and Private Laws (www.govinfo.gov) | Public domain (US Government works, 17 U.S.C. 105; govinfo Public Domain & Copyright Notice) | Yes | Yes | None for citations ('1 Stat. 50', 'Pub. L. 117-58': link service, MODS, PDF/HTML); full-text search uses the govinfo API key like the other collections | Www.govinfo.gov: unknown; 1 s spacing, no 429 in ~40 requests (2026-11-10). api.govinfo.gov search: see the govinfo source above |  |
 | us | United States Code (Office of the Law Revision Counsel, U.S. House) (uscode.house.gov) | Public domain (US Government work, 17 U.S.C. 105) | Yes | Yes | None | Unknown; 1 s spacing, no 429 seen in ~10 requests (2026-11). search.xhtml and search.json.gz return 403 (Akamai) and are not used |  |
 | us-states | CourtListener (Free Law Project, a non-profit): opinions of state supreme and appellate courts (www.courtlistener.com) | Court opinions are generally public domain (CourtListener terms); no licence stated for the database itself | Unknown | Not stated | Free key: your own CourtListener API token (env WLM_US_COURTLISTENER_KEY); the terms forbid sharing it | Documented: 5 requests/minute, 50/hour, 125/day per free account (API overview, 2026-11); 429 with a few seconds' Retry-After on the 6th request in a minute (measured 2026-11-27) | CourtListener is a free collection of US case law (over nine million decisions, by Free Law Project's count), built by the non-profit Free Law Project from court websites and scanned reporters. It is not the courts' own publication, and Free Law Project does not produce, endorse or check your AI's analysis of it. Check the opinion against the court's copy (linked when CourtListener has one) before relying on it. |
+| us-states | Lexifina global law record (publishers: the state legislatures and code commissions) (github.com) | Lexifina's tools and tables CC0; the law text under each publisher's terms | Unknown | Not stated | None | 60 calls/min and 10,000/day per address, one at a time (documented 2026-11-27) | From Lexifina's global law record (github.com/lexifina/global-law), a free record of each country's law that Lexifina builds from the official publishers. Lexifina is not the official publisher: its record can be days or weeks behind, and the note below says how far it goes. Check the official publisher's page it links before relying on it. |
+| us-states | Online Sunshine, Florida Statutes (The Florida Legislature) (www.leg.state.fl.us) | Not stated on the site: no terms of use found, only a Privacy Statement; the footer reads Copyright 1995-2026 The Florida Legislature | Unknown | Not stated | None | Unknown; no Crawl-delay in robots.txt, 1 s spacing here, no 429 seen in 8 requests (2026-12) |  |
+| us-states | Pennsylvania Consolidated Statutes (General Assembly of Pennsylvania, Legislative Data Processing Center) (www.palegis.us) | Not stated. The Legal Notices page says the site's information is made available as an information service only, is not intended to replace official versions, and is presented AS IS without warranty; it has no clause on automated access, copying or reuse. The privacy policy and the site credits were read too and have no clause on use, copying, reuse or automated access of the statute text; no webmaster page was read. The only copyright mark found is a <meta name="Copyright" content="Copyright 2026"> in the page head | Unknown | Not stated | None | Robots.txt has no rule or Crawl-delay for /statutes/ (it disallows /cfdocs/ and /legislation/bills/*); 2 seconds between requests is this adapter's own choice; no 429 seen in the 11 requests of the 2026-12 check log | This is the General Assembly's online text of the Pennsylvania Consolidated Statutes. The site says it is not intended to replace official versions and is provided AS IS. |
+| us-states | Virginia Law, Code of Virginia (Virginia General Assembly, Division of Legislative Automated Systems) (law.lis.virginia.gov) | Not stated. The Virginia Code Commission FAQ says the Code of Virginia is not copyrighted material, while the print volumes contain copyrighted annotations and case histories (the online Code leaves these out). Section 30-147 of the Code says all parts of any code the Commission publishes remain the exclusive property of the Commonwealth to be used only as the Commission may direct. Section 30-34.10:3 says no person may receive access from the legislative electronic information system for resale without first applying to the Director of the Division of Legislative Automated Systems. The API pages state no terms of use; the footer reads Copyright Commonwealth of Virginia, All rights reserved. Separately, the LIS API Terms of Service (seen when registering for an LIS API key) say "The Services are offered for your personal and non-commercial use only" (section 2); they apply to APIs that link or refer to the Terms, and the keyless law.lis.virginia.gov API pages carry no link to those Terms | Unknown | Not stated | None | Documented: robots.txt Crawl-delay 10 (seconds between requests), kept here; robots.txt disallows GPTBot only; no 429 seen in the 2026-12-01 checks (25 requests in all) |  |
+| us-states | Minnesota Statutes (Office of the Revisor of Statutes) (www.revisor.mn.gov) | The Revisor states it is not claiming copyright in Minnesota Statutes (Preface to the 2026 Minnesota Statutes, page ii: https://www.revisor.mn.gov/statutes/2026/document/misc/Preface/). No terms-of-use page was found on the site, and nothing read speaks to automated access, commercial use or AI use | Unknown | Not stated | None | Unknown; robots.txt has no Crawl-delay; the project default spacing is used, no 429 seen in the 12 requests of the 2026-12 check | This is the web text of the Revisor's site, not the official version: only the printed edition and the authenticated PDFs are official, as the Revisor says at https://www.revisor.mn.gov/statutes/info. This source has no word search (the site's results page is closed to automated readers by robots.txt). |
+| us-states | Montana Code Annotated, web version (Montana Legislature) (mca.legmt.gov) | Not stated: no terms of use, copyright notice or statement on reuse was found on the site. Its footer disclaimer says the Internet version is a research tool and the printed version prevails. | Unknown | Not stated | None | Unknown; robots.txt is a 404 with no Crawl-delay, 1 s spacing here, no 429 seen in 14 requests (2026-12) | Web text of the Montana Code Annotated, not the official printed version, which prevails. The site's disclaimer: "The Internet version of the Montana Code Annotated is provided as a research tool to users of the Code. In case of inconsistencies resulting from omissions or other errors, the printed version will prevail." |
+| us-states | Illinois Courts (illinoiscourts.gov), Supreme and Appellate Court opinions | Not stated | Unknown | Not stated | None | No Crawl-delay in robots.txt and no limit measured (checked 2026-12-01); Fontes waits 2 s between requests to each host. | Only the newest 100 opinions of each court feed (Supreme; Appellate) can be reached; older opinions and full-text search are not available here. Slip opinions: the court may revise them. No terms of use page was found on the site (checked 2026-12-01); robots.txt allows opinions. |
+| us-states | South Dakota Unified Judicial System: Supreme Court opinions (ujs.sd.gov) | Not stated | Unknown | Not stated | None | Robots.txt allows everything and sets no Crawl-delay; we wait 1 s between requests (our own choice, checked 2026-12) | Slip opinions, as posted by the court: subject to revision and correction. The official text is the North Western Reporter, not these PDFs. Only the Supreme Court, and only the latest 1000 items of the court's feed (2014 on). Terms: the State's disclaimer (www.sd.gov, KB0010221) lets anyone view, copy or distribute information on the State's website for personal or informational use; it gives no warranty of accuracy and no warranty that materials are free of copyright claims. The Terms of Use Agreement named in the State's privacy notice was not read. |
+| us-states | Washington Courts: Supreme Court and Court of Appeals slip opinions (www.courts.wa.gov) | Not stated | Unknown | Not stated | None | Robots.txt sets no Crawl-delay and the site states no limit; the project's default spacing between requests applies (checked 2026-12) | Slip opinions, as posted by the courts: a slip opinion is not necessarily the courts' final text and later court orders can change it (superseded ones carry a red asterisk and a cover sheet on the court's page, and should not be cited). Only opinions filed in about the last 14 days that the court's list and RSS feeds show can be reached here; older opinions are out of reach and there is no keyword search of opinion text. The State's notice warrants no accuracy, reliability or timeliness ('at your own risk'); it names no terms on copying or automated reading, and no terms-of-use page was found. |
+| us-states | West Virginia Judiciary: Supreme Court of Appeals and Intermediate Court of Appeals opinions (www.courtswv.gov) | Not stated | Unknown | Not stated | None | Robots.txt sets no Crawl-delay; the project default spacing applies. The site-wide /search is disallowed by robots.txt and is never used | Slip opinions as posted by the court, not the final official opinions: they can change by later orders, rehearing or clerical correction until printed in the West Virginia Reports, which control. The terms page says copies are not the official versions and gives no warranty of accuracy. It has no rule on automated access; its only conduct sentence reads: "Unauthorized attempts to defeat or circumvent security features, to use the system for other than intended purposes, to deny service to authorized users, to access, obtain, alter, damage, or destroy information, or otherwise to interfere with the system or its operation is prohibited." We claim no permission beyond what that page says. Current term of both courts plus the Supreme Court's archive; the Intermediate Court's archive is not read. No search of opinion text. |
+| us-states | Virginia Judicial System (vacourts.gov): Supreme Court and Court of Appeals opinions | Not stated | Unknown | Not stated | None | Robots.txt on both hosts sets no Crawl-delay; Fontes uses the project's default spacing between requests, and reads each of the two big listings at most once an hour (checked 2026-12-01) | No terms page was found on vacourts.gov (checked 2026-12-01): nothing is claimed beyond what robots.txt allows, and these are the court's own posted opinions as the court posts them. Only the Supreme Court and the published Court of Appeals opinions; the unpublished Court of Appeals opinions are not read. No text search: only names, record numbers and dates in the court's listings can be searched. |
+| us-states | Lexifina record of older US state court decisions (Caselaw Access Project scans) (github.com) | Decisions: Caselaw Access Project (Harvard Law School Library), CC0 1.0; court opinions are not copyrightable. Lexifina's tools and tables CC0. | Unknown | Not stated | None | 60 calls a minute and 10,000 a day per address, one at a time (Lexifina's hosted MCP documentation, read 2026-11-27); Lexifina's own tool answers mention a lower public limit of 10 a minute and 100 a day. Fontes waits 1 s between calls and does not retry after a 429 limit answer. | From Lexifina's record, NOT the official publisher and not the courts' own text. Each corpus stops at the date of its newest decision (the 'last_change_in_record' Lexifina gives, read at every call and shown in the answer); nothing later is in it. The text is a scan of the printed reporter, without headnotes. Check a decision against the court's own text or the reporter before relying on it. Search finds the words you type as ONE exact phrase, not as separate words, so keep it to a short phrase: a long query that returns nothing is not a finding that no decision deals with the subject. |
 | uy | IMPO – Banco de Datos de normativa (Dirección Nacional de Impresiones y Publicaciones Oficiales) (www.impo.com.uy) | Licencia de Datos Abiertos – Uruguay v0.1 for the ?json=true open data (IMPO Datos Abiertos page, since July 2018: commercial and non-commercial use, attribution to IMPO + licence + dataset required); but IMPO's 'Condiciones de Uso del Banco de Datos' still say use is personal and forbid copying, passing to third parties and commercialisation | Unknown | Not stated | None | Robots.txt Crawl-Delay: 10 (honoured: 10 s spacing); no 429 seen in ~15 requests (2026-11-05). Whole codes download slowly (~15 KB/s) | robots.txt disallows /cgi-bin/ (IMPO's search), so laws are found by code name or number only. **Get IMPO's confirmation before redistributing or commercial use** (shown as a warning). |
 | uy | Base de Jurisprudencia Nacional Pública (BJN), Poder Judicial (bjn.poderjudicial.gub.uy) | Unknown; no terms or licence page found for BJN (free access without login per its user manual) | Unknown | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~15 requests (2026-11-05); no robots.txt on bjn.poderjudicial.gub.uy (404) | No robots.txt. |
 | uz | lex.uz, National Database of Legislation (Ministry of Justice, 'Adolat' National Legal Information Centre) | Lex.uz terms (/ru/axborot): personal use only; copying or distribution for profit needs the Centre's written permission | **No** | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~25 requests (2026-11) | Personal use only: lex.uz terms allow use of its information for personal purposes only; copying, distribution or transfer for profit needs the Adolat Centre's written permission. |

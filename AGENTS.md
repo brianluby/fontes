@@ -48,9 +48,9 @@ version, a file name), change it in the translations too. Rules: [docs/i18n/TRAN
 
 ## Rules
 
-- Official or public-body sources only. Respect robots.txt and each source's terms; never invent
-  identifiers. Two approved exceptions: CourtListener (US state courts), marked unofficial in every
-  answer, and Lexifina's record (past versions, and countries without a live adapter), where every
+- Official or public-body sources only. Respect each source's terms and limits, and robots.txt for web pages. For an API the publisher documents for public use, its documentation and terms decide instead; keep any stated crawl delay. Undocumented endpoints behind a website don't count as an API. Never invent
+  identifiers. Three approved exceptions: CourtListener (US state courts), marked unofficial in every
+  answer, OpenLaw NZ (New Zealand court decisions), marked unofficial in every answer, and Lexifina's record (past versions, older US state court decisions, and countries without a live adapter), where every
   answer names Lexifina as the source and says it is not the official publisher.
   A source that needs permission gets `needs_permission=True` (see ADAPTER_SPEC).
 - Don't push to `main` or publish a release without the maintainer.

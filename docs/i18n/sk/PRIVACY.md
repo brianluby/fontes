@@ -51,6 +51,10 @@ vidí vašu IP adresu, ako každý webový server. Ak chcete Lexifinu úplne vyp
 
 **5. Kľúč pre Nový Zéland (len ak ho nastavíte).** `WLM_NZ_LEGISLATION_KEY` sa posiela len na `api.legislation.govt.nz` a `www.legislation.govt.nz`, v hlavičke požiadavky a nikdy vo webovej adrese. Fontes s ním nenasleduje presmerovanie a jeho vlastné chybové hlásenia ho nezopakujú.
 
+**6. Kľúč OpenLaw (len ak ho nastavíte).** `WLM_NZ_OPENLAW_KEY` je váš vlastný bezplatný kľúč z https://www.openlaw.nz/api-key. Odosiela sa len na `api.openlaw.nz`, nikdy na iný server. Vaše vyhľadávania a citácie súdnych rozhodnutí z Nového Zélandu tiež smerujú tam. OpenLaw NZ prevádza charitatívna organizácia, nie vývojári Fontes, a platia jej podmienky.
+
+**7. Kľúč pre New York (iba ak ho nastavíte).** `WLM_US_NY_KEY` je váš vlastný bezplatný kľúč zo stránky NY Senate Open Legislation. Posiela sa iba na `legislation.nysenate.gov`. Cestuje vo webovej adrese (reťazec query v URL), pretože je to jediný API spôsob, ktorý je zdokumentovaný. Fontes s ním nesleduje presmerovanie a jeho vlastné chybové hlásenia ho nezopakujú. Správca Fontes prečítal stránku s podmienkami pre New York 2026-12-02 a nenašiel nič, čo by toto použitie obmedzovalo.
+
 ## Kam to smeruje a ako dlho sa to uchováva
 
 Počty použití a hlásenia chýb smerujú na malý server prevádzkovaný vývojárom Fontes

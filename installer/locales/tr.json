@@ -29,6 +29,8 @@
  "key_us": "ABD: api.data.gov anahtarı",
  "key_us_cl": "ABD: CourtListener anahtarı",
  "key_nz": "Yeni Zelanda: mevzuat anahtarı",
+ "key_nz_openlaw": "Yeni Zelanda: OpenLaw anahtarı (mahkeme kararları)",
+ "key_us_ny": "New York: Open Legislation anahtarı (kanunlar)",
  "keys_saved": "Anahtarlar kaydedildi. Kullanmak için uygulamalarınızı kapatıp yeniden açın.",
  "keys_unchanged": "Hiçbir anahtar değiştirilmedi.",
  "keys_no_apps": "Fontes henüz hiçbir uygulamada kurulu değil. Önce kurun.",

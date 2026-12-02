@@ -35,6 +35,10 @@ Fontes 的错误），Fontes 会先向您显示完整报告，只有在您确认
 
 **5. 新西兰密钥（仅当您设置了密钥时）。** `WLM_NZ_LEGISLATION_KEY` 仅会在请求头中发送至 `api.legislation.govt.nz` 和 `www.legislation.govt.nz`，绝不会出现在网址中。Fontes 不会携带此密钥跟随重定向，其自身的错误消息也不会重复该密钥。
 
+**6. OpenLaw 密钥（仅当您设置了密钥时）。** `WLM_NZ_OPENLAW_KEY` 是您自己从 https://www.openlaw.nz/api-key 获取的免费密钥。它仅会发送至 `api.openlaw.nz`，绝不会发送至任何其他主机。您对新西兰法院判决的搜索和引用也会发送至该处。OpenLaw NZ 由一家慈善机构运营，而非 Fontes 开发者，其条款适用。
+
+**7. 纽约密钥（仅在您设置时）。** `WLM_US_NY_KEY` 是您从 NY Senate Open Legislation 网站获取的免费密钥。它只发送到 `legislation.nysenate.gov` 这一地址。由于这是 API 唯一有文档记载的方式，它会以网址参数（URL 查询部分）的形式传递。Fontes 不会带着它跟随重定向，其自身的错误信息也不会重复该密钥。Fontes 维护者于 2026-12-02 阅读了纽约的条款页面，未发现任何限制此用途的内容。
+
 ## 数据发往何处以及保存多久
 
 使用计数和错误报告会发往由 Fontes 开发者运营的一台小型服务器（`relay.kinetra.fit`）。它不存储 IP 地址：

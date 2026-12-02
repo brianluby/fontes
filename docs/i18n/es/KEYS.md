@@ -8,8 +8,10 @@ Casi todas las fuentes de Fontes funcionan sin clave. Cuatro necesitan una gratu
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francia: Judilibre (resoluciones judiciales) y Légifrance (legislación) | Francia está desactivada. `list_jurisdictions` la muestra como inactiva. |
 | `WLM_US_GOVINFO_KEY` | Estados Unidos: búsqueda en govinfo (resoluciones de tribunales federales, Statutes at Large, public laws) | Fontes usa la `DEMO_KEY` compartida: unas 10 búsquedas al día por dirección IP. Abrir una resolución conocida y el US Code no requieren clave. |
-| `WLM_US_COURTLISTENER_KEY` | Tribunales estatales de EE. UU. (`us-states`): opiniones de los tribunales supremos y de apelación de los 50 estados y de DC, de CourtListener | La jurisprudencia estatal de EE. UU. está desactivada. `list_jurisdictions` la muestra como inactiva. |
+| `WLM_US_COURTLISTENER_KEY` | Tribunales estatales de EE. UU. (`us-states`): opiniones de los tribunales supremos y de apelación de los 50 estados y de DC, de CourtListener | Las opiniones de CourtListener están desactivadas (`list_jurisdictions` las muestra como inactivas). Los tribunales de Illinois, South Dakota, Washington, West Virginia y Virginia, y las decisiones más antiguas del registro de Lexifina, siguen respondiendo. |
 | `WLM_NZ_LEGISLATION_KEY` | Nueva Zelanda: legislación del Parliamentary Counsel Office (legislation.govt.nz), el editor oficial | Nueva Zelanda sigue respondiendo desde el registro de Lexifina, como antes (no es el editor oficial y puede retrasarse). |
+| `WLM_NZ_OPENLAW_KEY` | Sentencias de Nueva Zelanda de OpenLaw NZ (no oficial; se aplican los términos de OpenLaw; uso no comercial). La copia termina en enero de 2024 (apelaciones ACC ante el Tribunal de Distrito: agosto de 2019) | Las sentencias de Nueva Zelanda están desactivadas. |
+| `WLM_US_NY_KEY` | Legislación de Nueva York (NYS Laws) del sitio NY Senate Open Legislation, legislation.nysenate.gov | Las leyes de Nueva York siguen respondiéndose desde el registro de Lexifina (no es el editor oficial y puede ir con retraso). |
 
 Las claves son opcionales. Puede añadirlas más tarde.
 
@@ -118,6 +120,18 @@ Condiciones en resumen:
 - Fontes lee la versión más reciente de una ley. Las versiones anteriores (`get_law_on_date`, `get_law_history`) siguen procediendo del registro de Lexifina.
 - La clave solo se envía a `api.legislation.govt.nz` y `www.legislation.govt.nz`, en una cabecera, por https. No se envía a ninguna otra dirección, ni siquiera tras una redirección.
 
+## Nueva York: Open Legislation (gratis)
+
+Nueva York necesita su propia clave gratuita. Con ella, las leyes de Nueva York (NYS Laws) se leen del sitio NY Senate Open Legislation, legislation.nysenate.gov. Sin ella, Nueva York sigue respondiendo desde el registro de Lexifina.
+
+1. Obtenga su propia clave gratuita en el sitio NY Senate Open Legislation (legislation.nysenate.gov).
+2. Ejecute **Añadir o cambiar claves** y péguela como la clave de Nueva York.
+
+Lo que debe saber:
+
+- La clave se envía en la dirección web (la consulta URL) a legislation.nysenate.gov, el único método documentado de la API. No se envía a ninguna otra dirección, ni siquiera tras una redirección.
+- El mantenedor de Fontes leyó la página de condiciones de Nueva York el 2026-12-02 y no encontró nada que restrinja este uso.
+
 ## Dónde se guardan las claves
 
 - **Instalador o a mano:** como texto sin cifrar en el archivo de configuración MCP de cada
@@ -174,7 +188,7 @@ Un valor vacío cuenta como ausencia de clave.
 Esto no es una clave de API, y el instalador no lo define. **Defínalo solo si usted mismo tiene ese
 permiso.**
 
-Algunas fuentes están desactivadas por defecto porque sus condiciones o su robots.txt prohíben el uso
+Algunas fuentes están desactivadas por defecto porque sus condiciones, o el robots.txt de una página web, prohíben el uso
 automatizado sin permiso. Si tiene el permiso del editor, active una fuente añadiendo su código a
 `WLM_PERMITTED`, separado por comas, en el bloque `env`: `"WLM_PERMITTED": "in,de"`.
 

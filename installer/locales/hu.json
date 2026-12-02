@@ -29,6 +29,8 @@
  "key_us": "Egyesült Államok: api.data.gov kulcs",
  "key_us_cl": "Egyesült Államok: CourtListener kulcs",
  "key_nz": "Új-Zéland: jogszabály-kulcs",
+ "key_nz_openlaw": "Új-Zéland: OpenLaw-kulcs (bírósági határozatok)",
+ "key_us_ny": "New York: Open Legislation-kulcs (jogszabályok)",
  "keys_saved": "A kulcsok mentve. A használatukhoz lépjen ki az alkalmazásaiból, és nyissa meg őket újra.",
  "keys_unchanged": "Egyetlen kulcs sem változott.",
  "keys_no_apps": "A Fontes még egyetlen alkalmazásban sincs beállítva. Előbb telepítse.",

@@ -44,8 +44,10 @@ nämä ýetmeýändigini we näme üçindigini görkezýär.
 - **Amerikanyň Birleşen Ştatlary:** islege bagly. Kazyýet tejribesi boýunça gözleg açarsyz
   işleýär, ýöne umumy demo açar bir IP salgy üçin günde takmynan 10 gözlege rugsat berýär.
   `WLM_US_GOVINFO_KEY` içindäki mugt api.data.gov açary bu çägi ýokarlandyrýar.
-- **ABŞ-nyň ştat kazyýetleri:** hawa. Ştatlaryň kazyýet tejribesi (`us-states`) `WLM_US_COURTLISTENER_KEY` öz mugt CourtListener API tokeniňize goýulýança öçük. CourtListener-i girdejisiz gurama Free Law Project dolandyrýar; ol resmi çeşme däl we her jogap muny aýdýar.
+- **ABŞ-nyň ştat kazyýetleri:** bölekleýin. Ştatlaryň ýokary we apellýasiýa kazyýetleriniň çözgütleri (`us-states`) `WLM_US_COURTLISTENER_KEY`-i öz mugt API tokeniňize goýandan soň CourtListener-dan gelýär. Illinoýs, Günorta Dakota, Washington, West Virginia we Virginia kazyýetleri bada-bat kazyýetleriň sahypalaryndan okalýar, köne çözgütler bolsa Lexifina-nyň ýazgysyndan açarsyz gelýär. CourtListener-i girdejisiz gurama Free Law Project dolandyrýar; ol resmi çeşme däl we her jogap muny aýdýar.
 - **Täze Zelandiýa:** islege bagly. Açarsyz, Täze Zelandiýanyň kanunçylygy öňki ýaly Lexifina-nyň ýazgysyndan jogap berýär. `WLM_NZ_LEGISLATION_KEY` (Parliamentary Counsel Office-den öz mugt açaryňyz, contact@pco.govt.nz-a e-poçta bilen) bilen Fontes ony legislation.govt.nz-dan okaýar. Açar size degişli we diňe şol sahypa we onuň API-sine iberilýär.
+- **Täze Zelandiýa, kazyýet kararlary:** islege bagly. `WLM_NZ_OPENLAW_KEY` bilen (https://www.openlaw.nz/api-key salgysyndan öz mugt açaryňyz), Fontes Täze Zelandiýanyň kazyýet kararlaryny OpenLaw NZ-dan gözläp we okap biler. OpenLaw-yň şertleri ulanylýar, ulanylyşy kommersiýa däldir we çeşme resmi däldir. Nusga 2024-nji ýylyň ýanwarynda gutarýar (District Court-da ACC şikaýatlary: 2019-njy ýylyň awgusty). Açar diňe api.openlaw.nz-a iberilýär.
+- **Nýu-Yorkuň kanunçylygy:** islege görä. Nýu-York öz mugt açaryňyzy NY Senate Open Legislation sahypasyndan (legislation.nysenate.gov) talap edýär. Ony `WLM_US_NY_KEY` hökmünde goýuň, Fontes Nýu-Yorkuň kanunlaryny şol sahypadan okaýar; onsuz olar entek Lexifina ýazgysyndan jogap berýär. Açar web salgysynda legislation.nysenate.gov-a iberilýär, bu API-niň ýeke resminama görnüşli usuly, we başga ýere iberilmeýär. Fontes-iň saklaýjysy 2026-12-02-de Nýu-Yorkuň şertleri sahypasyny okady we bu ulanylyşy çäklendirýän hiç zat tapmady.
 
 Bulary programmaňyzyň MCP sazlamalarynda Fontes serweri üçin gurşaw üýtgeýänleri hökmünde
 goýuň. Gurnaýjylar gurnalandan soň olary soraýar, olaryň **Add or change keys**
@@ -75,7 +77,7 @@ resmi neşir edijiniň sahypasyny baglanyşdyrýar we ýazgynyň nähili aralyga
 
 Lexifina resmi kanuny tekstleriň awtorlyk hukugy bilen goralmaýandygyny hasaplaýar, şonuň üçin käbir
 ýurtlarda Fontes-iň özi hormatlaýan şertleri ýa-da robots.txt-si bar saýtlaryň mazmunyny göçürýär.
-Fontes özi getirýän hemme zatda olara eýerýär; Lexifina arkaly gelýän zat bolsa Lexifina-nyň öz hukuk
+Fontes web sahypalary üçin robots.txt-e eýerýär, özi getirýän hemme zatda bolsa her çeşmäniň şertlerine eýerýär; Lexifina arkaly gelýän zat bolsa Lexifina-nyň öz hukuk
 garaýşyna eýerýär, ol her ýurduň ýazgysynda kesgitlenýär. Käbirleri ulanylyşy çäklendirýär (Keniýanyň
 neşir edijisi: CC BY-NC). Bu üçin gözleg sözleriňiz, sitatalaryňyz we senäleriňiz Lexifina-nyň serwerine
 gidýär. Ol adaty ýagdaýda açyk; öçürmek üçin `WLM_LEXIFINA=0` goýuň. Mugt serwer bir minutda 60

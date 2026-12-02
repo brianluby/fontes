@@ -29,6 +29,8 @@
  "key_us": "Estados Unidos: clave api.data.gov",
  "key_us_cl": "Estados Unidos: clave CourtListener",
  "key_nz": "Nueva Zelanda: clave de legislación",
+ "key_nz_openlaw": "Nueva Zelanda: clave de OpenLaw (decisiones judiciales)",
+ "key_us_ny": "New York: clave de Open Legislation (estatutos)",
  "keys_saved": "Umi clave oñeñongatúma. Emboty ha epe'a jey nde aplicación-kuéra eipuru hag̃ua.",
  "keys_unchanged": "Ni peteĩ clave noñemoambuéi.",
  "keys_no_apps": "Fontes noñembohekóiramo gueteri mba'eve aplicación-pe. Emohenda raẽ.",

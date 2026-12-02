@@ -8,8 +8,10 @@ Skoro svaki izvor u programu Fontes radi bez ključa. Četvorima je potreban bes
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francuska: Judilibre (sudske odluke) i Légifrance (propisi) | Francuska je isključena. `list_jurisdictions` je prikazuje kao neaktivnu. |
 | `WLM_US_GOVINFO_KEY` | Sjedinjene Države: govinfo pretraga (odluke saveznih sudova, Statutes at Large, javni zakoni) | Fontes koristi zajednički `DEMO_KEY`: oko 10 pretraga dnevno po IP adresi. Za otvaranje poznate odluke i US Code ključ nije potreban. |
-| `WLM_US_COURTLISTENER_KEY` | Sudovi američkih saveznih država (`us-states`): odluke najviših i apelacionih sudova svih 50 država i DC, iz CourtListener | Sudska praksa američkih saveznih država je isključena. `list_jurisdictions` je prikazuje kao neaktivnu. |
+| `WLM_US_COURTLISTENER_KEY` | Sudovi američkih saveznih država (`us-states`): odluke najviših i apelacionih sudova svih 50 država i DC, iz CourtListener | Bez njega su mišljenja CourtListener isključena (`list_jurisdictions` ih prikazuje kao neaktivna). Sudovi Ilinoisa, Južne Dakote, Washington, West Virginia i Virginia i starije odluke iz evidencije Lexifina i dalje odgovaraju. |
 | `WLM_NZ_LEGISLATION_KEY` | Novi Zeland: zakonodavstvo Kancelarije za parlamentarne pravne poslove (legislation.govt.nz), zvanični izdavač | Novi Zeland i dalje odgovara iz zapisa Lexifine, kao ranije (nije zvanični izdavač i može kasniti). |
+| `WLM_NZ_OPENLAW_KEY` | Novi Zeland: sudske odluke iz OpenLaw NZ (nezvanično; važe uslovi OpenLaw-a; nekomercijalno korišćenje). Kopija se završava u januaru 2024 (žalbe ACC u District Court: avgust 2019) | Sudske odluke Novog Zelanda su isključene. |
+| `WLM_US_NY_KEY` | Zakonodavstvo Njujorka (NYS Laws) sa sajta NY Senate Open Legislation, legislation.nysenate.gov | Zakoni Njujorka i dalje se preuzimaju iz evidencije Lexifina (nije zvanični izdavač i može kasniti). |
 
 Ključevi su opcioni. Možete ih dodati kasnije.
 
@@ -116,6 +118,18 @@ Uslovi ukratko:
 - Fontes čita najnoviju verziju zakona. Prethodne verzije (`get_law_on_date`, `get_law_history`) i dalje dolaze iz zapisa Lexifine.
 - Ključ se šalje samo na `api.legislation.govt.nz` i `www.legislation.govt.nz`, u zaglavlju, preko https. Ne šalje se ni na jednu drugu adresu, ni posle preusmeravanja.
 
+## Njujork: Open Legislation (besplatno)
+
+Njujorku je potreban vaš besplatan ključ. Uz njega, zakoni Njujorka (NYS Laws) čitaju se sa sajta NY Senate Open Legislation, legislation.nysenate.gov. Bez njega, Njujork i dalje odgovara iz evidencije Lexifina.
+
+1. Nabavite svoj besplatan ključ na sajtu NY Senate Open Legislation (legislation.nysenate.gov).
+2. Pokrenite **Dodaj ili promeni ključeve** i nalepite ga kao ključ za Njujork.
+
+Šta treba znati:
+
+- Ključ se šalje u veb adresi (query deo URL-a) na legislation.nysenate.gov, što je jedini dokumentovani način API-ja. Ne šalje se ni na jednu drugu adresu, čak ni posle preusmerenja.
+- Održavalac Fontes-a pročitao je stranicu sa uslovima za Njujork 2026-12-02 i nije našao ništa što ograničava ovu upotrebu.
+
 ## Gde se ključevi čuvaju
 
 - **Instalacioni program ili ručno:** kao običan tekst u MCP konfiguracionoj datoteci svake
@@ -173,7 +187,7 @@ Prazna vrednost se smatra kao da ključa nema.
 Ovo nije API ključ i instalacioni program ga ne podešava. **Podesite ga samo ako tu dozvolu
 lično imate.**
 
-Neki izvori su podrazumevano isključeni jer njihovi uslovi ili robots.txt zabranjuju
+Neki izvori su podrazumevano isključeni jer njihovi uslovi, ili robots.txt veb-stranice, zabranjuju
 automatizovanu upotrebu bez dozvole. Ako imate dozvolu izdavača, uključite izvor tako što ćete
 njegov kod dodati u `WLM_PERMITTED`, razdvojeno zarezima, u bloku `env`:
 `"WLM_PERMITTED": "in,de"`.

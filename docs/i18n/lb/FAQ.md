@@ -47,8 +47,10 @@ Fir bal all Rechtsuerdnung net. E puer Quelle brauchen e gratis Schlëssel: kuck
 - **Vereenegt Staaten:** fakultativ. D'Sich an der Rechtsprechung funktionéiert ouni Schlëssel, mä
   de gedeelten Demo-Schlëssel erlaabt just ongeféier 10 Sichen den Dag pro IP-Adress. E gratis
   api.data.gov-Schlëssel an `WLM_US_GOVINFO_KEY` hieft dat un.
-- **US-Staatsgeriichter:** jo. D'Rechtsprechung vun den US-Staaten (`us-states`) ass aus, bis Dir `WLM_US_COURTLISTENER_KEY` op Ären eegene gratis CourtListener-API-Token setzt. CourtListener gëtt vun der Organisatioun ouni Gewënnzil Free Law Project bedriwwen; et ass keng offiziell Quell, an all Äntwert seet dat.
+- **US-Staatsgeriichter:** deelweis. Uerteeler vun den ieweschte an Appellgeriichter vun de Staaten (`us-states`) kommen vun CourtListener, wann Dir `WLM_US_COURTLISTENER_KEY` op Ären eegene gratis API-Token setzt. Illinois, South Dakota, Washington, West Virginia a Virginia ginn direkt vun de Geriichtssäiten gelies, an eeler Entscheedungen kommen ouni Schlëssel aus dem Lexifina-Rekord. CourtListener gëtt vun der Organisatioun ouni Gewënnzil Free Law Project bedriwwen; et ass keng offiziell Quell, an all Äntwert seet dat.
 - **Neiseeland:** fakultativ. Ouni Schlëssel äntwert d'Gesetzgebung vun Neiseeland wéi virdrun aus dem Lexifina-Rekord. Mat `WLM_NZ_LEGISLATION_KEY` (Ären eegenen, gratis Schlëssel vum Parliamentary Counsel Office, per E-Mail un contact@pco.govt.nz) liest Fontes et vu legislation.govt.nz. De Schlëssel ass perséinlech an gëtt nëmmen un dës Säit an hir API geschéckt.
+- **Neiseeland-Geriichtsentscheedungen:** fakultativ. Mat `WLM_NZ_OPENLAW_KEY` (Äre perséinleche gratis Schlëssel vun https://www.openlaw.nz/api-key) kann Fontes Geriichtsentscheedungen aus Neiseeland bei OpenLaw NZ sichen a liesen. D'Konditioune vun OpenLaw gëllen, d'Notzung ass net kommerziell, an d'Quell ass net offiziell. D'Kopie endt am Januar 2024 (ACC-Rekursen beim District Court: August 2019). De Schlëssel gëtt nëmmen un api.openlaw.nz geschéckt.
+- **New-York-Gesetzgebung:** fakultativ. New York brauch Ären eegenen gratis Schlëssel vun der NY Senate Open Legislation-Säit (legislation.nysenate.gov). Setzt en als `WLM_US_NY_KEY` a Fontes liest d'Gesetzer vun New York vun där Säit; ouni en äntwere si weider aus dem Lexifina-Rekord. De Schlëssel gëtt an der Webadress un legislation.nysenate.gov geschéckt (déi eenzeg dokumentéiert Method vun der API) a soss néierens hin. De Fontes-Ënnerhalter huet d'Konditiounssäit vun New York den 2026-12-02 gelies a keng Saach fonnt, déi dës Benotzung aschränkt.
 
 Setzt dës als Ëmfeldvariabele fir de Fontes-Server an den MCP-Astellunge vun Ärer App. D'Installatiounsprogrammer froen no der Installatioun dono, a mat hirem Starter
 **Add or change keys** ännert Dir se méi spéit.
@@ -79,7 +81,7 @@ Quell, verlinkt d'Säit vum offizielle Editeur a seet, wéi wäit de Record geet
 
 Lexifina hält d'Meenung, datt offiziell Rechtstexter net vum Copyright geschützt sinn, dofir
 kopéiert se a verschiddene Länner Websäite, deenen hir Konditioune oder robots.txt Fontes selwer
-respektéiert. Fontes respektéiert déi fir alles, wat et selwer ofruff; wat iwwer Lexifina kënnt,
+respektéiert. Fontes respektéiert d'robots.txt vun Websäiten an d'Konditioune vun all Quell fir alles, wat et selwer ofruff; wat iwwer Lexifina kënnt,
 follegt dem eegene Rechtsurteel vu Lexifina, dat pro Land a sengen Repositories festgehalen ass. E
 puer schränken d'Notzung an (dem Kenia sengem Editeur ass CC BY-NC). Är Sichwieder, Zitater an
 Datume gi fir dës zwee Tools a Länner un de Server vu Lexifina geschéckt. Setzt `WLM_LEXIFINA=0`,

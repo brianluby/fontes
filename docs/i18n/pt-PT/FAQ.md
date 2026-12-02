@@ -46,8 +46,10 @@ Para quase todas as jurisdições, não. Algumas fontes precisam de uma chave gr
 - **Estados Unidos:** opcional. A pesquisa de jurisprudência funciona sem chave, mas a chave de
   demonstração partilhada permite apenas cerca de 10 pesquisas por dia por endereço IP. Uma chave
   gratuita do api.data.gov em `WLM_US_GOVINFO_KEY` aumenta esse limite.
-- **Tribunais estaduais dos EUA:** sim. A jurisprudência estadual (`us-states`) fica desativada até definir `WLM_US_COURTLISTENER_KEY` com o seu próprio token de API gratuito do CourtListener. O CourtListener é gerido pela organização sem fins lucrativos Free Law Project; não é uma fonte oficial, e todas as respostas indicam-no.
+- **Tribunais estaduais dos EUA:** em parte. Os acórdãos dos tribunais supremos e de recurso estaduais (`us-states`) vêm do CourtListener quando definir `WLM_US_COURTLISTENER_KEY` com o seu próprio token de API gratuito. Illinois, South Dakota, Washington, West Virginia e Virginia são lidos diretamente dos sites dos tribunais, e as decisões mais antigas vêm do registo da Lexifina, sem chave. O CourtListener é gerido pela organização sem fins lucrativos Free Law Project; não é uma fonte oficial, e todas as respostas indicam-no.
 - **Nova Zelândia:** opcional. Sem chave, a legislação da Nova Zelândia continua a responder pelo registo da Lexifina, como antes. Com `WLM_NZ_LEGISLATION_KEY` (a sua própria chave gratuita do Parliamentary Counsel Office, por e-mail para contact@pco.govt.nz), o Fontes lê-a em legislation.govt.nz. A chave é pessoal e só é enviada para esse site e para a respetiva API.
+- **Nova Zelândia, decisões judiciais:** opcional. Com `WLM_NZ_OPENLAW_KEY` (a sua própria chave gratuita em https://www.openlaw.nz/api-key), o Fontes pode pesquisar e ler decisões judiciais da Nova Zelândia do OpenLaw NZ. Aplicam-se os termos do OpenLaw, a utilização é não comercial e a fonte não é oficial. A cópia termina em janeiro de 2024 (recursos ACC no District Court: agosto de 2019). A chave só é enviada para api.openlaw.nz.
+- **Legislação de Nova Iorque:** opcional. Nova Iorque exige a sua própria chave gratuita do site NY Senate Open Legislation (legislation.nysenate.gov). Defina-a como `WLM_US_NY_KEY` e o Fontes lê as leis de Nova Iorque desse site; sem ela, continuam a responder pelo registo da Lexifina. A chave é enviada no endereço web para legislation.nysenate.gov, o único método documentado da API, e para mais nenhum lado. O mantenedor do Fontes leu a página de termos de Nova Iorque em 2026-12-02 e não encontrou nada que restrinja esta utilização.
 
 Defina-as como variáveis de ambiente para o servidor Fontes nas definições MCP da sua aplicação.
 Os instaladores pedem-nas após a instalação, e o respetivo atalho **Add or change keys**
@@ -77,7 +79,7 @@ verificados nos últimos 7 dias. Cada resposta indica a Lexifina como fonte, lig
 e diz até onde vai o registo.
 
 A Lexifina considera que os textos jurídicos oficiais não estão protegidos por direitos de autor, pelo que, em
-alguns países, copia sítios cujos termos ou robots.txt o Fontes respeita. O Fontes continua a respeitar ambos
+alguns países, copia sítios cujos termos ou robots.txt o Fontes respeita. O Fontes continua a respeitar o robots.txt das páginas web e os termos de cada fonte
 em tudo o que obtém diretamente; o que chega através da Lexifina segue o juízo jurídico próprio da Lexifina,
 registado por país nos seus repositórios. Alguns restringem a utilização (o editor do Quénia: CC BY-NC). As
 suas palavras de pesquisa, citações e datas vão para o servidor da Lexifina, nestes casos. Defina

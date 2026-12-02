@@ -21,7 +21,9 @@
         "WLM_FR_PISTE_CLIENT_SECRET": "${user_config.fr_piste_client_secret}",
         "WLM_US_GOVINFO_KEY": "${user_config.us_govinfo_key}",
         "WLM_US_COURTLISTENER_KEY": "${user_config.us_courtlistener_key}",
-        "WLM_NZ_LEGISLATION_KEY": "${user_config.nz_legislation_key}"
+        "WLM_NZ_LEGISLATION_KEY": "${user_config.nz_legislation_key}",
+        "WLM_NZ_OPENLAW_KEY": "${user_config.nz_openlaw_key}",
+        "WLM_US_NY_KEY": "${user_config.us_ny_key}"
       }
     }
   },
@@ -30,7 +32,9 @@
     "fr_piste_client_secret": {"type": "string", "title": "France: PISTE client secret", "description": "Optional. The secret that goes with the PISTE client ID.", "sensitive": true, "required": false, "default": ""},
     "us_govinfo_key": {"type": "string", "title": "United States: api.data.gov key", "description": "Optional. A free api.data.gov key; without it US case-law search allows about 10 searches a day.", "sensitive": true, "required": false, "default": ""},
     "us_courtlistener_key": {"type": "string", "title": "US state courts: CourtListener token", "description": "Optional. Your own free CourtListener API token; turns on US state case law (unofficial source, run by the non-profit Free Law Project).", "sensitive": true, "required": false, "default": ""},
-    "nz_legislation_key": {"type": "string", "title": "New Zealand: legislation key", "description": "Optional. Your own free key from the Parliamentary Counsel Office (email contact@pco.govt.nz); reads New Zealand legislation from the official site. Without it New Zealand still answers from Lexifina's record.", "sensitive": true, "required": false, "default": ""}
+    "nz_legislation_key": {"type": "string", "title": "New Zealand: legislation key", "description": "Optional. Your own free key from the Parliamentary Counsel Office (email contact@pco.govt.nz); reads New Zealand legislation from the official site. Without it New Zealand still answers from Lexifina's record.", "sensitive": true, "required": false, "default": ""},
+    "nz_openlaw_key": {"type": "string", "title": "New Zealand: OpenLaw key (court decisions)", "description": "Optional. Your own free key from https://www.openlaw.nz/api-key; turns on New Zealand court decisions from OpenLaw NZ (unofficial; OpenLaw's terms apply; non-commercial use). The copy of decisions ends in January 2024 (District Court ACC appeals: August 2019).", "sensitive": true, "required": false, "default": ""},
+    "us_ny_key": {"type": "string", "title": "New York: Open Legislation key (statutes)", "description": "Optional. Your own free key from the NY Senate Open Legislation site (legislation.nysenate.gov); reads New York statutes from the official site. The key is sent in the web address to that site, the API's only documented method. Without it New York still answers from Lexifina's record.", "sensitive": true, "required": false, "default": ""}
   },
   "tools": [
     {"name": "list_jurisdictions", "description": "List the jurisdictions covered, their sources, tools and filters."},

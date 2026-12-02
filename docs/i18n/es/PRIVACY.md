@@ -51,6 +51,10 @@ nada allí.
 
 **5. La clave de Nueva Zelanda (solo si la configura).** `WLM_NZ_LEGISLATION_KEY` solo se envía a `api.legislation.govt.nz` y `www.legislation.govt.nz`, en una cabecera de la solicitud y nunca en una dirección web. Fontes no sigue ninguna redirección con ella, y sus propios mensajes de error no la repiten.
 
+**6. La clave de OpenLaw (solo si la configura).** `WLM_NZ_OPENLAW_KEY` es su propia clave gratuita de https://www.openlaw.nz/api-key. Solo se envía a `api.openlaw.nz`, nunca a ningún otro host. Sus búsquedas y citas de decisiones judiciales de Nueva Zelanda también van allí. OpenLaw NZ está gestionada por una organización benéfica, no por los desarrolladores de Fontes, y se aplican sus condiciones.
+
+**7. La clave de Nueva York (solo si la configura).** `WLM_US_NY_KEY` es su propia clave gratuita del sitio NY Senate Open Legislation. Se envía solo a `legislation.nysenate.gov`. Viaja en la dirección web (la consulta URL), porque es el único método documentado de la API. Fontes no sigue una redirección con ella, y sus propios mensajes de error no la repiten. El mantenedor de Fontes leyó la página de condiciones de Nueva York el 2026-12-02 y no encontró nada que restrinja este uso.
+
 ## Adónde va y cuánto tiempo se conserva
 
 Los recuentos de uso y los informes de error van a un pequeño servidor gestionado por el desarrollador

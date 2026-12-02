@@ -29,6 +29,8 @@
  "key_us": "Jungtinės Valstijos: api.data.gov raktas",
  "key_us_cl": "Jungtinės Valstijos: CourtListener raktas",
  "key_nz": "Naujoji Zelandija: teisės aktų raktas",
+ "key_nz_openlaw": "Naujoji Zelandija: OpenLaw raktas (teismų sprendimai)",
+ "key_us_ny": "Niujorkas: Open Legislation raktas (įstatymai)",
  "keys_saved": "Raktai išsaugoti. Uždarykite ir vėl atidarykite programas, kad juos naudotumėte.",
  "keys_unchanged": "Raktai nepakeisti.",
  "keys_no_apps": "Fontes dar nenustatyta jokioje programoje. Pirmiausia ją įdiekite.",

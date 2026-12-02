@@ -43,6 +43,10 @@ dados de clientes na nota. Para isso, o Fontes guarda o último erro no seu comp
 
 **5. A chave da Nova Zelândia (somente se você definir uma).** `WLM_NZ_LEGISLATION_KEY` é enviada somente para `api.legislation.govt.nz` e `www.legislation.govt.nz`, em um cabeçalho de requisição e nunca em um endereço web. O Fontes não segue um redirecionamento com ela, e as próprias mensagens de erro do Fontes não a repetem.
 
+**6. A chave do OpenLaw (somente se você definir uma).** `WLM_NZ_OPENLAW_KEY` é a sua própria chave gratuita de https://www.openlaw.nz/api-key. Ela é enviada somente para `api.openlaw.nz`, nunca para qualquer outro host. As suas pesquisas e citações de decisões judiciais da Nova Zelândia também vão para lá. O OpenLaw NZ é mantido por uma instituição de caridade, não pelos desenvolvedores do Fontes, e os termos dele se aplicam.
+
+**7. A chave de Nova York (somente se você definir uma).** `WLM_US_NY_KEY` é a sua própria chave gratuita do site NY Senate Open Legislation. Ela é enviada somente para `legislation.nysenate.gov`. Ela viaja no endereço web (a consulta da URL), porque esse é o único método documentado da API. O Fontes não segue um redirecionamento com ela, e as próprias mensagens de erro dele não a repetem. O mantenedor do Fontes leu a página de termos de Nova York em 2026-12-02 e não encontrou nada que restrinja este uso.
+
 ## Para onde vai e por quanto tempo é mantido
 
 As contagens de uso e os relatórios de erro vão para um pequeno servidor mantido pelo desenvolvedor

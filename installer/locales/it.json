@@ -29,6 +29,8 @@
  "key_us": "Stati Uniti: chiave api.data.gov",
  "key_us_cl": "Stati Uniti: chiave CourtListener",
  "key_nz": "Nuova Zelanda: chiave per la normativa",
+ "key_nz_openlaw": "Nuova Zelanda: chiave OpenLaw (decisioni dei tribunali)",
+ "key_us_ny": "New York: chiave Open Legislation (leggi)",
  "keys_saved": "Chiavi salvate. Chiuda e riapra le sue app per usarle.",
  "keys_unchanged": "Nessuna chiave è stata modificata.",
  "keys_no_apps": "Fontes non è ancora configurato in nessuna app. Lo installi prima.",

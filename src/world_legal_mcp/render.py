@@ -173,6 +173,8 @@ def toc(j: Jurisdiction, t: Toc, *, keyword: str | None, max_chars: int = 40000)
     if keyword:
         out.append(f"- Filtered by {keyword!r}: {len(entries)} of {len(t.entries)} entries")
     out.append(f'- Read one: get_legislation_provision("{j.code}", "{t.id}", "<provision>")\n')
+    first_entry = len(out)
+    listed = list(entries)
     for e in entries:
         label = f" → provision \"{e.provision}\"" if e.provision else ""
         out.append(f"{'  ' * e.level}- {e.title}{label}")
@@ -185,12 +187,25 @@ def toc(j: Jurisdiction, t: Toc, *, keyword: str | None, max_chars: int = 40000)
                        "article split, this id may be a different instrument (check search_legislation) "
                        "or only get_legislation_text will show the wording.")
             out.append(f"Entries available without the keyword (first 30 of {len(t.entries)}):")
-            for e in t.entries[:30]:
+            first_entry = len(out)
+            listed = t.entries[:30]
+            for e in listed:
                 label = f" → provision \"{e.provision}\"" if e.provision else ""
                 out.append(f"{'  ' * e.level}- {e.title}{label}")
     text = "\n".join(out)
     if len(text) > max_chars:
-        text = text[:max_chars] + "\n… [contents truncated: pass `keyword` to narrow the list]"
+        # Cut on a whole item (header line, note or entry) so no entry is half shown; the
+        # count is the entries kept, not a line count (notes and titles may span lines).
+        n_kept, end = 0, -1
+        for item in out:
+            end += len(item) + 1
+            if end >= max_chars:
+                break
+            n_kept += 1
+        shown = min(max(n_kept - first_entry, 0), len(listed))
+        text = "\n".join(out[:n_kept]) + (
+            f"\n… [contents truncated: showing {shown} of {len(listed)} entries; "
+            "pass `keyword` to narrow the list]")
     return text
 
 

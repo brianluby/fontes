@@ -60,11 +60,14 @@ Raise, don't return text:
 
 For each `Source` set: `covers`, `licence`, `commercial_use` (True/False/None = unknown),
 `ai_use` (False if robots.txt or terms opt out of AI/TDM use), `auth`, `terms_url`.
-Check robots.txt and the terms page. Do not guess; `None` plus a line in your report is
-fine.
+Check the terms page, and robots.txt for web pages. For an API the publisher documents for
+public use, its documentation and terms decide. Do not guess; `None` plus a line in your
+report is fine.
 
-If a source's terms or robots.txt forbid automated use without permission, do not build
-on it. Set `warning` only for lighter limits that still allow on-demand automated reading
+If a source's terms forbid automated use without permission, or its robots.txt does for a
+web page, do not build on it. An API the publisher documents for public use is decided by
+its own documentation and terms. Undocumented endpoints behind a website don't count as
+such an API. Set `warning` only for lighter limits that still allow on-demand automated reading
 (non-commercial only, attribution, unofficial text): one plain sentence, shown on every
 response from that source and in `list_jurisdictions`.
 
@@ -77,8 +80,8 @@ kind, the adapter must skip the gated source itself unless `j.code in permitted_
 ## Hard rules
 
 - Official or public-body sources only. No commercial databases.
-- Do not scrape anything robots.txt or the terms forbid. If the only route is forbidden,
-  leave that method out and report it.
+- Do not scrape a web page that robots.txt or the terms forbid, and do not go outside the
+  terms of an API. If the only route is forbidden, leave that method out and report it.
 - No API keys in code. Sources that need a free key: read it from an env var
   `WLM_<CODE>_<NAME>_KEY`, and say "needs free key" in `auth`. Skip paid ones.
 - No headless browsers, no OCR, no bulk download, no disk cache.

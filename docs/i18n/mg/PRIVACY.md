@@ -44,6 +44,10 @@ amin'ilay fanamarihana. Mba hanohanana izany, tehirizin'ny Fontes ao amin'ny sol
 
 **5. Ny fanalahidy Zelandy Vaovao (raha vao nametraka azy ihany).** `WLM_NZ_LEGISLATION_KEY` dia alefa any amin'ny `api.legislation.govt.nz` sy `www.legislation.govt.nz` ihany, ao amin'ny header an'ny fangatahana, fa tsy mihitsy ao amin'ny adiresy web. Tsy manaraka ny redirect miaraka aminy ny Fontes, ary tsy averin'ny hafatra fahadisoany aza izy.
 
+**6. Ny fanalahidy OpenLaw (raha vao nametraka azy ihany).** `WLM_NZ_OPENLAW_KEY` dia fanalahidy maimaim-poana anao manokana avy amin'ny https://www.openlaw.nz/api-key. Alefa any amin'ny `api.openlaw.nz` ihany izy, fa tsy mihitsy any amin'ny host hafa. Any koa no alefa ny fikarohanao sy ny citation nampiasainao momba ny fanapahan-kitsarana any Zelandy Vaovao. OpenLaw NZ dia tantanan'ny fikambanana mpanao asa soa, fa tsy ny mpamorona ny Fontes, ary mihatra ny fepetra ao aminy.
+
+**7. Ny fanalahidy New York (raha vao nametraka azy ihany).** `WLM_US_NY_KEY` dia fanalahidy maimaim-poana anao manokana avy amin'ny tranonkala NY Senate Open Legislation. Alefa any amin'ny `legislation.nysenate.gov` ihany izy. Mandeha ao amin'ny adiresy tranonkala (ny URL query) izy, satria izany no hany fomba voasoratra ao amin'ny API. Tsy manaraka redirect miaraka aminy i Fontes, ary tsy mamerina azy ny hafatra fahadisoana an'i Fontes ihany. Ny mpitandrina an'i Fontes namaky ny pejin'ny fepetra an'i New York tamin'ny 2026-12-02 ka tsy nahita zavatra mametra an'io fampiasana io.
+
 ## Aiza no alehany ary hafiriana no itahirizana azy
 
 Mankany amin'ny mpizara kely tantanan'ny mpamorona ny Fontes (`relay.kinetra.fit`) ny isa fampiasana sy ny

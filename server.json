@@ -3,7 +3,7 @@
   "name": "io.github.ykarapazar/fontes",
   "title": "Fontes",
   "description": "Live case law and legislation from court and government sites in 125 jurisdictions; past laws too.",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "websiteUrl": "https://ykarapazar.github.io/fontes/",
   "repository": {
     "url": "https://github.com/ykarapazar/fontes",
@@ -14,7 +14,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "fontes-mcp",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -47,6 +47,18 @@
         {
           "name": "WLM_NZ_LEGISLATION_KEY",
           "description": "New Zealand only: your own free key from the Parliamentary Counsel Office (contact@pco.govt.nz), personal, never shared. Without it New Zealand answers from Lexifina's record.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "WLM_NZ_OPENLAW_KEY",
+          "description": "New Zealand court decisions only: your own free key from https://www.openlaw.nz/api-key (OpenLaw's terms apply; non-commercial; unofficial; the copy ends in January 2024). Personal, never shared. Off without it.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "WLM_US_NY_KEY",
+          "description": "New York legislation only: your own free key from the NY Senate Open Legislation site (legislation.nysenate.gov). It is sent in the web address to that site, the API's only documented method. Without it New York statutes answer from Lexifina's record.",
           "isRequired": false,
           "isSecret": true
         }

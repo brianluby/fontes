@@ -47,8 +47,10 @@ Niya taqi jurisdiccionanakatakix janiwa. Yaqhip jalsunakax inaki llaveniw wakisi
 - **Estados Unidos:** ajlliñataki. Jurisprudencia thaqañax jan llavempiw irnaqi, ukampis
   chikat apnaqat demo llavex sapa uru sapa IP direccionatak niya 10 thaqäwinakak jaytayi.
   `WLM_US_GOVINFO_KEY` ukan mä inaki api.data.gov llavex juk'amptayi.
-- **Estados Unidos ukan estadonakapan taripañ utanakapa:** Jïsa. Estadonakan jurisprudenciapax (`us-states`) jan irnaqiwa, `WLM_US_COURTLISTENER_KEY` ukar jumaw pachpa inaki CourtListener API token ukamp uchañkama. CourtListener ukax jan lucro apthapir Free Law Project ukan apnaqatawa; janiw oficial yatiyiri ukhamäkiti, sapa jaysäwix ukham siwa.
+- **Estados Unidos ukan estadonakapan taripañ utanakapa:** Mayjt'ata. Estadonakan taripañ utanakan opinionanakapax (`us-states`) CourtListener ukat utjaraki, `WLM_US_COURTLISTENER_KEY` ukar pachpa inaki CourtListener API token ukamp uchañkama. Illinois, South Dakota, Washington, West Virginia ukat Virginia ukanakax tribunalan web ukanakat sapa uru lurasi; nayrïr taripañanakax Lexifina ukan qillqatapat utjaraki, janiw llavena. CourtListener ukax jan lucro apthapir Free Law Project ukan apnaqatawa; janiw oficial yatiyiri ukhamäkiti, sapa jaysäwix ukham siwa.
 - **Nueva Zelanda:** aynacha. Llave janiw utjkchixa, Nueva Zelanda kamachinakax nayrjama Lexifina ukan qillqatapat jawsatarakiwa. `WLM_NZ_LEGISLATION_KEY` pachpa inaki llavemampi (Parliamentary Counsel Office ukat, correo contact@pco.govt.nz ukar), Fontes legislation.govt.nz ukat lluqtarakiwa. Llavex pachpakiwa, ukat uka web ukar ukat API ukar sapakiw khithant'atarakiwa.
+- **Nueva Zelanda ukan qillqatanakapa:** aynacha. `WLM_NZ_OPENLAW_KEY` (https://www.openlaw.nz/api-key ukat juma pachpa jan qullqini llave) ukampi, Fontes OpenLaw NZ ukat Nueva Zelanda ukan qillqatanak thaqhañ ukat amuyañ atipasiwa. OpenLaw ukan kamachinakax lurasiwa, lurañax janiw comercial lurañakiti, ukat uka utjawix janiw oficial utjkiti. Uka qillqatax 2024 maran Enero phajsinakan tukuyi (District Court ukan ACC apelacionanaka: 2019 maran Agosto phajsinakan). Llave ukax api.openlaw.nz ukar sapakiw khithatarakiwa.
+- **Nueva York ukan kamachinakapa:** aynacha. Nueva York ukax pachpa inaki llave munaraki, NY Senate Open Legislation qhana (legislation.nysenate.gov). `WLM_US_NY_KEY` ukham churasaxa Fontes ukat qhanat Nueva York kamachinakap lluqatarakiwa; janiw ukhamaxa Lexifina qillqatat jawsatarakiwa. Llavex web jach'an legislation.nysenate.gov ukaru apaqatarakiwa, ukax API ukan sapa yatiyata thakiwa, ukat masa jani. Fontes ukan uñjiri 2026-12-02 uruna New York ukan kamachinakapa uñt'aña qillqat uñjäna, ukat janiw ukan kuna jan uñjkiti ukax ukham luraña jarkaqkiti.
 
 Aka variables de entorno ukham aplicacionaman MCP configuracionapan Fontes servidoratak
 uchañam. Instaladoranakax instalasaxa ukanak mayipxi, **Add or change keys**
@@ -79,7 +81,7 @@ editorax página mayachi, ukat qillqatax kunjamäki sayt'asi uk yatiyi.
 
 Lexifina ukax oficial legal qillqatanakax copyright ukan janiw katuqatäkiti sasaw amuyi, ukatwa walja
 markanakan sitionak qillqatapxi, ukanakan términos jan ukax robots.txt Fontes pachpas katuqi. Fontes
-ukax taqi kunsa pachpa thaqkta ukanakan katuqatapuniw; Lexifina ukan apaqatanakax Lexifina ukan
+ukax web páginanakatakix robots.txt, taqi kunsa pachpa thaqkta markanakan términos ukanakan katuqatapuniw; Lexifina ukan apaqatanakax Lexifina ukan
 amuyuparuw sarapxi, sapa markatakix repositorionakan qillqatawa. Yaqhipanakax apnaqañ mayjt'ayapxi
 (Kenya ukan editorax CC BY-NC). Akanakatakix thaqañ arunakam, citas ukanakam ukat urunakam Lexifina
 ukan servidoraruw sarapxi. `WLM_LEXIFINA=0` uchañam jiwt'ayañataki. Jan pagani servidorax minutox 60

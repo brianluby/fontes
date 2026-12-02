@@ -43,6 +43,10 @@ sendirinya.
 
 **5. Kunci Selandia Baru (hanya jika Anda mengaturnya).** `WLM_NZ_LEGISLATION_KEY` hanya dikirim ke `api.legislation.govt.nz` dan `www.legislation.govt.nz`, dalam header permintaan, dan tidak pernah dalam alamat web. Fontes tidak mengikuti pengalihan dengan kunci itu, dan pesan kesalahannya sendiri tidak mengulanginya.
 
+**6. Kunci OpenLaw (hanya jika Anda mengaturnya).** `WLM_NZ_OPENLAW_KEY` adalah kunci gratis milik Anda sendiri dari https://www.openlaw.nz/api-key. Kunci ini hanya dikirim ke `api.openlaw.nz`, tidak pernah ke host lain mana pun. Pencarian dan kutipan Anda untuk putusan pengadilan Selandia Baru juga dikirim ke sana. OpenLaw NZ dijalankan oleh sebuah lembaga amal, bukan oleh pengembang Fontes, dan ketentuannya berlaku.
+
+**7. Kunci New York (hanya jika Anda mengaturnya).** `WLM_US_NY_KEY` adalah kunci gratis milik Anda sendiri dari situs NY Senate Open Legislation. Kunci ini hanya dikirim ke `legislation.nysenate.gov`. Kunci dikirim dalam alamat web (query URL), karena itulah satu-satunya metode yang didokumentasikan API tersebut. Fontes tidak mengikuti pengalihan dengan kunci ini, dan pesan kesalahannya sendiri tidak mengulang kunci. Pengelola Fontes membaca halaman ketentuan New York pada 2026-12-02 dan tidak menemukan apa pun yang membatasi penggunaan ini.
+
 ## Ke mana data dikirim dan berapa lama disimpan
 
 Jumlah penggunaan dan laporan bug dikirim ke server kecil yang dijalankan oleh pengembang Fontes

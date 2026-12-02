@@ -8,8 +8,10 @@ Lu ëpp ci cosaan yi ci Fontes dañuy dox te amuñu caabi. Ñeent soxla nañu ca
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Faraas: Judilibre (àtte yi) ak Légifrance (yoon yi) | Faraas dafa fey. `list_jurisdictions` dafay won ne doxul. |
 | `WLM_US_GOVINFO_KEY` | Etaa-Sini: gëstu ci govinfo (àtte yu àttekaay federaal yi, Statutes at Large, public laws) | Fontes dafay jëfandikoo caabi `DEMO_KEY` bi ñuy bokk: lu tollu ci 10 gëstu ci bés bi ci adrees IP bu nekk. Ngir ubbi ab àtte boo xam ba noppi ak US Code, soxlaa caabi. |
-| `WLM_US_COURTLISTENER_KEY` | Àttekaay yu stat yu Etaa-Sini yi (`us-states`): àtte yu àttekaay yu kawe yi ak yu ñuy dellu ci yépp ci 50 stat yi ak DC, jóge ci CourtListener | Àtte yu stat yu Etaa-Sini yi dafay fey. `list_jurisdictions` dafay wone ni dafa tëj. |
+| `WLM_US_COURTLISTENER_KEY` | Àttekaay yu stat yu Etaa-Sini yi (`us-states`): àtte yu àttekaay yu kawe yi ak yu ñuy dellu ci yépp ci 50 stat yi ak DC, jóge ci CourtListener | Su amul, àtte yu CourtListener dañu fey (`list_jurisdictions` dafay wone ni dañu tëj). Àtte yi ci tribinaal Illinois, South Dakota, Washington, West Virginia ak Virginia, ak àtte yu sax yi ci bataaxal bu Lexifina, dañuy ci tontu ba tey. |
 | `WLM_NZ_LEGISLATION_KEY` | Nouvelle-Zélande: sàrt yi ci Parliamentary Counsel Office (legislation.govt.nz), ci ndaw bu yoon | Nouvelle-Zélande dafay tontu ci bataaxal bu Lexifina ni ca njëkk (amul ndaw bu yoon bi, te dafa mën a jiitu ko). |
+| `WLM_NZ_OPENLAW_KEY` | Nouvelle-Zélande: àtte yu kóllë ci OpenLaw NZ (càmmoñ bi du bu njiitu; yoonu OpenLaw yi dafa war a topp; jëfandikoo bu ñu jaayul ci njëg). Kopi bi jeex ci Janvier 2024 (ACC yu kóllë ci District Court: Ut 2019) | Àtte yu kóllë yi ci Nouvelle-Zélande dañu tëj. |
+| `WLM_US_NY_KEY` | Yoon wi New York (NYS Laws) bi ci sit bi NY Senate Open Legislation, legislation.nysenate.gov | Yoon yi New York dañuy tontu ci Lexifina (du ki ko bind ci kaw, te mu mën a yàggal). |
 
 Caabi yi, su la neexee lañu. Mën nga leen yokk ginnaaw.
 
@@ -115,6 +117,18 @@ Ci kurdiku sàrt yi:
 - Fontes dafay jàng versioŋ bu mujj bu loi bi. Versions yu njëkk (`get_law_on_date`, `get_law_history`) dañuy tontu ci bataaxal bu Lexifina.
 - Caabi bi dañuy yónnee rekk ci `api.legislation.govt.nz` ak `www.legislation.govt.nz`, ci header, ci https. Du ci yeneen adresse, xanaa ba ci redirection.
 
+## New York: Open Legislation (bu amul fay)
+
+New York soxla sa caabi bu amul fay. Ak loolu, yoon yi New York (NYS Laws) lañu ci sit bi NY Senate Open Legislation, legislation.nysenate.gov, ñu jàng ko. Bu caabi bi amul, New York dina ci tontu ci Lexifina.
+
+1. Jëlal sa caabi bu amul fay ci sit bi NY Senate Open Legislation (legislation.nysenate.gov).
+2. Defal **Yokk walla soppi caabi yi** te yokk ko ni caabi New York.
+
+Li war ngay xam:
+
+- Caabi bi ñu yonnee ko ci adrês web bi (URL query) ba legislation.nysenate.gov, mooy kaw yoon bu API bi ñu bind. Du ñu yonnee ko ci adrês yeneen, xanaa ginnaaw redirect.
+- Njiitu Fontes bi dafa jàng sahifa bu New York bi ci kàddu yi (terms) 2026-12-02, te gisul dara bu tëral lii.
+
 ## Fu ñuy denc caabi yi
 
 - **Ak programu samp bi walla ak loxo:** ci mbind mu ñépp mën a jàng ci fichier réglage MCP bu
@@ -169,7 +183,7 @@ Ab barab bu amul dara, dañu koy lim ni amul caabi.
 Lii du caabi API, te programu samp bi du ko def. **Defal ko rekk su fekkee yaw ci sa bopp am nga sañ-sañ
 boobu.**
 
-Am na ay cosaan yu fey ci njëlbéen ndax seeni sàrt walla seen robots.txt dañu tere jëfandikoo ci masin bu
+Am na ay cosaan yu fey ci njëlbéen ndax seeni sàrt, walla robots.txt bu sit bi, dañu tere jëfandikoo ci masin bu
 amul sañ-sañ. Su am nga sañ-sañu ki siiwal, taalal ab cosaan ci yokk koodam ci `WLM_PERMITTED`, ñu xaajale
 leen ak virgule, ci bloc `env` bi: `"WLM_PERMITTED": "in,de"`.
 

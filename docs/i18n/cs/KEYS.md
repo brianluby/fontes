@@ -8,8 +8,10 @@ Téměř každý zdroj ve Fontes funguje bez klíče. Čtyři zdroje vyžadují 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francie: Judilibre (soudní rozhodnutí) a Légifrance (právní předpisy) | Francie je vypnutá. `list_jurisdictions` ji zobrazí jako neaktivní. |
 | `WLM_US_GOVINFO_KEY` | Spojené státy: vyhledávání govinfo (stanoviska federálních soudů, Statutes at Large, public laws) | Fontes používá sdílený `DEMO_KEY`: přibližně 10 hledání denně na IP adresu. Otevření známého rozhodnutí a US Code klíč nevyžadují. |
-| `WLM_US_COURTLISTENER_KEY` | Soudy států USA (`us-states`): rozhodnutí nejvyšších a odvolacích soudů všech 50 států a DC, z CourtListeneru | Judikatura států USA je vypnutá. `list_jurisdictions` ji zobrazí jako neaktivní. |
+| `WLM_US_COURTLISTENER_KEY` | Soudy států USA (`us-states`): rozhodnutí nejvyšších a odvolacích soudů všech 50 států a DC, z CourtListeneru | Rozhodnutí CourtListeneru jsou vypnutá (`list_jurisdictions` je zobrazí jako neaktivní). Soudy Illinois, South Dakota, Washington, West Virginia a Virginia a starší rozhodnutí ze záznamu Lexifina stále odpovídají. |
 | `WLM_NZ_LEGISLATION_KEY` | Nový Zéland: legislativa z Úřadu parlamentního právního poradce (legislation.govt.nz), oficiálního vydavatele | Nový Zéland stále odpovídá ze záznamu Lexifina, jako dosud (není oficiální vydavatel a může zaostávat). |
+| `WLM_NZ_OPENLAW_KEY` | Soudní rozhodnutí z Nového Zélandu z OpenLaw NZ (neoficiální; platí podmínky OpenLaw; nekomerční použití). Kopie končí v lednu 2024 (odvolání ACC u okresního soudu: srpen 2019) | Soudní rozhodnutí z Nového Zélandu jsou vypnutá. |
+| `WLM_US_NY_KEY` | Zákony New Yorku (NYS Laws) z webu NY Senate Open Legislation, legislation.nysenate.gov | Zákony New Yorku se stále odpovídají ze záznamu Lexifina (není to oficiální vydavatel a může zaostávat). |
 
 Klíče jsou volitelné. Můžete je přidat i později.
 
@@ -111,6 +113,18 @@ Podmínky ve stručnosti:
 - Fontes čte nejnovější verzi zákona. Dřívější verze (`get_law_on_date`, `get_law_history`) pocházejí i nadále ze záznamu Lexifina.
 - Klíč se posílá pouze na `api.legislation.govt.nz` a `www.legislation.govt.nz`, v hlavičce požadavku, přes https. Nikam jinam se neposílá, ani po přesměrování.
 
+## New York: Open Legislation (zdarma)
+
+New York potřebuje váš vlastní bezplatný klíč. S ním se zákony New Yorku (NYS Laws) čtou z webu NY Senate Open Legislation, legislation.nysenate.gov. Bez něj New York dál odpovídá ze záznamu Lexifina.
+
+1. Získejte vlastní bezplatný klíč na webu NY Senate Open Legislation (legislation.nysenate.gov).
+2. Spusťte **Přidat nebo změnit klíče** a vložte jej jako klíč pro New York.
+
+Co je třeba vědět:
+
+- Klíč se posílá v webové adrese (URL dotaz) na legislation.nysenate.gov, což je jediný zdokumentovaný způsob API. Nikam jinam se neposílá, ani po přesměrování.
+- Správce Fontes přečetl stránku podmínek New Yorku dne 2026-12-02 a nenašel nic, co by toto použití omezovalo.
+
 ## Kde jsou klíče uloženy
 
 - **Instalátor nebo ručně:** jako prostý text v konfiguračním souboru MCP každé aplikace, v bloku
@@ -166,7 +180,7 @@ Prázdná hodnota se považuje za chybějící klíč.
 Nejde o klíč API a instalátor ho nenastavuje. **Nastavte ho pouze tehdy, když toto povolení máte
 vy osobně.**
 
-Některé zdroje jsou ve výchozím stavu vypnuté, protože jejich podmínky nebo robots.txt zakazují
+Některé zdroje jsou ve výchozím stavu vypnuté, protože jejich podmínky, nebo robots.txt pro webovou stránku, zakazují
 automatizované použití bez povolení. Pokud máte povolení vydavatele, zapněte zdroj přidáním jeho
 kódu do `WLM_PERMITTED`, odděleného čárkami, v bloku `env`: `"WLM_PERMITTED": "in,de"`.
 

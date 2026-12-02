@@ -45,8 +45,10 @@ Za gotovo svaku jurisdikciju ne treba. Nekim izvorima je potreban besplatan klju
 - **Sjedinjene Američke Države:** opcionalno. Pretraga sudske prakse radi bez ključa, ali zajednički
   demo ključ dopušta samo oko 10 pretraga dnevno po IP adresi. Besplatan api.data.gov ključ u
   `WLM_US_GOVINFO_KEY` povećava to ograničenje.
-- **Sudovi država SAD-a:** da. Sudska praksa država (`us-states`) je isključena dok `WLM_US_COURTLISTENER_KEY` ne postavite na vlastiti besplatan CourtListener API token. CourtListener vodi neprofitna organizacija Free Law Project; nije zvaničan izvor i svaki odgovor to navodi.
+- **Sudovi država SAD-a:** djelimično. Mišljenja vrhovnih i apelacionih sudova država (`us-states`) dolaze iz CourtListenera nakon što `WLM_US_COURTLISTENER_KEY` postavite na vlastiti besplatan API token. Illinois, South Dakota, Washington, West Virginia i Virginia se čitaju direktno sa sajtova sudova, a stariji slučajevi dolaze iz Lexifina zapisa, bez ključa. CourtListener vodi neprofitna organizacija Free Law Project; nije zvaničan izvor i svaki odgovor to navodi.
 - **Novi Zeland:** opcionalno. Bez ključa, zakonodavstvo Novog Zelanda i dalje odgovara iz zapisa Lexifina, kao ranije. Sa `WLM_NZ_LEGISLATION_KEY` (vlastiti besplatan ključ iz Parliamentary Counsel Office, e-poštom na contact@pco.govt.nz), Fontes ga čita sa legislation.govt.nz. Ključ je lični i šalje se samo tom sajtu i njegovom API-ju.
+- **Sudske odluke Novog Zelanda:** opcionalno. Uz `WLM_NZ_OPENLAW_KEY` (vaš besplatni ključ sa https://www.openlaw.nz/api-key), Fontes može pretraživati i čitati sudske odluke Novog Zelanda iz OpenLaw NZ. Važe uslovi OpenLaw-a, upotreba je nekomercijalna, a izvor nije zvaničan. Kopija završava u januaru 2024. (žalbe ACC-a pred Okružnim sudom: august 2019). Ključ se šalje samo na api.openlaw.nz.
+- **Zakonodavstvo New Yorka:** opcionalno. New York zahtijeva vlastiti besplatan ključ sa sajta NY Senate Open Legislation (legislation.nysenate.gov). Postavite ga kao `WLM_US_NY_KEY` i Fontes čita zakone New Yorka sa tog sajta; bez njega, i dalje odgovaraju iz zapisa Lexifina. Ključ se šalje u web adresi na legislation.nysenate.gov, jedini dokumentovani način API-ja, i nigdje drugdje. Održavalac Fontesa je 2026-12-02 pročitao stranicu uslova za New York i nije pronašao ništa što ograničava ovu upotrebu.
 
 Postavite ih kao varijable okruženja za Fontes server u MCP postavkama svoje aplikacije. Instalacijski
 programi ih traže nakon instalacije, a njihov pokretač **Add or change keys** mijenja ih
@@ -75,7 +77,7 @@ u posljednjih 7 dana. Svaki odgovor navodi Lexifina kao izvor, daje link na stra
 dokle zapis seže.
 
 Lexifina smatra da zvanični pravni tekstovi nisu zaštićeni autorskim pravom, pa u nekim zemljama kopira
-stranice čije uslove ili robots.txt Fontes sam poštuje. Fontes i dalje poštuje robots.txt i uslove za sve što
+stranice čije uslove ili robots.txt Fontes sam poštuje. Fontes i dalje poštuje robots.txt za web stranice, a uslove svakog izvora za sve što
 sam preuzima; ono što dolazi preko Lexifina slijedi sopstvenu pravnu procjenu Lexifina, zabilježenu po zemlji
 u njihovim repozitorijima. Nekoliko ih ograničava upotrebu (izdavač za Keniju: CC BY-NC). Vaše riječi za
 pretragu, citati i datumi idu za ove izvore Lexifinovom serveru. Postavite `WLM_LEXIFINA=0` da to isključite.

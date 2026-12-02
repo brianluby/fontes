@@ -29,6 +29,8 @@
  "key_us": "Estados Unidos: api.data.gov llave",
  "key_us_cl": "Estados Unidos: CourtListener llave",
  "key_nz": "Nueva Zelanda: legislación llave",
+ "key_nz_openlaw": "Nueva Zelanda: OpenLaw llave (jurisprudencia)",
+ "key_us_ny": "Nueva York: Open Legislation llave (kamachinakapa)",
  "keys_saved": "Llavenakax imatawa. Apnaqañatakix aplicacionanakam jist'antam ukat wasitat jist'aram.",
  "keys_unchanged": "Janiw kuna llavesa mayjt'ayatäkiti.",
  "keys_no_apps": "Fontes janiw kuna aplicacionansa wakicht'atäkiti. Nayraqat instalam.",

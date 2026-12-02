@@ -45,8 +45,10 @@ Beveik visoms jurisdikcijoms – ne. Kai kuriems šaltiniams reikia nemokamo rak
 - **Jungtinės Valstijos:** neprivaloma. Teismų praktikos paieška veikia be rakto, tačiau bendras
   demonstracinis raktas leidžia tik apie 10 paieškų per dieną vienam IP adresui. Nemokamas
   api.data.gov raktas kintamajame `WLM_US_GOVINFO_KEY` šią ribą padidina.
-- **JAV valstijų teismai:** taip. Valstijų teismų praktika (`us-states`) išjungta, kol nenustatote `WLM_US_COURTLISTENER_KEY` su savo nemokamu CourtListener API žetonu. CourtListener valdo ne pelno siekianti organizacija Free Law Project; tai nėra oficialus šaltinis, ir kiekvienas atsakymas tai nurodo.
+- **JAV valstijų teismai:** iš dalies. Valstijų aukščiausiųjų ir apeliacinių teismų nutarimai (`us-states`) ateina iš CourtListener, kai nustatote `WLM_US_COURTLISTENER_KEY` su savo nemokamu API žetonu. Illinois, South Dakota, Washington, West Virginia ir Virginia skaitomi tiesiai iš teismų svetainių, o senesni sprendimai ateina iš Lexifina įrašo, be rakto. CourtListener valdo ne pelno siekianti organizacija Free Law Project; tai nėra oficialus šaltinis, ir kiekvienas atsakymas tai nurodo.
 - **Naujoji Zelandija:** neprivaloma. Be rakto Naujosios Zelandijos teisės aktai ir toliau atsakomi pagal Lexifina duomenų rinkinį, kaip anksčiau. Su `WLM_NZ_LEGISLATION_KEY` (jūsų pačių nemokamas raktas iš Parliamentary Counsel Office, el. paštu contact@pco.govt.nz) Fontes skaito juos iš legislation.govt.nz. Raktas asmeninis ir siunčiamas tik tai svetainei ir jos API.
+- **Naujosios Zelandijos teismų sprendimai:** neprivaloma. Su `WLM_NZ_OPENLAW_KEY` (jūsų asmeninis nemokamas raktas iš https://www.openlaw.nz/api-key) Fontes gali ieškoti ir skaityti Naujosios Zelandijos teismų sprendimus iš OpenLaw NZ. Taikomos OpenLaw sąlygos, naudojimas nekomercinis, o šaltinis nėra oficialus. Kopija baigiasi 2024 m. sausio mėn. (ACC apeliacijos apygardos teisme: 2019 m. rugpjūtis). Raktas siunčiamas tik į api.openlaw.nz.
+- **Niujorko teisės aktai:** neprivaloma. Niujorkui reikia jūsų pačių nemokamo rakto iš NY Senate Open Legislation svetainės (legislation.nysenate.gov). Nustatykite jį kaip `WLM_US_NY_KEY`, ir Fontes skaitys Niujorko įstatymus iš tos svetainės; be jo jie ir toliau atsakomi pagal Lexifina duomenų rinkinį. Raktas siunčiamas žiniatinklio adrese į legislation.nysenate.gov (vienintelis API dokumentuotas būdas) ir niekur kitur. Fontes palaikytojas 2026-12-02 perskaitė Niujorko sąlygų puslapį ir nerado nieko, kas ribotų šį naudojimą.
 
 Nustatykite juos kaip Fontes serverio aplinkos kintamuosius savo programos MCP nustatymuose. Diegimo programos jų paklausia po diegimo, o jų paleidiklis **Add or change keys**
 leis juos pakeisti vėliau.
@@ -74,8 +76,8 @@ patikrinti per pastarąsias 7 dienas. Kiekvienas atsakymas nurodo Lexifina kaip 
 leidėjo puslapį ir pasako, kiek įrašas apima.
 
 Lexifina laikosi nuomonės, kad oficialūs teisės tekstai nėra saugomi autorių teisių, todėl kai kuriose
-šalyse ji kopijuoja svetaines, kurių sąlygų ar robots.txt Fontes pats paisko. Fontes vis dar paisko robots.txt
-ir sąlygų visam, ką pats gauna; tai, kas ateina per Lexifina, seka Lexifina savo teisinį vertinimą, įrašytą
+šalyse ji kopijuoja svetaines, kurių sąlygų ar robots.txt Fontes pats paisko. Fontes vis dar paisko tinklalapių robots.txt
+ir kiekvieno šaltinio sąlygų visam, ką pats gauna; tai, kas ateina per Lexifina, seka Lexifina savo teisinį vertinimą, įrašytą
 kiekvienos šalies saugykloje. Kelios šalys riboja naudojimą (Kenijos leidėjui taikoma CC BY-NC). Jūsų
 paieškos žodžiai, citatos ir datos šiems įrankiams ir šalims siunčiami į Lexifina serverį. Ši funkcija įjungta
 pagal numatytuosius nustatymus; nustatykite `WLM_LEXIFINA=0`, kad ją išjungtumėte. Raktas ar paskyra nereikalingi.

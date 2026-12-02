@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:taxo="http://purl.org/rss/1.0/modules/taxonomy/" version="2.0">
+  <channel>
+    <title>Washington Supreme Court Opinions</title>
+    <link>https://www.courts.wa.gov/opinions/RssSCOpinionsFeed.cfm</link>
+    <description>Washington Supreme Court recent opinions.</description>
+    <item>
+      <title>10457-4 -- Bradshaw Dev., Inc. v. Dep't of Lab. &amp; Indus.</title>
+      <link>https://www.courts.wa.gov/opinions/index.cfm?fa=opinions.showOpinion&amp;filename=1045794MAJ</link>
+      <description>PDF available at: &lt;a href="https://www.courts.wa.gov/opinions/pdf/1045794.pdf"&gt;https://www.courts.wa.gov/opinions/pdf/1045794.pdf&lt;/a&gt;</description>
+      <pubDate>Thu, 19 Nov 2026 08:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>10452-2 -- State v. Amsden</title>
+      <link>https://www.courts.wa.gov/opinions/index.cfm?fa=opinions.showOpinion&amp;filename=1045212MAJ</link>
+      <description>PDF available at: &lt;a href="https://www.courts.wa.gov/opinions/pdf/1045212.pdf"&gt;https://www.courts.wa.gov/opinions/pdf/1045212.pdf&lt;/a&gt;</description>
+      <pubDate>Thu, 19 Nov 2026 08:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
+

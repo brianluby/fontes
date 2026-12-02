@@ -44,6 +44,10 @@ folderul său cache, înlocuit de fiecare dată); aceasta nu este niciodată tri
 
 **5. Cheia pentru Noua Zeelandă (doar dacă setați una).** `WLM_NZ_LEGISLATION_KEY` este trimisă doar către `api.legislation.govt.nz` și `www.legislation.govt.nz`, într-un antet al cererii și niciodată într-o adresă web. Fontes nu urmează o redirecționare cu ea, iar mesajele proprii de eroare nu o repetă.
 
+**6. Cheia OpenLaw (doar dacă setați una).** `WLM_NZ_OPENLAW_KEY` este cheia dumneavoastră gratuită de la https://www.openlaw.nz/api-key. Este trimisă doar către `api.openlaw.nz`, niciodată către altă gazdă. Căutările și citările dumneavoastră de hotărâri judecătorești din Noua Zeelandă ajung și ele acolo. OpenLaw NZ este administrat de o organizație caritabilă, nu de dezvoltatorii Fontes, iar termenii săi se aplică.
+
+**7. Cheia pentru New York (doar dacă setați una).** `WLM_US_NY_KEY` este propria dumneavoastră cheie gratuită de la site-ul NY Senate Open Legislation. Este trimisă doar către `legislation.nysenate.gov`. Ajunge în adresa web (interogarea URL), pentru că aceasta este singura metodă documentată a API-ului. Fontes nu urmează o redirecționare cu ea, iar mesajele sale de eroare nu o repetă. Întreținătorul Fontes a citit pagina de termeni a New York la 2026-12-02 și nu a găsit nimic care să restricționeze această utilizare.
+
 ## Unde ajung datele și cât timp sunt păstrate
 
 Contorizările de utilizare și rapoartele de eroare ajung la un mic server administrat de dezvoltatorul

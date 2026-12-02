@@ -41,6 +41,10 @@ hún er aldrei send ein og sér.
 
 **5. Lykill Nýja-Sjálands (aðeins ef þú stillir hann).** `WLM_NZ_LEGISLATION_KEY` er aðeins send á `api.legislation.govt.nz` og `www.legislation.govt.nz`, í haus beiðninnar og aldrei í vefslóð. Fontes fylgir ekki endurbeiningu með honum og villuboð þess endurtaka hann ekki.
 
+**6. OpenLaw-lykillinn (aðeins ef þú stillir hann).** `WLM_NZ_OPENLAW_KEY` er þinn eigin ókeypis lykill frá https://www.openlaw.nz/api-key. Hann er aðeins sendur á `api.openlaw.nz`, aldrei á neinn annan vefþjón. Leitir þínar og tilvísanir í dóma á Nýja-Sjálandi fara þangað líka. OpenLaw NZ er rekið af góðgerðarfélagi, ekki af forriturum Fontes, og skilmálar þess gilda.
+
+**7. New York-lykillinn (aðeins ef þú stillir hann).** `WLM_US_NY_KEY` er þinn eigin ókeypis lykill frá vefnum NY Senate Open Legislation. Hann er aðeins sendur á `legislation.nysenate.gov`. Hann fer í vefslóðinni (URL-fyrirspurninni), því það er eina aðferðin sem API-ið skjalfestir. Fontes fylgir ekki endurbeiningu með honum og eigin villuboð þess endurtaka hann ekki. Umsjónarmaður Fontes las skilmálasíðu New York 2026-12-02 og fann ekkert sem takmarkar þessa notkun.
+
 ## Hvert þetta fer og hversu lengi það er geymt
 
 Notkunartölur og villuskýrslur fara á lítinn þjón sem forritari Fontes rekur

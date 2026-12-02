@@ -49,6 +49,10 @@ nampak alamat IP anda, seperti mana-mana pelayan web. Untuk mematikan Lexifina s
 
 **5. Kunci New Zealand (hanya jika anda menetapkannya).** `WLM_NZ_LEGISLATION_KEY` dihantar hanya ke `api.legislation.govt.nz` dan `www.legislation.govt.nz`, dalam header permintaan dan tidak sekali-kali dalam alamat web. Fontes tidak mengikuti ubah hala dengannya, dan mesej ralatnya sendiri tidak mengulanginya.
 
+**6. Kunci OpenLaw (hanya jika anda menetapkannya).** `WLM_NZ_OPENLAW_KEY` ialah kunci percuma anda sendiri daripada https://www.openlaw.nz/api-key. Ia dihantar hanya ke `api.openlaw.nz`, tidak sekali-kali ke hos lain. Carian dan petikan anda untuk keputusan mahkamah New Zealand juga pergi ke sana. OpenLaw NZ dikendalikan oleh sebuah badan amal, bukan oleh pembangun Fontes, dan terma-termanya terpakai.
+
+**7. Kunci New York (hanya jika anda menetapkannya).** `WLM_US_NY_KEY` ialah kunci percuma anda sendiri daripada laman NY Senate Open Legislation. Ia dihantar hanya ke `legislation.nysenate.gov`. Ia dibawa dalam alamat web (pertanyaan URL), kerana itulah satu-satunya kaedah yang didokumenkan oleh API. Fontes tidak mengikuti ubah hala bersamanya, dan mesej ralatnya sendiri tidak mengulanginya. Penyelenggara Fontes telah membaca halaman terma New York pada 2026-12-02 dan tidak mendapati apa-apa yang menghadkan penggunaan ini.
+
 ## Ke mana ia pergi dan berapa lama ia disimpan
 
 Kiraan penggunaan dan laporan pepijat pergi ke pelayan kecil yang dikendalikan oleh pembangun Fontes

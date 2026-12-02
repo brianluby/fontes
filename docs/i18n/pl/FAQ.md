@@ -45,8 +45,10 @@ Dla niemal każdej jurysdykcji nie. Niektóre źródła wymagają bezpłatnego k
 - **Stany Zjednoczone:** opcjonalnie. Wyszukiwanie orzecznictwa działa bez klucza, ale wspólny
   klucz demonstracyjny pozwala tylko na około 10 wyszukiwań dziennie na adres IP. Bezpłatny klucz
   api.data.gov w `WLM_US_GOVINFO_KEY` podnosi ten limit.
-- **Sądy stanowe USA:** tak. Orzecznictwo stanowe (`us-states`) jest wyłączone, dopóki nie ustawisz `WLM_US_COURTLISTENER_KEY` na własny bezpłatny token API CourtListener. CourtListener prowadzi organizacja non-profit Free Law Project; nie jest to źródło urzędowe i każda odpowiedź to zaznacza.
+- **Sądy stanowe USA:** częściowo. Orzeczenia sądów najwyższych i apelacyjnych stanów (`us-states`) pochodzą z CourtListener, gdy ustawisz `WLM_US_COURTLISTENER_KEY` na własny bezpłatny token API. Illinois, South Dakota, Washington, West Virginia i Virginia są odczytywane bezpośrednio ze stron sądów, a starsze orzeczenia pochodzą ze zbioru Lexifiny, bez klucza. CourtListener prowadzi organizacja non-profit Free Law Project; nie jest to źródło urzędowe i każda odpowiedź to zaznacza.
 - **Nowa Zelandia:** opcjonalnie. Bez klucza ustawodawstwo Nowej Zelandii nadal odpowiada ze zbioru prawa Lexifiny, jak dotąd. Z `WLM_NZ_LEGISLATION_KEY` (Twój własny bezpłatny klucz z Parliamentary Counsel Office, e-mailem na adres contact@pco.govt.nz) Fontes odczytuje je z legislation.govt.nz. Klucz jest osobisty i wysyłany wyłącznie na tę stronę i jej API.
+- **Orzeczenia sądów Nowej Zelandii:** opcjonalnie. Z kluczem `WLM_NZ_OPENLAW_KEY` (własny bezpłatny klucz z https://www.openlaw.nz/api-key) Fontes może wyszukiwać i czytać orzeczenia sądów Nowej Zelandii z OpenLaw NZ. Obowiązują warunki OpenLaw, użycie jest niekomercyjne, a źródło nieoficjalne. Kopia kończy się w styczniu 2024 r. (apelacje ACC w Sądzie Okręgowym: sierpień 2019 r.). Klucz jest wysyłany wyłącznie do api.openlaw.nz.
+- **Ustawodawstwo stanu Nowy Jork:** opcjonalnie. Nowy Jork wymaga Twojego własnego bezpłatnego klucza ze strony NY Senate Open Legislation (legislation.nysenate.gov). Ustaw go jako `WLM_US_NY_KEY`, a Fontes odczyta ustawy stanu Nowy Jork z tej strony; bez niego nadal odpowiadają ze zbioru prawa Lexifiny. Klucz jest wysyłany w adresie internetowym do legislation.nysenate.gov, jedyną udokumentowaną metodą API, i nigdzie indziej. Opiekun Fontes przeczytał stronę z warunkami stanu Nowy Jork 2026-12-02 i nie znalazł w niej niczego, co ograniczałoby to użycie.
 
 Ustaw je jako zmienne środowiskowe serwera Fontes w ustawieniach MCP swojej aplikacji. Instalatory pytają o nie po instalacji, a ich program uruchamiający
 **Add or change keys** pozwala je później zmienić.
@@ -76,7 +78,7 @@ linkuje stronę oficjalnego wydawcy i mówi, jak daleko sięga zbiór.
 
 Lexifina uważa, że oficjalne teksty prawne nie podlegają ochronie praw autorskich, więc w niektórych
 krajach kopiuje strony, których warunki lub robots.txt Fontes sam respektuje. Fontes nadal
-respektuje je dla wszystkiego, co sam pobiera; to, co przychodzi przez Lexifinę, podlega ocenie
+respektuje robots.txt stron WWW i warunki każdego źródła dla wszystkiego, co sam pobiera; to, co przychodzi przez Lexifinę, podlega ocenie
 prawnej Lexifiny, zapisanej dla każdego kraju w jej repozytoriach. Kilka z nich ogranicza użycie
 (wydawca Kenii: CC BY-NC). Wyrazy wyszukiwania, cytowania i daty trafiają w tych przypadkach do
 serwera Lexifiny. Aby to wyłączyć, ustaw `WLM_LEXIFINA=0`. Bezpłatny serwer pozwala na 60 wywołań

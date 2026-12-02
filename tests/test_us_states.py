@@ -1,4 +1,6 @@
 """US state courts (CourtListener): offline checks with the API faked."""
+import asyncio
+
 import pytest
 
 from world_legal_mcp.base import BadRequest
@@ -30,8 +32,12 @@ def fake(monkeypatch):
 
 def test_off_without_token(monkeypatch):
     monkeypatch.delenv(U.ENV, raising=False)
+    monkeypatch.setattr(U, "_REC", None)     # Lexifina's record of older decisions is also key-free
     j = U.UnitedStatesStates()
-    assert not j.supports("search_caselaw") and "Inactive" in j.notes
+    # live court modules need no key, so search_caselaw stays on; CourtListener itself is off
+    assert "Inactive" in j.notes
+    with pytest.raises(BadRequest):      # a state with no live court source and no key
+        asyncio.run(j.search_caselaw("duty", limit=5, page=1, filters={"state": "TX"}))
 
 
 @pytest.mark.parametrize("v,code", [("TX", "TX"), ("tx", "TX"), ("Texas", "TX"),
@@ -103,3 +109,34 @@ def test_every_answer_discloses_the_source():
     s = U.SOURCE
     assert not s.official and "Free Law Project" in s.warning and "not the courts' own" in s.warning
     assert "endorse" in s.warning
+
+
+# Slug forms of every state and DC (C)
+def test_every_state_slug_round_trips_in_any_case():
+    names = {c: n for n, c in U._NAMES.items()}
+    assert len(U._COURTS) == 51
+    for code in U._COURTS:
+        slug = names[code].replace(" ", "-")
+        assert U._state(slug) == code and U._state(slug.upper()) == code and U._state(slug.title()) == code
+
+
+@pytest.mark.parametrize("v,code", [("new-york", "NY"), ("south-dakota", "SD"), ("district-of-columbia", "DC"),
+                                    ("west-virginia", "WV"), ("New-York", "NY"), ("NY", "NY"), ("New York", "NY")])
+def test_state_slugs(v, code):
+    assert U._state(v) == code
+
+
+@pytest.mark.parametrize("bad", ["", "new-yorkk", "-", "ontario", "xx-yy"])
+def test_garbage_state_still_rejected(bad):
+    with pytest.raises(BadRequest, match="state must be a US state or DC"):
+        U._state(bad)
+
+
+def test_caselaw_filter_text_does_not_state_the_record_end():
+    assert "2018" not in U.UnitedStatesStates.caselaw_filters["source"]
+
+
+def test_gaps_do_not_claim_all_statutes_are_from_the_record():
+    gap = next(g for g in U.UnitedStatesStates.gaps if g.startswith("State statutes"))
+    assert "not live from the legislatures" not in gap
+    assert "most states" in gap and "notes name the states" in gap

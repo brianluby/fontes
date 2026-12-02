@@ -45,8 +45,10 @@ Per a gairebé totes les jurisdiccions, no. Algunes fonts necessiten una clau gr
 - **Estats Units:** opcional. La cerca de jurisprudència funciona sense clau, però la clau de
   demostració compartida només permet unes 10 cerques al dia per adreça IP. Una clau gratuïta
   d'api.data.gov a `WLM_US_GOVINFO_KEY` augmenta aquest límit.
-- **Tribunals estatals dels EUA:** sí. La jurisprudència estatal (`us-states`) està desactivada fins que definiu `WLM_US_COURTLISTENER_KEY` amb el vostre propi token d'API gratuït de CourtListener. CourtListener el gestiona Free Law Project, una organització sense ànim de lucre; no és una font oficial, i cada resposta ho indica.
+- **Tribunals estatals dels EUA:** parcialment. Les opinions dels tribunals suprems i d'apel·lació dels estats (`us-states`) arriben de CourtListener un cop definiu `WLM_US_COURTLISTENER_KEY` amb el vostre propi token d'API gratuït. Illinois, South Dakota, Washington, West Virginia i Virginia es llegeixen en directe des dels llocs dels tribunals, i les decisions més antigues venen del registre de Lexifina, sense clau. CourtListener el gestiona Free Law Project, una organització sense ànim de lucre; no és una font oficial, i cada resposta ho indica.
 - **Nova Zelanda:** opcional. Sense clau, la legislació de Nova Zelanda continua responent des del registre de Lexifina, com abans. Amb `WLM_NZ_LEGISLATION_KEY` (la vostra pròpia clau gratuïta del Parliamentary Counsel Office, per correu a contact@pco.govt.nz), Fontes la llegeix de legislation.govt.nz. La clau és personal i només s'envia a aquest lloc i a la seva API.
+- **Sentències de Nova Zelanda:** opcional. Amb `WLM_NZ_OPENLAW_KEY` (la teva clau gratuïta des de https://www.openlaw.nz/api-key), Fontes pot cercar i llegir sentències de Nova Zelanda des d'OpenLaw NZ. S'apliquen les condicions d'OpenLaw, l'ús és no comercial i la font no és oficial. La còpia acaba el gener de 2024 (apel·lacions ACC al Tribunal de Districte: agost de 2019). La clau només s'envia a api.openlaw.nz.
+- **Legislació de Nova York:** opcional. Nova York necessita la vostra pròpia clau gratuïta del lloc NY Senate Open Legislation (legislation.nysenate.gov). Definiu-la com a `WLM_US_NY_KEY` i Fontes llegeix les lleis de Nova York d'aquest lloc; sense ella, continuen responent des del registre de Lexifina. La clau s'envia a l'adreça web a legislation.nysenate.gov, l'únic mètode documentat de l'API, i a cap altre lloc. El mantenidor de Fontes va llegir la pàgina de condicions de Nova York el 2026-12-02 i no hi va trobar res que restringeixi aquest ús.
 
 Definiu-les com a variables d'entorn per al servidor Fontes a la configuració MCP de la vostra
 aplicació. Els instal·ladors us les demanen després de la instal·lació, i la drecera
@@ -77,7 +79,7 @@ diu fins on arriba el registre.
 
 Lexifina considera que els textos jurídics oficials no estan protegits per drets d'autor, de manera que
 en alguns països copia llocs web les condicions o el robots.txt dels quals Fontes sí que respecta. Fontes
-continua respectant-los per a tot el que obté directament; el que arriba a través de Lexifina segueix el
+continua respectant el robots.txt de les pàgines web i les condicions de cada font per a tot el que obté directament; el que arriba a través de Lexifina segueix el
 criteri propi de Lexifina, registrat per país als seus repositoris. Alguns en restringeixen l'ús (l'editor
 de Kenya: CC BY-NC). Per a aquests casos, les vostres paraules de cerca, citacions i dates van al servidor
 de Lexifina. Definiu `WLM_LEXIFINA=0` per desactivar-ho. El servidor gratuït permet 60 crides per minut i

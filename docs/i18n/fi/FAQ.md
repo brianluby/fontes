@@ -43,8 +43,10 @@ Lähes kaikilla lainkäyttöalueilla et. Jotkin lähteet tarvitsevat maksuttoman
 - **Yhdysvallat:** valinnainen. Oikeuskäytännön haku toimii ilman avainta, mutta jaettu demoavain
   sallii vain noin 10 hakua päivässä IP-osoitetta kohden. Maksuton api.data.gov-avain muuttujassa
   `WLM_US_GOVINFO_KEY` nostaa rajaa.
-- **Yhdysvaltojen osavaltioiden tuomioistuimet:** kyllä. Osavaltioiden oikeuskäytäntö (`us-states`) on pois päältä, kunnes asetat `WLM_US_COURTLISTENER_KEY`:n omaksi ilmaiseksi CourtListenerin API-tunnukseksesi. CourtListenerin ylläpitäjä on voittoa tavoittelematon Free Law Project; se ei ole virallinen lähde, ja jokainen vastaus kertoo tämän.
+- **Yhdysvaltojen osavaltioiden tuomioistuimet:** osittain. Osavaltioiden ylimpien ja muutoksenhakutuomioistuinten ratkaisut (`us-states`) tulevat CourtListenerista, kun asetat `WLM_US_COURTLISTENER_KEY`:n omaksi ilmaiseksi API-tunnukseksesi. Illinois, South Dakota, Washington, West Virginia ja Virginia luetaan suoraan tuomioistuinten sivuilta, ja vanhemmat ratkaisut tulevat Lexifinan tietueesta ilman avainta. CourtListenerin ylläpitäjä on voittoa tavoittelematon Free Law Project; se ei ole virallinen lähde, ja jokainen vastaus kertoo tämän.
 - **Uusi-Seelanti:** valinnainen. Ilman avainta Uuden-Seelannin lainsäädäntöön vastataan edelleen Lexifinan tietueesta kuten ennen. Kun asetat `WLM_NZ_LEGISLATION_KEY`:n (oma maksuton avaimesi Parliamentary Counsel Officelta, sähköpostilla osoitteeseen contact@pco.govt.nz), Fontes lukee lait legislation.govt.nz:stä. Avain on henkilökohtainen, ja se lähetetään vain tälle sivustolle ja sen API:lle.
+- **Uuden-Seelannin oikeuspäätökset:** valinnainen. Avaimella `WLM_NZ_OPENLAW_KEY` (oma ilmainen avaimesi osoitteesta https://www.openlaw.nz/api-key) Fontes voi hakea ja lukea Uuden-Seelannin oikeuspäätöksiä OpenLaw NZ:stä. OpenLawn ehdot pätevät, käyttö on ei-kaupallista ja lähde ei ole virallinen. Kopio päättyy tammikuussa 2024 (ACC-valitukset käräjäoikeudessa: elokuu 2019). Avain lähetetään vain osoitteeseen api.openlaw.nz.
+- **New Yorkin lainsäädäntö:** valinnainen. New York edellyttää omaa maksutonta avainta NY Senate Open Legislation -sivustolta (legislation.nysenate.gov). Aseta se muuttujaksi `WLM_US_NY_KEY`, niin Fontes lukee New Yorkin lait siltä sivustolta; ilman sitä ne vastaavat edelleen Lexifinan tietueesta. Avain lähetetään verkko-osoitteessa osoitteeseen legislation.nysenate.gov, joka on API:n ainoa dokumentoitu tapa, eikä minnekään muualle. Fontesin ylläpitäjä luki New Yorkin käyttöehtosivun 2026-12-02 eikä löytänyt mitään, mikä rajoittaisi tätä käyttöä.
 
 Aseta nämä Fontes-palvelimen ympäristömuuttujiksi sovelluksesi MCP-asetuksissa. Asennusohjelmat
 kysyvät niitä asennuksen jälkeen, ja niiden **Add or change keys** -käynnistin muuttaa niitä
@@ -70,7 +72,7 @@ Lexifina ei ole virallinen julkaisija, eikä sen tietue ole elävä: Lexifina ta
 aikana. Jokainen vastaus nimeää Lexifinan lähteeksi, linkittää virallisen julkaisijan sivun ja kertoo, kuinka pitkälle tietue ulottuu.
 
 Lexifina katsoo, että viralliset oikeudelliset tekstit eivät ole tekijänoikeuden suojaamia, joten joissakin maissa se kopioi
-sivustoja, joiden käyttöehtoja tai robots.txt-tiedostoa Fontes itse kunnioittaa. Fontes kunnioittaa niitä edelleen kaikessa,
+sivustoja, joiden käyttöehtoja tai robots.txt-tiedostoa Fontes itse kunnioittaa. Fontes kunnioittaa edelleen verkkosivujen robots.txt-tiedostoja ja kunkin lähteen käyttöehtoja kaikessa,
 minkä se itse hakee; Lexifinan kautta tuleva noudattaa Lexifinan omaa harkintaa, joka on kirjattu maittain sen repositorioihin.
 Muutamat rajoittavat käyttöä (Kenian julkaisijan aineisto: CC BY-NC). Hakusanasi, viittauksesi ja päivämäärät menevät näihin
 kohdistuviin hakuihin Lexifinan palvelimelle. Voit kytkeä sen pois asettamalla `WLM_LEXIFINA=0`. Avainta tai tiliä ei tarvita;

@@ -8,8 +8,10 @@ Pothuajse çdo burim në Fontes funksionon pa çelës. Katër prej tyre kërkojn
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Franca: Judilibre (vendime gjyqësore) dhe Légifrance (legjislacion) | Franca është joaktive. `list_jurisdictions` e tregon si joaktive. |
 | `WLM_US_GOVINFO_KEY` | Shtetet e Bashkuara: kërkimi govinfo (opinionet e gjykatave federale, Statutes at Large, ligjet publike) | Fontes përdor `DEMO_KEY` e përbashkët: rreth 10 kërkime në ditë për adresë IP. Hapja e një vendimi të njohur dhe US Code nuk kërkojnë çelës. |
-| `WLM_US_COURTLISTENER_KEY` | Gjykatat shtetërore të SHBA-së (`us-states`): opinionet e gjykatave supreme dhe të apelit të të 50 shteteve dhe të DC-së, nga CourtListener | Praktika gjyqësore e shteteve të SHBA-së është joaktive. `list_jurisdictions` e shfaq si joaktive. |
+| `WLM_US_COURTLISTENER_KEY` | Gjykatat shtetërore të SHBA-së (`us-states`): opinionet e gjykatave supreme dhe të apelit të të 50 shteteve dhe të DC-së, nga CourtListener | Pa të, opinionet e CourtListener janë joaktive (`list_jurisdictions` i shfaq si joaktive). Gjykatat e Illinois-it, Dakotës së Jugut, Washington-it, West Virginia-s dhe Virginia-s, si dhe vendimet më të vjetra nga regjistri i Lexifina-s, përgjigjen akoma. |
 | `WLM_NZ_LEGISLATION_KEY` | Zelanda e Re: legjislacioni nga Zyra e Këshilltarëve Ligjorë të Parlamentit (legislation.govt.nz), botuesi zyrtar | Zelanda e Re përgjigjet akoma nga regjistri i Lexifina-s, si më parë (jo botuesi zyrtar, dhe mund të vonohet). |
+| `WLM_NZ_OPENLAW_KEY` | Zelanda e Re: vendime gjyqësore nga OpenLaw NZ (jozyrtare; zbatohen kushtet e OpenLaw; përdorim jo-komercial). Kopja mbaron në janar 2024 (ankimet e ACC në District Court: gusht 2019) | Vendimet gjyqësore të Zelandës së Re janë joaktive. |
+| `WLM_US_NY_KEY` | Legjislacioni i New York-ut (NYS Laws) nga faqja NY Senate Open Legislation, legislation.nysenate.gov | Statutet e New York-ut vazhdojnë t'i përgjigjen nga regjistri i Lexifina (jo botuesi zyrtar, dhe mund të vonohet). |
 
 Çelësat janë opsionalë. Mund t'i shtoni më vonë.
 
@@ -120,6 +122,18 @@ Kushtet, shkurtimisht:
 - Fontes lexon versionin më të ri të një ligji. Versionet e mëparshme (`get_law_on_date`, `get_law_history`) vijnë akoma nga regjistri i Lexifina-s.
 - Çelësi dërgohet vetëm te `api.legislation.govt.nz` dhe `www.legislation.govt.nz`, në një header, përmes https. Nuk dërgohet në asnjë adresë tjetër, as pas një ridrejtimi.
 
+## New York: Open Legislation (falas)
+
+New York ka nevojë për çelësin tuaj falas. Me të, statutet e New York-ut (NYS Laws) lexohen nga faqja NY Senate Open Legislation, legislation.nysenate.gov. Pa të, New York-u vazhdon t'i përgjigjet nga regjistri i Lexifina.
+
+1. Merrni çelësin tuaj falas nga faqja NY Senate Open Legislation (legislation.nysenate.gov).
+2. Ekzekutoni **Shto ose ndrysho çelësat** dhe ngjiteni si çelësin e New York-ut.
+
+Çfarë duhet të dini:
+
+- Çelësi dërgohet në adresën e uebit (query-ja URL) te legislation.nysenate.gov, metoda e vetme e dokumentuar e API-t. Nuk dërgohet në asnjë adresë tjetër, madje as pas një ridrejtimi.
+- Mirëmbajtësi i Fontes e lexoi faqen e kushteve të New York-ut më 2026-12-02 dhe nuk gjeti asgjë që kufizon këtë përdorim.
+
 ## Ku ruhen çelësat
 
 - **Instaluesi ose me dorë:** si tekst i thjeshtë në skedarin e konfigurimit MCP të çdo
@@ -176,7 +190,7 @@ Një vlerë bosh llogaritet si mungesë çelësi.
 Ky nuk është çelës API, dhe instaluesi nuk e vendos. **Vendoseni vetëm nëse e keni vetë atë
 leje.**
 
-Disa burime janë joaktive si parazgjedhje, sepse kushtet ose robots.txt e tyre ndalojnë përdorimin
+Disa burime janë joaktive si parazgjedhje, sepse kushtet e tyre, ose robots.txt i një faqeje interneti, ndalojnë përdorimin
 e automatizuar pa leje. Nëse keni leje nga botuesi, aktivizoni një burim duke shtuar kodin e tij në
 `WLM_PERMITTED`, të ndarë me presje, në bllokun `env`: `"WLM_PERMITTED": "in,de"`.
 

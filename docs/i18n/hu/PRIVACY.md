@@ -46,6 +46,10 @@ ezt önmagában soha nem küldi el.
 
 **5. Az új-zélandi kulcs (csak ha beállít egyet).** A `WLM_NZ_LEGISLATION_KEY` kizárólag az `api.legislation.govt.nz` és a `www.legislation.govt.nz` címre kerül, kérési fejlécben, és soha nem webcímben. A Fontes nem követ átirányítást a kulccsal, és saját hibaüzenetei sem ismétlik meg a kulcsot.
 
+**6. Az OpenLaw-kulcs (csak ha beállít egyet).** A `WLM_NZ_OPENLAW_KEY` az Ön saját ingyenes kulcsa a https://www.openlaw.nz/api-key címről. Kizárólag az `api.openlaw.nz` címre kerül, soha más gépre. Az új-zélandi bírósági határozatokra vonatkozó keresései és hivatkozásai is oda kerülnek. Az OpenLaw NZ-t egy jótékonysági szervezet működteti, nem a Fontes fejlesztői, és az ő feltételei érvényesek.
+
+**7. A New York-i kulcs (csak ha beállít egyet).** A `WLM_US_NY_KEY` az Ön saját ingyenes kulcsa a NY Senate Open Legislation oldaláról. Kizárólag a `legislation.nysenate.gov` címre kerül. A webcímben (az URL lekérdezésében) utazik, mert az API csak ezt a módszert dokumentálja. A Fontes nem követ vele átirányítást, és a saját hibaüzenetei nem ismétlik meg. A Fontes karbantartója 2026-12-02-án elolvasta New York feltételeit tartalmazó oldalt, és nem talált benne semmit, ami korlátozná ezt a használatot.
+
 ## Hová kerül, és meddig őrzik
 
 A használati számadatok és a hibajelentések egy kis szerverre kerülnek, amelyet a Fontes

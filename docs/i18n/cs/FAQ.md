@@ -44,8 +44,10 @@ U téměř každé jurisdikce ne. Některé zdroje vyžadují bezplatný klíč:
 - **Spojené státy:** volitelné. Vyhledávání judikatury funguje bez klíče, ale sdílený demo klíč
   povoluje jen přibližně 10 hledání denně na IP adresu. Bezplatný klíč api.data.gov v
   `WLM_US_GOVINFO_KEY` tento limit zvýší.
-- **Soudy států USA:** ano. Judikatura států (`us-states`) je vypnutá, dokud nenastavíte `WLM_US_COURTLISTENER_KEY` na svůj vlastní bezplatný API token CourtListeneru. CourtListener provozuje nezisková organizace Free Law Project; není to oficiální zdroj a každá odpověď to uvádí.
+- **Soudy států USA:** částečně. Rozhodnutí nejvyšších a odvolacích soudů států (`us-states`) přicházejí z CourtListeneru, jakmile nastavíte `WLM_US_COURTLISTENER_KEY` na svůj vlastní bezplatný API token. Illinois, South Dakota, Washington, West Virginia a Virginia se čtou přímo z webů soudů a starší rozhodnutí pocházejí ze záznamu Lexifina, bez klíče. CourtListener provozuje nezisková organizace Free Law Project; není to oficiální zdroj a každá odpověď to uvádí.
 - **Nový Zéland:** volitelné. Bez klíče novozélandská legislativa dál odpovídá ze záznamu Lexifina, jako dosud. S `WLM_NZ_LEGISLATION_KEY` (vaším vlastním bezplatným klíčem od Úřadu parlamentního právního poradce, e-mailem na contact@pco.govt.nz) čte Fontes zákony z legislation.govt.nz. Klíč je osobní a posílá se jen na tento web a jeho API.
+- **Soudní rozhodnutí z Nového Zélandu:** volitelné. S `WLM_NZ_OPENLAW_KEY` (váš vlastní bezplatný klíč z https://www.openlaw.nz/api-key) může Fontes vyhledávat a číst soudní rozhodnutí z Nového Zélandu z OpenLaw NZ. Platí podmínky OpenLaw, použití je nekomerční a zdroj není oficiální. Kopie končí v lednu 2024 (odvolání ACC u okresního soudu: srpen 2019). Klíč se odesílá pouze na api.openlaw.nz.
+- **Zákony New Yorku:** volitelné. New York potřebuje vlastní bezplatný klíč z webu NY Senate Open Legislation (legislation.nysenate.gov). Nastavte jej jako `WLM_US_NY_KEY` a Fontes čte zákony New Yorku z tohoto webu; bez něj dál odpovídají ze záznamu Lexifina. Klíč se posílá ve webové adrese na legislation.nysenate.gov, což je jediný zdokumentovaný způsob API, a nikam jinam. Správce Fontes přečetl stránku podmínek New Yorku dne 2026-12-02 a nenašel nic, co by toto použití omezovalo.
 
 Nastavte je jako proměnné prostředí pro server Fontes v nastavení MCP své aplikace.
 Instalátory se na ně po instalaci zeptají a jejich spouštěč **Add or change keys** je později změní.
@@ -75,7 +77,7 @@ stránku oficiálního vydavatele a říká, jak daleko záznam sahá.
 
 Lexifina zastává názor, že úřední právní texty nejsou chráněny autorským právem, a proto v
 některých zemích kopíruje weby, jejichž podmínky nebo robots.txt Fontes sám respektuje. Fontes je
-respektuje u všeho, co sám stahuje; u toho, co přichází přes Lexifina, platí její vlastní právní
+respektuje robots.txt u webových stránek a podmínky každého zdroje u všeho, co sám stahuje; u toho, co přichází přes Lexifina, platí její vlastní právní
 posouzení, zaznamenané pro každou zemi v jejích repozitářích. Několik zdrojů používání omezuje
 (vydavatel pro Keňu: CC BY-NC). Vaše hledaná slova, citace a data pro ně jdou na server Lexifina.
 Nastavením `WLM_LEXIFINA=0` to vypnete. Bezplatný server povoluje 60 volání za minutu a 10 000 za

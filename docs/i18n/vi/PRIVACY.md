@@ -40,6 +40,10 @@ tệp này không bao giờ được gửi riêng.
 
 **5. Khóa New Zealand (chỉ khi bạn đã đặt khóa).** `WLM_NZ_LEGISLATION_KEY` chỉ được gửi tới `api.legislation.govt.nz` và `www.legislation.govt.nz`, trong header của yêu cầu, và không bao giờ nằm trong địa chỉ web. Fontes không đi theo chuyển hướng cùng khóa này, và các thông báo lỗi của nó cũng không lặp lại khóa.
 
+**6. Khóa OpenLaw (chỉ khi bạn đã đặt khóa).** `WLM_NZ_OPENLAW_KEY` là khóa miễn phí của riêng bạn từ https://www.openlaw.nz/api-key. Khóa này chỉ được gửi tới `api.openlaw.nz`, không bao giờ gửi tới máy chủ nào khác. Các tìm kiếm và trích dẫn án lệ New Zealand của bạn cũng được gửi tới đó. OpenLaw NZ do một tổ chức từ thiện vận hành, không phải do nhà phát triển Fontes, và điều khoản của họ được áp dụng.
+
+**7. Khóa New York (chỉ khi bạn đặt một khóa).** `WLM_US_NY_KEY` là khóa miễn phí riêng của bạn từ trang NY Senate Open Legislation. Khóa chỉ được gửi tới `legislation.nysenate.gov`. Khóa đi trong địa chỉ web (chuỗi truy vấn URL), vì đó là phương thức duy nhất được API ghi chép. Fontes không đi theo chuyển hướng với khóa này, và thông báo lỗi của chính Fontes cũng không lặp lại khóa. Người duy trì Fontes đã đọc trang điều khoản của New York vào ngày 2026-12-02 và không thấy điều gì hạn chế việc sử dụng này.
+
 ## Dữ liệu được gửi tới đâu và được lưu giữ bao lâu
 
 Số liệu sử dụng và báo cáo lỗi được gửi tới một máy chủ nhỏ do nhà phát triển Fontes vận hành

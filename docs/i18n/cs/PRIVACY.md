@@ -44,6 +44,10 @@ neuvádějte údaje o klientech. Kvůli tomu Fontes uchovává poslední chybu v
 
 **5. Klíč pro Nový Zéland (pouze pokud jej nastavíte).** `WLM_NZ_LEGISLATION_KEY` se posílá pouze na `api.legislation.govt.nz` a `www.legislation.govt.nz`, v hlavičce požadavku, nikdy v webové adrese. Fontes s ním nenásleduje žádné přesměrování a jeho vlastní chybová hlášení jej neopakují.
 
+**6. Klíč OpenLaw (pouze pokud jej nastavíte).** `WLM_NZ_OPENLAW_KEY` je váš vlastní bezplatný klíč z https://www.openlaw.nz/api-key. Posílá se pouze na `api.openlaw.nz`, nikdy na žádný jiný server. Tam putují i vaše vyhledávání a citace soudních rozhodnutí Nového Zélandu. OpenLaw NZ provozuje charitativní organizace, nikoli vývojáři Fontes, a platí její podmínky.
+
+**7. Klíč pro New York (pouze pokud jej nastavíte).** `WLM_US_NY_KEY` je váš vlastní bezplatný klíč z webu NY Senate Open Legislation. Posílá se pouze na `legislation.nysenate.gov`. Putuje ve webové adrese (URL dotaz), protože je to jediný zdokumentovaný způsob API. Fontes s ním nesleduje přesměrování a jeho vlastní chybová hlášení jej neopakují. Správce Fontes přečetl stránku podmínek New Yorku dne 2026-12-02 a nenašel nic, co by toto použití omezovalo.
+
 ## Kam data putují a jak dlouho se uchovávají
 
 Počty použití a hlášení chyb putují na malý server provozovaný vývojářem Fontes

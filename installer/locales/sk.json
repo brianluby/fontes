@@ -29,6 +29,8 @@
  "key_us": "Spojené štáty: kľúč api.data.gov",
  "key_us_cl": "Spojené štáty: kľúč CourtListener",
  "key_nz": "Nový Zéland: kľúč k legislatíve",
+ "key_nz_openlaw": "Nový Zéland: kľúč OpenLaw (súdne rozhodnutia)",
+ "key_us_ny": "New York: kľúč Open Legislation (zákony)",
  "keys_saved": "Kľúče sú uložené. Ak ich chcete použiť, ukončite a znova otvorte svoje aplikácie.",
  "keys_unchanged": "Žiadne kľúče sa nezmenili.",
  "keys_no_apps": "Fontes zatiaľ nie je nastavený v žiadnej aplikácii. Najprv ho nainštalujte.",

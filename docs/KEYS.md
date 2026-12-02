@@ -6,8 +6,10 @@ Almost every source in Fontes works without a key. Four need a free one:
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | France: Judilibre (court decisions) and Légifrance (legislation) | France is off. `list_jurisdictions` shows it as inactive. |
 | `WLM_US_GOVINFO_KEY` | United States: govinfo search (federal court opinions, Statutes at Large, public laws) | Fontes uses the shared `DEMO_KEY`: about 10 searches a day per IP address. Opening a known decision and the US Code need no key. |
-| `WLM_US_COURTLISTENER_KEY` | US state courts (`us-states`): opinions of the supreme and appellate courts of all 50 states and DC, from CourtListener | US state case law is off. `list_jurisdictions` shows it as inactive. |
+| `WLM_US_COURTLISTENER_KEY` | US state courts (`us-states`): opinions of the supreme and appellate courts of all 50 states and DC, from CourtListener | CourtListener opinions are off (`list_jurisdictions` shows them as inactive). Illinois, South Dakota, Washington, West Virginia and Virginia courts, and older decisions from Lexifina's record, still answer. |
 | `WLM_NZ_LEGISLATION_KEY` | New Zealand: legislation from the Parliamentary Counsel Office (legislation.govt.nz), the official publisher | New Zealand still answers from Lexifina's record, as before (not the official publisher, and it can lag it). |
+| `WLM_NZ_OPENLAW_KEY` | New Zealand court decisions from OpenLaw NZ (unofficial; OpenLaw's terms apply; non-commercial use). The copy ends in January 2024 (District Court ACC appeals: August 2019) | New Zealand court decisions are off. |
+| `WLM_US_NY_KEY` | New York legislation (NYS Laws) from the NY Senate Open Legislation site, legislation.nysenate.gov | New York statutes still answer from Lexifina's record (not the official publisher, and it can lag it). |
 
 `WLM_LEXIFINA` is not a key. Lexifina's free server (past versions and 91 more countries) needs no
 key or account. It is on by default; set `WLM_LEXIFINA=0` to turn it off. See
@@ -127,6 +129,21 @@ Terms, in short:
 - The key is sent only to `api.legislation.govt.nz` and `www.legislation.govt.nz`, in a header,
   over https. It is not sent to any other address, even after a redirect.
 
+## New York: Open Legislation (free)
+
+New York needs your own free key. With it, New York statutes (NYS Laws) are read from the NY Senate
+Open Legislation site, legislation.nysenate.gov. Without it, New York keeps answering from Lexifina's
+record.
+
+1. Get your own free key from the NY Senate Open Legislation site (legislation.nysenate.gov).
+2. Run **Add or change keys** and paste it as the New York key.
+
+What to know:
+
+- The key is sent in the web address (the URL query) to legislation.nysenate.gov, the API's only
+  documented method. It is not sent to any other address, even after a redirect.
+- The Fontes maintainer read New York's terms page on 2026-12-02 and found nothing restricting this use.
+
 ## Where keys are stored
 
 - **Installer or by hand:** as plain text in each app's MCP config file, in the `env` block of the
@@ -181,7 +198,7 @@ An empty value counts as no key.
 This is not an API key, and the installer does not set it. **Set it only if you hold that
 permission yourself.**
 
-Some sources are off by default because their terms or robots.txt forbid automated use without
+Some sources are off by default because their terms, or robots.txt for a web page, forbid automated use without
 permission. If you have permission from the publisher, turn a source on by adding its code to
 `WLM_PERMITTED`, comma-separated, in the `env` block: `"WLM_PERMITTED": "in,de"`.
 

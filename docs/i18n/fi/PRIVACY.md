@@ -45,6 +45,10 @@ kokonaan pois, aseta `WLM_LEXIFINA=0`; nuo kaksi työkalua ja maat lakkaavat sil
 
 **5. Uuden-Seelannin avain (vain jos asetat sen).** `WLM_NZ_LEGISLATION_KEY` lähetetään vain osoitteisiin `api.legislation.govt.nz` ja `www.legislation.govt.nz`, pyynnön otsakkeessa eikä koskaan verkko-osoitteessa. Fontes ei seuraa uudelleenohjausta avaimen kanssa, eikä sen omat virheilmoitukset toista sitä.
 
+**6. OpenLaw-avain (vain jos asetat sen).** `WLM_NZ_OPENLAW_KEY` on oma ilmainen avaimesi osoitteesta https://www.openlaw.nz/api-key. Se lähetetään vain osoitteeseen `api.openlaw.nz`, ei koskaan millekään muulle palvelimelle. Uuden-Seelannin tuomioistuinten ratkaisuja koskevat hakusi ja viittauksesi menevät myös sinne. OpenLaw NZ:tä ylläpitää hyväntekeväisyysjärjestö, ei Fontesin kehittäjät, ja sen omat ehdot pätevät.
+
+**7. New Yorkin avain (vain jos asetat sen).** `WLM_US_NY_KEY` on oma ilmainen avaimesi NY Senate Open Legislation -sivustolta. Se lähetetään vain osoitteeseen `legislation.nysenate.gov`. Se kulkee verkko-osoitteessa (URL-kyselyssä), koska se on API:n ainoa dokumentoitu tapa. Fontes ei seuraa uudelleenohjausta avaimen kanssa, eivätkä sen omat virheilmoitukset toista sitä. Fontesin ylläpitäjä luki New Yorkin käyttöehtosivun 2026-12-02 eikä löytänyt mitään, mikä rajoittaisi tätä käyttöä.
+
 ## Minne tiedot menevät ja kuinka kauan niitä säilytetään
 
 Käyttömäärät ja virheraportit menevät Fontesin kehittäjän ylläpitämälle pienelle

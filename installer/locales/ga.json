@@ -29,6 +29,8 @@
  "key_us": "Na Stáit Aontaithe: eochair api.data.gov",
  "key_us_cl": "Na Stáit Aontaithe: eochair CourtListener",
  "key_nz": "An Nua-Shéalainn: eochair reachtaíochta",
+ "key_nz_openlaw": "An Nua-Shéalainn: eochair OpenLaw (cinntí cúirte)",
+ "key_us_ny": "Nua-Eabhrac: eochair Open Legislation (reachtanna)",
  "keys_saved": "Sábháladh na heochracha. Scoir de d'aipeanna agus oscail arís iad chun iad a úsáid.",
  "keys_unchanged": "Níor athraíodh aon eochair.",
  "keys_no_apps": "Níl Fontes socraithe in aon aip fós. Suiteáil é ar dtús.",

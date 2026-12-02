@@ -44,6 +44,10 @@ cache, që zëvendësohet çdo herë); ai nuk dërgohet kurrë më vete.
 
 **5. Çelësi i Zelandës së Re (vetëm nëse e vendosni).** `WLM_NZ_LEGISLATION_KEY` dërgohet vetëm te `api.legislation.govt.nz` dhe `www.legislation.govt.nz`, në një header kërkese dhe kurrë në një adresë web. Fontes nuk ndjek një ridrejtim me të, dhe mesazhet e veta të gabimit nuk e përsërisin.
 
+**6. Çelësi i OpenLaw (vetëm nëse e vendosni).** `WLM_NZ_OPENLAW_KEY` është çelësi juaj falas nga https://www.openlaw.nz/api-key. Dërgohet vetëm te `api.openlaw.nz`, kurrë te ndonjë host tjetër. Kërkimet dhe citimet tuaja të vendimeve gjyqësore të Zelandës së Re shkojnë edhe ato atje. OpenLaw NZ drejtohet nga një organizatë bamirëse, jo nga zhvilluesit e Fontes, dhe zbatohen kushtet e saj.
+
+**7. Çelësi për New York-un (vetëm nëse e vendosni një).** `WLM_US_NY_KEY` është çelësi juaj falas nga faqja NY Senate Open Legislation. Dërgohet vetëm te `legislation.nysenate.gov`. Udhëton në adresën e uebit (query-ja URL), sepse ajo është metoda e vetme e dokumentuar e API-t. Fontes nuk ndjek një ridrejtim me të, dhe mesazhet e veta të gabimit nuk e përsërisin. Mirëmbajtësi i Fontes e lexoi faqen e kushteve të New York-ut më 2026-12-02 dhe nuk gjeti asgjë që kufizon këtë përdorim.
+
 ## Ku shkon dhe sa kohë ruhet
 
 Numërimet e përdorimit dhe raportet e gabimeve shkojnë në një server të vogël që drejtohet nga

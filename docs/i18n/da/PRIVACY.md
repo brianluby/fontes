@@ -49,6 +49,10 @@ at virke, og intet sendes dertil.
 
 **5. Nøglen til New Zealand (kun hvis du har angivet en).** `WLM_NZ_LEGISLATION_KEY` sendes kun til `api.legislation.govt.nz` og `www.legislation.govt.nz`, i en request-header og aldrig i en webadresse. Fontes følger ikke en redirect med den, og dens egne fejlmeddelelser gentager den ikke.
 
+**6. OpenLaw-nøglen (kun hvis du har angivet en).** `WLM_NZ_OPENLAW_KEY` er din egen gratis nøgle fra https://www.openlaw.nz/api-key. Den sendes kun til `api.openlaw.nz`, aldrig til nogen anden vært. Dine søgninger og henvisninger til newzealandske retsafgørelser sendes også dertil. OpenLaw NZ drives af en velgørende organisation, ikke af Fontes' udviklere, og dens vilkår gælder.
+
+**7. New York-nøglen (kun hvis du har angivet en).** `WLM_US_NY_KEY` er din egen gratis nøgle fra NY Senate Open Legislation-siden. Den sendes kun til `legislation.nysenate.gov`. Den rejser i webadressen (URL-forespørgslen), fordi det er API'ens eneste dokumenterede metode. Fontes følger ikke en redirect med den, og dens egne fejlmeddelelser gentager den ikke. Fontes-vedligeholderen læste New Yorks vilkårsside den 2026-12-02 og fandt intet, der begrænser denne brug.
+
 ## Hvor det sendes hen, og hvor længe det opbevares
 
 Brugstal og fejlrapporter sendes til en lille server, som Fontes' udvikler driver

@@ -43,6 +43,10 @@ mu bubiko bwayo bwa cache, risimburwa buri gihe); ntirijya ryoherezwa ryonyine.
 
 **5. Urufunguzo rwa Nyuzelande (gusa niba ruyishyizeho).** `WLM_NZ_LEGISLATION_KEY` rwoherezwa gusa kuri `api.legislation.govt.nz` na `www.legislation.govt.nz`, mu mutwe w'icyifuzo, ntiruzigere rujya mu aderesi y'urubuga. Fontes ntikurikira redirect ifite urwo rufunguzo, kandi ubutumwa bwayo bw'amakosa ntibusubiramo.
 
+**6. Urufunguzo rwa OpenLaw (gusa niba ruyishyizeho).** `WLM_NZ_OPENLAW_KEY` ni urufunguzo rwawe rwite rw'ubuntu ruva kuri https://www.openlaw.nz/api-key. Rwoherezwa gusa kuri `api.openlaw.nz`, ntiruzigere rujya ku yindi host. Ubushakashatsi bwawe n'ibyavuzwe ku manza z'inkiko za Nyuzelande na byo bijya ngaho. OpenLaw NZ icungwa n'umuryango w'ubugiraneza, si abateza imbere Fontes, kandi amategeko yawo ni yo akurikizwa.
+
+**7. Urufunguzo rwa New York (niba warushyizeho gusa).** `WLM_US_NY_KEY` ni urufunguzo rwawe rw'ubuntu ku rubuga rwa NY Senate Open Legislation. Rwoherezwa gusa kuri `legislation.nysenate.gov`. Ruca mu aderesi y'urubuga (query ya URL), kuko ari yo nzira yonyine API yanditse. Fontes ntikurikira redirect ifite urwo rufunguzo, kandi amakosa yayo ubwayo ntarusubiramo. Umubungabunga wa Fontes yasomye urupapuro rw'amabwiriza ya New York ku wa 2026-12-02 ntiyasanga hari ikibuza iyi koreshwa.
+
 ## Aho bijya n'igihe bibikwa
 
 Imibare y'ikoreshwa na raporo z'amakosa bijya kuri seriveri ntoya icungwa n'ukora Fontes

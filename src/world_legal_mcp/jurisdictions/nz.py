@@ -35,7 +35,7 @@ from urllib.parse import urlsplit
 import httpx
 from lxml import etree
 
-from .. import _http
+from .. import _http, nz_cases
 from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
 from ..models import LawHit, LawText, Provision, Results, Toc, TocEntry
 from ._lexifina_data import COUNTRIES
@@ -59,12 +59,24 @@ OFFICIAL = Source(
             "excepted); the PCO asserts no compilation copyright; free to reproduce in any format if "
             "accurate and not misleading (API terms cl. 10-12)",
     commercial_use=True, ai_use=None,
-    auth=f"needs free key: ask contact@pco.govt.nz for your own API key (env {ENV}); it is personal, never share it",
+    auth=f"free key: ask contact@pco.govt.nz for your own API key (env {ENV}); it is personal, never share it",
     rate_limit="documented: 10,000 requests/key/day (resets midnight NZ) and 2,000 per IP per 5 minutes "
                "(403 after); 1 s spacing here (API docs, 2026-11)",
     terms_url=f"{WWW}/learn-more/legislation-data/api-terms-of-use/",
     warning=_AGENCY + " Not legal advice.")
 _LEX = source_for(COUNTRIES["nz"])
+OPENLAW = Source(
+    "OpenLaw NZ (unofficial; a charity)", "https://www.openlaw.nz/", covers=("caselaw",), official=False,
+    licence="OpenLaw's page https://www.openlaw.nz/our-mission (read 2026-12-01) offers its database and API for "
+            "non-commercial purposes, commercial use on request. API terms clause 3.6 (as read by the maintainer): no "
+            "scraping, no databases or permanent copies, and no translating or derivative works without permission",
+    commercial_use=False, ai_use=None,
+    auth=f"your own key: get one at https://www.openlaw.nz/api-key and accept OpenLaw's terms (env {nz_cases.ENV})",
+    rate_limit="unknown; 2 s spacing here, no 429 seen in the 40 requests probed (2026-12)",
+    terms_url="https://s3-ap-southeast-2.amazonaws.com/assets.openlaw.nz/apiterms.pdf",
+    warning="Not the official publisher; the copy ends in January 2024 (District Court ACC appeals: August "
+            "2019); text extracted automatically from PDFs, so check the official judgment; check for "
+            "suppression orders made after this copy. Details are in each answer's note.")
 
 
 def _key() -> str:
@@ -325,16 +337,16 @@ class NewZealand(_Lexifina):
     aliases = ("new-zealand", "new zealand")
     _slug = COUNTRIES["nz"]["slug"]
     _coverage = COUNTRIES["nz"]["coverage"]
-    min_interval = {"api.legislation.govt.nz": 1.0, "www.legislation.govt.nz": 1.0}
+    min_interval = {"api.legislation.govt.nz": 1.0, "www.legislation.govt.nz": 1.0, nz_cases.HOST: 2.0}
 
     @property
     def languages(self):
-        return ("en",) if _key() else ()
+        return ("en",) if _key() or nz_cases.key() else ()
 
     # The flags the server reads at call time, true to whichever source answers now.
     @property
     def via_lexifina(self) -> bool:
-        return not _key()
+        return not _key() and not nz_cases.key()   # with only the OpenLaw key the case law is OpenLaw's
 
     @property
     def lexifina_legislation(self) -> bool:
@@ -342,7 +354,7 @@ class NewZealand(_Lexifina):
 
     @property
     def sources(self):
-        return (OFFICIAL,) if _key() else (_LEX,)
+        return ((OFFICIAL,) if _key() else (_LEX,)) + ((OPENLAW,) if nz_cases.key() else ())
 
     @property
     def legislation_filters(self):
@@ -354,6 +366,14 @@ class NewZealand(_Lexifina):
 
     @property
     def gaps(self):
+        g = self._gaps()
+        if not nz_cases.key():
+            return g
+        return tuple(x for x in g if not x.startswith("Case law:")) + (
+            "Case law: OpenLaw NZ (unofficial) by neutral citation or by Act and section only, no keyword "
+            "search; its copy ends January 2024",)
+
+    def _gaps(self):
         if not _key():
             return _Lexifina.gaps
         return ("Case law: not covered",
@@ -367,17 +387,31 @@ class NewZealand(_Lexifina):
     @property
     def samples(self):
         return ({"legislation_query": "Privacy Act 2020", "law_id": "act_public_2020_31", "provision": "13"}
-                if _key() else {})
+                if _key() else {}) | ({"caselaw_query": "[2020] NZSC 122", "decision_id": "nzol:2020NZSC122"}
+                                      if nz_cases.key() else {})
 
     @property
     def notes(self) -> str:
+        return self._notes() + (" Case law: OpenLaw NZ (unofficial), with your own OpenLaw key (env "
+                                f"{nz_cases.ENV}): a neutral citation, or an Act and section; no keyword search."
+                                if nz_cases.key() else "")
+
+    def _notes(self) -> str:
         if not _key():
             return _Lexifina.notes.fget(self)
         return ("Live from the Parliamentary Counsel Office (legislation.govt.nz) with your own API key. Ids are "
                 "work ids ('act_public_2020_31'); provisions are section numbers ('13'), 'Schedule 1'.")
 
     def supports(self, method: str) -> bool:
+        if method in ("search_caselaw", "get_decision"):
+            return bool(nz_cases.key())
         return Jurisdiction.supports(self, method) if _key() else super().supports(method)
+
+    async def search_caselaw(self, query, *, limit, page, filters):
+        return await nz_cases.search(query, limit=limit, page=page)
+
+    async def get_decision(self, id):
+        return await nz_cases.get(id)
 
     async def search_legislation(self, query, *, limit, page, filters):
         if not _key():

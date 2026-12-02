@@ -8,8 +8,10 @@ Quase todas as fontes do Fontes funcionam sem chave. Quatro precisam de uma chav
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | França: Judilibre (decisões judiciais) e Légifrance (legislação) | A França fica desativada. `list_jurisdictions` mostra-a como inativa. |
 | `WLM_US_GOVINFO_KEY` | Estados Unidos: pesquisa no govinfo (decisões de tribunais federais, Statutes at Large, public laws) | O Fontes utiliza a `DEMO_KEY` partilhada: cerca de 10 pesquisas por dia por endereço IP. Abrir uma decisão conhecida e o US Code não exigem chave. |
-| `WLM_US_COURTLISTENER_KEY` | Tribunais estaduais dos EUA (`us-states`): decisões dos tribunais supremos e de recurso dos 50 estados e do DC, do CourtListener | A jurisprudência dos tribunais estaduais dos EUA fica desativada. `list_jurisdictions` mostra-a como inativa. |
+| `WLM_US_COURTLISTENER_KEY` | Tribunais estaduais dos EUA (`us-states`): decisões dos tribunais supremos e de recurso dos 50 estados e do DC, do CourtListener | As decisões do CourtListener ficam desativadas (`list_jurisdictions` as mostra como inativas). Os tribunais de Illinois, South Dakota, Washington, West Virginia e Virginia e as decisões mais antigas do registo da Lexifina continuam a responder. |
 | `WLM_NZ_LEGISLATION_KEY` | Nova Zelândia: legislação do Parliamentary Counsel Office (legislation.govt.nz), a editora oficial | A Nova Zelândia continua a responder pelo registo da Lexifina, como antes (não é a editora oficial, e pode estar atrasada). |
+| `WLM_NZ_OPENLAW_KEY` | Decisões judiciais da Nova Zelândia do OpenLaw NZ (não oficial; aplicam-se os termos do OpenLaw; utilização não comercial). A cópia termina em janeiro de 2024 (recursos ACC no District Court: agosto de 2019) | As decisões judiciais da Nova Zelândia ficam desativadas. |
+| `WLM_US_NY_KEY` | Legislação de Nova Iorque (NYS Laws) do site NY Senate Open Legislation, legislation.nysenate.gov | A legislação de Nova Iorque continua a responder pelo registo da Lexifina (não é a editora oficial, e pode estar desatualizado). |
 
 As chaves são opcionais. Pode adicioná-las mais tarde.
 
@@ -116,6 +118,18 @@ Resumo dos termos:
 - O Fontes lê a versão mais recente de uma lei. As versões anteriores (`get_law_on_date`, `get_law_history`) continuam a vir do registo da Lexifina.
 - A chave é enviada apenas para `api.legislation.govt.nz` e `www.legislation.govt.nz`, num cabeçalho, por https. Não é enviada para nenhum outro endereço, nem depois de um redirecionamento.
 
+## Nova Iorque: Open Legislation (gratuito)
+
+Nova Iorque exige a sua própria chave gratuita. Com ela, as leis de Nova Iorque (NYS Laws) são lidas do site NY Senate Open Legislation, legislation.nysenate.gov. Sem ela, Nova Iorque continua a responder pelo registo da Lexifina.
+
+1. Obtenha a sua própria chave gratuita no site NY Senate Open Legislation (legislation.nysenate.gov).
+2. Execute **Add or change keys** e cole-a como chave de Nova Iorque.
+
+O que deve saber:
+
+- A chave é enviada no endereço web (a consulta do URL) para legislation.nysenate.gov, o único método documentado da API. Não é enviada para nenhum outro endereço, nem mesmo após um redirecionamento.
+- O mantenedor do Fontes leu a página de termos de Nova Iorque em 2026-12-02 e não encontrou nada que restrinja esta utilização.
+
 ## Onde ficam guardadas as chaves
 
 - **Instalador ou manualmente:** em texto simples no ficheiro de configuração MCP de cada aplicação,
@@ -174,7 +188,7 @@ Um valor vazio conta como ausência de chave.
 Isto não é uma chave de API, e o instalador não o define. **Defina-o apenas se tiver, o próprio,
 essa autorização.**
 
-Algumas fontes estão desativadas por predefinição porque os seus termos ou o seu robots.txt proíbem
+Algumas fontes estão desativadas por predefinição porque os seus termos, ou o robots.txt de uma página web, proíbem
 a utilização automatizada sem autorização. Se tiver a autorização do editor, ative uma fonte
 adicionando o respetivo código a `WLM_PERMITTED`, separado por vírgulas, no bloco `env`:
 `"WLM_PERMITTED": "in,de"`.

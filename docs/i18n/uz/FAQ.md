@@ -45,8 +45,10 @@ Deyarli har bir yurisdiksiya uchun yoʻq. Baʼzi manbalar bepul kalit talab qila
 - **Amerika Qoʻshma Shtatlari:** ixtiyoriy. Sud amaliyoti qidiruvi kalitsiz ham ishlaydi, lekin
   umumiy namoyish kaliti har bir IP manzil uchun kuniga taxminan 10 ta qidiruvga ruxsat beradi.
   `WLM_US_GOVINFO_KEY` dagi bepul api.data.gov kaliti bu cheklovni oshiradi.
-- **AQSh shtatlari sudlari:** ha. Shtatlar sud amaliyoti (`us-states`) `WLM_US_COURTLISTENER_KEY` ni oʻzingizning bepul CourtListener API tokeningizga oʻrnatmaguningizcha oʻchiq. CourtListener’ni notijorat tashkilot Free Law Project yuritadi; u rasmiy manba emas va har bir javob buni bildiradi.
+- **AQSh shtatlari sudlari:** qisman. Shtatlarning oliy va apellyatsiya sudlari qarorlari (`us-states`) `WLM_US_COURTLISTENER_KEY` ni oʻzingizning bepul API tokeningizga oʻrnatganingizdan soʻng CourtListener’dan keladi. Illinoys, Janubiy Dakota, Washington, West Virginia va Virginia sudlari toʻgʻridan-toʻgʻri sudlarning saytlaridan oʻqiladi, eski qarorlar esa kalitsiz Lexifina yozuvidan keladi. CourtListener’ni notijorat tashkilot Free Law Project yuritadi; u rasmiy manba emas va har bir javob buni bildiradi.
 - **Yangi Zelandiya:** ixtiyoriy. Kalitsiz, Yangi Zelandiya qonunchiligi oldingidek Lexifina yozuvidan javob beradi. `WLM_NZ_LEGISLATION_KEY` bilan (Parliamentary Counsel Office dan oʻzingizning bepul kalitingiz, contact@pco.govt.nz ga elektron pochta orqali), Fontes uni legislation.govt.nz dan oʻqiydi. Kalit shaxsiy va faqat oʻsha saytga va uning API siga yuboriladi.
+- **Yangi Zelandiya, sud qarorlari:** ixtiyoriy. `WLM_NZ_OPENLAW_KEY` bilan (https://www.openlaw.nz/api-key dan oʻzingizning bepul kalitingiz), Fontes Yangi Zelandiya sud qarorlarini OpenLaw NZ dan qidirishi va oʻqishi mumkin. OpenLaw shartlari qoʻllaniladi, foydalanish tijorat maqsadida emas va manba rasmiy emas. Nusxa 2024-yil yanvarida tugaydi (District Court dagi ACC apellyatsiyalari: 2019-yil avgust). Kalit faqat api.openlaw.nz ga yuboriladi.
+- **Nyu-York qonunchiligi:** ixtiyoriy. Nyu-York uchun NY Senate Open Legislation saytidan (legislation.nysenate.gov) oʻzingizning bepul kalitingiz kerak. Uni `WLM_US_NY_KEY` sifatida sozlang, shunda Fontes Nyu-York qonunlarini oʻsha saytdan oʻqiydi; kalitsiz ular hali ham Lexifina yozuvidan javob beradi. Kalit veb-manzilda legislation.nysenate.gov ga yuboriladi, bu API ning yagona hujjatlashtirilgan usuli, boshqa joyga emas. Fontes mas'ul shaxsi 2026-12-02 kuni Nyu-Yorkning shartlar sahifasini oʻqidi va bu foydalanishni cheklaydigan hech narsa topmadi.
 
 Ularni ilovangizning MCP sozlamalarida Fontes serverining muhit oʻzgaruvchilari sifatida
 oʻrnating. Oʻrnatuvchilar oʻrnatishdan keyin ular haqida soʻraydi, ularning
@@ -77,7 +79,7 @@ koʻrsatiladi, rasmiy nashriyotchi sahifasiga havola beriladi va yozuv qay daraj
 
 Lexifina rasmiy huquqiy matnlar mualliflik huquqi bilan himoyalanmagan deb hisoblaydi, shuning uchun
 baʼzi mamlakatlarda Fontes oʻzi hurmat qiladigan shartlari yoki robots.txt boʻlgan saytlardan nusxa
-koʻchiradi. Fontes oʻzi oladigan hamma narsa uchun ularni hurmat qilishda davom etadi; Lexifina orqali
+koʻchiradi. Fontes veb-sahifalar uchun robots.txt ni, oʻzi oladigan hamma narsa uchun esa har bir manba shartlarini hurmat qilishda davom etadi; Lexifina orqali
 kelganlar esa Lexifina’ning oʻz huquqiy xulosasiga amal qiladi, u har bir mamlakat uchun uning
 omborlarida qayd etilgan. Baʼzilari foydalanishni cheklaydi (Keniya nashriyotchisi: CC BY-NC). Bu
 hollarda qidiruv soʻzlaringiz, iqtiboslaringiz va sanalaringiz Lexifina serveriga yuboriladi.

@@ -8,8 +8,10 @@ Fontes ukan niya taqi jalsunakax jan llavempiw irnaqi. Pusix mä inaki llaveniw 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francia: Judilibre (taripäwinaka), Légifrance (kamachinaka) | Francia jiwt'atawa. `list_jurisdictions` ukax jan irnaqir ukham uñacht'ayi. |
 | `WLM_US_GOVINFO_KEY` | Estados Unidos: govinfo thaqaña (federal taripañ utanakan opinionanakapa, Statutes at Large, public laws) | Fontes ukax chikat apnaqat `DEMO_KEY` apnaqi: sapa uru sapa IP direccionatak niya 10 thaqäwi. Uñt'at taripäw jist'araña, US Code ukanakax janiw llave munkiti. |
-| `WLM_US_COURTLISTENER_KEY` | Estados Unidos ukan estadonakapan taripañ utanakapa (`us-states`): 50 estadonakan DC ukan jach'a ukat apelación taripañ utanakapan opinionanakapa, CourtListener ukat | Estados Unidos ukan estadonakapan jurisprudenciapax jan irnaqiwa. `list_jurisdictions` ukax jan irnaqir ukham uñacht'ayi. |
+| `WLM_US_COURTLISTENER_KEY` | Estados Unidos ukan estadonakapan taripañ utanakapa (`us-states`): 50 estadonakan DC ukan jach'a ukat apelación taripañ utanakapan opinionanakapa, CourtListener ukat | CourtListener ukan opinionanakapax jan irnaqiwa (`list_jurisdictions` ukax jan irnaqir uñacht'ayi). Illinois, South Dakota, Washington, West Virginia ukat Virginia tribunalanakax, nayrïr taripañanakax Lexifina ukan qillqatapat, mayampis jawsañ utjaraki. |
 | `WLM_NZ_LEGISLATION_KEY` | Nueva Zelanda: kamachinaka Parliamentary Counsel Office ukat (legislation.govt.nz), oficial editor | Nueva Zelanda mayjt'ampiw Lexifina ukan qillqatapat jawsatarakiwa, nayrjamaw (janiw oficial editorakiti, ukat qhipat sarañapawa). |
+| `WLM_NZ_OPENLAW_KEY` | Nueva Zelanda ukan qillqatanakapa OpenLaw NZ ukat (janiw oficial; OpenLaw kamachinakax lurasiwa; janiw comercial lurañakiti). Qillqata 2024 Enero phajsinakan tukuyi (ACC apelaciones District Court ukan: 2019 Agosto) | Nueva Zelanda ukan qillqatanakax apaqatawa. |
+| `WLM_US_NY_KEY` | Nueva York ukan kamachinakapa (NYS Laws) NY Senate Open Legislation qhanat, legislation.nysenate.gov | Nueva York ukan kamachinakapax mayampiw Lexifina qillqatat jawsatarakiwa (janiw oficial editoramp, qhipharu sarañapachawa). |
 
 Llavenakax ajlliñatakiwa. Qhipat yapxatasmawa.
 
@@ -121,6 +123,18 @@ Kamachinak jaqinchañataki:
 - Fontes machaq kamachi versionan irnaqi. Nayra versionanakax (`get_law_on_date`, `get_law_history`) Lexifina ukan qillqatapat utjarakiwa.
 - Llavex `api.legislation.govt.nz` ukat `www.legislation.govt.nz` ukar sapakiw khithant'atarakiwa, header ukan, https ukan. Mayni direccionar janiw khithant'atarakiti, redirect ukat qhipatpach.
 
+## Nueva York: Open Legislation (inaki)
+
+Nueva York ukax pachpa inaki llave munaraki. Ukampisa, Nueva York ukan kamachinakapa (NYS Laws) NY Senate Open Legislation qhanat, legislation.nysenate.gov ukat lluqatarakiwa. Janiw llave utjkiti ukhaxa, Lexifina qillqatat jawsatarakiwa.
+
+1. NY Senate Open Legislation qhanat (legislation.nysenate.gov) pachpa inaki llave lurama.
+2. **Add or change keys** irnaqayam ukat ukanak Nueva York llave ukham ch'ikt'am.
+
+Yatiñanakax:
+
+- Llave web jach'a (URL query) ukan legislation.nysenate.gov ukaru apaqatarakiwa, ukax API ukan sapa yatiyata thakiwa. Janirakiw masa jach'a ukaru apaqarakiti, redirect ukat qhipäkipkasa.
+- Fontes ukan uñjiri 2026-12-02 uruna New York ukan kamachinakapa uñt'aña qillqat uñjäna, ukat janiw ukan kuna jan uñjkiti ukax ukham luraña jarkaqkiti.
+
 ## Kawkins llavenakax imasi
 
 - **Instalador jan ukax amparampi:** qhana qillqat ukham sapa aplicacionan MCP configuración
@@ -178,7 +192,7 @@ Mä ch'usa valorax jan llave ukham jakhutawa.
 Akax janiw mä API llavekiti, instaladorasti janiw uchkiti. **Uka permiso pachpa utjkätam
 ukhakiw uchañama.**
 
-Yaqhip jalsunakax nayratpach jiwt'atawa, condicionanakapas jan ukax robots.txt ukas jan
+Yaqhip jalsunakax nayratpach jiwt'atawa, condicionanakapas jan ukax web página robots.txt ukas jan
 permisompi automatizado apnaqañ jark'i. Uñt'ayirin permisop utjkätam ukhaxa, mä jalsu
 naktayam códigop `WLM_PERMITTED` ukar yapxatasa, comampi jaljata, `env` bloque ukana:
 `"WLM_PERMITTED": "in,de"`.

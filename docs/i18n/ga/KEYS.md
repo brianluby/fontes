@@ -8,8 +8,10 @@ Oibríonn beagnach gach foinse in Fontes gan eochair. Teastaíonn eochair saor i
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | An Fhrainc: Judilibre (breithiúnais chúirte) agus Légifrance (reachtaíocht) | Tá an Fhrainc múchta. Taispeánann `list_jurisdictions` í mar neamhghníomhach. |
 | `WLM_US_GOVINFO_KEY` | Na Stáit Aontaithe: cuardach govinfo (tuairimí cúirteanna feidearálacha, Statutes at Large, public laws) | Úsáideann Fontes an `DEMO_KEY` comhroinnte: thart ar 10 gcuardach sa lá in aghaidh an tseolta IP. Ní theastaíonn eochair chun breithiúnas aitheanta a oscailt ná don US Code. |
-| `WLM_US_COURTLISTENER_KEY` | Cúirteanna stáit na SA (`us-states`): tuairimí na gcúirteanna uachtaracha agus achomhairc i ngach ceann den 50 stát agus i DC, ó CourtListener | Tá cásdlí stáit na SA múchta. Taispeánann `list_jurisdictions` í mar neamhghníomhach. |
+| `WLM_US_COURTLISTENER_KEY` | Cúirteanna stáit na SA (`us-states`): tuairimí na gcúirteanna uachtaracha agus achomhairc i ngach ceann den 50 stát agus i DC, ó CourtListener | Tá tuairimí CourtListener múchta (taispeánann `list_jurisdictions` iad mar neamhghníomhach). Freagraíonn cúirteanna Illinois, South Dakota, Washington, West Virginia agus Virginia i gcónaí, chomh maith le cinntí níos sine ó thaifead Lexifina. |
 | `WLM_NZ_LEGISLATION_KEY` | An Nua-Shéalainn: reachtaíocht ó Oifig an Chomhairleora Parlaiminte (legislation.govt.nz), an foilsitheoir oifigiúil | Freagraíonn an Nua-Shéalainn as taifead Lexifina fós, mar a rinne sí roimhe seo (ní hé an foilsitheoir oifigiúil, agus is féidir go bhfuil sé taobh thiar de). |
+| `WLM_NZ_OPENLAW_KEY` | Cinntí cúirte na Nua-Shéalainne ó OpenLaw NZ (neamhoifigiúil; baineann téarmaí OpenLaw leis; úsáid neamhthráchtála). Críochnaíonn an chóip i mí Eanáir 2024 (achomhairc ACC sa Chúirt Dúiche: Lúnasa 2019) | Tá cinntí cúirte na Nua-Shéalainne as. |
+| `WLM_US_NY_KEY` | Reachtaíocht Nua-Eabhrac (NYS Laws) ó shuíomh NY Senate Open Legislation, legislation.nysenate.gov | Freagraíonn reachtanna Nua-Eabhrac as taifead Lexifina fós (ní an foilsitheoir oifigiúil é, agus d'fhéadfadh sé a bheith ar deireadh ina dhiaidh). |
 
 Tá eochracha roghnach. Is féidir leat iad a chur leis níos déanaí.
 
@@ -119,6 +121,18 @@ Téarmaí, go hachomair:
 - Léann Fontes an leagan is nuaí de dhlí. Tagann leaganacha roimhe seo (`get_law_on_date`, `get_law_history`) fós ó thaifead Lexifina.
 - Ní sheoltar an eochair ach chuig `api.legislation.govt.nz` agus `www.legislation.govt.nz`, i gceanntásc, thar https. Ní sheoltar chuig seoladh ar bith eile í, fiú tar éis athsheolta.
 
+## Nua-Eabhrac: Open Legislation (saor in aisce)
+
+Teastaíonn d'eochair saor in aisce féin ó Nua-Eabhrac. Léitear reachtanna Nua-Eabhrac (NYS Laws) léi ó shuíomh NY Senate Open Legislation, legislation.nysenate.gov. Gan í, leanann Nua-Eabhrac de bheith ag freagairt as taifead Lexifina.
+
+1. Faigh d'eochair saor in aisce féin ó shuíomh NY Senate Open Legislation (legislation.nysenate.gov).
+2. Rith **Cuir eochracha leis nó athraigh iad** agus greamaigh í mar eochair Nua-Eabhrac.
+
+Rudaí le fios:
+
+- Seoltar an eochair sa seoladh gréasáin (an iarratas URL) chuig legislation.nysenate.gov, an t-aon mhodh atá doiciméadaithe ag an API. Ní sheoltar chuig seoladh ar bith eile í, fiú tar éis athsheolta.
+- Léigh riarthóir Fontes leathanach téarmaí Nua-Eabhrac an 2026-12-02 agus ní raibh aon srian ann ar an úsáid seo.
+
 ## Cá stóráiltear eochracha
 
 - **Suiteálaí nó de láimh:** mar ghnáth-théacs i gcomhad cumraíochta MCP gach aipe, sa bhloc `env`
@@ -176,7 +190,7 @@ eochracha a chur leis. Scrios seanchóipeanna nach bhfuil uait.
 Ní eochair API é seo, agus ní shocraíonn an suiteálaí é. **Ná socraigh é ach amháin má tá an cead
 sin agat féin.**
 
-Tá roinnt foinsí múchta de réir réamhshocraithe toisc go dtoirmisceann a dtéarmaí nó a robots.txt
+Tá roinnt foinsí múchta de réir réamhshocraithe toisc go dtoirmisceann a dtéarmaí, nó robots.txt leathanaigh ghréasáin,
 úsáid uathoibrithe gan chead. Má tá cead agat ón bhfoilsitheoir, cas foinse air trína cód a chur le
 `WLM_PERMITTED`, scartha le camóga, sa bhloc `env`: `"WLM_PERMITTED": "in,de"`.
 

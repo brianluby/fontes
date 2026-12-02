@@ -48,6 +48,10 @@ rantisqa); manam hayk'appas sapallanmanta kachakunchu.
 
 **5. Nueva Zelandap llavenqa (kikinta churaptikiqa).** `WLM_NZ_LEGISLATION_KEY` `api.legislation.govt.nz` y `www.legislation.govt.nz` nisqallaman rinman, mañakuy header-pi, mana web chaskinpi. Fontes chaywan redirect qhipakuchu, y kikin error willakuykunanpas mana qillqanchu.
 
+**6. OpenLaw llave (kikinta churaptikiqa).** `WLM_NZ_OPENLAW_KEY` kikin mana qullqiyuq llavem https://www.openlaw.nz/api-key nisqamanta. `api.openlaw.nz`-manllan rin, mana huk hostmanchu. Nueva Zelandap tribunal rimaykunata maskaynikipas chaymanmi rin. OpenLaw NZ huk caridad nisqapa llamkachin, manan Fontes desarrolladorkunapa, chaymi kamachikuynin kachkan.
+
+**7. Nueva York llave (kikinta churaptikiqa).** `WLM_US_NY_KEY` kikin mana qullqiyuq llavem NY Senate Open Legislation p'anqamanta. `legislation.nysenate.gov` nisqamanllan apachikun. Web direccionpi (URL tapuynin) rin, API-pa sapallan willasqa ñanninmi kasqanrayku. Fontesqa mana redireccionwan qatinchu, kikin pantay willakuyninkunapas mana kutichinchu. Fontes-pa kamachiqninmi 2026-12-02 p'unchawpi Nueva Yorkpa condicion p'anqanta ñawinchaspa, manan ima ch'aqwichiq rurasqatapas tarirqanchu.
+
 ## Mayman rin, hayk'a unaytataq waqaychakun
 
 Llamk'achiy yupaykuna, pantay willakuykunapas Fontes desarrolladorpa purichisqan huk huch'uy

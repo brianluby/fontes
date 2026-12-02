@@ -45,6 +45,10 @@ carpeta-pe, oñemyengovia peteĩteĩ jey); araka'eve noñemondói ijehegui.
 
 **5. Nueva Zelanda clave (umi ha'e nde poruete rire).** `WLM_NZ_LEGISLATION_KEY` oñemondo añónte `api.legislation.govt.nz` ha `www.legislation.govt.nz`-pe, request header-pe, ha ndaha'éi web dirección-pe. Fontes ndojuaséi redirect-pe clave-gui, ha hembiapo error mensaje-kuéra ndojehai'ũi clave.
 
+**6. OpenLaw clave (umi ha'e nde poruete rire).** `WLM_NZ_OPENLAW_KEY` ha'e nde clave hepy'ỹ (https://www.openlaw.nz/api-key). Oñemondo añónte `api.openlaw.nz`-pe, araka'eve ambue host-pe. Nde jeheka ha citación Nueva Zelanda tribunal decisión-kuérape guarã avei oho upépe. OpenLaw NZ-re oñangareko peteĩ charity, ndaha'éi Fontes desarrollador-kuéra, ha oiko hese umi términos.
+
+**7. New York clave (umi ha'e nde poruete rire).** `WLM_US_NY_KEY` ha'e nde clave hepy'ỹ ha tee NY Senate Open Legislation sitio-gui. Oñemondo añónte `legislation.nysenate.gov`-pe. Oho web dirección-pe (URL query), upéva API ojeikuaauka añónte hague. Fontes ndoiko redirect ndive, ha iñe'ẽ error-kuéra ndojapytii. Fontes ohenduhára ohecha New York términos página 2026-12-02-pe ha ndojuhúi ningo ojerrestrinjíva ko mba'apo rehe.
+
 ## Mamópa oho ha mboy aja oñeñongatu
 
 Papapy jeporu rehegua ha jejavy marandu oho peteĩ servidor michĩme omboguatáva Fontes

@@ -8,8 +8,10 @@ Nesten alle kilder i Fontes fungerer uten nøkkel. Fire krever en gratis nøkkel
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frankrike: Judilibre (rettsavgjørelser) og Légifrance (lovgivning) | Frankrike er slått av. `list_jurisdictions` viser det som inaktivt. |
 | `WLM_US_GOVINFO_KEY` | USA: søk i govinfo (avgjørelser fra føderale domstoler, Statutes at Large, public laws) | Fontes bruker den delte `DEMO_KEY`: rundt 10 søk om dagen per IP-adresse. Å åpne en kjent avgjørelse og US Code krever ingen nøkkel. |
-| `WLM_US_COURTLISTENER_KEY` | Delstatsdomstoler i USA (`us-states`): avgjørelser fra høyesterett og ankedomstoler i alle 50 delstater og DC, fra CourtListener | Rettspraksis fra delstatsdomstoler i USA er slått av. `list_jurisdictions` viser den som inaktiv. |
+| `WLM_US_COURTLISTENER_KEY` | Delstatsdomstoler i USA (`us-states`): avgjørelser fra høyesterett og ankedomstoler i alle 50 delstater og DC, fra CourtListener | CourtListener-avgjørelser er slått av (`list_jurisdictions` viser dem som inaktive). Domstolene i Illinois, South Dakota, Washington, West Virginia og Virginia, og eldre avgjørelser fra Lexifinas register, svarer fortsatt. |
 | `WLM_NZ_LEGISLATION_KEY` | New Zealand: lover fra Parliamentary Counsel Office (legislation.govt.nz), den offisielle utgiveren | New Zealand svarer fortsatt fra Lexifinas register, som før (ikke den offisielle utgiveren, og det kan henge etter). |
+| `WLM_NZ_OPENLAW_KEY` | Rettsavgjørelser fra New Zealand fra OpenLaw NZ (uoffisiell; OpenLaws vilkår gjelder; ikke-kommersiell bruk). Kopien slutter i januar 2024 (ACC-anke i District Court: august 2019) | Rettsavgjørelser fra New Zealand er av. |
+| `WLM_US_NY_KEY` | New York: lover (NYS Laws) fra nettstedet NY Senate Open Legislation, legislation.nysenate.gov | Lovene i New York svarer fortsatt fra Lexifinas register (ikke den offisielle utgiveren, og det kan henge etter). |
 
 Nøkler er valgfrie. Du kan legge dem til senere.
 
@@ -120,6 +122,18 @@ Vilkår, kort fortalt:
 - Fontes leser den nyeste versjonen av en lov. Tidligere versjoner (`get_law_on_date`, `get_law_history`) kommer fortsatt fra Lexifinas register.
 - Nøkkelen sendes bare til `api.legislation.govt.nz` og `www.legislation.govt.nz`, i en header, over https. Den sendes ikke til noen annen adresse, heller ikke etter en omdirigering.
 
+## New York: Open Legislation (gratis)
+
+New York krever din egen gratis nøkkel. Med den leses New Yorks lover (NYS Laws) fra nettstedet NY Senate Open Legislation, legislation.nysenate.gov. Uten den svarer New York fortsatt fra Lexifinas register.
+
+1. Hent din egen gratis nøkkel fra nettstedet NY Senate Open Legislation (legislation.nysenate.gov).
+2. Kjør **Add or change keys** og lim den inn som New York-nøkkelen.
+
+Dette bør du vite:
+
+- Nøkkelen sendes i nettadressen (URL-spørringen) til legislation.nysenate.gov, som er den eneste dokumenterte metoden i API-et. Den sendes ikke til noen annen adresse, heller ikke etter en omdirigering.
+- Fontes-vedlikeholderen leste New Yorks vilkårsside 2026-12-02 og fant ingenting som begrenser denne bruken.
+
 ## Hvor nøklene lagres
 
 - **Installasjonsprogram eller for hånd:** i klartekst i MCP-konfigurasjonsfilen til hver app, i
@@ -176,7 +190,7 @@ En tom verdi regnes som ingen nøkkel.
 Dette er ikke en API-nøkkel, og installasjonsprogrammet setter den ikke. **Sett den bare hvis du
 selv har denne tillatelsen.**
 
-Noen kilder er slått av som standard fordi vilkårene eller robots.txt-en deres forbyr automatisert
+Noen kilder er slått av som standard fordi vilkårene deres, eller robots.txt-en til en nettside, forbyr automatisert
 bruk uten tillatelse. Hvis du har utgiverens tillatelse, slår du på en kilde ved å legge koden
 dens, atskilt med komma, til `WLM_PERMITTED` i `env`-blokken: `"WLM_PERMITTED": "in,de"`.
 

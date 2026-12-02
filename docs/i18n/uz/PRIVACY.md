@@ -46,6 +46,10 @@ hech qachon oʻz-oʻzidan yuborilmaydi.
 
 **5. Yangi Zelandiya kaliti (faqat siz uni oʻrnatgan boʻlsangiz).** `WLM_NZ_LEGISLATION_KEY` faqat `api.legislation.govt.nz` va `www.legislation.govt.nz` ga so’rov sarlavhasida yuboriladi va hech qachon veb-manzilda yuborilmaydi. Fontes u bilan qayta yoʻnaltirishni kuzatmaydi, va uning oʻz xato xabarlari uni takrorlamaydi.
 
+**6. OpenLaw kaliti (faqat siz uni oʻrnatgan boʻlsangiz).** `WLM_NZ_OPENLAW_KEY` — https://www.openlaw.nz/api-key manzilidan olingan oʻzingizning bepul kalitingiz. U faqat `api.openlaw.nz` ga yuboriladi, boshqa hech qanday hostga emas. Yangi Zelandiya sud qarorlari boʻyicha qidiruvlaringiz va havolalaringiz ham oʻsha yerga boradi. OpenLaw NZ xayriya tashkiloti tomonidan boshqariladi, Fontes ishlab chiquvchilari tomonidan emas, va uning shartlari amal qiladi.
+
+**7. Nyu-York kaliti (faqat sozlasangiz).** `WLM_US_NY_KEY` NY Senate Open Legislation saytidan olingan oʻzingizning bepul kalitingiz. U faqat `legislation.nysenate.gov` ga yuboriladi. U veb-manzilda (URL soʻrovi) yuboriladi, chunki API ning yagona hujjatlashtirilgan usuli shu. Fontes u bilan yoʻnaltirishga ergashmaydi, uning oʻz xato xabarlari esa uni takrorlamaydi. Fontes mas'ul shaxsi 2026-12-02 kuni Nyu-Yorkning shartlar sahifasini oʻqidi va bu foydalanishni cheklaydigan hech narsa topmadi.
+
 ## Maʼlumotlar qayerga boradi va qancha saqlanadi
 
 Foydalanish hisoblari va xatolik hisobotlari Fontes ishlab chiquvchisi boshqaradigan kichik

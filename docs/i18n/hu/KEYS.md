@@ -8,8 +8,10 @@ A Fontes szinte minden forrása kulcs nélkül működik. Négyhez ingyenes kulc
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Franciaország: Judilibre (bírósági határozatok) és Légifrance (jogszabályok) | Franciaország ki van kapcsolva. A `list_jurisdictions` inaktívként mutatja. |
 | `WLM_US_GOVINFO_KEY` | Egyesült Államok: govinfo-keresés (szövetségi bírósági határozatok, Statutes at Large, public laws) | A Fontes a közös `DEMO_KEY` kulcsot használja: IP-címenként naponta körülbelül 10 keresés. Egy ismert határozat megnyitásához és a US Code-hoz nem kell kulcs. |
-| `WLM_US_COURTLISTENER_KEY` | Az Egyesült Államok állami bíróságai (`us-states`): mind az 50 állam és DC legfelsőbb és fellebbviteli bíróságainak határozatai a CourtListenerből | Az amerikai állami ítélkezési gyakorlat ki van kapcsolva. A `list_jurisdictions` inaktívként mutatja. |
+| `WLM_US_COURTLISTENER_KEY` | Az Egyesült Államok állami bíróságai (`us-states`): mind az 50 állam és DC legfelsőbb és fellebbviteli bíróságainak határozatai a CourtListenerből | A CourtListener-határozatok ki vannak kapcsolva (a `list_jurisdictions` inaktívként mutatja őket). Illinois, South Dakota, Washington, West Virginia és Virginia bíróságai, valamint a régebbi döntések a Lexifina nyilvántartásából továbbra is válaszolnak. |
 | `WLM_NZ_LEGISLATION_KEY` | Új-Zéland: jogszabályok a Parliamentary Counsel Office-tól (legislation.govt.nz), a hivatalos kiadótól | Új-Zéland továbbra is a Lexifina nyilvántartásából válaszol, ahogy korábban (nem a hivatalos kiadó, és lemaradhat tőle). |
+| `WLM_NZ_OPENLAW_KEY` | Új-zélandi bírósági határozatok az OpenLaw NZ-től (nem hivatalos; az OpenLaw feltételei érvényesek; nem kereskedelmi használat). A másolat 2024 januárjában ér véget (ACC-fellebbezések a kerületi bíróságon: 2019 augusztus) | Az új-zélandi bírósági határozatok ki vannak kapcsolva. |
+| `WLM_US_NY_KEY` | New York-i jogszabályok (NYS Laws) a NY Senate Open Legislation oldaláról, legislation.nysenate.gov | A New York-i jogszabályok továbbra is a Lexifina nyilvántartásából válaszolnak (nem a hivatalos kiadó, és lemaradhat tőle). |
 
 A kulcsok opcionálisak. Később is hozzáadhatja őket.
 
@@ -122,6 +124,18 @@ Feltételek, röviden:
 - A Fontes a jogszabály legújabb változatát olvassa. A korábbi változatok (`get_law_on_date`, `get_law_history`) továbbra is a Lexifina nyilvántartásából érkeznek.
 - A kulcs csak az `api.legislation.govt.nz` és a `www.legislation.govt.nz` címre megy, fejlécben, https-en keresztül. Más címre nem kerül el, még átirányítás után sem.
 
+## New York: Open Legislation (ingyenes)
+
+New Yorkhoz saját ingyenes kulcs kell. Ezzel a kulccsal a New York-i jogszabályok (NYS Laws) a NY Senate Open Legislation oldaláról, a legislation.nysenate.gov címről olvashatók. Enélkül New York továbbra is a Lexifina nyilvántartásából válaszol.
+
+1. Szerezze be saját ingyenes kulcsát a NY Senate Open Legislation oldaláról (legislation.nysenate.gov).
+2. Futtassa a **Kulcs hozzáadása vagy módosítása** funkciót, és illessze be New York kulcsaként.
+
+Amit érdemes tudni:
+
+- A kulcs a webcímben (az URL lekérdezésében) kerül a legislation.nysenate.gov címre, mert az API csak ezt a módszert dokumentálja. Más címre nem kerül el, még átirányítás után sem.
+- A Fontes karbantartója 2026-12-02-án elolvasta New York feltételeit tartalmazó oldalt, és nem talált benne semmit, ami korlátozná ezt a használatot.
+
 ## Hol tárolódnak a kulcsok
 
 - **Telepítővel vagy kézzel:** egyszerű szövegként az egyes alkalmazások MCP-konfigurációs
@@ -179,8 +193,7 @@ Az üres érték kulcs hiányának számít.
 Ez nem API-kulcs, és a telepítő nem állítja be. **Csak akkor állítsa be, ha Ön maga rendelkezik
 ezzel az engedéllyel.**
 
-Egyes források alapértelmezés szerint ki vannak kapcsolva, mert a feltételeik vagy a
-robots.txt-jük engedély nélkül tiltja az automatizált felhasználást. Ha a kiadó engedélyével
+Egyes források alapértelmezés szerint ki vannak kapcsolva, mert a feltételeik, vagy egy weboldal robots.txt-je, engedély nélkül tiltja az automatizált felhasználást. Ha a kiadó engedélyével
 rendelkezik, kapcsolja be a forrást úgy, hogy a kódját vesszővel elválasztva hozzáadja a
 `WLM_PERMITTED` változóhoz az `env` blokkban: `"WLM_PERMITTED": "in,de"`.
 

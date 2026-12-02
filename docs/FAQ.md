@@ -42,13 +42,25 @@ For almost every jurisdiction, no. Some sources need a free key: see [KEYS.md](K
 - **United States:** optional. Case-law search works without a key, but the shared demo key
   allows only about 10 searches a day per IP address. A free api.data.gov key in
   `WLM_US_GOVINFO_KEY` raises it.
-- **US state courts:** yes. State case law (`us-states`) is off until you set
-  `WLM_US_COURTLISTENER_KEY` to your own free CourtListener API token. CourtListener is run by
+- **US state courts:** partly. Opinions of the states' supreme and appellate courts (`us-states`) come
+  from CourtListener once you set `WLM_US_COURTLISTENER_KEY` to your own free API token. Illinois,
+  South Dakota, Washington, West Virginia and Virginia are read live from the courts' sites, and older decisions come from Lexifina's record,
+  with no key. CourtListener is run by
   the non-profit Free Law Project; it is not an official source, and every answer says so.
 - **New Zealand:** optional. Without a key, New Zealand legislation still answers from
   Lexifina's record, as before. With `WLM_NZ_LEGISLATION_KEY` (your own free key from the
   Parliamentary Counsel Office, by email to contact@pco.govt.nz), Fontes reads it from
   legislation.govt.nz. The key is personal and is sent only to that site and its API.
+- **New Zealand court decisions:** optional. With `WLM_NZ_OPENLAW_KEY` (your own free key from
+  https://www.openlaw.nz/api-key), Fontes can search and read New Zealand court decisions from
+  OpenLaw NZ. OpenLaw's terms apply, use is non-commercial, and the source is unofficial. The copy
+  ends in January 2024 (District Court ACC appeals: August 2019). The key is sent only to
+  api.openlaw.nz.
+- **New York legislation:** optional. New York needs your own free key from the NY Senate Open
+  Legislation site (legislation.nysenate.gov). Set it as `WLM_US_NY_KEY` and Fontes reads New
+  York statutes from that site; without it they still answer from Lexifina's record. The key is
+  sent in the web address to legislation.nysenate.gov, the API's only documented method, and nowhere else.
+  The Fontes maintainer read New York's terms page on 2026-12-02 and found nothing restricting this use.
 
 Set these as environment variables for the Fontes server in your app's MCP settings. The installers
 ask for them after installing, and their **Add or change keys** launcher changes them later.
@@ -76,7 +88,7 @@ far the record goes.
 
 Lexifina takes the view that official legal texts are not protected by copyright, so in some
 countries it copies sites whose terms or robots.txt Fontes itself respects. Fontes still
-respects them for everything it fetches itself; what comes through Lexifina follows Lexifina's
+respects robots.txt for web pages and each source's terms for everything it fetches itself; what comes through Lexifina follows Lexifina's
 own judgement, recorded per country in its repositories. A few restrict use (Kenya's publisher:
 CC BY-NC). Your search words, citations and dates go to Lexifina's server for these. Set
 `WLM_LEXIFINA=0` to turn it off. The free server allows 60 calls a minute and 10,000 a day per

@@ -8,8 +8,10 @@ Bijna elke bron in Fontes werkt zonder sleutel. Vier hebben een gratis sleutel n
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frankrijk: Judilibre (rechterlijke uitspraken) en Légifrance (wetgeving) | Frankrijk staat uit. `list_jurisdictions` toont het als inactief. |
 | `WLM_US_GOVINFO_KEY` | Verenigde Staten: zoeken in govinfo (uitspraken van federale gerechten, Statutes at Large, public laws) | Fontes gebruikt de gedeelde `DEMO_KEY`: ongeveer 10 zoekopdrachten per dag per IP-adres. Voor het openen van een bekende uitspraak en voor de US Code is geen sleutel nodig. |
-| `WLM_US_COURTLISTENER_KEY` | Staatsgerechten in de VS (`us-states`): uitspraken van de hoogste gerechten en hoven van beroep van alle 50 staten en DC, van CourtListener | Rechtspraak van Amerikaanse staatsgerechten staat uit. `list_jurisdictions` toont haar als inactief. |
+| `WLM_US_COURTLISTENER_KEY` | Staatsgerechten in de VS (`us-states`): uitspraken van de hoogste gerechten en hoven van beroep van alle 50 staten en DC, van CourtListener | CourtListener-uitspraken staan uit (`list_jurisdictions` toont ze als inactief). De gerechten van Illinois, South Dakota, Washington, West Virginia en Virginia en oudere uitspraken uit de verzameling van Lexifina antwoorden nog. |
 | `WLM_NZ_LEGISLATION_KEY` | Nieuw-Zeeland: wetgeving van het Parliamentary Counsel Office (legislation.govt.nz), de officiële uitgever | Nieuw-Zeeland antwoordt nog steeds op basis van de verzameling van Lexifina, zoals voorheen (niet de officiële uitgever, en die kan achterlopen). |
+| `WLM_NZ_OPENLAW_KEY` | Uitspraken van Nieuw-Zeelandse rechters van OpenLaw NZ (niet officieel; de voorwaarden van OpenLaw gelden; niet-commercieel gebruik). De kopie eindigt in januari 2024 (ACC-beroepen bij de District Court: augustus 2019) | Uitspraken van Nieuw-Zeelandse rechters staan uit. |
+| `WLM_US_NY_KEY` | Wetgeving van New York (NYS Laws) van de site NY Senate Open Legislation, legislation.nysenate.gov | Wetten van New York worden nog steeds beantwoord op basis van de verzameling van Lexifina (niet de officiële uitgever, en die kan achterlopen). |
 
 Sleutels zijn optioneel. U kunt ze later toevoegen.
 
@@ -119,6 +121,18 @@ Kort samengevat:
 - Fontes leest de nieuwste versie van een wet. Eerdere versies (`get_law_on_date`, `get_law_history`) komen nog steeds uit de verzameling van Lexifina.
 - De sleutel wordt alleen verstuurd naar `api.legislation.govt.nz` en `www.legislation.govt.nz`, in een header, via https. Hij wordt naar geen enkel ander adres gestuurd, ook niet na een redirect.
 
+## New York: Open Legislation (gratis)
+
+New York heeft uw eigen gratis sleutel nodig. Met deze sleutel worden de wetten van New York (NYS Laws) gelezen van de site NY Senate Open Legislation, legislation.nysenate.gov. Zonder deze sleutel blijft New York antwoorden op basis van de verzameling van Lexifina.
+
+1. Vraag uw eigen gratis sleutel aan op de site NY Senate Open Legislation (legislation.nysenate.gov).
+2. Voer **Add or change keys** uit en plak hem als de sleutel voor New York.
+
+Goed om te weten:
+
+- De sleutel wordt meegestuurd in het webadres (de URL-query) naar legislation.nysenate.gov, de enige gedocumenteerde methode van de API. Hij wordt niet naar een ander adres gestuurd, ook niet na een redirect.
+- De beheerder van Fontes heeft de voorwaardenpagina van New York op 2026-12-02 gelezen en niets gevonden dat dit gebruik beperkt.
+
 ## Waar sleutels worden opgeslagen
 
 - **Installatieprogramma of met de hand:** als platte tekst in het MCP-configuratiebestand van elke
@@ -176,7 +190,7 @@ Een lege waarde geldt als geen sleutel.
 Dit is geen API-sleutel, en het installatieprogramma stelt het niet in. **Stel het alleen in als u
 die toestemming zelf hebt.**
 
-Sommige bronnen staan standaard uit omdat hun voorwaarden of robots.txt geautomatiseerd gebruik
+Sommige bronnen staan standaard uit omdat hun voorwaarden, of de robots.txt van een webpagina, geautomatiseerd gebruik
 zonder toestemming verbieden. Als u toestemming van de uitgever hebt, zet u een bron aan door de
 code ervan, gescheiden door komma's, aan `WLM_PERMITTED` in het `env`-blok toe te voegen:
 `"WLM_PERMITTED": "in,de"`.

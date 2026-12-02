@@ -52,6 +52,10 @@ janiw irnaqkiti, ni kuna ukar sarkiti.
 
 **5. Nueva Zelanda llave (sapa churat ukhax).** `WLM_NZ_LEGISLATION_KEY` ukax `api.legislation.govt.nz` ukat `www.legislation.govt.nz` ukar sapakiw khithant'atarakiwa, request header ukan, janiw web direccion ukan. Fontes janiw redirect ukat qhipat sarañkiti, ukat pantjasiñ mensajenakapax janiw llave ukar yatiyañkiti.
 
+**6. OpenLaw llave (sapa churat ukhax).** `WLM_NZ_OPENLAW_KEY` ukax https://www.openlaw.nz/api-key ukat pachpa inaki llavimawa. Ukax `api.openlaw.nz` ukar sapakiw khithant'atarakiwa, janiw yaqha servidorarux. Nueva Zelanda ukan jurisprudenciapat thaqawinakamasa ukat citanakamas ukarus sarapxi. OpenLaw NZ ukax mä caridad organizacionan apnaqatawa, janiw Fontes luririnakan, ukat condicionanakapax apnaqasirakiwa.
+
+**7. Nueva York llave (sapa churat ukhax).** `WLM_US_NY_KEY` ukax NY Senate Open Legislation qhanat pachpa inaki llavimawa. legislation.nysenate.gov ukaruw sapa apaqatarakiwa. Web jach'an (URL query) sarañapawa, ukax API ukan sapa yatiyata thakiwa. Fontes janiw redirect ukat llavimp qhipäkipkaraki, ukat pachpa jan wali sapa arunakapas janiw llavimp qillqkiti. Fontes ukan uñjiri 2026-12-02 uruna New York ukan kamachinakapa uñt'aña qillqat uñjäna, ukat janiw ukan kuna jan uñjkiti ukax ukham luraña jarkaqkiti.
+
 ## Kawkirus saraski, qhawqa pachas imasi
 
 Apnaqat jakhunakas pantjat yatiyäwinakas Fontes luririx irnaqayki uka mä jisk'a servidorar

@@ -52,6 +52,10 @@ nesiunčiama.
 
 **5. Naujosios Zelandijos raktas (tik jei jį nustatote).** `WLM_NZ_LEGISLATION_KEY` siunčiamas tik `api.legislation.govt.nz` ir `www.legislation.govt.nz`, užklausos antraštėje, niekada interneto adrese. Fontes neseka peradresavimo su juo, o jo paties klaidų pranešimai jo nekartoja.
 
+**6. OpenLaw raktas (tik jei jį nustatote).** `WLM_NZ_OPENLAW_KEY` yra jūsų pačių nemokamas raktas iš https://www.openlaw.nz/api-key. Jis siunčiamas tik `api.openlaw.nz`, niekada jokiam kitam serveriui. Jūsų paieškos ir citatos dėl Naujosios Zelandijos teismų sprendimų taip pat siunčiamos ten. OpenLaw NZ valdo labdaros organizacija, o ne Fontes kūrėjai, ir galioja jos sąlygos.
+
+**7. Niujorko raktas (tik jei jį nustatote).** `WLM_US_NY_KEY` yra jūsų pačių nemokamas raktas iš NY Senate Open Legislation svetainės. Jis siunčiamas tik `legislation.nysenate.gov`. Jis keliauja žiniatinklio adrese (URL užklausoje), nes tai vienintelis API dokumentuotas būdas. Fontes su juo neseka peradresavimo, o jos pačios klaidų pranešimai rakto nekartoja. Fontes palaikytojas 2026-12-02 perskaitė Niujorko sąlygų puslapį ir nerado nieko, kas ribotų šį naudojimą.
+
 ## Kur tai siunčiama ir kiek laiko saugoma
 
 Naudojimo skaičiai ir klaidų ataskaitos siunčiami į nedidelį serverį, kurį valdo Fontes kūrėjas

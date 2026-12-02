@@ -29,6 +29,8 @@
  "key_us": "Yhdysvallat: api.data.gov-avain",
  "key_us_cl": "Yhdysvallat: CourtListener-avain",
  "key_nz": "Uusi-Seelanti: lainsäädännön avain",
+ "key_nz_openlaw": "Uusi-Seelanti: OpenLaw-avain (tuomioistuinten ratkaisut)",
+ "key_us_ny": "New York: Open Legislation -avain (lait)",
  "keys_saved": "Avaimet tallennettu. Sulje sovelluksesi ja avaa ne uudelleen, jotta voit käyttää niitä.",
  "keys_unchanged": "Avaimia ei muutettu.",
  "keys_no_apps": "Fontesia ei ole vielä määritetty mihinkään sovellukseen. Asenna se ensin.",

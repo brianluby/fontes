@@ -8,8 +8,10 @@ Hampir semua sumber di Fontes berfungsi tanpa kunci. Empat sumber memerlukan kun
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Prancis: Judilibre (putusan pengadilan) dan Légifrance (peraturan perundang-undangan) | Prancis nonaktif. `list_jurisdictions` menampilkannya sebagai tidak aktif. |
 | `WLM_US_GOVINFO_KEY` | Amerika Serikat: pencarian govinfo (pendapat pengadilan federal, Statutes at Large, public laws) | Fontes menggunakan `DEMO_KEY` bersama: sekitar 10 pencarian per hari per alamat IP. Membuka putusan yang sudah diketahui dan US Code tidak memerlukan kunci. |
-| `WLM_US_COURTLISTENER_KEY` | Pengadilan negara bagian AS (`us-states`): putusan mahkamah agung dan pengadilan banding di seluruh 50 negara bagian dan DC, dari CourtListener | Putusan pengadilan negara bagian AS nonaktif. `list_jurisdictions` menampilkannya sebagai tidak aktif. |
+| `WLM_US_COURTLISTENER_KEY` | Pengadilan negara bagian AS (`us-states`): putusan mahkamah agung dan pengadilan banding di seluruh 50 negara bagian dan DC, dari CourtListener | Putusan CourtListener nonaktif (`list_jurisdictions` menampilkannya sebagai tidak aktif). Pengadilan Illinois, South Dakota, Washington, West Virginia dan Virginia, serta putusan lama dari catatan Lexifina, tetap menjawab. |
 | `WLM_NZ_LEGISLATION_KEY` | Selandia Baru: perundang-undangan dari Kantor Penasihat Hukum Parlemen (legislation.govt.nz), penerbit resmi | Selandia Baru tetap menjawab dari catatan Lexifina seperti sebelumnya (bukan penerbit resmi, dan bisa tertinggal) |
+| `WLM_NZ_OPENLAW_KEY` | Putusan pengadilan Selandia Baru dari OpenLaw NZ (tidak resmi; ketentuan OpenLaw berlaku; penggunaan nonkomersial). Salinannya berakhir pada Januari 2024 (banding ACC di Pengadilan Distrik: Agustus 2019) | Putusan pengadilan Selandia Baru nonaktif. |
+| `WLM_US_NY_KEY` | Perundang-undangan New York (NYS Laws) dari situs NY Senate Open Legislation, legislation.nysenate.gov | Undang-undang New York tetap dijawab dari catatan Lexifina (bukan penerbit resmi, dan bisa tertinggal darinya). |
 
 Kunci bersifat opsional. Anda dapat menambahkannya nanti.
 
@@ -113,6 +115,18 @@ Ketentuan, singkatnya:
 - Fontes membaca versi terbaru sebuah undang-undang. Versi lama (`get_law_on_date`, `get_law_history`) tetap berasal dari catatan Lexifina.
 - Kunci hanya dikirim ke `api.legislation.govt.nz` dan `www.legislation.govt.nz`, dalam header, melalui https. Kunci tidak dikirim ke alamat lain, bahkan setelah pengalihan.
 
+## New York: Open Legislation (gratis)
+
+New York memerlukan kunci gratis milik Anda sendiri. Dengan kunci ini, undang-undang New York (NYS Laws) dibaca dari situs NY Senate Open Legislation, legislation.nysenate.gov. Tanpa kunci, New York tetap menjawab dari catatan Lexifina.
+
+1. Dapatkan kunci gratis milik Anda sendiri dari situs NY Senate Open Legislation (legislation.nysenate.gov).
+2. Jalankan **Add or change keys** dan tempelkan sebagai kunci New York.
+
+Yang perlu diketahui:
+
+- Kunci dikirim dalam alamat web (query URL) ke legislation.nysenate.gov, satu-satunya metode yang didokumentasikan API tersebut. Kunci tidak dikirim ke alamat lain, bahkan setelah pengalihan.
+- Pengelola Fontes membaca halaman ketentuan New York pada 2026-12-02 dan tidak menemukan apa pun yang membatasi penggunaan ini.
+
 ## Tempat kunci disimpan
 
 - **Penginstal atau secara manual:** sebagai teks biasa di berkas konfigurasi MCP setiap aplikasi, di blok
@@ -167,7 +181,7 @@ Nilai kosong dianggap sebagai tidak ada kunci.
 Ini bukan kunci API, dan penginstal tidak menetapkannya. **Tetapkan hanya jika Anda sendiri memegang izin
 tersebut.**
 
-Beberapa sumber nonaktif secara bawaan karena ketentuan atau robots.txt-nya melarang penggunaan otomatis
+Beberapa sumber nonaktif secara bawaan karena ketentuannya, atau robots.txt untuk halaman web, melarang penggunaan otomatis
 tanpa izin. Jika Anda memiliki izin dari penerbit, aktifkan suatu sumber dengan menambahkan kodenya ke
 `WLM_PERMITTED`, dipisahkan koma, di blok `env`: `"WLM_PERMITTED": "in,de"`.
 

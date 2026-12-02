@@ -6,6 +6,7 @@ The same server runs filtered to some jurisdictions with `--only nl,gb`; the
 from __future__ import annotations
 
 import argparse
+import copy
 import difflib
 import re
 import sys
@@ -19,7 +20,7 @@ import httpx
 from dotenv import find_dotenv, load_dotenv
 from mcp.server.fastmcp import Context, FastMCP
 
-from . import bugreport, health, lexifina, registry, render, stats, update_check
+from . import bugreport, health, lexifina, registry, render, stats, update_check, us_cite
 from .base import (AdapterError, BadRequest, Jurisdiction, NotFound, SourceError, blocked_sources,
                    kind_of, permitted_codes)
 
@@ -47,9 +48,41 @@ _KIND = {"search_caselaw": "caselaw", "get_decision": "caselaw"}
 def _sources_line(j: Jurisdiction, method: str = "") -> str:
     """The official sources, narrowed to the kind (case law / legislation) of `method`
     when some source covers it, so a legislation failure does not point at a court."""
+    return "; ".join(f"{s.name} ({s.url})" for s in _kind_sources(j, method))
+
+
+def _kind_sources(j: Jurisdiction, method: str = "") -> list:
     kind = _KIND.get(method, "legislation" if method else "")
-    srcs = [s for s in j.sources if kind in s.covers] or list(j.sources)
-    return "; ".join(f"{s.name} ({s.url})" for s in srcs)
+    return [s for s in j.sources if kind in s.covers] or list(j.sources)
+
+
+def _sources_prefixed(j: Jurisdiction, method: str = "") -> str:
+    """_sources_line with "Official source: " for the official sources only. A source that is not official is
+    listed after them under "Not official:", tagged the way list_jurisdictions tags it; when none is official the
+    line starts "Source: "."""
+    srcs = _kind_sources(j, method)
+    official = [s for s in srcs if s.official]
+    others = [s for s in srcs if not s.official]
+    if not official:
+        return f"Source: {_sources_line(j, method)}"
+    line = "Official source: " + "; ".join(f"{s.name} ({s.url})" for s in official)
+    if others:
+        line += ". Not official: " + "; ".join(
+            f"{s.name} ({s.url}) " + ("[not the official publisher]" if lexifina.is_lexifina(s) else "[unofficial]")
+            for s in others)
+    return line
+
+
+def _legislation_note(j: Jurisdiction) -> str:
+    """Compact-row tag when every legislation source in use is Lexifina's record but the adapter is not
+    Lexifina's as a whole (its court is read live); '' otherwise, e.g. when some state's law is read live."""
+    if getattr(j, "via_lexifina", False) or not getattr(j, "lexifina_legislation", False):
+        return ""
+    leg = [s for s in j.sources if "legislation" in s.covers]
+    if not leg or not all(lexifina.is_lexifina(s) for s in leg):
+        return ""
+    return (" [legislation from Lexifina's record, not the official publisher]" if lexifina.enabled()
+            else " [legislation from Lexifina's record: turned off, WLM_LEXIFINA=0]")
 
 
 def _supported_line(j: Jurisdiction) -> str:
@@ -166,6 +199,18 @@ CACHE_MAX = 64
 _cache: dict[tuple, tuple[float, Any]] = {}
 
 
+def _scoped(j: Jurisdiction, method: str, args: tuple, result) -> Jurisdiction:
+    """A jurisdiction with several sources may name the ones that answered (sources_used);
+    the warnings then cover only those. Others are returned as they are."""
+    used = getattr(j, "sources_used", None)
+    srcs = used(method, args, result) if used else None
+    if not srcs:
+        return j
+    narrowed = copy.copy(j)
+    narrowed.sources = tuple(srcs)
+    return narrowed
+
+
 async def _fetch(j: Jurisdiction, method: str, *args, cache: bool = False, **kw):
     """Call the adapter. Returns its record, or an error string for the user."""
     blocked = blocked_sources(j, method)
@@ -189,14 +234,15 @@ async def _fetch(j: Jurisdiction, method: str, *args, cache: bool = False, **kw)
     except SourceError as e:
         msg = re.sub(r"^Error \([^)]*\): ", "", str(e))   # adapters repeat the prefix we add
         # A size-limit refusal is ours, not an HTTP answer from the source.
-        status = f" (HTTP {e.status})" if e.status and "too large" not in msg else ""
-        return _failed(j, method, secrets, f"Error ({j.code}): {msg.rstrip('.')}{status}. Official source: {_sources_line(j, method)}")
+        status = (f" (HTTP {e.status})"
+                  if e.status and "too large" not in msg and f"HTTP {e.status}" not in msg else "")
+        return _failed(j, method, secrets, f"Error ({j.code}): {msg.rstrip('.')}{status}. {_sources_prefixed(j, method)}")
     except AdapterError as e:
         return _failed(j, method, secrets, f"Error ({j.code}): {e}")
     except httpx.HTTPError as e:
         return _failed(j, method, secrets, f"Error ({j.code}): could not reach the source "
                        f"({type(e).__name__}: {e or 'no detail'}). Try again shortly. "
-                       f"Official source: {_sources_line(j, method)}")
+                       f"{_sources_prefixed(j, method)}")
     except Exception as e:
         bugreport.remember(j.code, method, f"{type(e).__name__}: {e}", secrets)
         raise
@@ -253,7 +299,7 @@ async def list_jurisdictions(query: str | None = None) -> str:
         rows = [f"- {j.code}: {j.name} ({_kinds(j)})"
                 + ((" [from Lexifina's record, not the official publisher]" if lexifina.enabled()
                     else " [Lexifina's record: turned off, WLM_LEXIFINA=0]")
-                   if getattr(j, "via_lexifina", False) else "")
+                   if getattr(j, "via_lexifina", False) else _legislation_note(j))
                 for j in matches]
         n_lex = sum(bool(getattr(j, "via_lexifina", False)) for j in matches)
         head = (f"{len(matches) - n_lex} live jurisdictions"
@@ -374,7 +420,7 @@ async def search_caselaw(
         return err
     limit, page, said = _bounds(limit, page)
     r = await _fetch(j, "search_caselaw", query, limit=limit, page=page, filters=dict(filters or {}))
-    return said + (r if isinstance(r, str) else render.caselaw_results(j, query, r, limit=limit, page_no=page))
+    return said + (r if isinstance(r, str) else render.caselaw_results(_scoped(j, "search_caselaw", (query, filters), r), query, r, limit=limit, page_no=page))
 
 
 # Claude Code saves text results over 50,000 chars to a file unless the tool raises its limit
@@ -400,7 +446,7 @@ async def get_decision(jurisdiction: str, id: str, max_chars: int = 60000, offse
         return j
     max_chars, said = _chars(max_chars)
     d = await _fetch(j, "get_decision", id.strip(), cache=True)
-    return said + (d if isinstance(d, str) else render.decision(j, d, max_chars=max_chars, offset=offset))
+    return said + (d if isinstance(d, str) else render.decision(_scoped(j, "get_decision", (id,), d), d, max_chars=max_chars, offset=offset))
 
 
 @mcp.tool()
@@ -442,7 +488,7 @@ async def search_legislation(
     if not isinstance(r, str) and not r.items and not getattr(j, "lexifina_legislation", False) and lexifina.enabled():
         r.note = (r.note + " " if r.note else "") + ("get_law_on_date may find it in Lexifina's "
                                                      "record of the law.")
-    return said + (r if isinstance(r, str) else render.legislation_results(j, query, r, limit=limit, page_no=page))
+    return said + (r if isinstance(r, str) else render.legislation_results(_scoped(j, "search_legislation", (query, filters), r), query, r, limit=limit, page_no=page))
 
 
 @mcp.tool()
@@ -463,7 +509,7 @@ async def get_legislation_toc(jurisdiction: str, id: str, keyword: str | None = 
     if isinstance(j, str):
         return j
     t = await _fetch(j, "get_legislation_toc", id.strip(), cache=True)
-    return t if isinstance(t, str) else render.toc(j, t, keyword=keyword)
+    return t if isinstance(t, str) else render.toc(_scoped(j, "get_legislation_toc", (id,), t), t, keyword=keyword)
 
 
 @mcp.tool()
@@ -488,7 +534,7 @@ async def get_legislation_provision(jurisdiction: str, id: str, provision: str) 
     p = await _fetch(j, "get_legislation_provision", id.strip(), plain)
     if plain != asked and isinstance(p, str) and p.startswith("Not found"):
         p = await _fetch(j, "get_legislation_provision", id.strip(), asked)
-    return p if isinstance(p, str) else render.provision(j, p)
+    return p if isinstance(p, str) else render.provision(_scoped(j, "get_legislation_provision", (id,), p), p)
 
 
 @mcp.tool(meta=_LONG_TEXT)
@@ -507,7 +553,7 @@ async def get_legislation_text(jurisdiction: str, id: str, max_chars: int = 6000
         return j
     max_chars, said = _chars(max_chars)
     t = await _fetch(j, "get_legislation_text", id.strip(), cache=True)
-    return said + (t if isinstance(t, str) else render.law_text(j, t, max_chars=max_chars, offset=offset))
+    return said + (t if isinstance(t, str) else render.law_text(_scoped(j, "get_legislation_text", (id,), t), t, max_chars=max_chars, offset=offset))
 
 
 _RECORD_START = ("The record begins when Lexifina started following that country's law, so an earliest "
@@ -625,10 +671,15 @@ async def _live_check(path: str, date: str, body: str) -> str:
     """Lines for the top of a get_law_on_date answer: today's official text when it differs from Lexifina's record,
     else one line saying it agrees or was not compared. '' when the answer is a past date or no live adapter exists."""
     end = re.search(r"the record runs to (\d{4}-\d{2}-\d{2})", body)
-    if date != "today" and not (end and date > end.group(1)):
+    state = path.startswith("united-states/") and not path.startswith("united-states/federal/")
+    if date != "today" and not (end and date > end.group(1)) and not state:
         return ""
     target = next(((c, f(m)) for c, r, f in _LIVE_PATHS if (m := r.match(path))), None)
     country = path.split("/", 1)[0]
+    if state:
+        # the copy the record holds is the same on every date it answers; before the record starts it answers none
+        note = "" if _before_record(body, date) else us_cite.note(path.split("/")[1])
+        return note + "\n\n" if note else ""    # state law: Fontes reads no state's official site
     j = registry.get(target[0] if target else _LIVE_COUNTRY.get(country, country))
     if j is None or getattr(j, "lexifina_legislation", False):
         return ""
@@ -729,11 +780,22 @@ async def _lexifina_path(provision: str, jurisdiction: str | None) -> str | tupl
     if "/" in p and " " not in p:
         return p
     try:
+        j = (jurisdiction or "").strip().lower()
+        slug = us_cite.slug_of(j)
+        cite = us_cite.parse(p, slug) if (slug or j in ("", "us", "us-states", "usa", "united states", "united-states")) \
+            and not re.search(r"\b(?:U\.?S\.?C|C\.?F\.?R)\b", p) else None
+        found = await us_cite.rows(*cite) if cite else []
+        if len(found) == 1 and us_cite.sure(*cite[:3]):   # a US state citation: a section with exactly that number
+            return found[0]["path"]
+        if found or (cite and j):
+            return (_no_match(jurisdiction, bool(found)) + lexifina.credited(
+                "\n".join(f"{r['path']}  {lexifina.esc(r['heading'])}" for r in found)),)
         res = await lexifina.call("find_provision", query=p, jurisdiction=jurisdiction, max_results=10)
     except (NotFound, BadRequest, SourceError) as e:
         return ((_no_match(jurisdiction) if "No act called" in str(e) else "") + _lexifina_error(e),)
     rows = (res.get("structuredContent") or {}).get("results") or []
-    if not any(r.get("whole_act") for r in rows) and (
+    state = rows and re.match(r"united-states/(?!federal)", rows[0]["path"])   # near misses: never the answer
+    if not state and not any(r.get("whole_act") for r in rows) and (
             len(rows) == 1 or (rows and (res.get("structuredContent") or {}).get("read_as"))):
         return rows[0]["path"]
     body = lexifina.esc(lexifina.text(res))

@@ -44,6 +44,10 @@ nang kusa.
 
 **5. Ang New Zealand key (kung nagtakda ka lamang nito).** Ipinapadala lamang ang `WLM_NZ_LEGISLATION_KEY` sa `api.legislation.govt.nz` at `www.legislation.govt.nz`, sa isang request header, at hindi kailanman sa web address. Hindi sinusundan ng Fontes ang redirect na may kasamang key, at hindi inuulit ng sarili nitong mga error message ang key.
 
+**6. Ang OpenLaw key (kung nagtakda ka lamang nito).** Ang `WLM_NZ_OPENLAW_KEY` ay ang sarili mong libreng key mula sa https://www.openlaw.nz/api-key. Ipinapadala lamang ito sa `api.openlaw.nz`, at hindi kailanman sa ibang host. Doon din napupunta ang iyong mga paghahanap at citation para sa mga desisyon ng hukuman sa New Zealand. Ang OpenLaw NZ ay pinatatakbo ng isang charity, hindi ng mga developer ng Fontes, at nalalapat ang mga tuntunin nito.
+
+**7. Ang New York key (kung nagtakda ka lamang nito).** Ang `WLM_US_NY_KEY` ay ang sarili mong libreng key mula sa NY Senate Open Legislation site. Ipinapadala lamang ito sa `legislation.nysenate.gov`. Dumadaan ito sa web address (ang URL query), dahil iyon ang tanging dokumentadong paraan ng API. Hindi sumusunod ang Fontes sa redirect gamit ito, at hindi inuulit ng sarili nitong mga mensahe ng error ang key. Binasa ng maintainer ng Fontes ang terms page ng New York noong 2026-12-02 at walang nakitang anumang naghihigpit sa paggamit na ito.
+
 ## Saan ito napupunta at gaano katagal ito iniingatan
 
 Napupunta ang bilang ng paggamit at ang mga bug report sa isang maliit na server na pinapatakbo ng developer

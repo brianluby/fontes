@@ -8,8 +8,10 @@ Presque toutes les sources de Fontes fonctionnent sans clé. Quatre en nécessit
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | France : Judilibre (décisions de justice) et Légifrance (législation) | La France est désactivée. `list_jurisdictions` l'affiche comme inactive. |
 | `WLM_US_GOVINFO_KEY` | États-Unis : recherche govinfo (décisions des juridictions fédérales, Statutes at Large, public laws) | Fontes utilise la `DEMO_KEY` partagée : environ 10 recherches par jour et par adresse IP. L'ouverture d'une décision connue et le US Code ne nécessitent pas de clé. |
-| `WLM_US_COURTLISTENER_KEY` | Juridictions des États américains (`us-states`) : décisions des cours suprêmes et des cours d'appel des 50 États et du district de Columbia, issues de CourtListener | La jurisprudence des États américains est désactivée. `list_jurisdictions` l'affiche comme inactive. |
+| `WLM_US_COURTLISTENER_KEY` | Juridictions des États américains (`us-states`) : décisions des cours suprêmes et des cours d'appel des 50 États et du district de Columbia, issues de CourtListener | Les décisions de CourtListener sont désactivées (`list_jurisdictions` les affiche comme inactives). Les tribunaux de l'Illinois, du South Dakota, de Washington, de West Virginia et de Virginie, ainsi que les décisions plus anciennes de la base de Lexifina, répondent toujours. |
 | `WLM_NZ_LEGISLATION_KEY` | Nouvelle-Zélande : législation du Parliamentary Counsel Office (legislation.govt.nz), l'éditeur officiel | La Nouvelle-Zélande répond toujours à partir de la base de Lexifina, comme avant (qui n'est pas l'éditeur officiel, et peut être en retard sur lui). |
+| `WLM_NZ_OPENLAW_KEY` | Décisions de justice néo-zélandaises d'OpenLaw NZ (non officiel ; conditions d'OpenLaw applicables ; usage non commercial). La copie s'arrête en janvier 2024 (recours ACC devant le District Court : août 2019) | Les décisions de justice néo-zélandaises sont désactivées. |
+| `WLM_US_NY_KEY` | Législation de New York (NYS Laws) depuis le site NY Senate Open Legislation, legislation.nysenate.gov | Les lois de New York répondent toujours à partir de la base de Lexifina (qui n'est pas l'éditeur officiel et peut avoir du retard sur lui). |
 
 Les clés sont facultatives. Vous pouvez les ajouter plus tard.
 
@@ -116,6 +118,18 @@ En bref :
 - Fontes lit la version la plus récente d'une loi. Les versions antérieures (`get_law_on_date`, `get_law_history`) proviennent toujours de la base de Lexifina.
 - La clé n'est envoyée qu'à `api.legislation.govt.nz` et `www.legislation.govt.nz`, dans un en-tête, via https. Elle n'est envoyée à aucune autre adresse, même après une redirection.
 
+## New York : Open Legislation (gratuit)
+
+New York exige votre propre clé gratuite. Avec elle, les lois de New York (NYS Laws) sont lues sur le site NY Senate Open Legislation, legislation.nysenate.gov. Sans elle, New York continue de répondre à partir de la base de Lexifina.
+
+1. Obtenez votre propre clé gratuite sur le site NY Senate Open Legislation (legislation.nysenate.gov).
+2. Lancez **Ajouter ou modifier des clés** et collez-la comme clé de New York.
+
+En bref :
+
+- La clé est envoyée dans l'adresse web (la requête d'URL) à legislation.nysenate.gov, seule méthode documentée de l'API. Elle n'est envoyée à aucune autre adresse, même après une redirection.
+- Le responsable de Fontes a lu la page des conditions de New York le 2026-12-02 et n'y a trouvé aucune restriction à cet usage.
+
 ## Où les clés sont stockées
 
 - **Programme d'installation ou à la main :** en texte brut dans le fichier de configuration MCP de chaque
@@ -173,7 +187,7 @@ Une valeur vide équivaut à l'absence de clé.
 Ce n'est pas une clé d'API, et le programme d'installation ne la définit pas. **Ne la définissez que si vous
 détenez vous-même cette autorisation.**
 
-Certaines sources sont désactivées par défaut parce que leurs conditions ou leur robots.txt interdisent l'usage
+Certaines sources sont désactivées par défaut parce que leurs conditions, ou le robots.txt d'une page web, interdisent l'usage
 automatisé sans autorisation. Si vous avez l'autorisation de l'éditeur, activez une source en ajoutant son code
 à `WLM_PERMITTED`, séparé par des virgules, dans le bloc `env` : `"WLM_PERMITTED": "in,de"`.
 

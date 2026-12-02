@@ -53,6 +53,10 @@ funktionéieren dës zwee Tools an d'Länner net méi, an et gëtt dohinner näi
 
 **5. De Schlëssel vun Neiseeland (nëmmen wann Dir en setzt).** `WLM_NZ_LEGISLATION_KEY` gëtt nëmmen un `api.legislation.govt.nz` an `www.legislation.govt.nz` geschéckt, an engem Header vun der Ufro an ni an enger Webadress. Fontes follegt keng Viruleedung mat him, a seng eege Feelermeldungen widderhuelen en net.
 
+**6. Den OpenLaw-Schlëssel (nëmmen wann Dir en setzt).** `WLM_NZ_OPENLAW_KEY` ass Ären eegene gratis Schlëssel vun https://www.openlaw.nz/api-key. Hie gëtt nëmmen un `api.openlaw.nz` geschéckt, ni un en anere Host. Är Sichen a Zitater fir Geriichtsentscheedungen aus Neiseeland ginn och dohinner. OpenLaw NZ gëtt vun enger Wohltätegkeetsorganisatioun bedriwwen, net vun den Entwéckler vu Fontes, a seng Konditioune gëllen.
+
+**7. De New-York-Schlëssel (nëmmen wann Dir en setzt).** `WLM_US_NY_KEY` ass Ären eegenen gratis Schlëssel vun der NY Senate Open Legislation-Säit. Hie gëtt nëmmen un `legislation.nysenate.gov` geschéckt. Hie reest an der Webadress (der URL-Query), well dat déi eenzeg dokumentéiert Method vun der API ass. Fontes follegt domat keng Viruleedung, a seng eege Feelermeldunge widderhuelen en net. De Fontes-Ënnerhalter huet d'Konditiounssäit vun New York den 2026-12-02 gelies a keng Saach fonnt, déi dës Benotzung aschränkt.
+
 ## Wouhin et geet a wéi laang et gehale gëtt
 
 Notzungszuelen a Feelerberichter ginn op e klengen Server, deen den Entwéckler vu Fontes bedreift

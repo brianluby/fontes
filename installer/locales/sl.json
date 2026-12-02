@@ -29,6 +29,8 @@
  "key_us": "Združene države: ključ api.data.gov",
  "key_us_cl": "Združene države: ključ CourtListener",
  "key_nz": "Nova Zelandija: ključ za zakonodajo",
+ "key_nz_openlaw": "Nova Zelandija: ključ OpenLaw (sodne odločbe)",
+ "key_us_ny": "New York: ključ Open Legislation (zakoni)",
  "keys_saved": "Ključi so shranjeni. Zaprite in znova odprite svoje aplikacije, da jih uporabite.",
  "keys_unchanged": "Noben ključ ni bil spremenjen.",
  "keys_no_apps": "Fontes še ni nastavljen v nobeni aplikaciji. Najprej ga namestite.",

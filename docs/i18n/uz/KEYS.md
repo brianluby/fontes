@@ -8,8 +8,10 @@ Fontes’ning deyarli har bir manbasi kalitsiz ishlaydi. Toʻrtasiga bepul kalit
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Fransiya: Judilibre (sud qarorlari) va Légifrance (qonunchilik) | Fransiya oʻchiq. `list_jurisdictions` uni nofaol deb koʻrsatadi. |
 | `WLM_US_GOVINFO_KEY` | Amerika Qoʻshma Shtatlari: govinfo qidiruvi (federal sud qarorlari, Statutes at Large, public laws) | Fontes umumiy `DEMO_KEY` dan foydalanadi: har bir IP manzil uchun kuniga taxminan 10 ta qidiruv. Maʼlum qarorni ochish va US Code uchun kalit kerak emas. |
-| `WLM_US_COURTLISTENER_KEY` | AQSh shtatlari sudlari (`us-states`): CourtListener’dan barcha 50 shtat va DC ning oliy va apellyatsiya sudlari qarorlari | AQSh shtatlari sud amaliyoti oʻchiq. `list_jurisdictions` uni nofaol deb koʻrsatadi. |
+| `WLM_US_COURTLISTENER_KEY` | AQSh shtatlari sudlari (`us-states`): CourtListener’dan barcha 50 shtat va DC ning oliy va apellyatsiya sudlari qarorlari | Usiz CourtListener qarorlari oʻchiq (`list_jurisdictions` ularni nofaol deb koʻrsatadi). Illinoys, Janubiy Dakota, Washington, West Virginia va Virginia sudlari hamda Lexifina yozuvidagi eski qarorlar hali ham javob beradi. |
 | `WLM_NZ_LEGISLATION_KEY` | Yangi Zelandiya: qonunchilik Parliamentary Counsel Office dan (legislation.govt.nz), rasmiy nashriyotdan | Yangi Zelandiya hali ham Lexifina yozuvidan javob beradi, oldingidek (rasmiy nashriyot emas, va u kechikishi mumkin). |
+| `WLM_NZ_OPENLAW_KEY` | Yangi Zelandiya sud qarorlari OpenLaw NZ dan (rasmiy emas; OpenLaw shartlari qoʻllaniladi; tijorat maqsadida boʻlmagan foydalanish). Nusxa 2024-yil yanvarida tugaydi (District Court dagi ACC apellyatsiyalari: 2019-yil avgust) | Yangi Zelandiya sud qarorlari oʻchiq emas. |
+| `WLM_US_NY_KEY` | Nyu-York qonunchiligi (NYS Laws) NY Senate Open Legislation saytidan, legislation.nysenate.gov | Nyu-York qonunlari hali ham Lexifina yozuvidan javob beradi (rasmiy nashr etuvchi emas va kechikishi mumkin). |
 
 Kalitlar ixtiyoriy. Ularni keyinroq qoʻshishingiz mumkin.
 
@@ -117,6 +119,18 @@ Qisqacha shartlar:
 - Fontes qonunning eng so’nggi versiyasini o’qiydi. O’tgan versiyalar (`get_law_on_date`, `get_law_history`) hali ham Lexifina yozuvidan keladi.
 - Kalit faqat `api.legislation.govt.nz` va `www.legislation.govt.nz` ga, sarlavhada, https orqali yuboriladi. U boshqa manzilga, hatto qayta yo’naltirishdan keyin ham yuborilmaydi.
 
+## Nyu-York: Open Legislation (bepul)
+
+Nyu-York uchun oʻzingizning bepul kalitingiz kerak. U bilan Nyu-York qonunlari (NYS Laws) NY Senate Open Legislation saytidan, legislation.nysenate.gov dan oʻqiladi. Kalitsiz Nyu-York hali ham Lexifina yozuvidan javob beradi.
+
+1. NY Senate Open Legislation saytidan (legislation.nysenate.gov) oʻzingizning bepul kalitingizni oling.
+2. **Kalitlarni qoʻshish yoki oʻzgartirish** ni ishga tushiring va uni Nyu-York kaliti sifatida joylashtiring.
+
+Bilib olish kerak:
+
+- Kalit veb-manzilda (URL soʻrovi) legislation.nysenate.gov ga yuboriladi; API ning yagona hujjatlashtirilgan usuli shu. Hatto yoʻnaltirishdan keyin ham boshqa hech qanday manzilga yuborilmaydi.
+- Fontes mas'ul shaxsi 2026-12-02 kuni Nyu-Yorkning shartlar sahifasini oʻqidi va bu foydalanishni cheklaydigan hech narsa topmadi.
+
 ## Kalitlar qayerda saqlanadi
 
 - **Oʻrnatuvchi bilan yoki qoʻlda:** oddiy matn sifatida har bir ilovaning MCP sozlamalar faylida,
@@ -173,7 +187,7 @@ Boʻsh qiymat kalit yoʻqligi bilan bir xil.
 Bu API kaliti emas va oʻrnatuvchi uni oʻrnatmaydi. **Uni faqat oʻzingizda shu ruxsat boʻlsa
 oʻrnating.**
 
-Baʼzi manbalar sukut boʻyicha oʻchiq, chunki ularning shartlari yoki robots.txt fayli ruxsatsiz
+Baʼzi manbalar sukut boʻyicha oʻchiq, chunki ularning shartlari, yoki veb-sahifaning robots.txt fayli, ruxsatsiz
 avtomatlashtirilgan foydalanishni taqiqlaydi. Agar nashriyotchining ruxsati boʻlsa, manbani uning
 kodini `env` blokidagi `WLM_PERMITTED` ga vergul bilan ajratib qoʻshish orqali yoqing:
 `"WLM_PERMITTED": "in,de"`.

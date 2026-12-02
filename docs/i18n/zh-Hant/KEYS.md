@@ -8,8 +8,10 @@ Fontes 中幾乎所有來源都不需要金鑰即可使用。有四個需要免�
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | 法國：Judilibre（法院裁判）與 Légifrance（法規） | 法國處於關閉狀態。`list_jurisdictions` 會將其顯示為未啟用。 |
 | `WLM_US_GOVINFO_KEY` | 美國：govinfo 檢索（聯邦法院判決意見、Statutes at Large、公法） | Fontes 使用共用的 `DEMO_KEY`：每個 IP 位址每天約 10 次檢索。開啟已知的裁判與 US Code 不需要金鑰。 |
-| `WLM_US_COURTLISTENER_KEY` | 美國州法院（`us-states`）：來自 CourtListener 的全部 50 個州及 DC 的最高法院與上訴法院的裁判意見 | 美國州判例已關閉。`list_jurisdictions` 會將其顯示為未啟用。 |
+| `WLM_US_COURTLISTENER_KEY` | 美國州法院（`us-states`）：來自 CourtListener 的全部 50 個州及 DC 的最高法院與上訴法院的裁判意見 | 沒有它時，CourtListener 裁判意見處於關閉狀態（`list_jurisdictions` 會將其顯示為未啟用）。伊利諾州、南達科他州、華盛頓州、西維吉尼亞州與維吉尼亞州的法院，以及 Lexifina 紀錄中較早的裁判，仍會作答。 |
 | `WLM_NZ_LEGISLATION_KEY` | 紐西蘭：來自 Parliamentary Counsel Office（legislation.govt.nz）的法律文本，官方發布者 | 紐西蘭仍像以前一樣從 Lexifina 的紀錄中回答（並非官方發布者，可能落後）。 |
+| `WLM_NZ_OPENLAW_KEY` | 紐西蘭法院判決，來自 OpenLaw NZ（非官方；適用 OpenLaw 的條款；僅限非商業用途）。該副本止於 2024 年 1 月（地方法院 ACC 上訴：2019 年 8 月） | 紐西蘭法院判決未啟用。 |
+| `WLM_US_NY_KEY` | 紐約法規（NYS Laws），來自 NY Senate Open Legislation 網站 legislation.nysenate.gov | 紐約法規仍從 Lexifina 的紀錄中作答（並非官方發布者，紀錄可能落後）。 |
 
 金鑰為選用。您可以日後再新增。
 
@@ -110,6 +112,18 @@ CourtListener 由 [Free Law Project](https://free.law) 營運，這是一個非�
 - Fontes 讀取法律的最新版本。舊版本（`get_law_on_date`、`get_law_history`）仍從 Lexifina 的紀錄取得。
 - 金鑰僅透過 https 以標頭的形式傳送至 `api.legislation.govt.nz` 和 `www.legislation.govt.nz`。即使經過重新導向，也不會傳送到其他位址。
 
+## 紐約：Open Legislation（免費）
+
+紐約需要您自己的免費金鑰。有了它，紐約法規（NYS Laws）會從 NY Senate Open Legislation 網站 legislation.nysenate.gov 讀取。沒有它，紐約仍從 Lexifina 的紀錄中作答。
+
+1. 在 legislation.nysenate.gov 上的 NY Senate Open Legislation 網站取得您自己的免費金鑰。
+2. 執行 **新增或變更金鑰**，並將其貼上為紐約金鑰。
+
+需要了解：
+
+- 金鑰以網址參數（URL 查詢部分）的形式發送到 legislation.nysenate.gov ，這是 API 唯一有文件記載的方式。即使經過重新導向，也不會發送到其他任何位址。
+- Fontes 維護者於 2026-12-02 閱讀了紐約的條款頁面，未發現任何限制此用途的內容。
+
 ## 金鑰存放在哪裡
 
 - **安裝程式或手動設定：** 以純文字形式存放在每個應用程式的 MCP 設定檔中，位於 `fontes` 項目的 `env` 區塊內。
@@ -162,7 +176,7 @@ CourtListener 由 [Free Law Project](https://free.law) 營運，這是一個非�
 
 這不是 API 金鑰，安裝程式也不會設定它。**只有在您本人持有該許可時才可設定。**
 
-有些來源預設關閉，因為其條款或 robots.txt 禁止未經許可的自動化使用。如果您已取得發布者的許可，可將該來源的
+有些來源預設關閉，因為其條款，或網頁的 robots.txt，禁止未經許可的自動化使用。如果您已取得發布者的許可，可將該來源的
 代碼以逗號分隔加入 `env` 區塊中的 `WLM_PERMITTED`，以開啟該來源：`"WLM_PERMITTED": "in,de"`。
 
 | 代碼 | 來源 |

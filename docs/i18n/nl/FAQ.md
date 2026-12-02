@@ -45,8 +45,10 @@ Voor bijna elk rechtsstelsel niet. Sommige bronnen hebben een gratis sleutel nod
 - **Verenigde Staten:** optioneel. Zoeken in rechtspraak werkt zonder sleutel, maar de gedeelde
   demosleutel staat slechts ongeveer 10 zoekopdrachten per dag per IP-adres toe. Een gratis
   api.data.gov-sleutel in `WLM_US_GOVINFO_KEY` verhoogt dat.
-- **Staatsgerechten in de VS:** ja. Rechtspraak van de staten (`us-states`) staat uit totdat u `WLM_US_COURTLISTENER_KEY` instelt op uw eigen gratis CourtListener API-token. CourtListener wordt beheerd door de non-profitorganisatie Free Law Project; het is geen officiële bron, en elk antwoord zegt dat.
+- **Staatsgerechten in de VS:** gedeeltelijk. Uitspraken van de hoogste en hoven van beroep van de staten (`us-states`) komen van CourtListener zodra u `WLM_US_COURTLISTENER_KEY` instelt op uw eigen gratis API-token. Illinois, South Dakota, Washington, West Virginia en Virginia worden live van de sites van de rechtbanken gelezen, en oudere uitspraken komen uit de verzameling van Lexifina, zonder sleutel. CourtListener wordt beheerd door de non-profitorganisatie Free Law Project; het is geen officiële bron, en elk antwoord zegt dat.
 - **Nieuw-Zeeland:** optioneel. Zonder sleutel antwoordt de wetgeving van Nieuw-Zeeland nog steeds op basis van de verzameling van Lexifina, zoals voorheen. Met `WLM_NZ_LEGISLATION_KEY` (uw eigen gratis sleutel van het Parliamentary Counsel Office, per e-mail aan contact@pco.govt.nz) leest Fontes de wetgeving van legislation.govt.nz. De sleutel is persoonlijk en wordt alleen naar die site en de API ervan gestuurd.
+- **Uitspraken van Nieuw-Zeelandse rechters:** optioneel. Met `WLM_NZ_OPENLAW_KEY` (je eigen gratis sleutel van https://www.openlaw.nz/api-key) kan Fontes uitspraken van Nieuw-Zeelandse rechters zoeken en lezen bij OpenLaw NZ. De voorwaarden van OpenLaw gelden, het gebruik is niet-commercieel en de bron is niet officieel. De kopie eindigt in januari 2024 (ACC-beroepen bij de District Court: augustus 2019). De sleutel wordt alleen naar api.openlaw.nz gestuurd.
+- **Wetgeving van New York:** optioneel. New York heeft je eigen gratis sleutel nodig van de site NY Senate Open Legislation (legislation.nysenate.gov). Stel die in als `WLM_US_NY_KEY` en Fontes leest de wetten van New York van die site; zonder de sleutel worden ze nog steeds beantwoord op basis van de verzameling van Lexifina. De sleutel wordt meegestuurd in het webadres naar legislation.nysenate.gov, de enige gedocumenteerde methode van de API, en nergens anders naartoe. De beheerder van Fontes heeft de voorwaardenpagina van New York op 2026-12-02 gelezen en niets gevonden dat dit gebruik beperkt.
 
 Stel deze in als omgevingsvariabelen voor de Fontes-server in de MCP-instellingen van uw app. De installatieprogramma's vragen er na de installatie om, en met hun starter
 **Add or change keys** wijzigt u ze later.
@@ -76,7 +78,7 @@ bron, linkt naar de pagina van de officiële uitgever en zegt hoe ver de verzame
 
 Lexifina vindt dat officiële wetteksten niet auteursrechtelijk beschermd zijn, en kopieert daarom in
 sommige landen sites waarvan de voorwaarden of robots.txt Fontes zelf respecteert. Fontes respecteert
-die nog steeds voor alles wat het zelf ophaalt; wat via Lexifina komt, volgt het eigen oordeel van
+nog steeds de robots.txt van webpagina's en de voorwaarden van elke bron voor alles wat het zelf ophaalt; wat via Lexifina komt, volgt het eigen oordeel van
 Lexifina, per land vastgelegd in zijn repositories. Enkele bronnen beperken het gebruik (de uitgever
 van Kenia: CC BY-NC). Uw zoektermen, citaten en data gaan hiervoor naar de server van Lexifina. Zet
 `WLM_LEXIFINA=0` om het uit te zetten. De gratis server staat 60 aanroepen per minuut en 10.000 per dag

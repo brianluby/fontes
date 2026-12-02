@@ -52,6 +52,10 @@ Länder funktionieren dann nicht mehr, und dorthin wird nichts gesendet.
 
 **5. Der Schlüssel für Neuseeland (nur wenn Sie einen gesetzt haben).** `WLM_NZ_LEGISLATION_KEY` wird nur an `api.legislation.govt.nz` und `www.legislation.govt.nz` gesendet, in einem Request-Header und nie in einer Web-Adresse. Fontes folgt mit ihm keiner Weiterleitung, und die eigenen Fehlermeldungen wiederholen ihn nicht.
 
+**6. Der OpenLaw-Schlüssel (nur wenn Sie einen gesetzt haben).** `WLM_NZ_OPENLAW_KEY` ist Ihr eigener kostenloser Schlüssel von https://www.openlaw.nz/api-key. Er wird nur an `api.openlaw.nz` gesendet, nie an einen anderen Host. Ihre Suchen und Zitate für neuseeländische Gerichtsentscheidungen gehen ebenfalls dorthin. OpenLaw NZ wird von einer gemeinnützigen Organisation betrieben, nicht von den Fontes-Entwicklern, und es gelten deren Bedingungen.
+
+**7. Der New-York-Schlüssel (nur wenn Sie einen gesetzt haben).** `WLM_US_NY_KEY` ist Ihr eigener kostenloser Schlüssel von der Seite NY Senate Open Legislation. Er wird nur an `legislation.nysenate.gov` gesendet. Er wird in der Webadresse übertragen (der URL-Abfrage), weil das die einzige dokumentierte Methode der API ist. Fontes folgt damit keiner Weiterleitung, und die eigenen Fehlermeldungen wiederholen ihn nicht. Der Betreuer von Fontes hat die Nutzungsbedingungen von New York am 2026-12-02 gelesen und nichts gefunden, was diese Nutzung einschränkt.
+
 ## Wohin die Daten gehen und wie lange sie aufbewahrt werden
 
 Nutzungszahlen und Fehlerberichte gehen an einen kleinen Server, den der Fontes-Entwickler betreibt

@@ -29,6 +29,8 @@
  "key_us": "Stany Zjednoczone: klucz api.data.gov",
  "key_us_cl": "Stany Zjednoczone: klucz CourtListener",
  "key_nz": "Nowa Zelandia: klucz do ustawodawstwa",
+ "key_nz_openlaw": "Nowa Zelandia: klucz OpenLaw (orzeczenia sądowe)",
+ "key_us_ny": "Nowy Jork: klucz Open Legislation (ustawy)",
  "keys_saved": "Klucze zapisane. Zamknij i ponownie otwórz aplikacje, aby ich używać.",
  "keys_unchanged": "Nie zmieniono żadnych kluczy.",
  "keys_no_apps": "Fontes nie jest jeszcze skonfigurowany w żadnej aplikacji. Najpierw go zainstaluj.",
