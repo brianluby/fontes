@@ -31,7 +31,9 @@ Gotchas this code encodes (verified 2026-11-05 from a UK IP):
     Date selects are years. Detail pages: label/value rows + div#metin.
   * Rekabet: GET /tr/Kararlar?PdfText=&page= (10 a page, "Toplam : N"); /Karar?kararId= is the PDF.
   * GİB özelge: JSON POST /api/gibportal/mevzuat/ozelge/list (status 2, ktype 99); the
-    same body with "id" returns one ruling with its HTML text.
+    same body with "id" returns one ruling with its HTML text. gib.gov.tr/robots.txt is
+    "User-agent: * Disallow: /" (2026-12-03; recorded in the source's licence, information only).
+    One request at a time, at least 1 s apart.
 """
 from __future__ import annotations
 
@@ -476,6 +478,9 @@ def _subject_match(subject: str, stems: list[str]) -> bool:
 _say_tokens: dict[str, str] = {}     # Sayıştay kind -> anti-forgery form token (cookie kept by _http)
 
 
+_gib_lock = asyncio.Lock()   # one request at a time to gib.gov.tr (spacing: min_interval below)
+
+
 class Turkey(Jurisdiction):
     code = "tr"
     name = "Türkiye"
@@ -521,10 +526,10 @@ class Turkey(Jurisdiction):
                terms_url="https://www.rekabet.gov.tr"),
         Source("Gelir İdaresi Başkanlığı Özelgeler", "https://gib.gov.tr/mevzuat/ozelgeler",
                covers=("caselaw",),
-               licence="No terms page found; robots.txt 'User-agent: * Allow: /' (2026-11-10). "
-                       "Advance tax rulings, not court decisions",
+               licence="No terms page found; robots.txt is 'User-agent: * Disallow: /' (2026-12-03). "
+                       "The ozelge/list endpoint is undocumented. Advance tax rulings, not court decisions",
                commercial_use=None, ai_use=None, auth="none",
-               rate_limit="unknown; 1 s spacing, no 429 seen in ~5 requests (2026-11)",
+               rate_limit="unknown; one request at a time, 1 s spacing, no 429 seen in ~5 requests (2026-11)",
                terms_url="https://gib.gov.tr"),
     )
     caselaw_filters = {
@@ -577,7 +582,7 @@ class Turkey(Jurisdiction):
         ("KİK (public procurement board) decisions: ekapv2.kik.gov.tr API requires AES-signed "
          "request headers (anti-automation); not built"),
         ("BTK board decisions: the only search is www.btk.tr/api/, which robots.txt disallows "
-         "for all user agents"),
+         "for all user agents (information, not applied); no adapter built yet"),
         ("BDDK board decisions, Sigorta Tahkim Komisyonu awards: no official search endpoint "
          "(yargi-mcp uses a third-party web-search API); not built"),
         ("Yargıtay Karar Arama (karararama.yargitay.gov.tr), which could fill the Bedesten lag: "
@@ -1057,7 +1062,8 @@ class Turkey(Jurisdiction):
 
     @staticmethod
     async def _gib_post(body, params) -> dict:
-        r = await _http.post(GIB_LIST, params=params, json=body)
+        async with _gib_lock:
+            r = await _http.post(GIB_LIST, params=params, json=body)
         if r.status_code != 200:
             raise SourceError(_http.error("Gelir İdaresi Başkanlığı", "özelge search failed", r.status_code), r.status_code)
         try:

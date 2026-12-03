@@ -38,7 +38,7 @@ Corrections are welcome: <a href="mailto:fontesmcp@proton.me">fontesmcp@proton.m
 
 <p>Four ways to put a legal question to an AI app: Fontes, Moonlit's MCP connector, Lexifina's
 global-law server, or the app on its own. Fontes depends on Lexifina: it reads Lexifina's record for
-past versions of laws and for 91 more countries, and is not affiliated with it. Moonlit facts come from <a href="https://www.moonlit.ai/pricing">moonlit.ai/pricing</a> and
+past versions of laws and for 86 more countries, and is not affiliated with it. Moonlit facts come from <a href="https://www.moonlit.ai/pricing">moonlit.ai/pricing</a> and
 its <a href="https://glama.ai/mcp/servers/oaq3cl5ui3">Glama listing</a>, read on the date above.
 Lexifina facts come from its <a href="https://github.com/lexifina/global-law">repository</a> and
 from Fontes's own use of its server, added on 27 November 2026. We have not tested Moonlit.</p>
@@ -53,7 +53,7 @@ from Fontes's own use of its server, added on 27 November 2026. We have not test
 <td>A git-style record of the law of about 200 countries, with a free hosted MCP server (<code>global-law.lexifina.com/mcp</code>)</td>
 <td>The model's training data, plus web search if the app has it</td></tr>
 <tr><th scope="row">Coverage</th>
-<td>125 live jurisdictions and international courts, and 91 more countries (legislation only) from Lexifina's record, not added together. 72 of the 125 are covered completely under a strict rule; the <a href="https://github.com/ykarapazar/fontes/blob/main/docs/COVERAGE.md">coverage page</a> lists what is missing</td>
+<td>130 live jurisdictions and international courts, and 86 more countries (legislation only) from Lexifina's record, not added together. 72 of the 130 are covered completely under a strict rule; the <a href="https://github.com/ykarapazar/fontes/blob/main/docs/COVERAGE.md">coverage page</a> lists what is missing</td>
 <td>35+ jurisdictions, 130+ official portals, 3,900+ sources, 20M+ documents (Glama listing). Europe first</td>
 <td>About 200 countries, legislation only, with the record kept for each change. Depth per country varies a lot (Kenya's national record holds 9 acts)</td>
 <td>Whatever the model saw in training or finds on the web</td></tr>
@@ -95,7 +95,7 @@ from Fontes's own use of its server, added on 27 November 2026. We have not test
 <tr><th scope="row">Source code</th>
 <td>Open source, Apache 2.0</td>
 <td>A GitHub repository is listed; the listing gives no licence for the server. Its skills are MIT</td>
-<td>Open repository. Its sourcing policy differs from Fontes's: in some countries it copies sites whose terms or robots.txt Fontes respects</td>
+<td>Open repository. Its sourcing policy differs from Fontes's: in some countries it copies sites whose terms stop Fontes from using them</td>
 <td>n/a</td></tr>
 <tr><th scope="row">Behind it</th>
 <td>One independent developer</td>
@@ -130,10 +130,10 @@ from Fontes's own use of its server, added on 27 November 2026. We have not test
 
 <h2>Compared with Lexifina</h2>
 <ul>
-<li>Its 125 live jurisdictions are read from each source's own website or API at the moment you ask, with the link to check it. Sources that are not official are flagged in the answer.</li>
+<li>Its 130 live jurisdictions are read from each source's own website or API at the moment you ask, with the link to check it. Sources that are not official are flagged in the answer.</li>
 <li>It also searches case law, which Lexifina's record does not hold.</li>
 <li>For today's text of Dutch and UK legislation and US Code sections, <code>get_law_on_date</code> fetches the official page and tells you whether Lexifina's record matches it.</li>
-<li>It respects each publisher's robots.txt and terms for everything it fetches itself.</li>
+<li>It keeps each publisher's written terms and rate limits for everything it fetches itself.</li>
 <li>It runs on your computer. Your questions go to the website being searched; for past versions and Lexifina's countries they go to Lexifina's server.</li>
 </ul>
 

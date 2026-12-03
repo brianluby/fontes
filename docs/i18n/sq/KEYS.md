@@ -8,7 +8,7 @@ Pothuajse çdo burim në Fontes funksionon pa çelës. Katër prej tyre kërkojn
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Franca: Judilibre (vendime gjyqësore) dhe Légifrance (legjislacion) | Franca është joaktive. `list_jurisdictions` e tregon si joaktive. |
 | `WLM_US_GOVINFO_KEY` | Shtetet e Bashkuara: kërkimi govinfo (opinionet e gjykatave federale, Statutes at Large, ligjet publike) | Fontes përdor `DEMO_KEY` e përbashkët: rreth 10 kërkime në ditë për adresë IP. Hapja e një vendimi të njohur dhe US Code nuk kërkojnë çelës. |
-| `WLM_US_COURTLISTENER_KEY` | Gjykatat shtetërore të SHBA-së (`us-states`): opinionet e gjykatave supreme dhe të apelit të të 50 shteteve dhe të DC-së, nga CourtListener | Pa të, opinionet e CourtListener janë joaktive (`list_jurisdictions` i shfaq si joaktive). Gjykatat e Illinois-it, Dakotës së Jugut, Washington-it, West Virginia-s dhe Virginia-s, si dhe vendimet më të vjetra nga regjistri i Lexifina-s, përgjigjen akoma. |
+| `WLM_US_COURTLISTENER_KEY` | Gjykatat shtetërore të SHBA-së (`us-states`): opinionet e gjykatave supreme dhe të apelit të të 50 shteteve dhe të DC-së, nga CourtListener | Pa të, opinionet e CourtListener janë joaktive (`list_jurisdictions` i shfaq si joaktive). Gjykatat e Illinois-it, Dakotës së Jugut, Washington-it, West Virginia, Virginia, Montana, Maine, Iowa, Nju Meksiko, Rhode Island, Distrikti i Kolumbisë, Kolorado, Konektikat, Ohajo, Uajoming dhe Delaver-s, si dhe vendimet më të vjetra nga regjistri i Lexifina-s, përgjigjen akoma. |
 | `WLM_NZ_LEGISLATION_KEY` | Zelanda e Re: legjislacioni nga Zyra e Këshilltarëve Ligjorë të Parlamentit (legislation.govt.nz), botuesi zyrtar | Zelanda e Re përgjigjet akoma nga regjistri i Lexifina-s, si më parë (jo botuesi zyrtar, dhe mund të vonohet). |
 | `WLM_NZ_OPENLAW_KEY` | Zelanda e Re: vendime gjyqësore nga OpenLaw NZ (jozyrtare; zbatohen kushtet e OpenLaw; përdorim jo-komercial). Kopja mbaron në janar 2024 (ankimet e ACC në District Court: gusht 2019) | Vendimet gjyqësore të Zelandës së Re janë joaktive. |
 | `WLM_US_NY_KEY` | Legjislacioni i New York-ut (NYS Laws) nga faqja NY Senate Open Legislation, legislation.nysenate.gov | Statutet e New York-ut vazhdojnë t'i përgjigjen nga regjistri i Lexifina (jo botuesi zyrtar, dhe mund të vonohet). |
@@ -190,7 +190,7 @@ Një vlerë bosh llogaritet si mungesë çelësi.
 Ky nuk është çelës API, dhe instaluesi nuk e vendos. **Vendoseni vetëm nëse e keni vetë atë
 leje.**
 
-Disa burime janë joaktive si parazgjedhje, sepse kushtet e tyre, ose robots.txt i një faqeje interneti, ndalojnë përdorimin
+Disa burime janë joaktive si parazgjedhje, sepse kushtet e tyre të shkruara ndalojnë përdorimin
 e automatizuar pa leje. Nëse keni leje nga botuesi, aktivizoni një burim duke shtuar kodin e tij në
 `WLM_PERMITTED`, të ndarë me presje, në bllokun `env`: `"WLM_PERMITTED": "in,de"`.
 
@@ -205,5 +205,5 @@ e automatizuar pa leje. Nëse keni leje nga botuesi, aktivizoni një burim duke 
 | `mu` | Mauritiusi: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapori: vendimet gjyqësore (elitigation.sg) |
 
-Pa leje, Fontes thotë: `Off by default (<code>): the terms or robots.txt of ... forbid
+Pa leje, Fontes thotë: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

@@ -63,7 +63,7 @@
  "bug_why_http": "de meldingsdienst antwoordde met HTTP {status}",
  "bug_why_no_dialog": "deze app kan u niet om bevestiging vragen",
  "bug_sent": "Verzonden. Dank u.",
- "mcpb_description": "Rechterlijke uitspraken en wetgeving van websites van overheden en gerechten in 125 rechtsstelsels, live opgehaald, met een link naar het origineel. Eerdere versies van wetten en 91 meer landen komen uit de verzameling van Lexifina (niet de officiële uitgever).",
+ "mcpb_description": "Rechterlijke uitspraken en wetgeving van websites van overheden en gerechten in 130 rechtsstelsels, live opgehaald, met een link naar het origineel. Eerdere versies van wetten en 86 meer landen komen uit de verzameling van Lexifina (niet de officiële uitgever).",
  "mcpb_long_description": "Fontes haalt rechterlijke uitspraken en wetgeving live op uit officiële bronnen op het moment dat u het vraagt, en elk resultaat linkt naar het origineel. Deze extensie is een klein opstartprogramma: bij de eerste start downloadt het Fontes van PyPI met uv, en daarna houdt het Fontes eenmaal per dag op de achtergrond up-to-date, waarbij het altijd terugvalt op de laatste versie die werkte.",
  "mcpb_keywords": "recht,jurisprudentie,wetgeving,juridisch onderzoek,officiële bronnen",
  "mcpb_tool_list_jurisdictions": "De behandelde rechtsstelsels opsommen, met hun bronnen, tools en filters.",

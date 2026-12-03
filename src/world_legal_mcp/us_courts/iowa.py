@@ -69,7 +69,7 @@ SOURCE = Source(
              "court's reservation. The search matches case names and the court's summaries, not the full text. Each "
              "request takes 30 seconds."),
     official=True,
-    ai_use=False,  # robots.txt content signal ai-train=no
+    ai_use=None,   # the AI opt-out is only in robots.txt (content signal ai-train=no): noted in the warning, not applied
 )
 
 _ID = re.compile(r"^\s*(supreme|appeals)[\s:/_-]*(\d{2})\s*[-\u2013]\s*(\d{4})\s*$", re.I)

@@ -63,7 +63,7 @@
  "bug_why_http": "o serviço de relatórios respondeu HTTP {status}",
  "bug_why_no_dialog": "esta aplicação não consegue pedir-lhe confirmação",
  "bug_sent": "Enviado. Obrigado.",
- "mcpb_description": "Decisões judiciais e legislação de sítios Web de governos e tribunais em 125 jurisdições, obtidas em direto, com uma ligação para o original. As versões passadas das leis e 91 países adicionais vêm do registo da Lexifina (não do editor oficial).",
+ "mcpb_description": "Decisões judiciais e legislação de sítios Web de governos e tribunais em 130 jurisdições, obtidas em direto, com uma ligação para o original. As versões passadas das leis e 86 países adicionais vêm do registo da Lexifina (não do editor oficial).",
  "mcpb_long_description": "O Fontes obtém decisões judiciais e legislação em direto a partir de fontes oficiais no momento em que pergunta, e cada resultado inclui a ligação para o original. Esta extensão é um pequeno iniciador: no primeiro arranque, transfere o Fontes do PyPI com o uv e, depois, mantém-no atualizado uma vez por dia em segundo plano, recorrendo sempre à última versão que funcionou.",
  "mcpb_keywords": "direito,jurisprudência,legislação,pesquisa jurídica,fontes oficiais",
  "mcpb_tool_list_jurisdictions": "Lista as jurisdições abrangidas, as respetivas fontes, ferramentas e filtros.",

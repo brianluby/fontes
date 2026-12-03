@@ -45,14 +45,14 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p>Legislation: the Ministry of Justice&#x27;s own selection of laws, executive regulations, ministerial decisions and treaties (Arabic, not consolidated). Case law: the Supreme Court&#x27;s own site, every ruling it has put online (about 60, 2020-2026, full text) and its journal volumes (years 37-60 as PDFs; text only where the PDF has a text layer).</p>
 <h2>What it does not cover</h2>
 <ul>
-<li>Supreme Court archive before 2020: journal years 1-36 not online; years 37-50 sampled as scans (no OCR); the court&#x27;s principles database (/principle, 8,240+ principles) is only reachable through /api/, which robots.txt disallows</li>
+<li>Supreme Court archive before 2020: journal years 1-36 not online; years 37-50 sampled as scans (no OCR); the court&#x27;s principles database (/principle, 8,240+ principles) is only reachable through /api/, which robots.txt disallows (information, not applied); no adapter built yet</li>
 <li>Supreme Court journal volumes are whole PDFs (300-500 pages): no search inside them, two-column layout comes out interleaved</li>
 <li>Not in the MoJ selection (checked 2026-11-12): the Constitutional Declaration, the Penal Code (only amending laws and the military penal code), the Commercial Code and the commercial companies law</li>
 <li>Official Gazette and consolidated texts: not researched yet (only the MoJ&#x27;s selection of ~190 acts as enacted)</li>
-<li>Parliament acts (parliament.ly): robots.txt disallows every query string and /wp- (no search)</li>
-<li>Cabinet decisions (pm.gov.ly): robots.txt disallows /images/, where the documents sit</li>
+<li>Parliament acts (parliament.ly): robots.txt disallows every query string and /wp- (information, not applied); no search adapter built</li>
+<li>Cabinet decisions (pm.gov.ly): robots.txt disallows /images/, where the documents sit (information, not applied); no adapter built yet</li>
 <li>Scanned PDFs and image-only posts on aladel.gov.ly: scans only, no text</li>
-<li>Private lawsociety.ly judgment database: robots.txt blocks its search API; terms page behind a Cloudflare challenge</li>
+<li>Private lawsociety.ly judgment database: robots.txt disallows its search API (information, not applied); terms page behind a Cloudflare challenge</li>
 </ul>
 <h2>Past versions</h2>
 <p><code>get_law_on_date</code> and <code>get_law_history</code> read Lexifina's record (not the official publisher).</p>

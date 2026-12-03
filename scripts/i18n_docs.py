@@ -80,12 +80,12 @@ REGIONS: dict[str, tuple[str, ...]] = {
                "el", "ca", "sr", "sr-Latn", "bg", "da", "sk", "sq", "hr", "fi", "nb", "nn", "bs",
                "bs-Cyrl", "lt", "sl", "ga", "lv", "et", "mt", "lb", "is", "hy", "ka", "az"),
     "Middle East & North Africa": ("ar", "fa", "he", "ckb", "zgh"),
-    "Sub-Saharan Africa": ("am", "yo", "mg", "wo", "rw"),
+    "Sub-Saharan Africa": ("am", "yo", "mg", "wo", "rw", "sw"),
     "South & Central Asia": ("hi", "bn", "ur", "ta", "ps", "ne", "uz", "uz-Cyrl", "tg", "tk", "ky",
                              "dz", "dv"),
     "East & Southeast Asia": ("zh-Hans", "zh-Hant", "nan-Hant", "hak-Hant", "ja", "vi", "id", "fil",
                               "my", "ms", "km", "lo", "mn"),
-    "Americas & Pacific": ("es", "pt", "qu", "ay", "gn", "ht"),
+    "Americas & Pacific": ("es", "pt", "qu", "ay", "gn", "ht", "mi"),
 }
 
 

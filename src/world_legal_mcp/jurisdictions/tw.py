@@ -263,7 +263,7 @@ async def _load_law(id: str) -> _Law:
     if not _PCODE.match(pcode):
         raise BadRequest(f"bad law id {id!r}. Use an MOJ pcode such as 'B0000001' (民法), "
                          "'C0000001' (中華民國刑法), 'A0000001' (中華民國憲法), 'N0030001' (勞動基準法). Title search is "
-                         "not available: law.moj.gov.tw robots.txt only allows LawAll.aspx.")
+                         "not built: law.moj.gov.tw robots.txt only allows LawAll.aspx (information, not applied).")
     if pcode in _laws:
         return _laws[pcode]
     r = await get(LAW_URL.format(pcode=pcode), follow_redirects=False)
@@ -304,11 +304,11 @@ class Taiwan(Jurisdiction):
     notes = ("Case law: all FJUD courts (not the Constitutional Court) via keyword search (supports 台北地院105訴123-style "
              "case numbers and & + - operators). Statutes by MOJ pcode only (B0000001 民法, "
              "C0000001 刑法, N0030001 勞動基準法, A0000001 憲法; A0000001 is the 1947 base text only: Articles 25-34 "
-             "(incl. 27, National Assembly) are suspended by 增修條文 A0000002): no law search, robots.txt allows only LawAll.aspx. "
+             "(incl. 27, National Assembly) are suspended by 增修條文 A0000002): no law search built (robots.txt allows only LawAll.aspx: information, not applied). "
              "Constitutional Court site unreachable from outside Taiwan (2026-11).")
     gaps = (
         ("Legislation search, per-article pages and the English site (law.moj.gov.tw): robots.txt "
-         "allows only LawAll.aspx"),
+         "allows only LawAll.aspx (information, not applied); no adapter built yet"),
         "Constitutional Court (cons.judicial.gov.tw): timed out from the UK (2026-11-05)",
         ("Judicial Yuan open data (opendata/data.judicial.gov.tw): timed out from the UK "
          "(2026-11-05)"),

@@ -197,13 +197,13 @@ class Latvia(Jurisdiction):
     min_interval = {"gateway.elieta.lv": 1.0}
     notes = ("Anonymised court decisions (all courts incl. Supreme Court, 2007–today) in Latvian "
              "from the Court Administration's E-lietas portāls; ids are ECLIs. No legislation: "
-             "likumi.lv search is closed to robots and re-use needs Latvijas Vēstnesis' written consent. For statute text (Darba likums, "
+             "re-use of likumi.lv needs Latvijas Vēstnesis' written consent (its search is also disallowed in robots.txt: information only). For statute text (Darba likums, "
              "Civillikums, etc.) read it yourself at https://likumi.lv (the official consolidated "
              "texts; search there by title).")
     gaps = (
-        "Legislation (likumi.lv consolidated texts): robots.txt disallows search; re-use needs "
-         "Latvijas Vēstnesis written consent; read it manually at https://likumi.lv",
-        "Parliament texts (titania.saeima.lv): robots.txt disallows (Disallow: /)",
+        "Legislation (likumi.lv consolidated texts): re-use needs "
+         "Latvijas Vēstnesis written consent (robots.txt also disallows search: information only); read it manually at https://likumi.lv",
+        "Parliament texts (titania.saeima.lv): robots.txt is Disallow: / (information, not applied); re-use needs written consent; no adapter built",
         "Decisions before 2007: not in the portal (anonymised decisions published from 2007); "
          "older ones not researched yet",
         "Constitutional Court (Satversmes tiesa) judgments: not available here; this source holds "

@@ -42,7 +42,7 @@ nejakú napíšete. Do poznámky neuvádzajte údaje o klientoch. Na tento úče
 poslednú chybu vo vašom počítači (`last-error.json` v priečinku vyrovnávacej pamäte, zakaždým
 nahradený); nikdy sa neodosiela samostatne.
 
-**4. Lexifina (predvolene zapnuté).** `get_law_on_date`, `get_law_history`, 91 krajín a indické zákony sa čítajú zo záznamu práva Lexifina, takže idú k Lexifine rovnako ako na oficiálnu stránku, alebo namiesto nej. Vaše hľadané slová, citácie a dátumy smerujú
+**4. Lexifina (predvolene zapnuté).** `get_law_on_date`, `get_law_history`, 86 krajín a indické zákony sa čítajú zo záznamu práva Lexifina, takže idú k Lexifine rovnako ako na oficiálnu stránku, alebo namiesto nej. Vaše hľadané slová, citácie a dátumy smerujú
 na bezplatný server Lexifiny, `global-law.lexifina.com`, ktorý prevádzkuje Lexifina, nie vývojári
 Fontes. Lexifina dokumentuje, že jej server zaznamenáva, ktorý nástroj bol volaný a ako dlho trval,
 nikdy nie to, čo sa pýtalo; Fontes to nedokáže overiť a platia podmienky samotnej Lexifiny. Lexifina

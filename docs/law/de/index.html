@@ -46,8 +46,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p>Federal level only. Case law: NeuRIS (all federal courts, needs WLM_PERMITTED=de); otherwise the Federal Fiscal Court (BFH) from its own site, 1 request/min. Legislation: current consolidated texts from gesetze-im-internet.de; ids are GII slugs (&#x27;bgb&#x27;, &#x27;gg&#x27;, &#x27;stgb&#x27;).</p>
 <h2>What it does not cover</h2>
 <ul>
-<li>BGH, BVerfG, BVerwG, BAG, BSG, BPatG case law: only via NeuRIS, whose robots.txt says &#x27;Disallow: /&#x27;; off unless WLM_PERMITTED=de (needs permission)</li>
-<li>Federal courts&#x27; own sites (checked 2026-11-10): BGH and BSG searches sit under robots-disallowed /SiteGlobals/; BVerwG search is behind a bot challenge; BAG terms need permission for any use of texts/database; rechtsprechung-im-internet.de robots &#x27;Disallow: /&#x27;</li>
+<li>BGH, BVerfG, BVerwG, BAG, BSG, BPatG case law: only via NeuRIS, whose robots.txt says &#x27;Disallow: /&#x27; (information); off unless WLM_PERMITTED=de (needs permission)</li>
+<li>Federal courts&#x27; own sites (checked 2026-11-10): BGH and BSG searches sit under /SiteGlobals/, which robots.txt disallows (information); BVerwG search is behind a bot challenge; BAG terms need permission for any use of texts/database; rechtsprechung-im-internet.de robots.txt &#x27;Disallow: /&#x27; (information, not applied); no adapter built yet</li>
 <li>BFH without permission: only decisions the court publishes online (V and NV), 2010 on; slow (robots Crawl-Delay 60 = 1 request/min)</li>
 <li>Land (state) court decisions (OLG, LG, AG, Land admin courts): no official API; per-Land portals not researched yet</li>
 <li>Land (state) legislation of the 16 Länder: per-Land portals not researched yet</li>

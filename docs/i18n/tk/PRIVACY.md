@@ -41,7 +41,7 @@ bolsaňyz, bellik bolýar. Bellige müşderileriňiz barada maglumat ýazmaň. M
 üçin Fontes soňky ýalňyşlygy kompýuteriňizde saklaýar (keş bukjasyndaky `last-error.json`, her
 gezek çalşylýar); ol hiç haçan özbaşdak iberilmeýär.
 
-**4. Lexifina (adaty ýagdaýda açyk).** `get_law_on_date`, `get_law_history`, 91 ýurt we Hindistanyň kanunlary Lexifina-nyň kanun
+**4. Lexifina (adaty ýagdaýda açyk).** `get_law_on_date`, `get_law_history`, 86 ýurt we Hindistanyň kanunlary Lexifina-nyň kanun
 ýazgysy arkaly okalýar, şonuň üçin olar resmi saýta goşmaça ýa-da onuň ýerine Lexifina-a gidýär. Gözleg sözleriňiz, sitatalaryňyz we senäleriňiz
 Lexifina-nyň mugt serwerine, `global-law.lexifina.com`-a gidýär; ony Lexifina dolandyrýar, Fontes
 işläp düzüjileri däl. Lexifina serwerinde haýsy guralyň çagyrylandygyny we näçe wagt alandygyny

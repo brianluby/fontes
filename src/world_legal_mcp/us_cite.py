@@ -14,7 +14,8 @@ from .base import NotFound
 _STATUTES = {"california", "district-of-columbia", "indiana", "new-jersey", "utah"}  # corpus "statutes", else "acts"
 _REPEAT = {"california", "new-york", "texas", "maryland", "pennsylvania", "illinois", "maine", "massachusetts",
            "delaware", "vermont", "oklahoma"}
-_NUM = r"\d+[A-Za-z]{0,2}(?:[.:/-]\d*[A-Za-z]{0,2}\d*)*(?<![.:/-])"
+# Nebraska's comma sections ("28-3,100", "77-27,119.01") are one number: a hyphen part, a comma, exactly three digits
+_NUM = r"(?:\d{1,4}-\d{1,3},\d{3}(?![\d,])(?:\.\d{1,3})?|\d+[A-Za-z]{0,2}(?:[.:/-]\d*[A-Za-z]{0,2}\d*)*(?<![.:/-]))"
 
 # Short forms, dots and case ignored. State forms first, then the codes of the states that number each code anew.
 _STATE = {
@@ -26,11 +27,11 @@ _STATE = {
     "la rev stat": "louisiana", "lsa rs": "louisiana", "mrs": "maine", "mrsa": "maine", "me rev stat": "maine", "md code": "maryland", "md": "maryland",
     "mgl": "massachusetts", "mass gen laws": "massachusetts", "mcl": "michigan", "mich comp laws": "michigan",
     "minn stat": "minnesota", "miss code": "mississippi", "mo rev stat": "missouri", "rsmo": "missouri",
-    "mca": "montana", "mont code": "montana", "neb rev stat": "nebraska", "nrs": "nevada", "nev rev stat": "nevada",
+    "mca": "montana", "mont code": "montana", "neb rev stat": "nebraska", "rrs neb": "nebraska", "nrs": "nevada", "nev rev stat": "nevada",
     "nh rev stat": "new-hampshire", "njsa": "new-jersey", "njs": "new-jersey", "nj stat": "new-jersey",
     "ny": "new-york", "ncgs": "north-carolina", "nc gen stat": "north-carolina", "ndcc": "north-dakota",
     "nd cent code": "north-dakota", "ohio rev code": "ohio", "okla stat": "oklahoma", "os": "oklahoma", "ors": "oregon",
-    "or rev stat": "oregon", "pacs": "pennsylvania", "pa cons stat": "pennsylvania", "ri gen laws": "rhode-island",
+    "or rev stat": "oregon", "pacs": "pennsylvania", "pa cons stat": "pennsylvania", "ri gen laws": "rhode-island", "rigl": "rhode-island",
     "sc code": "south-carolina", "sdcl": "south-dakota", "sd codified laws": "south-dakota", "tca": "tennessee",
     "tenn code": "tennessee", "tex": "texas", "utah code": "utah", "vsa": "vermont", "vt stat": "vermont",
     "va code": "virginia", "rcw": "washington", "wash rev code": "washington", "w va code": "west-virginia",
@@ -73,7 +74,7 @@ THIN = {
 
 
 # A known section's citation found nothing here (tested 2026-12-01); word search works where the text is held.
-NO_CITATION = {"arkansas", "mississippi", "rhode-island"}
+NO_CITATION = {"arkansas", "mississippi"}
 
 
 def note(slug: str) -> str:
@@ -125,7 +126,7 @@ def parse(cite: str, slug: str = "") -> tuple[str, list[str], list[str], str] | 
 
 
 # Not a section: the number of a subdivision, chapter, article or part, and a year.
-_SUB = re.compile(r"(?:titles?|tit|subds?|subdivisions?|subsecs?|subsections?|paras?|paragraphs?|ch|chs|chapters?|arts?|articles?|pts?|parts?)"
+_SUB = re.compile(r"(?:(?<![\w.])c|titles?|tit|subds?|subdivisions?|subsecs?|subsections?|paras?|paragraphs?|ch|chs|chapters?|arts?|articles?|pts?|parts?)"
                   r"\.?\s*$", re.I)
 _YEAR = re.compile(r"(?:19|20)\d\d(?:-(?:(?:19|20)\d\d|\d\d))?$")   # 2024, and a span: 2023-2024, 2022-23
 _AFTER_CODE = re.compile(r"(?:C\.?\s?S\.?(?:A\.?)?|Stats?\.?)\s*(?:§+\s*)?$")   # "Pa.C.S. 1921": a section, not a year
@@ -144,7 +145,8 @@ def several(query: str, lead: bool = False) -> tuple[str, str, list[str]] | None
     flat = re.sub(r"\([^)]*\)", lambda m: " " * len(m[0]), text)
     found = []
     for m in re.finditer(rf"(?<![\w.]){_NUM}", flat):
-        parts = m[0].split("/")                       # 18.2-32/18.2-33, 768.81/768.82/768.83, 768.81/.82, 18.2-32/33, 1921/1922, 2502/2503/2504 (short tails are kept as written, never composed); not 720 ILCS 5/9-1
+        parts = [m[0]] if re.search(r"ILCS\s*$", flat[:m.start()]) else m[0].split("/")
+        # 5 ILCS 140/7 is act/section, kept whole. Otherwise: 18.2-32/18.2-33, 768.81/768.82/768.83, 768.81/.82, 18.2-32/33, 1921/1922, 2502/2503/2504 (short tails are kept as written, never composed); not 720 ILCS 5/9-1
         if len(parts) > 1 and (_COMPOUND.match(parts[0]) or _PLAIN.match(parts[0])) and all(
                 _COMPOUND.match(x) or re.fullmatch(r"\d+|\.\d+", x) for x in parts[1:]) and (
                 all(_COMPOUND.match(x) for x in parts) or _COMPOUND.match(parts[0]) or len(parts) == 2 and re.fullmatch(r"\d+", parts[1])

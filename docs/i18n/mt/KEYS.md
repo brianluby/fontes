@@ -8,7 +8,7 @@ Kważi kull sors f'Fontes jaħdem mingħajr ċavetta. Erba' jeħtieġu waħda b'
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Franza: Judilibre (deċiżjonijiet tal-qorti) u Légifrance (leġiżlazzjoni) | Franza hija mitfija. `list_jurisdictions` jurih bħala inattiv. |
 | `WLM_US_GOVINFO_KEY` | Stati Uniti: tfittxija ta' govinfo (opinjonijiet tal-qrati federali, Statutes at Large, public laws) | Fontes juża ċ-ċavetta komuni `DEMO_KEY`: madwar 10 tfittxijiet kuljum għal kull indirizz IP. Il-ftuħ ta' deċiżjoni magħrufa u l-US Code ma jeħtiġux ċavetta. |
-| `WLM_US_COURTLISTENER_KEY` | Il-qrati statali tal-Istati Uniti (`us-states`): opinjonijiet tal-qrati supremi u tal-appell tal-50 stat kollha u tad-DC, minn CourtListener | Is-sentenzi ta' CourtListener huma mitfija (`list_jurisdictions` juriha bħala inattivi). Il-qrati ta' Illinois, South Dakota, Washington, West Virginia u Virginia u d-deċiżjonijiet l-aktar qodma mir-rekord ta' Lexifina għadhom iwieġbu. |
+| `WLM_US_COURTLISTENER_KEY` | Il-qrati statali tal-Istati Uniti (`us-states`): opinjonijiet tal-qrati supremi u tal-appell tal-50 stat kollha u tad-DC, minn CourtListener | Is-sentenzi ta' CourtListener huma mitfija (`list_jurisdictions` juriha bħala inattivi). Il-qrati ta' Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Distrett ta' Columbia, Colorado, Connecticut, Ohio, Wyoming u Delaware u d-deċiżjonijiet l-aktar qodma mir-rekord ta' Lexifina għadhom iwieġbu. |
 | `WLM_NZ_LEGISLATION_KEY` | New Zealand: leġiżlazzjoni mill-Parliamentary Counsel Office (legislation.govt.nz), il-pubblikatur uffiċjali | New Zealand għadha twieġeb mir-rekord ta' Lexifina, kif kien qabel (mhux il-pubblikatur uffiċjali, u jista' jdum aktar biex jaġġorna). |
 | `WLM_NZ_OPENLAW_KEY` | Deċiżjonijiet tal-qorti ta' New Zealand minn OpenLaw NZ (mhux uffiċjali; japplikaw it-termini ta' OpenLaw; użu mhux kummerċjali). Il-kopja tispiċċa f'Jannar 2024 (appelli ACC fil-Qorti tad-Distrett: Awwissu 2019) | Id-deċiżjonijiet tal-qorti ta' New Zealand huma mitfija. |
 | `WLM_US_NY_KEY` | Leġiżlazzjoni ta' New York (NYS Laws) mis-sit NY Senate Open Legislation, legislation.nysenate.gov | L-istatuti ta' New York għadhom iweġbu mir-rekord ta' Lexifina (mhux il-pubblikatur uffiċjali, u jista' jdum aktar biex jaġġorna). |
@@ -190,10 +190,7 @@ Valur vojt jitqies bħala l-ebda ċavetta.
 Din mhijiex ċavetta tal-API, u l-installer ma jissettjahiex. **Issettjaha biss jekk int stess
 għandek dak il-permess.**
 
-Xi sorsi huma mitfija b'mod awtomatiku għax it-termini tagħhom, jew ir-robots.txt tal-paġna tal-web, jipprojbixxu
-l-użu awtomatizzat mingħajr permess. Jekk għandek il-permess mill-pubblikatur, ixgħel sors billi
-żżid il-kodiċi tiegħu ma' `WLM_PERMITTED`, separati b'virgola, fil-blokk `env`:
-`"WLM_PERMITTED": "in,de"`.
+Xi sorsi huma mitfija b'mod awtomatiku għax it-termini tagħhom bil-miktub jipprojbixxu l-użu awtomatizzat mingħajr permess. Jekk għandek il-permess mill-pubblikatur, ixgħel sors billi żżid il-kodiċi tiegħu ma' `WLM_PERMITTED`, separati b'virgola, fil-blokk `env`: `"WLM_PERMITTED": "in,de"`.
 
 | Kodiċi | Sors |
 |---|---|
@@ -206,5 +203,5 @@ l-użu awtomatizzat mingħajr permess. Jekk għandek il-permess mill-pubblikatur
 | `mu` | Mawrizju: Qorti Suprema (supremecourt.govmu.org) |
 | `sg` | Singapor: sentenzi tal-qrati (elitigation.sg) |
 
-Mingħajr permess, Fontes jgħid: `Off by default (<code>): the terms or robots.txt of ... forbid
+Mingħajr permess, Fontes jgħid: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

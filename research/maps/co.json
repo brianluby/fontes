@@ -72,11 +72,11 @@
       "via": null,
       "note": "SAMAI robots.txt disallows search and document pages",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "SAMAI (Consejo de Estado)",
         "url": "https://samai.consejodeestado.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /*.aspx?*' (relatoria.consejodeestado.gov.co redirects to SAMAI)",
-        "note": "search and document pages are .aspx?query URLs, all disallowed"
+        "note": "search and document pages are .aspx?query URLs, all disallowed; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -120,11 +120,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -136,11 +136,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -152,11 +152,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -168,11 +168,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -184,11 +184,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -200,11 +200,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -216,11 +216,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -232,11 +232,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -248,11 +248,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -264,11 +264,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -280,11 +280,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -296,11 +296,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -312,11 +312,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -328,11 +328,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -344,11 +344,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -360,11 +360,11 @@
       "via": null,
       "note": "see elsewhere",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Rama Judicial – portal (tribunal/juzgado decision PDFs)",
         "url": "https://www.ramajudicial.gov.co/",
         "evidence": "fetched 2026-11-07: robots.txt 'Disallow: /documents/'; search results show tribunal decisions served under /documents/...pdf",
-        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path"
+        "note": "no central database; decision PDFs sit under the robots-disallowed /documents/ path; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {

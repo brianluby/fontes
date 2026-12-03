@@ -111,11 +111,11 @@
       "via": null,
       "note": "robots.txt disallows (orzeczenia.nsa.gov.pl)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Centralna Baza Orzeczeń Sądów Administracyjnych (orzeczenia.nsa.gov.pl)",
         "url": "https://orzeczenia.nsa.gov.pl/",
         "evidence": "research/cee_balkans_turkey_cis.md + adapter pl.py",
-        "note": "robots.txt disallows /cbo/find, /cbo/search and /doc/*.txt for all agents"
+        "note": "robots.txt disallows /cbo/find, /cbo/search and /doc/*.txt for all agents; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -127,11 +127,11 @@
       "via": null,
       "note": "robots.txt disallows",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Centralna Baza Orzeczeń Sądów Administracyjnych (orzeczenia.nsa.gov.pl)",
         "url": "https://orzeczenia.nsa.gov.pl/",
         "evidence": "research/cee_balkans_turkey_cis.md + adapter pl.py",
-        "note": "robots.txt disallows /cbo/find, /cbo/search, /doc/*.txt"
+        "note": "robots.txt disallows /cbo/find, /cbo/search, /doc/*.txt; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {

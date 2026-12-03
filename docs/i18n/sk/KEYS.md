@@ -8,7 +8,7 @@ Takmer každý zdroj vo Fontes funguje bez kľúča. Štyri potrebujú bezplatn�
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francúzsko: Judilibre (súdne rozhodnutia) a Légifrance (právne predpisy) | Francúzsko je vypnuté. `list_jurisdictions` ho zobrazuje ako neaktívne. |
 | `WLM_US_GOVINFO_KEY` | Spojené štáty: vyhľadávanie govinfo (rozhodnutia federálnych súdov, Statutes at Large, public laws) | Fontes použije spoločný `DEMO_KEY`: približne 10 vyhľadávaní denne na IP adresu. Otvorenie známeho rozhodnutia a US Code kľúč nepotrebujú. |
-| `WLM_US_COURTLISTENER_KEY` | Súdy amerických štátov (`us-states`): rozhodnutia najvyšších a odvolacích súdov všetkých 50 štátov a DC z CourtListener | Bez neho sú rozhodnutia CourtListener vypnuté (`list_jurisdictions` ich zobrazuje ako neaktívne). Súdy Illinois, South Dakota, Washington, West Virginia a Virginia a staršie rozhodnutia z databázy Lexifina stále odpovedajú. |
+| `WLM_US_COURTLISTENER_KEY` | Súdy amerických štátov (`us-states`): rozhodnutia najvyšších a odvolacích súdov všetkých 50 štátov a DC z CourtListener | Bez neho sú rozhodnutia CourtListener vypnuté (`list_jurisdictions` ich zobrazuje ako neaktívne). Súdy Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, Nové Mexiko, Rhode Island, District of Columbia, Colorado, Connecticut, Ohio, Wyoming a Delaware a staršie rozhodnutia z databázy Lexifina stále odpovedajú. |
 | `WLM_NZ_LEGISLATION_KEY` | Nový Zéland: právne predpisy z kancelárie Parliamentary Counsel Office (legislation.govt.nz), oficiálneho vydavateľa | Nový Zéland stále odpovedá zo záznamu Lexifiny, ako predtým (nie oficiálny vydavateľ a môže zaostávať). |
 | `WLM_NZ_OPENLAW_KEY` | Nový Zéland: súdne rozhodnutia z OpenLaw NZ (neoficiálne; platia podmienky OpenLaw; nekomerčné použitie). Kópia končí v januári 2024 (odvolania ACC na District Court: august 2019) | Súdne rozhodnutia Nového Zélandu sú vypnuté. |
 | `WLM_US_NY_KEY` | Zákony štátu New York (NYS Laws) zo stránky NY Senate Open Legislation, legislation.nysenate.gov | Zákony štátu New York sa aj naďalej čerpajú z databázy Lexifina (nie od oficiálneho vydavateľa a môže zaostávať). |
@@ -182,7 +182,7 @@ Prázdna hodnota sa počíta ako žiadny kľúč.
 Toto nie je kľúč API a inštalátor ho nenastavuje. **Nastavte ho iba vtedy, ak toto povolenie
 máte sami.**
 
-Niektoré zdroje sú predvolene vypnuté, pretože ich podmienky, alebo robots.txt webovej stránky, zakazujú
+Niektoré zdroje sú predvolene vypnuté, pretože ich písomné podmienky zakazujú
 automatizované použitie bez povolenia. Ak máte povolenie od vydavateľa, zdroj zapnete tak, že
 jeho kód pridáte do `WLM_PERMITTED`, oddelený čiarkami, v bloku `env`: `"WLM_PERMITTED": "in,de"`.
 
@@ -197,5 +197,5 @@ jeho kód pridáte do `WLM_PERMITTED`, oddelený čiarkami, v bloku `env`: `"WLM
 | `mu` | Maurícius: Najvyšší súd (supremecourt.govmu.org) |
 | `sg` | Singapur: súdne rozsudky (elitigation.sg) |
 
-Bez povolenia Fontes hlási: `Off by default (<code>): the terms or robots.txt of ... forbid
+Bez povolenia Fontes hlási: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

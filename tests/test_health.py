@@ -51,18 +51,17 @@ OK_REACH = {"status": 200, "latency": 0.5, "error": "", "wall": ""}
 
 def test_classify():
     cl = health.classify
-    assert cl(robots_blocked=[], reach=OK_REACH, calls=[_c("ok"), _c("ok", "get_decision")])[0] == "ok"
-    assert cl(robots_blocked=["https://x/s"], reach=OK_REACH, calls=[_c("ok")])[0] == "blocked"
-    assert cl(robots_blocked=[], reach=OK_REACH, calls=[_c("error")])[0] == "down"
-    assert cl(robots_blocked=[], reach=OK_REACH, calls=[_c("empty")])[0] == "degraded"
-    assert cl(robots_blocked=[], reach=OK_REACH, calls=[_c("ok"), _c("error", "get_decision")]) [0] == "degraded"
-    assert cl(robots_blocked=[], reach=OK_REACH, calls=[_c("ok", latency=45)])[1].startswith("slow")
-    assert cl(robots_blocked=[], reach=OK_REACH, calls=[_c("blocked")])[0] == "blocked"
+    assert cl(reach=OK_REACH, calls=[_c("ok"), _c("ok", "get_decision")])[0] == "ok"
+    assert cl(reach=OK_REACH, calls=[_c("error")])[0] == "down"
+    assert cl(reach=OK_REACH, calls=[_c("empty")])[0] == "degraded"
+    assert cl(reach=OK_REACH, calls=[_c("ok"), _c("error", "get_decision")]) [0] == "degraded"
+    assert cl(reach=OK_REACH, calls=[_c("ok", latency=45)])[1].startswith("slow")
+    assert cl(reach=OK_REACH, calls=[_c("blocked")])[0] == "blocked"
     walled = dict(OK_REACH, status=403, wall="captcha")
-    assert cl(robots_blocked=[], reach=walled, calls=[])[0] == "blocked"
-    assert cl(robots_blocked=[], reach=walled, calls=[_c("ok")])[0] == "degraded"    # API still works
-    assert cl(robots_blocked=[], reach={"status": None, "error": "timeout"}, calls=[])[0] == "down"
-    assert cl(robots_blocked=[], reach=OK_REACH, calls=[])[0] == "ok"
+    assert cl(reach=walled, calls=[])[0] == "blocked"
+    assert cl(reach=walled, calls=[_c("ok")])[0] == "degraded"    # API still works
+    assert cl(reach={"status": None, "error": "timeout"}, calls=[])[0] == "down"
+    assert cl(reach=OK_REACH, calls=[])[0] == "ok"
 
 
 def _report(when, *rows):
@@ -105,7 +104,7 @@ async def test_list_jurisdictions_shows_known_down(tmp_path, monkeypatch):
     monkeypatch.setattr(health, "_loaded", (0.0, {}))
     out = await server.list_jurisdictions("gb")
     assert "health check: down since 2026-11-09" in out
-    assert "health check: blocked" not in out                 # robots conflicts are maintainer-only
+    assert "health check: blocked" not in out                 # a bot wall is shown only to the maintainer
     monkeypatch.delenv("WLM_HEALTH")
     monkeypatch.setattr(health, "_loaded", (0.0, {}))
     assert "health check" not in await server.list_jurisdictions("gb")
@@ -115,3 +114,101 @@ def test_source_probe_field_is_optional_and_hashable():
     s = Source("X", "https://x.example", covers=("caselaw",), probe={"caselaw_query": "a"})
     assert s.probe["caselaw_query"] == "a" and Source("Y", "https://y").probe == {}
     hash(s)
+
+
+def test_nl_legislation_marks_documented_api():
+    from world_legal_mcp.jurisdictions.nl import Netherlands
+    src = {s.name.split()[0]: s for s in Netherlands.sources}
+    assert src["wetten.overheid.nl"].documented_api.startswith("https://data.overheid.nl/")
+    assert src["rechtspraak.nl"].documented_api == ""
+    assert Source("Y", "https://y").documented_api == ""
+
+
+def test_classify_answered_counts_api_host_status_as_reachable():
+    cl = health.classify
+    for st in (401, 403, 404):
+        r = {"status": st, "error": "", "wall": "", "latency": 0.3}
+        assert cl(reach=r, calls=[])[0] == "down"                      # default unchanged
+        assert cl(reach=r, calls=[], answered=True)[0] == "ok"
+    walled = {"status": 403, "error": "", "wall": "cloudflare challenge", "latency": 0.3}
+    assert cl(reach=walled, calls=[], answered=True)[0] == "blocked"
+    assert cl(reach={"status": 502, "error": "", "wall": ""}, calls=[], answered=True)[0] == "down"
+    assert cl(reach={"status": None, "error": "ConnectError"}, calls=[], answered=True)[0] == "down"
+
+
+def _health_script():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("health_script", Path(__file__).parents[1] / "scripts" / "health.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+async def _check_with(monkeypatch, source, status):
+    hs = _health_script()
+    reached, robots = [], []
+
+    async def fake_reach(url):
+        reached.append(url)
+        return {"status": status, "latency": 0.1, "error": "", "wall": ""}
+
+    async def fake_robots(urls):
+        robots.append(list(urls))
+        return [], []
+
+    monkeypatch.setattr(hs, "reach", fake_reach)
+    monkeypatch.setattr(hs, "robots_check", fake_robots)
+
+    async def no_probe(*a, **k):
+        return [], []
+
+    monkeypatch.setattr(hs, "probe", no_probe)
+    j = type("J", (), {"code": "zz", "sources": (source,), "samples": {}})()
+    row = await hs.check_source(j, source, "now")
+    return row, reached, robots
+
+
+async def test_reach_override_used_for_probe_and_robots(monkeypatch):
+    s = Source("X API", "https://www.x.example", covers=("caselaw",), probe={"reach": "https://api.x.example/"})
+    row, reached, robots = await _check_with(monkeypatch, s, 401)
+    assert reached == ["https://api.x.example/"] and robots[0] == ["https://api.x.example/"]
+    assert row["status"] == "ok" and row["http_status"] == 401 and row["probe"] == "url"
+
+
+async def test_reach_default_unchanged(monkeypatch):
+    s = Source("X", "https://www.x.example", covers=("caselaw",))
+    row, reached, robots = await _check_with(monkeypatch, s, 401)
+    assert reached == ["https://www.x.example"] and robots[0] == ["https://www.x.example"]
+    assert row["status"] == "down"
+
+
+def test_fr_sources_probe_the_piste_host_keyless():
+    from world_legal_mcp.jurisdictions.fr import France
+    for s in France.sources:
+        if "PISTE" in s.name:
+            assert s.probe == {"reach": "https://api.piste.gouv.fr/"}
+
+
+async def test_robots_disallow_is_information_not_blocked(monkeypatch):
+    hs = _health_script()
+
+    async def fake_reach(url):
+        return {"status": 200, "latency": 0.1, "error": "", "wall": ""}
+
+    async def fake_robots(urls):
+        return list(urls), []
+
+    async def one_probe(*a, **k):
+        return [{"method": "search_caselaw", "kind": "ok", "detail": "d", "latency": 0.1,
+                 "urls": ["https://x.example/api"]}], []
+
+    monkeypatch.setattr(hs, "reach", fake_reach)
+    monkeypatch.setattr(hs, "robots_check", fake_robots)
+    monkeypatch.setattr(hs, "probe", one_probe)
+    s = Source("X", "https://x.example", covers=("caselaw",), probe={"caselaw_query": "a"})
+    j = type("J", (), {"code": "zz", "sources": (s,), "samples": {}})()
+    row = await hs.check_source(j, s, "now")
+    assert row["status"] == "ok"
+    assert "robots.txt: disallows https://x.example (information; not applied)" in row["detail"]
+    assert row["http_status"] == 200            # the landing URL is fetched although robots.txt disallows it

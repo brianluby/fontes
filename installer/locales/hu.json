@@ -63,7 +63,7 @@
  "bug_why_http": "a jelentésfogadó szolgáltatás HTTP {status} választ adott",
  "bug_why_no_dialog": "ez az alkalmazás nem tud megerősítést kérni Öntől",
  "bug_sent": "Elküldve. Köszönjük.",
- "mcpb_description": "Bírósági határozatok és jogszabályok állami és bírósági webhelyekről, 125 joghatóságban, élőben lekérve, az eredetire mutató hivatkozással. A jogszabályok korábbi változatai és 91 további ország a Lexifina nyilvántartásából származik (nem a hivatalos kiadótól), elkülönítve.",
+ "mcpb_description": "Bírósági határozatok és jogszabályok állami és bírósági webhelyekről, 130 joghatóságban, élőben lekérve, az eredetire mutató hivatkozással. A jogszabályok korábbi változatai és 86 további ország a Lexifina nyilvántartásából származik (nem a hivatalos kiadótól), elkülönítve.",
  "mcpb_long_description": "A Fontes a bírósági határozatokat és a jogszabályokat abban a pillanatban kéri le közvetlenül a hivatalos forrásokból, amikor Ön kérdez, és minden találat az eredetire hivatkozik. Ez a bővítmény egy kis indítóprogram: első induláskor letölti a Fontest a PyPI-ról az uv segítségével, ezután pedig naponta egyszer a háttérben naprakészen tartja, és mindig visszaáll az utolsó működő verzióra.",
  "mcpb_keywords": "jog,ítélkezési gyakorlat,jogszabályok,jogi kutatás,hivatalos források",
  "mcpb_tool_list_jurisdictions": "Felsorolja a lefedett joghatóságokat, azok forrásait, eszközeit és szűrőit.",

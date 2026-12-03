@@ -8,7 +8,7 @@
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | فرانسه: Judilibre (آرای دادگاه‌ها) و Légifrance (قوانین و مقررات) | فرانسه خاموش است. `list_jurisdictions` آن را غیرفعال نشان می‌دهد. |
 | `WLM_US_GOVINFO_KEY` | ایالات متحده: جست‌وجوی govinfo (آرای دادگاه‌های فدرال، Statutes at Large، قوانین عمومی) | Fontes از `DEMO_KEY` مشترک استفاده می‌کند: حدود ۱۰ جست‌وجو در روز برای هر نشانی IP. باز کردن یک رأی مشخص و US Code به کلید نیاز ندارند. |
-| `WLM_US_COURTLISTENER_KEY` | دادگاه‌های ایالتی ایالات متحده (`us-states`): آرای دادگاه‌های عالی و تجدیدنظر هر ۵۰ ایالت و DC، از CourtListener | آرای CourtListener غیرفعال‌اند (`list_jurisdictions` آن‌ها را غیرفعال نشان می‌دهد). دادگاه‌های Illinois، South Dakota، Washington، West Virginia و Virginia و آرای قدیمی‌تر از ثبت Lexifina همچنان پاسخ می‌دهند. |
+| `WLM_US_COURTLISTENER_KEY` | دادگاه‌های ایالتی ایالات متحده (`us-states`): آرای دادگاه‌های عالی و تجدیدنظر هر ۵۰ ایالت و DC، از CourtListener | آرای CourtListener غیرفعال‌اند (`list_jurisdictions` آن‌ها را غیرفعال نشان می‌دهد). دادگاه‌های Illinois، South Dakota، Washington، West Virginia، Virginia، مونتانا، مین، آیووا، نیومکزیکو، رود آیلند، ناحیه کلمبیا، کلرادو، کانکتیکت، اوهایو، وایومینگ و دلاور و آرای قدیمی‌تر از ثبت Lexifina همچنان پاسخ می‌دهند. |
 | `WLM_NZ_LEGISLATION_KEY` | نیوزیلند: قانون‌گذاری Parliamentary Counsel Office (legislation.govt.nz)، ناشر رسمی | نیوزیلند همچنان مانند قبل از ثبت Lexifina پاسخ داده می‌شود (ناشر رسمی نیست و ممکن است عقب باشد). |
 | `WLM_NZ_OPENLAW_KEY` | آرای دادگاه‌های نیوزیلند از OpenLaw NZ (غیررسمی؛ شرایط OpenLaw اعمال می‌شود؛ استفاده غیرتجاری). نسخه در ژانویه ۲۰۲۴ تمام می‌شود (تجدیدنظرخواهی‌های ACC در دادگاه ناحیه: اوت ۲۰۱۹) | آرای دادگاه‌های نیوزیلند خاموش است. |
 | `WLM_US_NY_KEY` | قوانین نیویورک (NYS Laws) از سایت NY Senate Open Legislation، legislation.nysenate.gov | قوانین نیویورک همچنان از ثبت Lexifina پاسخ داده می‌شوند (ناشر رسمی نیست و ممکن است عقب باشد). |
@@ -178,7 +178,7 @@ CourtListener را [Free Law Project](https://free.law) اداره می‌کند
 این یک کلید API نیست و نصب‌کننده آن را تنظیم نمی‌کند. **فقط در صورتی آن را تنظیم کنید که خودتان آن
 اجازه را داشته باشید.**
 
-برخی منابع به‌طور پیش‌فرض خاموش هستند، زیرا شرایط آن‌ها، یا robots.txt یک صفحه وب، استفاده خودکار بدون
+برخی منابع به‌طور پیش‌فرض خاموش هستند، زیرا شرایط نوشته‌ی آن‌ها استفاده خودکار بدون
 اجازه را ممنوع می‌کند. اگر از ناشر اجازه دارید، یک منبع را با افزودن کد آن به
 `WLM_PERMITTED`، جداشده با ویرگول، در بلوک `env` روشن کنید: `"WLM_PERMITTED": "in,de"`.
 
@@ -193,5 +193,5 @@ CourtListener را [Free Law Project](https://free.law) اداره می‌کند
 | `mu` | موریس: دیوان عالی (supremecourt.govmu.org) |
 | `sg` | سنگاپور: احکام دادگاه‌ها (elitigation.sg) |
 
-بدون اجازه، Fontes می‌گوید: `Off by default (<code>): the terms or robots.txt of ... forbid
+بدون اجازه، Fontes می‌گوید: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

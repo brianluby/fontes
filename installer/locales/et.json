@@ -63,7 +63,7 @@
  "bug_why_http": "aruandeteenus vastas HTTP {status}",
  "bug_why_no_dialog": "see rakendus ei saa teilt kinnitust küsida",
  "bug_sent": "Saadetud. Aitäh.",
- "mcpb_description": "Kohtulahendid ja õigusaktid valitsuste ja kohtute veebisaitidelt 125 jurisdiktsioonis, hangitud reaalajas, koos lingiga originaalile. Seaduste varasemad versioonid ja veel 91 riiki tulevad Lexifina registrist (see ei ole ametlik avaldaja).",
+ "mcpb_description": "Kohtulahendid ja õigusaktid valitsuste ja kohtute veebisaitidelt 130 jurisdiktsioonis, hangitud reaalajas, koos lingiga originaalile. Seaduste varasemad versioonid ja veel 86 riiki tulevad Lexifina registrist (see ei ole ametlik avaldaja).",
  "mcpb_long_description": "Fontes toob kohtulahendid ja õigusaktid reaalajas ametlikest allikatest sel hetkel, kui te küsite, ja iga tulemus viitab originaalile. See laiendus on väike käivitaja: esimesel käivitamisel laadib see Fontese uv abil PyPI-st alla ning hoiab seda seejärel kord päevas taustal ajakohasena, minnes alati tagasi viimasele töötanud versioonile.",
  "mcpb_keywords": "õigus,kohtupraktika,õigusaktid,õigusalane uurimistöö,ametlikud allikad",
  "mcpb_tool_list_jurisdictions": "Loetle kaetud jurisdiktsioonid, nende allikad, tööriistad ja filtrid.",

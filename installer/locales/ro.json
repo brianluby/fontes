@@ -63,7 +63,7 @@
  "bug_why_http": "serviciul de raportare a răspuns HTTP {status}",
  "bug_why_no_dialog": "această aplicație nu vă poate cere confirmarea",
  "bug_sent": "Trimis. Vă mulțumim.",
- "mcpb_description": "Hotărâri judecătorești și legislație de pe site-urile autorităților publice și ale instanțelor din 125 de jurisdicții, preluate în timp real, cu un link către original. Versiunile anterioare ale legilor și 91 de țări suplimentare vin din registrul Lexifina (nu de la editorul oficial).",
+ "mcpb_description": "Hotărâri judecătorești și legislație de pe site-urile autorităților publice și ale instanțelor din 130 de jurisdicții, preluate în timp real, cu un link către original. Versiunile anterioare ale legilor și 86 de țări suplimentare vin din registrul Lexifina (nu de la editorul oficial).",
  "mcpb_long_description": "Fontes preia hotărâri judecătorești și legislație în timp real din surse oficiale, în momentul în care le solicitați, iar fiecare rezultat are un link către original. Această extensie este un mic program de lansare: la prima pornire descarcă Fontes din PyPI cu uv, iar apoi îl actualizează o dată pe zi în fundal, revenind întotdeauna la ultima versiune care a funcționat.",
  "mcpb_keywords": "drept,jurisprudență,legislație,cercetare juridică,surse oficiale",
  "mcpb_tool_list_jurisdictions": "Listează jurisdicțiile acoperite, sursele, instrumentele și filtrele lor.",

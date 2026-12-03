@@ -8,7 +8,7 @@ Fontes’ning deyarli har bir manbasi kalitsiz ishlaydi. Toʻrtasiga bepul kalit
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Fransiya: Judilibre (sud qarorlari) va Légifrance (qonunchilik) | Fransiya oʻchiq. `list_jurisdictions` uni nofaol deb koʻrsatadi. |
 | `WLM_US_GOVINFO_KEY` | Amerika Qoʻshma Shtatlari: govinfo qidiruvi (federal sud qarorlari, Statutes at Large, public laws) | Fontes umumiy `DEMO_KEY` dan foydalanadi: har bir IP manzil uchun kuniga taxminan 10 ta qidiruv. Maʼlum qarorni ochish va US Code uchun kalit kerak emas. |
-| `WLM_US_COURTLISTENER_KEY` | AQSh shtatlari sudlari (`us-states`): CourtListener’dan barcha 50 shtat va DC ning oliy va apellyatsiya sudlari qarorlari | Usiz CourtListener qarorlari oʻchiq (`list_jurisdictions` ularni nofaol deb koʻrsatadi). Illinoys, Janubiy Dakota, Washington, West Virginia va Virginia sudlari hamda Lexifina yozuvidagi eski qarorlar hali ham javob beradi. |
+| `WLM_US_COURTLISTENER_KEY` | AQSh shtatlari sudlari (`us-states`): CourtListener’dan barcha 50 shtat va DC ning oliy va apellyatsiya sudlari qarorlari | Usiz CourtListener qarorlari oʻchiq (`list_jurisdictions` ularni nofaol deb koʻrsatadi). Illinoys, Janubiy Dakota, Washington, West Virginia, Virginia, Montana, Men, Ayova, Nyu-Meksiko, Rod-Aylend, Kolumbiya okrugi, Kolorado, Konnektikut, Ogayo, Vayoming va Delaver sudlari hamda Lexifina yozuvidagi eski qarorlar hali ham javob beradi. |
 | `WLM_NZ_LEGISLATION_KEY` | Yangi Zelandiya: qonunchilik Parliamentary Counsel Office dan (legislation.govt.nz), rasmiy nashriyotdan | Yangi Zelandiya hali ham Lexifina yozuvidan javob beradi, oldingidek (rasmiy nashriyot emas, va u kechikishi mumkin). |
 | `WLM_NZ_OPENLAW_KEY` | Yangi Zelandiya sud qarorlari OpenLaw NZ dan (rasmiy emas; OpenLaw shartlari qoʻllaniladi; tijorat maqsadida boʻlmagan foydalanish). Nusxa 2024-yil yanvarida tugaydi (District Court dagi ACC apellyatsiyalari: 2019-yil avgust) | Yangi Zelandiya sud qarorlari oʻchiq emas. |
 | `WLM_US_NY_KEY` | Nyu-York qonunchiligi (NYS Laws) NY Senate Open Legislation saytidan, legislation.nysenate.gov | Nyu-York qonunlari hali ham Lexifina yozuvidan javob beradi (rasmiy nashr etuvchi emas va kechikishi mumkin). |
@@ -187,7 +187,7 @@ Boʻsh qiymat kalit yoʻqligi bilan bir xil.
 Bu API kaliti emas va oʻrnatuvchi uni oʻrnatmaydi. **Uni faqat oʻzingizda shu ruxsat boʻlsa
 oʻrnating.**
 
-Baʼzi manbalar sukut boʻyicha oʻchiq, chunki ularning shartlari, yoki veb-sahifaning robots.txt fayli, ruxsatsiz
+Baʼzi manbalar sukut boʻyicha oʻchiq, chunki ularning yozma shartlari ruxsatsiz
 avtomatlashtirilgan foydalanishni taqiqlaydi. Agar nashriyotchining ruxsati boʻlsa, manbani uning
 kodini `env` blokidagi `WLM_PERMITTED` ga vergul bilan ajratib qoʻshish orqali yoqing:
 `"WLM_PERMITTED": "in,de"`.
@@ -203,5 +203,5 @@ kodini `env` blokidagi `WLM_PERMITTED` ga vergul bilan ajratib qoʻshish orqali 
 | `mu` | Mavrikiy: Oliy sud (supremecourt.govmu.org) |
 | `sg` | Singapur: sud qarorlari (elitigation.sg) |
 
-Ruxsatsiz Fontes shunday xabar beradi: `Off by default (<code>): the terms or robots.txt of ... forbid
+Ruxsatsiz Fontes shunday xabar beradi: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

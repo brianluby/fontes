@@ -43,10 +43,10 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <li><a href="https://www.cdep.ro/ords/pls/dic/site.page?id=339">Camera Deputaţilor, Constituţia României (cdep.ro), revised text 2003</a>: legislation</li>
 </ul>
 <h2>What it covers</h2>
-<p>ÎCCJ decisions by scj.ro id only (robots.txt blocks scj.ro search). Legislation: index search on cdep.ro (number, date, status, Monitorul Oficial); full text only for the Constitution (id 15346, revised 2003). Other texts: legislatie.just.ro is unreachable/down. CCR and ReJust sit behind bot checks.</p>
+<p>ÎCCJ decisions by scj.ro id only (robots.txt disallows scj.ro search: information, not applied; no search adapter built). Legislation: index search on cdep.ro (number, date, status, Monitorul Oficial); full text only for the Constitution (id 15346, revised 2003). Other texts: legislatie.just.ro is unreachable/down. CCR and ReJust sit behind bot checks.</p>
 <h2>What it does not cover</h2>
 <ul>
-<li>ÎCCJ case-law search: robots.txt disallows scj.ro&#x27;s /home/getpage, so decisions are fetched by id only</li>
+<li>ÎCCJ case-law search: robots.txt disallows scj.ro&#x27;s /home/getpage (information, not applied); no search adapter built, so decisions are fetched by id only</li>
 <li>Text of laws, codes and ordinances (consolidated and as published; the Constitution is covered): legislatie.just.ro drops our HTTPS connections and its SOAP search backend is down (2026-11-05, rechecked 2026-11-10)</li>
 <li>Constitutional Court (ccr.ro) and iccj.ro: &#x27;Verifying your browser&#x27; bot check</li>
 <li>Lower courts (ReJust, all courts): Blazor app behind a Cloudflare Turnstile bot check</li>

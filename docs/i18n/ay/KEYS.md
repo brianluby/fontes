@@ -8,7 +8,7 @@ Fontes ukan niya taqi jalsunakax jan llavempiw irnaqi. Pusix mä inaki llaveniw 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francia: Judilibre (taripäwinaka), Légifrance (kamachinaka) | Francia jiwt'atawa. `list_jurisdictions` ukax jan irnaqir ukham uñacht'ayi. |
 | `WLM_US_GOVINFO_KEY` | Estados Unidos: govinfo thaqaña (federal taripañ utanakan opinionanakapa, Statutes at Large, public laws) | Fontes ukax chikat apnaqat `DEMO_KEY` apnaqi: sapa uru sapa IP direccionatak niya 10 thaqäwi. Uñt'at taripäw jist'araña, US Code ukanakax janiw llave munkiti. |
-| `WLM_US_COURTLISTENER_KEY` | Estados Unidos ukan estadonakapan taripañ utanakapa (`us-states`): 50 estadonakan DC ukan jach'a ukat apelación taripañ utanakapan opinionanakapa, CourtListener ukat | CourtListener ukan opinionanakapax jan irnaqiwa (`list_jurisdictions` ukax jan irnaqir uñacht'ayi). Illinois, South Dakota, Washington, West Virginia ukat Virginia tribunalanakax, nayrïr taripañanakax Lexifina ukan qillqatapat, mayampis jawsañ utjaraki. |
+| `WLM_US_COURTLISTENER_KEY` | Estados Unidos ukan estadonakapan taripañ utanakapa (`us-states`): 50 estadonakan DC ukan jach'a ukat apelación taripañ utanakapan opinionanakapa, CourtListener ukat | CourtListener ukan opinionanakapax jan irnaqiwa (`list_jurisdictions` ukax jan irnaqir uñacht'ayi). Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, Nuevo México, Rhode Island, Distrito de Columbia, Colorado, Connecticut, Ohio, Wyoming ukat Delaware tribunalanakax, nayrïr taripañanakax Lexifina ukan qillqatapat, mayampis jawsañ utjaraki. |
 | `WLM_NZ_LEGISLATION_KEY` | Nueva Zelanda: kamachinaka Parliamentary Counsel Office ukat (legislation.govt.nz), oficial editor | Nueva Zelanda mayjt'ampiw Lexifina ukan qillqatapat jawsatarakiwa, nayrjamaw (janiw oficial editorakiti, ukat qhipat sarañapawa). |
 | `WLM_NZ_OPENLAW_KEY` | Nueva Zelanda ukan qillqatanakapa OpenLaw NZ ukat (janiw oficial; OpenLaw kamachinakax lurasiwa; janiw comercial lurañakiti). Qillqata 2024 Enero phajsinakan tukuyi (ACC apelaciones District Court ukan: 2019 Agosto) | Nueva Zelanda ukan qillqatanakax apaqatawa. |
 | `WLM_US_NY_KEY` | Nueva York ukan kamachinakapa (NYS Laws) NY Senate Open Legislation qhanat, legislation.nysenate.gov | Nueva York ukan kamachinakapax mayampiw Lexifina qillqatat jawsatarakiwa (janiw oficial editoramp, qhipharu sarañapachawa). |
@@ -192,8 +192,7 @@ Mä ch'usa valorax jan llave ukham jakhutawa.
 Akax janiw mä API llavekiti, instaladorasti janiw uchkiti. **Uka permiso pachpa utjkätam
 ukhakiw uchañama.**
 
-Yaqhip jalsunakax nayratpach jiwt'atawa, condicionanakapas jan ukax web página robots.txt ukas jan
-permisompi automatizado apnaqañ jark'i. Uñt'ayirin permisop utjkätam ukhaxa, mä jalsu
+Yaqhip jalsunakax nayratpach jiwt'atawa, qillqat condicionanakapas jan permisompi automatizado apnaqañ jark'i. Uñt'ayirin permisop utjkätam ukhaxa, mä jalsu
 naktayam códigop `WLM_PERMITTED` ukar yapxatasa, comampi jaljata, `env` bloque ukana:
 `"WLM_PERMITTED": "in,de"`.
 
@@ -208,5 +207,5 @@ naktayam códigop `WLM_PERMITTED` ukar yapxatasa, comampi jaljata, `env` bloque 
 | `mu` | Mauricio: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapur: taripañ utanakan taripäwinakapa (elitigation.sg) |
 
-Jan permisompixa, Fontes ukax siwa: `Off by default (<code>): the terms or robots.txt of ... forbid
+Jan permisompixa, Fontes ukax siwa: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

@@ -6,8 +6,8 @@
 
 Một máy chủ MCP miễn phí, mã nguồn mở (Apache 2.0). Fontes cho phép mọi ứng dụng hỗ trợ Model Context
 Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI và các ứng dụng khác) tìm kiếm bản án và
-văn bản quy phạm pháp luật trực tiếp trên các trang web của tòa án và cơ quan nhà nước ở 125 phạm vi tài phán và các tòa án
-quốc tế, cùng 91 quốc gia khác qua hồ sơ của Lexifina (xem bên dưới). Mọi kết quả đều nêu tên nguồn và dẫn liên kết tới bản gốc.
+văn bản quy phạm pháp luật trực tiếp trên các trang web của tòa án và cơ quan nhà nước ở 130 phạm vi tài phán và các tòa án
+quốc tế, cùng 86 quốc gia khác qua hồ sơ của Lexifina (xem bên dưới). Mọi kết quả đều nêu tên nguồn và dẫn liên kết tới bản gốc.
 
 ## Các văn bản có phải là bản chính thức không?
 
@@ -25,11 +25,11 @@ bạn trích dẫn bất cứ điều gì, hãy kiểm tra bản công bố chí
 
 ## Fontes bao quát những phạm vi tài phán nào, và ở mức độ nào?
 
-125 adapter: 108 quốc gia thành viên Liên Hợp Quốc, Hồng Kông, Kosovo, Palestine, Đài Loan, Tòa án DIFC, các tòa án tiểu bang Hoa Kỳ và 11 tòa án và cơ quan quốc tế (như Tòa án Nhân quyền châu Âu, EU, Tòa án Công lý
+130 adapter: 113 quốc gia thành viên Liên Hợp Quốc, Hồng Kông, Kosovo, Palestine, Đài Loan, Tòa án DIFC, các tòa án tiểu bang Hoa Kỳ và 11 tòa án và cơ quan quốc tế (như Tòa án Nhân quyền châu Âu, EU, Tòa án Công lý
 Quốc tế (ICJ) và WTO).
 
 Phạm vi bao quát khác nhau rất nhiều. Theo một tiêu chí chặt chẽ (các án lệ của tòa án chung cấp cao nhất, hoặc
-hiến pháp và các đạo luật chính, được truy cập đầy đủ), 72 trên 125 được tính là đã bao quát.
+hiến pháp và các đạo luật chính, được truy cập đầy đủ), 72 trên 130 được tính là đã bao quát.
 [COVERAGE.md](../../COVERAGE.md) liệt kê, với từng phạm vi tài phán, những gì Fontes truy cập được, những gì không,
 và lý do.
 
@@ -43,7 +43,7 @@ Với hầu hết mọi phạm vi tài phán, không. Một số nguồn cần k
 - **Hoa Kỳ:** tùy chọn. Tìm kiếm án lệ hoạt động không cần khóa, nhưng khóa demo dùng chung
   chỉ cho phép khoảng 10 lượt tìm kiếm mỗi ngày cho mỗi địa chỉ IP. Một khóa api.data.gov miễn phí trong
   `WLM_US_GOVINFO_KEY` sẽ nâng giới hạn này.
-- **Tòa án tiểu bang Hoa Kỳ:** một phần. Phán quyết của tòa tối cao và tòa phúc thẩm các tiểu bang (`us-states`) lấy từ CourtListener khi bạn đặt `WLM_US_COURTLISTENER_KEY` bằng API token miễn phí của riêng bạn. Tòa án Illinois, South Dakota, Washington, West Virginia và Virginia được đọc trực tiếp từ trang của tòa, còn các quyết định cũ hơn lấy từ bản ghi của Lexifina, không cần khóa. CourtListener do tổ chức phi lợi nhuận Free Law Project vận hành; đây không phải nguồn chính thức, và mọi câu trả lời đều nêu rõ điều đó.
+- **Tòa án tiểu bang Hoa Kỳ:** một phần. Phán quyết của tòa tối cao và tòa phúc thẩm các tiểu bang (`us-states`) lấy từ CourtListener khi bạn đặt `WLM_US_COURTLISTENER_KEY` bằng API token miễn phí của riêng bạn. Tòa án Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Quận Columbia, Colorado, Connecticut, Ohio, Wyoming và Delaware được đọc trực tiếp từ trang của tòa, còn các quyết định cũ hơn lấy từ bản ghi của Lexifina, không cần khóa. CourtListener do tổ chức phi lợi nhuận Free Law Project vận hành; đây không phải nguồn chính thức, và mọi câu trả lời đều nêu rõ điều đó.
 - **New Zealand:** tùy chọn. Không có khóa, luật New Zealand vẫn trả lời từ bản ghi của Lexifina như trước. Với `WLM_NZ_LEGISLATION_KEY` (khóa miễn phí của riêng bạn từ Parliamentary Counsel Office, gửi email tới contact@pco.govt.nz), Fontes đọc từ legislation.govt.nz. Khóa mang tính cá nhân và chỉ được gửi tới trang đó và API của trang.
 - **New Zealand, phán quyết của tòa án:** tùy chọn. Với `WLM_NZ_OPENLAW_KEY` (khóa miễn phí của riêng bạn từ https://www.openlaw.nz/api-key), Fontes có thể tìm kiếm và đọc các phán quyết của tòa án New Zealand từ OpenLaw NZ. Điều khoản của OpenLaw được áp dụng, việc sử dụng không vì mục đích thương mại, và nguồn không chính thức. Bản sao kết thúc vào tháng 1 năm 2024 (kháng cáo ACC tại District Court: tháng 8 năm 2019). Khóa chỉ được gửi tới api.openlaw.nz.
 - **Luật New York:** tùy chọn. New York cần khóa miễn phí riêng của bạn từ trang NY Senate Open Legislation (legislation.nysenate.gov). Đặt khóa làm `WLM_US_NY_KEY` thì Fontes đọc các đạo luật New York từ trang đó; không có khóa, chúng vẫn được trả lời từ hồ sơ của Lexifina. Khóa được gửi trong địa chỉ web tới legislation.nysenate.gov, phương thức duy nhất được API ghi chép, và không gửi đi nơi nào khác. Người duy trì Fontes đã đọc trang điều khoản của New York vào ngày 2026-12-02 và không thấy điều gì hạn chế việc sử dụng này.
@@ -58,11 +58,11 @@ mới thay đổi được (khi đó hãy đặt `WLM_PERMITTED=<codes>`).
 
 ## Các phiên bản cũ và các quốc gia bổ sung đến từ đâu?
 
-Từ [Lexifina](https://github.com/lexifina/global-law), đơn vị lưu giữ pháp luật của khoảng 200 quốc gia dưới dạng lịch sử git: mỗi thay đổi là một commit ghi ngày nó có hiệu lực. Fontes đọc dữ liệu này qua máy chủ miễn phí của Lexifina. Hai công cụ dùng nó: `get_law_on_date` (một điều khoản có hiệu lực vào một ngày, kể cả trong quá khứ, cùng đạo luật sửa đổi gần nhất) và `get_law_history` (mọi đạo luật đã sửa đổi một điều khoản, hoặc thay đổi từng từ giữa hai ngày). Fontes cũng đọc theo cách này 91 quốc gia và vùng lãnh thổ khác, chỉ cho văn bản pháp luật (ví dụ Nam Phi, Kenya, Mexico, New Zealand, Nga, Hàn Quốc, Bỉ, Lithuania, Ukraine, Malaysia, Thái Lan và Ả Rập Xê Út). Chúng tách biệt với 125 phạm vi tài phán có phạm vi bao quát chính thức trực tiếp, và phạm vi bao quát của từng quốc gia khác nhau rất nhiều (hồ sơ quốc gia của Kenya có 9 đạo luật). Các đạo luật của Ấn Độ cũng đến từ hồ sơ của Lexifina, vì điều khoản của India Code cấm truy cập tự động; các phán quyết của Tòa án Tối cao Ấn Độ thì trực tiếp.
+Từ [Lexifina](https://github.com/lexifina/global-law), đơn vị lưu giữ pháp luật của khoảng 200 quốc gia dưới dạng lịch sử git: mỗi thay đổi là một commit ghi ngày nó có hiệu lực. Fontes đọc dữ liệu này qua máy chủ miễn phí của Lexifina. Hai công cụ dùng nó: `get_law_on_date` (một điều khoản có hiệu lực vào một ngày, kể cả trong quá khứ, cùng đạo luật sửa đổi gần nhất) và `get_law_history` (mọi đạo luật đã sửa đổi một điều khoản, hoặc thay đổi từng từ giữa hai ngày). Fontes cũng đọc theo cách này 86 quốc gia và vùng lãnh thổ khác, chỉ cho văn bản pháp luật (ví dụ Ghana, Kenya, Sri Lanka, Kazakhstan, Nga, Hàn Quốc, Bỉ, Lithuania, Ukraine, Malaysia, Thái Lan và Ả Rập Xê Út). Chúng tách biệt với 130 phạm vi tài phán có phạm vi bao quát chính thức trực tiếp, và phạm vi bao quát của từng quốc gia khác nhau rất nhiều (hồ sơ quốc gia của Kenya có 9 đạo luật). Các đạo luật của Ấn Độ cũng đến từ hồ sơ của Lexifina, vì điều khoản của India Code cấm truy cập tự động; các phán quyết của Tòa án Tối cao Ấn Độ thì trực tiếp.
 
-Lexifina không phải là bên công bố chính thức, và hồ sơ của họ không trực tiếp: Lexifina kiểm tra lại từng quốc gia theo thời gian, và báo cáo của chính họ ngày 2026-11-26 đếm 338 trên 383 khối pháp luật quốc gia không được kiểm tra trong 7 ngày gần nhất. Mọi câu trả lời đều nêu Lexifina là nguồn, dẫn liên kết tới trang của bên công bố chính thức và cho biết hồ sơ bao quát đến đâu.
+Lexifina không phải là bên công bố chính thức, và hồ sơ của họ không trực tiếp: Lexifina kiểm tra lại từng quốc gia theo thời gian. Mọi câu trả lời đều nêu Lexifina là nguồn, dẫn liên kết tới trang của bên công bố chính thức và cho biết hồ sơ bao quát đến đâu.
 
-Lexifina cho rằng văn bản pháp luật chính thức không được bảo hộ bản quyền, nên ở một số quốc gia họ sao chép các trang mà điều khoản hoặc robots.txt của chúng được chính Fontes tôn trọng. Fontes vẫn tôn trọng robots.txt đối với trang web và điều khoản của từng nguồn đối với mọi nội dung do chính Fontes tải về; nội dung đi qua Lexifina tuân theo đánh giá pháp lý riêng của Lexifina, được ghi theo từng quốc gia trong kho mã của họ. Một số nguồn có hạn chế (nguồn của Kenya là CC BY-NC). Từ khóa tìm kiếm, trích dẫn và ngày tháng của bạn được gửi tới máy chủ của Lexifina đối với các trường hợp này. Đặt `WLM_LEXIFINA=0` để tắt. Máy chủ miễn phí cho phép 60 lượt gọi mỗi phút và 10.000 lượt mỗi ngày trên mỗi địa chỉ internet; không cần khóa hay tài khoản. Fontes không liên kết với Lexifina.
+Lexifina cho rằng văn bản pháp luật chính thức không được bảo hộ bản quyền, nên ở một số quốc gia họ sao chép các trang mà điều khoản của chúng cấm Fontes sử dụng. Đối với mọi nội dung do chính Fontes tải về, Fontes giữ nguyên điều khoản bằng văn bản và giới hạn tần suất của từng nguồn; nội dung đi qua Lexifina tuân theo đánh giá pháp lý riêng của Lexifina, được ghi theo từng quốc gia trong kho mã của họ. Một số nguồn có hạn chế (nguồn của Kenya là CC BY-NC). Từ khóa tìm kiếm, trích dẫn và ngày tháng của bạn được gửi tới máy chủ của Lexifina đối với các trường hợp này. Đặt `WLM_LEXIFINA=0` để tắt. Máy chủ miễn phí cho phép 60 lượt gọi mỗi phút và 10.000 lượt mỗi ngày trên mỗi địa chỉ internet; không cần khóa hay tài khoản. Fontes không liên kết với Lexifina.
 
 ## Những gì rời khỏi máy tính của tôi?
 

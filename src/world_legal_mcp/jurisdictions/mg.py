@@ -299,7 +299,7 @@ class Madagascar(Jurisdiction):
         Source(name="CNLegis – Centre National LEGIS, Primature (cnlegis.gov.mg)", url=CNL,
                covers=("legislation",),
                licence="unknown; no terms of use published (footer: '© 2018 DIRCNLEGIS')",
-               commercial_use=None, ai_use=False, auth="none",
+               commercial_use=None, ai_use=None, auth="none",   # was False; no terms published (terms_url is robots.txt)
                rate_limit="unknown; 1.5 s spacing, no 429 seen in ~15 requests (2026-11)",
                terms_url="https://www.cnlegis.gov.mg/robots.txt"),
     )

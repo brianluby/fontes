@@ -65,12 +65,16 @@ class Source:
     covers: tuple[str, ...] = ()          # "caselaw", "legislation"
     licence: str = ""                     # e.g. "Open Government Licence v3.0"
     commercial_use: bool | None = None    # None = unknown / not stated
-    ai_use: bool | None = None            # False when robots/terms opt out of AI use
+    ai_use: bool | None = None            # False when the written terms opt out of AI use (an AI opt-out in robots.txt is only noted)
     auth: str = "none"                    # "none" | "free key" | "paid"
     rate_limit: str = ""                  # what we know + how + when, e.g. "~10 req/30 s per IP, 429 + Retry-After (measured 2026-11)"
     terms_url: str = ""
     warning: str = ""                     # shown on every response from this source, e.g. terms that need permission
-    needs_permission: bool = False        # terms/robots forbid automated use: off unless permitted (see blocked_sources)
+    repeat_warning: bool = False          # True: also put `warning` at the top of get_decision / get_legislation_text pages after the first
+    needs_permission: bool = False        # written terms forbid automated use: off unless permitted (see blocked_sources)
+    # URL of the publisher's own documentation of the API this adapter calls (quote it in the
+    # Source comment). Information only: it records which terms apply; robots.txt decides nothing.
+    documented_api: str = ""
     official: bool = True                 # False: private/NGO site or unofficial consolidation; every response says so
     # Known-good inputs that exercise THIS source, for scripts/health.py: the keys of
     # Jurisdiction.samples, plus "filters" (dict passed to the search, e.g. {"court": "aym_bb"}).

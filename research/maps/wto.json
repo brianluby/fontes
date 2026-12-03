@@ -15,11 +15,11 @@
       "via": "WTO dispute pages and dispute data files (www.wto.org)",
       "note": "status, adoption and key facts per dispute from the data files; DSB minutes not fetched",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "WTO Documents Online (docs.wto.org)",
         "url": "https://docs.wto.org/",
         "evidence": "fetched 2026-11-07: docs.wto.org robots.txt 'User-agent: * Disallow: /'",
-        "note": "missing part = DSB minutes and decisions (WT/DSB/M/*), held on docs.wto.org"
+        "note": "missing part = DSB minutes and decisions (WT/DSB/M/*), held on docs.wto.org; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -31,11 +31,11 @@
       "via": "WTO dispute pages and dispute data files (www.wto.org)",
       "note": "Secretariat summary of key findings only; report texts on docs.wto.org, robots.txt disallows",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "WTO Documents Online (docs.wto.org)",
         "url": "https://docs.wto.org/",
         "evidence": "fetched 2026-11-07: docs.wto.org robots.txt 'User-agent: * Disallow: /'",
-        "note": "missing part = full panel report texts"
+        "note": "missing part = full panel report texts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -47,11 +47,11 @@
       "via": "WTO dispute pages and dispute data files (www.wto.org)",
       "note": "Secretariat summary only; report texts on docs.wto.org, robots.txt disallows",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "WTO Documents Online (docs.wto.org)",
         "url": "https://docs.wto.org/",
         "evidence": "fetched 2026-11-07: docs.wto.org robots.txt 'User-agent: * Disallow: /'",
-        "note": "missing part = full Appellate Body report texts"
+        "note": "missing part = full Appellate Body report texts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -63,11 +63,11 @@
       "via": "WTO dispute pages and dispute data files (www.wto.org)",
       "note": "award outcome mentioned in case summaries only; award texts on docs.wto.org, robots.txt disallows",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "WTO Documents Online (docs.wto.org)",
         "url": "https://docs.wto.org/",
         "evidence": "fetched 2026-11-07: docs.wto.org robots.txt 'User-agent: * Disallow: /'",
-        "note": "missing part = award texts"
+        "note": "missing part = award texts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -79,11 +79,11 @@
       "via": "WTO dispute pages and dispute data files (www.wto.org)",
       "note": "award outcome mentioned in case summaries only; award texts on docs.wto.org, robots.txt disallows",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "WTO Documents Online (docs.wto.org)",
         "url": "https://docs.wto.org/",
         "evidence": "fetched 2026-11-07: docs.wto.org robots.txt 'User-agent: * Disallow: /'",
-        "note": "missing part = award texts"
+        "note": "missing part = award texts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -95,11 +95,11 @@
       "via": "WTO dispute pages and dispute data files (www.wto.org)",
       "note": "award outcome mentioned in case summaries only; award texts on docs.wto.org, robots.txt disallows",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "WTO Documents Online (docs.wto.org)",
         "url": "https://docs.wto.org/",
         "evidence": "fetched 2026-11-07: docs.wto.org robots.txt 'User-agent: * Disallow: /'",
-        "note": "missing part = award texts"
+        "note": "missing part = award texts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -111,11 +111,11 @@
       "via": "WTO dispute pages and dispute data files (www.wto.org)",
       "note": "summary only; texts on docs.wto.org",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "WTO Documents Online (docs.wto.org)",
         "url": "https://docs.wto.org/",
         "evidence": "fetched 2026-11-07: docs.wto.org robots.txt 'User-agent: * Disallow: /'",
-        "note": "missing part = compliance report texts"
+        "note": "missing part = compliance report texts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {

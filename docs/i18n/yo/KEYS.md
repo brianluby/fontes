@@ -8,7 +8,7 @@ Fere gbogbo orísun nínú Fontes ń ṣiṣẹ́ láìsí kọ́kọ́rọ́. M
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | France: Judilibre (ìdájọ́ ilé-ẹjọ́) àti Légifrance (òfin) | France wà ní pípa. `list_jurisdictions` ń fi í hàn gẹ́gẹ́ bí èyí tí kò ṣiṣẹ́. |
 | `WLM_US_GOVINFO_KEY` | United States: ìwádìí govinfo (èrò ilé-ẹjọ́ àpapọ̀, Statutes at Large, public laws) | Fontes ń lo `DEMO_KEY` tí a pín: ìwádìí bíi 10 lójoojúmọ́ fún àdírẹ́sì IP kọ̀ọ̀kan. A kò nílò kọ́kọ́rọ́ láti ṣí ìdájọ́ tí a mọ̀ àti US Code. |
-| `WLM_US_COURTLISTENER_KEY` | Àwọn ilé-ẹjọ́ ìpínlẹ̀ US (`us-states`): àwọn ìdájọ́ àwọn ilé-ẹjọ́ gíga àti ti ẹjọ́ àtúnyẹ̀wò ní gbogbo ìpínlẹ̀ 50 àti DC, láti CourtListener | Láìsí i, àwọn ìdájọ́ CourtListener wà ní pípa (`list_jurisdictions` fi wọ́n hàn bí aláìṣiṣẹ́). Àwọn ilé-ẹjọ́ Illinois, South Dakota, Washington, West Virginia àti Virginia, àti àwọn ìpinnu àtijọ́ láti àkọsílẹ̀ Lexifina, ṣì ń dáhùn. |
+| `WLM_US_COURTLISTENER_KEY` | Àwọn ilé-ẹjọ́ ìpínlẹ̀ US (`us-states`): àwọn ìdájọ́ àwọn ilé-ẹjọ́ gíga àti ti ẹjọ́ àtúnyẹ̀wò ní gbogbo ìpínlẹ̀ 50 àti DC, láti CourtListener | Láìsí i, àwọn ìdájọ́ CourtListener wà ní pípa (`list_jurisdictions` fi wọ́n hàn bí aláìṣiṣẹ́). Àwọn ilé-ẹjọ́ Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Agbegbe Columbia, Colorado, Connecticut, Ohio, Wyoming àti Delaware, àti àwọn ìpinnu àtijọ́ láti àkọsílẹ̀ Lexifina, ṣì ń dáhùn. |
 | `WLM_NZ_LEGISLATION_KEY` | New Zealand: òfin láti ọ̀dọ̀ Parliamentary Counsel Office (legislation.govt.nz), oníṣẹ́ ìtẹ̀jáde ìjọba | New Zealand ṣì ń dáhùn láti àkọsílẹ̀ Lexifina bí ó ti rí tẹ́lẹ̀ (kì í ṣe oníṣẹ́ ìtẹ̀jáde ìjọba, ó sì lè pẹ́ sí i). |
 | `WLM_NZ_OPENLAW_KEY` | Ìdájọ́ ilé ẹjọ́ New Zealand láti OpenLaw NZ (kì í ṣe ti ìjọba; àwọn òfin OpenLaw kan; lílò tí kì í ṣe ti òwò). Ẹ̀dà náà parí ní January 2024 (ẹjọ́ ACC ní District Court: August 2019) | Ìdájọ́ ilé ẹjọ́ New Zealand wà ní pípa. |
 | `WLM_US_NY_KEY` | Ofin New York (NYS Laws) láti ojúlé NY Senate Open Legislation, legislation.nysenate.gov | Àwọn òfin New York ṣì ń dáhùn láti inú àkọsílẹ̀ Lexifina (kì í ṣe olùtẹ̀jáde aláṣẹ, ó sì lè pẹ́). |
@@ -181,7 +181,7 @@ pẹ̀lú. Pa àwọn ẹ̀dà àtijọ́ tí o kò nílò rẹ́.
 
 Èyí kì í ṣe kọ́kọ́rọ́ API, ẹ̀rọ ìfisílẹ̀ kò sì ṣètò rẹ̀. **Ṣètò rẹ̀ kìkì bí ìwọ fúnra rẹ bá ní àṣẹ yẹn.**
 
-Àwọn orísun kan wà ní pípa ní àìyípadà nítorí pé òfin ìlò wọn, tàbí robots.txt ti ojú-ìwé wẹ́ẹ̀bù kan, kà ìlò aládàáṣe léèwọ̀
+Àwọn orísun kan wà ní pípa ní àìyípadà nítorí pé òfin ìlò kíkọ wọn kà ìlò aládàáṣe léèwọ̀
 láìsí àṣẹ. Bí o bá ní àṣẹ láti ọ̀dọ̀ olùtẹ̀jáde, tan orísun kan nípa fífi kóòdù rẹ̀ kún `WLM_PERMITTED`, tí a
 fi àmì ìdánudúró (comma) yà sọ́tọ̀, nínú búlọ́ọ̀kù `env`: `"WLM_PERMITTED": "in,de"`.
 
@@ -196,5 +196,5 @@ fi àmì ìdánudúró (comma) yà sọ́tọ̀, nínú búlọ́ọ̀kù `env`:
 | `mu` | Mauritius: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapore: àwọn ìdájọ́ ilé-ẹjọ́ (elitigation.sg) |
 
-Láìsí àṣẹ, Fontes sọ pé: `Off by default (<code>): the terms or robots.txt of ... forbid automated use
+Láìsí àṣẹ, Fontes sọ pé: `Off by default (<code>): the written terms of ... forbid automated use
 without the operator's permission.`

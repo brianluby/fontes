@@ -24,11 +24,11 @@
       "via": null,
       "note": "not published online (coursupreme.bj is a static page only)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Juricaf (AHJUCAF, association of francophone supreme courts)",
         "url": "https://juricaf.org",
         "evidence": "fetched 2026-11-07: Bénin facet lists Cour suprême (4,032 decisions); robots.txt disallows /recherche/+/ for all and everything for ~94 named AI agents incl. Claude-User",
-        "note": "not the court's own site (coursupreme.bj has no decisions and did not connect 2026-11-07); robots.txt blocks search"
+        "note": "not the court's own site (coursupreme.bj has no decisions and did not connect 2026-11-07); robots.txt disallows /recherche/; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -104,11 +104,11 @@
       "via": null,
       "note": "Lower courts: a few on Juricaf (robots blocks search)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Juricaf (AHJUCAF)",
         "url": "https://juricaf.org",
         "evidence": "fetched 2026-11-07: Bénin facet lists Cour d'appel (91)",
-        "note": "few decisions; robots.txt disallows /recherche/+/ and blocks named AI agents"
+        "note": "few decisions; robots.txt disallows /recherche/+/ and disallows named AI agents; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -136,11 +136,11 @@
       "via": null,
       "note": "Lower courts: a few on Juricaf (robots blocks search)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Juricaf (AHJUCAF)",
         "url": "https://juricaf.org",
         "evidence": "fetched 2026-11-07: Bénin facet lists Tribunal de première instance (62)",
-        "note": "few decisions; robots.txt disallows /recherche/+/ and blocks named AI agents"
+        "note": "few decisions; robots.txt disallows /recherche/+/ and disallows named AI agents; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {

@@ -482,7 +482,7 @@ class Vietnam(Jurisdiction):
              "judgments (congbobanan.toaan.gov.vn) are unreachable. Vietnamese only.")
     gaps = (
         ("Full-text / accented search on vbpl.vn: the site's search runs through /api/, which "
-         "robots.txt disallows, so search matches the sitemap URL slugs (words of the title "
+         "robots.txt disallows (information, not applied); no adapter for it is built, so search matches the sitemap URL slugs (words of the title "
          "without diacritics, plus the number)"),
         ("Consolidated constitution: vbpl.vn has the 2013 Constitution as issued and the 2025 "
          "amending resolution 203/2025/QH15 separately, no consolidated text"),

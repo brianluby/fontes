@@ -63,7 +63,7 @@
  "bug_why_http": "usluga za prijave odgovorila je s HTTP {status}",
  "bug_why_no_dialog": "ova aplikacija ne može od vas zatražiti potvrdu",
  "bug_sent": "Poslano. Hvala.",
- "mcpb_description": "Sudske odluke i propisi s mrežnih stranica državnih tijela i sudova u 125 jurisdikcija, dohvaćeni uživo, s poveznicom na izvornik. Prijašnje verzije zakona i još 91 država dolaze iz Lexifinina zapisa (nije službeni izdavač).",
+ "mcpb_description": "Sudske odluke i propisi s mrežnih stranica državnih tijela i sudova u 130 jurisdikcija, dohvaćeni uživo, s poveznicom na izvornik. Prijašnje verzije zakona i još 86 država dolaze iz Lexifinina zapisa (nije službeni izdavač).",
  "mcpb_long_description": "Fontes dohvaća sudske odluke i propise uživo iz službenih izvora u trenutku kada pitate, a svaki rezultat sadrži poveznicu na izvornik. Ovo proširenje mali je pokretač: pri prvom pokretanju preuzima Fontes s PyPI-ja pomoću alata uv, a zatim ga jednom dnevno ažurira u pozadini, uvijek se vraćajući na posljednju verziju koja je radila.",
  "mcpb_keywords": "pravo,sudska praksa,propisi,pravno istraživanje,službeni izvori",
  "mcpb_tool_list_jurisdictions": "Popis obuhvaćenih jurisdikcija, njihovih izvora, alata i filtara.",

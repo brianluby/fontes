@@ -32,7 +32,7 @@ Fontes 在你个電腦頂執行。你个檢索同你打開个文件，單淨在�
 電腦頂保留最尾一擺个錯誤（佢快取資料夾肚項个 `last-error.json`，每一擺都會分人取代）；佢絕對毋會單獨
 送出去。
 
-**4. Lexifina（預設打開）。** `get_law_on_date`、`get_law_history`、91 个國家同印度个法令，攏係透過 Lexifina 个法律記錄讀取，所以會送到 Lexifina，可能同官方網站並存，也可能取代官方網站。你个檢索字詞、引用同日期會送到 Lexifina 个免費伺服器 `global-law.lexifina.com`，由 Lexifina 運營，毋係由 Fontes 个開發者運營。Lexifina 寫明佢个伺服器會記錄叫著哪一个工具，以及用了幾久，絕對毋會記錄問个係麼个；Fontes 無法度核對，Lexifina 自家个條款適用。Lexifina 會看著你个 IP 位址，像任何網頁伺服器一樣。愛完全關忒 Lexifina，請設定 `WLM_LEXIFINA=0`；該兩个工具同該兜國家就會停止運作，佢兜就無送出任何內容。
+**4. Lexifina（預設打開）。** `get_law_on_date`、`get_law_history`、86 个國家同印度个法令，攏係透過 Lexifina 个法律記錄讀取，所以會送到 Lexifina，可能同官方網站並存，也可能取代官方網站。你个檢索字詞、引用同日期會送到 Lexifina 个免費伺服器 `global-law.lexifina.com`，由 Lexifina 運營，毋係由 Fontes 个開發者運營。Lexifina 寫明佢个伺服器會記錄叫著哪一个工具，以及用了幾久，絕對毋會記錄問个係麼个；Fontes 無法度核對，Lexifina 自家个條款適用。Lexifina 會看著你个 IP 位址，像任何網頁伺服器一樣。愛完全關忒 Lexifina，請設定 `WLM_LEXIFINA=0`；該兩个工具同該兜國家就會停止運作，佢兜就無送出任何內容。
 
 **5. 紐西蘭金鑰（淨在你有設定个時節）。** `WLM_NZ_LEGISLATION_KEY` 淨會送到 `api.legislation.govt.nz` 同 `www.legislation.govt.nz`，放在請求標頭，絕對毋會放在網址。Fontes 毋會帶住這把金鑰跟去重新導向，佢自家个錯誤訊息也毋會重複講這把金鑰。
 

@@ -26,6 +26,17 @@ Gotchas this code encodes:
     "BGE 150 III 71"). Pages are ISO-8859-1 HTML, 10 hits per page. www.bger.ch serves
     an incomplete TLS chain (httpx/certifi fails), so we use search.bger.ch (Imperva
     front, valid chain, same robots.txt), which the bger.ch home page itself links to.
+  * entscheidsuche.ch (collection "entscheidsuche", UNOFFICIAL): an association's copy of
+    Swiss court decisions, with a documented open API (EntscheidsucheAPI.pdf, 3.7.2022). Its terms,
+    quoted: "You are free to use the API and the cases in any way you want. However, we ask you
+    to be kind to our server and not to generate too much load. It would like to ask you to
+    mention entscheidsuche.ch as your source and support entscheidsuche.ch with a donation if
+    you use the API commercially - however this is not a legal requirement." robots.txt (read
+    2026-12-03): Allow: /, Disallow: /hidden, /archiv. The BGer scraper is CH_BGer. Search is
+    Elasticsearch at /_search.php (POST JSON; hierarchy term CH_BGer); per-case files at
+    /docs/CH_BGer/<id>.json|.html|.pdf, the .json carrying the court's own URL (relevancy.bger.ch).
+    /docs/Jobs/*/last is over 50 MB and /status is a JavaScript page, so freshness is read from
+    the search index itself (max decision date, max scrapedate), once per process.
 """
 from __future__ import annotations
 
@@ -36,13 +47,15 @@ from urllib.parse import parse_qs, urlsplit
 import lxml.html
 
 from .. import _http
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, kind_of
 from ..models import (Decision, DecisionHit, LawHit, LawText, Provision, Results, Toc,
                       TocEntry)
 
 SPARQL = "https://fedlex.data.admin.ch/sparqlendpoint"
 FEDLEX = "https://www.fedlex.admin.ch"
 BGER = "https://search.bger.ch/ext/eurospider/live/de/php"
+ES = "https://entscheidsuche.ch"
+ES_API = "https://entscheidsuche.ch/pdf/EntscheidsucheAPI.pdf"
 DEU = "<http://publications.europa.eu/resource/authority/language/DEU>"
 IN_FORCE = "<https://fedlex.data.admin.ch/vocabulary/enforcement-status/0>"
 _PREFIX = ("PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>\n"
@@ -67,7 +80,10 @@ _MONTHS = {m: i + 1 for i, names in enumerate((
     "november novembre novembre", "dezember décembre decembre dicembre"))
     for m in names.split()}
 
+_ES_ID_RE = re.compile(r"^(?:CH_BGer_\d{3}_[\w.-]+_\d{4}-\d{2}-\d{2}|CH_BGE_\d{3}_BGE-\d{1,3}-\w+-\d+_\d{4})$")
+
 _law_cache: dict[str, dict] = {}
+_fresh: dict[str, tuple[str, str]] = {}
 
 
 # --------------------------------------------------------------------------- #
@@ -361,8 +377,85 @@ def _content(root):
 
 
 # --------------------------------------------------------------------------- #
+# entscheidsuche.ch (UNOFFICIAL copy of Federal Supreme Court decisions)
+# --------------------------------------------------------------------------- #
+async def _es_search(body: dict) -> dict:
+    r = await _http.post(f"{ES}/_search.php", json=body)
+    if r.status_code != 200:
+        raise SourceError(f"entscheidsuche.ch returned HTTP {r.status_code}", r.status_code)
+    try:
+        return r.json()
+    except ValueError:
+        raise SourceError("entscheidsuche.ch returned an unexpected payload", r.status_code)
+
+
+async def _es_note(scraper: str = "CH_BGer") -> str:
+    """The unofficial notice with the age of their copy, read once per process and scraper from
+    the search index: newest decision date and newest scraper write (scrapedate)."""
+    if scraper not in _fresh:
+        try:
+            d = (await _es_search({"size": 0, "query": {"term": {"hierarchy": scraper}},
+                                   "aggs": {"newest": {"max": {"field": "date"}},
+                                            "scraped": {"max": {"field": "scrapedate"}}}}))["aggregations"]
+            _fresh[scraper] = (d["newest"]["value_as_string"][:10], d["scraped"]["value_as_string"][:10])
+        except (SourceError, KeyError, TypeError):
+            pass
+    head = ("UNOFFICIAL: these decisions come from entscheidsuche.ch (an association's copy, not the "
+            "Federal Supreme Court); check the decision at bger.ch before relying on it. Source: "
+            "entscheidsuche.ch.")
+    if scraper not in _fresh:
+        return head + " Could not read how current its copy is."
+    new, seen = _fresh[scraper]
+    return (f"{head} Its copy (scraper {scraper}): newest decision {new}, last scraper write "
+            f"{seen} (read live from its search index on {_http.today()})."
+            + (" Its BGE decision dates are the publication year only (YYYY-01-01)."
+               if scraper == "CH_BGE" else ""))
+
+
+def _es_court(title: str) -> str:
+    return _http.clean(re.sub(r"\s+\d{2}\.\d{2}\.\d{4}\s+\S+$", "", title or ""))
+
+
+def _es_hits(data: dict, bge: bool = False) -> list[DecisionHit]:
+    hits = []
+    for h in data.get("hits", {}).get("hits", []):
+        s = h.get("_source", {})
+        ref = (s.get("reference") or [""])[0]
+        title = (s.get("title") or {}).get(s.get("language", "de")) or next(iter((s.get("title") or {}).values()), "")
+        snip = " ".join((h.get("highlight") or {}).get("attachment.content", []))
+        hits.append(DecisionHit(
+            id=s.get("id") or h["_id"],
+            title=ref if bge and ref else f"BGer {ref}" if ref else (s.get("id") or h["_id"]),
+            court="Bundesgericht (BGE)" if bge else _es_court(title) or "Bundesgericht", date=s.get("date", ""), case_number=ref,
+            snippet=_http.clean(re.sub(r"</?em>", "", snip))[:300],
+            url=(s.get("attachment") or {}).get("content_url", "")))
+    return hits
+
+
+# --------------------------------------------------------------------------- #
 # Adapter
 # --------------------------------------------------------------------------- #
+_ES_MARK = "UNOFFICIAL: these decisions come from entscheidsuche.ch"
+
+
+def _bot_blocked(e: SourceError) -> bool:
+    """bger.ch answered with its bot-check page (see _bger_html), or refused with 403."""
+    return "bot check" in str(e) or e.status == 403
+
+
+def _fallback_note(es_note: str) -> str:
+    return ("The official bger.ch was unreachable (it answered with a bot check, which we do not "
+            "bypass), so this answer is a copy from entscheidsuche.ch. " + es_note)
+
+
+def _as_fallback(dec: Decision) -> Decision:
+    """Mark a decision read at entscheidsuche.ch because bger.ch was unreachable."""
+    dec.note = _fallback_note(dec.note)
+    dec.metadata = {("Official page at bger.ch (not reachable when checked)" if k == "Official URL at the court" else k): v
+                    for k, v in dec.metadata.items()}
+    return dec
+
+
 class Switzerland(Jurisdiction):
     code = "ch"
     name = "Switzerland"
@@ -384,6 +477,28 @@ class Switzerland(Jurisdiction):
             terms_url="https://search.bger.ch/robots.txt",
         ),
         Source(
+            "entscheidsuche.ch — Federal Supreme Court decisions (UNOFFICIAL copy; association, "
+            "open API)",
+            "https://entscheidsuche.ch/",
+            covers=("caselaw",),
+            licence=('API terms, quoted: "You are free to use the API and the cases in any way you '
+                     'want. However, we ask you to be kind to our server and not to generate too '
+                     'much load. It would like to ask you to mention entscheidsuche.ch as your '
+                     'source and support entscheidsuche.ch with a donation if you use the API '
+                     'commercially - however this is not a legal requirement."'),
+            commercial_use=True,
+            ai_use=None,
+            auth="none",
+            rate_limit=("documented only as 'be kind to our server'; 2 s spacing here, one search "
+                        "request plus one cached freshness request per query, no 429 seen in a "
+                        "handful of requests (2026-12)"),
+            terms_url=ES_API,
+            documented_api=ES_API,
+            official=False,
+            probe={"caselaw_query": "Mietzinsherabsetzung",
+                   "filters": {"collection": "entscheidsuche"}},
+        ),
+        Source(
             "Fedlex — Systematische Rechtssammlung (Federal Chancellery): SPARQL + filestore",
             "https://www.fedlex.admin.ch/",
             covers=("legislation",),
@@ -395,8 +510,8 @@ class Switzerland(Jurisdiction):
             ai_use=None,
             auth="none",
             rate_limit=("unknown, nothing documented; 1 s spacing on both hosts, no 429 seen "
-                        "(2026-11). fedlex.data.admin.ch robots.txt disallows /filestore/*, so "
-                        "files are read from www.fedlex.admin.ch/filestore (allowed)"),
+                        "(2026-11). fedlex.data.admin.ch robots.txt disallows /filestore/* (information, not applied); "
+                        "files are read from www.fedlex.admin.ch/filestore"),
             terms_url="https://www.fedlex.admin.ch/de/broadcasters",
             warning=("Fedlex's data host (fedlex.data.admin.ch) disallows automated access to "
                      "its law files in robots.txt; this tool reads the same files from "
@@ -406,15 +521,18 @@ class Switzerland(Jurisdiction):
     )
     caselaw_filters = {
         "collection": "aza (default: all Federal Supreme Court decisions since 2000) or "
-                      "bge (published leading cases, BGE/ATF, since 1954)",
+                      "bge (published leading cases, BGE/ATF, since 1954), or entscheidsuche "
+                      "(UNOFFICIAL copy of Federal Supreme Court decisions at entscheidsuche.ch; "
+                      "full-text search, ids like CH_BGer_004_4A-739-2011_2012-04-03)",
         "date_from": "decision date from, YYYY-MM-DD or a year YYYY (aza: exact date; bge: year only)",
         "date_to": "decision date to, YYYY-MM-DD or a year YYYY (aza: exact date; bge: year only)",
     }
-    min_interval = {"search.bger.ch": 2.0, "fedlex.data.admin.ch": 1.0, "www.fedlex.admin.ch": 1.0}
+    min_interval = {"entscheidsuche.ch": 2.0, "search.bger.ch": 2.0, "fedlex.data.admin.ch": 1.0, "www.fedlex.admin.ch": 1.0}
     notes = ("Federal law (SR, German consolidated text; FR/IT exist on Fedlex) and Federal "
              "Supreme Court decisions (since 2000, BGE since 1954, in the language of the "
              "case: DE/FR/IT). Law id = SR number (ZGB 210, OR 220). Decision ids: "
-             "aza://DD-MM-YYYY-4A_640-2011, a case number like 4A_640/2011, or 'BGE 150 III 71'. "
+             "aza://DD-MM-YYYY-4A_640-2011, a case number like 4A_640/2011, 'BGE 150 III 71', or "
+             "(unofficial entscheidsuche.ch copy) CH_BGer_004_4A-739-2011_2012-04-03. "
              "No cantonal law or cantonal courts.")
     gaps = (
         "Cantonal law: not researched yet",
@@ -439,8 +557,8 @@ class Switzerland(Jurisdiction):
     # ---- case law ---------------------------------------------------------- #
     async def search_caselaw(self, query, *, limit, page, filters):
         coll = str(filters.get("collection", "aza")).strip().lower()
-        if coll not in ("aza", "bge"):
-            raise BadRequest(f"collection {coll!r} unknown. Use 'aza' or 'bge'.")
+        if coll not in ("aza", "bge", "entscheidsuche"):
+            raise BadRequest(f"collection {coll!r} unknown. Use 'aza', 'bge' or 'entscheidsuche'.")
         dates = {}
         for key in ("date_from", "date_to"):
             v = str(filters.get(key) or "").strip()
@@ -453,6 +571,8 @@ class Switzerland(Jurisdiction):
             raise BadRequest("bger.ch needs search words.")
         limit = max(1, min(int(limit), 50))
         start = (max(1, int(page)) - 1) * limit
+        if coll == "entscheidsuche":
+            return await self._es_search(query, limit, start, dates)
         if coll == "aza":
             url = f"{BGER}/aza/http/index.php"
             de = lambda v: f"{v[8:10]}.{v[5:7]}.{v[:4]}" if v else ""  # noqa: E731
@@ -469,7 +589,15 @@ class Switzerland(Jurisdiction):
         items, total, src_page = [], None, start // 10 + 1
         skip = start % 10
         while len(items) < limit:
-            root = await _bger_html(url, {**base, "page": src_page})
+            try:
+                root = await _bger_html(url, {**base, "page": src_page})
+            except SourceError as e:
+                if not _bot_blocked(e):
+                    raise
+                r = await self._es_search(query, limit, start, dates,
+                                          "CH_BGE" if coll == "bge" else "CH_BGer")
+                r.note = _fallback_note(r.note)
+                return r
             total = _total(root)
             hits = parse(root)
             items += hits[skip:]
@@ -481,15 +609,66 @@ class Switzerland(Jurisdiction):
                        note="" if coll == "bge" else
                        "Decisions are anonymised and in the language of the case (DE/FR/IT).")
 
+    async def _es_search(self, query, limit, start, dates, scraper: str = "CH_BGer") -> Results:
+        flt = [{"term": {"hierarchy": scraper}}]
+        rng = {k: dates[f"date_{k2}"] for k, k2 in (("gte", "from"), ("lte", "to")) if dates[f"date_{k2}"]}
+        if rng:
+            flt.append({"range": {"date": rng}})
+        data = await _es_search({
+            "size": limit, "from": start, "track_total_hits": True,
+            "_source": {"excludes": ["attachment.content"]},
+            "query": {"bool": {"must": [{"simple_query_string": {
+                "query": query, "fields": ["attachment.content"], "default_operator": "and"}}],
+                "filter": flt}},
+            "highlight": {"fields": {"attachment.content": {"fragment_size": 200,
+                                                            "number_of_fragments": 1}}}})
+        tot = data.get("hits", {}).get("total", {})
+        return Results(items=_es_hits(data, scraper == "CH_BGE"), total=tot.get("value"),
+                       incomplete=tot.get("relation") == "gte", note=await _es_note(scraper))
+
+    async def _es_decision(self, docid: str) -> Decision:
+        scraper = "CH_BGE" if docid.startswith("CH_BGE_") else "CH_BGer"
+        base = f"{ES}/docs/{scraper}/{docid}"
+        meta = (await _http.get_or_raise(f"{base}.json", f"entscheidsuche.ch {docid}")).json()
+        kind, ext = ("HTML", "html") if meta.get("HTML") else ("PDF", "pdf")
+        if kind == "PDF" and not meta.get("PDF"):
+            raise NotFound(f"entscheidsuche.ch has no text file for {docid}")
+        r = await _http.get_or_raise(f"{base}.{ext}", f"entscheidsuche.ch {docid}")
+        text = _http.html_to_md(r.text) if kind == "HTML" else _http.pdf_text(r.content)
+        if not text:
+            raise SourceError(f"entscheidsuche.ch has no readable text for {docid}", r.status_code)
+        lang = meta.get("Sprache", "de")
+        head = next((k["Text"] for k in meta.get("Kopfzeile", []) if lang in k.get("Sprachen", [])), "")
+        ref = (meta.get("Num") or [""])[0]
+        official = (meta.get(kind) or {}).get("URL", "")
+        return Decision(id=docid, title=ref if scraper == "CH_BGE" and ref else f"BGer {ref}" if ref else docid,
+                        text=text, url=f"{base}.{ext}",
+                        court="Bundesgericht (BGE)" if scraper == "CH_BGE" else _es_court(head) or "Bundesgericht",
+                        date=meta.get("Datum", ""), case_number=ref, note=await _es_note(scraper),
+                        metadata={k: v for k, v in (("Copy at entscheidsuche.ch", f"{base}.{ext}"),
+                                                    ("Official URL at the court", official)) if v})
+
     async def get_decision(self, id):
         raw = (id or "").strip()
+        if _ES_ID_RE.match(raw):
+            return await self._es_decision(raw)
         if _BGE_RE.match(raw) and not _CASE_RE.match(raw):
-            return await self._bge(raw)
+            try:
+                return await self._bge(raw)
+            except SourceError as e:
+                if not _bot_blocked(e):
+                    raise
+                return await self._es_by_bge(_bge_id(*_BGE_RE.match(raw).groups()), e)
         m = _AZA_RE.match(raw) or _AZA_ISO_RE.match(raw)
         if m:
             g = m.groups()
             d, mo, y = (g[0], g[1], g[2]) if _AZA_RE.match(raw) else (g[2], g[1], g[0])
-            return await self._aza(f"aza://{d}-{mo}-{y}-{g[3]}-{g[4]}")
+            try:
+                return await self._aza(f"aza://{d}-{mo}-{y}-{g[3]}-{g[4]}")
+            except SourceError as e:
+                if not _bot_blocked(e):
+                    raise
+                return await self._es_by_case(f"{g[3]}/{g[4]}", f"{y}-{mo}-{d}", e)
         c = _CASE_RE.match(raw)
         if c:
             case = f"{c.group(1).upper()}_{c.group(2)}/{c.group(3)}"
@@ -497,9 +676,46 @@ class Switzerland(Jurisdiction):
             hit = next((h for h in res.items if h.case_number.upper() == case.upper()), None)
             if not hit:
                 raise NotFound(f"no Federal Supreme Court decision {case} found")
+            if _ES_ID_RE.match(hit.id):   # the search fell back to entscheidsuche.ch
+                dec = await self._es_decision(hit.id)
+                return _as_fallback(dec)
             return await self._aza(hit.id)
         raise BadRequest(f"decision id {id!r} not understood. Use aza://19-12-2011-4A_640-2011, "
-                         "a case number like 4A_640/2011, or a BGE citation like BGE 150 III 71.")
+                         "a case number like 4A_640/2011, a BGE citation like BGE 150 III 71, or an "
+                         "entscheidsuche.ch id like CH_BGer_004_4A-739-2011_2012-04-03.")
+
+    async def _es_by_case(self, case: str, date: str, blocked: SourceError) -> Decision:
+        """bger.ch bot-checked a decision read: look the same case up at entscheidsuche.ch."""
+        res = await self._es_search(f'"{case}"', 10, 0, {"date_from": date, "date_to": date})
+        hit = next((h for h in res.items if h.case_number.upper() == case.upper()), None)
+        if not hit:
+            raise SourceError(f"{blocked} entscheidsuche.ch, the fallback, has no copy of {case} "
+                              f"({date}).", blocked.status)
+        dec = await self._es_decision(hit.id)
+        return _as_fallback(dec)
+
+    async def _es_by_bge(self, cite: str, blocked: SourceError) -> Decision:
+        """bger.ch bot-checked a BGE read: entscheidsuche.ch's CH_BGE scraper records carry the
+        citation in their `reference` field; look the record up by that, never build an id."""
+        data = await _es_search({"size": 5, "_source": {"excludes": ["attachment.content"]},
+                                 "query": {"bool": {"filter": [{"term": {"hierarchy": "CH_BGE"}},
+                                                               {"term": {"reference": cite}}]}}})
+        hit = next((h for h in _es_hits(data, True) if h.case_number == cite), None)
+        if not hit:
+            raise SourceError(f"{blocked} entscheidsuche.ch, the fallback, has no copy of {cite}. "
+                              "If you know the decision's case number, read it by that instead "
+                              "(get_decision with a case number like 4A_739/2011).", blocked.status)
+        dec = await self._es_decision(hit.id)
+        return _as_fallback(dec)
+
+    def sources_used(self, method, args, result):
+        """Only the source that answered, so the unofficial banner never sits on bger.ch text."""
+        if kind_of(method) != "caselaw":
+            return None
+        note = getattr(result, "note", "") or ""
+        es = next(s for s in self.sources if "entscheidsuche" in s.name.lower())
+        bger = next(s for s in self.sources if s is not es and "caselaw" in s.covers)
+        return [es] if _ES_MARK in note else [bger]
 
     async def _aza(self, docid: str) -> Decision:
         root = await _bger_html(f"{BGER}/aza/http/index.php",

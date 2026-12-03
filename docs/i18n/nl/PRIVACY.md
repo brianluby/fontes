@@ -41,7 +41,7 @@ notitie als u die schrijft. Zet geen cliëntgegevens in de notitie. Hiervoor bew
 laatste fout op uw computer (`last-error.json` in de cachemap, die telkens wordt vervangen); die
 wordt nooit los verzonden.
 
-**4. Lexifina (standaard aan).** `get_law_on_date`, `get_law_history`, de 91 landen en de Indiase wetten worden gelezen via de verzameling van Lexifina, dus ze gaan naar Lexifina, naast of in plaats van de officiële site. Uw
+**4. Lexifina (standaard aan).** `get_law_on_date`, `get_law_history`, de 86 landen en de Indiase wetten worden gelezen via de verzameling van Lexifina, dus ze gaan naar Lexifina, naast of in plaats van de officiële site. Uw
 zoekwoorden, citaten en data gaan naar de gratis server van Lexifina, `global-law.lexifina.com`, die
 wordt beheerd door Lexifina en niet door de ontwikkelaars van Fontes. Lexifina documenteert dat de
 server bijhoudt welke tool is aangeroepen en hoe lang die duurde, nooit wat er gevraagd werd; Fontes

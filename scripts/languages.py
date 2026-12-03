@@ -83,14 +83,19 @@ def fetch(path: str) -> dict:
     return r.json()
 
 
+def codes_listed() -> list[str]:
+    """Registry codes with a live source, New Zealand included (its PCO key; the adapter answers from Lexifina without it)."""
+    registry.discover()
+    return sorted({c for c, j in registry._all.items() if c == "nz" or not getattr(j, "via_lexifina", False)} | set(PENDING))
+
+
 def main() -> None:
     ti = fetch(f"cldr-core@{CLDR_VERSION}/supplemental/territoryInfo.json")["supplemental"]
     assert ti["version"]["_cldrVersion"] == CLDR_VERSION.split(".")[0]
     terr = ti["territoryInfo"]
     likely = fetch(f"cldr-core@{CLDR_VERSION}/supplemental/likelySubtags.json")["supplemental"]["likelySubtags"]
 
-    registry.discover()
-    codes = sorted({c for c, j in registry._all.items() if not getattr(j, "via_lexifina", False)} | set(PENDING))
+    codes = codes_listed()
     jur: dict[str, dict] = {}
     dropped: list[dict] = []
     for code in codes:

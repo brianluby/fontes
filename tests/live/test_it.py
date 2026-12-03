@@ -43,3 +43,14 @@ async def test_it_costituzione_search_and_transitional_provisions():
     xviii = await server.get_legislation_provision("it", "urn:nir:stato:costituzione:1947-12-27",
                                                    "art. XVIII (all. 1)")
     assert "promulgata dal Capo provvisorio" in xviii
+
+
+async def test_it_corte_costituzionale_local_open_data():
+    """Uses the real user cache: the first run downloads the 57 MB open-data file from
+    dati.cortecostituzionale.it (CC BY-SA 3.0) and builds the local index."""
+    out = await server.search_caselaw("it", "immunità giurisdizionale degli Stati", limit=5)
+    assert "ECLI:IT:COST:2014:238" in out and "CC BY-SA 3.0" in out and "Corte costituzionale" in out
+    one = await server.search_caselaw("it", "sentenza 238/2014", limit=3)
+    assert "ECLI:IT:COST:2014:238" in one
+    dec = await server.get_decision("it", "ECLI:IT:COST:2014:238")
+    assert "Considerato in diritto" in dec and "Tesauro" in dec and "CC BY-SA 3.0" in dec

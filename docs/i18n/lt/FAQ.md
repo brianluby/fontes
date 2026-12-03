@@ -6,8 +6,8 @@
 
 Nemokamas atvirojo kodo MCP serveris (Apache 2.0). Jis leidžia bet kuriai programai, palaikančiai
 Model Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI ir kitoms), tiesiogiai ieškoti
-teismų sprendimų ir teisės aktų teismų ir valstybės institucijų svetainėse 125 jurisdikcijų ir
-tarptautinių teismų, o dar 91 šalies teisės aktus – per Lexifina duomenų rinkinį (žr. toliau).
+teismų sprendimų ir teisės aktų teismų ir valstybės institucijų svetainėse 130 jurisdikcijų ir
+tarptautinių teismų, o dar 86 šalies teisės aktus – per Lexifina duomenų rinkinį (žr. toliau).
 Kiekvienas rezultatas nurodo savo šaltinį ir pateikia nuorodą į originalą.
 
 ## Ar tekstai oficialūs?
@@ -26,7 +26,7 @@ source“. Prieš ką nors cituodami, patikrinkite oficialųjį leidinį. Aprėp
 
 ## Kurias jurisdikcijas aprėpia ir kaip gerai?
 
-125 adapteriai: 108 JT valstybės narės, Honkongas, Kosovas, Palestina, Taivanas, DIFC Courts, JAV valstijų teismai ir 11 tarptautinių teismų ir institucijų (pavyzdžiui, Europos Žmogaus Teisių Teismas, ES,
+130 adapteriai: 113 JT valstybės narės, Honkongas, Kosovas, Palestina, Taivanas, DIFC Courts, JAV valstijų teismai ir 11 tarptautinių teismų ir institucijų (pavyzdžiui, Europos Žmogaus Teisių Teismas, ES,
 Tarptautinis Teisingumo Teismas ir PPO).
 
 Aprėptis labai skiriasi. Pagal griežtą taisyklę (aukščiausiojo bendrosios kompetencijos teismo
@@ -45,7 +45,7 @@ Beveik visoms jurisdikcijoms – ne. Kai kuriems šaltiniams reikia nemokamo rak
 - **Jungtinės Valstijos:** neprivaloma. Teismų praktikos paieška veikia be rakto, tačiau bendras
   demonstracinis raktas leidžia tik apie 10 paieškų per dieną vienam IP adresui. Nemokamas
   api.data.gov raktas kintamajame `WLM_US_GOVINFO_KEY` šią ribą padidina.
-- **JAV valstijų teismai:** iš dalies. Valstijų aukščiausiųjų ir apeliacinių teismų nutarimai (`us-states`) ateina iš CourtListener, kai nustatote `WLM_US_COURTLISTENER_KEY` su savo nemokamu API žetonu. Illinois, South Dakota, Washington, West Virginia ir Virginia skaitomi tiesiai iš teismų svetainių, o senesni sprendimai ateina iš Lexifina įrašo, be rakto. CourtListener valdo ne pelno siekianti organizacija Free Law Project; tai nėra oficialus šaltinis, ir kiekvienas atsakymas tai nurodo.
+- **JAV valstijų teismai:** iš dalies. Valstijų aukščiausiųjų ir apeliacinių teismų nutarimai (`us-states`) ateina iš CourtListener, kai nustatote `WLM_US_COURTLISTENER_KEY` su savo nemokamu API žetonu. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Ajova, Naujoji Meksika, Rodo Ailendas, Kolumbijos apygarda, Kolorado, Konektikutas, Ohajas, Vajomingas ir Delaveras skaitomi tiesiai iš teismų svetainių, o senesni sprendimai ateina iš Lexifina įrašo, be rakto. CourtListener valdo ne pelno siekianti organizacija Free Law Project; tai nėra oficialus šaltinis, ir kiekvienas atsakymas tai nurodo.
 - **Naujoji Zelandija:** neprivaloma. Be rakto Naujosios Zelandijos teisės aktai ir toliau atsakomi pagal Lexifina duomenų rinkinį, kaip anksčiau. Su `WLM_NZ_LEGISLATION_KEY` (jūsų pačių nemokamas raktas iš Parliamentary Counsel Office, el. paštu contact@pco.govt.nz) Fontes skaito juos iš legislation.govt.nz. Raktas asmeninis ir siunčiamas tik tai svetainei ir jos API.
 - **Naujosios Zelandijos teismų sprendimai:** neprivaloma. Su `WLM_NZ_OPENLAW_KEY` (jūsų asmeninis nemokamas raktas iš https://www.openlaw.nz/api-key) Fontes gali ieškoti ir skaityti Naujosios Zelandijos teismų sprendimus iš OpenLaw NZ. Taikomos OpenLaw sąlygos, naudojimas nekomercinis, o šaltinis nėra oficialus. Kopija baigiasi 2024 m. sausio mėn. (ACC apeliacijos apygardos teisme: 2019 m. rugpjūtis). Raktas siunčiamas tik į api.openlaw.nz.
 - **Niujorko teisės aktai:** neprivaloma. Niujorkui reikia jūsų pačių nemokamo rakto iš NY Senate Open Legislation svetainės (legislation.nysenate.gov). Nustatykite jį kaip `WLM_US_NY_KEY`, ir Fontes skaitys Niujorko įstatymus iš tos svetainės; be jo jie ir toliau atsakomi pagal Lexifina duomenų rinkinį. Raktas siunčiamas žiniatinklio adrese į legislation.nysenate.gov (vienintelis API dokumentuotas būdas) ir niekur kitur. Fontes palaikytojas 2026-12-02 perskaitė Niujorko sąlygų puslapį ir nerado nieko, kas ribotų šį naudojimą.
@@ -64,25 +64,17 @@ istoriją: kiekvienas pakeitimas yra įrašas, datuotas diena, kai jis įsigalio
 nemokamą Lexifina serverį. Du įrankiai naudoja jį: `get_law_on_date` (nuostata, galiojusi nurodytą
 dieną, taip pat praeityje, su įstatymu, kuris ją paskutinį kartą pakeitė) ir `get_law_history` (kiekvienas
 įstatymas, pakeitęs nuostatą, arba žodis po žodžio pakeitimas tarp dviejų datų). Fontes taip pat skaito
-dar 91 šalį ir teritoriją, tik teisės aktus (pavyzdžiui, Pietų Afrika, Kenija, Meksika, Naujoji Zelandija,
+dar 86 šalį ir teritoriją, tik teisės aktus (pavyzdžiui, Gana, Kenija, Šri Lanka, Kazachstanas,
 Rusija, Pietų Korėja, Belgija, Lietuva, Ukraina, Malaizija, Tailandas ir Saudo Arabija). Jos atskirtos nuo
-125 adapterių su gyva oficialia aprėptimi, o aprėptis kiekvienoje šalyje labai skiriasi (Kenijos nacionaliniame
+130 adapterių su gyva oficialia aprėptimi, o aprėptis kiekvienoje šalyje labai skiriasi (Kenijos nacionaliniame
 įraše yra 9 aktai). Indijos aktai taip pat ateina iš Lexifina duomenų rinkinio, nes India Code sąlygos
 draudžia automatizuotą prieigą; jos Aukščiausiojo Teismo sprendimai pasiekiami gyvai.
 
 Lexifina nėra oficialus leidėjas, o jos duomenys nėra gyvi: Lexifina laikas nuo laiko patikrina kiekvieną
-šalį, o jos pačios ataskaita 2026-11-26 nurodė, kad iš 383 nacionalinių teisės aktų šaltinių 338 nebuvo
-patikrinti per pastarąsias 7 dienas. Kiekvienas atsakymas nurodo Lexifina kaip šaltinį, susieja oficialaus
+šalį. Kiekvienas atsakymas nurodo Lexifina kaip šaltinį, susieja oficialaus
 leidėjo puslapį ir pasako, kiek įrašas apima.
 
-Lexifina laikosi nuomonės, kad oficialūs teisės tekstai nėra saugomi autorių teisių, todėl kai kuriose
-šalyse ji kopijuoja svetaines, kurių sąlygų ar robots.txt Fontes pats paisko. Fontes vis dar paisko tinklalapių robots.txt
-ir kiekvieno šaltinio sąlygų visam, ką pats gauna; tai, kas ateina per Lexifina, seka Lexifina savo teisinį vertinimą, įrašytą
-kiekvienos šalies saugykloje. Kelios šalys riboja naudojimą (Kenijos leidėjui taikoma CC BY-NC). Jūsų
-paieškos žodžiai, citatos ir datos šiems įrankiams ir šalims siunčiami į Lexifina serverį. Ši funkcija įjungta
-pagal numatytuosius nustatymus; nustatykite `WLM_LEXIFINA=0`, kad ją išjungtumėte. Raktas ar paskyra nereikalingi.
-Nemokamas serveris leidžia 60 užklausų per minutę ir 10 000 per dieną vienam interneto adresui. Fontes nėra
-susijęs su Lexifina.
+Lexifina laikosi nuomonės, kad oficialūs teisės tekstai nėra saugomi autorių teisių, todėl kai kuriose šalyse kopijuoja svetaines, kurių sąlygos draudžia Fontes jas naudoti. Fontes visam, ką patys paima, vis dar paisko kiekvieno šaltinio rašytinių naudojimo sąlygų ir užklausų ribų; per Lexifina gaunamam turiniui taikomas pačios Lexifina vertinimas, fiksuojamas kiekvienai šaliai jos saugyklose. Kai kas riboja naudojimą (pvz., Kenijos leidėjas: CC BY-NC). Jūsų paieškos žodžiai, citatos ir datos šiems atvejams siunčiami į Lexifina serverį. Norėdami jį išjungti, nustatykite `WLM_LEXIFINA=0`. Raktas ar paskyra nereikalingi; nemokamas serveris leidžia 60 užklausų per minutę ir 10 000 per dieną vienam interneto adresui. Fontes nėra susijęs su Lexifina.
 
 ## Kas palieka mano kompiuterį?
 

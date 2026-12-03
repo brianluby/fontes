@@ -8,7 +8,7 @@ Hampir setiap sumber dalam Fontes berfungsi tanpa kunci. Empat memerlukan kunci 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Perancis: Judilibre (keputusan mahkamah) dan Légifrance (perundangan) | Perancis dimatikan. `list_jurisdictions` menunjukkannya sebagai tidak aktif. |
 | `WLM_US_GOVINFO_KEY` | Amerika Syarikat: carian govinfo (pendapat mahkamah persekutuan, Statutes at Large, public laws) | Fontes menggunakan `DEMO_KEY` yang dikongsi: kira-kira 10 carian sehari bagi setiap alamat IP. Membuka keputusan yang diketahui dan US Code tidak memerlukan kunci. |
-| `WLM_US_COURTLISTENER_KEY` | Mahkamah negeri AS (`us-states`): pendapat mahkamah agung dan mahkamah rayuan bagi kesemua 50 negeri dan DC, daripada CourtListener | Pendapat CourtListener dimatikan (`list_jurisdictions` menunjukkannya sebagai tidak aktif). Mahkamah Illinois, South Dakota, Washington, West Virginia dan Virginia serta keputusan lama daripada rekod Lexifina masih menjawab. |
+| `WLM_US_COURTLISTENER_KEY` | Mahkamah negeri AS (`us-states`): pendapat mahkamah agung dan mahkamah rayuan bagi kesemua 50 negeri dan DC, daripada CourtListener | Pendapat CourtListener dimatikan (`list_jurisdictions` menunjukkannya sebagai tidak aktif). Mahkamah Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Daerah Columbia, Colorado, Connecticut, Ohio, Wyoming dan Delaware serta keputusan lama daripada rekod Lexifina masih menjawab. |
 | `WLM_NZ_LEGISLATION_KEY` | New Zealand: perundangan daripada Parliamentary Counsel Office (legislation.govt.nz), penerbit rasmi | New Zealand masih menjawab daripada rekod Lexifina, seperti dahulu (bukan penerbit rasmi, dan ia mungkin ketinggalan). |
 | `WLM_NZ_OPENLAW_KEY` | Keputusan mahkamah New Zealand daripada OpenLaw NZ (tidak rasmi; terma OpenLaw terpakai; penggunaan bukan komersial). Salinan berakhir pada Januari 2024 (rayuan ACC di Mahkamah Daerah: Ogos 2019) | Keputusan mahkamah New Zealand dimatikan. |
 | `WLM_US_NY_KEY` | Perundangan New York (NYS Laws) daripada laman NY Senate Open Legislation, legislation.nysenate.gov | Statut New York masih dijawab daripada rekod Lexifina (bukan penerbit rasmi, dan ia mungkin ketinggalan). |
@@ -182,10 +182,7 @@ Nilai kosong dikira sebagai tiada kunci.
 Ini bukan kunci API, dan pemasang tidak menetapkannya. **Tetapkannya hanya jika anda sendiri memegang
 kebenaran itu.**
 
-Sesetengah sumber dimatikan secara lalai kerana syarat penggunaan mereka, atau robots.txt bagi laman web, melarang
-penggunaan automatik tanpa kebenaran. Jika anda mempunyai kebenaran daripada penerbit, hidupkan sumber
-dengan menambah kodnya ke `WLM_PERMITTED`, dipisahkan dengan koma, dalam blok `env`:
-`"WLM_PERMITTED": "in,de"`.
+Sesetengah sumber dimatikan secara lalai kerana syarat penggunaan bertulisnya melarang penggunaan automatik tanpa kebenaran. Jika anda mempunyai kebenaran daripada penerbit, hidupkan sumber dengan menambah kodnya ke `WLM_PERMITTED`, dipisahkan dengan koma, dalam blok `env`: `"WLM_PERMITTED": "in,de"`.
 
 | Kod | Sumber |
 |---|---|
@@ -198,5 +195,5 @@ dengan menambah kodnya ke `WLM_PERMITTED`, dipisahkan dengan koma, dalam blok `e
 | `mu` | Mauritius: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapura: penghakiman mahkamah (elitigation.sg) |
 
-Tanpa kebenaran, Fontes menyatakan: `Off by default (<code>): the terms or robots.txt of ... forbid
+Tanpa kebenaran, Fontes menyatakan: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

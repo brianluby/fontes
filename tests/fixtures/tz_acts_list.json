@@ -1,0 +1,76 @@
+{
+ "data": [
+  {
+   "id": "1948",
+   "file_url": "/uploads/bills/acts/1793086544-NEW NO. 1  THE WRITTEN LAWS (MISCELLANEOUS AMENDMENTS) BILL, 2026-GP TZ.pdf",
+   "title_en": "The Written Laws (Miscellaneous Amendments) Act, 2026",
+   "title_sw": "The Written Laws (Miscellaneous Amendments) Act, 2026",
+   "posted": "2026",
+   "bill_id": "244",
+   "act_no": "6",
+   "created_at": "2026-10-27 07:35:44",
+   "updated_at": "2026-10-27 07:35:44",
+   "deleted_at": null
+  },
+  {
+   "id": "1830",
+   "file_url": "/uploads/bills/acts/1662102362-CHAPTER 16-THE PENAL CODE.pdf",
+   "title_en": "Chapter 16-The Penal Code",
+   "title_sw": "Chapter 16-The Penal Code",
+   "posted": "2022",
+   "bill_id": "0",
+   "act_no": "-",
+   "created_at": "2022-09-02 07:06:02",
+   "updated_at": "2022-09-02 07:06:02",
+   "deleted_at": null
+  },
+  {
+   "id": "1679",
+   "file_url": "/uploads/bills/acts/1566554388-The penal Reform (Miscellaneous Penalties Amendment), 1991.pdf",
+   "title_en": "The penal Reform (Miscellaneous Penalties Amendment), 1991",
+   "title_sw": "The penal Reform (Miscellaneous Penalties Amendment), 1991 (Toleo la Kiingereza)",
+   "posted": "1991",
+   "bill_id": "0",
+   "act_no": "13",
+   "created_at": "2019-08-23 09:59:48",
+   "updated_at": "2019-08-23 09:59:48",
+   "deleted_at": null
+  },
+  {
+   "id": "1596",
+   "file_url": "/uploads/bills/acts/1566543669-The Criminal Procedure (Amendment) Act, 1988.pdf",
+   "title_en": "The Criminal Procedure (Amendment) Act, 1988",
+   "title_sw": "The Criminal Procedure (Amendment) Act, 1988 (Toleo la Kiingereza)",
+   "posted": "1988",
+   "bill_id": "0",
+   "act_no": "5",
+   "created_at": "2019-08-23 07:01:09",
+   "updated_at": "2019-08-23 07:01:09",
+   "deleted_at": null
+  },
+  {
+   "id": "1073",
+   "file_url": "/uploads/bills/acts/1565851821-The Soft Drinks (Consumption Tax) Act, 1968.pdf",
+   "title_en": "The Soft Drinks (Consumption Tax) Act, 1968",
+   "title_sw": "The Soft Drinks (Consumption Tax) Act, 1968 (Toleo la Kiingereza)",
+   "posted": "-0001",
+   "bill_id": "0",
+   "act_no": "41",
+   "created_at": "2019-08-15 06:50:21",
+   "updated_at": "2019-08-15 06:50:21",
+   "deleted_at": null
+  },
+  {
+   "id": "1840",
+   "file_url": "",
+   "title_en": "Chapter 256-The Proceeds of Crime Act ",
+   "title_sw": "Chapter 256-The Proceeds of Crime Act ",
+   "posted": "2022",
+   "bill_id": "0",
+   "act_no": "-",
+   "created_at": "2022-09-02 07:30:49",
+   "updated_at": "2022-09-02 07:30:49",
+   "deleted_at": null
+  }
+ ]
+}

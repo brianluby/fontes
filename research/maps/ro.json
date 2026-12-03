@@ -30,11 +30,11 @@
       "via": "Înalta Curte de Casaţie şi Justiţie (High Court of Cassation and Justice), scj.ro",
       "note": "fetch by id only; robots.txt disallows scj.ro search",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "ÎCCJ – scj.ro jurisprudence search",
         "url": "https://www.scj.ro/",
         "evidence": "adapter (src/world_legal_mcp/jurisdictions/ro.py): robots.txt 'Disallow: /home/getpage'",
-        "note": "missing part: search; results load only from the robots-disallowed /Home/GetPage"
+        "note": "missing part: search; results load only from the robots-disallowed /Home/GetPage; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -46,11 +46,11 @@
       "via": "Înalta Curte de Casaţie şi Justiţie (High Court of Cassation and Justice), scj.ro",
       "note": "fetch by id only; robots.txt disallows scj.ro search",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "ÎCCJ – scj.ro jurisprudence search",
         "url": "https://www.scj.ro/",
         "evidence": "adapter (src/world_legal_mcp/jurisdictions/ro.py): robots.txt 'Disallow: /home/getpage'",
-        "note": "missing part: search; results load only from the robots-disallowed /Home/GetPage"
+        "note": "missing part: search; results load only from the robots-disallowed /Home/GetPage; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -62,11 +62,11 @@
       "via": "Înalta Curte de Casaţie şi Justiţie (High Court of Cassation and Justice), scj.ro",
       "note": "fetch by id only; robots.txt disallows scj.ro search",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "ÎCCJ – scj.ro jurisprudence search",
         "url": "https://www.scj.ro/",
         "evidence": "adapter (src/world_legal_mcp/jurisdictions/ro.py): robots.txt 'Disallow: /home/getpage'",
-        "note": "missing part: search; results load only from the robots-disallowed /Home/GetPage"
+        "note": "missing part: search; results load only from the robots-disallowed /Home/GetPage; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -78,11 +78,11 @@
       "via": "Înalta Curte de Casaţie şi Justiţie (High Court of Cassation and Justice), scj.ro",
       "note": "fetch by id only; robots.txt disallows scj.ro search",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "ÎCCJ – scj.ro jurisprudence search",
         "url": "https://www.scj.ro/",
         "evidence": "adapter (src/world_legal_mcp/jurisdictions/ro.py): robots.txt 'Disallow: /home/getpage'",
-        "note": "missing part: search; results load only from the robots-disallowed /Home/GetPage"
+        "note": "missing part: search; results load only from the robots-disallowed /Home/GetPage; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -94,11 +94,11 @@
       "via": "Înalta Curte de Casaţie şi Justiţie (High Court of Cassation and Justice), scj.ro",
       "note": "fetch by id only; robots.txt disallows scj.ro search",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "ÎCCJ – scj.ro jurisprudence search",
         "url": "https://www.scj.ro/",
         "evidence": "adapter (src/world_legal_mcp/jurisdictions/ro.py): robots.txt 'Disallow: /home/getpage'",
-        "note": "missing part: search; results load only from the robots-disallowed /Home/GetPage"
+        "note": "missing part: search; results load only from the robots-disallowed /Home/GetPage; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -110,11 +110,11 @@
       "via": "Înalta Curte de Casaţie şi Justiţie (High Court of Cassation and Justice), scj.ro",
       "note": "fetch by id only; binding RIL/HP decisions are also published in Monitorul Oficial (blocked, see legislation rows)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "ÎCCJ – scj.ro jurisprudence search",
         "url": "https://www.scj.ro/",
         "evidence": "adapter (src/world_legal_mcp/jurisdictions/ro.py): robots.txt 'Disallow: /home/getpage'",
-        "note": "missing part: search; results load only from the robots-disallowed /Home/GetPage"
+        "note": "missing part: search; results load only from the robots-disallowed /Home/GetPage; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {

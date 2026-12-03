@@ -8,7 +8,7 @@ Fontes'даги деярли барча манбалар калитсиз ишл
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Франция: Judilibre (суд қарорлари) ва Légifrance (қонунчилик) | Франция ўчиқ. `list_jurisdictions` уни нофаол деб кўрсатади. |
 | `WLM_US_GOVINFO_KEY` | Америка Қўшма Штатлари: govinfo қидируви (федерал суд қарорлари, Statutes at Large, public laws) | Fontes умумий `DEMO_KEY` дан фойдаланади: ҳар бир IP манзил учун кунига тахминан 10 та қидирув. Маълум қарорни очиш ва US Code учун калит керак эмас. |
-| `WLM_US_COURTLISTENER_KEY` | АҚШ штатлари судлари (`us-states`): CourtListener'дан барча 50 штат ва DC нинг олий ва апелляция судлари қарорлари | Усиз CourtListener қарорлари ўчиқ (`list_jurisdictions` уларни нофаол деб кўрсатади). Иллинойс, Жанубий Дакота, Washington, West Virginia ва Virginia судлари ҳамда Lexifina ёзувидаги эски қарорлар ҳали ҳам жавоб беради. |
+| `WLM_US_COURTLISTENER_KEY` | АҚШ штатлари судлари (`us-states`): CourtListener'дан барча 50 штат ва DC нинг олий ва апелляция судлари қарорлари | Усиз CourtListener қарорлари ўчиқ (`list_jurisdictions` уларни нофаол деб кўрсатади). Иллинойс, Жанубий Дакота, Washington, West Virginia, Virginia, Монтана, Мэн, Айова, Янги Мексико, Род-Айленд, Колумбия округи, Колорадо, Коннектикут, Огайо, Вайоминг ва Делавэр судлари ҳамда Lexifina ёзувидаги эски қарорлар ҳали ҳам жавоб беради. |
 | `WLM_NZ_LEGISLATION_KEY` | Янги Зеландия: қонунчилик Parliamentary Counsel Office дан (legislation.govt.nz), расмий нашриётдан | Янги Зеландия ҳали ҳам Lexifina ёзувидан жавоб беради, олдингидек (расмий нашриёт эмас, ва у кечикиши мумкин). |
 | `WLM_NZ_OPENLAW_KEY` | Янги Зеландия суд қарорлари OpenLaw NZ дан (расмий эмас; OpenLaw шартлари қўлланилади; тижорат мақсадида бўлмаган фойдаланиш). Нусха 2024-йил январида тугайди (District Court даги ACC апелляциялари: 2019-йил август) | Янги Зеландия суд қарорлари ўчирилган. |
 | `WLM_US_NY_KEY` | Нью-Йорк қонунчилиги (NYS Laws) NY Senate Open Legislation сайтидан, legislation.nysenate.gov | Нью-Йорк қонунлари ҳали ҳам Lexifina ёзувидан жавоб беради (расмий нашр этувчи эмас ва кечикиши мумкин). |
@@ -191,7 +191,7 @@ CourtListener'ни [Free Law Project](https://free.law) юритади. Бу н�
 Бу API калити эмас ва ўрнатувчи уни созламайди. **Уни фақат ўзингиз шу рухсатга эга бўлсангиз
 созланг.**
 
-Баъзи манбалар стандарт ҳолатда ўчиқ, чунки уларнинг шартлари, ёки веб-саҳифанинг robots.txt’и, рухсатсиз
+Баъзи манбалар стандарт ҳолатда ўчиқ, чунки уларнинг ёзма шартлари рухсатсиз
 автоматлаштирилган фойдаланишни тақиқлайди. Агар нашр этувчидан рухсатингиз бўлса, манбанинг
 кодини `env` блокидаги `WLM_PERMITTED` га вергул билан ажратиб қўшиб, уни ёқинг:
 `"WLM_PERMITTED": "in,de"`.
@@ -207,5 +207,5 @@ CourtListener'ни [Free Law Project](https://free.law) юритади. Бу н�
 | `mu` | Маврикий: Олий суд (supremecourt.govmu.org) |
 | `sg` | Сингапур: суд қарорлари (elitigation.sg) |
 
-Рухсатсиз Fontes шундай дейди: `Off by default (<code>): the terms or robots.txt of ... forbid
+Рухсатсиз Fontes шундай дейди: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

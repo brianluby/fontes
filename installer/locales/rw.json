@@ -63,7 +63,7 @@
  "bug_why_http": "serivisi yakira raporo yasubije HTTP {status}",
  "bug_why_no_dialog": "iyi porogaramu ntishobora kugusaba kwemeza",
  "bug_sent": "Yoherejwe. Murakoze.",
- "mcpb_description": "Ibyemezo by'inkiko n'amategeko biva ku mbuga za Leta n'iz'inkiko mu mafasi y'ubutabera 125, bizanwa ako kanya, hamwe n'ihuza rijya ku nyandiko y'umwimerere. Amateka ya kera y'amategeko n'ibihugu 91 by'inyongera biva mu ibaruramakuru rya Lexifina (si utangaza wemewe).",
+ "mcpb_description": "Ibyemezo by'inkiko n'amategeko biva ku mbuga za Leta n'iz'inkiko mu mafasi y'ubutabera 130, bizanwa ako kanya, hamwe n'ihuza rijya ku nyandiko y'umwimerere. Amateka ya kera y'amategeko n'ibihugu 86 by'inyongera biva mu ibaruramakuru rya Lexifina (si utangaza wemewe).",
  "mcpb_long_description": "Fontes ivana ibyemezo by'inkiko n'amategeko ku nkomoko za Leta ako kanya ubibajije, kandi buri gisubizo gifite ihuza (link) rijya ku nyandiko y'umwimerere. Iyi extension ni porogaramu ntoya itangiza: igitangira bwa mbere, ikuramo Fontes kuri PyPI ikoresheje uv, nyuma ikayivugurura rimwe ku munsi mu buryo butagaragara, buri gihe igasubira kuri verisiyo iheruka yakoze neza.",
  "mcpb_keywords": "amategeko,imanza,ubushakashatsi mu mategeko,inkomoko za Leta,law,case law,legislation",
  "mcpb_tool_list_jurisdictions": "Urutonde rw'ifasi z'ubutabera (jurisdictions) zirebwa, inkomoko zazo, ibikoresho n'uburyo bwo kuyungurura.",

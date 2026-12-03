@@ -6,8 +6,8 @@
 
 Freastalaí MCP saor in aisce, foinse oscailte (Apache 2.0). Ligeann sé d'aon aip a labhraíonn an
 Model Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI agus aipeanna eile) breithiúnais
-chúirte agus reachtaíocht a chuardach beo ar shuíomhanna gréasáin cúirteanna agus rialtais in 125
-dlínse agus cúirt idirnáisiúnta, móide 91 tír eile trí thaifead Lexifina (féach thíos). Ainmníonn
+chúirte agus reachtaíocht a chuardach beo ar shuíomhanna gréasáin cúirteanna agus rialtais in 130
+dlínse agus cúirt idirnáisiúnta, móide 86 tír eile trí thaifead Lexifina (féach thíos). Ainmníonn
 gach toradh a fhoinse agus tá nasc chuig an mbunleagan ann.
 
 ## An bhfuil na téacsanna oifigiúil?
@@ -26,12 +26,12 @@ ndéanann tú lua ar aon rud, seiceáil an foilseachán oifigiúil. Ainmníonn a
 
 ## Cé na dlínsí a chlúdaíonn sé, agus cé chomh maith?
 
-125 oiriúnaitheoir: 108 ballstát de chuid na NA, Hong Cong, an Chosaiv, an Phalaistín, an Téaváin,
+130 oiriúnaitheoir: 113 ballstát de chuid na NA, Hong Cong, an Chosaiv, an Phalaistín, an Téaváin,
 Cúirteanna DIFC, cúirteanna stáit na SA agus 11 chúirt agus chomhlacht idirnáisiúnta (amhail an Chúirt Eorpach um Chearta
 an Duine, an AE, an ICJ agus an EDT).
 
 Tá difríocht mhór sa chlúdach. Faoi riail dhian (fasaigh na príomhchúirte ginearálta, nó an
-bunreacht agus na príomhachtanna, sroichte go hiomlán), áirítear 72 as an 125 mar chlúdaithe.
+bunreacht agus na príomhachtanna, sroichte go hiomlán), áirítear 72 as an 130 mar chlúdaithe.
 Liostaíonn [COVERAGE.md](COVERAGE.md), do gach dlínse, an méid a shroicheann Fontes, an méid nach
 sroicheann sé, agus cén fáth.
 
@@ -46,7 +46,7 @@ Do bheagnach gach dlínse, ní theastaíonn. Teastaíonn eochair saor in aisce �
 - **Na Stáit Aontaithe:** roghnach. Oibríonn cuardach cásdlí gan eochair, ach ní cheadaíonn an
   eochair taispeána chomhroinnte ach thart ar 10 gcuardach sa lá in aghaidh an tseolta IP. Ardaíonn
   eochair api.data.gov saor in aisce in `WLM_US_GOVINFO_KEY` é.
-- **Cúirteanna stáit na SA:** go páirteach. Tuairimí ó chúirteanna uachtaracha agus achomhairc na stát (`us-states`) tagann ó CourtListener nuair a shocraíonn tú `WLM_US_COURTLISTENER_KEY` do chomhartha API saor in aisce féin. Léitear Illinois, South Dakota, Washington, West Virginia agus Virginia beo ó shuíomhanna na gcúirteanna, agus tagann cinntí níos sine ó thaifead Lexifina, gan eochair. Reáchtálann an eagraíocht neamhbhrabúis Free Law Project CourtListener; ní foinse oifigiúil é, agus deir gach freagra amhlaidh.
+- **Cúirteanna stáit na SA:** go páirteach. Tuairimí ó chúirteanna uachtaracha agus achomhairc na stát (`us-states`) tagann ó CourtListener nuair a shocraíonn tú `WLM_US_COURTLISTENER_KEY` do chomhartha API saor in aisce féin. Léitear Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, Nua-Mheicsiceo, Rhode Island, Ceantar Columbia, Colorado, Connecticut, Ohio, Wyoming agus Delaware beo ó shuíomhanna na gcúirteanna, agus tagann cinntí níos sine ó thaifead Lexifina, gan eochair. Reáchtálann an eagraíocht neamhbhrabúis Free Law Project CourtListener; ní foinse oifigiúil é, agus deir gach freagra amhlaidh.
 - **An Nua-Shéalainn:** roghnach. Gan eochair, freagraíonn reachtaíocht na Nua-Shéalainne fós as taifead Lexifina, mar a rinne sí roimhe seo. Le `WLM_NZ_LEGISLATION_KEY` (d'eochair saor in aisce féin ó Oifig an Chomhairleora Parlaiminte, trí ríomhphost chuig contact@pco.govt.nz), léann Fontes é ó legislation.govt.nz. Is pearsanta an eochair agus ní sheoltar ach chuig an suíomh sin agus chuig a API.
 - **Cinntí cúirte na Nua-Shéalainne:** roghnach. Leis an `WLM_NZ_OPENLAW_KEY` (do eochair saor in aisce féin ó https://www.openlaw.nz/api-key), is féidir le Fontes cinntí cúirte na Nua-Shéalainne a chuardach agus a léamh ó OpenLaw NZ. Baineann téarmaí OpenLaw leis, tá an úsáid neamhthráchtála, agus níl an foinse oifigiúil. Críochnaíonn an chóip i mí Eanáir 2024 (achomhairc ACC sa Chúirt Dúiche: Lúnasa 2019). Ní sheoltar an eochair ach chuig api.openlaw.nz.
 - **Reachtaíocht Nua-Eabhrac:** roghnach. Teastaíonn d'eochair saor in aisce féin ó Nua-Eabhrac ó shuíomh NY Senate Open Legislation (legislation.nysenate.gov). Socraigh í mar `WLM_US_NY_KEY` agus léann Fontes reachtanna Nua-Eabhrac ón suíomh sin; gan í, freagraíonn siad as taifead Lexifina fós. Seoltar an eochair sa seoladh gréasáin chuig legislation.nysenate.gov, an t-aon mhodh atá doiciméadaithe ag an API, agus ní chuig áit ar bith eile. Léigh riarthóir Fontes leathanach téarmaí Nua-Eabhrac an 2026-12-02 agus ní raibh aon srian ann ar an úsáid seo.
@@ -65,23 +65,21 @@ git: bíonn gach athrú ina thiomantas (commit) dátaithe don lá a tháinig sé
 é trí fhreastalaí saor in aisce óstáilte Lexifina. Úsáideann dhá uirlis é: `get_law_on_date` (foráil
 mar a bhí i bhfeidhm ar dháta, ar dháta san am atá caite freisin, leis an dlí a d'athraigh í go
 deireanach) agus `get_law_history` (gach dlí a d'athraigh foráil, nó an t-athrú focal ar fhocal idir
-dhá dháta). Léann Fontes 91 tír agus críoch eile sa tslí chéanna freisin, le haghaidh reachtaíochta
-amháin (mar shampla an Afraic Theas, an Chéinia, Meicsiceo, an Nua-Shéalainn, an Rúis, an Chóiré
+dhá dháta). Léann Fontes 86 tír agus críoch eile sa tslí chéanna freisin, le haghaidh reachtaíochta
+amháin (mar shampla Gána, an Chéinia, Srí Lanca, an Chasacstáin, an Rúis, an Chóiré
 Theas, an Bheilg, an Liotuáin, an Úcráin, an Mhalaeisia, an Téalainn agus an Araib Shádach). Tá siad
-ar leith ó na 125 oiriúnaitheoir a bhfuil clúdach beo oifigiúil acu, agus bíonn an clúdach difriúil
+ar leith ó na 130 oiriúnaitheoir a bhfuil clúdach beo oifigiúil acu, agus bíonn an clúdach difriúil
 go mór ó thír go tír (tá 9 acht ag taifead náisiúnta na Céinia). Tagann Achtanna na hIndia ó thaifead
 Lexifina freisin, mar go mbacann téarmaí India Code rochtain uathoibrithe; tá breithiúnais a
 Chúirte Uachtaraí beo.
 
 Ní hé Lexifina an foilsitheoir oifigiúil, agus níl a thaifead beo: seiceálann Lexifina gach tír i gcoinne a foinse oifigiúla ó am
-go ham, agus áirítear ina thuairisc féin, ar 2026-11-26, 338 as 383 corpas dlí
-náisiúnta nár seiceáladh le 7 lá anuas. Luann gach freagra Lexifina mar an fhoinse, nascann sé
+go ham. Luann gach freagra Lexifina mar an fhoinse, nascann sé
 leathanach an fhoilsitheora oifigiúil, agus deir sé cé chomh fada is a shíneann an taifead.
 
 Glacann Lexifina leis nach bhfuil téacsanna dlí oifigiúla faoi chosaint cóipchirt, agus mar sin i
-roinnt tíortha cóipeálann sé suíomhanna a bhfuil a dtéarmaí nó robots.txt á n-urramú ag Fontes féin.
-Urramaíonn Fontes robots.txt do leathanaigh ghréasáin agus téarmaí gach foinse i gcás gach rud a fhaigheann sé é féin; leanann an méid a thagann trí
-Lexifina breithiúnas dlí Lexifina féin, arna thaifeadadh do gach tír ina stóir. Cuireann cuid acu
+roinnt tíortha cóipeálann sé suíomhanna a bhfuil a dtéarmaí ag cosc ar Fontes iad a úsáid.
+Urramaíonn Fontes téarmaí scríofa gach foinse agus teorainneacha ráta i gcás gach rud a fhaigheann sé é féin; leanann an méid a thagann trí Lexifina breithiúnas dlí Lexifina féin, arna thaifeadadh do gach tír ina stóir. Cuireann cuid acu
 srian ar úsáid (foilsitheoir na Céinia: CC BY-NC). Téann d'fhocail chuardaigh, do chuid tagairtí
 agus do dhátaí chuig freastalaí Lexifina don dá uirlis agus na tíortha seo. Socraigh `WLM_LEXIFINA=0`
 chun é a mhúchadh. Ceadaíonn an freastalaí saor in aisce 60 glaoch sa nóiméad agus 10,000 sa lá in

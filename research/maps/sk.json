@@ -91,11 +91,11 @@
       "via": null,
       "note": "obcan.justice.sk: robots.txt disallows its /pilot API",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Ministry of Justice portal (obcan.justice.sk, rozhodnutia)",
         "url": "https://obcan.justice.sk",
         "evidence": "fetched 2026-11-07: robots.txt: Disallow: /infosud, /infosud-registre, /content, /pilot",
-        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API"
+        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -107,11 +107,11 @@
       "via": null,
       "note": "obcan.justice.sk: robots.txt disallows its /pilot API",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Ministry of Justice portal (obcan.justice.sk, rozhodnutia)",
         "url": "https://obcan.justice.sk",
         "evidence": "fetched 2026-11-07: robots.txt: Disallow: /infosud, /infosud-registre, /content, /pilot",
-        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API"
+        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -123,11 +123,11 @@
       "via": null,
       "note": "obcan.justice.sk: robots.txt disallows its /pilot API",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Ministry of Justice portal (obcan.justice.sk, rozhodnutia)",
         "url": "https://obcan.justice.sk",
         "evidence": "fetched 2026-11-07: robots.txt: Disallow: /infosud, /infosud-registre, /content, /pilot",
-        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API"
+        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -139,11 +139,11 @@
       "via": null,
       "note": "obcan.justice.sk: robots.txt disallows its /pilot API",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Ministry of Justice portal (obcan.justice.sk, rozhodnutia)",
         "url": "https://obcan.justice.sk",
         "evidence": "fetched 2026-11-07: robots.txt: Disallow: /infosud, /infosud-registre, /content, /pilot",
-        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API"
+        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -155,11 +155,11 @@
       "via": null,
       "note": "obcan.justice.sk: robots.txt disallows its /pilot API",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Ministry of Justice portal (obcan.justice.sk, rozhodnutia)",
         "url": "https://obcan.justice.sk",
         "evidence": "fetched 2026-11-07: robots.txt: Disallow: /infosud, /infosud-registre, /content, /pilot",
-        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API"
+        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -171,11 +171,11 @@
       "via": null,
       "note": "obcan.justice.sk: robots.txt disallows its /pilot API",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Ministry of Justice portal (obcan.justice.sk, rozhodnutia)",
         "url": "https://obcan.justice.sk",
         "evidence": "fetched 2026-11-07: robots.txt: Disallow: /infosud, /infosud-registre, /content, /pilot",
-        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API"
+        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -187,11 +187,11 @@
       "via": null,
       "note": "obcan.justice.sk: robots.txt disallows its /pilot API",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Ministry of Justice portal (obcan.justice.sk, rozhodnutia)",
         "url": "https://obcan.justice.sk",
         "evidence": "fetched 2026-11-07: robots.txt: Disallow: /infosud, /infosud-registre, /content, /pilot",
-        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API"
+        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -203,11 +203,11 @@
       "via": null,
       "note": "obcan.justice.sk: robots.txt disallows its /pilot API",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Ministry of Justice portal (obcan.justice.sk, rozhodnutia)",
         "url": "https://obcan.justice.sk",
         "evidence": "fetched 2026-11-07: robots.txt: Disallow: /infosud, /infosud-registre, /content, /pilot",
-        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API"
+        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -219,11 +219,11 @@
       "via": null,
       "note": "obcan.justice.sk: robots.txt disallows its /pilot API",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Ministry of Justice portal (obcan.justice.sk, rozhodnutia)",
         "url": "https://obcan.justice.sk",
         "evidence": "fetched 2026-11-07: robots.txt: Disallow: /infosud, /infosud-registre, /content, /pilot",
-        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API"
+        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -235,11 +235,11 @@
       "via": null,
       "note": "obcan.justice.sk: robots.txt disallows its /pilot API",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Ministry of Justice portal (obcan.justice.sk, rozhodnutia)",
         "url": "https://obcan.justice.sk",
         "evidence": "fetched 2026-11-07: robots.txt: Disallow: /infosud, /infosud-registre, /content, /pilot",
-        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API"
+        "note": "all court decisions are published there but robots.txt disallows the decision pages and the /pilot API; robots.txt is information, not applied; no adapter built yet"
       }
     }
   ],

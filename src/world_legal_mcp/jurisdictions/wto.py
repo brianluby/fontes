@@ -261,14 +261,14 @@ class WTO(Jurisdiction):
     min_interval = {HOST: 1.0}
     notes = ("WTO disputes DS1 onwards. Search covers number, title, short title, parties, subject and "
              "agreements cited. get_decision('DS600') gives the Secretariat's summary of the dispute "
-             "(incl. key panel/AB findings); report texts on docs.wto.org are not fetched (robots). The agreement texts "
+             "(incl. key panel/AB findings); report texts on docs.wto.org are not fetched (robots.txt disallows them: information, not applied; no adapter built yet). The agreement texts "
              "themselves (GATT 1994, Anti-Dumping Agreement, SCM, TRIPS ...) are not covered: read "
              "them at https://www.wto.org/english/docs_e/legal_e/legal_e.htm.")
     gaps = (
         ("WTO agreement texts (GATT 1994, Anti-Dumping Agreement etc.): no legislation search; "
          "official texts at https://www.wto.org/english/docs_e/legal_e/legal_e.htm"),
         ("Panel and Appellate Body report texts (docs.wto.org): robots.txt disallows ('Disallow: "
-         "/')"),
+         "/'; information, not applied); no adapter built yet"),
         ("Submissions, arbitration awards and other WT/DS documents: on docs.wto.org, robots.txt "
          "disallows"),
         "French and Spanish versions of the dispute pages: not built yet (English only)",

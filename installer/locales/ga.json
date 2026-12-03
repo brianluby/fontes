@@ -63,7 +63,7 @@
  "bug_why_http": "d'fhreagair an tseirbhís tuairiscí HTTP {status}",
  "bug_why_no_dialog": "ní féidir leis an aip seo iarraidh ort deimhniú",
  "bug_sent": "Seolta. Go raibh maith agat.",
- "mcpb_description": "Breithiúnais chúirte agus reachtaíocht ó shuíomhanna gréasáin rialtais agus cúirteanna i 125 dlínse, faighte beo, le nasc chuig an mbunleagan. Tagann seanleaganacha dlíthe agus 91 tír eile ó thaifead Lexifina (ní an foilsitheoir oifigiúil).",
+ "mcpb_description": "Breithiúnais chúirte agus reachtaíocht ó shuíomhanna gréasáin rialtais agus cúirteanna i 130 dlínse, faighte beo, le nasc chuig an mbunleagan. Tagann seanleaganacha dlíthe agus 86 tír eile ó thaifead Lexifina (ní an foilsitheoir oifigiúil).",
  "mcpb_long_description": "Faigheann Fontes breithiúnais chúirte agus reachtaíocht beo ó fhoinsí oifigiúla ag an nóiméad a iarrann tú iad, agus tá nasc chuig an mbunleagan i ngach toradh. Is tosaitheoir beag an síneadh seo: an chéad uair a thosaíonn sé, íoslódálann sé Fontes ó PyPI le uv, agus ina dhiaidh sin coinníonn sé cothrom le dáta é uair sa lá sa chúlra, ag filleadh i gcónaí ar an leagan deireanach a d'oibrigh.",
  "mcpb_keywords": "dlí,cásdlí,reachtaíocht,taighde dlí,foinsí oifigiúla",
  "mcpb_tool_list_jurisdictions": "Liostaigh na dlínsí atá clúdaithe, a bhfoinsí, a n-uirlisí agus a scagairí.",

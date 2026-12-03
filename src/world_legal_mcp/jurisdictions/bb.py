@@ -464,7 +464,7 @@ class Barbados(Jurisdiction):
     gaps = (
         ("Up-to-date consolidated laws: only OCR of scanned revised editions (1971 / L.R.O. 1985);"
          " later amendments may be missing"),
-        "Barbados Parliament laws site (barbadosparliament-laws.com): robots.txt Disallow: /",
+        "Barbados Parliament laws site (barbadosparliament-laws.com): robots.txt Disallow: / (information, not applied); no adapter built yet",
         ("Judgments outside 2007-2022: site coverage is 'initially ... from 2007 until 2022' (not "
          "published online)"),
         "Acts passed after the last printed revision: not researched yet",

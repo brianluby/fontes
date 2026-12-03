@@ -63,7 +63,7 @@
  "bug_why_http": "is-servizz tar-rapporti wieġeb HTTP {status}",
  "bug_why_no_dialog": "din l-app ma tistax titolbok tikkonferma",
  "bug_sent": "Intbagħat. Grazzi.",
- "mcpb_description": "Deċiżjonijiet tal-qorti u leġiżlazzjoni mis-siti web tal-gvern u tal-qrati f'125 ġurisdizzjoni, miġjuba direttament, b'link għall-oriġinal. Verżjonijiet preċedenti tal-liġijiet u 91 pajjiż ieħor ġejjin mir-rekord ta' Lexifina (mhux il-pubblikatur uffiċjali).",
+ "mcpb_description": "Deċiżjonijiet tal-qorti u leġiżlazzjoni mis-siti web tal-gvern u tal-qrati f'130 ġurisdizzjoni, miġjuba direttament, b'link għall-oriġinal. Verżjonijiet preċedenti tal-liġijiet u 86 pajjiż ieħor ġejjin mir-rekord ta' Lexifina (mhux il-pubblikatur uffiċjali).",
  "mcpb_long_description": "Fontes iġib deċiżjonijiet tal-qorti u leġiżlazzjoni direttament minn sorsi uffiċjali fil-mument li tistaqsi, u kull riżultat għandu link għall-oriġinal. Din l-estensjoni hija launcher żgħir: l-ewwel darba li tibda tniżżel Fontes minn PyPI b'uv, u wara żżommu aġġornat darba kuljum fl-isfond, u dejjem terġa' lura għall-aħħar verżjoni li ħadmet.",
  "mcpb_keywords": "liġi,ġurisprudenza,case law,leġiżlazzjoni,riċerka legali,sorsi uffiċjali",
  "mcpb_tool_list_jurisdictions": "Jelenka l-ġurisdizzjonijiet koperti, is-sorsi, l-għodod u l-filtri tagħhom.",

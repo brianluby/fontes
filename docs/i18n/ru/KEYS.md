@@ -8,7 +8,7 @@
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Франция: Judilibre (судебные решения) и Légifrance (законодательство) | Франция выключена. `list_jurisdictions` показывает её как неактивную. |
 | `WLM_US_GOVINFO_KEY` | США: поиск govinfo (решения федеральных судов, Statutes at Large, публичные законы) | Fontes использует общий `DEMO_KEY`: около 10 поисков в день с одного IP-адреса. Для открытия известного решения и US Code ключ не нужен. |
-| `WLM_US_COURTLISTENER_KEY` | Суды штатов США (`us-states`): решения верховных и апелляционных судов всех 50 штатов и округа Колумбия, из CourtListener | Решения CourtListener выключены (`list_jurisdictions` показывает их как неактивные). Суды Illinois, South Dakota, Washington, West Virginia и Virginia и более старые решения из базы Lexifina по-прежнему отвечают. |
+| `WLM_US_COURTLISTENER_KEY` | Суды штатов США (`us-states`): решения верховных и апелляционных судов всех 50 штатов и округа Колумбия, из CourtListener | Решения CourtListener выключены (`list_jurisdictions` показывает их как неактивные). Суды Illinois, South Dakota, Washington, West Virginia, Virginia, Монтана, Мэн, Айова, Нью-Мексико, Род-Айленд, округ Колумбия, Колорадо, Коннектикут, Огайо, Вайоминг и Делавэр и более старые решения из базы Lexifina по-прежнему отвечают. |
 | `WLM_NZ_LEGISLATION_KEY` | Новая Зеландия: законодательство от Parliamentary Counsel Office (legislation.govt.nz), официальный издатель | Новая Зеландия по-прежнему отвечает из реестра права Lexifina, как и раньше (это не официальный издатель, и он может отставать). |
 | `WLM_NZ_OPENLAW_KEY` | Судебные решения Новой Зеландии из OpenLaw NZ (неофициально; действуют условия OpenLaw; некоммерческое использование). Копия заканчивается в январе 2024 года (апелляции ACC в District Court: август 2019) | Судебные решения Новой Зеландии отключены. |
 | `WLM_US_NY_KEY` | Законодательство Нью-Йорка (NYS Laws) с сайта NY Senate Open Legislation, legislation.nysenate.gov | Законы штата Нью-Йорк по-прежнему берутся из базы Lexifina (это не официальный издатель, и она может отставать). |
@@ -191,7 +191,7 @@ CourtListener ведёт [Free Law Project](https://free.law), некоммер�
 Это не API-ключ, и установщик его не задаёт. **Задавайте его, только если это разрешение есть
 лично у вас.**
 
-Некоторые источники по умолчанию выключены, потому что их условия, или robots.txt веб-страницы, запрещают
+Некоторые источники по умолчанию выключены, потому что их письменные условия запрещают
 автоматизированное использование без разрешения. Если у вас есть разрешение издателя, включите
 источник, добавив его код в `WLM_PERMITTED` через запятую в блоке `env`:
 `"WLM_PERMITTED": "in,de"`.
@@ -207,5 +207,5 @@ CourtListener ведёт [Free Law Project](https://free.law), некоммер�
 | `mu` | Маврикий: Верховный суд (supremecourt.govmu.org) |
 | `sg` | Сингапур: судебные решения (elitigation.sg) |
 
-Без разрешения Fontes сообщает: `Off by default (<code>): the terms or robots.txt of ... forbid
+Без разрешения Fontes сообщает: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

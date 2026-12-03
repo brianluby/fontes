@@ -9,8 +9,7 @@ Gotchas this code encodes:
     Court of Mauritius" (bs.jcpc_hits, shared). Id: the neutral citation, "[2026] UKPC 29".
   * One Drupal site. `/judgment-search` and `/legislation-search` are plain GET views
     (robots.txt disallowed only /search/, /admin/, /user/... until 2026-11-10, when it
-    changed to `Disallow: /` for every agent). Since then the source is needs_permission:
-    off (subordinate-court judgments, 2024+ library) unless the operator permits "mu". Ten rows a
+    changed to `Disallow: /` for every agent). Fontes no longer treats robots.txt as a bar, so the source stays on. Ten rows a
     page, `page` is 0-based, no hit count is printed (only a "last page" pager link).
   * The public judgment collection holds the subordinate courts only (Intermediate,
     Industrial, District courts, Court of Rodrigues, Children's Court), from 2020 on.
@@ -42,7 +41,7 @@ Gotchas this code encodes:
     ("for year 2025"; the 2009 table has no year, cells say "Act No 22 of 2009"); 2018 is
     missing there, so 2018 comes from the AG list (ACTS/ACTS2018/ACTnn18.pdf, no titles).
   * MauritiusLII (Peachjam) is not used: robots.txt disallows /judgments/ and sets
-    `Content-Signal: ai-input=no` (checked 2026-11-06).
+    `Content-Signal: ai-input=no` (checked 2026-11-06; information, not applied).
 """
 from __future__ import annotations
 
@@ -54,7 +53,7 @@ from urllib.parse import quote, unquote, urlencode
 
 from .. import _http
 from .bs import JCPC_ALIASES, JCPC_SOURCE, is_jcpc_id, jcpc_decision, jcpc_hits
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, permitted_codes
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
 from ..models import (
     Decision,
     DecisionHit,
@@ -67,9 +66,6 @@ from ..models import (
 )
 
 HOST = "supremecourt.govmu.org"
-GATED = ("supremecourt.govmu.org is off: its robots.txt disallows all automated access "
-         "(Disallow: /, since 2026-11-10). Subordinate-court judgments and the 2024+ legislation "
-         "library need the Supreme Court's permission (operator: permit 'mu').")
 BASE = f"https://{HOST}"
 PER_PAGE = 10
 
@@ -477,13 +473,21 @@ class Mauritius(Jurisdiction):
                rate_limit="unknown; no Crawl-delay in robots.txt; 1 s spacing, no 429 seen in "
                           "~35 requests (2026-11-06)",
                terms_url=f"{BASE}/basic-page/4527",
-               needs_permission=True,   # robots.txt `Disallow: /` for every agent since 2026-11-10
-               warning="Personal use only: the site says it is 'maintained for your personal use and viewing'. "
+               repeat_warning=True,
+               warning="Terms and Conditions (https://supremecourt.govmu.org/basic-page/4527), "
+                       "section 3: \"The copyright protected material may be reproduced free of "
+                       "charge in any format or medium provided it is reproduced accurately and not "
+                       "used in a misleading context; and the source of the material must be "
+                       "identified and the copyright status acknowledged.\" "
+                       "Section 1 (same page): \"The Supreme Court of Mauritius website is "
+                       "maintained for your personal use and viewing and the decisions of the "
+                       "Supreme Court of Mauritius on this site have been prepared for convenience "
+                       "of reference only.\" "
                        "Reproduce accurately with attribution: '© Supreme Court of Mauritius'. "
-                       "The site's texts are for convenience of reference; official versions are "
-                       "in the Mauritius Reports / SCJ and the Government Gazette. "
-                       "Currently OFF by default (robots.txt Disallow: / since 2026-11-10): "
-                       "subordinate-court judgments and the 2024+ library are unavailable."),
+                       "Official versions are in the Mauritius Reports / SCJ and the Government "
+                       "Gazette. "
+                       "The site's robots.txt has said Disallow: / for every agent since 2026-11-10 "
+                       "(recorded for information, not applied)."),
         Source("Revised Laws of Mauritius, Attorney General's Office (attorneygeneral.govmu.org)",
                f"{AG}/Pages/Laws%20of%20Mauritius/A-Z%20Acts/ActsAZ.aspx",
                covers=("legislation",),
@@ -513,8 +517,8 @@ class Mauritius(Jurisdiction):
                terms_url=f"https://{NA_HOST}/mauritiusassembly/index.php/disclaimer/"),
     )
     caselaw_filters = {
-        "court": "jcpc (Privy Council, final court) or, off by default (needs the Supreme Court's "
-                 "permission), one of: " + ", ".join(COURTS),
+        "court": "jcpc (Privy Council, final court) or, one of the subordinate courts (on by default, the "
+                 "source is not marked as needing permission): " + ", ".join(COURTS),
         "year": "delivery year, e.g. 2025 (Privy Council from 2009, subordinate courts from 2020)",
         "since": "first delivery year of a range running to today, e.g. 2022 (instead of year)",
     }
@@ -528,9 +532,8 @@ class Mauritius(Jurisdiction):
     min_interval = {HOST: 1.0, "caselaw.nationalarchives.gov.uk": 0.3, AG_HOST: 1.0, NA_HOST: 1.0}
     notes = ("Case law: Privy Council (final court) judgments in Mauritian appeals, Nov 2009 on, full text, "
              "from Find Case Law (UK National Archives); subordinate courts (Intermediate, Industrial, "
-             "District, Rodrigues, Children's Court), 2020 on, OFF by default (the source's robots.txt "
-             "disallows all automated access since 2026-11-10; court=intermediate etc. fail unless the "
-             "operator holds the Supreme Court's permission); no Supreme Court (SCJ) judgments are "
+             "District, Rodrigues, Children's Court), 2020 on, read from supremecourt.govmu.org (its robots.txt "
+             "has said Disallow: / since 2026-11-10; recorded, not applied); no Supreme Court (SCJ) judgments are "
              "published online by an allowed source. "
              "Legislation: the Constitution and ~660 Acts as consolidated in the Revised Laws of "
              "Mauritius (Attorney General's Office; updated to June 2017, some later issues); Acts as "
@@ -554,7 +557,7 @@ class Mauritius(Jurisdiction):
          "Acts from the AG list have no titles (number only); Acts as passed before 2009 not "
          "online (their text is in the Revised Laws)"),
         "MauritiusLII judgments: robots.txt disallows /judgments/ and sets Content-Signal ai-"
-         "input=no",
+         "input=no (information; the Content-Signal is a stated preference, not applied); no adapter built yet",
     )
     samples = {
         "caselaw_query": "habeas corpus",
@@ -597,11 +600,6 @@ class Mauritius(Jurisdiction):
         jnote = "Privy Council hits first (full-text search, all words, newest first, 2009 on). "
         if court in JCPC_ALIASES:
             return Results(items=jc[start:start + limit], total=len(jc), note=jnote.replace(" first", ""))
-        if self.code not in permitted_codes():
-            if _DEC_ID.match(q) or court:
-                raise BadRequest(GATED + " Privy Council judgments remain: court=jcpc.")
-            return Results(items=jc[start:start + limit], total=len(jc),
-                           note=jnote.replace(" first", "") + GATED)
         items = jc[start:start + limit]
         limit, start = limit - len(items), max(0, start - len(jc))
         if _DEC_ID.match(q):
@@ -648,8 +646,6 @@ class Mauritius(Jurisdiction):
         if is_jcpc_id(id):
             return await jcpc_decision(id)
         did = self._norm_dec_id(id)
-        if self.code not in permitted_codes():
-            raise BadRequest(GATED)
         if ("dec", did) in _cache:
             return _cache[("dec", did)]
         html = await self._jpage({"field_document_number": did}, 0)
@@ -742,15 +738,10 @@ class Mauritius(Jurisdiction):
                      "listed here, so read the later Act's repeal provisions before relying on it. ")
             if kind:
                 return Results(items=loc[(pg - 1) * lim:pg * lim], total=len(loc), note=lnote)
-            if self.code not in permitted_codes():
-                return Results(items=loc[(pg - 1) * lim:pg * lim], total=len(loc),
-                               note=lnote + GATED)
             if (pg - 1) * lim < len(loc):
                 return Results(items=loc[(pg - 1) * lim:pg * lim], total=None,
                                note=lnote + "Later pages: the Supreme Court library (2024 on).")
             page = pg - -(-len(loc) // lim)   # pages left for the 2024+ library
-        if self.code not in permitted_codes():
-            raise BadRequest(GATED + " Use type=revised or type=enacted (2009-2023).")
         if _LAW_ID.match(q):
             params["field_document_number"] = self._norm_law_id(q)
         elif q:
@@ -853,8 +844,6 @@ class Mauritius(Jurisdiction):
             return _cache[("law", lid)]
         if lid.startswith("Act ") and int(lid[-4:]) < 2024:
             return await self._local_law(lid)
-        if self.code not in permitted_codes():
-            raise BadRequest(GATED)
         blocks = await self._lpage({"field_document_number": lid})
         hit = next(((b, r) for b, rows in blocks.items() for r in rows
                     if r["number"].lower() == lid.lower()), None)

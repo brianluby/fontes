@@ -3,7 +3,7 @@
 Fontes fetches court decisions and legislation live from official sources at the moment you ask, and every result links to the original. It is a research tool, not legal advice.
 
 This plugin adds the Fontes MCP server to Claude. It runs on your computer with
-`uvx fontes-mcp==0.1.7` (needs [uv](https://docs.astral.sh/uv/)): no account and no hosted
+`uvx fontes-mcp==0.1.8` (needs [uv](https://docs.astral.sh/uv/)): no account and no hosted
 service. Source code, licence (Apache 2.0) and full documentation: https://github.com/ykarapazar/fontes
 
 Install in Claude Code:
@@ -45,7 +45,7 @@ with a `Fontes/<version>` User-Agent that names the repository and a contact add
 
 Privacy notice: https://github.com/ykarapazar/fontes/blob/main/docs/PRIVACY.md
 
-### Every source host in the code (367)
+### Every source host in the code (395)
 
 Generated from the adapters' source by `scripts/plugin_bundle.py`: every host an adapter
 fetches from or links to. A host is contacted only when you ask about its jurisdiction.
@@ -98,6 +98,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `courtecowas.org`
 - `courtofappeal.gov.jm`
 - `courts.bs`
+- `courts.delaware.gov`
 - `courts.mt.gov`
 - `creativecommons.org`
 - `cspj.ht`
@@ -111,6 +112,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `data.public.lu`
 - `data.rechtspraak.nl`
 - `data.riksdagen.se`
+- `dati.cortecostituzionale.it`
 - `dati.normattiva.it`
 - `decisions.scc-csc.ca`
 - `delcode.delaware.gov`
@@ -124,6 +126,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `ecd.court.ge`
 - `eftacourt.int`
 - `elieta.lv`
+- `entscheidsuche.ch`
 - `esacc.corteconstitucional.gob.ec`
 - `eservices.courdecassation.ci`
 - `eur-lex.europa.eu`
@@ -134,6 +137,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `flk.npc.gov.cn`
 - `foundation.wikimedia.org`
 - `fs.knesset.gov.il`
+- `ftp.ilga.gov`
 - `gateway.elieta.lv`
 - `gazette.gov.mv`
 - `gib.gov.tr`
@@ -186,13 +190,18 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `legislation.krd`
 - `legislation.mt`
 - `legislation.nysenate.gov`
+- `legislature.idaho.gov`
 - `legislature.ky.gov`
 - `legislature.maine.gov`
+- `legislature.mi.gov`
+- `legislature.vermont.gov`
 - `legispan.asamblea.gob.pa`
 - `lex.uz`
 - `likumi.lv`
+- `lis.njleg.state.nj.us`
 - `lovdata.no`
 - `main.knesset.gov.il`
+- `malegislature.gov`
 - `maqam.najah.edu`
 - `matsne.gov.ge`
 - `mauritiusassembly.govmu.org`
@@ -209,7 +218,9 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `narodne-novine.nn.hr`
 - `nass.gov.ng`
 - `ndlegis.gov`
+- `nebraskalegislature.gov`
 - `nipc.gov.ng`
+- `njleg.state.nj.us`
 - `nkp.gov.np`
 - `nmonesource.com`
 - `normas.leg.br`
@@ -218,10 +229,13 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `ogd.ris.bka.gv.at`
 - `op.europa.eu`
 - `opendata.finlex.fi`
+- `opinions.arcourts.gov`
+- `opinions.courts.state.wy.us`
 - `orzeczenia.ms.gov.pl`
 - `pakistancode.gov.pk`
 - `pisrs.si`
 - `piste.gouv.fr`
+- `polis.bunge.go.tz`
 - `portal.stf.jus.br`
 - `portaljuridicandorra.ad`
 - `presedinte.md`
@@ -260,6 +274,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `sso.agc.gov.sg`
 - `standaarden.overheid.nl`
 - `static.slov-lex.sk`
+- `stwjbopinions.blob.core.usgovcloudapi.net`
 - `supreme-cms.supremecourt.gov.ng`
 - `supremecourt.gov.bd`
 - `supremecourt.gov.jm`
@@ -276,12 +291,14 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `vbpl.vn`
 - `visorpdf.tse.do`
 - `vyhledavac.nssoud.cz`
+- `webserver.rilegislature.gov`
 - `wetten.overheid.nl`
 - `wiki.free.law`
 - `www.african-court.org`
 - `www.alolya.gov.ly`
 - `www.anayasa.gov.tr`
 - `www.archives.gov`
+- `www.arcourts.gov`
 - `www.areiospagos.gr`
 - `www.argentina.gob.ar`
 - `www.arlis.am`
@@ -302,6 +319,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.consellgeneral.ad`
 - `www.constcourt.bg`
 - `www.corteconstitucional.gov.co`
+- `www.cortecostituzionale.it`
 - `www.cour-constitutionnelle.ma`
 - `www.courdecassation.fr`
 - `www.courdecassation.ht`
@@ -319,6 +337,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.dccourts.gov`
 - `www.dgsi.pt`
 - `www.difccourts.ae`
+- `www.diputados.gob.mx`
 - `www.dna.sr`
 - `www.domstol.no`
 - `www.domstol.se`
@@ -337,10 +356,12 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.gazette.sc`
 - `www.gesetze-im-internet.de`
 - `www.gesetze.li`
+- `www.gov.za`
 - `www.govinfo.gov`
 - `www.hcc.gov.mg`
 - `www.hopr.gov.et`
 - `www.icj-cij.org`
+- `www.ilga.gov`
 - `www.illinoiscourts.gov`
 - `www.impo.com.uy`
 - `www.infoleg.gob.ar`
@@ -367,14 +388,18 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.mevzuat.gov.tr`
 - `www.minjus.gob.cu`
 - `www.mpr.go.id`
+- `www.njleg.gov`
 - `www.nmcompcomm.us`
 - `www.normattiva.it`
 - `www.nsud.sk`
 - `www.ogh.li`
 - `www.openlaw.nz`
+- `www.oregonlegislature.gov`
 - `www.palegis.us`
 - `www.parlament.ba`
 - `www.parliament.bg`
+- `www.parliament.go.tz`
+- `www.parliament.gov.zm`
 - `www.pgdlisboa.pt`
 - `www.prc.cm`
 - `www.rechtspraak.nl`
@@ -383,6 +408,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.revisor.mn.gov`
 - `www.riigiteataja.ee`
 - `www.riksdagen.se`
+- `www.rilegislature.gov`
 - `www.sayistay.gov.tr`
 - `www.sccourt.gov.eg`
 - `www.scj.ro`
@@ -394,6 +420,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.stj.cv`
 - `www.supremecourt.gov`
 - `www.supremecourt.gov.bd`
+- `www.supremecourt.ohio.gov`
 - `www.tc.gob.pe`
 - `www.tribunalconstitucional.ad`
 - `www.tribunalconstitucional.cv`
@@ -413,6 +440,7 @@ fetches from or links to. A host is contacted only when you ask about its jurisd
 - `www.worldbank.org`
 - `www.wto.org`
 - `www.wvlegislature.gov`
+- `www.wyocourts.gov`
 - `www12.senado.leg.br`
 - `www3.congreso.gob.pe`
 - `wyoleg.gov`

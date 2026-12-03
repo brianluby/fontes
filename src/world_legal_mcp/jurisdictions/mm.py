@@ -22,12 +22,14 @@ Case law: Rulings and Case Management System (RCMS, rcms.usc.gov.mm), verified 2
 
 Laws: www.unionsupremecourt.gov.mm (verified 2026-11-06, UK IP, honest User-Agent).
 
-  * Three short HTML lists, paged with ?page=N (6 rows a page): /laws (~12-15 laws incl. the CPC and
-    CrPC in English), /legislativetwo (~8 court procedures), /lawsofamendment (~6 amending laws).
-    Each row is an <h3> title and a link to /uploads/legislative/<file>.pdf, plus the date the
-    file was posted (not the date of the law). The id is that file name, the only identifier the
-    site has. The lists are small, so search reads all of them (5 pages) and matches the query
-    against the title and the file name (file names carry English words such as "Companies").
+  * The site was rebuilt in 2026-12 (the old /laws, /legislativetwo, /lawsofamendment lists and
+    robots.txt now answer 404, so nothing is disallowed). One list, /publications/legislatives/
+    ?category=N&page=N (N: 1 laws, 2 court procedures, 3 court order notices - not used, 4 amending
+    laws; ~10 cards a page, ~25 documents in all). Each card is a title, a posted date and
+    /publications/legislatives/<n>/ (detail page) with the PDF at /publications/legislatives/<n>/pdf/.
+    The id is that number (the file name is only visible in the PDF's Content-Disposition).
+    Search reads all three lists and matches the query against the title (mostly Burmese, a few
+    English such as "THE CODE OF CIVIL PROCEDURE") and the type word.
   * The PDFs have a text layer, but many Burmese ones were made with legacy (non-Unicode) fonts:
     pypdf yields letters in visual order or substituted (ဖ for ခ, ြ for ပ) and some lose every
     vowel sign. Texts whose layer is plainly broken are refused (SourceError with the PDF link);
@@ -35,13 +37,13 @@ Laws: www.unionsupremecourt.gov.mm (verified 2026-11-06, UK IP, honest User-Agen
   * Sections: English "12. ..." / "35A. ..."; Burmese "၁၂။ ...". The first run of numbers in a
     Burmese law is often its table of contents, so the longest run of sequential numbers wins.
 
-Terms and robots.txt (2026-11-06):
-  * www.unionsupremecourt.gov.mm/robots.txt: "User-agent: * / Disallow:" (everything allowed),
-    no Crawl-delay. No terms-of-use page; footer "Copyright © 2020 Supreme Court of the Union.
-    All Rights Reserved." Page meta robots "index, follow".
-  * rcms.usc.gov.mm: no robots.txt (the app answers /robots.txt with its HTML shell; :8000 gives
-    404). No terms page; the app's footer: "Copyright © 2020 - The Supreme Court of The Union. All
-    Rights Reserved." Nothing about personal use or automated access.
+Terms (read 2026-12-03; robots.txt answers 404 on the new site, i.e. no rules):
+  * www.unionsupremecourt.gov.mm: the home page footer reads "Copyright © 2026 Supreme Court of
+    the Union. All Rights Reserved." and lists Privacy Policy, Terms of Service and Website
+    Disclaimer as footer items whose href is "#" (no page behind them, 2026-12-03), so no use
+    or rate terms are published (commercial_use and ai_use stay None).
+  * rcms.usc.gov.mm: the home page is a JavaScript shell with no footer, terms or rate-limit text
+    in its HTML; nothing is stated.
 
 Not used:
   * Commercial Judgment System (cjs.usc.gov.mm, API rcms.usc.gov.mm:8071): ~316 judgments (148 of
@@ -62,6 +64,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from datetime import datetime
 from urllib.parse import quote, unquote
 
 from lxml import html as lhtml
@@ -73,10 +76,10 @@ from ..models import Decision, DecisionHit, LawHit, LawText, Provision, Results,
 
 HOST = "www.unionsupremecourt.gov.mm"
 BASE = f"https://{HOST}/"
-FILES = BASE + "uploads/legislative/"
+LEG = BASE + "publications/legislatives/"
 NAME = "Supreme Court of the Union"
 MAX_PDF = 40_000_000
-LISTS = {"law": "laws", "procedure": "legislativetwo", "amendment": "lawsofamendment"}
+LISTS = {"law": 1, "procedure": 2, "amendment": 4}  # ?category= on LEG (3 is court order notices)
 TYPE_NAMES = {"law": "Law (ဥပဒေ)", "procedure": "Procedure (လုပ်ထုံးလုပ်နည်း)",
               "amendment": "Amending law (ပြင်ဆင်သည့်ဥပဒေ)"}
 LIST_TTL = 6 * 3600
@@ -104,17 +107,23 @@ _cache: dict = {}
 
 def _norm_id(id: str) -> str:
     s = unquote((id or "").strip())
-    if "/uploads/legislative/" in s:
-        s = s.split("/uploads/legislative/", 1)[1]
-    if not s.lower().endswith(".pdf") or "/" in s or ".." in s or len(s) > 300:
-        raise BadRequest("A law id is the PDF file name from search_legislation, e.g. "
-                         "'1783905146-mm-6a543b7ad236b-THE-CODE-OF-CIVIL-PROCEDURE.pdf' (the full "
-                         "unionsupremecourt.gov.mm/uploads/legislative/... link also works).")
-    return s
+    m = re.fullmatch(r"(?:.*/publications/legislatives/)?(\d{1,6})(?:/(?:pdf/?)?)?", s)
+    if not m:
+        raise BadRequest("A law id is the number from search_legislation, e.g. '126' (the full "
+                         "unionsupremecourt.gov.mm/publications/legislatives/126/ link also works).")
+    return m[1]
 
 
 def _pdf_url(lid: str) -> str:
-    return FILES + quote(lid)
+    return f"{LEG}{lid}/pdf/"
+
+
+def _posted(s: str) -> str:
+    """'13 Jul 2026' -> '2026-07-13' ('' if it does not parse)."""
+    try:
+        return datetime.strptime(s, "%d %b %Y").date().isoformat()
+    except ValueError:
+        return ""
 
 
 async def _list(kind: str) -> list[dict]:
@@ -124,20 +133,19 @@ async def _list(kind: str) -> list[dict]:
     rows: list[dict] = []
     n = 1
     while n <= 10:
-        url = BASE + LISTS[kind] + (f"?page={n}" if n > 1 else "")
+        url = f"{LEG}?category={LISTS[kind]}" + (f"&page={n}" if n > 1 else "")
         r = await _http.get(url)
         if r.status_code != 200:
-            raise SourceError(_http.error(NAME, f"{LISTS[kind]} list failed", r.status_code), r.status_code)
+            raise SourceError(_http.error(NAME, f"{kind} list failed", r.status_code), r.status_code)
         doc = lhtml.fromstring(r.text)
-        for h in doc.xpath('//div[contains(@class, "portfolio-text")]/h3'):
-            box = h.getparent()
-            href = box.xpath('.//a[contains(@href, "/uploads/legislative/")]/@href')
-            if not href:
+        for card in doc.xpath('//article[contains(@class, "ll-card")]'):
+            a = card.xpath('.//h2[contains(@class, "ll-name")]/a[contains(@href, "/publications/legislatives/")]')
+            if not a:
                 continue
-            posted = re.search(r"\d{4}-\d{2}-\d{2}|\d{2}-\d{2}-\d{4}", box.getparent().text_content())
-            rows.append({"id": _norm_id(href[0]), "title": _http.clean(h.text_content()), "type": kind,
-                         "posted": _http.iso_date(posted[0]) if posted else ""})
-        if not doc.xpath(f'//a[contains(@href, "?page={n + 1}")]'):
+            posted = _http.clean("".join(card.xpath('.//*[contains(@class, "ll-date")]//text()')))
+            rows.append({"id": _norm_id(a[0].get("href")), "title": _http.clean(a[0].text_content()),
+                         "type": kind, "posted": _posted(posted)})
+        if not doc.xpath(f'//nav[contains(@class, "ll-pages")]//a[contains(@href, "page={n + 1}")]'):
             break
         n += 1
     _http.lru_put(_lists, kind, (time.monotonic(), rows), 8)
@@ -321,14 +329,14 @@ class Myanmar(Jurisdiction):
     sources = (
         Source(
             name="Supreme Court of the Union: laws, procedures and amending laws (unionsupremecourt.gov.mm)",
-            url=BASE + "laws",
+            url=LEG,
             covers=("legislation",),
-            licence="No terms of use published; footer 'Copyright © 2020 Supreme Court of the Union. "
-                    "All Rights Reserved.'",
+            licence="Footer: 'Copyright © 2026 Supreme Court of the Union. All Rights Reserved.'; "
+                    "Terms of Service, Privacy Policy and Website Disclaimer are listed in the footer but link nowhere",
             commercial_use=None,
             ai_use=None,
             auth="none",
-            rate_limit="unknown; 1 s spacing, no 429 seen in ~40 requests (2026-11)",
+            rate_limit="not stated; 1 s spacing",
             terms_url=BASE,
             warning="Text extracted from PDFs; many Burmese PDFs use legacy fonts, so letters can be "
                     "substituted or out of order. Check the PDF before quoting.",
@@ -337,12 +345,11 @@ class Myanmar(Jurisdiction):
             name="Supreme Court of the Union: Rulings and Case Management System (rcms.usc.gov.mm)",
             url=f"https://{RCMS}/precedents",
             covers=("caselaw",),
-            licence="No terms of use published; footer 'Copyright © 2020 - The Supreme Court of The "
-                    "Union. All Rights Reserved.'",
+            licence="Not stated: the site shows no copyright notice or terms",
             commercial_use=None,
             ai_use=None,
             auth="none (public JSON API behind the site's JavaScript app)",
-            rate_limit="unknown; 1 s spacing, no 429 seen in ~25 requests (2026-11)",
+            rate_limit="not stated; 1 s spacing",
             terms_url=f"https://{RCMS}/",
         ),
     )
@@ -373,7 +380,7 @@ class Myanmar(Jurisdiction):
         "caselaw_query": "ပဋိညာဉ်",
         "decision_id": "1571733531",
         "legislation_query": "procedure",
-        "law_id": "1783905146-mm-6a543b7ad236b-THE-CODE-OF-CIVIL-PROCEDURE.pdf",
+        "law_id": "129",
         "provision": "9",
     }
 
@@ -463,7 +470,7 @@ class Myanmar(Jurisdiction):
         rows = []
         for k in kinds:
             for row in await _list(k):
-                hay = (row["title"] + " " + row["id"].replace("-", " ").replace("_", " ") + " " + k).lower()
+                hay = (row["title"] + " " + k).lower()
                 if all(w in hay for w in words):
                     rows.append(row)
         limit = max(1, int(limit))
@@ -472,7 +479,7 @@ class Myanmar(Jurisdiction):
                         snippet=f"Posted on the Supreme Court site {r['posted']}" if r["posted"] else "",
                         url=_pdf_url(r["id"])) for r in rows[start:start + limit]]
         return Results(items=items, total=len(rows),
-                       note="Matches the title (mostly Burmese), the English words in the file name or the type word "
+                       note="Matches the title (mostly Burmese), the type word "
                             "(law, procedure, amendment); a blank query with the type filter lists a type; "
                             "the whole collection is ~30 documents posted by the Supreme Court. The "
                             "Constitution, the Penal Code and most other statutes are NOT in it, so "

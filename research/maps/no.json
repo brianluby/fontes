@@ -224,11 +224,11 @@
       "via": null,
       "note": "Lovdata robots.txt disallows",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Lovdata (lovdata.no)",
         "url": "https://lovdata.no/",
         "evidence": "fetched 2026-11-07: lovdata.no/robots.txt (named search bots allowed, ends 'User-agent: * / Disallow: /'); research/south_nordic_baltic.md",
-        "note": "robots.txt 'Disallow: /'; free NLOD bulk files on api.lovdata.no also 'Disallow: /'"
+        "note": "robots.txt 'Disallow: /'; free NLOD bulk files on api.lovdata.no also 'Disallow: /'; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -254,11 +254,11 @@
       "via": null,
       "note": "Lovdata robots.txt disallows",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Lovdata (lovdata.no)",
         "url": "https://lovdata.no/",
         "evidence": "fetched 2026-11-07: lovdata.no/robots.txt (named search bots allowed, ends 'User-agent: * / Disallow: /'); research/south_nordic_baltic.md",
-        "note": "robots.txt; NLOD bulk sentrale forskrifter also disallowed"
+        "note": "robots.txt; NLOD bulk sentrale forskrifter also disallowed; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -269,11 +269,11 @@
       "via": null,
       "note": "Lovdata robots.txt disallows",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Lovdata (lovdata.no)",
         "url": "https://lovdata.no/",
         "evidence": "fetched 2026-11-07: lovdata.no/robots.txt (named search bots allowed, ends 'User-agent: * / Disallow: /'); research/south_nordic_baltic.md",
-        "note": "robots.txt; Lovtidend bulk files disallowed"
+        "note": "robots.txt; Lovtidend bulk files disallowed; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {

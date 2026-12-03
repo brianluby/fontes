@@ -6,7 +6,7 @@ Source and what was checked (2026-12-01):
     robots.txt on webdev.vacourts.gov (where the listings are served from) holds only comments and
     sets nothing. The site's own search (/search/) is never used.
   * No terms, copyright or disclaimer page was found on vacourts.gov (/terms and /privacy answer
-    404, the footer links none). Nothing here claims permission beyond robots.txt, and every
+    404, the footer links none). Nothing here claims permission beyond the terms, and every
     answer says so.
   * Two listings, each one big HTML page (about 2.7 MB and 1.8 MB), newest first, with record
     number, case name, date and a PDF link: https://www.vacourts.gov/scndex (Supreme Court of

@@ -1,11 +1,11 @@
-"""Health check of every Source of every adapter: reachability, robots.txt, one functional probe.
+"""Health check of every Source of every adapter: reachability, robots.txt (information only), one functional probe.
 
     uv run python scripts/health.py [--only tr,nl] [--json out.json] [--md docs/HEALTH.md] [--prev old.json]
                                     [--prev2 older.json]   # exit 1 only if down/blocked two runs in a row
     uv run python scripts/health.py --diff old.json new.json     # exit 1 if a source newly broke
 
 Per source: (a) GET the source URL (status, latency, bot wall); (b) robots.txt for `*` /
-Fontes must allow the source URL and every URL the probe fetched; (c) a functional probe
+Fontes, reported as information only (it never makes a source "blocked"); (c) a functional probe
 through the adapter's own methods: the source's `probe` (base.Source), else PROBES below,
 else the adapter's `samples`. A fallback probe counts for a source only if it is the only
 source of that kind, or the probe's requests reached the source's host.
@@ -93,7 +93,7 @@ _robots: dict[str, asyncio.Task] = {}
 
 async def _fetch_robots(base: str) -> tuple[str | None, str]:
     """(robots text or None when it does not bind us, note). One retry on a network error
-    or 5xx, so a flaky robots.txt does not flip a source between blocked and ok."""
+    or 5xx, so a flaky robots.txt does not change the note."""
     for attempt in (1, 2):
         try:
             r = await asyncio.wait_for(_http.get(base + "/robots.txt", max_bytes=2**20), REACH_TIMEOUT)
@@ -268,22 +268,21 @@ async def check_source(j, s, now: str) -> dict:
         return row
     kinds = tuple(k for k in ("caselaw", "legislation") if k in s.covers)
     spec = s.probe or next((p for (c, pre), p in PROBES.items() if c == j.code and s.name.startswith(pre)), {})
-    specific = bool(spec)
-    calls, notes = await probe(j, kinds, spec or j.samples, spec.get("filters", {}))
+    reach_url = spec.get("reach", s.url)   # keyless reachability probe, e.g. an API host
+    specific = bool(set(spec) - {"reach"})
+    calls, notes = await probe(j, kinds, spec if specific else j.samples, spec.get("filters", {}))
     alone = {k: sum(k in x.covers for x in j.sources) == 1 for k in kinds}
     owns = _owner(j, s)
     if not specific:  # adapter samples: keep only calls that reached this source
         calls = [c for c in calls if alone[_kind(c["method"])] or any(owns(u) for u in c["urls"])]
     row["probe"] = "specific" if specific else "adapter" if calls else "url"
-    # The source URL is only a landing page: robots.txt there decides whether we GET it,
-    # not the status. The status counts the URLs the probe used for this source.
-    landing_off, rnotes = await robots_check([s.url])
-    r = await reach(s.url) if not landing_off else {"status": None, "latency": None, "error": "", "wall": ""}
+    # robots.txt is reported as information only (never a reason to skip a fetch or mark a source blocked).
+    landing_off, rnotes = await robots_check([reach_url])
+    r = await reach(reach_url)
     used = [u for c in calls for u in c["urls"] if specific or alone[_kind(c["method"])] or owns(u)]
     blocked, rnotes2 = await robots_check(used)
-    status, detail = classify(robots_blocked=blocked, reach=r, calls=calls)
-    if landing_off:
-        notes.append("source URL disallowed by robots.txt, not fetched")
+    rnotes2 += [f"robots.txt: disallows {u} (information; not applied)" for u in dict.fromkeys(landing_off + blocked)][:1]
+    status, detail = classify(reach=r, calls=calls, answered="reach" in spec)
     extra = list(dict.fromkeys(n for n in notes + rnotes + rnotes2 if n))
     row.update(status=status, detail="; ".join([detail, *extra]), http_status=r.get("status"),
                latency=round(max([r.get("latency") or 0] + [c["latency"] for c in calls]), 2),

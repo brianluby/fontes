@@ -216,7 +216,7 @@ async def _fetch(j: Jurisdiction, method: str, *args, cache: bool = False, **kw)
     blocked = blocked_sources(j, method)
     if blocked:
         names = "; ".join(f"{s.name} ({s.url})" for s in blocked)
-        return (f"Off by default ({j.code}): the terms or robots.txt of {names} forbid automated "
+        return (f"Off by default ({j.code}): the written terms of {names} forbid automated "
                 f"use without the operator's permission. {blocked[0].warning} The lawful route is to ask "
                 f"the operator for permission (terms: {blocked[0].terms_url or blocked[0].url}). Only if "
                 f"you hold it, add {j.code} to WLM_PERMITTED; that unlocks just what the adapter reads "

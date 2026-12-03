@@ -239,7 +239,7 @@ class Cambodia(Jurisdiction):
         "Official Khmer texts: scans only, no text (or legacy-font PDFs with unusable text)",
         "Constitutional Council decisions (ccc.gov.kh): blocks our client (F5 firewall)",
         "Supreme Court judgments: PDFs mostly 404; the one that loaded was a scan with no text (2026-11-06)",
-        "ECCC tribunal documents (archive.eccc.gov.kh): robots.txt disallows (HTTP 500, treated as disallow; noindex)",
+        "ECCC tribunal documents (archive.eccc.gov.kh): robots.txt request returned HTTP 500 (noindex also set; information, not applied); no adapter built yet",
     )
     samples = {
         "legislation_query": "arbitration",

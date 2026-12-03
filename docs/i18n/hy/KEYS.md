@@ -9,7 +9,7 @@ Fontes-ի գրեթե յուրաքանչյուր աղբյուր աշխատում 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Ֆրանսիա՝ Judilibre (դատական ակտեր) և Légifrance (օրենսդրություն) | Ֆրանսիան անջատված է։ `list_jurisdictions`-ը այն ցույց է տալիս որպես ոչ ակտիվ։ |
 | `WLM_US_GOVINFO_KEY` | Միացյալ Նահանգներ՝ govinfo որոնում (դաշնային դատարանների որոշումներ, Statutes at Large, public laws) | Fontes-ն օգտագործում է ընդհանուր `DEMO_KEY`-ը՝ IP հասցեից օրական մոտ 10 որոնում։ Հայտնի որոշում բացելու և US Code-ի համար բանալի պետք չէ։ |
-| `WLM_US_COURTLISTENER_KEY` | ԱՄՆ նահանգների դատարաններ (`us-states`)՝ բոլոր 50 նահանգների և DC-ի գերագույն և վերաքննիչ դատարանների որոշումներ՝ CourtListener-ից | CourtListener-ի որոշումները անջատված են (`list_jurisdictions`-ը դրանք ցույց է տալիս որպես ոչ ակտիվ)։ Illinois-ի, South Dakota-ի, Washington-ի, West Virginia-ի և Virginia-ի դատարանները, ինչպես նաև Lexifina-ի գրանցամատյանից ավելի հին որոշումները, դեռ պատասխանում են։ |
+| `WLM_US_COURTLISTENER_KEY` | ԱՄՆ նահանգների դատարաններ (`us-states`)՝ բոլոր 50 նահանգների և DC-ի գերագույն և վերաքննիչ դատարանների որոշումներ՝ CourtListener-ից | CourtListener-ի որոշումները անջատված են (`list_jurisdictions`-ը դրանք ցույց է տալիս որպես ոչ ակտիվ)։ Illinois-ի, South Dakota-ի, Washington-ի, West Virginia-ի, Virginia-ի, Montana-ի, Maine-ի, Iowa-ի, New Mexico-ի, Rhode Island-ի, Կոլումբիայի օկրուգի, Colorado-ի, Connecticut-ի, Ohio-ի, Wyoming-ի և Delaware-ի դատարանները, ինչպես նաև Lexifina-ի գրանցամատյանից ավելի հին որոշումները, դեռ պատասխանում են։ |
 | `WLM_NZ_LEGISLATION_KEY` | Նոր Զելանդիա՝ օրենսդրություն Խորհրդարանական խորհրդատուների գրասենյակից (legislation.govt.nz), պաշտոնական հրապարակողից | Նոր Զելանդիան դեռ պատասխանում է Lexifina-ի գրանցամատյանից, ինչպես նախկինում (ոչ պաշտոնական հրապարակող է և կարող է հետ մնալ) |
 | `WLM_NZ_OPENLAW_KEY` | Նոր Զելանդիայի դատական ակտերը OpenLaw NZ-ից (ոչ պաշտոնական; կիրառվում են OpenLaw-ի պայմանները; ոչ առևտրային օգտագործում)։ Պատճենը ավարտվում է 2024 թվականի հունվարին (ACC բողոքներ Շրջանային դատարանում՝ 2019 թվականի օգոստոս) | Նոր Զելանդիայի դատական ակտերն անջատված են։ |
 | `WLM_US_NY_KEY` | Նյու Յորքի օրենսդրությունը (NYS Laws) NY Senate Open Legislation կայքից, legislation.nysenate.gov | Նյու Յորքի օրենքները դեռ պատասխանում են Lexifina-ի գրանցամատյանից (ոչ պաշտոնական հրապարակող է և կարող է հետ մնալ) |
@@ -187,7 +187,7 @@ CourtListener-ը վարում է [Free Law Project](https://free.law)-ը՝ շա�
 Սա API բանալի չէ, և տեղադրիչն այն չի սահմանում։ **Սահմանեք այն միայն այն դեպքում, եթե դուք
 ինքներդ ունեք այդ թույլտվությունը։**
 
-Որոշ աղբյուրներ լռելյայն անջատված են, քանի որ դրանց պայմանները, կամ վեբ էջի robots.txt-ն, արգելում են
+Որոշ աղբյուրներ լռելյայն անջատված են, քանի որ դրանց գրավոր պայմանները արգելում են
 ավտոմատացված օգտագործումն առանց թույլտվության։ Եթե ունեք հրապարակողի թույլտվությունը, միացրեք
 աղբյուրը՝ դրա կոդն ավելացնելով `WLM_PERMITTED`-ին, ստորակետերով բաժանված, `env` բլոկում՝
 `"WLM_PERMITTED": "in,de"`։
@@ -203,5 +203,5 @@ CourtListener-ը վարում է [Free Law Project](https://free.law)-ը՝ շա�
 | `mu` | Մավրիկիոս՝ Գերագույն դատարան (supremecourt.govmu.org) |
 | `sg` | Սինգապուր՝ դատական վճիռներ (elitigation.sg) |
 
-Առանց թույլտվության Fontes-ը հայտնում է՝ `Off by default (<code>): the terms or robots.txt of ... forbid
+Առանց թույլտվության Fontes-ը հայտնում է՝ `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

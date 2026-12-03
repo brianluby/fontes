@@ -486,7 +486,7 @@ class UnitedStates(Jurisdiction):
              "state statutes: see gaps), no CFR.")
     gaps = (
         ("Code of Federal Regulations (eCFR): robots.txt disallows the full-text endpoint "
-         "/api/versioner/v1/full/"),
+         "/api/versioner/v1/full/ (information, not applied); no adapter built yet"),
         ("Supreme Court from October Term 2018 on: searchable by name, docket, citation and the "
          "Court's one-line summary only (no full-text search); 'opinions relating to orders' "
          "not wired"),

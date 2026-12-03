@@ -716,7 +716,7 @@ class UnitedKingdom(Jurisdiction):
                        "'computational analysis' (programmatic bulk searching to identify, "
                        "extract or enrich records) needs a separate, free licence",
                commercial_use=True,
-               ai_use=False,   # robots.txt disallows ClaudeBot, anthropic-ai, GPTBot, Google-Extended, ...
+               ai_use=False,   # Open Justice Licence: computational analysis needs a separate licence (also robots.txt blocks named AI bots, noted only)
                auth="none",
                rate_limit="documented: 1,000 requests / rolling 5 min per IP, HTTP 429 when "
                           "exceeded (API docs, checked 2026-11)",
@@ -759,7 +759,7 @@ class UnitedKingdom(Jurisdiction):
     gaps = (
         "Case law before 2003 and many first-instance decisions: only on BAILII, which forbids scraping",
         "Hosted or bulk use of Find Case Law: needs the free computational-analysis licence (not yet obtained)",
-        "Original-print PDFs of legislation: robots.txt disallows PDF/DOCX",
+        "Original-print PDFs of legislation: robots.txt disallows PDF/DOCX (information, not applied); no adapter built yet",
         "Scottish and Northern Irish court judgments outside Find Case Law: not researched yet",
     )
     samples = {

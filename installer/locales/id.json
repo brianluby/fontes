@@ -63,7 +63,7 @@
  "bug_why_http": "layanan laporan menjawab HTTP {status}",
  "bug_why_no_dialog": "aplikasi ini tidak dapat meminta konfirmasi Anda",
  "bug_sent": "Terkirim. Terima kasih.",
- "mcpb_description": "Putusan pengadilan dan peraturan perundang-undangan dari situs web pemerintah dan pengadilan di 125 yurisdiksi, diambil secara langsung, dengan tautan ke dokumen aslinya. Versi lama undang-undang dan 91 negara lain berasal dari catatan Lexifina (bukan penerbit resmi).",
+ "mcpb_description": "Putusan pengadilan dan peraturan perundang-undangan dari situs web pemerintah dan pengadilan di 130 yurisdiksi, diambil secara langsung, dengan tautan ke dokumen aslinya. Versi lama undang-undang dan 86 negara lain berasal dari catatan Lexifina (bukan penerbit resmi).",
  "mcpb_long_description": "Fontes mengambil putusan pengadilan dan peraturan perundang-undangan secara langsung dari sumber resmi pada saat Anda bertanya, dan setiap hasil menautkan ke dokumen aslinya. Ekstensi ini adalah peluncur kecil: saat pertama kali dijalankan, ekstensi ini mengunduh Fontes dari PyPI dengan uv, lalu memperbaruinya sekali sehari di latar belakang, dan selalu kembali ke versi terakhir yang berfungsi.",
  "mcpb_keywords": "hukum,putusan pengadilan,peraturan perundang-undangan,riset hukum,sumber resmi",
  "mcpb_tool_list_jurisdictions": "Daftar yurisdiksi yang dicakup, beserta sumber, alat, dan filternya.",

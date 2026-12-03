@@ -41,7 +41,7 @@ usted la escribe. No incluya datos de clientes en la nota. Para ello, Fontes gua
 su ordenador (`last-error.json` en su carpeta de caché, sustituido cada vez); nunca se envía por sí
 solo.
 
-**4. Lexifina (activada por defecto).** `get_law_on_date`, `get_law_history` los 91 países y las leyes de India se leen a través del registro de leyes de Lexifina, así que van a Lexifina, además del sitio oficial o en lugar de este. Sus palabras de búsqueda, citas y
+**4. Lexifina (activada por defecto).** `get_law_on_date`, `get_law_history` los 86 países y las leyes de India se leen a través del registro de leyes de Lexifina, así que van a Lexifina, además del sitio oficial o en lugar de este. Sus palabras de búsqueda, citas y
 fechas van al servidor gratuito de Lexifina, `global-law.lexifina.com`, que gestiona Lexifina, no los
 desarrolladores de Fontes. Lexifina documenta que su servidor registra qué herramienta se llamó y cuánto
 tardó, nunca lo que se preguntó; Fontes no puede comprobarlo, y se aplican las condiciones propias de

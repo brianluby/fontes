@@ -8,7 +8,7 @@ Mandeha tsy misy fanalahidy ny saika loharano rehetra ao amin'ny Fontes. Efatra 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frantsa: Judilibre (didim-pitsarana) sy Légifrance (lalàna) | Maty i Frantsa. Asehon'ny `list_jurisdictions` ho tsy mavitrika izy. |
 | `WLM_US_GOVINFO_KEY` | Etazonia: fikarohana govinfo (heviny navoakan'ny fitsarana federaly, Statutes at Large, public laws) | Mampiasa ny `DEMO_KEY` iombonana ny Fontes: fikarohana 10 eo ho eo isan'andro isaky ny adiresy IP. Tsy ilaina ny fanalahidy hanokafana didim-pitsarana fantatra sy ny US Code. |
-| `WLM_US_COURTLISTENER_KEY` | Fitsarana ao amin'ny fanjakana Amerikana (`us-states`): didim-pitsarana avy amin'ny fitsarana tampony sy fitsarana ambony ao amin'ny fanjakana 50 sy DC rehetra, avy amin'ny CourtListener | Maty ny didim-pitsarana CourtListener (aseho ho tsy mavitrika ao amin'ny `list_jurisdictions` izy). Ny fitsarana Illinois, South Dakota, Washington, West Virginia sy Virginia ary ny didim-pitsarana taloha avy amin'ny tahiry an'i Lexifina dia mbola mamaly. |
+| `WLM_US_COURTLISTENER_KEY` | Fitsarana ao amin'ny fanjakana Amerikana (`us-states`): didim-pitsarana avy amin'ny fitsarana tampony sy fitsarana ambony ao amin'ny fanjakana 50 sy DC rehetra, avy amin'ny CourtListener | Maty ny didim-pitsarana CourtListener (aseho ho tsy mavitrika ao amin'ny `list_jurisdictions` izy). Ny fitsarana Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Distrikan'i Columbia, Colorado, Connecticut, Ohio, Wyoming sy Delaware ary ny didim-pitsarana taloha avy amin'ny tahiry an'i Lexifina dia mbola mamaly. |
 | `WLM_NZ_LEGISLATION_KEY` | Zelandy Vaovao: lalàna avy amin'ny Parliamentary Counsel Office (legislation.govt.nz), mpamoaka ofisialy | Mbola mamaly avy amin'ny tahiry an'i Lexifina ny Zelandy Vaovao, toy ny teo aloha (tsy mpamoaka ofisialy izy, ary mety ho ela kokoa). |
 | `WLM_NZ_OPENLAW_KEY` | Fitsarana Zelandy Vaovao avy amin'ny OpenLaw NZ (tsy ofisialy; mihatra ny fepetra an'i OpenLaw; fampiasana tsy ho an'ny varotra). Mifarana amin'ny Janoary 2024 ny kopia (fanoherana ACC any amin'ny Fitsarana Distrika: Aogositra 2019) | Miala ny fitsarana Zelandy Vaovao. |
 | `WLM_US_NY_KEY` | Lalàna New York (NYS Laws) avy amin'ny tranonkala NY Senate Open Legislation, legislation.nysenate.gov | Mbola mamaly avy amin'ny tahiry an'i Lexifina ny lalàna New York (tsy mpamoaka ofisialy izy, ary mety ho ela kokoa). |
@@ -192,10 +192,7 @@ Ny sanda foana dia raisina ho tsy misy fanalahidy.
 Tsy fanalahidy API ity, ary tsy apetraky ny mpametraka. **Apetraho ihany raha ianao mihitsy no manana io
 fahazoan-dalana io.**
 
-Maty raha tsy misy fanovana ny loharano sasany satria mandrara ny fampiasana mandeha ho azy tsy misy
-fahazoan-dalana ny fepetrany, na ny robots.txt-n'ny pejy web. Raha manana fahazoan-dalana avy amin'ny mpamoaka ianao,
-alefaso ny loharano iray amin'ny fanampiana ny kaodiny ao amin'ny `WLM_PERMITTED`, sarahina faingo, ao
-amin'ny bloc `env`: `"WLM_PERMITTED": "in,de"`.
+Misy loharano voavaha amin'ny default satria ny fepetra nosoratany dia mandrara ny fampiasana automatique tsy misy fahazoan-dalana. Raha manana fahazoan-dalana avy amin'ny mpamoaka ianao, asehoy ny loharano amin'ny fampidirana ny kodany ao amin'ny `WLM_PERMITTED`, misy tsipika (,) misaraka, ao amin'ny bloc `env`: `"WLM_PERMITTED": "in,de"`.
 
 | Kaody | Loharano |
 |---|---|
@@ -208,5 +205,5 @@ amin'ny bloc `env`: `"WLM_PERMITTED": "in,de"`.
 | `mu` | Maorisy: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapore: didim-pitsarana (elitigation.sg) |
 
-Raha tsy misy fahazoan-dalana, hoy ny Fontes: `Off by default (<code>): the terms or robots.txt of ... forbid
+Raha tsy misy fahazoan-dalana, hoy ny Fontes: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

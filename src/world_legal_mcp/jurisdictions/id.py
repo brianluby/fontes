@@ -346,7 +346,7 @@ class Indonesia(Jurisdiction):
              "source is open to automated access (Supreme Court and Constitutional Court sites "
              "block bots).")
     gaps = (
-        "Supreme Court case law (putusan3.mahkamahagung.go.id): robots.txt disallows (Disallow: /, ai-train=no)",
+        "Supreme Court case law (putusan3.mahkamahagung.go.id): robots.txt Disallow: / and ai-train=no (information, not applied); bot wall (see jurisdictions/id.py); no adapter built",
         "Constitutional Court decisions (mkri.id, jdih.mkri.id): bot check / blocks our client (Cloudflare challenge)",
         "Other ministries' and regional regulations: peraturan.bpk.go.id is Cloudflare-challenged; peraturan.go.id, jdihn.go.id timed out (2026-11)",
         "Undang-Undang before 1990 and some later years (earliest UU 7/1983; none for 2004) and Perpu "

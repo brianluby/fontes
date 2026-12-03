@@ -561,7 +561,7 @@ async def _by_ecli(ecli: str) -> Decision:
                 return d
         raise NotFound(f"{ecli} is not in the Sbírka soudních rozhodnutí a stanovisek. Other "
                        "Supreme Court decisions are only on rozhodnuti.nsoud.cz, whose "
-                       "robots.txt disallows all crawlers, so Fontes cannot fetch them")
+                       "robots.txt disallows all crawlers (information, not applied); no adapter for them has been built yet")
     res = await _nss_search("", 40, 1, {"case_number": f"{cn}-{suffix}"})
     for h in res.items:
         if h.case_number.replace(" ", "").upper() == f"{cn}-{suffix}".replace(" ", "").upper():
@@ -653,7 +653,7 @@ class Czechia(Jurisdiction):
         "Constitutional Court (ÚS): nalus.usoud.cz works (HTML search) but not built yet",
         "Supreme Court (NS): only decisions published in the Sbírka are reachable; the full "
         "decision database rozhodnuti.nsoud.cz has robots.txt 'User-agent: * Disallow: /' "
-        "(only DG_JUSTICE_CRAWLER allowed), so it is not used",
+        "(only DG_JUSTICE_CRAWLER allowed; information, not applied); no adapter built yet",
         "Lower-court decisions before 2020: rozhodnuti.justice.cz starts in 2020; older sources not researched yet",
         "Regional and municipal regulations: not researched yet",
     )

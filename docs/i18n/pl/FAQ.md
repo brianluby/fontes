@@ -7,7 +7,7 @@
 Bezpłatnym serwerem MCP o otwartym kodzie źródłowym (Apache 2.0). Pozwala każdej aplikacji
 obsługującej Model Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI i inne)
 wyszukiwać orzeczenia sądów i akty prawne na żywo na stronach sądów i instytucji państwowych w
-125 jurysdykcjach i sądach międzynarodowych, a także w 91 innych krajach ze zbioru Lexifina
+130 jurysdykcjach i sądach międzynarodowych, a także w 86 innych krajach ze zbioru Lexifina
 (zobacz niżej). Każdy wynik podaje swoje źródło i zawiera link do oryginału.
 
 ## Czy teksty są oficjalne?
@@ -26,7 +26,7 @@ Zanim cokolwiek zacytujesz, sprawdź oficjalną publikację. Tabela zakresu w
 
 ## Jakie jurysdykcje obejmuje i jak dobrze?
 
-125 adaptery: 108 państw członkowskich ONZ, Hongkong, Kosowo, Palestyna, Tajwan, sądy DIFC, sądy stanowe USA oraz 11 sądów i organów międzynarodowych (na przykład Europejski Trybunał Praw Człowieka, UE,
+130 adaptery: 113 państw członkowskich ONZ, Hongkong, Kosowo, Palestyna, Tajwan, sądy DIFC, sądy stanowe USA oraz 11 sądów i organów międzynarodowych (na przykład Europejski Trybunał Praw Człowieka, UE,
 Międzynarodowy Trybunał Sprawiedliwości i WTO).
 
 Zakres bardzo się różni. Według ścisłej zasady (precedensy najwyższego sądu powszechnego albo
@@ -45,7 +45,7 @@ Dla niemal każdej jurysdykcji nie. Niektóre źródła wymagają bezpłatnego k
 - **Stany Zjednoczone:** opcjonalnie. Wyszukiwanie orzecznictwa działa bez klucza, ale wspólny
   klucz demonstracyjny pozwala tylko na około 10 wyszukiwań dziennie na adres IP. Bezpłatny klucz
   api.data.gov w `WLM_US_GOVINFO_KEY` podnosi ten limit.
-- **Sądy stanowe USA:** częściowo. Orzeczenia sądów najwyższych i apelacyjnych stanów (`us-states`) pochodzą z CourtListener, gdy ustawisz `WLM_US_COURTLISTENER_KEY` na własny bezpłatny token API. Illinois, South Dakota, Washington, West Virginia i Virginia są odczytywane bezpośrednio ze stron sądów, a starsze orzeczenia pochodzą ze zbioru Lexifiny, bez klucza. CourtListener prowadzi organizacja non-profit Free Law Project; nie jest to źródło urzędowe i każda odpowiedź to zaznacza.
+- **Sądy stanowe USA:** częściowo. Orzeczenia sądów najwyższych i apelacyjnych stanów (`us-states`) pochodzą z CourtListener, gdy ustawisz `WLM_US_COURTLISTENER_KEY` na własny bezpłatny token API. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, Nowy Meksyk, Rhode Island, Dystrykt Kolumbii, Kolorado, Connecticut, Ohio, Wyoming i Delaware są odczytywane bezpośrednio ze stron sądów, a starsze orzeczenia pochodzą ze zbioru Lexifiny, bez klucza. CourtListener prowadzi organizacja non-profit Free Law Project; nie jest to źródło urzędowe i każda odpowiedź to zaznacza.
 - **Nowa Zelandia:** opcjonalnie. Bez klucza ustawodawstwo Nowej Zelandii nadal odpowiada ze zbioru prawa Lexifiny, jak dotąd. Z `WLM_NZ_LEGISLATION_KEY` (Twój własny bezpłatny klucz z Parliamentary Counsel Office, e-mailem na adres contact@pco.govt.nz) Fontes odczytuje je z legislation.govt.nz. Klucz jest osobisty i wysyłany wyłącznie na tę stronę i jej API.
 - **Orzeczenia sądów Nowej Zelandii:** opcjonalnie. Z kluczem `WLM_NZ_OPENLAW_KEY` (własny bezpłatny klucz z https://www.openlaw.nz/api-key) Fontes może wyszukiwać i czytać orzeczenia sądów Nowej Zelandii z OpenLaw NZ. Obowiązują warunki OpenLaw, użycie jest niekomercyjne, a źródło nieoficjalne. Kopia kończy się w styczniu 2024 r. (apelacje ACC w Sądzie Okręgowym: sierpień 2019 r.). Klucz jest wysyłany wyłącznie do api.openlaw.nz.
 - **Ustawodawstwo stanu Nowy Jork:** opcjonalnie. Nowy Jork wymaga Twojego własnego bezpłatnego klucza ze strony NY Senate Open Legislation (legislation.nysenate.gov). Ustaw go jako `WLM_US_NY_KEY`, a Fontes odczyta ustawy stanu Nowy Jork z tej strony; bez niego nadal odpowiadają ze zbioru prawa Lexifiny. Klucz jest wysyłany w adresie internetowym do legislation.nysenate.gov, jedyną udokumentowaną metodą API, i nigdzie indziej. Opiekun Fontes przeczytał stronę z warunkami stanu Nowy Jork 2026-12-02 i nie znalazł w niej niczego, co ograniczałoby to użycie.
@@ -64,26 +64,18 @@ krajów jako historię w git: każda zmiana to commit z datą dnia, od którego 
 odczytuje go przez bezpłatny hostowany serwer Lexifiny. Dwa narzędzia z niego korzystają:
 `get_law_on_date` (przepis w brzmieniu obowiązującym w dawnej dacie, wraz z prawem, które go
 ostatnio zmieniło) oraz `get_law_history` (każde prawo, które zmieniło przepis, albo zmiana
-słowo po słowie między dwiema datami). Fontes odczytuje w ten sposób także 91 innych krajów i
-terytoriów, wyłącznie akty prawne (na przykład RPA, Kenia, Meksyk, Nowa Zelandia, Rosja, Korea
+słowo po słowie między dwiema datami). Fontes odczytuje w ten sposób także 86 innych krajów i
+terytoriów, wyłącznie akty prawne (na przykład Ghana, Kenia, Sri Lanka, Kazachstan, Rosja, Korea
 Południowa, Belgia, Litwa, Ukraina, Malezja, Tajlandia i Arabia Saudyjska). Są one oddzielone od
-125 adapterów z bieżącym oficjalnym zakresem, a zakres dla poszczególnych krajów bardzo się różni
+130 adapterów z bieżącym oficjalnym zakresem, a zakres dla poszczególnych krajów bardzo się różni
 (krajowy zbiór Kenii obejmuje 9 ustaw). Ustawy Indii również pochodzą ze zbioru Lexifiny, ponieważ
 warunki India Code zakazują zautomatyzowanego dostępu; wyroki Sądu Najwyższego są na żywo.
 
 Lexifina nie jest oficjalnym wydawcą, a jej zbiór nie jest aktualny na żywo: Lexifina sprawdza każdy
-kraj od czasu do czasu, a w jej własnym raporcie z 2026-11-26 338 z 383 krajowych zbiorów prawa
-nie było sprawdzanych w ciągu ostatnich 7 dni. Każda odpowiedź podaje Lexifinę jako źródło,
+kraj od czasu do czasu. Każda odpowiedź podaje Lexifinę jako źródło,
 linkuje stronę oficjalnego wydawcy i mówi, jak daleko sięga zbiór.
 
-Lexifina uważa, że oficjalne teksty prawne nie podlegają ochronie praw autorskich, więc w niektórych
-krajach kopiuje strony, których warunki lub robots.txt Fontes sam respektuje. Fontes nadal
-respektuje robots.txt stron WWW i warunki każdego źródła dla wszystkiego, co sam pobiera; to, co przychodzi przez Lexifinę, podlega ocenie
-prawnej Lexifiny, zapisanej dla każdego kraju w jej repozytoriach. Kilka z nich ogranicza użycie
-(wydawca Kenii: CC BY-NC). Wyrazy wyszukiwania, cytowania i daty trafiają w tych przypadkach do
-serwera Lexifiny. Aby to wyłączyć, ustaw `WLM_LEXIFINA=0`. Bezpłatny serwer pozwala na 60 wywołań
-na minutę i 10 000 dziennie na adres internetowy; bez klucza i konta. Fontes nie jest powiązany z
-Lexifiną.
+Lexifina uważa, że oficjalne teksty prawne nie podlegają ochronie praw autorskich, więc w niektórych krajach kopiuje strony, których warunki zabraniają Fontes ich użycia. Fontes nadal respektuje pisemne warunki i limity szybkości każdego źródła dla tego, co sam pobiera; to, co przychodzi przez Lexifinę, podlega ocenie prawnej Lexifiny, zapisanej dla każdego kraju w jej repozytoriach. Kilka z nich ogranicza użycie (wydawca Kenii: CC BY-NC). Wyrazy wyszukiwania, cytowania i daty trafiają w tych przypadkach do serwera Lexifiny. Aby to wyłączyć, ustaw `WLM_LEXIFINA=0`. Bezpłatny serwer pozwala na 60 wywołań na minutę i 10 000 dziennie na adres internetowy; bez klucza i konta. Fontes nie jest powiązany z Lexifiną.
 
 ## Co opuszcza mój komputer?
 

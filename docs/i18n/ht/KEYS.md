@@ -8,7 +8,7 @@ Prèske tout sous nan Fontes mache san kle. Kat bezwen yon kle gratis:
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Lafrans: Judilibre (desizyon tribinal) ak Légifrance (lejislasyon) | Lafrans etenn. `list_jurisdictions` montre l kòm inaktif. |
 | `WLM_US_GOVINFO_KEY` | Etazini: rechèch govinfo (opinyon tribinal federal yo, Statutes at Large, lwa piblik) | Fontes sèvi ak kle pataje `DEMO_KEY` la: anviwon 10 rechèch pa jou pou chak adrès IP. Pou louvri yon desizyon ou deja konnen ak US Code, ou pa bezwen kle. |
-| `WLM_US_COURTLISTENER_KEY` | Tribinal eta Etazini yo (`us-states`): opinyon tribinal siprèm ak tribinal apèl tout 50 eta yo ak DC, soti nan CourtListener | Opinyon CourtListener yo etenn (`list_jurisdictions` montre yo kòm inaktif). Tribinal Illinois, South Dakota, Washington, West Virginia ak Virginia yo, ak desizyon ki pi ansyen yo nan dosye Lexifina a, toujou reponn. |
+| `WLM_US_COURTLISTENER_KEY` | Tribinal eta Etazini yo (`us-states`): opinyon tribinal siprèm ak tribinal apèl tout 50 eta yo ak DC, soti nan CourtListener | Opinyon CourtListener yo etenn (`list_jurisdictions` montre yo kòm inaktif). Tribinal Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Distri Columbia, Colorado, Connecticut, Ohio, Wyoming ak Delaware yo, ak desizyon ki pi ansyen yo nan dosye Lexifina a, toujou reponn. |
 | `WLM_NZ_LEGISLATION_KEY` | Nouvèl Zelann: lwa soti nan Parliamentary Counsel Office (legislation.govt.nz), editè ofisyèl la | Nouvèl Zelann toujou reponn ak dosye Lexifina a, jan li te fè avan (li pa editè ofisyèl la, epi li ka dèyè l). |
 | `WLM_NZ_OPENLAW_KEY` | Desizyon tribinal Nouvèl Zelann soti nan OpenLaw NZ (pa ofisyèl; kondisyon OpenLaw yo aplike; itilizasyon ki pa komèsyal). Kopi a fini nan janvye 2024 (apèl ACC nan District Court: out 2019) | Desizyon tribinal Nouvèl Zelann yo etenn. |
 | `WLM_US_NY_KEY` | Lwa New York yo (NYS Laws) soti nan sit NY Senate Open Legislation, legislation.nysenate.gov | Lwa New York yo toujou reponn ak dosye Lexifina a (li pa editè ofisyèl la, epi li ka dèyè l). |
@@ -177,7 +177,7 @@ Yon valè vid konte kòm pa gen kle.
 
 Sa a se pa yon kle API, e enstalatè a pa mete l. **Mete l sèlman si ou menm ou gen pèmisyon sa a.**
 
-Kèk sous etenn pa defo paske kondisyon yo, oswa robots.txt yon paj web, entèdi itilizasyon otomatik san pèmisyon. Si
+Kèk sous etenn pa defo paske kondisyon ekri yo entèdi itilizasyon otomatik san pèmisyon. Si
 ou gen pèmisyon piblikatè a, limen yon sous lè ou ajoute kòd li nan `WLM_PERMITTED`, separe ak vigil, nan
 blòk `env` la: `"WLM_PERMITTED": "in,de"`.
 
@@ -192,5 +192,5 @@ blòk `env` la: `"WLM_PERMITTED": "in,de"`.
 | `mu` | Moris: Tribinal Siprèm (supremecourt.govmu.org) |
 | `sg` | Singapou: jijman tribinal (elitigation.sg) |
 
-San pèmisyon, Fontes di: `Off by default (<code>): the terms or robots.txt of ... forbid
+San pèmisyon, Fontes di: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

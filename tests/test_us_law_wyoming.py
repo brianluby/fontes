@@ -59,6 +59,7 @@ def test_interface():
     s = wy.SOURCE
     assert s.auth == "none" and s.terms_url == "https://wyoleg.gov/Legislature/disclaimer"
     assert s.commercial_use is None and s.ai_use is None
+    assert s.official is False
     assert "not the official record" in s.warning and "no word search" in s.warning
     assert not hasattr(wy, "search_legislation") and not hasattr(wy, "get_legislation_text")
 

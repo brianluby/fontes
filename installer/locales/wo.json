@@ -63,7 +63,7 @@
  "bug_why_http": "serwiisu yégle bi tontu na HTTP {status}",
  "bug_why_no_dialog": "aplikaasioŋ bii mënul la laaj nga dëggal",
  "bug_sent": "Yónne nañu ko. Jërëjëf.",
- "mcpb_description": "Àtte yi àttekaay yi def (décisions de justice) ak yoon yi (législation), jóge ci sit internet yu Nguur gi ak yu àttekaay yi ci 125 juridiction, ñu jël ko ci saa si, ak lëkkalekaay (lien) bu jëm ci mbind mu njëkk mi. Yoon yu njëkk ak 91 réew yeneen yi ñu jàng leen ci mbind mu Lexifina (du cosaan bu Nguur gi).",
+ "mcpb_description": "Àtte yi àttekaay yi def (décisions de justice) ak yoon yi (législation), jóge ci sit internet yu Nguur gi ak yu àttekaay yi ci 130 juridiction, ñu jël ko ci saa si, ak lëkkalekaay (lien) bu jëm ci mbind mu njëkk mi. Yoon yu njëkk ak 86 réew yeneen yi ñu jàng leen ci mbind mu Lexifina (du cosaan bu Nguur gi).",
  "mcpb_long_description": "Fontes dafay jël àtte yi àttekaay yi def (décisions de justice) ak yoon yi ci saa si ci cosaan yu Nguur gi ci waxtu wi nga laaj, te bépp njeexital am na lëkkalekaay (lien) bu jëm ci mbind mu njëkk mi. Extension bii ab tàmbalikaay bu tuuti la: bu tàmbalee yoon wu jëkk, dafay yeb Fontes ci PyPI ak uv, te ginnaaw loolu dafay ko yeesal benn yoon ci bés bi ci ginnaaw, te saa su jafe-jafe amee, dafay dellu ci sumb bu mujj bi doxoon.",
  "mcpb_keywords": "yoon,àtte,jurisprudence,législation,gëstu yoon,cosaan yu Nguur gi",
  "mcpb_tool_list_jurisdictions": "Lim juridiction yi (réew ak àttekaay yu adduna) ñu am, seen cosaan, jumtukaay ak filtre.",

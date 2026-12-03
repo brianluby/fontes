@@ -38,7 +38,7 @@ xàmmeekaay), ak ab nót su nga ci bindee benn. Bul def ci nót bi xibaaru kiliy
 denc njuumte bu mujj bi ci sa ordinatëer (`last-error.json` ci kàggu cache-am, ñu koy wuutal saa su ne);
 du mukk ko yónne moom kese.
 
-**4. Lexifina (taal na ci njëlbéen).** `get_law_on_date`, `get_law_history`, 91 réew yi ak Acts yu Inde ñu jàng ci mbind mu Lexifina ci yoon, ñu dem ci Lexifina, ak sit bu Nguur gi walla ci kanam loolu. Sa baat yi, sa citation yi ak sa bés yi dañu dem ci serwëer bu free
+**4. Lexifina (taal na ci njëlbéen).** `get_law_on_date`, `get_law_history`, 86 réew yi ak Acts yu Inde ñu jàng ci mbind mu Lexifina ci yoon, ñu dem ci Lexifina, ak sit bu Nguur gi walla ci kanam loolu. Sa baat yi, sa citation yi ak sa bés yi dañu dem ci serwëer bu free
 bu Lexifina, `global-law.lexifina.com`, bu Lexifina moo ko defar, du ci defarkati Fontes. Lexifina dafay wax ne
 serwëeru ko dafay bind ban jumtukaay la woo ak ban waxtu la ko jeexal, waaye du mukk lu ñu laaj; Fontes manul a
 seetaan loolu, te sàrti Lexifina ci boppam a jëfandikoo. Lexifina dafay gis sa adrees IP, ni ci serwëeri web yépp.

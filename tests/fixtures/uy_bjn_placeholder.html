@@ -1,0 +1,84 @@
+<!doctype html><html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Base de Jurisprudencia Nacional</title>
+  <style>
+    :root {
+      --fondo: #f4f6f9;
+      --tarjeta: #ffffff;
+      --texto: #1c2430;
+      --secundario: #5a6575;
+      --acento: #1f4e8c;
+      --borde: #dde3ea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fondo: #12161c;
+        --tarjeta: #1b2129;
+        --texto: #e7ebf0;
+        --secundario: #a3adba;
+        --acento: #7aa7e0;
+        --borde: #2c3440;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      width: 100%;
+      max-width: 640px;
+      padding: 48px 40px;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-top: 4px solid var(--acento);
+      border-radius: 8px;
+      text-align: center;
+    }
+    .logo {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      margin: 0 auto 32px;
+    }
+    @media (prefers-color-scheme: dark) {
+      /* El logo es negro: se invierte para que se vea sobre fondo oscuro */
+      .logo { filter: invert(1); }
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--secundario);
+    }
+    p {
+      margin: 0;
+      font-size: 1.375rem;
+      font-weight: 500;
+    }
+    @media (max-width: 480px) {
+      main { padding: 32px 20px; }
+      p { font-size: 1.125rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Base de Jurisprudencia Nacional</h1>
+    <p>Se está trabajando en una nueva Base de Jurisprudencia Nacional que será habilitada próximamente.</p>
+  </main>
+</body>
+</html>

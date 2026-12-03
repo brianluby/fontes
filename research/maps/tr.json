@@ -517,11 +517,11 @@
       "via": null,
       "note": "not built: btk.tr robots.txt has `User-agent: * Disallow: /api/`, and the decision list is served from /api/ (2026-11-10)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "BTK Kurul Kararları",
         "url": "https://www.btk.tr/kurul-kararlari",
         "evidence": "fetched 2026-11-07: page titled 'Kurul Kararları' with 40 PDF links (btk.gov.tr/s3/...); used by yargi-mcp 0.2.2 (btk_mcp_module/client.py)",
-        "note": "use the HTML page and its PDFs. robots.txt has 'Disallow: /api/', and yargi-mcp's /api/content/board-decisions sits under that path, so it is off-limits"
+        "note": "use the HTML page and its PDFs. robots.txt has 'Disallow: /api/', and yargi-mcp's /api/content/board-decisions sits under that path, so it is off-limits; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {

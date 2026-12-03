@@ -387,8 +387,8 @@ class Germany(Jurisdiction):
                        "(docs.rechtsinformationen.bund.de/guides/rate-limiting, 2026-11-05)",
             terms_url="https://testphase.rechtsinformationen.bund.de/impressum",
             needs_permission=True,
-            warning=("NeuRIS is a trial service whose robots.txt disallows all automated "
-                     "access (Disallow: /). Get explicit permission from the operator "
+            warning=("NeuRIS is a trial service whose robots.txt says Disallow: / (information, "
+                     "not applied). Get explicit permission from the operator "
                      "(DigitalService / BMJV) before relying on it."),
             probe={"caselaw_query": "Mietminderung", "decision_id": "KORE303742016"},
         ),
@@ -430,8 +430,8 @@ class Germany(Jurisdiction):
              "Legislation: current consolidated texts from gesetze-im-internet.de; ids are "
              "GII slugs ('bgb', 'gg', 'stgb').")
     gaps = (
-        "BGH, BVerfG, BVerwG, BAG, BSG, BPatG case law: only via NeuRIS, whose robots.txt says 'Disallow: /'; off unless WLM_PERMITTED=de (needs permission)",
-        "Federal courts' own sites (checked 2026-11-10): BGH and BSG searches sit under robots-disallowed /SiteGlobals/; BVerwG search is behind a bot challenge; BAG terms need permission for any use of texts/database; rechtsprechung-im-internet.de robots 'Disallow: /'",
+        "BGH, BVerfG, BVerwG, BAG, BSG, BPatG case law: only via NeuRIS, whose robots.txt says 'Disallow: /' (information); off unless WLM_PERMITTED=de (needs permission)",
+        "Federal courts' own sites (checked 2026-11-10): BGH and BSG searches sit under /SiteGlobals/, which robots.txt disallows (information); BVerwG search is behind a bot challenge; BAG terms need permission for any use of texts/database; rechtsprechung-im-internet.de robots.txt 'Disallow: /' (information, not applied); no adapter built yet",
         "BFH without permission: only decisions the court publishes online (V and NV), 2010 on; slow (robots Crawl-Delay 60 = 1 request/min)",
         "Land (state) court decisions (OLG, LG, AG, Land admin courts): no official API; per-Land portals not researched yet",
         "Land (state) legislation of the 16 Länder: per-Land portals not researched yet",

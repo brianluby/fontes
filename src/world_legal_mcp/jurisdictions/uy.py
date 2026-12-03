@@ -8,8 +8,8 @@ Gotchas this code encodes (verified 2026-11-05 from a UK IP):
     and has raw CR/LF inside strings (json.loads(strict=False)). An unknown id is
     *not* a 404: it is HTTP 200 with an HTML page "Acceso no válido ... no posee ningún
     servicio vigente" (the same page IMPO shows for subscription-only content).
-  * IMPO robots.txt asks Crawl-Delay: 10 and disallows /cgi-bin/, which is where IMPO's
-    own search engine lives. So there is no keyword search: search_legislation only
+  * IMPO robots.txt asks Crawl-Delay: 10 and disallows /cgi-bin/ (information, not applied), which is where IMPO's
+    own search engine lives. No search adapter is built, so there is no keyword search: search_legislation only
     resolves code names (a fixed, verified list) and "ley N de YYYY" style references.
   * A whole code is one big JSON (Código Civil ~1.7 MB, ~2 min to download from the UK);
     a single article is ~2 KB, so provisions are fetched per article unless the whole
@@ -260,10 +260,10 @@ class Uruguay(Jurisdiction):
     }
     min_interval = {"www.impo.com.uy": 10.0, "bjn.poderjudicial.gub.uy": 1.0}
     notes = ("Legislation: IMPO consolidated texts (laws, decrees, codes, Constitution); IMPO's search is "
-             "robots-disallowed, so look up by code name or 'ley N de YYYY'. Case law: BJN (all courts), "
+             "under /cgi-bin/ (robots.txt disallows it: information, not applied; no search adapter built), so look up by code name or 'ley N de YYYY'. Case law: BJN (all courts), "
              "ids are 'número | sede | fecha'.")
     gaps = (
-        ("Legislation keyword search: IMPO's search under /cgi-bin/ is disallowed by robots.txt "
+        ("Legislation keyword search: IMPO's search under /cgi-bin/ is disallowed by robots.txt (information, not applied; no search adapter built) "
          "(code name or law number only)"),
         ("IMPO subscription-only content: answers 'Acceso no válido' (paid; which texts, "
          "unverified)"),
@@ -284,7 +284,7 @@ class Uruguay(Jurisdiction):
         q = (query or "").strip()
         if not q:
             raise BadRequest("Give a code name ('código civil') or a law reference ('ley 19889 de 2020').")
-        note = ("IMPO's own search is under /cgi-bin/, which its robots.txt disallows, so a search by law "
+        note = ("IMPO's own search is under /cgi-bin/, which its robots.txt disallows (information, not applied); no search adapter has been built, so a search by law "
                 "title or topic (e.g. 'protección de datos personales') is NOT supported: only the main codes "
                 "and the Constitution by name, and references with number AND year like 'ley 18331 de 2008' / "
                 "'decretos/122-2021'.")
@@ -519,6 +519,9 @@ async def _bjn_open() -> dict:
          "size": name(":cantPag"), "from": name(":fechaDesdeCalInputDate"),
          "to": name(":fechaHastaCalInputDate"), "sort": sort[1] if sort else "",
          "search": search[1] if search else ""}
+    if "nueva Base de Jurisprudencia" in h:
+        raise SourceError("BJN: the Poder Judicial has replaced the search page with a notice that a new BJN "
+                          "will be enabled soon; case-law search is unavailable until then", r.status_code)
     if not (f["query"] and f["number"] and f["search"]):
         raise SourceError("BJN: search form changed (fields not found)", r.status_code)
     return f

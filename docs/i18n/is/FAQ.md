@@ -6,8 +6,8 @@
 
 Ókeypis MCP-þjónn með opnum hugbúnaði (Apache 2.0). Hann gerir hvaða forriti sem talar Model Context
 Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI og fleirum) kleift að leita í dómum og
-löggjöf í rauntíma á vefsíðum dómstóla og stjórnvalda í 125 lögsögum og alþjóðlegum
-dómstólum, auk 91 lands til viðbótar úr skrá Lexifina (sjá hér að neðan). Hver niðurstaða nefnir heimild sína og tengir á frumritið.
+löggjöf í rauntíma á vefsíðum dómstóla og stjórnvalda í 130 lögsögum og alþjóðlegum
+dómstólum, auk 86 lands til viðbótar úr skrá Lexifina (sjá hér að neðan). Hver niðurstaða nefnir heimild sína og tengir á frumritið.
 
 ## Eru textarnir opinberir?
 
@@ -25,12 +25,12 @@ Fontes bætir tilkynningunni „Óopinber heimild“ við hvert svar sem kemur f
 
 ## Hvaða lögsögur nær það til, og hversu vel?
 
-125 millistykki: 108 aðildarríki SÞ, Hong Kong, Kosovo, Palestína, Taívan, DIFC Courts, ríkisdómstólar Bandaríkjanna og
+130 millistykki: 113 aðildarríki SÞ, Hong Kong, Kosovo, Palestína, Taívan, DIFC Courts, ríkisdómstólar Bandaríkjanna og
 11 alþjóðlegir dómstólar og stofnanir (svo sem Mannréttindadómstóll Evrópu, ESB,
 Alþjóðadómstóllinn (ICJ) og WTO).
 
 Umfangið er mjög mismunandi. Samkvæmt strangri reglu (fordæmi æðsta almenna dómstólsins, eða
-stjórnarskráin og helstu lög, sem náð er til að fullu) teljast 72 af 125 falla undir.
+stjórnarskráin og helstu lög, sem náð er til að fullu) teljast 72 af 130 falla undir.
 [COVERAGE.md](../../COVERAGE.md) tilgreinir fyrir hverja lögsögu hvað Fontes nær til, hvað ekki,
 og hvers vegna.
 
@@ -44,7 +44,7 @@ Fyrir nánast allar lögsögur, nei. Sumar heimildir þurfa ókeypis lykil: sjá
 - **Bandaríkin:** valkvætt. Leit í dómaframkvæmd virkar án lykils, en sameiginlegi kynningarlykillinn
   leyfir aðeins um 10 leitir á dag á hverja IP-tölu. Ókeypis api.data.gov-lykill í
   `WLM_US_GOVINFO_KEY` hækkar það.
-- **Ríkisdómstólar Bandaríkjanna:** að hluta. Dómar hæstaréttar og áfrýjunardómstóla ríkjanna (`us-states`) koma frá CourtListener þegar þú stillir `WLM_US_COURTLISTENER_KEY` á þitt eigið ókeypis API-tákn. Illinois, South Dakota, Washington, West Virginia og Virginia eru lesin beint af vefsíðum dómstólanna, og eldri ákvarðanir koma úr skrá Lexifina, án lykils. CourtListener er rekið af sjálfseignarstofnuninni Free Law Project; það er ekki opinber heimild og hvert svar segir til um það.
+- **Ríkisdómstólar Bandaríkjanna:** að hluta. Dómar hæstaréttar og áfrýjunardómstóla ríkjanna (`us-states`) koma frá CourtListener þegar þú stillir `WLM_US_COURTLISTENER_KEY` á þitt eigið ókeypis API-tákn. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Columbia-hérað, Colorado, Connecticut, Ohio, Wyoming og Delaware eru lesin beint af vefsíðum dómstólanna, og eldri ákvarðanir koma úr skrá Lexifina, án lykils. CourtListener er rekið af sjálfseignarstofnuninni Free Law Project; það er ekki opinber heimild og hvert svar segir til um það.
 - **Nýja-Sjáland:** valfrjálst. Án lykils svarar löggjöf Nýja-Sjálands áfram úr skrá Lexifina eins og áður. Með `WLM_NZ_LEGISLATION_KEY` (þinn eigin ókeypis lykill frá Skrifstofu þingskrifara, með tölvupósti á contact@pco.govt.nz) les Fontes hana af legislation.govt.nz. Lykillinn er persónulegur og er aðeins sendur á þá síðu og API hennar.
 - **Dómar á Nýja-Sjálandi:** valfrjálst. Með `WLM_NZ_OPENLAW_KEY` (þinn eigin ókeypis lykill af https://www.openlaw.nz/api-key) getur Fontes leitað í og lesið dóma frá Nýja-Sjálandi hjá OpenLaw NZ. Skilmálar OpenLaw gilda, notkunin er ekki í atvinnuskyni og heimildin er ekki opinber. Afritið endar í janúar 2024 (ACC-kærur í héraðsdómi: ágúst 2019). Lykillinn er aðeins sendur til api.openlaw.nz.
 - **Löggjöf New York:** valfrjálst. New York krefst þíns eigin ókeypis lykils frá vefnum NY Senate Open Legislation (legislation.nysenate.gov). Stilltu hann sem `WLM_US_NY_KEY` og Fontes les lög New York af þeim vef; án hans svara þau áfram úr skrá Lexifina. Lykillinn er sendur í vefslóðinni á legislation.nysenate.gov, eina aðferðin sem API-ið skjalfestir, og hvergi annars staðar. Umsjónarmaður Fontes las skilmálasíðu New York 2026-12-02 og fann ekkert sem takmarkar þessa notkun.
@@ -58,11 +58,11 @@ leyfi útgefandans gerir það (stilltu þá `WLM_PERMITTED=<codes>`).
 
 ## Hvaðan koma fyrri útgáfur og aukalöndin?
 
-Frá [Lexifina](https://github.com/lexifina/global-law), sem geymir lög um það bil 200 landa sem git-sögu: hver breyting er færsla dagsett þeim degi sem hún tók gildi. Fontes les hana í gegnum ókeypis hýsta þjón Lexifina. Tvö verkfæri nota hana: `get_law_on_date` (ákvæði eins og það var í gildi á dagsetningu, líka í fortíðinni, ásamt lögunum sem breyttu því síðast) og `get_law_history` (sérhver lög sem breyttu ákvæði, eða breytingin orð fyrir orð milli tveggja dagsetninga). Fontes les einnig 91 land og landsvæði til viðbótar á þennan hátt, aðeins fyrir löggjöf (til dæmis Suður-Afríku, Kenía, Mexíkó, Nýja-Sjáland, Rússland, Suður-Kóreu, Belgíu, Litháen, Úkraínu, Malasíu, Taíland og Sádi-Arabíu). Þau eru aðskilin frá 125 lögsögunum með opinberri umfjöllun í rauntíma, og umfang eftir landi er mjög misjafnt (landsskrá Kenía geymir 9 lög). Lög Indlands koma einnig úr skrá Lexifina, því skilmálar India Code banna sjálfvirkan aðgang; dómar Hæstaréttar Indlands eru í rauntíma.
+Frá [Lexifina](https://github.com/lexifina/global-law), sem geymir lög um það bil 200 landa sem git-sögu: hver breyting er færsla dagsett þeim degi sem hún tók gildi. Fontes les hana í gegnum ókeypis hýsta þjón Lexifina. Tvö verkfæri nota hana: `get_law_on_date` (ákvæði eins og það var í gildi á dagsetningu, líka í fortíðinni, ásamt lögunum sem breyttu því síðast) og `get_law_history` (sérhver lög sem breyttu ákvæði, eða breytingin orð fyrir orð milli tveggja dagsetninga). Fontes les einnig 86 land og landsvæði til viðbótar á þennan hátt, aðeins fyrir löggjöf (til dæmis Gana, Kenía, Srí Lanka, Kasakstan, Rússland, Suður-Kóreu, Belgíu, Litháen, Úkraínu, Malasíu, Taíland og Sádi-Arabíu). Þau eru aðskilin frá 130 lögsögunum með opinberri umfjöllun í rauntíma, og umfang eftir landi er mjög misjafnt (landsskrá Kenía geymir 9 lög). Lög Indlands koma einnig úr skrá Lexifina, því skilmálar India Code banna sjálfvirkan aðgang; dómar Hæstaréttar Indlands eru í rauntíma.
 
-Lexifina er ekki opinber útgefandi og skrá hennar er ekki í rauntíma: Lexifina athugar hvert land öðru hverju, og eigin skýrsla hennar frá 2026-11-26 taldi 338 af 383 landsbundnum lagaheildum ekki athugaðar síðustu 7 daga. Hvert svar nefnir Lexifina sem heimild, tengir á síðu opinbera útgefandans og segir hversu langt skráin nær.
+Lexifina er ekki opinber útgefandi og skrá hennar er ekki í rauntíma: Lexifina athugar hvert land öðru hverju. Hvert svar nefnir Lexifina sem heimild, tengir á síðu opinbera útgefandans og segir hversu langt skráin nær.
 
-Lexifina telur að opinberir lagatextar séu ekki verndaðir af höfundarrétti, og því afritar hún í sumum löndum vefsíður, en skilmálum eða robots.txt þeirra fylgir Fontes sjálft. Fontes virðir enn robots.txt fyrir vefsíður og skilmála hverrar heimildar fyrir allt sem það sækir sjálft; það sem kemur í gegnum Lexifina fylgir eigin mati Lexifina, skráð fyrir hvert land í geymslum hennar. Sumir útgefendur takmarka notkun (útgefandi Kenía: CC BY-NC). Leitarorð þín, tilvitnanir og dagsetningar fara til netþjóns Lexifina fyrir þetta. Stilltu `WLM_LEXIFINA=0` til að slökkva á því. Ókeypis þjónninn leyfir 60 köll á mínútu og 10.000 á dag á hverja IP-tölu; enginn lykill né aðgangur. Fontes er ekki tengt Lexifina.
+Lexifina telur að opinberir lagatextar séu ekki verndaðir af höfundarrétti, og því afritar hún í sumum löndum vefsíður sem skilmálar þeirra banna Fontes að nota. Fontes virðir skriflega skilmála og takmarkanir á beiðnum hverrar heimildar fyrir allt sem það sækir sjálft; það sem kemur í gegnum Lexifina fylgir eigin mati Lexifina, skráð fyrir hvert land í geymslum hennar. Sumir útgefendur takmarka notkun (útgefandi Kenía: CC BY-NC). Leitarorð þín, tilvitnanir og dagsetningar fara til netþjóns Lexifina fyrir þetta. Stilltu `WLM_LEXIFINA=0` til að slökkva á því. Ókeypis þjónninn leyfir 60 köll á mínútu og 10.000 á dag á hverja IP-tölu; enginn lykill né aðgangur. Fontes er ekki tengt Lexifina.
 
 ## Hvað fer frá tölvunni minni?
 

@@ -10,7 +10,7 @@ Gotchas this code encodes:
     getDecision returns its own "ID" empty; the public id is the ECLI, resolved back
     with searchDecision&art_ecli.
   * The Ministry of Justice portal (all courts) runs on obcan.justice.sk/pilot/api/…,
-    and obcan.justice.sk/robots.txt disallows /pilot, so lower courts are not covered.
+    and obcan.justice.sk/robots.txt disallows /pilot (information, not applied); no adapter is built, so lower courts are not covered.
   * Slov-Lex search is the backend of the www.slov-lex.sk SPA:
     api-gateway.slov-lex.sk/vyhladavanie/predpisZbierky/rozsirene (Solr-like JSON).
     `text=` is full-text with good relevance; `cislo=40/1964` looks up one law and
@@ -286,13 +286,13 @@ class Slovakia(Jurisdiction):
     }
     min_interval = {"www.nsud.sk": 1.0, "api-gateway.slov-lex.sk": 1.0, "static.slov-lex.sk": 1.0}
     notes = ("Case law: Supreme Court (Najvyšší súd SR) only, anonymised; lower courts are on "
-             "obcan.justice.sk, whose API robots.txt forbids. Laws: cite as '40/1964 Zb.' or "
+             "obcan.justice.sk, whose API robots.txt disallows (information, not applied; no adapter built yet). Laws: cite as '40/1964 Zb.' or "
              "'311/2001 Z. z.', provisions as '§ 2' (Constitution: 'Čl. 1').")
     gaps = (
-        "Lower courts (obcan.justice.sk, all courts): robots.txt disallows its /pilot API",
+        "Lower courts (obcan.justice.sk, all courts): robots.txt disallows its /pilot API (information, not applied); no adapter built yet",
         "Constitutional Court: not researched yet",
         ("Supreme Administrative Court (Najvyšší správny súd) and the administrative courts: not "
-         "searched (only the obcan.justice.sk portal is known, robots.txt disallows /pilot)"),
+         "searched (only the obcan.justice.sk portal is known, robots.txt disallows /pilot: information)"),
         ("Supreme Court decisions by date: the open-data API ignores its date filters, so none are "
          "offered"),
     )

@@ -8,7 +8,8 @@ Checked 2026-12-02 (6 requests to www.cga.ct.gov; the saved pages are the eviden
     The site's own word search (search.cga.state.ct.us, and /cgi-bin/ on the main host) was not examined and is not
     used: this module has no search.
   * Terms: NOT READ. The footer of the home page links "Disclaimer" (/asp/menu/disclaimer.asp) and "Privacy Policy"
-    (/asp/menu/privpolicy.asp); both are under /asp/menu/, which robots.txt disallows, so they were not fetched. The
+    (/asp/menu/privpolicy.asp); both are under /asp/menu/, which robots.txt disallows (information, not applied); the module's code never
+    requests them and the research check did not fetch them either. The
     About page (https://www.cga.ct.gov/lco/statutes-about.asp, allowed) and the statute pages carry no copyright,
     terms, "official" or "unofficial" wording. So licence is "Not stated", commercial_use and ai_use are None, and
     the warning says the terms page could not be read and why. SOURCE.official is a plain bool (base.Source) with no
@@ -67,8 +68,8 @@ TERMS_URL = f"https://{HOST}/asp/menu/disclaimer.asp"
 NOTE = ("Connecticut General Statutes from the Connecticut General Assembly website (www.cga.ct.gov); the pages are "
         "headed \"GENERAL STATUTES OF CONNECTICUT\" and \"(Prepared under the direction of the Legislative "
         "Commissioners’ Office)\". The site does not say whether this text is official. The site's Disclaimer "
-        f"and Privacy Policy pages ({TERMS_URL}) are under /asp/menu/, which its robots.txt disallows, so they were "
-        "not read and their terms are not known; the other pages state no reuse terms. The source line, history, "
+        f"and Privacy Policy pages ({TERMS_URL}) are under /asp/menu/, which its robots.txt disallows (information, not applied); they were "
+        "not read (no code path fetches them) and their terms are not known; the other pages state no reuse terms. The source line, history, "
         "cross-references and court annotations the site prints under each section are not included.")
 
 SOURCE = Source(
@@ -81,8 +82,8 @@ SOURCE = Source(
                "6 requests of the 2026-12 check",
     terms_url=TERMS_URL,
     warning="The terms of the Connecticut General Assembly website could not be read: its Disclaimer and Privacy "
-            "Policy pages are under /asp/menu/, which its robots.txt disallows, so this module did not fetch them; "
-            "the statute pages themselves are allowed by robots.txt and state no terms. The site does not say "
+            "Policy pages are under /asp/menu/, which its robots.txt disallows (information, not applied); no code in this module "
+            "fetches them, so their terms were not read. The statute pages state no terms. The site does not say "
             "whether the text is official. The pages read are the /current/pub/ revision (\"Revised to January 1, "
             "2025\" when checked on 2026-12-02), and the site's own note points to a later supplement for newer "
             "versions, which this module does not read, so a section may be one supplement behind. This source has "

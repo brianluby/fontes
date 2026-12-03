@@ -1,4 +1,4 @@
-"""Live official state statutes, one module per state (see us_law/<slug>.py).
+"""Live state statutes, one module per state (see us_law/<slug>.py).
 
 Each module has HOST, SOURCE, MIN_INTERVAL and async functions with the Jurisdiction method
 signatures; what a source cannot do is left out. A live id is "us-live/<slug>/<id the module
@@ -18,7 +18,10 @@ STATES: dict[str, str] = {"florida": "florida", "new-york": "new_york", "pennsyl
                           "delaware": "delaware", "iowa": "iowa", "north-dakota": "north_dakota",
                           "louisiana": "louisiana", "washington": "washington", "hawaii": "hawaii",
                           "missouri": "missouri", "connecticut": "connecticut", "maine": "maine",
-                          "kentucky": "kentucky"}
+                          "kentucky": "kentucky",
+                          "vermont": "vermont", "rhode-island": "rhode_island", "new-jersey": "new_jersey",
+                          "michigan": "michigan", "illinois": "illinois", "nebraska": "nebraska",
+                          "massachusetts": "massachusetts", "oregon": "oregon", "idaho": "idaho"}
 # new-york is live only while the user's own key is set; see enabled() in new_york.py and live() below. Its SOURCE and
 # MIN_INTERVAL are merged always.
 
@@ -49,6 +52,14 @@ CITE_TO_ID: dict[str, object] = {"florida": lambda section: re.sub(r"^0+(?=\d)",
                                  # south-dakota: "22-18-1" -> title "22" ("23A-1-1" -> "23A"); any other shape is ""
                                  "south-dakota": lambda section: (section.split("-")[0].upper() if import_module(
                                      f"{__name__}.south_dakota")._SECTION.fullmatch(section.upper()) else ""),
+                                 # idaho: "Idaho Code Title 18, Chapter 40, 18-4001" -> id "18/40" (CITE_LEAD: the title and
+                                 # chapter before the section; the chapter is not derivable from the section number, so a
+                                 # bare "Idaho Code 18-4001", one number, a title that is not the section's, or another
+                                 # section shape is "" and stays on the record)
+                                 "idaho": lambda section, lead: (f"{lead[0]}/{lead[1]}" if len(lead) == 2 and re.fullmatch(
+                                     r"[1-9][0-9]?", lead[0]) and re.fullmatch(r"[1-9][0-9]{0,2}", lead[1]) and import_module(
+                                     f"{__name__}.idaho")._SECTION.fullmatch(section.upper()) and section.startswith(
+                                     lead[0] + "-") else ""),
                                  # maryland: no entry. The id is an article code (gcr = Criminal Law) and the section
                                  # number alone never names the article ("3-202" is in several), so its citations
                                  # stay on the record.
@@ -104,7 +115,40 @@ CITE_TO_ID: dict[str, object] = {"florida": lambda section: re.sub(r"^0+(?=\d)",
                                  # kentucky: "507.020" -> chapter "507" ("304.12-230" -> "304", "202A.011" -> "202A"; the
                                  # module finds the subtitle itself); any other shape is ""
                                  "kentucky": lambda section: (section.split(".")[0].upper() if import_module(
-                                     f"{__name__}.kentucky")._SECTION.fullmatch(section.upper()) else "")}
+                                     f"{__name__}.kentucky")._SECTION.fullmatch(section.upper()) else ""),
+                                 # vermont: "12 V.S.A. 512" -> title "12" (CITE_LEAD: the one title number before the
+                                 # code's name; "9A" is an appendix title); hyphenated sections (9A "2-201") are ""
+                                 "vermont": lambda section, lead: (lead[0].upper() if len(lead) == 1 and re.fullmatch(
+                                     r"[1-9][0-9]?[A-Za-z]{0,2}", lead[0]) and re.fullmatch(
+                                     r"[0-9]{1,5}[a-z]{0,2}", section) else ""),
+                                 # rhode-island: "11-23-1" -> chapter "11-23" ("11-9.1-3" -> "11-9.1", "6A-2.1-101" ->
+                                 # "6A-2.1"); a number with no hyphen is ""
+                                 "rhode-island": lambda section: section.rsplit("-", 1)[0] if "-" in section else "",
+                                 # new-jersey: "2C:11-3" -> title "2C"; a number with no colon is ""
+                                 "new-jersey": lambda section: section.split(":")[0] if ":" in section else "",
+                                 # michigan: "750.316" -> chapter "750" ("750.317a" too; a chapter is 1 to 3 digits, no
+                                 # leading zero); the section stays "750.316" for the module; any other shape is ""
+                                 "michigan": lambda section: (section.split(".")[0] if re.fullmatch(
+                                     r"[1-9]\d{0,2}\.\d{1,5}[A-Za-z]{0,3}", section) else ""),
+                                 # illinois: "720 ILCS 5/9-1" -> id "720/5" (CITE_LEAD: chapter and Act before the
+                                 # code's name, section "9-1" stays as is; the id has no spaces because a live id
+                                 # may not hold any, and the module reads "720/5" as "720 ILCS 5"); no pair, a decimal Act ("5 ILCS 5.5", which the
+                                 # module refuses) or an out-of-range number is ""
+                                 "illinois": lambda section, lead: (f"{lead[0]}/{lead[1]}" if len(lead) == 2 and all(
+                                     re.fullmatch(r"[1-9]\d{0,3}", x) for x in lead) and int(lead[0]) <= 999 and import_module(
+                                     f"{__name__}.illinois")._SECTION.fullmatch(section) else ""),
+                                 # nebraska: "28-303" -> chapter "28" ("28-3,100" and "28-105.01" too); any other shape is ""
+                                 "nebraska": lambda section: (section.split("-")[0] if import_module(
+                                     f"{__name__}.nebraska")._SECTION.fullmatch(section) else ""),
+                                 # massachusetts: "M.G.L. c. 266, s. 30" -> chapter "266" (CITE_LEAD: the one chapter before
+                                 # the section; "93A" too); section labels with a comma or a fraction ("3, 4", "102A 1/2")
+                                 # do not parse as one number, so they are ""
+                                 "massachusetts": lambda section, lead: (lead[0].upper() if len(lead) == 1 and re.fullmatch(
+                                     r"[1-9][0-9]{0,2}[A-Za-z]{0,2}", lead[0]) and re.fullmatch(
+                                     r"[0-9]{1,4}[A-Za-z]{0,3}", section) else ""),
+                                 # oregon: "163.005" -> chapter "163" ("646A.075" -> "646A"); the module checks the rest
+                                 "oregon": lambda section: (section.split(".")[0].upper() if re.fullmatch(
+                                     r"[1-9][0-9]{0,2}[A-Za-z]?\.[0-9]{3,5}[A-Za-z]?", section) else "")}
 
 # slugs whose live id may end in "/<provision>" ('us-live/new-york/PEN/125.25'); Virginia's "18.2/4" is title/chapter.
 # New York has no citation mapping: its code names are many, so its citations stay on the record.
@@ -112,7 +156,7 @@ PROVISION_IN_ID: frozenset = frozenset({"new-york"})
 
 # slugs whose live id needs the leading numbers of the citation too ("18" in "18 Pa.C.S. 2502"): CITE_TO_ID gets
 # (section, lead) and "" means the citation names no usable title, so it is not answered live
-CITE_LEAD: frozenset = frozenset({"pennsylvania", "delaware", "maine"})
+CITE_LEAD: frozenset = frozenset({"pennsylvania", "delaware", "maine", "vermont", "illinois", "massachusetts", "idaho"})
 
 # slugs whose bare number in a query ("768") is a chapter, not a section (Florida chapters run 1 to 1999)
 CHAPTER_ONLY: frozenset = frozenset({"florida"})
@@ -124,7 +168,8 @@ CITE_WORDS: dict[str, frozenset] = {"florida": frozenset({"fs", "fsa"}), "virgin
                                     "iowa": frozenset({"ica"}), "north-dakota": frozenset({"century"}),
                                     "louisiana": frozenset({"rs"}),
                                     "washington": frozenset({"revenue", "washington"}),
-                                    "missouri": frozenset({"mo"})}
+                                    "missouri": frozenset({"mo"}),
+                                    "massachusetts": frozenset({"gl", "mgla"})}
 
 LAW: dict[str, object] = {s: import_module(f"{__name__}.{m}") for s, m in STATES.items()}
 MIN_INTERVALS: dict[str, float] = {}

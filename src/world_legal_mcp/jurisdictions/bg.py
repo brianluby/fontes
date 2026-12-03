@@ -290,13 +290,13 @@ class Bulgaria(Jurisdiction):
     notes = ("Constitutional Court acts (constcourt.bg; its text search is broken, so query words "
              "are matched against the act list). Constitution: consolidated (id 'const'). Laws: as "
              "adopted/promulgated, never consolidated; search covers the current National Assembly, "
-             "or 2006 onwards with a year filter (parliament.bg). Supreme courts' sites time out or "
-             "are robots-blocked.")
+             "or 2006 onwards with a year filter (parliament.bg). Supreme courts' sites time out (the Supreme Administrative Court's "
+             "/wp-json/ is also disallowed in robots.txt: information only).")
     gaps = (
         "Supreme Court of Cassation (vks.bg): times out, https and http (2026-11-05 and -06)",
         ("Lower courts (legalacts.justice.bg): https times out, http serves a JavaScript cookie "
          "challenge (bot check)"),
-        "Supreme Administrative Court: search only via /wp-json/, which robots.txt disallows",
+        "Supreme Administrative Court: search only via /wp-json/, which robots.txt disallows (information, not applied); no adapter built yet",
         ("Consolidated laws and codes (the Constitution is covered): no official free source; "
          "State Gazette search is a stateful JSF postback, lex.bg is private"),
         ("Laws adopted before 2006 (e.g. the base texts of the Penal Code 1968, Obligations and "

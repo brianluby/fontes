@@ -216,6 +216,14 @@ async def test_search_by_citation(net):
     assert 'citation:"[2020] NZSC 122"' in json.loads(f.seen[0].content)["query"]
 
 
+async def test_search_by_citation_past_page_one_is_empty_not_a_repeat(net):
+    net(lambda req, body: {"data": {"caseCitations": [
+        {"id": SLUG, "citation": "[2020] NZSC 122", "case": {"caseName": "A v B", "caseDate": "2020-11-13"}}]}})
+    r1 = await N.search("[2020] NZSC 122", limit=3, page=1)
+    r2 = await N.search("[2020] NZSC 122", limit=3, page=2)
+    assert len(r1.items) == 1 and r2.items == [] and r2.total == 1 and "no more results" in r2.note.lower()
+
+
 async def test_search_by_citation_not_found_is_zero_not_error(net):
     net(lambda req, body: {"data": {"caseCitations": []}})
     r = await N.search("[1900] NZSC 1", limit=10, page=1)

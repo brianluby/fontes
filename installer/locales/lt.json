@@ -63,7 +63,7 @@
  "bug_why_http": "ataskaitų paslauga grąžino HTTP {status}",
  "bug_why_no_dialog": "ši programa negali paprašyti jūsų patvirtinimo",
  "bug_sent": "Išsiųsta. Ačiū.",
- "mcpb_description": "Teismų sprendimai ir teisės aktai iš valstybės institucijų ir teismų svetainių 125 jurisdikcijų, gaunami tiesiogiai, su nuoroda į originalą. Ankstesnes įstatymų redakcijas ir dar 91 šalį pateikia Lexifina duomenų rinkinys (ne oficialus leidėjas).",
+ "mcpb_description": "Teismų sprendimai ir teisės aktai iš valstybės institucijų ir teismų svetainių 130 jurisdikcijų, gaunami tiesiogiai, su nuoroda į originalą. Ankstesnes įstatymų redakcijas ir dar 86 šalį pateikia Lexifina duomenų rinkinys (ne oficialus leidėjas).",
  "mcpb_long_description": "Fontes paima teismų sprendimus ir teisės aktus tiesiogiai iš oficialių šaltinių tuo metu, kai klausiate, ir kiekviename rezultate pateikiama nuoroda į originalą. Šis plėtinys yra nedidelė paleidimo programa: pirmą kartą paleistas jis su uv atsisiunčia Fontes iš PyPI, o vėliau kartą per dieną fone jį atnaujina, visada grįždamas prie paskutinės veikusios versijos.",
  "mcpb_keywords": "teisė,teismų praktika,teisės aktai,teisinė paieška,oficialūs šaltiniai",
  "mcpb_tool_list_jurisdictions": "Pateikia aprėptų jurisdikcijų sąrašą, jų šaltinius, įrankius ir filtrus.",

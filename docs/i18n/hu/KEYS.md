@@ -8,7 +8,7 @@ A Fontes szinte minden forrása kulcs nélkül működik. Négyhez ingyenes kulc
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Franciaország: Judilibre (bírósági határozatok) és Légifrance (jogszabályok) | Franciaország ki van kapcsolva. A `list_jurisdictions` inaktívként mutatja. |
 | `WLM_US_GOVINFO_KEY` | Egyesült Államok: govinfo-keresés (szövetségi bírósági határozatok, Statutes at Large, public laws) | A Fontes a közös `DEMO_KEY` kulcsot használja: IP-címenként naponta körülbelül 10 keresés. Egy ismert határozat megnyitásához és a US Code-hoz nem kell kulcs. |
-| `WLM_US_COURTLISTENER_KEY` | Az Egyesült Államok állami bíróságai (`us-states`): mind az 50 állam és DC legfelsőbb és fellebbviteli bíróságainak határozatai a CourtListenerből | A CourtListener-határozatok ki vannak kapcsolva (a `list_jurisdictions` inaktívként mutatja őket). Illinois, South Dakota, Washington, West Virginia és Virginia bíróságai, valamint a régebbi döntések a Lexifina nyilvántartásából továbbra is válaszolnak. |
+| `WLM_US_COURTLISTENER_KEY` | Az Egyesült Államok állami bíróságai (`us-states`): mind az 50 állam és DC legfelsőbb és fellebbviteli bíróságainak határozatai a CourtListenerből | A CourtListener-határozatok ki vannak kapcsolva (a `list_jurisdictions` inaktívként mutatja őket). Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Columbia kerület, Colorado, Connecticut, Ohio, Wyoming és Delaware bíróságai, valamint a régebbi döntések a Lexifina nyilvántartásából továbbra is válaszolnak. |
 | `WLM_NZ_LEGISLATION_KEY` | Új-Zéland: jogszabályok a Parliamentary Counsel Office-tól (legislation.govt.nz), a hivatalos kiadótól | Új-Zéland továbbra is a Lexifina nyilvántartásából válaszol, ahogy korábban (nem a hivatalos kiadó, és lemaradhat tőle). |
 | `WLM_NZ_OPENLAW_KEY` | Új-zélandi bírósági határozatok az OpenLaw NZ-től (nem hivatalos; az OpenLaw feltételei érvényesek; nem kereskedelmi használat). A másolat 2024 januárjában ér véget (ACC-fellebbezések a kerületi bíróságon: 2019 augusztus) | Az új-zélandi bírósági határozatok ki vannak kapcsolva. |
 | `WLM_US_NY_KEY` | New York-i jogszabályok (NYS Laws) a NY Senate Open Legislation oldaláról, legislation.nysenate.gov | A New York-i jogszabályok továbbra is a Lexifina nyilvántartásából válaszolnak (nem a hivatalos kiadó, és lemaradhat tőle). |
@@ -193,7 +193,7 @@ Az üres érték kulcs hiányának számít.
 Ez nem API-kulcs, és a telepítő nem állítja be. **Csak akkor állítsa be, ha Ön maga rendelkezik
 ezzel az engedéllyel.**
 
-Egyes források alapértelmezés szerint ki vannak kapcsolva, mert a feltételeik, vagy egy weboldal robots.txt-je, engedély nélkül tiltja az automatizált felhasználást. Ha a kiadó engedélyével
+Egyes források alapértelmezés szerint ki vannak kapcsolva, mert írott feltételeik engedély nélkül tiltják az automatizált felhasználást. Ha a kiadó engedélyével
 rendelkezik, kapcsolja be a forrást úgy, hogy a kódját vesszővel elválasztva hozzáadja a
 `WLM_PERMITTED` változóhoz az `env` blokkban: `"WLM_PERMITTED": "in,de"`.
 
@@ -208,5 +208,5 @@ rendelkezik, kapcsolja be a forrást úgy, hogy a kódját vesszővel elválaszt
 | `mu` | Mauritius: Legfelsőbb Bíróság (supremecourt.govmu.org) |
 | `sg` | Szingapúr: bírósági ítéletek (elitigation.sg) |
 
-Engedély nélkül a Fontes ezt írja ki: `Off by default (<code>): the terms or robots.txt of ...
+Engedély nélkül a Fontes ezt írja ki: `Off by default (<code>): the written terms of ...
 forbid automated use without the operator's permission.`

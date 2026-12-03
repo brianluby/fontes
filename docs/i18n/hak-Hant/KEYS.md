@@ -8,7 +8,7 @@ Fontes 肚項幾乎所有个來源無金鑰都做得用。有四个需要免費�
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | 法國：Judilibre（法院裁判）同 Légifrance（法規） | 法國係關忒个。`list_jurisdictions` 會顯示佢無啟用。 |
 | `WLM_US_GOVINFO_KEY` | 美國：govinfo 檢索（聯邦法院判決意見、Statutes at Large、公法） | Fontes 用共用个 `DEMO_KEY`：每一个 IP 位址逐日大約 10 擺檢索。打開已知个裁判同 US Code 毋使金鑰。 |
-| `WLM_US_COURTLISTENER_KEY` | 美國州法院（`us-states`）：全部 50 个州同 DC 个最高法院同上訴法院个判決意見，來自 CourtListener | CourtListener 判決意見係關忒个（`list_jurisdictions` 會顯示佢無啟用）。Illinois、South Dakota、Washington、West Virginia 同 Virginia 个法院，以及較舊个判決（來自 Lexifina 个記錄），仍然會回答。 |
+| `WLM_US_COURTLISTENER_KEY` | 美國州法院（`us-states`）：全部 50 个州同 DC 个最高法院同上訴法院个判決意見，來自 CourtListener | CourtListener 判決意見係關忒个（`list_jurisdictions` 會顯示佢無啟用）。Illinois、South Dakota、Washington、West Virginia、Virginia、蒙大拿州、缅因州、爱荷华州、新墨西哥州、罗得岛州、哥伦比亚特区、科罗拉多州、康涅狄格州、俄亥俄州、怀俄明州 同 特拉华州 个法院，以及較舊个判決（來自 Lexifina 个記錄），仍然會回答。 |
 | `WLM_NZ_LEGISLATION_KEY` | 紐西蘭：國會法律顧問辦公室个法律（legislation.govt.nz），官方出版者 | 無金鑰个時節，紐西蘭仍然係從 Lexifina 个法律記錄來答，同以前共樣（毋係官方出版者，而且可能會慢過佢）。 |
 | `WLM_NZ_OPENLAW_KEY` | 紐西蘭法院判決，來自 OpenLaw NZ（非官方；適用 OpenLaw 个條款；唔可以商業用途）。副本到 2024 年 1 月為止（地區法院 ACC 上訴：2019 年 8 月） | 紐西蘭法院判決係關閉个。 |
 | `WLM_US_NY_KEY` | 紐約州法律（NYS Laws），來自 NY Senate Open Legislation 網站 legislation.nysenate.gov | 紐約州法規仍然係從 Lexifina 个記錄來答（毋係官方出版者，也可能較慢更新）。 |
@@ -176,7 +176,7 @@ CourtListener 係 [Free Law Project](https://free.law) 在營運个，這係一�
 
 這毋係 API 金鑰，安裝程式也毋會設定佢。**單淨在你本人有該許可个時節正做得設定。**
 
-有兜來源預設係關忒个，因為佢兜个條款，或者網頁个 robots.txt 禁止無許可个自動化使用。若係你已經拿著發布者个許可，
+有兜來源預設係關忒个，因為佢兜个書面條款禁止無許可个自動化使用。若係你已經拿著發布者个許可，
 做得將該來源个代碼用逗號分開加到 `env` 區塊肚項个 `WLM_PERMITTED`，來打開該來源：`"WLM_PERMITTED": "in,de"`。
 
 | 代碼 | 來源 |
@@ -190,5 +190,5 @@ CourtListener 係 [Free Law Project](https://free.law) 在營運个，這係一�
 | `mu` | 模里西斯：最高法院（supremecourt.govmu.org） |
 | `sg` | 新加坡：法院判決（elitigation.sg） |
 
-無許可个時節，Fontes 會顯示：`Off by default (<code>): the terms or robots.txt of ... forbid
+無許可个時節，Fontes 會顯示：`Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

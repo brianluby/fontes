@@ -698,12 +698,15 @@ class Netherlands(Jurisdiction):
             # ChatGPT-User, ClaudeBot, Claude-Web, anthropic-ai, rag-kennisbank, ...).
             # The SRU host zoekservice.overheid.nl has robots 'Disallow: /' for all
             # agents, although overheid.nl/informatie-hergebruiken offers that SRU
-            # API for reuse. The BWB repository host has no robots.txt.
-            ai_use=False,
+            # API for reuse and KOOP documents it ("Handleiding SRU BWB", reached from the
+            # dataset page in documented_api): AGENTS.md lets the publisher's API documentation decide,
+            # so the robots.txt blanket rule is only noted. The BWB repository host has no robots.txt.
+            ai_use=None,   # the AI opt-out is only in robots.txt (above): recorded, not applied
             auth="none",
             rate_limit="unknown; not documented for the SRU or the BWB repository: "
                        "1 s spacing used, no 429 seen (2026-11)",
             terms_url="https://data.overheid.nl/dataset/basis-wetten-bestand",
+            documented_api="https://data.overheid.nl/dataset/basis-wetten-bestand",
         ),
     )
     caselaw_filters = {

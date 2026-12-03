@@ -8,7 +8,7 @@ Fast jede Quelle in Fontes funktioniert ohne Schlüssel. Vier benötigen einen k
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frankreich: Judilibre (Gerichtsentscheidungen) und Légifrance (Rechtsvorschriften) | Frankreich ist aus. `list_jurisdictions` zeigt es als inaktiv an. |
 | `WLM_US_GOVINFO_KEY` | Vereinigte Staaten: govinfo-Suche (Entscheidungen der Bundesgerichte, Statutes at Large, public laws) | Fontes verwendet den gemeinsamen `DEMO_KEY`: etwa 10 Suchen pro Tag und IP-Adresse. Das Öffnen einer bekannten Entscheidung und der US Code benötigen keinen Schlüssel. |
-| `WLM_US_COURTLISTENER_KEY` | Gerichte der US-Bundesstaaten (`us-states`): Entscheidungen der obersten Gerichte und Berufungsgerichte aller 50 Bundesstaaten und von DC, von CourtListener | CourtListener-Entscheidungen sind aus (`list_jurisdictions` zeigt sie als inaktiv an). Die Gerichte in Illinois, South Dakota, Washington, West Virginia und Virginia sowie ältere Entscheidungen aus Lexifinas Rechtsbestand antworten weiterhin. |
+| `WLM_US_COURTLISTENER_KEY` | Gerichte der US-Bundesstaaten (`us-states`): Entscheidungen der obersten Gerichte und Berufungsgerichte aller 50 Bundesstaaten und von DC, von CourtListener | CourtListener-Entscheidungen sind aus (`list_jurisdictions` zeigt sie als inaktiv an). Die Gerichte in Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, District of Columbia, Colorado, Connecticut, Ohio, Wyoming und Delaware sowie ältere Entscheidungen aus Lexifinas Rechtsbestand antworten weiterhin. |
 | `WLM_NZ_LEGISLATION_KEY` | Neuseeland: Gesetzgebung des Parliamentary Counsel Office (legislation.govt.nz), dem amtlichen Herausgeber | Neuseeland wird weiterhin aus Lexifinas Rechtsbestand beantwortet, wie bisher (nicht der amtliche Herausgeber, und er kann hinterherhinken). |
 | `WLM_NZ_OPENLAW_KEY` | Gerichtsentscheidungen aus Neuseeland von OpenLaw NZ (inoffiziell; die Bedingungen von OpenLaw gelten; nicht kommerzielle Nutzung). Der Bestand endet im Januar 2024 (ACC-Berufungen beim District Court: August 2019) | Gerichtsentscheidungen aus Neuseeland sind aus. |
 | `WLM_US_NY_KEY` | New Yorker Gesetze (NYS Laws) von der Seite NY Senate Open Legislation, legislation.nysenate.gov | New Yorker Gesetze werden weiterhin aus Lexifinas Bestand beantwortet (nicht vom amtlichen Herausgeber, und sie können hinterherhinken). |
@@ -196,8 +196,8 @@ Ein leerer Wert gilt als kein Schlüssel.
 Dies ist kein API-Schlüssel, und das Installationsprogramm setzt ihn nicht. **Setzen Sie ihn nur,
 wenn Sie diese Erlaubnis selbst haben.**
 
-Einige Quellen sind standardmäßig aus, weil ihre Nutzungsbedingungen oder die robots.txt einer Webseite die
-automatisierte Nutzung ohne Erlaubnis verbieten. Wenn Sie die Erlaubnis des Herausgebers haben,
+Einige Quellen sind standardmäßig aus, weil ihre schriftlichen Nutzungsbedingungen die automatisierte Nutzung ohne
+Erlaubnis verbieten. Wenn Sie die Erlaubnis des Herausgebers haben,
 schalten Sie eine Quelle ein, indem Sie ihren Code durch Kommas getrennt zu `WLM_PERMITTED` im
 `env`-Block hinzufügen: `"WLM_PERMITTED": "in,de"`.
 
@@ -212,5 +212,5 @@ schalten Sie eine Quelle ein, indem Sie ihren Code durch Kommas getrennt zu `WLM
 | `mu` | Mauritius: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapur: Gerichtsentscheidungen (elitigation.sg) |
 
-Ohne Erlaubnis meldet Fontes: `Off by default (<code>): the terms or robots.txt of ... forbid
+Ohne Erlaubnis meldet Fontes: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

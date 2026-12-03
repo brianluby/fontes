@@ -1,6 +1,7 @@
 """Italy: national legislation from Normattiva (Istituto Poligrafico e Zecca dello Stato for the
 Presidenza del Consiglio dei Ministri). Search via the Normattiva open-data API; texts from
-www.normattiva.it by URN:NIR. No case law (see `notes`).
+www.normattiva.it by URN:NIR. Case law: Corte costituzionale only, from its open-data bulk
+files (see the "Corte costituzionale" section below and `notes`).
 
 Gotchas this code encodes (verified 2026-11-05 from a UK IP):
   * Search is the open-data API (api.normattiva.it/.../bff-opendata/v1/api/v1/ricerca/avanzata,
@@ -29,12 +30,24 @@ Gotchas this code encodes (verified 2026-11-05 from a UK IP):
 from __future__ import annotations
 
 import asyncio
+import datetime
+import io
+import json
+import os
 import re
+import sqlite3
+import time
 import unicodedata
+import zipfile
+import zlib
+from pathlib import Path
 
-from .. import _http
+import httpx
+from lxml import etree
+
+from .. import _http, update_check
 from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
-from ..models import LawHit, LawText, Provision, Results, Toc, TocEntry
+from ..models import Decision, DecisionHit, LawHit, LawText, Provision, Results, Toc, TocEntry
 
 API = "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1"
 SITE = "https://www.normattiva.it"
@@ -258,6 +271,373 @@ def _parse_query(query: str) -> dict:
 
 
 # --------------------------------------------------------------------------- #
+# Corte costituzionale: case law from the Corte's open-data bulk files
+# --------------------------------------------------------------------------- #
+# The Corte has no query API: dati.cortecostituzionale.it publishes zipped XML of every
+# pronuncia (sentenze and ordinanze), regenerated daily, under CC BY-SA 3.0. ADAPTER_SPEC
+# says "no bulk download, no disk cache"; the maintainer approved this exception for this
+# source only. The zip is downloaded once into the user cache dir (FONTES_CACHE_DIR, as in
+# update_check.py), turned into a local SQLite FTS5 index, and re-downloaded when older than
+# _CC_REFRESH_DAYS. www.cortecostituzionale.it (bot wall) is never fetched; only the
+# open-data host is. Search is local, so it is a full-text AND search with bm25 ranking.
+_CC_HOST = "dati.cortecostituzionale.it"
+_CC_BASE = f"https://{_CC_HOST}/opendata/distribuzione/"
+_CC_HOME = f"https://{_CC_HOST}/"
+_CC_LICENCE_URL = "https://creativecommons.org/licenses/by-sa/3.0/"
+# key -> (first year, last year, file, size shown to the user)
+_CC_PERIODS = {
+    "2001_oggi": (2001, 9999, "CC_OpenPronunce_2001_oggi.zip", "about 57 MB"),
+    "1981_2000": (1981, 2000, "CC_OpenPronunce_1981_2000.zip", "about 36 MB"),
+    "1956_1980": (1956, 1980, "CC_OpenPronunce_1956_1980.zip", "about 15 MB"),
+}
+_CC_REFRESH_DAYS = 30
+_CC_RETRY_AFTER = 3600.0           # after a failed refresh, use the stale copy for an hour
+_CC_INDEX_VERSION = 1
+_CC_ATTRIBUTION = ("Source: Corte costituzionale, open data (https://dati.cortecostituzionale.it), "
+                   f"licence CC BY-SA 3.0 ({_CC_LICENCE_URL}): reuse needs this attribution and "
+                   "the same licence.")
+
+
+def _cc_disk_note() -> str:
+    return (f"Local cache: about 149 MB on disk for 2001-today, and about 140 MB more for 1956-2000 "
+            f"if a year filter before 2001 fetches it (besides the downloads, deleted after indexing), "
+            f"in {_cc_dir()}. To remove it, delete that folder; it is rebuilt on next use.")
+
+
+_CC_TYPES = {"S": "sentenza", "O": "ordinanza"}
+_CC_ECLI_RE = re.compile(r"ECLI:IT:COST:((?:19|20)\d{2}):(\d{1,4})", re.I)
+_CC_CITE_RE = re.compile(r"(?<![\d/])(?:n\.?\s*)?(\d{1,4})\s*(?:/|del)\s*((?:19|20)\d{2})(?![\d/])", re.I)
+_CC_TYPE_WORD_RE = re.compile(r"\b(sentenza|sent|ordinanza|ord)\b\.?", re.I)
+_cc_locks: dict[str, asyncio.Lock] = {}
+_cc_failed: dict[str, float] = {}
+
+
+def _cc_dir() -> Path:
+    return update_check.cache_file().parent / "corte-costituzionale"
+
+
+def _cc_paths(key: str) -> tuple[Path, Path]:
+    d = _cc_dir()
+    return d / f"pronunce_{key}.sqlite", d / f"pronunce_{key}.json"
+
+
+def _cc_period(year: int) -> str | None:
+    return next((k for k, (lo, hi, *_r) in _CC_PERIODS.items() if lo <= year <= hi), None)
+
+
+def _cc_text(p) -> str:
+    """The pronuncia as markdown: one paragraph per source line, headings for the court's own
+    section titles (Ritenuto in fatto, Considerato in diritto, the epigraph title)."""
+    out: list[str] = []
+
+    def add(s):
+        out.extend(line for line in (x.strip() for x in re.split(r"[\r\n]+", s or "")) if line)
+
+    def walk(el):
+        if el.tag in ("titolo", "fatto", "diritto"):
+            if h := _http.clean(el.text):
+                out.append(f"## {h}")
+        else:
+            if el.tag == "dispositivo":
+                out.append("## Dispositivo")
+            add(el.text)
+        for c in el:
+            walk(c)
+            add(c.tail)
+
+    if (body := p.find("pronuncia_testo")) is not None:
+        for c in body:
+            walk(c)
+    return "\n\n".join(out)
+
+
+def _cc_build(zip_path: Path, db_path: Path, meta: dict) -> int:
+    """Read the bulk zip (a zip of yearly zips of XML) into a SQLite FTS5 file; returns the row count."""
+    tmp = db_path.with_suffix(".tmp")
+    tmp.unlink(missing_ok=True)
+    parser = etree.XMLParser(resolve_entities=False, no_network=True)
+    con = sqlite3.connect(tmp)
+    n = 0
+    try:
+        con.executescript(
+            "PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;"
+            "CREATE TABLE d(id INTEGER PRIMARY KEY, year INT, num INT, tipo TEXT, ecli TEXT,"
+            " presidente TEXT, relatore TEXT, redattore TEXT, decisa TEXT, depositata TEXT, body BLOB);"
+            "CREATE INDEX d_yn ON d(year, num);"
+            "CREATE VIRTUAL TABLE f USING fts5(body, content='', tokenize='unicode61 remove_diacritics 2');")
+
+        def xml_members(zf):
+            for name in sorted(zf.namelist()):
+                info = zf.getinfo(name)
+                if info.file_size > 400 * 2**20:
+                    continue
+                if name.lower().endswith(".xml"):
+                    yield zf.read(name)
+                elif name.lower().endswith(".zip"):
+                    with zipfile.ZipFile(io.BytesIO(zf.read(name))) as inner:
+                        yield from xml_members(inner)
+
+        with zipfile.ZipFile(zip_path) as zf:
+            for xml in xml_members(zf):
+                for p in etree.fromstring(xml, parser):
+                    t = p.find("pronuncia_testata")
+                    if t is None:
+                        continue
+                    g = lambda k: _http.clean(t.findtext(k))   # noqa: E731
+                    year, num = g("anno_pronuncia"), g("numero_pronuncia")
+                    if not (year.isdigit() and num.isdigit()):
+                        continue
+                    text = _cc_text(p)
+                    n += 1
+                    con.execute("INSERT INTO d VALUES (?,?,?,?,?,?,?,?,?,?,?)", (
+                        n, int(year), int(num), g("tipologia_pronuncia"),
+                        g("ecli") or f"ECLI:IT:COST:{year}:{num}", g("presidente"),
+                        g("relatore_pronuncia"), g("redattore_pronuncia"),
+                        _http.iso_date(g("data_decisione")), _http.iso_date(g("data_deposito")),
+                        zlib.compress(text.encode("utf-8"), 6)))
+                    con.execute("INSERT INTO f(rowid, body) VALUES (?,?)", (n, text))
+        if not n:
+            raise SourceError("the Corte costituzionale open-data file held no decisions")
+        meta["rows"] = n
+        con.execute(f"PRAGMA user_version={_CC_INDEX_VERSION}")
+        con.commit()
+    finally:
+        con.close()
+    os.replace(tmp, db_path)
+    return n
+
+
+async def _cc_download(key: str, dest: Path) -> int:
+    url = _CC_BASE + _CC_PERIODS[key][2]
+    part = dest.with_suffix(".part")
+    size = 0
+    await _http._throttle(url)    # not in _http: a streaming download to disk (candidate to promote)
+    stat = _http.stats.setdefault(_CC_HOST, {"requests": 0, "limited": 0, "max_wait": 0.0})
+    stat["requests"] += 1
+    async with _http.get_client().stream("GET", url, timeout=httpx.Timeout(60.0, connect=15.0)) as r:
+        if r.status_code != 200:
+            raise SourceError(f"Corte costituzionale open data returned HTTP {r.status_code} for {url}",
+                              r.status_code)
+        expect = r.headers.get("content-length", "")
+        with open(part, "wb") as fh:
+            async for chunk in r.aiter_bytes():
+                fh.write(chunk)
+                size += len(chunk)
+    if expect.isdigit() and int(expect) != size and "content-encoding" not in r.headers:
+        part.unlink(missing_ok=True)
+        raise SourceError(f"download of {url} was cut short ({size} of {expect} bytes)")
+    if not zipfile.is_zipfile(part):
+        part.unlink(missing_ok=True)
+        raise SourceError(f"{url} did not return a zip file")
+    os.replace(part, dest)
+    return size
+
+
+def _cc_label(key: str) -> str:
+    return key.replace("_oggi", "_today").replace("_", "-")
+
+
+def _cc_when(ts: float) -> str:
+    return datetime.date.fromtimestamp(ts).isoformat()
+
+
+async def _cc_ensure(key: str, notes: list[str]) -> Path:
+    """Path of the period's index, downloading or refreshing it first when needed."""
+    db, meta_path = _cc_paths(key)
+    async with _cc_locks.setdefault(key, asyncio.Lock()):
+        meta: dict = {}
+        if db.exists():
+            try:
+                meta = json.loads(meta_path.read_text())
+            except (OSError, ValueError):
+                meta = {}
+        have = db.exists() and meta.get("version") == _CC_INDEX_VERSION and "checked_at" in meta
+        age = time.time() - meta.get("checked_at", 0) if have else None
+        if have and age < _CC_REFRESH_DAYS * 86400:
+            return db
+        if have and time.monotonic() - _cc_failed.get(key, -_CC_RETRY_AFTER) < _CC_RETRY_AFTER:
+            notes.append(f"The local copy of the {_cc_label(key)} decisions is from "
+                         f"{_cc_when(meta['checked_at'])} (a refresh failed a moment ago).")
+            return db
+        # The open-data files are regenerated every day, so a HEAD (ETag, Last-Modified) differs
+        # even when no decision changed: it cannot tell us to skip the download. Just fetch again.
+        label, size = _cc_label(key), _CC_PERIODS[key][3]
+        try:
+            _cc_dir().mkdir(parents=True, exist_ok=True)
+            started = time.monotonic()
+            zpath = db.with_suffix(".zip")
+            nbytes = await _cc_download(key, zpath)
+            new = {"version": _CC_INDEX_VERSION, "checked_at": time.time(), "bytes": nbytes,
+                   "file": _CC_PERIODS[key][2]}
+            await asyncio.to_thread(_cc_build, zpath, db, new)
+            zpath.unlink(missing_ok=True)
+            meta_path.write_text(json.dumps(new))
+        except (httpx.HTTPError, SourceError, OSError, sqlite3.Error, zipfile.BadZipFile) as e:
+            _cc_failed[key] = time.monotonic()
+            if not have:
+                if isinstance(e, SourceError):
+                    raise
+                raise SourceError(f"could not download the Corte costituzionale open data "
+                                  f"({type(e).__name__}: {e}). The first search needs the file "
+                                  f"({size}); try again with a connection.") from e
+            notes.append(f"Could not refresh the local copy of the {label} decisions "
+                         f"({type(e).__name__}); using the copy from {_cc_when(meta['checked_at'])}.")
+            return db
+        verb = "refreshed" if have else "downloaded"
+        notes.append(f"This call {verb} the Corte costituzionale open-data file for {label} "
+                     f"({nbytes / 1e6:.0f} MB) and built a local index in "
+                     f"{time.monotonic() - started:.0f} s; it is re-fetched when {_CC_REFRESH_DAYS} days old.")
+        return db
+
+
+def _cc_year(v, name: str) -> int:
+    v = _http.clean(v)
+    if not re.fullmatch(r"(?:19|20)\d{2}", v):
+        raise BadRequest(f"{name} must be 4 digits (e.g. 2014), got {v!r}.")
+    return int(v)
+
+
+def _cc_parse(query: str, filters: dict) -> dict:
+    """Search spec: fts (MATCH string or ''), tokens, and number/year/tipo/year range filters."""
+    q = query or ""
+    spec: dict = {"number": None, "tipo": None, "lo": 1956, "hi": 9999}
+    year = None
+    if m := _CC_ECLI_RE.search(q):
+        spec["number"], year = int(m.group(2)), int(m.group(1))
+        q = q[:m.start()] + " " + q[m.end():]
+    elif m := _CC_CITE_RE.search(q):
+        spec["number"], year = int(m.group(1)), int(m.group(2))
+        q = q[:m.start()] + " " + q[m.end():]
+        for w in _CC_TYPE_WORD_RE.findall(q):
+            spec["tipo"] = "S" if w.lower().startswith("sent") else "O"
+        q = _CC_TYPE_WORD_RE.sub(" ", q)
+    if filters.get("number"):
+        v = _http.clean(filters["number"])
+        if not (v.isascii() and v.isdigit() and int(v) > 0):
+            raise BadRequest(f"number must be a positive number, got {v!r}.")
+        spec["number"] = int(v)
+    if filters.get("year"):
+        year = _cc_year(filters["year"], "year")
+    if year is not None:
+        spec["lo"] = spec["hi"] = year
+    for k, key in (("year_from", "lo"), ("year_to", "hi")):
+        if filters.get(k):
+            if filters.get("year"):
+                raise BadRequest("use either year or year_from/year_to, not both.")
+            spec[key] = _cc_year(filters[k], k)
+    if spec["lo"] > spec["hi"]:
+        raise BadRequest("year_from must not be after year_to.")
+    if t := _http.clean(filters.get("type")).lower():
+        if t not in ("sentenza", "ordinanza"):
+            raise BadRequest("type must be 'sentenza' or 'ordinanza'.")
+        spec["tipo"] = "S" if t == "sentenza" else "O"
+    parts = []
+    for phrase, word in re.findall(r'"([^"]+)"|([^\W_]+)', q):
+        if text := (phrase or word).replace('"', " ").strip():
+            parts.append(f'"{text}"')
+    spec["fts"] = " ".join(parts)
+    spec["words"] = [w for ph, wd in re.findall(r'"([^"]+)"|([^\W_]+)', q) for w in (ph or wd).split()]
+    if not parts and spec["number"] is None and spec["tipo"] is None and spec["lo"] == 1956 and spec["hi"] == 9999:
+        raise BadRequest("give words to search for, a citation like 'sentenza 238/2014' or an ECLI "
+                         "(ECLI:IT:COST:2014:238), or a year/number/type filter.")
+    return spec
+
+
+def _cc_snippet(text: str, words: list[str]) -> str:
+    start = 0
+    for w in words:
+        if m := re.search(re.escape(w), text, re.I):
+            start = max(0, m.start() - 120)
+            break
+    else:
+        if m := re.search(r"\bnel giudizio\b", text):
+            start = m.start()
+    return _http.clean(text[start:start + 320].replace("#", "")) + ("…" if start + 320 < len(text) else "")
+
+
+def _cc_hit(row, text: str, words: list[str]) -> DecisionHit:
+    return DecisionHit(
+        id=row["ecli"], title=_cc_title(row["tipo"], row["num"], row["year"]),
+        court="Corte costituzionale", date=row["decisa"] or row["depositata"],
+        case_number=f"{row['num']}/{row['year']}", snippet=_cc_snippet(text, words),
+        url=_cc_url(row["year"], row["num"]))
+
+
+def _cc_title(tipo: str, num: int, year: int) -> str:
+    return f"Corte costituzionale, {_CC_TYPES.get(tipo, 'pronuncia')} n. {num}/{year}"
+
+
+def _cc_url(year: int, num: int) -> str:
+    # The Corte's own page for a pronuncia, for people to open. Never fetched here (bot wall).
+    return f"https://www.cortecostituzionale.it/actionSchedaPronuncia.do?anno={year}&numero={num}"
+
+
+def _cc_connect(db: Path) -> sqlite3.Connection:
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    con.row_factory = sqlite3.Row
+    return con
+
+
+def _cc_search(dbs: list[Path], spec: dict, limit: int, page: int) -> tuple[int, list]:
+    """Returns (total, [(sort key, row dict, text)]) for the requested page across the period files."""
+    cond, args = ["d.year BETWEEN ? AND ?"], [spec["lo"], spec["hi"]]
+    if spec["number"] is not None:
+        cond.append("d.num = ?")
+        args.append(spec["number"])
+    if spec["tipo"]:
+        cond.append("d.tipo = ?")
+        args.append(spec["tipo"])
+    where = " AND ".join(cond)
+    need = page * limit
+    total, rows = 0, []
+    for db in dbs:
+        con = _cc_connect(db)
+        try:
+            if spec["fts"]:
+                base = f"FROM f JOIN d ON d.id = f.rowid WHERE f MATCH ? AND {where}"
+                a = [spec["fts"], *args]
+                order, key = "ORDER BY bm25(f)", "bm25(f)"
+            else:
+                base = f"FROM d WHERE {where}"
+                a = list(args)
+                order, key = "ORDER BY d.year DESC, d.num DESC", "0"
+            total += con.execute(f"SELECT count(*) {base}", a).fetchone()[0]
+            for r in con.execute(f"SELECT d.*, {key} AS score {base} {order} LIMIT ?", [*a, need]):
+                rows.append((r["score"] if spec["fts"] else (-r["year"], -r["num"]),
+                             dict(r, body=zlib.decompress(r["body"]).decode("utf-8"))))
+        finally:
+            con.close()
+    rows.sort(key=lambda x: x[0])
+    return total, [r for _s, r in rows[(page - 1) * limit:page * limit]]
+
+
+def _cc_get(db: Path, year: int, num: int):
+    con = _cc_connect(db)
+    try:
+        r = con.execute("SELECT * FROM d WHERE year = ? AND num = ?", (year, num)).fetchone()
+        return dict(r, body=zlib.decompress(r["body"]).decode("utf-8")) if r else None
+    finally:
+        con.close()
+
+
+def _cc_cached_note(keys: list[str]) -> str:
+    spans = [_CC_PERIODS[k][:2] for k in keys]
+    lo, hi = min(s[0] for s in spans), max(s[1] for s in spans)
+    dates = []
+    for k in keys:
+        try:
+            dates.append(json.loads(_cc_paths(k)[1].read_text())["checked_at"])
+        except (OSError, ValueError, KeyError):
+            pass
+    copy = f", copy from {_cc_when(min(dates))}" if dates else ""
+    extra = (" Decisions of 1956-2000 are a separate download (about 51 MB), fetched when a year "
+             "filter reaches before 2001." if lo >= 2001 and not all(
+                 _cc_paths(k)[0].exists() for k in ("1981_2000", "1956_1980")) else "")
+    return (f"Searched a local copy of the Corte's open data for {lo}-{'today' if hi == 9999 else hi}"
+            f"{copy} (words are AND-ed, ranked by relevance).{extra}")
+
+
+# --------------------------------------------------------------------------- #
 # Adapter
 # --------------------------------------------------------------------------- #
 class Italy(Jurisdiction):
@@ -292,7 +672,39 @@ class Italy(Jurisdiction):
                         "(2026-11-05). Codice civile pages are 2.6 MB and take 6-12 s."),
             terms_url="https://www.normattiva.it/staticPage/legal",
         ),
+        Source(
+            "Corte costituzionale open data (dati.cortecostituzionale.it): decisions 1956-today",
+            "https://dati.cortecostituzionale.it/",
+            covers=("caselaw",),
+            licence=("CC BY-SA 3.0 (Creative Commons Attribution-ShareAlike), stated on "
+                     "dati.cortecostituzionale.it: 'rilasciati con licenza Creative Commons (CC BY SA 3.0) "
+                     "per il libero riuso' (read 2026-12-03)"),
+            commercial_use=True,    # CC BY-SA 3.0 allows commercial reuse with attribution and share-alike
+            ai_use=None,            # CC BY-SA 3.0 does not address AI use; an empty robots.txt is not permission
+            auth="none",
+            rate_limit=("none stated; the data is a few bulk zips (57 MB for 2001-today, 36 MB for "
+                        "1981-2000, 15 MB for 1956-1980), downloaded once and re-fetched after 30 days; "
+                        "1 s spacing (2026-12)"),
+            terms_url="https://dati.cortecostituzionale.it/",
+            warning=("Corte costituzionale decisions come from the Corte's open data, licence CC BY-SA 3.0 "
+                     "(https://creativecommons.org/licenses/by-sa/3.0/): name the Corte costituzionale as "
+                     "source and share reuse under the same licence. The first search downloads a 57 MB "
+                     "file (2001-today; 1956-2000 is a further 51 MB, fetched only for a year filter before "
+                     "2001) and searches it locally; it is refreshed after 30 days. The local copy takes about "
+                     "149 MB on disk for 2001-today, and about 140 MB more for 1956-2000 once fetched (the zips are "
+                     "deleted after indexing), in the Fontes cache folder "
+                     "'corte-costituzionale' inside the user cache dir (FONTES_CACHE_DIR if set); "
+                     "delete that folder to remove it, it is rebuilt on next use."),
+            probe={"caselaw_query": "immunità giurisdizionale Stati", "decision_id": "ECLI:IT:COST:2014:238"},
+        ),
     )
+    caselaw_filters = {
+        "year": "year of the decision's number, e.g. 2014 (1956 onward)",
+        "year_from": "first year of a span, e.g. 2010",
+        "year_to": "last year of a span, e.g. 2020",
+        "number": "decision number within the year, e.g. 238",
+        "type": "sentenza or ordinanza",
+    }
     legislation_filters = {
         "search_in": "title (default) or text (words in the text of the act)",
         "type": "denominazione as Normattiva spells it, e.g. LEGGE, DECRETO LEGISLATIVO, "
@@ -303,24 +715,73 @@ class Italy(Jurisdiction):
         "year_to": "last year of a span, e.g. 2024 (acts up to 31 Dec of that year)",
         "order": "recente (default, newest first) or vecchio (oldest first)",
     }
-    min_interval = {"api.normattiva.it": 1.0, "www.normattiva.it": 1.0}
+    min_interval = {"api.normattiva.it": 1.0, "www.normattiva.it": 1.0, _CC_HOST: 1.0}
     notes = ("National legislation from Normattiva, text in force today. Law id = URN:NIR (Codice "
              "civile: urn:nir:stato:regio.decreto:1942-03-16;262; Costituzione: "
              "urn:nir:stato:costituzione:1947-12-27, transitional provisions as 'art. XVIII (all. 1)'). "
-             "Search ORs words and sorts by date; cite as 'legge 241/1990' or use type/number/year filters. No case law: "
-             "Cassazione (Italgiure) is unreachable from outside Italy; Corte costituzionale search "
-             "works (no captcha, 2026-11) but is not built yet.")
+             "Search ORs words and sorts by date; cite as 'legge 241/1990' or use type/number/year filters. "
+             "Case law: Corte costituzionale only (sentenze and ordinanze 1956-today, id = ECLI like "
+             "ECLI:IT:COST:2014:238), read from the Corte's open data (CC BY-SA 3.0) kept in a local "
+             "copy: the first search downloads 57 MB (2001-today; 1956-2000 is a further 51 MB, "
+             "fetched for a year filter before 2001). Words are AND-ed; cite 'sentenza 238/2014' for "
+             "one decision. Cassazione (Italgiure) is unreachable from outside Italy.")
     gaps = (
-        "Corte costituzionale decisions: source exists and works but not built yet (2026-11 validation: POST search works, no captcha)",
+        "Corte costituzionale: no head notes (massime are a separate open-data file, not read) and no "
+        "English translations; the text is the open-data copy, refreshed every 30 days (www.cortecostituzionale.it is not read)",
         "Corte di cassazione case law (Italgiure): site down / unreachable from outside Italy (2026-11)",
         "Administrative, appeal and lower-court case law: not researched yet",
         "Regional legislation: not researched yet (Normattiva is national law only)",
     )
     samples = {
+        "caselaw_query": "immunità giurisdizionale Stati",
+        "decision_id": "ECLI:IT:COST:2014:238",
         "legislation_query": "r.d. 262/1942",
         "law_id": "urn:nir:stato:regio.decreto:1942-03-16;262",
         "provision": "art. 2043",
     }
+
+    async def search_caselaw(self, query, *, limit, page, filters):
+        spec = _cc_parse(query, filters)
+        limit, page = max(1, min(int(limit), 100)), max(1, int(page))
+        ranged = (spec["lo"], spec["hi"]) != (1956, 9999)
+        keys = [k for k, (lo, hi, *_r) in _CC_PERIODS.items()
+                if (lo <= spec["hi"] and spec["lo"] <= hi if ranged
+                    else k == "2001_oggi" or _cc_paths(k)[0].exists())]
+        notes: list[str] = []
+        dbs = [await _cc_ensure(k, notes) for k in keys]
+        total, rows = await asyncio.to_thread(_cc_search, dbs, spec, limit, page)
+        hits = [_cc_hit(r, r["body"], spec["words"]) for r in rows]
+        notes += [_cc_cached_note(keys), _cc_disk_note(), _CC_ATTRIBUTION]
+        return Results(hits, total=total, note=" ".join(notes))
+
+    async def get_decision(self, id):
+        raw = _http.clean(id)
+        if m := _CC_ECLI_RE.fullmatch(raw):
+            year, num = int(m.group(1)), int(m.group(2))
+        elif m := (re.fullmatch(r"(?:n\.?\s*)?(\d{1,4})\s*/\s*((?:19|20)\d{2})", raw)
+                   or re.fullmatch(r"((?:19|20)\d{2})\s*/\s*(\d{1,4})", raw)):
+            a, b = int(m.group(1)), int(m.group(2))
+            year, num = (b, a) if b > 1900 else (a, b)
+        else:
+            raise BadRequest(f"{id!r} is not a Corte costituzionale id. Use the ECLI, e.g. "
+                             "ECLI:IT:COST:2014:238 (also accepted: 238/2014).")
+        key = _cc_period(year)
+        if key is None or year < 1956:
+            raise NotFound(f"no Corte costituzionale decisions for the year {year} (they start in 1956).")
+        notes: list[str] = []
+        db = await _cc_ensure(key, notes)
+        r = await asyncio.to_thread(_cc_get, db, year, num)
+        if r is None:
+            raise NotFound(f"no decision n. {num}/{year} in the Corte costituzionale open data "
+                           f"(copy from {_cc_when(json.loads(_cc_paths(key)[1].read_text())['checked_at'])}).")
+        meta = {"ECLI": r["ecli"], "Tipo": _CC_TYPES.get(r["tipo"], r["tipo"]),
+                "Presidente": r["presidente"], "Relatore": r["relatore"], "Redattore": r["redattore"],
+                "Data decisione": r["decisa"], "Data deposito": r["depositata"]}
+        return Decision(
+            id=r["ecli"], title=_cc_title(r["tipo"], r["num"], r["year"]), text=r["body"],
+            url=_cc_url(r["year"], r["num"]), court="Corte costituzionale",
+            date=r["decisa"] or r["depositata"], case_number=f"{r['num']}/{r['year']}",
+            metadata={k: v for k, v in meta.items() if v}, note=" ".join([*notes, _cc_disk_note(), _CC_ATTRIBUTION]))
 
     async def search_legislation(self, query, *, limit, page, filters):
         body = _parse_query(query or "")

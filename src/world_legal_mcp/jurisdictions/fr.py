@@ -54,6 +54,7 @@ JUDILIBRE = "/cassation/judilibre/v1.0"
 LEGIFRANCE = "/dila/legifrance/lf-engine-app"
 CC_SITE = "https://www.courdecassation.fr"
 LF_SITE = "https://www.legifrance.gouv.fr"
+PISTE_HOST = "https://api.piste.gouv.fr/"  # health reachability probe only: keyless, no credentials sent
 
 _JURIDICTIONS = {"cc": "Cour de cassation", "ca": "cours d'appel", "tj": "tribunaux judiciaires",
                  "tcom": "tribunaux de commerce",
@@ -468,14 +469,14 @@ class France(Jurisdiction):
     sources = (
         Source("Judilibre (Cour de cassation, via PISTE)", "https://www.courdecassation.fr/acces-rapide-judilibre/open-data-et-api",
                covers=("caselaw",), licence="Licence Ouverte / Open Licence 2.0 (Etalab) + Cour de cassation reuse CGU",
-               commercial_use=True, ai_use=None, auth="free key",
+               commercial_use=True, ai_use=None, auth="free key", probe={"reach": PISTE_HOST},
                rate_limit="unknown; PISTE per-app quotas (README: 'quotas ... sur le portail PISTE'); 1 s spacing",
                terms_url="https://github.com/Cour-de-cassation/judilibre-search#conditions-dutilisation",
                warning=("Pseudonymised decisions: do not try to re-identify people; profiling, comparing or "
                         "rating judges and court clerks is a criminal offence (COJ art. L111-13).")),
         Source("Légifrance API (DILA, via PISTE)", "https://www.legifrance.gouv.fr",
                covers=("caselaw", "legislation"), licence="Licence Ouverte / Open Licence 2.0 (Etalab)",
-               commercial_use=True, ai_use=None, auth="free key",
+               commercial_use=True, ai_use=None, auth="free key", probe={"reach": PISTE_HOST},
                rate_limit="unknown; PISTE per-app quotas shown in the app's 'Consulter les quotas' (CGU IV.3); 1 s spacing",
                terms_url="https://piste.gouv.fr/images/cgu/DILA_Legifrance_Beta_v2.pdf",
                warning=("Légifrance API data are not legally binding: only the signed PDF Journal officiel is (CGU VI.1). "

@@ -15,7 +15,7 @@ def _res(body, /, **structured):
 @pytest.fixture
 def za():
     registry.discover()
-    return registry._all["za"]
+    return L.Lexifina_za()   # South Africa also has a live gov.za adapter (jurisdictions/za.py); this is the Lexifina half
 
 
 @pytest.fixture
@@ -187,8 +187,8 @@ async def test_provision_and_text_show_record_end_not_today(fake, za):
 async def test_off_answers_turned_off_and_list_says_so(monkeypatch):
     from world_legal_mcp import server
     monkeypatch.setenv("WLM_LEXIFINA", "0")
-    assert await server.search_legislation("za", "privacy") == lexifina.OFF
-    assert await server.get_legislation_toc("za", ACT) == lexifina.OFF
+    assert await server.search_legislation("zw", "privacy") == lexifina.OFF
+    assert await server.get_legislation_toc("zw", "zimbabwe/x") == lexifina.OFF
     assert "turned off" in await server.list_jurisdictions("")
 
 

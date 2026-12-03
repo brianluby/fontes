@@ -5,7 +5,7 @@
 ## Fontes nədir?
 
 Pulsuz, açıq mənbəli MCP serveri (Apache 2.0). O, Model Context Protocol ilə işləyən istənilən
-proqrama (Claude, Codex, Cursor, VS Code, Gemini CLI və digərləri) 125 yurisdiksiyada və beynəlxalq məhkəmədə, üstəlik Lexifina-nın qeydi vasitəsilə 91 digər ölkədə (aşağıya bax) məhkəmə qərarlarını və qanunvericiliyi məhkəmə və dövlət
+proqrama (Claude, Codex, Cursor, VS Code, Gemini CLI və digərləri) 130 yurisdiksiyada və beynəlxalq məhkəmədə, üstəlik Lexifina-nın qeydi vasitəsilə 86 digər ölkədə (aşağıya bax) məhkəmə qərarlarını və qanunvericiliyi məhkəmə və dövlət
 saytlarında canlı olaraq axtarmağa imkan verir. Hər nəticə öz mənbəyini göstərir və orijinala
 keçid verir.
 
@@ -24,10 +24,10 @@ istinad etməzdən əvvəl rəsmi nəşri yoxlayın. [README](README.md#əhatə)
 
 ## Hansı yurisdiksiyaları və nə dərəcədə əhatə edir?
 
-125 adapter: 108 BMT üzvü dövlət, Honq-Konq, Kosovo, Fələstin, Tayvan, DIFC Məhkəmələri, ABŞ ştatlarının məhkəmələri və 11 beynəlxalq məhkəmə və qurum (məsələn, Avropa İnsan Hüquqları Məhkəməsi, AB, BMƏ və ÜTT).
+130 adapter: 113 BMT üzvü dövlət, Honq-Konq, Kosovo, Fələstin, Tayvan, DIFC Məhkəmələri, ABŞ ştatlarının məhkəmələri və 11 beynəlxalq məhkəmə və qurum (məsələn, Avropa İnsan Hüquqları Məhkəməsi, AB, BMƏ və ÜTT).
 
 Əhatə çox fərqlənir. Ciddi qaydaya görə (ən yüksək ümumi məhkəmənin presedentlərinə və ya
-konstitusiyaya və əsas qanunlara tam çatılması), 125-dən 72-si əhatə olunmuş sayılır.
+konstitusiyaya və əsas qanunlara tam çatılması), 130-dən 72-si əhatə olunmuş sayılır.
 [COVERAGE.md](../../COVERAGE.md) (ingiliscə) hər yurisdiksiya üçün Fontes-in nəyə çatdığını, nəyə
 çatmadığını və səbəbini sadalayır.
 
@@ -42,7 +42,7 @@ Demək olar ki, hər yurisdiksiya üçün yox. Bəzi mənbələr pulsuz açar t�
 - **Amerika Birləşmiş Ştatları:** istəyə bağlı. Məhkəmə təcrübəsində axtarış açarsız işləyir, lakin
   ümumi demo açarı IP ünvanı başına gündə yalnız təxminən 10 axtarışa icazə verir.
   `WLM_US_GOVINFO_KEY`-də pulsuz api.data.gov açarı bu limiti artırır.
-- **ABŞ ştatlarının məhkəmələri:** qismən. Ştatların ali və apellyasiya məhkəmələrinin qərarları (`us-states`) `WLM_US_COURTLISTENER_KEY`-i öz pulsuz API tokeninizə təyin etdikdən sonra CourtListener-dən gəlir. Illinois, South Dakota, Washington, West Virginia və Virginia məhkəmələrin saytlarından birbaşa oxunur, köhnə qərarlar isə Lexifina-nın qeydindən gəlir, açar olmadan. CourtListener qeyri-kommersiya təşkilatı Free Law Project tərəfindən idarə olunur; bu, rəsmi mənbə deyil və hər cavab bunu bildirir.
+- **ABŞ ştatlarının məhkəmələri:** qismən. Ştatların ali və apellyasiya məhkəmələrinin qərarları (`us-states`) `WLM_US_COURTLISTENER_KEY`-i öz pulsuz API tokeninizə təyin etdikdən sonra CourtListener-dən gəlir. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Men, Ayova, Nyu-Meksiko, Rod-Aylend, Kolumbiya dairəsi, Kolorado, Konnektikut, Ohayo, Vayominq və Delaver məhkəmələrin saytlarından birbaşa oxunur, köhnə qərarlar isə Lexifina-nın qeydindən gəlir, açar olmadan. CourtListener qeyri-kommersiya təşkilatı Free Law Project tərəfindən idarə olunur; bu, rəsmi mənbə deyil və hər cavab bunu bildirir.
 - **Yeni Zelandiya:** isteğe bağlıdır. Açar olmadan Yeni Zelandiya qanunvericiliyi əvvəlki kimi Lexifina-nın qeydindən cavab verir. `WLM_NZ_LEGISLATION_KEY` (Parliamentary Counsel Office-dən öz pulsuz açarınız, contact@pco.govt.nz-ə e-poçtla) ilə Fontes onu legislation.govt.nz-dən oxuyur. Açar şəxsidir və yalnız həmin sayta və onun API-sinə göndərilir.
 - **Yeni Zelandiya məhkəmə qərarları:** isteğe bağlı. `WLM_NZ_OPENLAW_KEY` (https://www.openlaw.nz/api-key ünvanından öz pulsuz açarınız) ilə Fontes Yeni Zelandiya məhkəmə qərarlarını OpenLaw NZ-dən axtara və oxuya bilər. OpenLaw-ın şərtləri tətbiq olunur, istifadə kommersiya xarakterli deyil və mənbə rəsmi deyil. Surət 2024-cü ilin yanvarında bitir (Dairə Məhkəməsinin ACC şikayətləri: 2019-cu ilin avqust). Açar yalnız api.openlaw.nz-ə göndərilir.
 - **Nyu-York qanunvericiliyi:** isteğe bağlı. Nyu-York öz pulsuz açarınızı NY Senate Open Legislation saytından (legislation.nysenate.gov) tələb edir. `WLM_US_NY_KEY` kimi təyin edin, Fontes Nyu-York qanunlarını həmin saytdan oxuyar; onsuz, onlar hələ də Lexifina-nın qeydindən cavab verir. Açar veb ünvanında legislation.nysenate.gov ünvanına göndərilir, çünki API-nin yeganə sənədləşdirilmiş üsuludur, və başqa heç yerə göndərilmir. Fontes-in baxıcısı 2026-12-02 tarixində Nyu-York şərtlər səhifəsini oxudu və bu istifadəni məhdudlaşdıran heç nə tapmadı.
@@ -57,11 +57,11 @@ naşirin icazəsi dəyişir (o halda `WLM_PERMITTED=<codes>` təyin edin).
 
 ## Keçmiş versiyalar və əlavə ölkələr haradan gəlir?
 
-[Lexifina](https://github.com/lexifina/global-law)-dan. O, təxminən 200 ölkənin qanununu git tarixçəsi kimi saxlayır: hər dəyişiklik qüvvəyə mindiyi gün tarixli commit-dir. Fontes ona Lexifina-nın pulsuz hostinq olunan serveri vasitəsilə müraciət edir. İki alət bundan istifadə edir: `get_law_on_date` (tarixə görə qüvvədə olan müddəa, keçmiş tarixlər də daxil, onu son dəyişdirən qanunla) və `get_law_history` (müddəanı dəyişdirən hər qanun, ya da iki tarix arasında sözbəsöz dəyişiklik). Fontes həmçinin bu yolla 91 digər ölkə və ərazinin qanunvericiliyini oxuyur, yalnız qanunvericilik üçün (məsələn, Cənubi Afrika, Keniya, Meksika, Yeni Zelandiya, Rusiya, Cənubi Koreya, Belçika, Litva, Ukrayna, Malayziya, Tailand və Səudiyyə Ərəbistanı). Onlar canlı rəsmi əhatəsi olan 125 adapterdən ayrıdır və ölkə üzrə əhatə çox fərqlidir (Keniyanın milli qeydində 9 akt var). Hindistanın aktları da Lexifina-nın qeydindən gəlir, çünki India Code-un şərtləri avtomatlaşdırılmış girişi qadağan edir; onun Ali Məhkəmə qərarları isə canlıdır.
+[Lexifina](https://github.com/lexifina/global-law)-dan. O, təxminən 200 ölkənin qanununu git tarixçəsi kimi saxlayır: hər dəyişiklik qüvvəyə mindiyi gün tarixli commit-dir. Fontes ona Lexifina-nın pulsuz hostinq olunan serveri vasitəsilə müraciət edir. İki alət bundan istifadə edir: `get_law_on_date` (tarixə görə qüvvədə olan müddəa, keçmiş tarixlər də daxil, onu son dəyişdirən qanunla) və `get_law_history` (müddəanı dəyişdirən hər qanun, ya da iki tarix arasında sözbəsöz dəyişiklik). Fontes həmçinin bu yolla 86 digər ölkə və ərazinin qanunvericiliyini oxuyur, yalnız qanunvericilik üçün (məsələn, Qana, Keniya, Şri-Lanka, Qazaxıstan, Rusiya, Cənubi Koreya, Belçika, Litva, Ukrayna, Malayziya, Tailand və Səudiyyə Ərəbistanı). Onlar canlı rəsmi əhatəsi olan 130 adapterdən ayrıdır və ölkə üzrə əhatə çox fərqlidir (Keniyanın milli qeydində 9 akt var). Hindistanın aktları da Lexifina-nın qeydindən gəlir, çünki India Code-un şərtləri avtomatlaşdırılmış girişi qadağan edir; onun Ali Məhkəmə qərarları isə canlıdır.
 
-Lexifina rəsmi naşir deyil və onun qeydi canlı deyil: Lexifina hər ölkəni vaxtaşırı yoxlayır, onun 2026-11-26 tarixli öz hesabatı 383 milli qanun orqanından 338-nin son 7 gündə yoxlanılmadığını göstərdi. Hər cavab Lexifina-nı mənbə kimi adlandırır, rəsmi naşirin səhifəsinə keçid verir və qeydin nə dərəcədə getdiyini deyir.
+Lexifina rəsmi naşir deyil və onun qeydi canlı deyil: Lexifina hər ölkəni vaxtaşırı yoxlayır. Hər cavab Lexifina-nı mənbə kimi adlandırır, rəsmi naşirin səhifəsinə keçid verir və qeydin nə dərəcədə getdiyini deyir.
 
-Lexifina əsas hüquqi mətnlərin müəllif hüququ ilə qorunmadığı fikrindədir, buna görə bəzi ölkələrdə Fontes-in özünün riayət etdiyi robots.txt və ya şərtləri olan saytları kopyalayır. Fontes veb səhifələr üçün robots.txt-ə, özü əldə etdiyi hər şey üçün isə hər mənbənin şərtlərinə hələ də riayət edir; Lexifina vasitəsilə gələnlər Lexifina-nın öz mühakiməsinə əsasən işləyir, bu da onun depolarında hər ölkə üçün qeyd olunur. Bəziləri istifadəni məhdudlaşdırır (Keniyanın naşiri: CC BY-NC). Bu alətlər və ölkələr üçün axtarış sözləriniz, sitatlarınız və tarixləriniz Lexifina-nın serverinə gedir. Onu söndürmək üçün `WLM_LEXIFINA=0` təyin edin. Pulsuz server bir internet ünvanı üçün dəqiqədə 60 və gündə 10,000 çağırışa icazə verir; açar və ya hesab yoxdur. Fontes Lexifina ilə əlaqəli deyil.
+Lexifina əsas hüquqi mətnlərin müəllif hüququ ilə qorunmadığı fikrindədir, buna görə bəzi ölkələrdə yazılı şərtləri Fontes-in istifadəsini qadağan edən saytları kopyalayır. Fontes özü əldə etdiyi hər şey üçün hər mənbənin yazılı şərtlərinə və sorğu limitlərinə hələ də riayət edir; Lexifina vasitəsilə gələnlər Lexifina-nın öz mühakiməsinə əsasən işləyir, bu da onun depolarında hər ölkə üçün qeyd olunur. Bəziləri istifadəni məhdudlaşdırır (Keniyanın naşiri: CC BY-NC). Bu alətlər və ölkələr üçün axtarış sözləriniz, sitatlarınız və tarixləriniz Lexifina-nın serverinə gedir. Onu söndürmək üçün `WLM_LEXIFINA=0` təyin edin. Pulsuz server bir internet ünvanı üçün dəqiqədə 60 və gündə 10,000 çağırışa icazə verir; açar və ya hesab yoxdur. Fontes Lexifina ilə əlaqəli deyil.
 
 ## Kompüterimdən nə çıxır?
 

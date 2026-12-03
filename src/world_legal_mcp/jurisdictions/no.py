@@ -3,18 +3,18 @@
 What is and is not here (verified 2026-11-05, our honest User-Agent, UK IP):
   * Legislation and most case law live on Lovdata. lovdata.no/robots.txt ends with
     `User-agent: * / Disallow: /`, and api.lovdata.no/robots.txt is `User-agent: * /
-    Disallow: /` too, so the free NLOD bulk files (api.lovdata.no/v1/publicData/...) and the
-    website are both off limits for an automated client. The per-document Lovdata API is
+    Disallow: /` too (information, not applied). The free NLOD bulk files (api.lovdata.no/v1/publicData/...)
+    and the website have no adapter built yet. The per-document Lovdata API is
     paid. Result: no legislation, and no lower-court case law.
   * domstol.no (Domstoladministrasjonen) publishes one page per Supreme Court decision under
     /no/hoyesterett/avgjorelser/{year}/{category}/{slug}/ (about 6,300 pages, 2000 to today).
     Each page holds the court's own intro (date, HR number, case number, parties) and a
-    summary; the full judgment is a PDF under /globalassets/, which robots.txt disallows.
+    summary; the full judgment is a PDF under /globalassets/, which robots.txt disallows (information, not applied; no adapter reads the PDFs).
     So get_decision returns the official summary page, not the full judgment, and links the PDF.
   * The site is an Optimizely (EPiServer) SPA. Pages are server-rendered with the content as
     JSON in `__INITIAL__DATA__ = {...}` (IContent.Name / MainIntro / MainBody). The decision
     lists and site search are filled client-side from /api and /Util, both disallowed by
-    robots.txt. The allowed index is /sitemap.xml (~2.7 MB, every decision URL), so search
+    robots.txt (information, not applied; no adapter for them is built). The allowed index is /sitemap.xml (~2.7 MB, every decision URL), so search
     matches the query against URL slugs: 2000-2006 and 2008-2021 slugs are descriptive
     titles ("foretaksstraff"), 2007 and 2022+ slugs are only the HR number. The sitemap is
     held in memory for a few hours; each returned hit costs one page fetch for title/date.
@@ -201,19 +201,19 @@ class Norway(Jurisdiction):
     }
     min_interval = {"www.domstol.no": 1.0}
     notes = ("Supreme Court only, and only the court's own summary page per decision: the full "
-             "judgment PDFs and Lovdata (all legislation and lower courts) disallow automated "
-             "access in robots.txt.")
+             "judgment PDFs and Lovdata (all legislation and lower courts) are not read: their robots.txt disallows "
+             "them (information, not applied) and no adapter is built.")
     gaps = (
         "Legislation (Lovdata, https://lovdata.no/ ; a statute is at https://lovdata.no/dokument/NL/lov/"
          "YYYY-MM-DD-NN, e.g. arbeidsmiljøloven lov/2005-06-17-62, straffeloven lov/2005-05-20-28, "
-         "personopplysningsloven lov/2018-06-15-38): not fetched here, robots.txt disallows "
-         "(lovdata.no and api.lovdata.no 'Disallow: /'); open those pages in a browser",
-        "Appeal and district court case law (Lovdata): robots.txt disallows; the per-document API"
+         "personopplysningsloven lov/2018-06-15-38): no adapter built yet; robots.txt disallows "
+         "(lovdata.no and api.lovdata.no 'Disallow: /'; information, not applied); open those pages in a browser",
+        "Appeal and district court case law (Lovdata): robots.txt disallows (information, not applied); the per-document API"
          " is paid",
-        "Full Supreme Court judgment texts (PDFs under /globalassets/): robots.txt disallows; "
+        "Full Supreme Court judgment texts (PDFs under /globalassets/): robots.txt disallows (information, not applied); no adapter built; "
          "summary page only",
         "Supreme Court decisions before 2000: not on domstol.no; other sources not researched yet",
-        "Full-text search: domstol.no /api and /Util are disallowed by robots.txt; search matches"
+        "Full-text search: domstol.no /api and /Util are disallowed by robots.txt (information, not applied); search matches"
          " URL slugs only",
     )
     samples = {
@@ -286,7 +286,7 @@ class Norway(Jurisdiction):
                     "page addresses carry only the case number, so for recent cases add a year (e.g. year "
                     "2024) and area ('sivil' for civil cases) to the search; the subject words are then "
                     "checked against each decision's title and summary. "
-                    "domstol.no's own search is closed to automated clients (robots.txt).")
+                    "domstol.no's own search has /api and /Util disallowed in robots.txt (information, not applied); no adapter for them has been built.")
         elif by_title:
             note = (f"The count of {len(hits)} counts only decisions whose title or short summary contains "
                     "the words; the full judgments are not searched, so decisions that use the words only "
@@ -303,7 +303,7 @@ class Norway(Jurisdiction):
         cat = path.split("/")[1]
         parts = ["*Official summary page from domstol.no. The full judgment is a PDF"
                  + (f" ({p['pdf']})" if p["pdf"] else "")
-                 + ", which this tool does not fetch (robots.txt disallows it).*"]
+                 + ", which this tool does not fetch (no adapter reads it yet; robots.txt disallows it: information, not applied).*"]
         parts += [x for x in (p["intro"], p["body"]) if x]
         meta = dict(p["meta"])
         if p["pdf"]:

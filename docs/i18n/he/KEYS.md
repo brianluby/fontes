@@ -8,7 +8,7 @@
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | צרפת: Judilibre (פסקי דין) ו-Légifrance (חקיקה) | צרפת כבויה. `list_jurisdictions` מציג אותה כלא פעילה. |
 | `WLM_US_GOVINFO_KEY` | ארצות הברית: חיפוש govinfo (פסקי דין של בתי משפט פדרליים, Statutes at Large, חוקים ציבוריים) | Fontes משתמש ב-`DEMO_KEY` המשותף: כ-10 חיפושים ביום לכל כתובת IP. פתיחת פסק דין ידוע וה-US Code אינם דורשים מפתח. |
-| `WLM_US_COURTLISTENER_KEY` | בתי המשפט של מדינות ארצות הברית (`us-states`): פסקי דין של בתי המשפט העליונים ושל ערכאות הערעור בכל 50 המדינות וב-DC, מתוך CourtListener | פסקי הדין של CourtListener כבויים (`list_jurisdictions` מציג אותם כלא פעילים). בתי המשפט של Illinois, South Dakota, Washington, West Virginia ו-Virginia, וכן החלטות ישנות יותר מהרישום של Lexifina, עדיין עונים. |
+| `WLM_US_COURTLISTENER_KEY` | בתי המשפט של מדינות ארצות הברית (`us-states`): פסקי דין של בתי המשפט העליונים ושל ערכאות הערעור בכל 50 המדינות וב-DC, מתוך CourtListener | פסקי הדין של CourtListener כבויים (`list_jurisdictions` מציג אותם כלא פעילים). בתי המשפט של Illinois, South Dakota, Washington, West Virginia, Virginia, מונטנה, מיין, איווה, ניו מקסיקו, רוד איילנד, מחוז קולומביה, קולורדו, קונטיקט, אוהיו, ויומינג ו-דלאוור, וכן החלטות ישנות יותר מהרישום של Lexifina, עדיין עונים. |
 | `WLM_NZ_LEGISLATION_KEY` | ניו זילנד: חקיקה מ-Parliamentary Counsel Office (legislation.govt.nz), המפרסם הרשמי | ניו זילנד עדיין נענית מהרישום של Lexifina, כמו קודם (לא המפרסם הרשמי, ועלול להיות מאחוריו). |
 | `WLM_NZ_OPENLAW_KEY` | פסקי דין מניו זילנד מ-OpenLaw NZ (לא רשמי; תנאי OpenLaw חלים; שימוש שאינו מסחרי). העותק מסתיים בינואר 2024 (ערעורי ACC בבית המשפט המחוזי: אוגוסט 2019) | פסקי הדין מניו זילנד כבויים. |
 | `WLM_US_NY_KEY` | חקיקה של ניו יורק (NYS Laws) מאתר NY Senate Open Legislation, legislation.nysenate.gov | חוקי ניו יורק ממשיכים להיענות מהרישום של Lexifina (לא המפרסם הרשמי, ועלול לפגר אחריו). |
@@ -178,7 +178,7 @@ CourtListener מופעל בידי [Free Law Project](https://free.law), ארגו
 זה אינו מפתח API, ותוכנית ההתקנה אינה מגדירה אותו. **הגדירו אותו רק אם אתם עצמכם מחזיקים
 ברשות זו.**
 
-חלק מהמקורות כבויים כברירת מחדל משום שהתנאים שלהם, או ה-robots.txt של דף אינטרנט, אוסרים שימוש אוטומטי ללא
+חלק מהמקורות כבויים כברירת מחדל משום שהתנאים הכתובים שלהם אוסרים שימוש אוטומטי ללא
 רשות. אם יש לכם רשות מהמפרסם, הפעילו מקור על ידי הוספת הקוד שלו ל-`WLM_PERMITTED`, מופרד
 בפסיקים, בבלוק `env`: `"WLM_PERMITTED": "in,de"`.
 
@@ -193,5 +193,5 @@ CourtListener מופעל בידי [Free Law Project](https://free.law), ארגו
 | `mu` | מאוריציוס: Supreme Court ‏(supremecourt.govmu.org) |
 | `sg` | סינגפור: פסקי דין של בתי המשפט (elitigation.sg) |
 
-ללא רשות, Fontes אומר: `Off by default (<code>): the terms or robots.txt of ... forbid
+ללא רשות, Fontes אומר: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

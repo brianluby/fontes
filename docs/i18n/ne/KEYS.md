@@ -8,7 +8,7 @@ Fontes का लगभग हरेक स्रोत कुञ्जी (key)
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | फ्रान्स: Judilibre (अदालतका फैसला) र Légifrance (कानुन) | फ्रान्स बन्द रहन्छ। `list_jurisdictions` ले यसलाई निष्क्रिय देखाउँछ। |
 | `WLM_US_GOVINFO_KEY` | संयुक्त राज्य अमेरिका: govinfo खोज (संघीय अदालतका रायहरू (opinions), Statutes at Large, public laws) | Fontes ले साझा `DEMO_KEY` प्रयोग गर्छ: प्रति IP ठेगाना दिनमा करिब १० खोज। थाहा भएको फैसला खोल्न र US Code का लागि कुञ्जी चाहिँदैन। |
-| `WLM_US_COURTLISTENER_KEY` | अमेरिकी राज्य अदालतहरू (`us-states`): सबै ५० राज्य र DC का सर्वोच्च र पुनरावेदन अदालतका रायहरू (opinions), CourtListener बाट | CourtListener का रायहरू बन्द रहन्छन् (`list_jurisdictions` ले तिनलाई निष्क्रिय देखाउँछ)। Illinois, South Dakota, Washington, West Virginia र Virginia का अदालत, र Lexifina को रेकर्डका पुराना निर्णयहरू अझै जवाफ दिन्छन्। |
+| `WLM_US_COURTLISTENER_KEY` | अमेरिकी राज्य अदालतहरू (`us-states`): सबै ५० राज्य र DC का सर्वोच्च र पुनरावेदन अदालतका रायहरू (opinions), CourtListener बाट | CourtListener का रायहरू बन्द रहन्छन् (`list_jurisdictions` ले तिनलाई निष्क्रिय देखाउँछ)। Illinois, South Dakota, Washington, West Virginia, Virginia, मोन्टाना, मेन, आइओवा, न्यू मेक्सिको, रोड आइल्यान्ड, कोलम्बिया जिल्ला, कोलोराडो, कनेक्टिकट, ओहायो, वायोमिङ र डेलावेयर का अदालत, र Lexifina को रेकर्डका पुराना निर्णयहरू अझै जवाफ दिन्छन्। |
 | `WLM_NZ_LEGISLATION_KEY` | न्यूजील्यान्ड: Parliamentary Counsel Office (legislation.govt.nz) बाट कानुन, आधिकारिक प्रकाशक | न्यूजील्यान्डले अझै पहिलेजस्तै Lexifina को अभिलेखबाट जवाफ दिन्छ (आधिकारिक प्रकाशक होइन, र ढिलो हुन सक्छ)। |
 | `WLM_NZ_OPENLAW_KEY` | OpenLaw NZ बाट न्युजील्यान्डका अदालती फैसला (आधिकारिक होइन; OpenLaw का सर्तहरू लागू; गैरव्यापारिक प्रयोग)। प्रतिलिपि जनवरी 2024 मा समाप्त हुन्छ (जिल्ला अदालतमा ACC पुनरावेदन: अगस्ट 2019) | न्युजील्यान्डका अदालती फैसला बन्द छन्। |
 | `WLM_US_NY_KEY` | न्युयोर्कका कानुन (NYS Laws), NY Senate Open Legislation साइटबाट, legislation.nysenate.gov | न्युयोर्कका ऐनहरूले अझै Lexifina को अभिलेखबाट जवाफ दिन्छन् (आधिकारिक प्रकाशक होइन, र यो पछाडि पर्न सक्छ)। |
@@ -180,9 +180,7 @@ CourtListener [Free Law Project](https://free.law) ले चलाउँछ, �
 यो API कुञ्जी होइन, र इन्स्टलरले यसलाई सेट गर्दैन। **त्यो अनुमति तपाईं आफैँसँग छ भने मात्र यसलाई सेट
 गर्नुहोस्।**
 
-केही स्रोतहरू पूर्वनिर्धारित रूपमा बन्द छन्, किनकि तिनका सर्तहरू, वा वेबपेजको robots.txt ले अनुमतिबिना स्वचालित प्रयोग
-निषेध गर्छन्। तपाईंसँग प्रकाशकको अनुमति छ भने, `env` block मा `WLM_PERMITTED` मा त्यसको कोड, अल्पविरामले छुट्याएर,
-थपेर स्रोत चालु गर्नुहोस्: `"WLM_PERMITTED": "in,de"`।
+केही स्रोतहरू पूर्वनिर्धारित रूपमा बन्द छन्, किनकि तिनका लिखित सर्तहरूले अनुमतिबिना स्वचालित प्रयोगलाई निषेध गर्छन्। तपाईंसँग प्रकाशकको अनुमति छ भने, `env` block मा `WLM_PERMITTED` मा त्यसको कोड, अल्पविरामले छुट्याएर, थपेर स्रोत चालु गर्नुहोस्: `"WLM_PERMITTED": "in,de"`।
 
 | कोड | स्रोत |
 |---|---|
@@ -195,5 +193,5 @@ CourtListener [Free Law Project](https://free.law) ले चलाउँछ, �
 | `mu` | मरिसस: Supreme Court (supremecourt.govmu.org) |
 | `sg` | सिंगापुर: अदालतका फैसलाहरू (elitigation.sg) |
 
-अनुमतिबिना, Fontes ले भन्छ: `Off by default (<code>): the terms or robots.txt of ... forbid
+अनुमतिबिना, Fontes ले भन्छ: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

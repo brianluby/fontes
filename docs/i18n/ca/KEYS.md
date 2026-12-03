@@ -8,7 +8,7 @@ Gairebé totes les fonts de Fontes funcionen sense clau. Quatre necessiten una c
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | França: Judilibre (resolucions judicials) i Légifrance (legislació) | França queda desactivada. `list_jurisdictions` la mostra com a inactiva. |
 | `WLM_US_GOVINFO_KEY` | Estats Units: cerca a govinfo (resolucions de tribunals federals, Statutes at Large, public laws) | Fontes fa servir la `DEMO_KEY` compartida: unes 10 cerques al dia per adreça IP. Obrir una resolució coneguda i el US Code no necessiten clau. |
-| `WLM_US_COURTLISTENER_KEY` | Tribunals estatals dels EUA (`us-states`): opinions dels tribunals supremes i d'apel·lació dels 50 estats i del DC, de CourtListener | Les opinions de CourtListener queden desactivades (`list_jurisdictions` les mostra com a inactives). Els tribunals d'Illinois, South Dakota, Washington, West Virginia i Virginia, i les decisions més antigues del registre de Lexifina, encara responen. |
+| `WLM_US_COURTLISTENER_KEY` | Tribunals estatals dels EUA (`us-states`): opinions dels tribunals supremes i d'apel·lació dels 50 estats i del DC, de CourtListener | Les opinions de CourtListener queden desactivades (`list_jurisdictions` les mostra com a inactives). Els tribunals d'Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, Nou Mèxic, Rhode Island, Districte de Colúmbia, Colorado, Connecticut, Ohio, Wyoming i Delaware, i les decisions més antigues del registre de Lexifina, encara responen. |
 | `WLM_NZ_LEGISLATION_KEY` | Nova Zelanda: legislació del Parliamentary Counsel Office (legislation.govt.nz), l'editor oficial | Nova Zelanda continua responent des del registre de Lexifina, com abans (no és l'editor oficial i pot anar amb retard). |
 | `WLM_NZ_OPENLAW_KEY` | Sentències de Nova Zelanda des d'OpenLaw NZ (no oficial; s'apliquen les condicions d'OpenLaw; ús no comercial). La còpia acaba el gener de 2024 (apel·lacions ACC al Tribunal de Districte: agost de 2019) | Les sentències de Nova Zelanda estan desactivades. |
 | `WLM_US_NY_KEY` | Legislació de Nova York (NYS Laws) del lloc NY Senate Open Legislation, legislation.nysenate.gov | Les lleis de Nova York continuen responent-se des del registre de Lexifina (no és l'editor oficial i pot anar endarrerit). |
@@ -188,9 +188,7 @@ Un valor buit compta com a absència de clau.
 Això no és una clau d'API, i l'instal·lador no el defineix. **Definiu-lo només si teniu vosaltres
 mateixos aquest permís.**
 
-Algunes fonts estan desactivades per defecte perquè les seves condicions, o el robots.txt d'una pàgina web,
-prohibeixen l'ús automatitzat sense permís. Si teniu el permís de l'editor, activeu una font afegint
-el seu codi a `WLM_PERMITTED`, separat per comes, al bloc `env`: `"WLM_PERMITTED": "in,de"`.
+Algunes fonts estan desactivades per defecte perquè les seves condicions escrites prohibeixen l'ús automatitzat sense permís. Si teniu el permís de l'editor, activeu una font afegint el seu codi a `WLM_PERMITTED`, separat per comes, al bloc `env`: `"WLM_PERMITTED": "in,de"`.
 
 | Codi | Font |
 |---|---|
@@ -203,5 +201,5 @@ el seu codi a `WLM_PERMITTED`, separat per comes, al bloc `env`: `"WLM_PERMITTED
 | `mu` | Maurici: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapur: resolucions judicials (elitigation.sg) |
 
-Sense permís, Fontes diu: `Off by default (<code>): the terms or robots.txt of ... forbid automated
+Sense permís, Fontes diu: `Off by default (<code>): the written terms of ... forbid automated
 use without the operator's permission.`

@@ -306,3 +306,23 @@ async def test_maine_mrsa_citation_reaches_the_live_module(monkeypatch):
     monkeypatch.setattr(us_law.LAW["maine"], "get_legislation_provision", prov)
     r = await U.UnitedStatesStates().search_legislation("17-A MRSA 201", limit=5, page=1, filters={"state": "ME"})
     assert seen == [("17-A", "201")] and r.items
+
+
+def test_rigl_alias_routes_to_rhode_island_and_it_is_not_listed_as_without_citation():
+    assert C.parse("RIGL 11-23-1") == ("rhode-island", [], [], "11-23-1")
+    assert C.parse("R.I. Gen. Laws § 11-23-1") == ("rhode-island", [], [], "11-23-1")
+    assert "rhode-island" not in C.NO_CITATION
+
+
+@pytest.mark.parametrize("cite, words, lead, section", [
+    ("M.G.L. c. 266, § 30", [], ["266"], "30"), ("G.L. c. 266, § 30", ["gl"], ["266"], "30"),
+    ("Mass. Gen. Laws ch. 93A, § 2", [], ["93A"], "2"), ("M.G.L.A. c. 90, § 24L", ["mgla"], ["90"], "24L"),
+    ("Massachusetts General Laws chapter 266 section 30", [], ["266"], "30")])
+def test_massachusetts_citations_parse_to_the_live_shape(cite, words, lead, section):
+    assert C.parse(cite, "massachusetts") == ("massachusetts", words, lead, section)
+
+
+def test_massachusetts_chapter_is_not_a_second_section_but_two_sections_are():
+    assert C.several("M.G.L. c. 266, § 30", True) is None and C.several("G.L. c. 90, § 24L", True) is None
+    assert C.several("M.G.L. c. 266, §§ 30 and 31", True) == ("M.G.L. c. 266, §§ 30", "30", ["31"])
+

@@ -63,7 +63,7 @@
  "bug_why_http": "rapporttenesta svara HTTP {status}",
  "bug_why_no_dialog": "denne appen kan ikkje be deg om å stadfeste",
  "bug_sent": "Sendt. Takk.",
- "mcpb_description": "Rettsavgjerder og lovgjeving frå nettstadene til styresmakter og domstolar i 125 jurisdiksjonar, henta direkte, med lenkje til originalen. Tidlegare versjonar av lover og 91 fleire land kjem frå Lexifina sitt register (ikkje den offisielle utgjevaren).",
+ "mcpb_description": "Rettsavgjerder og lovgjeving frå nettstadene til styresmakter og domstolar i 130 jurisdiksjonar, henta direkte, med lenkje til originalen. Tidlegare versjonar av lover og 86 fleire land kjem frå Lexifina sitt register (ikkje den offisielle utgjevaren).",
  "mcpb_long_description": "Fontes hentar rettsavgjerder og lovgjeving direkte frå offisielle kjelder i det augeblinken du spør, og kvart resultat lenkjer til originalen. Denne utvidinga er ein liten startar: ved første oppstart lastar ho ned Fontes frå PyPI med uv, og etterpå held ho det oppdatert éin gong om dagen i bakgrunnen, og fell alltid tilbake på den siste versjonen som verka.",
  "mcpb_keywords": "jus,rettspraksis,lovgjeving,juridisk research,offisielle kjelder",
  "mcpb_tool_list_jurisdictions": "List opp jurisdiksjonane som er dekte, kjeldene, verktøya og filtera deira.",

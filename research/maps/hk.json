@@ -14,11 +14,11 @@
       "via": null,
       "note": "Judiciary Legal Reference System: robots.txt disallows (Disallow: /); HKLII /api disallowed",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Judiciary – Legal Reference System",
         "url": "https://legalref.judiciary.hk/",
         "evidence": "fetched 2026-11-07: legalref.judiciary.hk/robots.txt = 'User-Agent: * / Disallow: /'; hklii.hk/robots.txt = 'Disallow: /api'",
-        "note": "CFA judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII also blocked (its only data route /api disallowed)"
+        "note": "CFA judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII: its only data route /api is disallowed by robots.txt too; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -30,11 +30,11 @@
       "via": null,
       "note": "Judiciary Legal Reference System: robots.txt disallows (Disallow: /); HKLII /api disallowed",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Judiciary – Legal Reference System",
         "url": "https://legalref.judiciary.hk/",
         "evidence": "fetched 2026-11-07: legalref.judiciary.hk/robots.txt = 'User-Agent: * / Disallow: /'; hklii.hk/robots.txt = 'Disallow: /api'",
-        "note": "Court of Appeal judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII also blocked (its only data route /api disallowed)"
+        "note": "Court of Appeal judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII: its only data route /api is disallowed by robots.txt too; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -46,11 +46,11 @@
       "via": null,
       "note": "Judiciary Legal Reference System: robots.txt disallows (Disallow: /); HKLII /api disallowed",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Judiciary – Legal Reference System",
         "url": "https://legalref.judiciary.hk/",
         "evidence": "fetched 2026-11-07: legalref.judiciary.hk/robots.txt = 'User-Agent: * / Disallow: /'; hklii.hk/robots.txt = 'Disallow: /api'",
-        "note": "CFI judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII also blocked (its only data route /api disallowed)"
+        "note": "CFI judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII: its only data route /api is disallowed by robots.txt too; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -62,11 +62,11 @@
       "via": null,
       "note": "Judiciary Legal Reference System: robots.txt disallows (Disallow: /); HKLII /api disallowed",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Judiciary – Legal Reference System",
         "url": "https://legalref.judiciary.hk/",
         "evidence": "fetched 2026-11-07: legalref.judiciary.hk/robots.txt = 'User-Agent: * / Disallow: /'; hklii.hk/robots.txt = 'Disallow: /api'",
-        "note": "Competition Tribunal judgments are in LRS; robots.txt disallows all"
+        "note": "Competition Tribunal judgments are in LRS; robots.txt disallows all; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -78,11 +78,11 @@
       "via": null,
       "note": "Judiciary Legal Reference System: robots.txt disallows (Disallow: /); HKLII /api disallowed",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Judiciary – Legal Reference System",
         "url": "https://legalref.judiciary.hk/",
         "evidence": "fetched 2026-11-07: legalref.judiciary.hk/robots.txt = 'User-Agent: * / Disallow: /'; hklii.hk/robots.txt = 'Disallow: /api'",
-        "note": "District Court judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII also blocked (its only data route /api disallowed)"
+        "note": "District Court judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII: its only data route /api is disallowed by robots.txt too; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -94,11 +94,11 @@
       "via": null,
       "note": "Judiciary Legal Reference System: robots.txt disallows (Disallow: /); HKLII /api disallowed",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Judiciary – Legal Reference System",
         "url": "https://legalref.judiciary.hk/",
         "evidence": "fetched 2026-11-07: legalref.judiciary.hk/robots.txt = 'User-Agent: * / Disallow: /'; hklii.hk/robots.txt = 'Disallow: /api'",
-        "note": "selected Family Court judgments are in LRS; robots.txt disallows all"
+        "note": "selected Family Court judgments are in LRS; robots.txt disallows all; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -110,11 +110,11 @@
       "via": null,
       "note": "Judiciary Legal Reference System: robots.txt disallows (Disallow: /); HKLII /api disallowed",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Judiciary – Legal Reference System",
         "url": "https://legalref.judiciary.hk/",
         "evidence": "fetched 2026-11-07: legalref.judiciary.hk/robots.txt = 'User-Agent: * / Disallow: /'; hklii.hk/robots.txt = 'Disallow: /api'",
-        "note": "Selected Magistrates' Courts judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII also blocked (its only data route /api disallowed)"
+        "note": "Selected Magistrates' Courts judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII: its only data route /api is disallowed by robots.txt too; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -126,11 +126,11 @@
       "via": null,
       "note": "Judiciary Legal Reference System: robots.txt disallows (Disallow: /); HKLII /api disallowed",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Judiciary – Legal Reference System",
         "url": "https://legalref.judiciary.hk/",
         "evidence": "fetched 2026-11-07: legalref.judiciary.hk/robots.txt = 'User-Agent: * / Disallow: /'; hklii.hk/robots.txt = 'Disallow: /api'",
-        "note": "juvenile cases are rarely reported; LRS robots.txt disallows all"
+        "note": "juvenile cases are rarely reported; LRS robots.txt disallows all; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -142,11 +142,11 @@
       "via": null,
       "note": "Judiciary Legal Reference System: robots.txt disallows (Disallow: /); HKLII /api disallowed",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Judiciary – Legal Reference System",
         "url": "https://legalref.judiciary.hk/",
         "evidence": "fetched 2026-11-07: legalref.judiciary.hk/robots.txt = 'User-Agent: * / Disallow: /'; hklii.hk/robots.txt = 'Disallow: /api'",
-        "note": "Lands Tribunal judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII also blocked (its only data route /api disallowed)"
+        "note": "Lands Tribunal judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII: its only data route /api is disallowed by robots.txt too; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -158,11 +158,11 @@
       "via": null,
       "note": "Judiciary Legal Reference System: robots.txt disallows (Disallow: /); HKLII /api disallowed",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Judiciary – Legal Reference System",
         "url": "https://legalref.judiciary.hk/",
         "evidence": "fetched 2026-11-07: legalref.judiciary.hk/robots.txt = 'User-Agent: * / Disallow: /'; hklii.hk/robots.txt = 'Disallow: /api'",
-        "note": "Labour Tribunal judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII also blocked (its only data route /api disallowed)"
+        "note": "Labour Tribunal judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII: its only data route /api is disallowed by robots.txt too; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -174,11 +174,11 @@
       "via": null,
       "note": "Judiciary Legal Reference System: robots.txt disallows (Disallow: /); HKLII /api disallowed",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Judiciary – Legal Reference System",
         "url": "https://legalref.judiciary.hk/",
         "evidence": "fetched 2026-11-07: legalref.judiciary.hk/robots.txt = 'User-Agent: * / Disallow: /'; hklii.hk/robots.txt = 'Disallow: /api'",
-        "note": "Published tribunal judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII also blocked (its only data route /api disallowed)"
+        "note": "Published tribunal judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII: its only data route /api is disallowed by robots.txt too; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -190,11 +190,11 @@
       "via": null,
       "note": "Judiciary Legal Reference System: robots.txt disallows (Disallow: /); HKLII /api disallowed",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Judiciary – Legal Reference System",
         "url": "https://legalref.judiciary.hk/",
         "evidence": "fetched 2026-11-07: legalref.judiciary.hk/robots.txt = 'User-Agent: * / Disallow: /'; hklii.hk/robots.txt = 'Disallow: /api'",
-        "note": "Published tribunal judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII also blocked (its only data route /api disallowed)"
+        "note": "Published tribunal judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII: its only data route /api is disallowed by robots.txt too; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -206,11 +206,11 @@
       "via": null,
       "note": "Judiciary Legal Reference System: robots.txt disallows (Disallow: /); HKLII /api disallowed",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Judiciary – Legal Reference System",
         "url": "https://legalref.judiciary.hk/",
         "evidence": "fetched 2026-11-07: legalref.judiciary.hk/robots.txt = 'User-Agent: * / Disallow: /'; hklii.hk/robots.txt = 'Disallow: /api'",
-        "note": "Published tribunal judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII also blocked (its only data route /api disallowed)"
+        "note": "Published tribunal judgments are in LRS; robots.txt 'Disallow: /'. UNOFFICIAL HKLII: its only data route /api is disallowed by robots.txt too; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {

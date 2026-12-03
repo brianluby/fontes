@@ -49,7 +49,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <li>Official Khmer texts: scans only, no text (or legacy-font PDFs with unusable text)</li>
 <li>Constitutional Council decisions (ccc.gov.kh): blocks our client (F5 firewall)</li>
 <li>Supreme Court judgments: PDFs mostly 404; the one that loaded was a scan with no text (2026-11-06)</li>
-<li>ECCC tribunal documents (archive.eccc.gov.kh): robots.txt disallows (HTTP 500, treated as disallow; noindex)</li>
+<li>ECCC tribunal documents (archive.eccc.gov.kh): robots.txt request returned HTTP 500 (noindex also set; information, not applied); no adapter built yet</li>
 </ul>
 <h2>Past versions</h2>
 <p><code>get_law_on_date</code> and <code>get_law_history</code> read Lexifina's record (not the official publisher).</p>

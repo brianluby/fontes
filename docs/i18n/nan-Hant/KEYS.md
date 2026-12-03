@@ -8,7 +8,7 @@ Fontes 內底差不多所有的來源無金鑰攏會當用。有四个需要免�
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | 法國：Judilibre（法院裁判）佮 Légifrance（法規） | 法國是關掉的。`list_jurisdictions` 會顯示伊無啟用。 |
 | `WLM_US_GOVINFO_KEY` | 美國：govinfo 檢索（聯邦法院判決意見、Statutes at Large、公法） | Fontes 用共用的 `DEMO_KEY`：逐个 IP 位址逐工大約 10 擺檢索。拍開已知的裁判佮 US Code 免金鑰。 |
-| `WLM_US_COURTLISTENER_KEY` | 美國各州法院（`us-states`）：全部 50 州佮 DC 的最高法院佮上訴法院的裁判意見，來自 CourtListener | CourtListener 裁判意見是關掉的（`list_jurisdictions` 會共伊顯示做無啟用）。Illinois、South Dakota、Washington、West Virginia 佮 Virginia 法院，佮 Lexifina 記錄的較早裁判，猶原會回答。 |
+| `WLM_US_COURTLISTENER_KEY` | 美國各州法院（`us-states`）：全部 50 州佮 DC 的最高法院佮上訴法院的裁判意見，來自 CourtListener | CourtListener 裁判意見是關掉的（`list_jurisdictions` 會共伊顯示做無啟用）。Illinois、South Dakota、Washington、West Virginia、Virginia、蒙大拿州、緬因州、愛荷華州、新墨西哥州、羅德島州、哥倫比亞特區、科羅拉多州、康乃狄克州、俄亥俄州、懷俄明州 佮 德拉瓦州 法院，佮 Lexifina 記錄的較早裁判，猶原會回答。 |
 | `WLM_NZ_LEGISLATION_KEY` | 紐西蘭：Parliamentary Counsel Office（legislation.govt.nz）的法律，官方出版者 | 紐西蘭猶原照前，對 Lexifina 的記錄回答（毋是官方出版者，而且可能較慢更新）。 |
 | `WLM_NZ_OPENLAW_KEY` | OpenLaw NZ 的紐西蘭法院判決（非官方；適用 OpenLaw 條款；非商業使用）。副本佇 2024 年 1 月結束（地方法院 ACC 上訴：2019 年 8 月） | 紐西蘭法院判決關掉。 |
 | `WLM_US_NY_KEY` | 紐約的法規（NYS Laws），對 NY Senate Open Legislation 網站 legislation.nysenate.gov 讀 | 紐約的法規猶原對 Lexifina 的記錄回答（毋是官方出版者，而且可能較慢更新）。 |
@@ -175,8 +175,7 @@ CourtListener 是由 [Free Law Project](https://free.law) 營運的，這是一�
 
 這毋是 API 金鑰，安裝程式嘛袂設定伊。**干焦佇你本人有彼个許可的時才會使設定。**
 
-有一寡來源預設是關掉的，因為𪜶的條款，抑是網頁的 robots.txt 禁止無許可的自動化使用。若是你已經提著發布者的許可，
-會當共彼个來源的代碼用逗號分開加到 `env` 區塊內底的 `WLM_PERMITTED`，來拍開彼个來源：`"WLM_PERMITTED": "in,de"`。
+有一寡來源預設是關掉的，因為𪜶的書面條款禁止無許可的自動化使用。若是你已經提著發布者的許可，會當共彼个來源的代碼用逗號分開加到 `env` 區塊內底的 `WLM_PERMITTED`，來拍開彼个來源：`"WLM_PERMITTED": "in,de"`。
 
 | 代碼 | 來源 |
 |---|---|
@@ -189,5 +188,5 @@ CourtListener 是由 [Free Law Project](https://free.law) 營運的，這是一�
 | `mu` | 模里西斯：最高法院（supremecourt.govmu.org） |
 | `sg` | 新加坡：法院判決（elitigation.sg） |
 
-無許可的時，Fontes 會顯示：`Off by default (<code>): the terms or robots.txt of ... forbid
+無許可的時，Fontes 會顯示：`Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

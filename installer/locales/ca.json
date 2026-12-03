@@ -63,7 +63,7 @@
  "bug_why_http": "el servei d'informes ha respost HTTP {status}",
  "bug_why_no_dialog": "aquesta aplicació no us pot demanar confirmació",
  "bug_sent": "Enviat. Gràcies.",
- "mcpb_description": "Resolucions judicials i legislació de llocs web governamentals i judicials en 125 jurisdiccions, obtingudes en directe, amb un enllaç a l'original. Les versions passades de les lleis i 91 països més provenen del registre de Lexifina (no de l'editor oficial).",
+ "mcpb_description": "Resolucions judicials i legislació de llocs web governamentals i judicials en 130 jurisdiccions, obtingudes en directe, amb un enllaç a l'original. Les versions passades de les lleis i 86 països més provenen del registre de Lexifina (no de l'editor oficial).",
  "mcpb_long_description": "Fontes obté resolucions judicials i legislació en directe de fonts oficials en el moment que ho demaneu, i cada resultat enllaça amb l'original. Aquesta extensió és un petit llançador: en el primer inici baixa Fontes de PyPI amb uv i, després, el manté actualitzat un cop al dia en segon pla, tornant sempre a la darrera versió que funcionava.",
  "mcpb_keywords": "dret,jurisprudència,legislació,recerca jurídica,fonts oficials",
  "mcpb_tool_list_jurisdictions": "Llista les jurisdiccions cobertes, les seves fonts, eines i filtres.",

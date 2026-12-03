@@ -6,8 +6,8 @@
 
 Ni seriveri MCP y'ubuntu ifite kode ifunguye (Apache 2.0). Ituma porogaramu iyo ari yo yose ivuga Model
 Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI n'izindi) ishakisha ibyemezo by'inkiko
-n'amategeko ako kanya ku mbuga z'inkiko n'iza Leta, mu mafasi y'ubutabera 125 no mu nkiko
-mpuzamahanga, kandi mu bihugu 91 by'inyongera binyuze mu ibaruramakuru rya Lexifina (reba hepfo). Buri gisubizo kivuga inkomoko yacyo kandi gifite ihuza rijya ku nyandiko
+n'amategeko ako kanya ku mbuga z'inkiko n'iza Leta, mu mafasi y'ubutabera 130 no mu nkiko
+mpuzamahanga, kandi mu bihugu 86 by'inyongera binyuze mu ibaruramakuru rya Lexifina (reba hepfo). Buri gisubizo kivuga inkomoko yacyo kandi gifite ihuza rijya ku nyandiko
 y'umwimerere.
 
 ## Inyandiko ni iza Leta?
@@ -26,11 +26,11 @@ fasi y'ubutabera.
 
 ## Igera ku yahe mafasi y'ubutabera, kandi ku rugero rungana iki?
 
-Adapter 125: ibihugu 108 binyamuryango bya Loni, Hong Kong, Kosovo, Palesitina, Taiwan, Inkiko za DIFC, inkiko za Leta zigize Leta Zunze Ubumwe za Amerika n'inkiko n'inzego mpuzamahanga 11 (nk'Urukiko rw'u Burayi rw'Uburenganzira bwa Muntu, Umuryango w'u
+Adapter 130: ibihugu 113 binyamuryango bya Loni, Hong Kong, Kosovo, Palesitina, Taiwan, Inkiko za DIFC, inkiko za Leta zigize Leta Zunze Ubumwe za Amerika n'inkiko n'inzego mpuzamahanga 11 (nk'Urukiko rw'u Burayi rw'Uburenganzira bwa Muntu, Umuryango w'u
 Burayi, ICJ na WTO).
 
 Ibyo igeraho biratandukanye cyane. Hakurikijwe igipimo gikomeye (imanza zibanziriza z'urukiko rukuru
-rusanzwe, cyangwa Itegeko Nshinga n'amategeko y'ibanze, bigerwaho byuzuye), 72 muri 125 zibarwa ko
+rusanzwe, cyangwa Itegeko Nshinga n'amategeko y'ibanze, bigerwaho byuzuye), 72 muri 130 zibarwa ko
 zigerwaho. [COVERAGE.md](../../COVERAGE.md) (mu Cyongereza) ivuga, kuri buri fasi y'ubutabera, ibyo Fontes
 igeraho, ibyo itageraho, n'impamvu.
 
@@ -45,7 +45,7 @@ Ku mafasi y'ubutabera hafi ya yose, oya. Inkomoko zimwe zikenera urufunguzo rw'u
 - **Leta Zunze Ubumwe za Amerika:** si itegeko. Gushakisha imanza bikora nta rufunguzo, ariko urufunguzo
   rwa demo rusangiwe rwemera gusa ishakisha rigera ku 10 ku munsi kuri buri aderesi IP. Urufunguzo
   rw'ubuntu rwa api.data.gov muri `WLM_US_GOVINFO_KEY` ruzamura uwo mubare ntarengwa.
-- **Inkiko za Leta zigize Leta Zunze Ubumwe za Amerika:** igice gusa. Imanza z'inkiko nkuru n'iz'ubujurire z'Ibihugu (`us-states`) ziva kuri CourtListener nushyiraho `WLM_US_COURTLISTENER_KEY` ukoresheje API token yawe bwite y'ubuntu. Illinois, South Dakota, Washington, West Virginia na Virginia zisomwa mu buryo butaziguye ku mbuga z'inkiko, naho imanza za kera ziva mu ibaruramakuru rya Lexifina, nta rufunguzo. CourtListener iyoborwa n'umuryango udaharanira indonke Free Law Project; si inkomoko y'ubuyobozi, kandi buri gisubizo kibivuga.
+- **Inkiko za Leta zigize Leta Zunze Ubumwe za Amerika:** igice gusa. Imanza z'inkiko nkuru n'iz'ubujurire z'Ibihugu (`us-states`) ziva kuri CourtListener nushyiraho `WLM_US_COURTLISTENER_KEY` ukoresheje API token yawe bwite y'ubuntu. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Akarere ka Columbia, Colorado, Connecticut, Ohio, Wyoming na Delaware zisomwa mu buryo butaziguye ku mbuga z'inkiko, naho imanza za kera ziva mu ibaruramakuru rya Lexifina, nta rufunguzo. CourtListener iyoborwa n'umuryango udaharanira indonke Free Law Project; si inkomoko y'ubuyobozi, kandi buri gisubizo kibivuga.
 - **Nyuzelande:** ni ihitamo. Nta rufunguzo, amategeko ya Nyuzelande asubiza nk'uko byari bisanzwe, mu ibaruramakuru rya Lexifina. Hamwe na `WLM_NZ_LEGISLATION_KEY` (urufunguzo rwawe rw'ubuntu ruva kuri New Zealand Parliamentary Counsel Office, binyuze kuri imeyili contact@pco.govt.nz), Fontes iyisoma kuri legislation.govt.nz. Urufunguzo ni urwawe bwite kandi rwoherezwa gusa kuri urwo rubuga na API yarwo.
 - **Nyuzelande, imanza z'inkiko:** ni ihitamo. Hamwe na `WLM_NZ_OPENLAW_KEY` (urufunguzo rwawe rw'ubuntu ruva kuri https://www.openlaw.nz/api-key), Fontes ishobora gushakisha no gusoma imanza z'inkiko za Nyuzelande ziva kuri OpenLaw NZ. Amategeko ya OpenLaw arakurikizwa, gukoresha ntibigamije ubucuruzi, kandi isoko ntiyemewe n'ubutegetsi. Kopi irangira mu Mutarama 2024 (ubujurire bwa ACC mu Rukiko rw'Akarere: Kanama 2019). Urufunguzo ruhererekanywa gusa kuri api.openlaw.nz.
 - **Amategeko ya New York:** ntabwo ari ngombwa. New York ikeneye urufunguzo rwawe rw'ubuntu ku rubuga rwa NY Senate Open Legislation (legislation.nysenate.gov). Rishyire nka `WLM_US_NY_KEY` maze Fontes isome amategeko ya New York kuri urwo rubuga; rutaboneka, akomeza gusubizwa n'inyandiko ya Lexifina. Urufunguzo rwoherezwa mu aderesi y'urubuga rujya kuri legislation.nysenate.gov, ari yo nzira yonyine API yanditse, kandi ntiruzoherezwa ahandi hose. Umubungabunga wa Fontes yasomye urupapuro rw'amabwiriza ya New York ku wa 2026-12-02 ntiyasanga hari ikibuza iyi koreshwa.
@@ -60,11 +60,11 @@ rw'uyitangaza ni rwo rwonyine rubihindura (hanyuma ushyireho `WLM_PERMITTED=<cod
 
 ## Amateka ya kera n'ibihugu by'inyongera biturutse he?
 
-Biturutse kuri [Lexifina](https://github.com/lexifina/global-law), ibika amategeko y'ibihugu hafi 200 nk'amateka ya git: buri mpinduka ni commit yanditswe ku itariki yatangiyeho gukurikizwa. Fontes iyasoma binyuze kuri seriveri y'ubuntu ya Lexifina. Ibikoresho bibiri bikoresha iyo serivisi: `get_law_on_date` (ingingo uko yari imeze ku itariki, no mu bihe byashize, n'itegeko riheruka kuyihindura) na `get_law_history` (amategeko yose yahinduye ingingo, cyangwa impinduka y'ijambo ku rindi hagati y'amatariki abiri). Fontes isoma kandi ibihugu 91 by'inyongera muri ubu buryo, ku mategeko gusa (urugero South Africa, Kenya, Mexico, New Zealand, Russia, South Korea, Belgium, Lithuania, Ukraine, Malaysia, Thailand na Saudi Arabia). Byitandukanya n'amafasi 125 y'ubutabera afite ibyo akurikirana ku nkomoko za Leta zibaho, kandi ibyo buri gihugu gifite biratandukana cyane (ibaruramakuru ry'igihugu cya Kenya rifite amategeko 9). Amategeko y'u Buhinde nayo aturuka ku ibaruramakuru rya Lexifina, kuko amabwiriza ya India Code abuza ikoreshwa ryikora nta ruhushya; imanza z'Urukiko rw'Ikirenga rwarwo ziboneka ako kanya.
+Biturutse kuri [Lexifina](https://github.com/lexifina/global-law), ibika amategeko y'ibihugu hafi 200 nk'amateka ya git: buri mpinduka ni commit yanditswe ku itariki yatangiyeho gukurikizwa. Fontes iyasoma binyuze kuri seriveri y'ubuntu ya Lexifina. Ibikoresho bibiri bikoresha iyo serivisi: `get_law_on_date` (ingingo uko yari imeze ku itariki, no mu bihe byashize, n'itegeko riheruka kuyihindura) na `get_law_history` (amategeko yose yahinduye ingingo, cyangwa impinduka y'ijambo ku rindi hagati y'amatariki abiri). Fontes isoma kandi ibihugu 86 by'inyongera muri ubu buryo, ku mategeko gusa (urugero Ghana, Kenya, Sri Lanka, Kazakhstan, Russia, South Korea, Belgium, Lithuania, Ukraine, Malaysia, Thailand na Saudi Arabia). Byitandukanya n'amafasi 130 y'ubutabera afite ibyo akurikirana ku nkomoko za Leta zibaho, kandi ibyo buri gihugu gifite biratandukana cyane (ibaruramakuru ry'igihugu cya Kenya rifite amategeko 9). Amategeko y'u Buhinde nayo aturuka ku ibaruramakuru rya Lexifina, kuko amabwiriza ya India Code abuza ikoreshwa ryikora nta ruhushya; imanza z'Urukiko rw'Ikirenga rwarwo ziboneka ako kanya.
 
-Lexifina ntiyo itangaza wemewe, kandi ibaruramakuru ryayo ntiribaho ako kanya: Lexifina isuzuma buri gihugu rimwe na rimwe, kandi raporo yayo yo ku ya 2026-11-26 yabaruye inzego z'amategeko z'igihugu 338 muri 383 nk'izitagenzuwe mu minsi 7 ishize. Buri gisubizo kivuga Lexifina nk'inkomoko, kigatanga ihuza ry'urubuga rw'utangaza wemewe, kandi kikavuga uko ibaruramakuru rigera kure.
+Lexifina ntiyo itangaza wemewe, kandi ibaruramakuru ryayo ntiribaho ako kanya: Lexifina isuzuma buri gihugu rimwe na rimwe. Buri gisubizo kivuga Lexifina nk'inkomoko, kigatanga ihuza ry'urubuga rw'utangaza wemewe, kandi kikavuga uko ibaruramakuru rigera kure.
 
-Lexifina ifata ko inyandiko z'amategeko ya Leta zitarinzwe n'uburenganzira bw'umuhimbyi (copyright), bityo mu bihugu bimwe ikopera imbuga Fontes ubwayo yubahiriza amabwiriza na robots.txt yazo. Fontes iracyubahiriza robots.txt ku mapaje y'urubuga n'amabwiriza ya buri nkomoko ku byo yikurira yo ubwayo; ibinyura muri Lexifina bikurikiza ibyemezo bwite bya Lexifina, byanditswe igihugu ku kindi. Bimwe bigabanya ikoreshwa (utangaza w'u Kenya afite CC BY-NC). Amagambo yawe yo gushakisha, ivugwa ry'ingingo n'amatariki bijya kuri seriveri ya Lexifina kuri ibyo. Kubihagarika, shyiraho `WLM_LEXIFINA=0`. Seriveri y'ubuntu yemerera ihamagara 60 ku munota na 10,000 ku munsi kuri buri aderesi ya internet; nta rufunguzo cyangwa konti. Fontes nta sano ifitanye na Lexifina.
+Lexifina ifata ko inyandiko z'amategeko ya Leta zitarinzwe n'uburenganzira bw'umuhimbyi (copyright), bityo mu bihugu bimwe ikopera imbuga z'ibyo amabwiriza yanditse abuza Fontes kuzikoresha. Fontes yubahiriza amabwiriza yanditse n'imbibi z'ibisabwa za buri nkomoko ku byo yikurira yo ubwayo; ibinyura muri Lexifina bikurikiza ibyemezo bwite bya Lexifina, byanditswe igihugu ku kindi. Bimwe bigabanya ikoreshwa (utangaza w'u Kenya afite CC BY-NC). Amagambo yawe yo gushakisha, ivugwa ry'ingingo n'amatariki bijya kuri seriveri ya Lexifina kuri ibyo. Kubihagarika, shyiraho `WLM_LEXIFINA=0`. Seriveri y'ubuntu yemerera ihamagara 60 ku munota na 10,000 ku munsi kuri buri aderesi ya internet; nta rufunguzo cyangwa konti. Fontes nta sano ifitanye na Lexifina.
 
 ## Ni iki kiva kuri mudasobwa yanjye?
 

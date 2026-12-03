@@ -477,8 +477,8 @@ class Luxembourg(Jurisdiction):
             auth="none",
             rate_limit=("unknown, nothing documented; 1 s spacing on both hosts, no 429 seen in "
                         "~20 requests (2026-11). data.legilux.public.lu robots.txt disallows "
-                        "/eli/* and /filestore/*, so files are read from "
-                        "legilux.public.lu/filestore (allowed)"),
+                        "/eli/* and /filestore/* (information, not applied); files are read from "
+                        "legilux.public.lu/filestore"),
             terms_url="https://data.public.lu/fr/datasets/legilux-journal-officiel-du-grand-duche-de-luxembourg-1/",
         ),
         Source(

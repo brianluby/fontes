@@ -41,7 +41,7 @@ più una nota se ne scrive una. Non inserisca dati dei clienti nella nota. A tal
 conserva l'ultimo errore sul Suo computer (`last-error.json` nella cartella della cache, sostituito
 ogni volta); non viene mai inviato da solo.
 
-**4. Lexifina (attivo per impostazione predefinita).** `get_law_on_date`, `get_law_history`, i 91 paesi e le leggi indiane letti
+**4. Lexifina (attivo per impostazione predefinita).** `get_law_on_date`, `get_law_history`, i 86 paesi e le leggi indiane letti
 tramite la raccolta di Lexifina vanno a Lexifina, in aggiunta o in alternativa a un sito ufficiale. Le Sue parole di ricerca, le citazioni e le date
 vanno al servizio gratuito di Lexifina, `global-law.lexifina.com`, gestito da Lexifina, non dagli sviluppatori di
 Fontes. Lexifina dichiara che il suo server registra quale strumento è stato chiamato e quanto è durata la

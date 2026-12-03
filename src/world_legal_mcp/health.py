@@ -2,7 +2,8 @@
 
 * `robots_allows` evaluates robots.txt the way RFC 9309 says, for our own product token
   "Fontes": a group naming Fontes binds us; otherwise the `*` group does. Groups naming
-  only other crawlers (ClaudeBot, GPTBot, ...) do not.
+  only other crawlers (ClaudeBot, GPTBot, ...) do not. The health check reports the result
+  as information only; Fontes does not treat robots.txt as a bar.
 * `bot_wall` spots a challenge / block page (Cloudflare, Akamai, Imperva, ...).
 * `classify` turns one source's checks into ok / degraded / down / blocked.
 * `diff` and `carry_since` compare two health reports; `markdown` renders docs/HEALTH.md.
@@ -106,20 +107,19 @@ def bot_wall(status: int, headers: dict, body: str) -> str:
 # --------------------------------------------------------------------------- #
 # Status of one source
 # --------------------------------------------------------------------------- #
-def classify(*, robots_blocked: list[str], reach: dict, calls: list[dict]) -> tuple[str, str]:
-    """robots_blocked: URLs robots.txt disallows for us. reach: {status, error, wall, latency}
+def classify(*, reach: dict, calls: list[dict], answered: bool = False) -> tuple[str, str]:
+    """reach: {status, error, wall, latency}
     for the source's own URL. calls: functional probes, each {method, kind, detail, latency}
-    with kind ok | empty | malformed | notfound | error | blocked. -> (status, detail)."""
-    if robots_blocked:
-        more = f" (+{len(robots_blocked) - 1} more)" if len(robots_blocked) > 1 else ""
-        return "blocked", f"robots.txt disallows {robots_blocked[0]}{more}"
+    with kind ok | empty | malformed | notfound | error | blocked. answered: reach is a keyless
+    probe of an API host (Source.probe["reach"]), so any non-bot-wall answer below 500
+    (401, 403, 404) shows the host is up. -> (status, detail)."""
     ok = [c for c in calls if c["kind"] == "ok"]
     walled = [c for c in calls if c["kind"] == "blocked"]
     if walled and not ok:
         return "blocked", f"{walled[0]['method']}: {walled[0]['detail']}"
     if reach.get("wall") and not ok:
         return "blocked", f"bot wall on source URL ({reach['wall']}, HTTP {reach.get('status')})"
-    reach_bad = reach.get("error") or (reach.get("status") or 0) >= 400
+    reach_bad = reach.get("error") or (reach.get("status") or 0) >= (500 if answered else 400)
     reach_note = f"source URL: {reach.get('error') or 'HTTP ' + str(reach.get('status'))}"
     if calls:
         failed = [c for c in calls if c["kind"] != "ok"]

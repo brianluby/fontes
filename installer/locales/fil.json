@@ -63,7 +63,7 @@
  "bug_why_http": "sumagot ang report service ng HTTP {status}",
  "bug_why_no_dialog": "hindi ka matatanong ng app na ito para kumpirmahin",
  "bug_sent": "Naipadala na. Salamat.",
- "mcpb_description": "Mga desisyon ng korte at lehislasyon mula sa mga website ng pamahalaan at ng mga korte sa 125 hurisdiksyon, kinukuha nang live, na may link sa orihinal. Ang mga nakaraang bersyon ng batas at 91 pang bansa ay galing sa record ng Lexifina (hindi ang opisyal na tagapaglathala).",
+ "mcpb_description": "Mga desisyon ng korte at lehislasyon mula sa mga website ng pamahalaan at ng mga korte sa 130 hurisdiksyon, kinukuha nang live, na may link sa orihinal. Ang mga nakaraang bersyon ng batas at 86 pang bansa ay galing sa record ng Lexifina (hindi ang opisyal na tagapaglathala).",
  "mcpb_long_description": "Kinukuha ng Fontes nang live ang mga desisyon ng korte at lehislasyon mula sa mga opisyal na sanggunian sa mismong sandaling magtanong ka, at bawat resulta ay may link sa orihinal. Maliit na launcher ang extension na ito: sa unang pagbukas, dina-download nito ang Fontes mula sa PyPI gamit ang uv, at pagkatapos ay pinananatili itong updated minsan sa isang araw sa background, at palaging bumabalik sa huling bersyong gumana.",
  "mcpb_keywords": "batas,law,jurisprudence,case law,lehislasyon,legislation,legal research,opisyal na sanggunian,official sources",
  "mcpb_tool_list_jurisdictions": "Ilista ang mga hurisdiksyong saklaw, ang kanilang mga sanggunian, tool at filter.",

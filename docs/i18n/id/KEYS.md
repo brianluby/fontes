@@ -8,7 +8,7 @@ Hampir semua sumber di Fontes berfungsi tanpa kunci. Empat sumber memerlukan kun
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Prancis: Judilibre (putusan pengadilan) dan Légifrance (peraturan perundang-undangan) | Prancis nonaktif. `list_jurisdictions` menampilkannya sebagai tidak aktif. |
 | `WLM_US_GOVINFO_KEY` | Amerika Serikat: pencarian govinfo (pendapat pengadilan federal, Statutes at Large, public laws) | Fontes menggunakan `DEMO_KEY` bersama: sekitar 10 pencarian per hari per alamat IP. Membuka putusan yang sudah diketahui dan US Code tidak memerlukan kunci. |
-| `WLM_US_COURTLISTENER_KEY` | Pengadilan negara bagian AS (`us-states`): putusan mahkamah agung dan pengadilan banding di seluruh 50 negara bagian dan DC, dari CourtListener | Putusan CourtListener nonaktif (`list_jurisdictions` menampilkannya sebagai tidak aktif). Pengadilan Illinois, South Dakota, Washington, West Virginia dan Virginia, serta putusan lama dari catatan Lexifina, tetap menjawab. |
+| `WLM_US_COURTLISTENER_KEY` | Pengadilan negara bagian AS (`us-states`): putusan mahkamah agung dan pengadilan banding di seluruh 50 negara bagian dan DC, dari CourtListener | Putusan CourtListener nonaktif (`list_jurisdictions` menampilkannya sebagai tidak aktif). Pengadilan Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Distrik Columbia, Colorado, Connecticut, Ohio, Wyoming dan Delaware, serta putusan lama dari catatan Lexifina, tetap menjawab. |
 | `WLM_NZ_LEGISLATION_KEY` | Selandia Baru: perundang-undangan dari Kantor Penasihat Hukum Parlemen (legislation.govt.nz), penerbit resmi | Selandia Baru tetap menjawab dari catatan Lexifina seperti sebelumnya (bukan penerbit resmi, dan bisa tertinggal) |
 | `WLM_NZ_OPENLAW_KEY` | Putusan pengadilan Selandia Baru dari OpenLaw NZ (tidak resmi; ketentuan OpenLaw berlaku; penggunaan nonkomersial). Salinannya berakhir pada Januari 2024 (banding ACC di Pengadilan Distrik: Agustus 2019) | Putusan pengadilan Selandia Baru nonaktif. |
 | `WLM_US_NY_KEY` | Perundang-undangan New York (NYS Laws) dari situs NY Senate Open Legislation, legislation.nysenate.gov | Undang-undang New York tetap dijawab dari catatan Lexifina (bukan penerbit resmi, dan bisa tertinggal darinya). |
@@ -181,7 +181,7 @@ Nilai kosong dianggap sebagai tidak ada kunci.
 Ini bukan kunci API, dan penginstal tidak menetapkannya. **Tetapkan hanya jika Anda sendiri memegang izin
 tersebut.**
 
-Beberapa sumber nonaktif secara bawaan karena ketentuannya, atau robots.txt untuk halaman web, melarang penggunaan otomatis
+Beberapa sumber nonaktif secara bawaan karena ketentuan tertulisnya melarang penggunaan otomatis
 tanpa izin. Jika Anda memiliki izin dari penerbit, aktifkan suatu sumber dengan menambahkan kodenya ke
 `WLM_PERMITTED`, dipisahkan koma, di blok `env`: `"WLM_PERMITTED": "in,de"`.
 
@@ -196,5 +196,5 @@ tanpa izin. Jika Anda memiliki izin dari penerbit, aktifkan suatu sumber dengan 
 | `mu` | Mauritius: Mahkamah Agung (supremecourt.govmu.org) |
 | `sg` | Singapura: putusan pengadilan (elitigation.sg) |
 
-Tanpa izin, Fontes menyatakan: `Off by default (<code>): the terms or robots.txt of ... forbid
+Tanpa izin, Fontes menyatakan: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

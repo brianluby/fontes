@@ -8,7 +8,7 @@ Gandrīz visi Fontes avoti darbojas bez atslēgas. Četriem nepieciešama bezmak
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francija: Judilibre (tiesu nolēmumi) un Légifrance (tiesību akti) | Francija ir izslēgta. `list_jurisdictions` to rāda kā neaktīvu. |
 | `WLM_US_GOVINFO_KEY` | Amerikas Savienotās Valstis: govinfo meklēšana (federālo tiesu nolēmumi, Statutes at Large, public laws) | Fontes izmanto koplietoto `DEMO_KEY`: aptuveni 10 meklējumi dienā no vienas IP adreses. Zināma nolēmuma atvēršanai un US Code atslēga nav vajadzīga. |
-| `WLM_US_COURTLISTENER_KEY` | ASV štatu tiesas (`us-states`): visu 50 štatu un Kolumbijas apgabala augstāko un apelāciju tiesu spriedumi no CourtListener | CourtListener spriedumi ir izslēgti (`list_jurisdictions` tos rāda kā neaktīvus). Illinois, South Dakota, Washington, West Virginia un Virginia tiesas un vecākie Lexifina ieraksta spriedumi joprojām atbild. |
+| `WLM_US_COURTLISTENER_KEY` | ASV štatu tiesas (`us-states`): visu 50 štatu un Kolumbijas apgabala augstāko un apelāciju tiesu spriedumi no CourtListener | CourtListener spriedumi ir izslēgti (`list_jurisdictions` tos rāda kā neaktīvus). Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Ajova, Jaunmeksika, Rodailenda, Kolumbijas apgabals, Kolorādo, Konektikuta, Ohaio, Vaominga un Delavēra tiesas un vecākie Lexifina ieraksta spriedumi joprojām atbild. |
 | `WLM_NZ_LEGISLATION_KEY` | Jaunzēlande: tiesību akti no Parliamentary Counsel Office (legislation.govt.nz), oficiālā izdevēja | Jaunzēlande joprojām atbild no Lexifina ieraksta, kā agrāk (nav oficiālais izdevējs, un var atpalikt). |
 | `WLM_NZ_OPENLAW_KEY` | Jaunzēlandes tiesas nolēmumi no OpenLaw NZ (neoficiāls; piemērojami OpenLaw noteikumi; nekomerciāla izmantošana). Kopija beidzas 2024. gada janvārī (ACC apelācijas apgabaltiesā: 2019. gada augusts) | Jaunzēlandes tiesas nolēmumi ir izslēgti. |
 | `WLM_US_NY_KEY` | Ņujorkas tiesību akti (NYS Laws) no NY Senate Open Legislation vietnes, legislation.nysenate.gov | Ņujorka joprojām atbild no Lexifina ieraksta (nav oficiālais izdevējs, un var atpalikt). |
@@ -185,9 +185,7 @@ Tukša vērtība tiek uzskatīta par atslēgas neesamību.
 Šī nav API atslēga, un instalētājs to neiestata. **Iestatiet to tikai tad, ja šī atļauja ir
 jums pašam.**
 
-Daži avoti pēc noklusējuma ir izslēgti, jo to noteikumi vai tīmekļa lapas robots.txt aizliedz automatizētu
-izmantošanu bez atļaujas. Ja jums ir izdevēja atļauja, ieslēdziet avotu, pievienojot tā kodu
-mainīgajam `WLM_PERMITTED`, atdalot ar komatiem, blokā `env`: `"WLM_PERMITTED": "in,de"`.
+Daži avoti pēc noklusējuma ir izslēgti, jo to rakstiskie noteikumi aizliedz automatizētu izmantošanu bez atļaujas. Ja jums ir izdevēja atļauja, ieslēdziet avotu, pievienojot tā kodu `WLM_PERMITTED` ar komatiem atdalītā sarakstā `env` blokā: `"WLM_PERMITTED": "in,de"`.
 
 | Kods | Avots |
 |---|---|
@@ -200,5 +198,5 @@ mainīgajam `WLM_PERMITTED`, atdalot ar komatiem, blokā `env`: `"WLM_PERMITTED"
 | `mu` | Maurīcija: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapūra: tiesu spriedumi (elitigation.sg) |
 
-Bez atļaujas Fontes saka: `Off by default (<code>): the terms or robots.txt of ... forbid
+Bez atļaujas Fontes saka: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

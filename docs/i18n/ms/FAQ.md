@@ -6,8 +6,8 @@
 
 Pelayan MCP percuma dan sumber terbuka (Apache 2.0). Ia membolehkan mana-mana aplikasi yang menggunakan
 Model Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI dan lain-lain) mencari keputusan mahkamah
-dan perundangan secara langsung di laman web mahkamah dan kerajaan di 125 bidang kuasa dan mahkamah
-antarabangsa, serta 91 lagi negara melalui rekod Lexifina (lihat di bawah). Setiap hasil menamakan sumbernya
+dan perundangan secara langsung di laman web mahkamah dan kerajaan di 130 bidang kuasa dan mahkamah
+antarabangsa, serta 86 lagi negara melalui rekod Lexifina (lihat di bawah). Setiap hasil menamakan sumbernya
 dan memaut kepada dokumen asal.
 
 ## Adakah teks-teks itu rasmi?
@@ -25,10 +25,10 @@ Sebelum anda memetik apa-apa, semak penerbitan rasmi. Jadual liputan dalam [READ
 
 ## Bidang kuasa manakah yang diliputinya, dan sejauh mana?
 
-125 penyesuai: 108 negara anggota PBB, Hong Kong, Kosovo, Palestin, Taiwan, Mahkamah DIFC, mahkamah negeri AS dan 11 mahkamah dan badan antarabangsa (seperti Mahkamah Hak Asasi Manusia Eropah, EU, ICJ dan WTO).
+130 penyesuai: 113 negara anggota PBB, Hong Kong, Kosovo, Palestin, Taiwan, Mahkamah DIFC, mahkamah negeri AS dan 11 mahkamah dan badan antarabangsa (seperti Mahkamah Hak Asasi Manusia Eropah, EU, ICJ dan WTO).
 
 Liputan sangat berbeza. Di bawah peraturan yang ketat (duluan mahkamah umum tertinggi, atau perlembagaan
-dan akta utama, dicapai sepenuhnya), 72 daripada 125 dikira sebagai diliputi. [COVERAGE.md](COVERAGE.md)
+dan akta utama, dicapai sepenuhnya), 72 daripada 130 dikira sebagai diliputi. [COVERAGE.md](COVERAGE.md)
 menyenaraikan, bagi setiap bidang kuasa, apa yang dicapai oleh Fontes, apa yang tidak, dan mengapa.
 
 ## Adakah saya memerlukan kunci API?
@@ -41,7 +41,7 @@ Bagi hampir setiap bidang kuasa, tidak. Sesetengah sumber memerlukan kunci percu
 - **Amerika Syarikat:** pilihan. Carian undang-undang kes berfungsi tanpa kunci, tetapi kunci demo yang
   dikongsi hanya membenarkan kira-kira 10 carian sehari bagi setiap alamat IP. Kunci api.data.gov percuma
   dalam `WLM_US_GOVINFO_KEY` meningkatkannya.
-- **Mahkamah negeri AS:** sebahagian. Keputusan mahkamah agung dan rayuan negeri (`us-states`) datang daripada CourtListener apabila anda menetapkan `WLM_US_COURTLISTENER_KEY` kepada token API percuma anda sendiri. Illinois, South Dakota, Washington, West Virginia dan Virginia dibaca secara langsung daripada laman mahkamah, dan keputusan lama datang daripada rekod Lexifina, tanpa kunci. CourtListener dikendalikan oleh Free Law Project, sebuah organisasi bukan untung; ia bukan sumber rasmi, dan setiap jawapan menyatakannya.
+- **Mahkamah negeri AS:** sebahagian. Keputusan mahkamah agung dan rayuan negeri (`us-states`) datang daripada CourtListener apabila anda menetapkan `WLM_US_COURTLISTENER_KEY` kepada token API percuma anda sendiri. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Daerah Columbia, Colorado, Connecticut, Ohio, Wyoming dan Delaware dibaca secara langsung daripada laman mahkamah, dan keputusan lama datang daripada rekod Lexifina, tanpa kunci. CourtListener dikendalikan oleh Free Law Project, sebuah organisasi bukan untung; ia bukan sumber rasmi, dan setiap jawapan menyatakannya.
 - **New Zealand:** pilihan. Tanpa kunci, perundangan New Zealand masih dijawab daripada rekod Lexifina, seperti dahulu. Dengan `WLM_NZ_LEGISLATION_KEY` (kunci percuma anda sendiri daripada Parliamentary Counsel Office, melalui e-mel ke contact@pco.govt.nz), Fontes membacanya daripada legislation.govt.nz. Kunci itu peribadi dan hanya dihantar ke laman itu dan API-nya.
 - **Keputusan mahkamah New Zealand:** pilihan. Dengan `WLM_NZ_OPENLAW_KEY` (kunci percuma anda sendiri dari https://www.openlaw.nz/api-key), Fontes boleh mencari dan membaca keputusan mahkamah New Zealand daripada OpenLaw NZ. Terma OpenLaw terpakai, penggunaan adalah bukan komersial, dan sumbernya tidak rasmi. Salinan berakhir pada Januari 2024 (rayuan ACC di Mahkamah Daerah: Ogos 2019). Kunci hanya dihantar ke api.openlaw.nz.
 - **Perundangan New York:** pilihan. New York memerlukan kunci percuma anda sendiri daripada laman NY Senate Open Legislation (legislation.nysenate.gov). Tetapkan sebagai `WLM_US_NY_KEY` dan Fontes membaca statut New York daripada laman itu; tanpanya, statut itu masih dijawab daripada rekod Lexifina. Kunci dihantar dalam alamat web ke legislation.nysenate.gov, satu-satunya kaedah yang didokumenkan oleh API, dan tidak ke tempat lain. Penyelenggara Fontes telah membaca halaman terma New York pada 2026-12-02 dan tidak mendapati apa-apa yang menghadkan penggunaan ini.
@@ -61,24 +61,16 @@ sebagai sejarah git: setiap perubahan ialah commit yang bertarikh pada hari ia b
 melalui pelayan MCP hos percuma Lexifina. Dua alat menggunakannya: `get_law_on_date` (peruntukan seperti yang
 berkuat kuasa pada tarikh, juga pada masa lampau, beserta undang-undang yang terakhir mengubahnya) dan
 `get_law_history` (setiap undang-undang yang mengubah sesuatu peruntukan, atau perubahan perkata antara dua tarikh).
-Fontes juga membaca 91 lagi negara dan wilayah dengan cara ini, untuk perundangan sahaja (contohnya Afrika Selatan,
-Kenya, Mexico, New Zealand, Rusia, Korea Selatan, Belgium, Lithuania, Ukraine, Malaysia, Thailand dan Arab Saudi).
-Ia berasingan daripada 125 penyesuai dengan liputan rasmi yang hidup, dan liputan bagi setiap negara sangat
+Fontes juga membaca 86 lagi negara dan wilayah dengan cara ini, untuk perundangan sahaja (contohnya Ghana,
+Kenya, Sri Lanka, Kazakhstan, Rusia, Korea Selatan, Belgium, Lithuania, Ukraine, Malaysia, Thailand dan Arab Saudi).
+Ia berasingan daripada 130 penyesuai dengan liputan rasmi yang hidup, dan liputan bagi setiap negara sangat
 berbeza (rekod nasional Kenya memuatkan 9 akta). Akta India juga datang daripada rekod Lexifina, kerana syarat
 India Code melarang akses automatik; keputusan Mahkamah Agung India adalah hidup.
 
-Lexifina bukan penerbit rasmi, dan rekodnya tidak hidup: Lexifina menyemak setiap negara dari semasa ke semasa,
-dan laporannya sendiri pada 2026-11-26 mengira 338 daripada 383 badan undang-undang nasional sebagai tidak disemak
-dalam 7 hari terakhir. Setiap jawapan menamakan Lexifina sebagai sumber, memaut halaman penerbit rasmi dan
+Lexifina bukan penerbit rasmi, dan rekodnya tidak hidup: Lexifina menyemak setiap negara dari semasa ke semasa. Setiap jawapan menamakan Lexifina sebagai sumber, memaut halaman penerbit rasmi dan
 menyatakan sejauh mana rekod itu merangkumi.
 
-Lexifina berpendapat bahawa teks undang-undang rasmi tidak dilindungi hak cipta, maka di sesetengah negara ia
-menyalin laman yang syarat atau robots.txt-nya Fontes sendiri patuhi. Fontes tetap mematuhi robots.txt bagi laman web dan syarat setiap sumber
-bagi apa yang diambilnya sendiri; apa yang datang melalui Lexifina mengikut pertimbangan Lexifina sendiri,
-direkodkan bagi setiap negara dalam repositorinya. Beberapa sumber mengehadkan penggunaan (penerbit Kenya:
-CC BY-NC). Kata carian, petikan dan tarikh anda dihantar ke pelayan Lexifina untuk ini. Tetapkan
-`WLM_LEXIFINA=0` untuk mematikannya. Pelayan percuma membenarkan 60 panggilan seminit dan 10,000 sehari bagi
-setiap alamat internet; tiada kunci atau akaun. Fontes tidak berkaitan dengan Lexifina.
+Lexifina berpendapat bahawa teks undang-undang rasmi tidak dilindungi hak cipta, maka di sesetengah negara ia menyalin laman yang syarat penggunaannya menghalang Fontes daripada menggunakannya. Fontes mematuhi syarat penggunaan bertulis dan had kadar setiap sumber bagi apa yang diambilnya sendiri; apa yang datang melalui Lexifina mengikut pertimbangan Lexifina sendiri, direkodkan bagi setiap negara dalam repositorinya. Beberapa sumber mengehadkan penggunaan (penerbit Kenya: CC BY-NC). Kata carian, petikan dan tarikh anda dihantar ke pelayan Lexifina untuk ini. Tetapkan `WLM_LEXIFINA=0` untuk mematikannya. Pelayan percuma membenarkan 60 panggilan seminit dan 10,000 sehari bagi setiap alamat internet; tiada kunci atau akaun. Fontes tidak berkaitan dengan Lexifina.
 
 ## Apa yang keluar dari komputer saya?
 

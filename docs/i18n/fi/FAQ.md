@@ -6,8 +6,8 @@
 
 Maksuton avoimen lähdekoodin MCP-palvelin (Apache 2.0). Sen avulla mikä tahansa Model Context
 Protocolia käyttävä sovellus (Claude, Codex, Cursor, VS Code, Gemini CLI ja muut) voi hakea tuomioistuinten ratkaisuja ja
-lainsäädäntöä reaaliajassa tuomioistuinten ja viranomaisten verkkosivustoilta 125 lainkäyttöalueelta ja kansainvälisistä
-tuomioistuimista sekä 91 muusta maasta Lexifinan tietueen kautta (katso alla). Jokainen tulos nimeää lähteensä ja linkittää alkuperäiseen.
+lainsäädäntöä reaaliajassa tuomioistuinten ja viranomaisten verkkosivustoilta 130 lainkäyttöalueelta ja kansainvälisistä
+tuomioistuimista sekä 86 muusta maasta Lexifinan tietueen kautta (katso alla). Jokainen tulos nimeää lähteensä ja linkittää alkuperäiseen.
 
 ## Ovatko tekstit virallisia?
 
@@ -25,11 +25,11 @@ ja `list_jurisdictions` nimeävät kunkin lainkäyttöalueen lähteen.
 
 ## Mitä lainkäyttöalueita se kattaa, ja kuinka hyvin?
 
-125 sovitinta: 108 YK:n jäsenvaltiota, Hongkong, Kosovo, Palestiina, Taiwan, DIFC Courts, Yhdysvaltojen osavaltioiden tuomioistuimet ja 11 kansainvälistä tuomioistuinta ja toimielintä (kuten Euroopan ihmisoikeustuomioistuin, EU,
+130 sovitinta: 113 YK:n jäsenvaltiota, Hongkong, Kosovo, Palestiina, Taiwan, DIFC Courts, Yhdysvaltojen osavaltioiden tuomioistuimet ja 11 kansainvälistä tuomioistuinta ja toimielintä (kuten Euroopan ihmisoikeustuomioistuin, EU,
 Kansainvälinen tuomioistuin (ICJ) ja WTO).
 
 Kattavuus vaihtelee paljon. Tiukan säännön mukaan (ylimmän yleisen tuomioistuimen ennakkopäätökset tai
-perustuslaki ja keskeiset lait, saatavilla kokonaan) 72 lainkäyttöaluetta 125:stä lasketaan katetuiksi.
+perustuslaki ja keskeiset lait, saatavilla kokonaan) 72 lainkäyttöaluetta 130:stä lasketaan katetuiksi.
 [COVERAGE.md](../../COVERAGE.md) kertoo kunkin lainkäyttöalueen osalta, mitä Fontes tavoittaa, mitä ei,
 ja miksi.
 
@@ -43,7 +43,7 @@ Lähes kaikilla lainkäyttöalueilla et. Jotkin lähteet tarvitsevat maksuttoman
 - **Yhdysvallat:** valinnainen. Oikeuskäytännön haku toimii ilman avainta, mutta jaettu demoavain
   sallii vain noin 10 hakua päivässä IP-osoitetta kohden. Maksuton api.data.gov-avain muuttujassa
   `WLM_US_GOVINFO_KEY` nostaa rajaa.
-- **Yhdysvaltojen osavaltioiden tuomioistuimet:** osittain. Osavaltioiden ylimpien ja muutoksenhakutuomioistuinten ratkaisut (`us-states`) tulevat CourtListenerista, kun asetat `WLM_US_COURTLISTENER_KEY`:n omaksi ilmaiseksi API-tunnukseksesi. Illinois, South Dakota, Washington, West Virginia ja Virginia luetaan suoraan tuomioistuinten sivuilta, ja vanhemmat ratkaisut tulevat Lexifinan tietueesta ilman avainta. CourtListenerin ylläpitäjä on voittoa tavoittelematon Free Law Project; se ei ole virallinen lähde, ja jokainen vastaus kertoo tämän.
+- **Yhdysvaltojen osavaltioiden tuomioistuimet:** osittain. Osavaltioiden ylimpien ja muutoksenhakutuomioistuinten ratkaisut (`us-states`) tulevat CourtListenerista, kun asetat `WLM_US_COURTLISTENER_KEY`:n omaksi ilmaiseksi API-tunnukseksesi. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Columbian piiri, Colorado, Connecticut, Ohio, Wyoming ja Delaware luetaan suoraan tuomioistuinten sivuilta, ja vanhemmat ratkaisut tulevat Lexifinan tietueesta ilman avainta. CourtListenerin ylläpitäjä on voittoa tavoittelematon Free Law Project; se ei ole virallinen lähde, ja jokainen vastaus kertoo tämän.
 - **Uusi-Seelanti:** valinnainen. Ilman avainta Uuden-Seelannin lainsäädäntöön vastataan edelleen Lexifinan tietueesta kuten ennen. Kun asetat `WLM_NZ_LEGISLATION_KEY`:n (oma maksuton avaimesi Parliamentary Counsel Officelta, sähköpostilla osoitteeseen contact@pco.govt.nz), Fontes lukee lait legislation.govt.nz:stä. Avain on henkilökohtainen, ja se lähetetään vain tälle sivustolle ja sen API:lle.
 - **Uuden-Seelannin oikeuspäätökset:** valinnainen. Avaimella `WLM_NZ_OPENLAW_KEY` (oma ilmainen avaimesi osoitteesta https://www.openlaw.nz/api-key) Fontes voi hakea ja lukea Uuden-Seelannin oikeuspäätöksiä OpenLaw NZ:stä. OpenLawn ehdot pätevät, käyttö on ei-kaupallista ja lähde ei ole virallinen. Kopio päättyy tammikuussa 2024 (ACC-valitukset käräjäoikeudessa: elokuu 2019). Avain lähetetään vain osoitteeseen api.openlaw.nz.
 - **New Yorkin lainsäädäntö:** valinnainen. New York edellyttää omaa maksutonta avainta NY Senate Open Legislation -sivustolta (legislation.nysenate.gov). Aseta se muuttujaksi `WLM_US_NY_KEY`, niin Fontes lukee New Yorkin lait siltä sivustolta; ilman sitä ne vastaavat edelleen Lexifinan tietueesta. Avain lähetetään verkko-osoitteessa osoitteeseen legislation.nysenate.gov, joka on API:n ainoa dokumentoitu tapa, eikä minnekään muualle. Fontesin ylläpitäjä luki New Yorkin käyttöehtosivun 2026-12-02 eikä löytänyt mitään, mikä rajoittaisi tätä käyttöä.
@@ -62,18 +62,15 @@ Ne tulevat [Lexifinasta](https://github.com/lexifina/global-law), joka ylläpit�
 joka on päivätty sinä päivänä, jona muutos astui voimaan. Fontes lukee sitä Lexifinan maksuttoman isännöidyn palvelimen kautta.
 Kaksi työkalua käyttää sitä: `get_law_on_date` (säännös voimassa olevana päivänä, myös menneenä, ja laki, joka sitä viimeksi muutti)
 ja `get_law_history` (jokainen laki, joka muutti säännöstä, tai sanatason muutos kahden päivämäärän välillä). Fontes lukee tätä
-kautta myös 91 muuta maata ja aluetta, pelkkää lainsäädäntöä (esimerkiksi Etelä-Afrikka, Kenia, Meksiko, Uusi-Seelanti, Venäjä,
-Etelä-Korea, Belgia, Liettua, Ukraina, Malesia, Thaimaa ja Saudi-Arabia). Ne ovat erillään 125 sovittimesta, joilla on elävä
+kautta myös 86 muuta maata ja aluetta, pelkkää lainsäädäntöä (esimerkiksi Ghana, Kenia, Sri Lanka, Kazakstan, Venäjä,
+Etelä-Korea, Belgia, Liettua, Ukraina, Malesia, Thaimaa ja Saudi-Arabia). Ne ovat erillään 130 sovittimesta, joilla on elävä
 virallinen kattavuus, ja kattavuus vaihtelee maittain paljon (Kenian kansallisessa tietueessa on 9 lakia). Intian lait tulevat
 myös Lexifinan tietueesta, koska India Coden käyttöehdot kieltävät automaattisen käytön; sen korkeimman oikeuden tuomiot ovat elävinä.
 
-Lexifina ei ole virallinen julkaisija, eikä sen tietue ole elävä: Lexifina tarkistaa maat aika ajoin, ja sen oma raportti
-(2026-11-26) laski 383 kansallisesta lakikokonaisuudesta 338 sellaiseksi, joita ei ollut tarkistettu viimeisen seitsemän päivän
-aikana. Jokainen vastaus nimeää Lexifinan lähteeksi, linkittää virallisen julkaisijan sivun ja kertoo, kuinka pitkälle tietue ulottuu.
+Lexifina ei ole virallinen julkaisija, eikä sen tietue ole elävä: Lexifina tarkistaa maat aika ajoin. Jokainen vastaus nimeää Lexifinan lähteeksi, linkittää virallisen julkaisijan sivun ja kertoo, kuinka pitkälle tietue ulottuu.
 
 Lexifina katsoo, että viralliset oikeudelliset tekstit eivät ole tekijänoikeuden suojaamia, joten joissakin maissa se kopioi
-sivustoja, joiden käyttöehtoja tai robots.txt-tiedostoa Fontes itse kunnioittaa. Fontes kunnioittaa edelleen verkkosivujen robots.txt-tiedostoja ja kunkin lähteen käyttöehtoja kaikessa,
-minkä se itse hakee; Lexifinan kautta tuleva noudattaa Lexifinan omaa harkintaa, joka on kirjattu maittain sen repositorioihin.
+sivustoja, joiden käyttöehdot estävät Fontesia käyttämästä niitä. Fontes noudattaa jokaisen lähteen kirjallisia käyttöehtoja ja pyyntörajoituksia kaikelle, minkä se itse hakee; Lexifinan kautta tuleva noudattaa Lexifinan omaa harkintaa, joka on kirjattu maittain sen repositorioihin.
 Muutamat rajoittavat käyttöä (Kenian julkaisijan aineisto: CC BY-NC). Hakusanasi, viittauksesi ja päivämäärät menevät näihin
 kohdistuviin hakuihin Lexifinan palvelimelle. Voit kytkeä sen pois asettamalla `WLM_LEXIFINA=0`. Avainta tai tiliä ei tarvita;
 maksuton palvelin sallii 60 kutsua minuutissa ja 10 000 päivässä internet-osoitetta kohden. Fontes ei ole yhteydessä Lexifinaan.

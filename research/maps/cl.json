@@ -30,11 +30,11 @@
       "via": null,
       "note": "all Poder Judicial courts: juris.pjud.cl robots.txt disallows all",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Poder Judicial – Buscador de Jurisprudencia",
         "url": "https://juris.pjud.cl/busqueda",
         "evidence": "fetched 2026-11-07: robots.txt 'User-agent: * / Disallow: /' plus named AI bots (Anthropic-ai, Claude-Web, GPTBot) disallowed",
-        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts"
+        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -46,11 +46,11 @@
       "via": null,
       "note": "all Poder Judicial courts: juris.pjud.cl robots.txt disallows all",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Poder Judicial – Buscador de Jurisprudencia",
         "url": "https://juris.pjud.cl/busqueda",
         "evidence": "fetched 2026-11-07: robots.txt 'User-agent: * / Disallow: /' plus named AI bots (Anthropic-ai, Claude-Web, GPTBot) disallowed",
-        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts"
+        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -62,11 +62,11 @@
       "via": null,
       "note": "all Poder Judicial courts: juris.pjud.cl robots.txt disallows all",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Poder Judicial – Buscador de Jurisprudencia",
         "url": "https://juris.pjud.cl/busqueda",
         "evidence": "fetched 2026-11-07: robots.txt 'User-agent: * / Disallow: /' plus named AI bots (Anthropic-ai, Claude-Web, GPTBot) disallowed",
-        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts"
+        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -78,11 +78,11 @@
       "via": null,
       "note": "all Poder Judicial courts: juris.pjud.cl robots.txt disallows all",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Poder Judicial – Buscador de Jurisprudencia",
         "url": "https://juris.pjud.cl/busqueda",
         "evidence": "fetched 2026-11-07: robots.txt 'User-agent: * / Disallow: /' plus named AI bots (Anthropic-ai, Claude-Web, GPTBot) disallowed",
-        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts"
+        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -94,11 +94,11 @@
       "via": null,
       "note": "all Poder Judicial courts: juris.pjud.cl robots.txt disallows all",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Poder Judicial – Buscador de Jurisprudencia",
         "url": "https://juris.pjud.cl/busqueda",
         "evidence": "fetched 2026-11-07: robots.txt 'User-agent: * / Disallow: /' plus named AI bots (Anthropic-ai, Claude-Web, GPTBot) disallowed",
-        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts"
+        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -110,11 +110,11 @@
       "via": null,
       "note": "all Poder Judicial courts: juris.pjud.cl robots.txt disallows all",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Poder Judicial – Buscador de Jurisprudencia",
         "url": "https://juris.pjud.cl/busqueda",
         "evidence": "fetched 2026-11-07: robots.txt 'User-agent: * / Disallow: /' plus named AI bots (Anthropic-ai, Claude-Web, GPTBot) disallowed",
-        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts"
+        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -126,11 +126,11 @@
       "via": null,
       "note": "all Poder Judicial courts: juris.pjud.cl robots.txt disallows all",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Poder Judicial – Buscador de Jurisprudencia",
         "url": "https://juris.pjud.cl/busqueda",
         "evidence": "fetched 2026-11-07: robots.txt 'User-agent: * / Disallow: /' plus named AI bots (Anthropic-ai, Claude-Web, GPTBot) disallowed",
-        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts"
+        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -142,11 +142,11 @@
       "via": null,
       "note": "all Poder Judicial courts: juris.pjud.cl robots.txt disallows all",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Poder Judicial – Buscador de Jurisprudencia",
         "url": "https://juris.pjud.cl/busqueda",
         "evidence": "fetched 2026-11-07: robots.txt 'User-agent: * / Disallow: /' plus named AI bots (Anthropic-ai, Claude-Web, GPTBot) disallowed",
-        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts"
+        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -158,11 +158,11 @@
       "via": null,
       "note": "all Poder Judicial courts: juris.pjud.cl robots.txt disallows all",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Poder Judicial – Buscador de Jurisprudencia",
         "url": "https://juris.pjud.cl/busqueda",
         "evidence": "fetched 2026-11-07: robots.txt 'User-agent: * / Disallow: /' plus named AI bots (Anthropic-ai, Claude-Web, GPTBot) disallowed",
-        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts"
+        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -174,11 +174,11 @@
       "via": null,
       "note": "all Poder Judicial courts: juris.pjud.cl robots.txt disallows all",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Poder Judicial – Buscador de Jurisprudencia",
         "url": "https://juris.pjud.cl/busqueda",
         "evidence": "fetched 2026-11-07: robots.txt 'User-agent: * / Disallow: /' plus named AI bots (Anthropic-ai, Claude-Web, GPTBot) disallowed",
-        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts"
+        "note": "robots.txt disallows all agents; this is the only official database for ordinary courts; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {

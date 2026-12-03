@@ -8,7 +8,7 @@
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Фаронса: Judilibre (қарорҳои судӣ) ва Légifrance (қонунгузорӣ) | Фаронса хомӯш аст. `list_jurisdictions` онро ғайрифаъол нишон медиҳад. |
 | `WLM_US_GOVINFO_KEY` | Иёлоти Муттаҳидаи Амрико: ҷустуҷӯи govinfo (қарорҳои судҳои федералӣ, Statutes at Large, public laws) | Fontes `DEMO_KEY`-и умумиро истифода мебарад: тақрибан 10 ҷустуҷӯ дар як рӯз барои як суроғаи IP. Барои кушодани қарори маълум ва US Code калид лозим нест. |
-| `WLM_US_COURTLISTENER_KEY` | Судҳои иёлотии ИМА (`us-states`): қарорҳои судҳои олӣ ва аппелятсионии ҳамаи 50 иёлот ва DC аз CourtListener | Бе он қарорҳои CourtListener хомӯш мебошанд (`list_jurisdictions` онҳоро ғайрифаъол нишон медиҳад). Судҳои Иллинойс, Дакотаи Ҷанубӣ, Washington, West Virginia ва Virginia ва қарорҳои қадимӣ аз сабти Lexifina ҳанӯз ҷавоб медиҳанд. |
+| `WLM_US_COURTLISTENER_KEY` | Судҳои иёлотии ИМА (`us-states`): қарорҳои судҳои олӣ ва аппелятсионии ҳамаи 50 иёлот ва DC аз CourtListener | Бе он қарорҳои CourtListener хомӯш мебошанд (`list_jurisdictions` онҳоро ғайрифаъол нишон медиҳад). Судҳои Иллинойс, Дакотаи Ҷанубӣ, Washington, West Virginia, Virginia, Монтана, Мейн, Айова, Нью-Мексико, Род-Айленд, ноҳияи Колумбия, Колорадо, Коннектикут, Огайо, Вайоминг ва Делавэр ва қарорҳои қадимӣ аз сабти Lexifina ҳанӯз ҷавоб медиҳанд. |
 | `WLM_NZ_LEGISLATION_KEY` | Зеландияи Нав: қонунгузории Parliamentary Counsel Office (legislation.govt.nz), нашриёти расмӣ | Зеландияи Нав ҳанӯз мисли пештара аз сабти Lexifina ҷавоб медиҳад (нашриёти расмӣ нест ва метавонад дер монад). |
 | `WLM_NZ_OPENLAW_KEY` | Зеландияи Нав: қарорҳои судӣ аз OpenLaw NZ (ғайрирасмӣ; шартҳои OpenLaw татбиқ мешаванд; истифодаи ғайритиҷоратӣ). Нусха дар моҳи январи соли 2024 тамом мешавад (шикоятҳои ACC дар District Court: август 2019) | Қарорҳои судии Зеландияи Нав хомӯш аст. |
 | `WLM_US_NY_KEY` | Қонунгузории Ню-Йорк (NYS Laws) аз сайти NY Senate Open Legislation, legislation.nysenate.gov | Қонунҳои Ню-Йорк ҳамчунон аз сабти Lexifina ҷавоб медиҳанд (на нашри расмӣ, ва метавонад дер монад). |
@@ -194,10 +194,7 @@ CourtListener-ро [Free Law Project](https://free.law), созмони ғайр
 Ин калиди API нест ва насбкунанда онро муқаррар намекунад. **Онро танҳо агар худатон он иҷозатро
 дошта бошед, муқаррар кунед.**
 
-Баъзе манбаъҳо бо нобаёнӣ хомӯш мебошанд, зеро шартҳои онҳо, ё robots.txt-и саҳифаи веб, истифодаи худкорро
-бе иҷозат манъ мекунанд. Агар шумо аз нашркунанда иҷозат дошта бошед, манбаъро бо илова кардани
-рамзи он ба `WLM_PERMITTED`, бо вергул ҷудо карда, дар блоки `env` фаъол кунед:
-`"WLM_PERMITTED": "in,de"`.
+Баъзе манбаъҳо бо нобаёнӣ хомӯш мебошанд, зеро шартҳои хаттии онҳо истифодаи автоматиро бе иҷозат манъ мекунанд. Агар аз нашриёт иҷозат дошта бошед, манбаъро бо илова кардани рамзи он ба `WLM_PERMITTED` (бо вергул ҷудо карда) дар блоки `env` фаъол кунед: `"WLM_PERMITTED": "in,de"`.
 
 | Рамз | Манбаъ |
 |---|---|
@@ -210,5 +207,5 @@ CourtListener-ро [Free Law Project](https://free.law), созмони ғайр
 | `mu` | Маврикий: Суди олӣ (supremecourt.govmu.org) |
 | `sg` | Сингапур: қарорҳои судӣ (elitigation.sg) |
 
-Бе иҷозат Fontes мегӯяд: `Off by default (<code>): the terms or robots.txt of ... forbid
+Бе иҷозат Fontes мегӯяд: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

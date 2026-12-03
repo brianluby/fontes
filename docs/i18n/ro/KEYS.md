@@ -8,7 +8,7 @@ Aproape toate sursele din Fontes funcționează fără cheie. Patru necesită o 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Franța: Judilibre (hotărâri judecătorești) și Légifrance (legislație) | Franța este dezactivată. `list_jurisdictions` o afișează ca inactivă. |
 | `WLM_US_GOVINFO_KEY` | Statele Unite: căutarea govinfo (opinii ale instanțelor federale, Statutes at Large, legi publice) | Fontes folosește cheia comună `DEMO_KEY`: aproximativ 10 căutări pe zi pentru fiecare adresă IP. Deschiderea unei hotărâri cunoscute și US Code nu necesită cheie. |
-| `WLM_US_COURTLISTENER_KEY` | Instanțele statale din SUA (`us-states`): hotărâri ale curților supreme și de apel din toate cele 50 de state și din DC, de la CourtListener | Hotărârile CourtListener sunt dezactivate (`list_jurisdictions` le afișează ca inactive). Instanțele din Illinois, South Dakota, Washington, West Virginia și Virginia și hotărârile mai vechi din înregistrarea Lexifina încă răspund. |
+| `WLM_US_COURTLISTENER_KEY` | Instanțele statale din SUA (`us-states`): hotărâri ale curților supreme și de apel din toate cele 50 de state și din DC, de la CourtListener | Hotărârile CourtListener sunt dezactivate (`list_jurisdictions` le afișează ca inactive). Instanțele din Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Districtul Columbia, Colorado, Connecticut, Ohio, Wyoming și Delaware și hotărârile mai vechi din înregistrarea Lexifina încă răspund. |
 | `WLM_NZ_LEGISLATION_KEY` | Noua Zeelandă: legislația de la Parliamentary Counsel Office (legislation.govt.nz), editorul oficial | Noua Zeelandă răspunde în continuare din registrul legii al Lexifina, ca înainte (nu este editorul oficial și poate întârzia). |
 | `WLM_NZ_OPENLAW_KEY` | Noua Zeelandă: hotărâri judecătorești de la OpenLaw NZ (neoficial; se aplică termenii OpenLaw; utilizare necomercială). Copia se încheie în ianuarie 2024 (apelurile ACC la District Court: august 2019) | Hotărârile din Noua Zeelandă sunt dezactivate. |
 | `WLM_US_NY_KEY` | Legislația New York (NYS Laws) de pe site-ul NY Senate Open Legislation, legislation.nysenate.gov | Legislația din New York răspunde în continuare din înregistrarea Lexifina (nu de la editorul oficial, și poate întârzia față de acesta). |
@@ -181,7 +181,7 @@ O valoare goală este considerată lipsă de cheie.
 Aceasta nu este o cheie API, iar programul de instalare nu o setează. **Setați-o doar dacă dețineți
 dumneavoastră înșivă acea permisiune.**
 
-Unele surse sunt dezactivate implicit deoarece condițiile lor, sau robots.txt pentru o pagină web, interzic utilizarea automatizată
+Unele surse sunt dezactivate implicit deoarece condițiile lor scrise interzic utilizarea automatizată
 fără permisiune. Dacă aveți permisiunea editorului, activați o sursă adăugând codul ei în `WLM_PERMITTED`,
 separat prin virgule, în blocul `env`: `"WLM_PERMITTED": "in,de"`.
 
@@ -196,5 +196,5 @@ separat prin virgule, în blocul `env`: `"WLM_PERMITTED": "in,de"`.
 | `mu` | Mauritius: Curtea Supremă (supremecourt.govmu.org) |
 | `sg` | Singapore: hotărâri judecătorești (elitigation.sg) |
 
-Fără permisiune, Fontes afișează: `Off by default (<code>): the terms or robots.txt of ... forbid
+Fără permisiune, Fontes afișează: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

@@ -63,7 +63,7 @@
  "bug_why_http": "de Berichtsdéngscht huet mat HTTP {status} geäntwert",
  "bug_why_no_dialog": "dës App kann Iech net ëm eng Bestätegung froen",
  "bug_sent": "Geschéckt. Merci.",
- "mcpb_description": "Geriichtsentscheedungen a Gesetzgebung vu Websäite vu Regierungen a Geriichter an 125 Rechtsuerdnungen, live ofgeruff, mat engem Link op d'Original. Vergaangen Versiounen vu Gesetzer an 91 aner Länner kommen aus dem Record vu Lexifina (net dem offiziellen Editeur).",
+ "mcpb_description": "Geriichtsentscheedungen a Gesetzgebung vu Websäite vu Regierungen a Geriichter an 130 Rechtsuerdnungen, live ofgeruff, mat engem Link op d'Original. Vergaangen Versiounen vu Gesetzer an 86 aner Länner kommen aus dem Record vu Lexifina (net dem offiziellen Editeur).",
  "mcpb_long_description": "Fontes rifft Geriichtsentscheedungen a Gesetzgebung live aus offiziellen Quellen of, am Moment wou Dir frot, an all Resultat verlinkt op d'Original. Dës Extensioun ass e klenge Starter: beim éischte Start luet se Fontes mat uv vu PyPI erof, an duerno hält se et eemol am Dag am Hannergrond um neiste Stand, a fält ëmmer op déi lescht Versioun zréck, déi funktionéiert huet.",
  "mcpb_keywords": "Recht,Rechtsprechung,Gesetzgebung,juristesch Recherche,offiziell Quellen",
  "mcpb_tool_list_jurisdictions": "Lëscht vun den ofgedeckte Rechtsuerdnungen, hire Quellen, Tools a Filteren.",

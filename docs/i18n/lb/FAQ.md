@@ -6,8 +6,8 @@
 
 E gratis Open-Source-MCP-Server (Apache 2.0). Mat him kann all App, déi d'Model Context Protocol
 schwätzt (Claude, Codex, Cursor, VS Code, Gemini CLI an anerer), Geriichtsentscheedungen a
-Gesetzgebung live op de Websäite vu Geriichter a Regierungen duerchsichen, an 125 Rechtsuerdnungen
-an internationale Geriichter, plus 91 aner Länner aus dem Record vu Lexifina (kuckt ënnen). All
+Gesetzgebung live op de Websäite vu Geriichter a Regierungen duerchsichen, an 130 Rechtsuerdnungen
+an internationale Geriichter, plus 86 aner Länner aus dem Record vu Lexifina (kuckt ënnen). All
 Resultat nennt seng Quell a verlinkt op d'Original.
 
 ## Sinn d'Texter offiziell?
@@ -27,12 +27,12 @@ derbäi. Ier Dir eppes zitéiert, kontrolléiert déi offiziell Publikatioun. D'
 
 ## Wéi eng Rechtsuerdnungen deckt et of, a wéi gutt?
 
-125 Adapteren: 108 UNO-Memberstaaten, Hong Kong, de Kosovo, Palestina, Taiwan, d'DIFC Courts, d'US-Staatsgeriichter an 11
+130 Adapteren: 113 UNO-Memberstaaten, Hong Kong, de Kosovo, Palestina, Taiwan, d'DIFC Courts, d'US-Staatsgeriichter an 11
 international Geriichter an Organer (wéi den Europäesche Geriichtshaff fir Mënscherechter, d'EU,
 den ICJ an d'WTO).
 
 D'Ofdeckung ass ganz ënnerschiddlech. No enger strenger Reegel (d'Präjudizer vum iewechsten
-allgemenge Geriicht, oder d'Verfassung an d'Haaptgesetzer, komplett erreecht) gëllen 72 vun de 125
+allgemenge Geriicht, oder d'Verfassung an d'Haaptgesetzer, komplett erreecht) gëllen 72 vun de 130
 als ofgedeckt. [COVERAGE.md](COVERAGE.md) gëtt fir all Rechtsuerdnung un, wat Fontes erreecht, wat
 net, a firwat.
 
@@ -47,7 +47,7 @@ Fir bal all Rechtsuerdnung net. E puer Quelle brauchen e gratis Schlëssel: kuck
 - **Vereenegt Staaten:** fakultativ. D'Sich an der Rechtsprechung funktionéiert ouni Schlëssel, mä
   de gedeelten Demo-Schlëssel erlaabt just ongeféier 10 Sichen den Dag pro IP-Adress. E gratis
   api.data.gov-Schlëssel an `WLM_US_GOVINFO_KEY` hieft dat un.
-- **US-Staatsgeriichter:** deelweis. Uerteeler vun den ieweschte an Appellgeriichter vun de Staaten (`us-states`) kommen vun CourtListener, wann Dir `WLM_US_COURTLISTENER_KEY` op Ären eegene gratis API-Token setzt. Illinois, South Dakota, Washington, West Virginia a Virginia ginn direkt vun de Geriichtssäiten gelies, an eeler Entscheedungen kommen ouni Schlëssel aus dem Lexifina-Rekord. CourtListener gëtt vun der Organisatioun ouni Gewënnzil Free Law Project bedriwwen; et ass keng offiziell Quell, an all Äntwert seet dat.
+- **US-Staatsgeriichter:** deelweis. Uerteeler vun den ieweschte an Appellgeriichter vun de Staaten (`us-states`) kommen vun CourtListener, wann Dir `WLM_US_COURTLISTENER_KEY` op Ären eegene gratis API-Token setzt. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, District of Columbia, Colorado, Connecticut, Ohio, Wyoming a Delaware ginn direkt vun de Geriichtssäiten gelies, an eeler Entscheedungen kommen ouni Schlëssel aus dem Lexifina-Rekord. CourtListener gëtt vun der Organisatioun ouni Gewënnzil Free Law Project bedriwwen; et ass keng offiziell Quell, an all Äntwert seet dat.
 - **Neiseeland:** fakultativ. Ouni Schlëssel äntwert d'Gesetzgebung vun Neiseeland wéi virdrun aus dem Lexifina-Rekord. Mat `WLM_NZ_LEGISLATION_KEY` (Ären eegenen, gratis Schlëssel vum Parliamentary Counsel Office, per E-Mail un contact@pco.govt.nz) liest Fontes et vu legislation.govt.nz. De Schlëssel ass perséinlech an gëtt nëmmen un dës Säit an hir API geschéckt.
 - **Neiseeland-Geriichtsentscheedungen:** fakultativ. Mat `WLM_NZ_OPENLAW_KEY` (Äre perséinleche gratis Schlëssel vun https://www.openlaw.nz/api-key) kann Fontes Geriichtsentscheedungen aus Neiseeland bei OpenLaw NZ sichen a liesen. D'Konditioune vun OpenLaw gëllen, d'Notzung ass net kommerziell, an d'Quell ass net offiziell. D'Kopie endt am Januar 2024 (ACC-Rekursen beim District Court: August 2019). De Schlëssel gëtt nëmmen un api.openlaw.nz geschéckt.
 - **New-York-Gesetzgebung:** fakultativ. New York brauch Ären eegenen gratis Schlëssel vun der NY Senate Open Legislation-Säit (legislation.nysenate.gov). Setzt en als `WLM_US_NY_KEY` a Fontes liest d'Gesetzer vun New York vun där Säit; ouni en äntwere si weider aus dem Lexifina-Rekord. De Schlëssel gëtt an der Webadress un legislation.nysenate.gov geschéckt (déi eenzeg dokumentéiert Method vun der API) a soss néierens hin. De Fontes-Ënnerhalter huet d'Konditiounssäit vun New York den 2026-12-02 gelies a keng Saach fonnt, déi dës Benotzung aschränkt.
@@ -66,27 +66,19 @@ Git-Versiounsgeschicht hält: all Ännerung ass en Commit, datéiert op de Dag, 
 getrueden ass. Fontes liest se iwwer de gratis gehuustene Server vu Lexifina. Zwee Tools benotzen
 dat: `get_law_on_date` (eng Bestëmmung, wéi se op engem Datum a Kraaft war, och a vergaangenen
 Zäiten, mat dem Gesetz, dat hir zuletzt geännert huet) an `get_law_history` (all Gesetz, dat eng
-Bestëmmung geännert huet, oder d'Wuert-fir-Wuert-Ännerung tëscht zwee Datumer). Fontes liest och 91
-aner Länner a Territoiren op dës Aart, nëmmen fir Gesetzgebung (zum Beispill Südafrika, Kenia,
-Mexiko, Neiséiland, Russland, Südkorea, Belsch, Litauen, Ukrainn, Malaysia, Thailand an
-Saudi-Arabien). Si sinn getrennt vun de 125 Rechtsuerdnungen mat offizieller Live-Ofdeckung, an
+Bestëmmung geännert huet, oder d'Wuert-fir-Wuert-Ännerung tëscht zwee Datumer). Fontes liest och 86
+aner Länner a Territoiren op dës Aart, nëmmen fir Gesetzgebung (zum Beispill Ghana, Kenia,
+Sri Lanka, Kasachstan, Russland, Südkorea, Belsch, Litauen, Ukrainn, Malaysia, Thailand an
+Saudi-Arabien). Si sinn getrennt vun de 130 Rechtsuerdnungen mat offizieller Live-Ofdeckung, an
 d'Ofdeckung pro Land ass ganz ënnerschiddlech (Kenias nationale Record hält 9 Akten). Indien seng
 Akten kommen och aus dem Record vu Lexifina, well d'Konditioune vum India Code automatiséierten
 Zougang verbidden; hir Entscheedunge vum Oberste Geriicht sinn live.
 
 Lexifina ass net de offiziellen Editeur, an de Record ass net live: Lexifina iwwerpréift all Land
-vun Zäit zu Zäit, an hir eegen Frëschheetsbericht huet de 2026-11-26 338 vun 383 nationalen
-Rechtskorpora als an de leschten 7 Deeg net kontrolléiert gezielt. All Äntwert nennt Lexifina als
+vun Zäit zu Zäit. All Äntwert nennt Lexifina als
 Quell, verlinkt d'Säit vum offizielle Editeur a seet, wéi wäit de Record geet.
 
-Lexifina hält d'Meenung, datt offiziell Rechtstexter net vum Copyright geschützt sinn, dofir
-kopéiert se a verschiddene Länner Websäite, deenen hir Konditioune oder robots.txt Fontes selwer
-respektéiert. Fontes respektéiert d'robots.txt vun Websäiten an d'Konditioune vun all Quell fir alles, wat et selwer ofruff; wat iwwer Lexifina kënnt,
-follegt dem eegene Rechtsurteel vu Lexifina, dat pro Land a sengen Repositories festgehalen ass. E
-puer schränken d'Notzung an (dem Kenia sengem Editeur ass CC BY-NC). Är Sichwieder, Zitater an
-Datume gi fir dës zwee Tools a Länner un de Server vu Lexifina geschéckt. Setzt `WLM_LEXIFINA=0`,
-fir et auszeschalten. Kee Schlëssel a kee Kont; den gratis Server erlaabt 60 Uruffe d'Minutt an
-10.000 am Dag pro Internetadress. Fontes ass net mat Lexifina verbonnen.
+Lexifina ass der Meenung, datt offiziell Gesetzestexter net vum Copyright geschützt sinn, dofir kopéiert se a verschiddene Länner Websäiten, deenen hir Konditiounen Fontes d'Notzung verbidden. Fontes respektéiert fir alles, wat et selwer hëlt, weiderhin déi schrëftlech Konditiounen an d'Rate-Limiten vun all Quell; wat iwwer Lexifina kënnt, follegt dem eegenen Urteel vu Lexifina, dat fir all Land a sengen Repositories festgehalen ass. E puer schränken d'Notzung an (de Editeur vu Kenia: CC BY-NC). Är Sichbegrëffer, Zitater a Datume ginn fir dës Fäll op de Lexifina-Server geschéckt. Setzt `WLM_LEXIFINA=0` fir et auszeschalten. Kee Schlëssel a kee Kont néideg; den gratis Server erlaabt 60 Opruffe pro Minutt an 10.000 de Dag pro Internetadress. Fontes ass net mat Lexifina verbonnen.
 
 ## Wat verléisst mäi Computer?
 

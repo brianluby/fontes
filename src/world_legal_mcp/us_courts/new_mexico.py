@@ -8,7 +8,7 @@ https://www.nmcompcomm.us/scope-of-coverage-2/; the software is Lexum's Decisia)
   * No terms-of-use, disclaimer or copyright page was found on nmonesource.com (the home page links only
     Home, Scope of Coverage and Contact Us) or on the scope page. Every opinion page carries one line:
     "Electronic decisions may contain computer-generated errors or other deviations from the official
-    version filed by the Supreme Court." Nothing here claims permission beyond robots.txt.
+    version filed by the Supreme Court." Nothing here claims permission beyond the terms, which were not found.
   * Opinion pages are plain HTML when asked with ?iframe=true; the full-text search page is JavaScript
     only (its results are not in the HTML we get), so it is not used. What is read instead are the
     court's date listings: /nmos/{nmsc|nmca}/en/{year}/nav_date.do, 25 opinions a page, newest first.

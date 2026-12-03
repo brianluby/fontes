@@ -8,7 +8,7 @@
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | فرنسا: Judilibre (الأحكام القضائية) وLégifrance (التشريعات) | فرنسا معطّلة. يعرضها `list_jurisdictions` على أنها غير نشطة. |
 | `WLM_US_GOVINFO_KEY` | الولايات المتحدة: بحث govinfo (آراء المحاكم الفيدرالية، Statutes at Large، القوانين العامة) | يستخدم Fontes المفتاح المشترك `DEMO_KEY`: نحو 10 عمليات بحث يوميًا لكل عنوان IP. فتح حكم معروف وUS Code لا يحتاجان إلى مفتاح. |
-| `WLM_US_COURTLISTENER_KEY` | محاكم الولايات الأمريكية (`us-states`): آراء المحاكم العليا ومحاكم الاستئناف في الولايات الخمسين كلها ومقاطعة كولومبيا (DC)، من CourtListener | آراء CourtListener معطّلة (يعرضها `list_jurisdictions` على أنها غير نشطة). تبقى محاكم Illinois وSouth Dakota وWashington وWest Virginia وVirginia، والقرارات الأقدم من سجل Lexifina، تجيب. |
+| `WLM_US_COURTLISTENER_KEY` | محاكم الولايات الأمريكية (`us-states`): آراء المحاكم العليا ومحاكم الاستئناف في الولايات الخمسين كلها ومقاطعة كولومبيا (DC)، من CourtListener | آراء CourtListener معطّلة (يعرضها `list_jurisdictions` على أنها غير نشطة). تبقى محاكم Illinois وSouth Dakota وWashington وWest Virginia وVirginia ومونتانا ومين وآيوا ونيو مكسيكو ورود آيلاند ومقاطعة كولومبيا وكولورادو وكونيتيكت وأوهايو ووايومينغ وديلاوير، والقرارات الأقدم من سجل Lexifina، تجيب. |
 | `WLM_NZ_LEGISLATION_KEY` | نيوزيلندا: التشريعات من Parliamentary Counsel Office (legislation.govt.nz)، الناشر الرسمي | ما زالت نيوزيلندا تجيب من سجل Lexifina كما من قبل (وليس الناشر الرسمي، وقد تتأخر عنه). |
 | `WLM_NZ_OPENLAW_KEY` | أحكام المحاكم النيوزيلندية من OpenLaw NZ (غير رسمي؛ تنطبق شروط OpenLaw؛ استخدام غير تجاري). تنتهي النسخة في يناير 2024 (استئنافات ACC لدى المحكمة المحلية: أغسطس 2019) | أحكام المحاكم النيوزيلندية متوقفة. |
 | `WLM_US_NY_KEY` | تشريعات نيويورك (NYS Laws) من موقع NY Senate Open Legislation، legislation.nysenate.gov | تواصل قوانين نيويورك الإجابة من سجل Lexifina، وليس من الناشر الرسمي، وقد تتأخر عنه. |
@@ -177,7 +177,7 @@
 هذا ليس مفتاح API، ولا تضبطه أداة التثبيت. **اضبطه فقط إذا كنت تملك ذلك
 الإذن بنفسك.**
 
-بعض المصادر معطّلة افتراضيًا لأن شروطها، أو ملف robots.txt لصفحة الويب، يحظر الاستخدام الآلي دون
+بعض المصادر معطّلة افتراضيًا لأن شروطها المكتوبة تحظر الاستخدام الآلي دون
 إذن. إذا كان لديك إذن من الناشر، ففعّل المصدر بإضافة رمزه إلى
 `WLM_PERMITTED`، مفصولًا بفواصل، في كتلة `env`: `"WLM_PERMITTED": "in,de"`.
 
@@ -192,5 +192,5 @@
 | `mu` | موريشيوس: المحكمة العليا (supremecourt.govmu.org) |
 | `sg` | سنغافورة: أحكام المحاكم (elitigation.sg) |
 
-بدون إذن، يقول Fontes: `Off by default (<code>): the terms or robots.txt of ... forbid
+بدون إذن، يقول Fontes: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

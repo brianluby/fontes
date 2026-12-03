@@ -63,7 +63,7 @@
  "bug_why_http": "il servizio di segnalazione ha risposto HTTP {status}",
  "bug_why_no_dialog": "questa app non può chiederle una conferma",
  "bug_sent": "Inviata. Grazie.",
- "mcpb_description": "Decisioni giudiziarie e normativa dai siti web di governi e organi giurisdizionali in 125 giurisdizioni, ottenute in tempo reale, con un link all'originale. Le versioni passate delle leggi e altri 91 paesi provengono dalla raccolta di Lexifina (non l'editore ufficiale).",
+ "mcpb_description": "Decisioni giudiziarie e normativa dai siti web di governi e organi giurisdizionali in 130 giurisdizioni, ottenute in tempo reale, con un link all'originale. Le versioni passate delle leggi e altri 86 paesi provengono dalla raccolta di Lexifina (non l'editore ufficiale).",
  "mcpb_long_description": "Fontes recupera sentenze e normativa in tempo reale da fonti ufficiali nel momento in cui lei lo chiede, e ogni risultato rimanda all'originale. Questa estensione è un piccolo programma di avvio: al primo avvio scarica Fontes da PyPI con uv, e in seguito lo mantiene aggiornato una volta al giorno in background, tornando sempre all'ultima versione che ha funzionato.",
  "mcpb_keywords": "diritto,giurisprudenza,normativa,ricerca giuridica,fonti ufficiali",
  "mcpb_tool_list_jurisdictions": "Elenca le giurisdizioni coperte, con le loro fonti, strumenti e filtri.",

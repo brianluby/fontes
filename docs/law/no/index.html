@@ -41,14 +41,14 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <li><a href="https://www.domstol.no/no/hoyesterett/avgjorelser/">Domstoladministrasjonen: domstol.no, Høyesterett decision pages (summaries)</a>: case law</li>
 </ul>
 <h2>What it covers</h2>
-<p>Supreme Court only, and only the court&#x27;s own summary page per decision: the full judgment PDFs and Lovdata (all legislation and lower courts) disallow automated access in robots.txt.</p>
+<p>Supreme Court only, and only the court&#x27;s own summary page per decision: the full judgment PDFs and Lovdata (all legislation and lower courts) are not read: their robots.txt disallows them (information, not applied) and no adapter is built.</p>
 <h2>What it does not cover</h2>
 <ul>
-<li>Legislation (Lovdata, https://lovdata.no/ ; a statute is at https://lovdata.no/dokument/NL/lov/YYYY-MM-DD-NN, e.g. arbeidsmiljøloven lov/2005-06-17-62, straffeloven lov/2005-05-20-28, personopplysningsloven lov/2018-06-15-38): not fetched here, robots.txt disallows (lovdata.no and api.lovdata.no &#x27;Disallow: /&#x27;); open those pages in a browser</li>
-<li>Appeal and district court case law (Lovdata): robots.txt disallows; the per-document API is paid</li>
-<li>Full Supreme Court judgment texts (PDFs under /globalassets/): robots.txt disallows; summary page only</li>
+<li>Legislation (Lovdata, https://lovdata.no/ ; a statute is at https://lovdata.no/dokument/NL/lov/YYYY-MM-DD-NN, e.g. arbeidsmiljøloven lov/2005-06-17-62, straffeloven lov/2005-05-20-28, personopplysningsloven lov/2018-06-15-38): no adapter built yet; robots.txt disallows (lovdata.no and api.lovdata.no &#x27;Disallow: /&#x27;; information, not applied); open those pages in a browser</li>
+<li>Appeal and district court case law (Lovdata): robots.txt disallows (information, not applied); the per-document API is paid</li>
+<li>Full Supreme Court judgment texts (PDFs under /globalassets/): robots.txt disallows (information, not applied); no adapter built; summary page only</li>
 <li>Supreme Court decisions before 2000: not on domstol.no; other sources not researched yet</li>
-<li>Full-text search: domstol.no /api and /Util are disallowed by robots.txt; search matches URL slugs only</li>
+<li>Full-text search: domstol.no /api and /Util are disallowed by robots.txt (information, not applied); search matches URL slugs only</li>
 </ul>
 <h2>Past versions</h2>
 <p><code>get_law_on_date</code> and <code>get_law_history</code> read Lexifina's record (not the official publisher).</p>

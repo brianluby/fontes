@@ -8,7 +8,7 @@ Bal all Quell a Fontes funktionéiert ouni Schlëssel. Véier brauchen e gratis 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frankräich: Judilibre (Geriichtsentscheedungen) a Légifrance (Gesetzgebung) | Frankräich ass aus. `list_jurisdictions` weist et als inaktiv. |
 | `WLM_US_GOVINFO_KEY` | Vereenegt Staaten: Sich a govinfo (Uerteeler vu Bundesgeriichter, Statutes at Large, public laws) | Fontes benotzt de gedeelten `DEMO_KEY`: ongeféier 10 Sichen den Dag pro IP-Adress. Fir eng bekannt Entscheedung opzemaachen a fir den US Code brauch een kee Schlëssel. |
-| `WLM_US_COURTLISTENER_KEY` | US-Staatsgeriichter (`us-states`): Uerteeler vun den ieweschte Geriichter an Appellgeriichter vun allen 50 Staaten an dem DC, vu CourtListener | CourtListener-Uerteeler sinn aus (`list_jurisdictions` weist se als inaktiv). D'Geriichter vun Illinois, South Dakota, Washington, West Virginia a Virginia, souwéi eeler Entscheedungen aus dem Lexifina-Rekord, äntwerten nach ëmmer. |
+| `WLM_US_COURTLISTENER_KEY` | US-Staatsgeriichter (`us-states`): Uerteeler vun den ieweschte Geriichter an Appellgeriichter vun allen 50 Staaten an dem DC, vu CourtListener | CourtListener-Uerteeler sinn aus (`list_jurisdictions` weist se als inaktiv). D'Geriichter vun Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, District of Columbia, Colorado, Connecticut, Ohio, Wyoming a Delaware, souwéi eeler Entscheedungen aus dem Lexifina-Rekord, äntwerten nach ëmmer. |
 | `WLM_NZ_LEGISLATION_KEY` | Neiseeland: Gesetzgebung vum Parliamentary Counsel Office (legislation.govt.nz), dem offiziellen Editeur | Neiseeland äntwert wéi virdrun aus dem Lexifina-Rekord (net den offiziellen Editeur, a kann hannendrun sinn) |
 | `WLM_NZ_OPENLAW_KEY` | Geriichtsentscheedungen aus Neiseeland vum OpenLaw NZ (net offiziell; d'Konditioune vun OpenLaw gëllen; net kommerziell Notzung). D'Kopie endt am Januar 2024 (ACC-Rekursen beim District Court: August 2019) | Geriichtsentscheedungen aus Neiseeland sinn aus. |
 | `WLM_US_NY_KEY` | New York: Gesetzgebung (NYS Laws) vun der NY Senate Open Legislation-Säit, legislation.nysenate.gov | New York äntwert wéi virdrun aus dem Lexifina-Rekord (net den offiziellen Editeur, a kann hannendrun sinn). |
@@ -193,10 +193,7 @@ En eidele Wäert gëllt als kee Schlëssel.
 Dat ass keen API-Schlëssel, an den Installatiounsprogramm setzt en net. **Setzt en just, wann Dir
 dës Erlaabnes selwer hutt.**
 
-E puer Quelle sinn standardméisseg aus, well hir Konditiounen, oder de robots.txt vun enger Websäit, eng automatiséiert
-Notzung ouni Erlaabnes verbidden. Wann Dir d'Erlaabnes vum Editeur hutt, schalt eng Quell an,
-andeems Dir hire Code, mat Kommaen getrennt, an `WLM_PERMITTED` am `env`-Block derbäisetzt:
-`"WLM_PERMITTED": "in,de"`.
+E puer Quellen sinn standardméisseg aus, well hir schrëftlech Konditiounen automatiséiert Notzung ouni Erlaabnes verbidden. Wann Dir eng Erlaabnes vum Editeur hutt, schalt eng Quell un andeems Dir hire Code an `WLM_PERMITTED` setzt, mat Komma getrennt, am `env`-Block: `"WLM_PERMITTED": "in,de"`.
 
 | Code | Quell |
 |---|---|
@@ -209,5 +206,5 @@ andeems Dir hire Code, mat Kommaen getrennt, an `WLM_PERMITTED` am `env`-Block d
 | `mu` | Mauritius: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapur: Geriichtsuerteeler (elitigation.sg) |
 
-Ouni Erlaabnes seet Fontes: `Off by default (<code>): the terms or robots.txt of ... forbid
+Ouni Erlaabnes seet Fontes: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

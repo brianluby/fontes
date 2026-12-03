@@ -25,6 +25,7 @@
   "ru",
   "de",
   "ja",
+  "sw",
   "vi",
   "ta",
   "fa",
@@ -89,7 +90,8 @@
   "lb",
   "dz",
   "dv",
-  "is"
+  "is",
+  "mi"
  ],
  "tier1": [
   "en",
@@ -109,6 +111,7 @@
   "ru",
   "de",
   "ja",
+  "sw",
   "vi",
   "ta",
   "fa",
@@ -173,7 +176,8 @@
   "lb",
   "dz",
   "dv",
-  "is"
+  "is",
+  "mi"
  ],
  "rtl": [
   "ar",
@@ -227,16 +231,20 @@
     "mt",
     "mu",
     "ng",
+    "nz",
     "ph",
     "pk",
     "rw",
     "sc",
     "sg",
     "tt",
+    "tz",
     "untc",
     "us",
     "us-states",
-    "wto"
+    "wto",
+    "za",
+    "zm"
    ],
    "cldr_rank": 1
   },
@@ -302,6 +310,7 @@
     "gt",
     "hn",
     "icsid",
+    "mx",
     "pa",
     "pe",
     "py",
@@ -430,7 +439,7 @@
    "jurisdictions": [
     "id"
    ],
-   "cldr_rank": 11
+   "cldr_rank": 12
   },
   {
    "code": "ur",
@@ -464,7 +473,7 @@
    "jurisdictions": [
     "tr"
    ],
-   "cldr_rank": 17
+   "cldr_rank": 18
   },
   {
    "code": "pt-PT",
@@ -486,7 +495,7 @@
     "mz",
     "pt"
    ],
-   "cldr_rank": 21
+   "cldr_rank": 22
   },
   {
    "code": "ru",
@@ -526,7 +535,7 @@
     "li",
     "lu"
    ],
-   "cldr_rank": 12
+   "cldr_rank": 13
   },
   {
    "code": "ja",
@@ -543,7 +552,24 @@
    "jurisdictions": [
     "jp"
    ],
-   "cldr_rank": 13
+   "cldr_rank": 14
+  },
+  {
+   "code": "sw",
+   "name": "Swahili",
+   "autonym": "Kiswahili",
+   "script": "Latn",
+   "rtl": false,
+   "non_latin": false,
+   "tier": 2,
+   "required": true,
+   "top10_world": false,
+   "cldr_speakers_estimate": 194102079,
+   "ethnologue_2026_total_millions": null,
+   "jurisdictions": [
+    "tz"
+   ],
+   "cldr_rank": 11
   },
   {
    "code": "vi",
@@ -560,7 +586,7 @@
    "jurisdictions": [
     "vn"
    ],
-   "cldr_rank": 14
+   "cldr_rank": 15
   },
   {
    "code": "ta",
@@ -577,7 +603,7 @@
    "jurisdictions": [
     "sg"
    ],
-   "cldr_rank": 15
+   "cldr_rank": 16
   },
   {
    "code": "fa",
@@ -594,7 +620,7 @@
    "jurisdictions": [
     "af"
    ],
-   "cldr_rank": 16
+   "cldr_rank": 17
   },
   {
    "code": "fil",
@@ -611,7 +637,7 @@
    "jurisdictions": [
     "ph"
    ],
-   "cldr_rank": 18
+   "cldr_rank": 19
   },
   {
    "code": "it",
@@ -630,7 +656,7 @@
     "eu",
     "it"
    ],
-   "cldr_rank": 19
+   "cldr_rank": 20
   },
   {
    "code": "ps",
@@ -647,7 +673,7 @@
    "jurisdictions": [
     "af"
    ],
-   "cldr_rank": 20
+   "cldr_rank": 21
   },
   {
    "code": "pl",
@@ -665,7 +691,7 @@
     "eu",
     "pl"
    ],
-   "cldr_rank": 22
+   "cldr_rank": 23
   },
   {
    "code": "am",
@@ -682,7 +708,7 @@
    "jurisdictions": [
     "et"
    ],
-   "cldr_rank": 23
+   "cldr_rank": 24
   },
   {
    "code": "zh-Hant",
@@ -700,7 +726,7 @@
     "hk",
     "tw"
    ],
-   "cldr_rank": 24
+   "cldr_rank": 25
   },
   {
    "code": "my",
@@ -717,7 +743,7 @@
    "jurisdictions": [
     "mm"
    ],
-   "cldr_rank": 25
+   "cldr_rank": 26
   },
   {
    "code": "ms",
@@ -734,7 +760,7 @@
    "jurisdictions": [
     "sg"
    ],
-   "cldr_rank": 26
+   "cldr_rank": 27
   },
   {
    "code": "nl",
@@ -753,7 +779,7 @@
     "nl",
     "sr"
    ],
-   "cldr_rank": 27
+   "cldr_rank": 28
   },
   {
    "code": "uz",
@@ -770,7 +796,7 @@
    "jurisdictions": [
     "uz"
    ],
-   "cldr_rank": 28
+   "cldr_rank": 29
   },
   {
    "code": "yo",
@@ -787,7 +813,7 @@
    "jurisdictions": [
     "ng"
    ],
-   "cldr_rank": 29
+   "cldr_rank": 30
   },
   {
    "code": "mg",
@@ -804,7 +830,7 @@
    "jurisdictions": [
     "mg"
    ],
-   "cldr_rank": 30
+   "cldr_rank": 31
   },
   {
    "code": "ne",
@@ -821,7 +847,7 @@
    "jurisdictions": [
     "np"
    ],
-   "cldr_rank": 31
+   "cldr_rank": 32
   },
   {
    "code": "ro",
@@ -840,7 +866,7 @@
     "md",
     "ro"
    ],
-   "cldr_rank": 32
+   "cldr_rank": 33
   },
   {
    "code": "km",
@@ -857,7 +883,7 @@
    "jurisdictions": [
     "kh"
    ],
-   "cldr_rank": 33
+   "cldr_rank": 34
   },
   {
    "code": "nan-Hant",
@@ -874,7 +900,7 @@
    "jurisdictions": [
     "tw"
    ],
-   "cldr_rank": 34
+   "cldr_rank": 35
   },
   {
    "code": "sv",
@@ -893,7 +919,7 @@
     "fi",
     "se"
    ],
-   "cldr_rank": 35
+   "cldr_rank": 36
   },
   {
    "code": "cs",
@@ -911,7 +937,7 @@
     "cz",
     "eu"
    ],
-   "cldr_rank": 36
+   "cldr_rank": 37
   },
   {
    "code": "wo",
@@ -928,7 +954,7 @@
    "jurisdictions": [
     "sn"
    ],
-   "cldr_rank": 37
+   "cldr_rank": 38
   },
   {
    "code": "hu",
@@ -946,7 +972,7 @@
     "eu",
     "hu"
    ],
-   "cldr_rank": 38
+   "cldr_rank": 39
   },
   {
    "code": "el",
@@ -964,7 +990,7 @@
     "eu",
     "gr"
    ],
-   "cldr_rank": 39
+   "cldr_rank": 40
   },
   {
    "code": "rw",
@@ -981,7 +1007,7 @@
    "jurisdictions": [
     "rw"
    ],
-   "cldr_rank": 40
+   "cldr_rank": 41
   },
   {
    "code": "qu",
@@ -1000,7 +1026,7 @@
     "ec",
     "pe"
    ],
-   "cldr_rank": 41
+   "cldr_rank": 42
   },
   {
    "code": "tg",
@@ -1017,7 +1043,7 @@
    "jurisdictions": [
     "tj"
    ],
-   "cldr_rank": 42
+   "cldr_rank": 43
   },
   {
    "code": "az",
@@ -1034,7 +1060,7 @@
    "jurisdictions": [
     "az"
    ],
-   "cldr_rank": 43
+   "cldr_rank": 44
   },
   {
    "code": "ht",
@@ -1051,7 +1077,7 @@
    "jurisdictions": [
     "ht"
    ],
-   "cldr_rank": 44
+   "cldr_rank": 45
   },
   {
    "code": "he",
@@ -1068,7 +1094,7 @@
    "jurisdictions": [
     "il"
    ],
-   "cldr_rank": 45
+   "cldr_rank": 46
   },
   {
    "code": "ca",
@@ -1085,7 +1111,7 @@
    "jurisdictions": [
     "ad"
    ],
-   "cldr_rank": 46
+   "cldr_rank": 47
   },
   {
    "code": "sr-Latn",
@@ -1105,7 +1131,7 @@
     "rs",
     "xk"
    ],
-   "cldr_rank": 47
+   "cldr_rank": 48
   },
   {
    "code": "bg",
@@ -1123,7 +1149,7 @@
     "bg",
     "eu"
    ],
-   "cldr_rank": 48
+   "cldr_rank": 49
   },
   {
    "code": "da",
@@ -1141,7 +1167,7 @@
     "dk",
     "eu"
    ],
-   "cldr_rank": 49
+   "cldr_rank": 50
   },
   {
    "code": "sr",
@@ -1160,7 +1186,7 @@
     "rs",
     "xk"
    ],
-   "cldr_rank": 50
+   "cldr_rank": 51
   },
   {
    "code": "tk",
@@ -1177,7 +1203,7 @@
    "jurisdictions": [
     "tm"
    ],
-   "cldr_rank": 51
+   "cldr_rank": 52
   },
   {
    "code": "sk",
@@ -1195,7 +1221,7 @@
     "eu",
     "sk"
    ],
-   "cldr_rank": 52
+   "cldr_rank": 53
   },
   {
    "code": "sq",
@@ -1213,7 +1239,7 @@
     "al",
     "xk"
    ],
-   "cldr_rank": 53
+   "cldr_rank": 54
   },
   {
    "code": "hr",
@@ -1232,7 +1258,7 @@
     "eu",
     "hr"
    ],
-   "cldr_rank": 54
+   "cldr_rank": 55
   },
   {
    "code": "fi",
@@ -1250,7 +1276,7 @@
     "eu",
     "fi"
    ],
-   "cldr_rank": 55
+   "cldr_rank": 56
   },
   {
    "code": "ckb",
@@ -1267,7 +1293,7 @@
    "jurisdictions": [
     "iq"
    ],
-   "cldr_rank": 56
+   "cldr_rank": 57
   },
   {
    "code": "nb",
@@ -1284,7 +1310,7 @@
    "jurisdictions": [
     "no"
    ],
-   "cldr_rank": 57
+   "cldr_rank": 58
   },
   {
    "code": "lo",
@@ -1301,7 +1327,7 @@
    "jurisdictions": [
     "la"
    ],
-   "cldr_rank": 58
+   "cldr_rank": 59
   },
   {
    "code": "uz-Cyrl",
@@ -1318,7 +1344,7 @@
    "jurisdictions": [
     "uz"
    ],
-   "cldr_rank": 59
+   "cldr_rank": 60
   },
   {
    "code": "hy",
@@ -1335,7 +1361,7 @@
    "jurisdictions": [
     "am"
    ],
-   "cldr_rank": 60
+   "cldr_rank": 61
   },
   {
    "code": "gn",
@@ -1352,7 +1378,7 @@
    "jurisdictions": [
     "py"
    ],
-   "cldr_rank": 61
+   "cldr_rank": 62
   },
   {
    "code": "ka",
@@ -1369,7 +1395,7 @@
    "jurisdictions": [
     "ge"
    ],
-   "cldr_rank": 62
+   "cldr_rank": 63
   },
   {
    "code": "bs",
@@ -1386,7 +1412,7 @@
    "jurisdictions": [
     "ba"
    ],
-   "cldr_rank": 63
+   "cldr_rank": 64
   },
   {
    "code": "bs-Cyrl",
@@ -1403,7 +1429,7 @@
    "jurisdictions": [
     "ba"
    ],
-   "cldr_rank": 64
+   "cldr_rank": 65
   },
   {
    "code": "zgh",
@@ -1420,7 +1446,7 @@
    "jurisdictions": [
     "ma"
    ],
-   "cldr_rank": 65
+   "cldr_rank": 66
   },
   {
    "code": "mn",
@@ -1437,7 +1463,7 @@
    "jurisdictions": [
     "mn"
    ],
-   "cldr_rank": 66
+   "cldr_rank": 67
   },
   {
    "code": "ay",
@@ -1454,7 +1480,7 @@
    "jurisdictions": [
     "bo"
    ],
-   "cldr_rank": 67
+   "cldr_rank": 68
   },
   {
    "code": "ky",
@@ -1471,7 +1497,7 @@
    "jurisdictions": [
     "kg"
    ],
-   "cldr_rank": 68
+   "cldr_rank": 69
   },
   {
    "code": "hak-Hant",
@@ -1488,7 +1514,7 @@
    "jurisdictions": [
     "tw"
    ],
-   "cldr_rank": 69
+   "cldr_rank": 70
   },
   {
    "code": "lt",
@@ -1505,7 +1531,7 @@
    "jurisdictions": [
     "eu"
    ],
-   "cldr_rank": 70
+   "cldr_rank": 71
   },
   {
    "code": "sl",
@@ -1523,7 +1549,7 @@
     "eu",
     "si"
    ],
-   "cldr_rank": 71
+   "cldr_rank": 72
   },
   {
    "code": "nn",
@@ -1540,7 +1566,7 @@
    "jurisdictions": [
     "no"
    ],
-   "cldr_rank": 72
+   "cldr_rank": 73
   },
   {
    "code": "ga",
@@ -1558,7 +1584,7 @@
     "eu",
     "ie"
    ],
-   "cldr_rank": 73
+   "cldr_rank": 74
   },
   {
    "code": "lv",
@@ -1576,7 +1602,7 @@
     "eu",
     "lv"
    ],
-   "cldr_rank": 74
+   "cldr_rank": 75
   },
   {
    "code": "et",
@@ -1594,7 +1620,7 @@
     "ee",
     "eu"
    ],
-   "cldr_rank": 75
+   "cldr_rank": 76
   },
   {
    "code": "mt",
@@ -1612,7 +1638,7 @@
     "eu",
     "mt"
    ],
-   "cldr_rank": 76
+   "cldr_rank": 77
   },
   {
    "code": "lb",
@@ -1629,7 +1655,7 @@
    "jurisdictions": [
     "lu"
    ],
-   "cldr_rank": 77
+   "cldr_rank": 78
   },
   {
    "code": "dz",
@@ -1646,7 +1672,7 @@
    "jurisdictions": [
     "bt"
    ],
-   "cldr_rank": 78
+   "cldr_rank": 79
   },
   {
    "code": "dv",
@@ -1663,7 +1689,7 @@
    "jurisdictions": [
     "mv"
    ],
-   "cldr_rank": 79
+   "cldr_rank": 80
   },
   {
    "code": "is",
@@ -1680,7 +1706,24 @@
    "jurisdictions": [
     "is"
    ],
-   "cldr_rank": 80
+   "cldr_rank": 81
+  },
+  {
+   "code": "mi",
+   "name": "Māori",
+   "autonym": "Māori",
+   "script": "Latn",
+   "rtl": false,
+   "non_latin": false,
+   "tier": 2,
+   "required": true,
+   "top10_world": false,
+   "cldr_speakers_estimate": 144514,
+   "ethnologue_2026_total_millions": null,
+   "jurisdictions": [
+    "nz"
+   ],
+   "cldr_rank": 82
   }
  ],
  "jurisdictions": {
@@ -2362,6 +2405,13 @@
    "basis": "CLDR officialStatus",
    "territory": "MV"
   },
+  "mx": {
+   "languages": [
+    "es"
+   ],
+   "basis": "CLDR officialStatus",
+   "territory": "MX"
+  },
   "mz": {
    "languages": [
     "pt-PT"
@@ -2398,6 +2448,14 @@
    ],
    "basis": "CLDR officialStatus",
    "territory": "NP"
+  },
+  "nz": {
+   "languages": [
+    "en",
+    "mi"
+   ],
+   "basis": "CLDR officialStatus",
+   "territory": "NZ"
   },
   "pa": {
    "languages": [
@@ -2574,6 +2632,14 @@
    "basis": "CLDR officialStatus",
    "territory": "TW"
   },
+  "tz": {
+   "languages": [
+    "en",
+    "sw"
+   ],
+   "basis": "CLDR officialStatus",
+   "territory": "TZ"
+  },
   "untc": {
    "languages": [
     "ar",
@@ -2637,6 +2703,20 @@
    ],
    "basis": "CLDR officialStatus",
    "territory": "XK"
+  },
+  "za": {
+   "languages": [
+    "en"
+   ],
+   "basis": "CLDR officialStatus",
+   "territory": "ZA"
+  },
+  "zm": {
+   "languages": [
+    "en"
+   ],
+   "basis": "CLDR officialStatus",
+   "territory": "ZM"
   }
  },
  "dropped": [

@@ -16,8 +16,9 @@ Gotchas this code encodes:
   * The Constitution (id "cons") is a hand-made HTML page at /eli/cons/en/html, no XML: parts
     are <h3>, unnumbered sub-headings <h4>-<h6>, articles anchored articleN; two article
     headings are malformed on the site (19, 44). Labels are 'article/N' and 'preamble'.
-  * Case law: judgments.courts.ie robots.txt is `Disallow: /`; BAILII Ireland is behind an
-    anti-bot wall. Both are left out.
+  * Case law: judgments.courts.ie robots.txt is `Disallow: /` (information, not applied) and its re-use page
+    says the Courts Service may block automated agents under the Robots Exclusion Protocol and that re-users must
+    apply the same restrictions; BAILII Ireland is behind an anti-bot wall. Both are left out.
 """
 from __future__ import annotations
 
@@ -520,11 +521,11 @@ class Ireland(Jurisdiction):
              "'2014/act/30'; the Constitution is 'cons' (provisions 'article/40', 'preamble'); "
              "provisions 'section/2', 'schedule/1'. Pre-1922 Acts as published on eISB. Acts use the LRC Revised Act (consolidated) "
              "when one exists, else the text as enacted; each text says which. S.I.s: as made, "
-             "full text only. No case law: judgments.courts.ie robots.txt disallows all crawling. "
+             "full text only. No case law: judgments.courts.ie robots.txt is Disallow: / (information), and its re-use page says the Courts Service may block automated agents under the Robots Exclusion Protocol and that re-users must apply the same restrictions. "
              "Employment decisions (unfair dismissal etc.) are published by the Workplace Relations "
              "Commission (workplacerelations.ie) and the Labour Court; neither is wired here.")
     gaps = (
-        "Case law (judgments.courts.ie): robots.txt disallows (`Disallow: /`); BAILII Ireland: bot check / blocks our client",
+        "Case law (judgments.courts.ie): robots.txt is `Disallow: /` (information); its re-use page ties automated access to the Robots Exclusion Protocol (not used until clarified); BAILII Ireland: bot check / blocks our client",
         "Employment decisions (unfair dismissal etc.): Workplace Relations Commission and Labour Court, "
         "workplacerelations.ie (not wired; search there directly)",
         "Consolidated text of Acts the LRC has not revised: not published online (eISB has them as enacted only)",

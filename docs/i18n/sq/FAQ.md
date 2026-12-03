@@ -7,7 +7,7 @@
 Një server MCP falas dhe me burim të hapur (Apache 2.0). Ai i lejon çdo aplikacioni që flet Model
 Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI dhe të tjerë) të kërkojë vendime
 gjyqësore dhe legjislacion drejtpërdrejt në faqet e internetit të gjykatave dhe të institucioneve
-shtetërore në 125 juridiksione dhe gjykata ndërkombëtare, plus 91 vende të tjera përmes regjistrit të Lexifina (shihni më poshtë). Çdo rezultat
+shtetërore në 130 juridiksione dhe gjykata ndërkombëtare, plus 86 vende të tjera përmes regjistrit të Lexifina (shihni më poshtë). Çdo rezultat
 emërton burimin e vet dhe lidhet me origjinalin.
 
 ## A janë tekstet zyrtare?
@@ -25,11 +25,11 @@ citoni çfarëdo, kontrolloni botimin zyrtar. Tabela e mbulimit në [README](REA
 
 ## Cilat juridiksione mbulon, dhe sa mirë?
 
-125 adaptues: 108 shtete anëtare të OKB-së, Hong Kongu, Kosova, Palestina, Tajvani, DIFC Courts, gjykatat shtetërore të SHBA-së dhe 11 gjykata dhe organe ndërkombëtare (si Gjykata Evropiane e të Drejtave të Njeriut, BE-ja,
+130 adaptues: 113 shtete anëtare të OKB-së, Hong Kongu, Kosova, Palestina, Tajvani, DIFC Courts, gjykatat shtetërore të SHBA-së dhe 11 gjykata dhe organe ndërkombëtare (si Gjykata Evropiane e të Drejtave të Njeriut, BE-ja,
 GJND-ja dhe OBT-ja).
 
 Mbulimi ndryshon shumë. Sipas një rregulli të rreptë (precedentët e gjykatës më të lartë të
-përgjithshme, ose kushtetuta dhe aktet primare, të arritura plotësisht), 72 nga 125 llogariten si
+përgjithshme, ose kushtetuta dhe aktet primare, të arritura plotësisht), 72 nga 130 llogariten si
 të mbuluara. [COVERAGE.md](../../COVERAGE.md) liston, për çdo juridiksion, çfarë arrin Fontes, çfarë
 nuk arrin dhe pse.
 
@@ -43,7 +43,7 @@ Për pothuajse çdo juridiksion, jo. Disa burime kërkojnë një çelës falas: 
 - **Shtetet e Bashkuara:** opsional. Kërkimi i praktikës gjyqësore funksionon pa çelës, por çelësi
   demo i përbashkët lejon vetëm rreth 10 kërkime në ditë për adresë IP. Një çelës falas
   api.data.gov në `WLM_US_GOVINFO_KEY` e rrit këtë kufi.
-- **Gjykatat shtetërore të SHBA-së:** pjesërisht. Opinionet e gjykatave supreme dhe të apelit të shteteve (`us-states`) vijnë nga CourtListener pasi të vendosni `WLM_US_COURTLISTENER_KEY` me token-in tuaj falas API. Gjykatat e Illinois-it, Dakotës së Jugut, Washington-it, West Virginia-s dhe Virginia-s lexohen drejtpërdrejt nga faqet e gjykatave, ndërsa vendimet më të vjetra vijnë nga regjistri i Lexifina-s, pa çelës. CourtListener drejtohet nga organizata jofitimprurëse Free Law Project; nuk është burim zyrtar, dhe çdo përgjigje e thotë këtë.
+- **Gjykatat shtetërore të SHBA-së:** pjesërisht. Opinionet e gjykatave supreme dhe të apelit të shteteve (`us-states`) vijnë nga CourtListener pasi të vendosni `WLM_US_COURTLISTENER_KEY` me token-in tuaj falas API. Gjykatat e Illinois-it, Dakotës së Jugut, Washington-it, West Virginia, Virginia, Montana, Maine, Iowa, Nju Meksiko, Rhode Island, Distrikti i Kolumbisë, Kolorado, Konektikat, Ohajo, Uajoming dhe Delaver-s lexohen drejtpërdrejt nga faqet e gjykatave, ndërsa vendimet më të vjetra vijnë nga regjistri i Lexifina-s, pa çelës. CourtListener drejtohet nga organizata jofitimprurëse Free Law Project; nuk është burim zyrtar, dhe çdo përgjigje e thotë këtë.
 - **Zelanda e Re:** opsionale. Pa çelës, legjislacioni i Zelandës së Re vazhdon të përgjigjet nga regjistri i Lexifina-s, si më parë. Me `WLM_NZ_LEGISLATION_KEY` (çelësi juaj falas nga Zyra e Këshilltarëve Ligjorë të Parlamentit, me email te contact@pco.govt.nz), Fontes e lexon nga legislation.govt.nz. Çelësi është personal dhe dërgohet vetëm te ai sajt dhe API-ja e tij.
 - **Zelanda e Re, vendime gjyqësore:** opsionale. Me `WLM_NZ_OPENLAW_KEY` (çelësin tuaj falas nga https://www.openlaw.nz/api-key), Fontes mund të kërkojë dhe të lexojë vendimet gjyqësore të Zelandës së Re nga OpenLaw NZ. Zbatohen kushtet e OpenLaw, përdorimi është jo-komercial dhe burimi është jozyrtar. Kopja mbaron në janar 2024 (ankimet e ACC në District Court: gusht 2019). Çelësi dërgohet vetëm te api.openlaw.nz.
 - **Legjislacioni i New York-ut:** opsional. New York-u ka nevojë për çelësin tuaj falas nga faqja NY Senate Open Legislation (legislation.nysenate.gov). Vendoseni si `WLM_US_NY_KEY` dhe Fontes lexon statutet e New York-ut nga ajo faqe; pa të, ato vazhdojnë t'i përgjigjen nga regjistri i Lexifina. Çelësi dërgohet në adresën e uebit te legislation.nysenate.gov, metoda e vetme e dokumentuar e API-t, dhe askund tjetër. Mirëmbajtësi i Fontes e lexoi faqen e kushteve të New York-ut më 2026-12-02 dhe nuk gjeti asgjë që kufizon këtë përdorim.
@@ -57,11 +57,11 @@ ndryshon (atëherë vendosni `WLM_PERMITTED=<codes>`).
 
 ## Nga vijnë versionet e mëparshme dhe vendet shtesë?
 
-Nga [Lexifina](https://github.com/lexifina/global-law), që mban ligjin e rreth 200 vendeve si histori git: çdo ndryshim është një commit i datës kur hyri në fuqi. Fontes e lexon përmes serverit falas të pritur të Lexifina. Dy mjete e përdorin atë: `get_law_on_date` (një dispozitë siç ishte në fuqi në një datë, edhe në të kaluarën, me ligjin që e ndryshoi së fundmi) dhe `get_law_history` (çdo ligj që ka ndryshuar një dispozitë, ose ndryshimi fjalë për fjalë midis dy datave). Fontes lexon gjithashtu 91 vende dhe territore të tjera në këtë mënyrë, vetëm për legjislacion (për shembull Afrika e Jugut, Kenia, Meksika, Zelanda e Re, Rusia, Koreja e Jugut, Belgjika, Lituania, Ukraina, Malajzia, Tajlanda dhe Arabia Saudite). Ato janë veçmas nga 125 adaptuesit me mbulim zyrtar live, dhe mbulimi për çdo vend ndryshon shumë (regjistri kombëtar i Kenias mban 9 akte). Aktet e Indisë vijnë gjithashtu nga regjistri i Lexifina, sepse kushtet e India Code ndalojnë aksesin e automatizuar; vendimet e Gjykatës së Lartë të saj janë live.
+Nga [Lexifina](https://github.com/lexifina/global-law), që mban ligjin e rreth 200 vendeve si histori git: çdo ndryshim është një commit i datës kur hyri në fuqi. Fontes e lexon përmes serverit falas të pritur të Lexifina. Dy mjete e përdorin atë: `get_law_on_date` (një dispozitë siç ishte në fuqi në një datë, edhe në të kaluarën, me ligjin që e ndryshoi së fundmi) dhe `get_law_history` (çdo ligj që ka ndryshuar një dispozitë, ose ndryshimi fjalë për fjalë midis dy datave). Fontes lexon gjithashtu 86 vende dhe territore të tjera në këtë mënyrë, vetëm për legjislacion (për shembull Ganë, Kenia, Sri-Lankë, Kazakistan, Rusia, Koreja e Jugut, Belgjika, Lituania, Ukraina, Malajzia, Tajlanda dhe Arabia Saudite). Ato janë veçmas nga 130 adaptuesit me mbulim zyrtar live, dhe mbulimi për çdo vend ndryshon shumë (regjistri kombëtar i Kenias mban 9 akte). Aktet e Indisë vijnë gjithashtu nga regjistri i Lexifina, sepse kushtet e India Code ndalojnë aksesin e automatizuar; vendimet e Gjykatës së Lartë të saj janë live.
 
-Lexifina nuk është botuesi zyrtar, dhe regjistri i saj nuk është live: Lexifina e rikontrollon çdo vend herë pas here, dhe raporti i vet më 2026-11-26 numëroi 338 nga 383 organe kombëtare të ligjit si të pakontrolluara në 7 ditët e fundit. Çdo përgjigje emëron Lexifina si burim, lidh faqen e botuesit zyrtar dhe thotë sa shkon regjistri.
+Lexifina nuk është botuesi zyrtar, dhe regjistri i saj nuk është live: Lexifina e rikontrollon çdo vend herë pas here. Çdo përgjigje emëron Lexifina si burim, lidh faqen e botuesit zyrtar dhe thotë sa shkon regjistri.
 
-Lexifina mendon se tekstet zyrtare ligjore nuk mbrohen nga e drejta e autorit, ndaj në disa vende kopjon faqe, kushtet ose robots.txt e të cilave Fontes vetë i respekton. Fontes i respekton ende robots.txt për faqet e internetit dhe kushtet e secilit burim për gjithçka që merr vetë; ajo që vjen përmes Lexifina ndjek gjykimin e vet ligjor, të regjistruar për çdo vend në depot e tij. Disa e kufizojnë përdorimin (botuesi i Kenias: CC BY-NC). Fjalët tuaja të kërkimit, citimet dhe datat shkojnë për këto te serveri i Lexifina. Vendosni `WLM_LEXIFINA=0` për ta çaktivizuar. Serveri falas lejon 60 thirrje në minutë dhe 10.000 në ditë për çdo adresë interneti; pa çelës dhe pa llogari. Fontes nuk ka lidhje me Lexifina.
+Lexifina mendon se tekstet zyrtare ligjore nuk mbrohen nga e drejta e autorit, ndaj në disa vende kopjon faqe, kushtet e të cilave ndalojnë Fontes-in t'i përdorë. Fontes mban kushtet e shkruara dhe kufijtë e kërkesave të secilit burim për gjithçka që merr vetë; ajo që vjen përmes Lexifina ndjek gjykimin e vet ligjor, të regjistruar për çdo vend në depot e tij. Disa e kufizojnë përdorimin (botuesi i Kenias: CC BY-NC). Fjalët tuaja të kërkimit, citimet dhe datat shkojnë për këto te serveri i Lexifina. Vendosni `WLM_LEXIFINA=0` për ta çaktivizuar. Serveri falas lejon 60 thirrje në minutë dhe 10.000 në ditë për çdo adresë interneti; pa çelës dhe pa llogari. Fontes nuk ka lidhje me Lexifina.
 
 ## Çfarë del nga kompjuteri im?
 

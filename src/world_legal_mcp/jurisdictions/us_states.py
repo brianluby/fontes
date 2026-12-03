@@ -263,6 +263,11 @@ def _kind(mod) -> str:
     return "web copy" if _NOT_OFFICIAL.search(f"{src.name} {src.warning}") else "official"
 
 
+def _court_head(court) -> str:
+    """The label for a live court answer: 'Official' only when the court's SOURCE.official says so."""
+    return ("Official" if court.SOURCE.official else "Unofficial") + " court site, read live"
+
+
 def _official(mod, note: str = "") -> str:
     """Label for an answer read from the state's own site, by _kind."""
     src = mod.SOURCE
@@ -372,7 +377,7 @@ class UnitedStatesStates(Jurisdiction):
         refs = [str(h.id) for h in result.items] if search else [str(args[0])]
         used = []
         live = None
-        if search and "Official court site, read live" in result.note:   # the live court answered too, even if only record ids came back
+        if search and "court site, read live" in result.note:   # the live court answered too, even if only record ids came back
             live = next((m for m in us_courts.COURTS.values() if m.SOURCE.name in result.note), None)
             if live is not None:
                 used.append(live.SOURCE)
@@ -664,7 +669,7 @@ class UnitedStatesStates(Jurisdiction):
             for h in r.items:
                 if not str(h.id).startswith("us-court/"):
                     h.id = f"us-court/{slug}/{h.id}"
-            r.note = f"Official court site, read live: {court.SOURCE.name} ({court.SOURCE.url}). " + r.note
+            r.note = f"{_court_head(court)}: {court.SOURCE.name} ({court.SOURCE.url}). " + r.note
             if r.incomplete:   # the court's site has no text search: Lexifina's older decisions are searched too
                 await self._with_record(r, court, slug, query, limit, page, filters.get("court"))
             return r
@@ -773,7 +778,7 @@ class UnitedStatesStates(Jurisdiction):
             if court is None or getattr(court, "get_decision", None) is None:
                 raise BadRequest(f"no live court source for '{lm[1]}'.")
             d = await court.get_decision(lm[2])
-            d.metadata = {"Source": f"Official court site, read live: {court.SOURCE.name} ({court.SOURCE.url})",
+            d.metadata = {"Source": f"{_court_head(court)}: {court.SOURCE.name} ({court.SOURCE.url})",
                           **(d.metadata or {})}
             return d
         if ref.startswith("lexifina-court/"):

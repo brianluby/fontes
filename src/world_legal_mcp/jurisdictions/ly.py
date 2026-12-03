@@ -534,7 +534,7 @@ class Libya(Jurisdiction):
     gaps = (
         "Supreme Court archive before 2020: journal years 1-36 not online; years 37-50 sampled as "
          "scans (no OCR); the court's principles database (/principle, 8,240+ principles) is only "
-         "reachable through /api/, which robots.txt disallows",
+         "reachable through /api/, which robots.txt disallows (information, not applied); no adapter built yet",
         "Supreme Court journal volumes are whole PDFs (300-500 pages): no search inside them, "
          "two-column layout comes out interleaved",
         "Not in the MoJ selection (checked 2026-11-12): the Constitutional Declaration, the Penal "
@@ -542,11 +542,10 @@ class Libya(Jurisdiction):
          "commercial companies law",
         "Official Gazette and consolidated texts: not researched yet (only the MoJ's selection of"
          " ~190 acts as enacted)",
-        "Parliament acts (parliament.ly): robots.txt disallows every query string and /wp- (no "
-         "search)",
-        "Cabinet decisions (pm.gov.ly): robots.txt disallows /images/, where the documents sit",
+        "Parliament acts (parliament.ly): robots.txt disallows every query string and /wp- (information, not applied); no search adapter built",
+        "Cabinet decisions (pm.gov.ly): robots.txt disallows /images/, where the documents sit (information, not applied); no adapter built yet",
         "Scanned PDFs and image-only posts on aladel.gov.ly: scans only, no text",
-        "Private lawsociety.ly judgment database: robots.txt blocks its search API; terms page "
+        "Private lawsociety.ly judgment database: robots.txt disallows its search API (information, not applied); terms page "
          "behind a Cloudflare challenge",
     )
     samples = {"caselaw_query": "دستورية", "decision_id": "3b18df15-bc9c-499a-b7cb-a5f4f1f903ed",

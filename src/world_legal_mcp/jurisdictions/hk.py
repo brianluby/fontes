@@ -432,12 +432,12 @@ class HongKong(Jurisdiction):
     }
     min_interval = {"resource.data.one.gov.hk": 1.0}
     notes = ("Legislation only (current versions, English and Chinese) from DoJ HKeL open data. "
-             "No case law: the Judiciary's Legal Reference System and HKLII both forbid "
-             "automated access in robots.txt.")
+             "No case law: the Judiciary's Legal Reference System and HKLII disallow "
+             "automated access in robots.txt (information, not applied); no adapter has been built.")
     gaps = (
-        "Case law (Judiciary Legal Reference System, legalref.judiciary.hk): robots.txt disallows (`Disallow: /`)",
-        "HKLII case law (non-official): robots.txt disallows its /api data route",
-        "Verified copies with legal status and past versions (www.elegislation.gov.hk): robots.txt disallows; open data is current only",
+        "Case law (Judiciary Legal Reference System, legalref.judiciary.hk): robots.txt disallows (`Disallow: /`; information, not applied); no adapter built yet",
+        "HKLII case law (non-official): robots.txt disallows its /api data route (information, not applied); no adapter built yet",
+        "Verified copies with legal status and past versions (www.elegislation.gov.hk): robots.txt disallows (information, not applied); not built; open data is current only",
     )
     samples = {
         "legislation_query": "companies ordinance",

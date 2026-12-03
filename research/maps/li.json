@@ -14,11 +14,11 @@
       "via": null,
       "note": "robots.txt disallows (gerichtsentscheide.li, Disallow: /)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Gerichtsentscheidungen Liechtenstein (gerichtsentscheidungen.li / gerichtsentscheide.li)",
         "url": "https://www.gerichtsentscheidungen.li/",
         "evidence": "fetched 2026-11-07: gerichtsentscheidungen.li/robots.txt = 'User-agent: * / Disallow: /'",
-        "note": "robots.txt 'Disallow: /' on both decision portals; StGH decisions only there"
+        "note": "robots.txt 'Disallow: /' on both decision portals; StGH decisions only there; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -30,11 +30,11 @@
       "via": "Fürstlicher Oberster Gerichtshof – Entscheidungen (www.ogh.li)",
       "note": "230 OGH decisions 2020-2025 with full-text PDF, as posted on ogh.li (counted 2026-11-10: 2020 3, 2021 36, 2022 40, 2023 48, 2024 66, 2025 37). Missing: everything before mid-2020 and any 2026+ decisions (ogh.li links those to the robots-blocked portal), and decisions the court did not post; search is over case number, tags and cited norms, not full text",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Gerichtsentscheidungen Liechtenstein (gerichtsentscheidungen.li / gerichtsentscheide.li)",
         "url": "https://www.gerichtsentscheidungen.li/",
         "evidence": "fetched 2026-11-10: robots.txt 'User-agent: * / Disallow: /' on both hosts",
-        "note": "the full OGH archive is only there"
+        "note": "the full OGH archive is only there; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -46,11 +46,11 @@
       "via": null,
       "note": "robots.txt disallows (gerichtsentscheide.li, Disallow: /)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Gerichtsentscheidungen Liechtenstein (gerichtsentscheidungen.li / gerichtsentscheide.li)",
         "url": "https://www.gerichtsentscheidungen.li/",
         "evidence": "fetched 2026-11-07: gerichtsentscheidungen.li/robots.txt = 'User-agent: * / Disallow: /'",
-        "note": "robots.txt 'Disallow: /' on both decision portals"
+        "note": "robots.txt 'Disallow: /' on both decision portals; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -62,11 +62,11 @@
       "via": null,
       "note": "robots.txt disallows (gerichtsentscheide.li, Disallow: /)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Gerichtsentscheidungen Liechtenstein (gerichtsentscheidungen.li / gerichtsentscheide.li)",
         "url": "https://www.gerichtsentscheidungen.li/",
         "evidence": "fetched 2026-11-07: gerichtsentscheidungen.li/robots.txt = 'User-agent: * / Disallow: /'",
-        "note": "robots.txt 'Disallow: /' on both decision portals"
+        "note": "robots.txt 'Disallow: /' on both decision portals; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -78,11 +78,11 @@
       "via": null,
       "note": "robots.txt disallows (gerichtsentscheide.li, Disallow: /)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Gerichtsentscheidungen Liechtenstein (gerichtsentscheidungen.li / gerichtsentscheide.li)",
         "url": "https://www.gerichtsentscheidungen.li/",
         "evidence": "fetched 2026-11-07: gerichtsentscheidungen.li/robots.txt = 'User-agent: * / Disallow: /'",
-        "note": "robots.txt 'Disallow: /' on both decision portals"
+        "note": "robots.txt 'Disallow: /' on both decision portals; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -94,11 +94,11 @@
       "via": null,
       "note": "robots.txt disallows (gerichtsentscheide.li, Disallow: /)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Gerichtsentscheidungen Liechtenstein (gerichtsentscheidungen.li / gerichtsentscheide.li)",
         "url": "https://www.gerichtsentscheidungen.li/",
         "evidence": "fetched 2026-11-07: gerichtsentscheidungen.li/robots.txt = 'User-agent: * / Disallow: /'",
-        "note": "robots.txt 'Disallow: /' on both decision portals"
+        "note": "robots.txt 'Disallow: /' on both decision portals; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -110,11 +110,11 @@
       "via": null,
       "note": "robots.txt disallows (gerichtsentscheide.li, Disallow: /)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Gerichtsentscheidungen Liechtenstein (gerichtsentscheidungen.li / gerichtsentscheide.li)",
         "url": "https://www.gerichtsentscheidungen.li/",
         "evidence": "fetched 2026-11-07: gerichtsentscheidungen.li/robots.txt = 'User-agent: * / Disallow: /'",
-        "note": "robots.txt 'Disallow: /' on both decision portals"
+        "note": "robots.txt 'Disallow: /' on both decision portals; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -126,11 +126,11 @@
       "via": null,
       "note": "robots.txt disallows (gerichtsentscheide.li, Disallow: /)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Gerichtsentscheidungen Liechtenstein (gerichtsentscheidungen.li / gerichtsentscheide.li)",
         "url": "https://www.gerichtsentscheidungen.li/",
         "evidence": "fetched 2026-11-07: gerichtsentscheidungen.li/robots.txt = 'User-agent: * / Disallow: /'",
-        "note": "robots.txt 'Disallow: /' on both decision portals"
+        "note": "robots.txt 'Disallow: /' on both decision portals; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -142,11 +142,11 @@
       "via": null,
       "note": "robots.txt disallows (gerichtsentscheide.li, Disallow: /)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Gerichtsentscheidungen Liechtenstein (gerichtsentscheidungen.li / gerichtsentscheide.li)",
         "url": "https://www.gerichtsentscheidungen.li/",
         "evidence": "fetched 2026-11-07: gerichtsentscheidungen.li/robots.txt = 'User-agent: * / Disallow: /'",
-        "note": "robots.txt 'Disallow: /' on both decision portals; whether juvenile decisions are published there unverified"
+        "note": "robots.txt 'Disallow: /' on both decision portals; whether juvenile decisions are published there unverified; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {

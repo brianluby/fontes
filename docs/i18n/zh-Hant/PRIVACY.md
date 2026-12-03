@@ -31,7 +31,7 @@ Fontes 的錯誤），Fontes 會先向您顯示完整回報，只有在您確認
 （如有）。請勿在附註中填寫當事人的詳細資料。為支援此功能，Fontes 會在您的電腦上保留最近一次錯誤
 （其快取資料夾中的 `last-error.json`，每次都會被取代）；它絕不會被單獨傳送。
 
-**4. Lexifina（預設開啟）。** `get_law_on_date`、`get_law_history`、91 個國家及印度的 Acts 透過 Lexifina 的法律紀錄讀取，因此會前往 Lexifina，同時或取代官方網站。您的搜尋詞、引註與日期會傳送到 Lexifina 的免費伺服器 `global-law.lexifina.com`，該伺服器由 Lexifina 營運，而非由 Fontes 開發者營運。Lexifina 記載其伺服器會記錄呼叫了哪個工具以及耗時多久，但絕不記錄所查詢的內容；Fontes 無法查核此點，適用 Lexifina 自身的條款。與任何網路伺服器一樣，Lexifina 會看到您的 IP 位址。若要完全關閉，請設定 `WLM_LEXIFINA=0`；這兩個工具與這些國家便會停止運作，且不會向該處傳送任何內容。
+**4. Lexifina（預設開啟）。** `get_law_on_date`、`get_law_history`、86 個國家及印度的 Acts 透過 Lexifina 的法律紀錄讀取，因此會前往 Lexifina，同時或取代官方網站。您的搜尋詞、引註與日期會傳送到 Lexifina 的免費伺服器 `global-law.lexifina.com`，該伺服器由 Lexifina 營運，而非由 Fontes 開發者營運。Lexifina 記載其伺服器會記錄呼叫了哪個工具以及耗時多久，但絕不記錄所查詢的內容；Fontes 無法查核此點，適用 Lexifina 自身的條款。與任何網路伺服器一樣，Lexifina 會看到您的 IP 位址。若要完全關閉，請設定 `WLM_LEXIFINA=0`；這兩個工具與這些國家便會停止運作，且不會向該處傳送任何內容。
 
 **5. 紐西蘭金鑰（僅當您設定了金鑰時）。** `WLM_NZ_LEGISLATION_KEY` 僅會在請求標頭中傳送至 `api.legislation.govt.nz` 和 `www.legislation.govt.nz`，絕不會出現在網址中。Fontes 不會攜帶此金鑰跟隨重新導向，其自身的錯誤訊息也不會重複該金鑰。
 

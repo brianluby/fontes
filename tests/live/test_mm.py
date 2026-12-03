@@ -5,19 +5,19 @@ from world_legal_mcp import server
 from world_legal_mcp.jurisdictions.mm import Myanmar
 
 CPC = Myanmar.samples["law_id"]
-CRPC = "1783905167-mm-6a543b8fb81bf-THE-CODE-OF-CRIMINAL-PROCEDURE.pdf"
+CRPC = "130"
 
 
-async def test_mm_search_type_filter_and_file_name_words():
-    out = await server.search_legislation("mm", "companies", filters={"type": "law"})
-    assert "Myanmar-Companies-Law" in out, out
+async def test_mm_search_type_filter_and_burmese_title_words():
+    out = await server.search_legislation("mm", "ကုမ္ပဏီ", filters={"type": "law"})
+    assert "မြန်မာနိုင်ငံကုမ္ပဏီများဥပဒေ" in out and "/legislatives/126/" in out, out
     out = await server.search_legislation("mm", "", filters={"type": "amendment"})
     assert "Amending law" in out and "CODE OF CIVIL" not in out, out
     assert "Bad request" in await server.search_legislation("mm", "x", filters={"type": "decree"})
 
 
 async def test_mm_crpc_lettered_sections_and_full_url_id():
-    url = "https://www.unionsupremecourt.gov.mm/uploads/legislative/" + CRPC
+    url = "https://www.unionsupremecourt.gov.mm/publications/legislatives/" + CRPC + "/"
     out = await server.get_legislation_provision("mm", url, "section 99A")
     assert "99A" in out and "forfeit" in out.lower(), out[:1500]
     toc = await server.get_legislation_toc("mm", CRPC, keyword="Section 565")
@@ -25,8 +25,8 @@ async def test_mm_crpc_lettered_sections_and_full_url_id():
 
 
 async def test_mm_unknown_id_not_found():
-    out = await server.get_legislation_text("mm", "123-not-listed.pdf")
-    assert "not in the Supreme Court" in out or "Not found" in out, out
+    out = await server.get_legislation_text("mm", "999999")
+    assert "not in the Supreme Court" in out, out
 
 
 async def test_mm_caselaw_fulltext_with_type_and_year_filters():

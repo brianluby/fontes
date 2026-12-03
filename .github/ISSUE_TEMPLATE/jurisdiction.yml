@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Please check [docs/COVERAGE.md](https://github.com/ykarapazar/fontes/blob/main/docs/COVERAGE.md) first: it lists, for each jurisdiction, what Fontes does not reach and why (for example, a source whose terms or robots.txt forbid automated access).
+        Please check [docs/COVERAGE.md](https://github.com/ykarapazar/fontes/blob/main/docs/COVERAGE.md) first: it lists, for each jurisdiction, what Fontes does not reach and why (for example, a source whose written terms forbid automated access).
         Fontes only uses official or public-body sources that allow automated access.
   - type: input
     id: jurisdiction

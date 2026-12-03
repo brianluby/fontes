@@ -328,7 +328,7 @@ class Liechtenstein(Jurisdiction):
              "ogh.li (about 230; search by case number, keyword tag or cited norm, full text via PDF).")
     gaps = (
         "Case law of all courts incl. the full OGH archive before mid-2020 (gerichtsentscheide.li, "
-         "gerichtsentscheidungen.li): robots.txt disallows (Disallow: /, rechecked 2026-11-10)",
+         "gerichtsentscheidungen.li): robots.txt is Disallow: / (rechecked 2026-11-10; information, not applied); no adapter built yet",
         "OGH on ogh.li: a selection only (decisions the court chose to post, 2020-2025, none for "
          "2026 yet); search is over case number, tags and cited norms, not the full text",
         "Earlier versions of a law (version list on gesetze.li): source exists and works but not "

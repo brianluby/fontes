@@ -258,7 +258,7 @@ class ITLOS(Jurisdiction):
         f"Statute, Rules of the Tribunal (ITLOS/8) and UNCLOS: no legislation source here; read the official texts at {BASE}/en/main/basic-texts-and-other-documents/",
         "Text of judgments, orders and advisory opinions (ITLOS Reports): needs permission (Registrar's written permission)",
         "Text of pleadings (Pleadings series): needs permission (Registrar's written permission)",
-        "Site search (ke-search) and ?id= URLs: robots.txt disallows; search matches case number and title only",
+        "Site search (ke-search) and ?id= URLs: robots.txt disallows (information, not applied); no adapter built yet; search matches case number and title only",
     )
     samples = {
         "caselaw_query": "Saiga",

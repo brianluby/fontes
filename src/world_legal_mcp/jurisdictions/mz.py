@@ -1,7 +1,14 @@
 """Mozambique: case law of the Tribunal Supremo, the three Tribunais Superiores de Recurso and the
 Conselho Constitucional, and the legislation the Tribunal Supremo publishes on its own site.
 
-How the sources work (verified 2026-11-06, UK IP, honest User-Agent):
+As of 2026-12-03 www.ts.gov.mz answers Fontes with a bot check (RynGuard, a Turnstile page, HTTP 200)
+instead of the pages described below. Fontes does not bypass it, so the Tribunal Supremo/TSR judgments
+and the legislation page cannot be read until the site stops asking. The Conselho Constitucional
+(cconstitucional.org.mz) is unaffected. Not a permission matter (the site publishes no terms and its
+robots.txt allows these pages), so needs_permission stays unset; the answer says what happened instead.
+
+How the sources worked (read 2026-11-06, UK IP, honest User-Agent; the ts.gov.mz tables below
+were last read before the bot check):
 
   * www.ts.gov.mz (Tribunal Supremo, WordPress). Four pages each hold one server-rendered Ninja
     Table of judgments, one row per decision: Processo (linked to the PDF), Espécie do Processo,
@@ -29,7 +36,7 @@ site publishes terms of use; the TS footer says "Copyright © 2022-2024 | Tribun
 Direitos Reservados". Nothing on automated access.
 
 Not used (2026-11-06):
-  * mozlex.ts.gov.mz (TS legislation database): robots.txt says "A recolha automatizada do acervo
+  * mozlex.ts.gov.mz (TS legislation database): a written notice in its robots.txt file says "A recolha automatizada do acervo
     (raspagem, descarga em massa) nao e autorizada" (automated collection, scraping and bulk
     download are not authorised); its terms page (/sobre#termos) answers 404.
   * mozjuris.ts.gov.mz (TS case-law database): Anubis proof-of-work bot challenge.
@@ -55,7 +62,7 @@ import io
 import re
 import time
 import unicodedata
-from urllib.parse import unquote, urlencode, urlsplit
+from urllib.parse import unquote, urlencode, urljoin, urlsplit
 
 from lxml import etree
 from lxml import html as lhtml
@@ -152,8 +159,41 @@ async def _cached(key, loader):
     return value
 
 
+BOT_CHECK = ("As of 2026-12-03 ts.gov.mz shows a bot check (RynGuard Turnstile) to Fontes, so Supreme Court "
+             "(Tribunal Supremo) and Tribunais Superiores de Recurso decisions cannot be read from there. "
+             "Fontes does not bypass it.")
+
+
+def _bot_check(r) -> bool:
+    low = (r.text or "")[:20000].lower()
+    return "rynguard" in low or "cf-turnstile" in low or "security check" in low
+
+
+def _site(host: str) -> str:
+    return (host or "").lower().removeprefix("www.")
+
+
+async def _ts_fetch(method: str, url: str, who: str, **kw):
+    """Request to ts.gov.mz. Same-site redirects are followed by hand (max 5); a redirect to another
+    host is the bot check's challenge page: it is not requested, and the bot-check error is raised."""
+    if TS_HOST not in url:
+        return await _http.request(method, url, **kw)
+    for _ in range(6):
+        r = await (_http.get(url, follow_redirects=False, **kw) if method == "GET"
+                   else _http.request(method, url, follow_redirects=False, **kw))
+        loc = r.headers.get("location") if r.status_code in (301, 302, 303, 307, 308) else None
+        if not loc:
+            return r
+        url = urljoin(url, loc)
+        if _site(urlsplit(url).hostname) != _site(TS_HOST):
+            raise SourceError(f"Error ({who}): {BOT_CHECK}", "bot-check")
+    raise SourceError(_http.error(who, "too many redirects", r.status_code), r.status_code)
+
+
 async def _get_html(url: str, who: str) -> str:
-    r = await _http.get(url)
+    r = await _ts_fetch("GET", url, who)
+    if r.status_code in (200, 202, 403, 429, 503) and TS_HOST in url and _bot_check(r):
+        raise SourceError(f"Error ({who}): {BOT_CHECK}", "bot-check")
     if r.status_code == 404:
         raise NotFound(f"{who}: {url} not found.")
     if r.status_code != 200:
@@ -200,7 +240,7 @@ async def _pdf(url: str, who: str) -> str:
     When a HEAD gives no Content-Length, the GET's own max_bytes cap enforces MAX_PDF."""
     if url in _pdf_cache:
         return _pdf_cache[url]
-    h = await _http.request("HEAD", url)
+    h = await _ts_fetch("HEAD", url, who)
     ctype = h.headers.get("content-type", "")
     if h.status_code == 404 or (h.status_code == 200 and "pdf" not in ctype):
         raise NotFound(f"{who}: the PDF {url} is no longer on the site (the link is dead).")
@@ -210,7 +250,7 @@ async def _pdf(url: str, who: str) -> str:
     if size > MAX_PDF:
         raise SourceError(f"Error ({who}): {url} is {size // 1_000_000} MB; "
                           f"PDFs over {MAX_PDF // 1_000_000} MB are not downloaded. Read it there.", "too-large")
-    r = await _http.get(url, max_bytes=MAX_PDF)
+    r = await _ts_fetch("GET", url, who, max_bytes=MAX_PDF)
     if r.status_code != 200 or not r.content.startswith(b"%PDF"):
         raise SourceError(_http.error(who, f"PDF failed: {url}", r.status_code), r.status_code)
     return _http.lru_put(_pdf_cache, url, _pdf_text(r.content), 8)
@@ -458,6 +498,7 @@ class Mozambique(Jurisdiction):
             auth="none",
             rate_limit="unknown; 1 s spacing, no 429 seen in ~30 requests (2026-11)",
             terms_url=TS + "/",
+            warning=BOT_CHECK,
         ),
         Source(
             name="Conselho Constitucional (cconstitucional.org.mz): acórdãos and deliberações",
@@ -481,8 +522,8 @@ class Mozambique(Jurisdiction):
              "Conselho Constitucional (~290). Legislation: ~110 PDFs the Tribunal Supremo hosts (Constitution, "
              "key laws, decrees), as published, not consolidated. Portuguese.")
     gaps = (
-        "Consolidated legislation (MozLex, mozlex.ts.gov.mz): robots.txt bans it ('recolha "
-         "automatizada ... nao e autorizada')",
+        "Consolidated legislation (MozLex, mozlex.ts.gov.mz): a written notice in its robots.txt file says automated collection is not authorised ('recolha "
+         "automatizada ... nao e autorizada'); its terms page answers 404",
         "Case-law database (mozjuris.ts.gov.mz, incl. Administrative Tribunal): Anubis bot "
          "challenge blocks our client",
         "Boletim da República (inm.gov.mz): PDFs need an account; terms bar copying ('É proibida "
@@ -515,7 +556,13 @@ class Mozambique(Jurisdiction):
                              "date_to, or search the Tribunal Supremo/TSR (court=ts or tsr).")
         limit = max(1, min(int(limit), 50))
         start = (max(1, int(page)) - 1) * limit
-        ts_rows = await _ts_matches(words, COURT_FILTER[court] if court else list(COURTS))
+        blocked = False
+        try:
+            ts_rows = await _ts_matches(words, COURT_FILTER[court] if court else list(COURTS))
+        except SourceError as e:
+            if e.status != "bot-check" or court:
+                raise
+            ts_rows, blocked = [], True  # all courts: still answer from the Conselho Constitucional
         if lo or hi:
             ts_rows = [r for r in ts_rows if r["date"] and lo <= r["date"] <= (hi or "9999")]
         items = [_ts_hit(r) for r in ts_rows[start:start + limit]]
@@ -537,6 +584,8 @@ class Mozambique(Jurisdiction):
                 "(the CC site's own search; it gives no count)." if use_cc and court != "cc" else "")
         if (lo or hi) and court == "":
             note = "Date filter: Tribunal Supremo and TSR only (the Conselho Constitucional cannot be filtered by date)."
+        if blocked:
+            note = (note + " " if note else "") + BOT_CHECK + " Only Conselho Constitucional hits are shown."
         return Results(items=items, total=total, note=note)
 
     async def get_decision(self, id):

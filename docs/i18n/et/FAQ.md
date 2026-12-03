@@ -6,8 +6,8 @@
 
 Tasuta avatud lähtekoodiga MCP-server (Apache 2.0). See võimaldab igal Model Context
 Protocoli toetaval rakendusel (Claude, Codex, Cursor, VS Code, Gemini CLI ja teised) otsida kohtulahendeid ja
-õigusakte reaalajas kohtute ja valitsuste veebisaitidelt 125 jurisdiktsioonis ja rahvusvahelistes kohtutes,
-lisaks 91 veel riiki Lexifina registri kaudu (vt allpool). Iga tulemus nimetab oma allika ja lingib originaalile.
+õigusakte reaalajas kohtute ja valitsuste veebisaitidelt 130 jurisdiktsioonis ja rahvusvahelistes kohtutes,
+lisaks 86 veel riiki Lexifina registri kaudu (vt allpool). Iga tulemus nimetab oma allika ja lingib originaalile.
 
 ## Kas tekstid on ametlikud?
 
@@ -25,11 +25,11 @@ kui millelegi viitate, kontrollige ametlikku väljaannet. Katvuse tabel
 
 ## Milliseid jurisdiktsioone see katab ja kui hästi?
 
-125 adapterit: 108 ÜRO liikmesriiki, Hongkong, Kosovo, Palestiina, Taiwan, DIFC Courts, USA osariikide kohtud ja 11 rahvusvahelist kohut ja organit (näiteks Euroopa Inimõiguste Kohus, EL,
+130 adapterit: 113 ÜRO liikmesriiki, Hongkong, Kosovo, Palestiina, Taiwan, DIFC Courts, USA osariikide kohtud ja 11 rahvusvahelist kohut ja organit (näiteks Euroopa Inimõiguste Kohus, EL,
 Rahvusvaheline Kohus (ICJ) ja WTO).
 
 Katvus erineb palju. Range reegli järgi (kõrgeima üldkohtu pretsedendid või
-põhiseadus ja peamised seadused, täielikult kättesaadavad) loetakse kaetuks 72 jurisdiktsiooni 125-st.
+põhiseadus ja peamised seadused, täielikult kättesaadavad) loetakse kaetuks 72 jurisdiktsiooni 130-st.
 [COVERAGE.md](../../COVERAGE.md) loetleb iga jurisdiktsiooni kohta, mida Fontes kätte saab, mida mitte,
 ja miks.
 
@@ -43,7 +43,7 @@ Peaaegu iga jurisdiktsiooni puhul mitte. Mõni allikas vajab tasuta võtit: vt [
 - **Ameerika Ühendriigid:** valikuline. Kohtupraktika otsing töötab ilma võtmeta, kuid jagatud demovõti
   lubab ainult umbes 10 otsingut päevas IP-aadressi kohta. Tasuta api.data.gov võti muutujas
   `WLM_US_GOVINFO_KEY` tõstab seda piiri.
-- **USA osariikide kohtud:** osaliselt. Osariikide ülemkohtute ja apellatsioonikohtute otsused (`us-states`) tulevad CourtListenerist, kui seate `WLM_US_COURTLISTENER_KEY` oma tasuta API-tunnuseks. Illinoisi, South Dakota, Washington, West Virginia ja Virginia kohtud loetakse otse kohtute veebilehtedelt ning vanemad otsused tulevad Lexifina registrist, ilma võtmeta. CourtListenerit haldab mittetulundusorganisatsioon Free Law Project; see ei ole ametlik allikas ja iga vastus ütleb seda.
+- **USA osariikide kohtud:** osaliselt. Osariikide ülemkohtute ja apellatsioonikohtute otsused (`us-states`) tulevad CourtListenerist, kui seate `WLM_US_COURTLISTENER_KEY` oma tasuta API-tunnuseks. Illinoisi, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Columbia ringkond, Colorado, Connecticut, Ohio, Wyoming ja Delaware kohtud loetakse otse kohtute veebilehtedelt ning vanemad otsused tulevad Lexifina registrist, ilma võtmeta. CourtListenerit haldab mittetulundusorganisatsioon Free Law Project; see ei ole ametlik allikas ja iga vastus ütleb seda.
 - **Uus-Meremaa:** valikuline. Ilma võtmeta vastatakse Uus-Meremaa õigusaktidele endiselt Lexifina registri põhjal, nagu varem. Kui määrate `WLM_NZ_LEGISLATION_KEY` (teie enda tasuta võti Parliamentary Counsel Office'ilt, e-posti teel aadressil contact@pco.govt.nz), loeb Fontes seadusi legislation.govt.nz-lt. Võti on isiklik ja saadetakse ainult sellele saidile ja selle API-le.
 - **Uus-Meremaa kohtulahendid:** valikuline. Võtmega `WLM_NZ_OPENLAW_KEY` (teie enda tasuta võti aadressilt https://www.openlaw.nz/api-key) saab Fontes otsida ja lugeda Uus-Meremaa kohtulahendeid allikast OpenLaw NZ. Kehtivad OpenLaw tingimused, kasutus on mittekommertsiaalne ja allikas ei ole ametlik. Koopia lõpeb 2024. aasta jaanuaris (ACC-kaebused ringkonnakohtus: 2019. aasta august). Võti saadetakse ainult aadressile api.openlaw.nz.
 - **New Yorgi seadused:** valikuline. New York vajab enda tasuta võtit saidilt NY Senate Open Legislation (legislation.nysenate.gov). Seadistage see muutujana `WLM_US_NY_KEY` ja Fontes loeb New Yorgi seadusi sellelt saidilt; ilma selleta vastatakse endiselt Lexifina registri põhjal. Võti saadetakse veebiaadressis aadressile legislation.nysenate.gov, mis on API ainus dokumenteeritud meetod, ja mitte kuhugi mujale. Fontes'i hooldaja luges 2026-12-02 New Yorgi kasutustingimuste lehte ega leidnud midagi, mis seda kasutust piiraks.
@@ -57,11 +57,11 @@ avaldaja luba (siis määrake `WLM_PERMITTED=<codes>`).
 
 ## Kust tulevad varasemad versioonid ja lisariigid?
 
-[Lexifina](https://github.com/lexifina/global-law) hoiab umbes 200 riigi õigust git-ajaloona: iga muudatus on commit, mis on dateeritud päeval, mil see jõustus. Fontes loeb seda Lexifina tasuta serveri kaudu. Kahte tööriista kasutatakse selleks: `get_law_on_date` (säte sellisena, nagu see kehtis kuupäeval, ka minevikus, koos seadusega, mis seda viimati muutis) ja `get_law_history` (iga seadus, mis sätet muutis, või sõnasõnaline muudatus kahe kuupäeva vahel). Fontes loeb selle kaudu veel 91 riiki ja territooriumi, ainult õigusakte (näiteks Lõuna-Aafrika, Keenia, Mehhiko, Uus-Meremaa, Venemaa, Lõuna-Korea, Belgia, Leedu, Ukraina, Malaisia, Tai ja Saudi Araabia). Need on eraldi 125 adapterist, millel on reaalajas ametlik katvus, ja katvus riigiti varieerub palju (Keenia riiklik register sisaldab 9 akti). India aktid tulevad samuti Lexifina registrist, sest India Code'i tingimused keelavad automatiseeritud juurdepääsu; selle Ülemkohtu otsused on reaalajas.
+[Lexifina](https://github.com/lexifina/global-law) hoiab umbes 200 riigi õigust git-ajaloona: iga muudatus on commit, mis on dateeritud päeval, mil see jõustus. Fontes loeb seda Lexifina tasuta serveri kaudu. Kahte tööriista kasutatakse selleks: `get_law_on_date` (säte sellisena, nagu see kehtis kuupäeval, ka minevikus, koos seadusega, mis seda viimati muutis) ja `get_law_history` (iga seadus, mis sätet muutis, või sõnasõnaline muudatus kahe kuupäeva vahel). Fontes loeb selle kaudu veel 86 riiki ja territooriumi, ainult õigusakte (näiteks Ghana, Keenia, Sri Lanka, Kasahstan, Venemaa, Lõuna-Korea, Belgia, Leedu, Ukraina, Malaisia, Tai ja Saudi Araabia). Need on eraldi 130 adapterist, millel on reaalajas ametlik katvus, ja katvus riigiti varieerub palju (Keenia riiklik register sisaldab 9 akti). India aktid tulevad samuti Lexifina registrist, sest India Code'i tingimused keelavad automatiseeritud juurdepääsu; selle Ülemkohtu otsused on reaalajas.
 
-Lexifina ei ole ametlik avaldaja ja tema register ei ole reaalajas: Lexifina kontrollib iga riiki aeg-ajalt, ning tema enda 2026-11-26 aruanne luges 383 riigi õigusallikast 338 viimase 7 päeva jooksul kontrollimata. Iga vastus nimetab Lexifinat allikana, lingib ametliku avaldaja lehe ja ütleb, kui kaugele register ulatub.
+Lexifina ei ole ametlik avaldaja ja tema register ei ole reaalajas: Lexifina kontrollib iga riiki aeg-ajalt. Iga vastus nimetab Lexifinat allikana, lingib ametliku avaldaja lehe ja ütleb, kui kaugele register ulatub.
 
-Lexifina seisukoha järgi ei ole ametlikud õigustekstid autoriõigusega kaitstud, seetõttu kopeerib ta mõnes riigis saite, mille tingimusi või robots.txt Fontes ise austab. Fontes austab veebilehtede puhul robots.txt-i ning iga allika tingimusi kõige puhul, mida ta ise alla laeb; Lexifina kaudu tulev järgib Lexifina enda hinnangut, mis on iga riigi kohta kirjas tema hoidlates. Mõned piiravad kasutust (Keenia avaldaja: CC BY-NC). Teie otsingusõnad, viited ja kuupäevad lähevad nende puhul Lexifina serverisse. Selle väljalülitamiseks seadke `WLM_LEXIFINA=0`. Tasuta server lubab 60 päringut minutis ja 10 000 päevas internetiaadressi kohta; võtit ega kontot pole vaja. Fontes ei ole Lexifinaga seotud.
+Lexifina seisukoha järgi ei ole ametlikud õigustekstid autoriõigusega kaitstud, seetõttu kopeerib ta mõnes riigis saite, mille tingimused takistavad Fontesel neid kasutamast. Fontes järgib iga allika kirjalikke kasutustingimusi ja päringupiiranguid kõige puhul, mida ta ise alla laeb; Lexifina kaudu tulev järgib Lexifina enda hinnangut, mis on iga riigi kohta kirjas tema hoidlates. Mõned piiravad kasutust (Keenia avaldaja: CC BY-NC). Teie otsingusõnad, viited ja kuupäevad lähevad nende puhul Lexifina serverisse. Selle väljalülitamiseks seadke `WLM_LEXIFINA=0`. Tasuta server lubab 60 päringut minutis ja 10 000 päevas internetiaadressi kohta; võtit ega kontot pole vaja. Fontes ei ole Lexifinaga seotud.
 
 ## Mis minu arvutist lahkub?
 

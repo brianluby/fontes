@@ -584,7 +584,7 @@ class Bahamas(Jurisdiction):
          "'(Bahamas)' or header 'From the Court of Appeal of the Commonwealth of The Bahamas'; a judgment "
          "with neither (header worded otherwise, untitled country) is missed"),
         ("Full-text search: Bahamian court lists match case names (Court of Appeal also catchwords) only; the laws site search "
-         "(/cms/search/search.php) is robots-disallowed"),
+         "(/cms/search/search.php) is disallowed in robots.txt (information, not applied); no search adapter built yet"),
         "Supreme Court judgments before ~2019: not published online on courts.bs",
         ("Consolidated text with post-2016 amendments merged in: not published (amendments are "
          "separate items)"),

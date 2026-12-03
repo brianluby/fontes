@@ -162,7 +162,7 @@ class Guatemala(Jurisdiction):
             licence=("unknown: no licence on the PDF host; the CC's terms (www.cc.gob.gt) sit behind a "
                      "Cloudflare challenge; robots.txt Content-Signal search=yes, ai-train=no, use=reference"),
             commercial_use=None,   # terms not readable
-            ai_use=False,          # robots.txt content signal ai-train=no (ai-input not set)
+            ai_use=None,           # AI opt-out only in robots.txt (ai-train=no): recorded, not applied; terms unreadable
             auth="none",
             rate_limit=("unknown; 1 s spacing, no 429 seen in ~10 requests (2026-11-06); "
                         "no Crawl-delay in robots.txt"),

@@ -8,7 +8,7 @@
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Француска: Judilibre (судске одлуке) и Légifrance (прописи) | Француска је искључена. `list_jurisdictions` је приказује као неактивну. |
 | `WLM_US_GOVINFO_KEY` | Сједињене Америчке Државе: претрага говинфо (мишљења савезних судова, Statutes at Large, public laws) | Fontes користи заједнички `DEMO_KEY`: око 10 претрага дневно по IP адреси. За отварање познате одлуке и за US Code кључ није потребан. |
-| `WLM_US_COURTLISTENER_KEY` | Судови држава САД-а (`us-states`): мишљења врховних и апелационих судова свих 50 држава и DC-а, из CourtListener-а | Мишљења CourtListener-а су искључена (`list_jurisdictions` их приказује као неактивна). Судови Illinois, South Dakota, Washington, West Virginia и Virginia, као и старији случајеви из Lexifina записа, и даље одговарају. |
+| `WLM_US_COURTLISTENER_KEY` | Судови држава САД-а (`us-states`): мишљења врховних и апелационих судова свих 50 држава и DC-а, из CourtListener-а | Мишљења CourtListener-а су искључена (`list_jurisdictions` их приказује као неактивна). Судови Illinois, South Dakota, Washington, West Virginia, Virginia, Монтана, Мејн, Ајова, Нови Мексико, Роуд Ајленд, округ Колумбија, Колорадо, Конектикат, Охајо, Вајоминг и Делавер, као и старији случајеви из Lexifina записа, и даље одговарају. |
 | `WLM_NZ_LEGISLATION_KEY` | Нови Зеланд: законодавство из Parliamentary Counsel Office (legislation.govt.nz), званични издавач | Нови Зеланд и даље одговара из записа Lexifina, као и раније (није званични издавач и може каснити за њим). |
 | `WLM_NZ_OPENLAW_KEY` | Судске одлуке Новог Зеланда из OpenLaw NZ (незванично; важе услови OpenLaw-а; некомерцијална употреба). Копија се завршава у јануару 2024. (жалбе ACC-а пред Окружним судом: август 2019) | Судске одлуке Новог Зеланда су искључене. |
 | `WLM_US_NY_KEY` | Законодавство Њујорка (NYS Laws) са сајта NY Senate Open Legislation, legislation.nysenate.gov | Закони Њујорка и даље се одговарају из записа Lexifina (није званични издавач и може каснити). |
@@ -182,9 +182,7 @@ CourtListener води [Free Law Project](https://free.law), непрофитн�
 Ово није API кључ и инсталацијски програм га не поставља. **Поставите га само ако ту дозволу
 имате ви лично.**
 
-Неки извори су задано искључени јер њихови услови, или robots.txt за веб страницу, забрањују аутоматизовану
-употребу без дозволе. Ако имате дозволу издавача, укључите извор тако што ћете његов код додати
-у `WLM_PERMITTED`, одвојено зарезима, у блоку `env`: `"WLM_PERMITTED": "in,de"`.
+Неки извори су задано искључени јер њихови писани услови забрањују аутоматизовану употребу без дозволе. Ако имате дозволу издавача, укључите извор тако што ћете његов код додати у `WLM_PERMITTED`, одвојено зарезима, у блоку `env`: `"WLM_PERMITTED": "in,de"`.
 
 | Код | Извор |
 |---|---|
@@ -197,5 +195,5 @@ CourtListener води [Free Law Project](https://free.law), непрофитн�
 | `mu` | Маурицијус: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Сингапур: судске пресуде (elitigation.sg) |
 
-Без дозволе Fontes каже: `Off by default (<code>): the terms or robots.txt of ... forbid
+Без дозволе Fontes каже: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

@@ -6,7 +6,7 @@
 
 Yon sèvè MCP gratis ak sous louvri (Apache 2.0). Li pèmèt nenpòt aplikasyon ki pale Model Context
 Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI ak lòt) chèche desizyon tribinal ak lejislasyon an
-dirèk sou sit entènèt tribinal ak gouvènman yo, nan 125 jiridiksyon ak tribinal entènasyonal, plis 91 lòt
+dirèk sou sit entènèt tribinal ak gouvènman yo, nan 130 jiridiksyon ak tribinal entènasyonal, plis 86 lòt
 peyi atravè dosye Lexifina a (gade pi ba a). Chak rezilta bay non sous li epi li gen yon lyen ki mennen nan orijinal la.
 
 ## Èske tèks yo ofisyèl?
@@ -24,11 +24,11 @@ site nenpòt bagay, verifye piblikasyon ofisyèl la. Tablo kouvèti ki nan [READ
 
 ## Ki jiridiksyon li kouvri, e ki jan li kouvri yo?
 
-125 adaptè: 108 eta manm ONI, Hong Kong, Kosovo, Palestin, Taywan, Tribinal DIFC yo, tribinal eta Etazini yo ak 11 tribinal ak
+130 adaptè: 113 eta manm ONI, Hong Kong, Kosovo, Palestin, Taywan, Tribinal DIFC yo, tribinal eta Etazini yo ak 11 tribinal ak
 òganis entènasyonal (tankou Tribinal Ewopeyen Dwa Moun, Inyon Ewopeyen, CIJ ak OMC).
 
 Kouvèti a varye anpil. Dapre yon règ sevè (presedan tribinal jeneral ki pi wo a, oswa konstitisyon an ak
-lwa prensipal yo, jwenn nèt), 72 sou 125 yo konte kòm kouvri. [COVERAGE.md](../../COVERAGE.md) (an angle)
+lwa prensipal yo, jwenn nèt), 72 sou 130 yo konte kòm kouvri. [COVERAGE.md](../../COVERAGE.md) (an angle)
 bay, pou chak jiridiksyon, sa Fontes rive jwenn, sa li pa rive jwenn, ak poukisa.
 
 ## Èske m bezwen yon kle API?
@@ -41,7 +41,7 @@ Pou prèske tout jiridiksyon, non. Kèk sous bezwen yon kle gratis: gade [KEYS.m
 - **Etazini:** opsyonèl. Rechèch jirisprudans mache san kle, men kle demo pataje a pèmèt sèlman anviwon
   10 rechèch pa jou pou chak adrès IP. Yon kle api.data.gov gratis nan `WLM_US_GOVINFO_KEY` ogmante limit
   sa a.
-- **Tribinal eta Etazini yo:** an pati. Opinyon tribinal siprèm ak tribinal apèl eta yo (`us-states`) soti nan CourtListener lè ou mete `WLM_US_COURTLISTENER_KEY` sou pwòp token API gratis ou. Illinois, South Dakota, Washington, West Virginia ak Virginia yo li dirèkteman sou sit tribinal yo, epi desizyon ki pi ansyen yo soti nan dosye Lexifina a, san kle. Òganizasyon san bi likratif Free Law Project fè CourtListener mache; se pa yon sous ofisyèl, epi chak repons di sa.
+- **Tribinal eta Etazini yo:** an pati. Opinyon tribinal siprèm ak tribinal apèl eta yo (`us-states`) soti nan CourtListener lè ou mete `WLM_US_COURTLISTENER_KEY` sou pwòp token API gratis ou. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Distri Columbia, Colorado, Connecticut, Ohio, Wyoming ak Delaware yo li dirèkteman sou sit tribinal yo, epi desizyon ki pi ansyen yo soti nan dosye Lexifina a, san kle. Òganizasyon san bi likratif Free Law Project fè CourtListener mache; se pa yon sous ofisyèl, epi chak repons di sa.
 - **Nouvèl Zelann:** opsyonèl. San kle, lwa Nouvèl Zelann toujou reponn ak dosye Lexifina a, jan li te fè avan. Ak `WLM_NZ_LEGISLATION_KEY` (pwòp kle gratis ou soti nan Parliamentary Counsel Office, pa imèl nan contact@pco.govt.nz), Fontes li l nan legislation.govt.nz. Kle a pèsonèl epi yo voye l sèlman nan sit sa a ak nan API li a.
 - **Desizyon tribinal Nouvèl Zelann:** opsyonèl. Avèk `WLM_NZ_OPENLAW_KEY` (kle gratis pèsonèl ou soti nan https://www.openlaw.nz/api-key), Fontes ka chèche epi li desizyon tribinal Nouvèl Zelann soti nan OpenLaw NZ. Kondisyon OpenLaw yo aplike, itilizasyon an pa komèsyal, epi sous la pa ofisyèl. Kopi a fini nan janvye 2024 (apèl ACC nan District Court: out 2019). Kle a voye sèlman nan api.openlaw.nz.
 - **Lwa New York:** opsyonèl. New York mande pwòp kle gratis ou soti nan sit NY Senate Open Legislation (legislation.nysenate.gov). Mete l kòm `WLM_US_NY_KEY` epi Fontes li lwa New York yo nan sit sa a; san li, yo toujou reponn ak dosye Lexifina a. Kle a voye bay legislation.nysenate.gov nan adrès entènèt la, sèl metòd API a dokimante, e pa janm bay yon lòt kote. Moun ki okipe Fontes la li paj kondisyon New York la sou 2026-12-02 e li pa jwenn anyen ki limite itilizasyon sa a.
@@ -55,11 +55,16 @@ etenn. Yon kle pa chanje sa; se sèlman pèmisyon piblikatè a ki chanje l (apre
 
 ## Kote vèsyon ansyen yo ak peyi siplemantè yo soti?
 
-Soti nan [Lexifina](https://github.com/lexifina/global-law), ki kenbe lwa anviron 200 peyi kòm istwa git: chak chanjman se yon commit ki date jou li te pran efè a. Fontes li l atravè sèvè gratis Lexifina a. De zouti sèvi ak li: `get_law_on_date` (yon dispozisyon jan li te an vigè nan yon dat, menm nan tan pase a, ak lwa ki te dènyèman chanje l) ak `get_law_history` (chak lwa ki chanje yon dispozisyon, oswa chanjman mo pa mo ant de dat). Fontes li tou 91 lòt peyi ak teritwa konsa, pou lejislasyon sèlman (pa egzanp Afrik di Sid, Kenya, Meksik, Nouvèl Zelann, Larisi, Kore di Sid, Bèlj, Lityani, Ikrèn, Malezi, Tayilann ak Arabi Sawdit). Yo separe de 125 adaptè ki gen kouvèti ofisyèl an dirèk, e kouvèti pa peyi varye anpil (dosye nasyonal Kenya a gen 9 lwa). Lwa India yo tou soti nan dosye Lexifina a, paske kondisyon India Code yo entèdi aksè otomatik; jijman Tribinal Siprèm li yo an dirèk.
+Soti nan [Lexifina](https://github.com/lexifina/global-law), ki kenbe lwa anviron 200 peyi kòm istwa git: chak chanjman se yon commit ki date jou li te pran efè a. Fontes li l atravè sèvè gratis Lexifina a. De zouti sèvi ak li: `get_law_on_date` (yon dispozisyon jan li te an vigè nan yon dat, menm nan tan pase a, ak lwa ki te dènyèman chanje l) ak `get_law_history` (chak lwa ki chanje yon dispozisyon, oswa chanjman mo pa mo ant de dat). Fontes li tou 86 lòt peyi ak teritwa konsa, pou lejislasyon sèlman (pa egzanp Ghana, Kenya, Sri Lanka, Kazakhstan, Larisi, Kore di Sid, Bèlj, Lityani, Ikrèn, Malezi, Tayilann ak Arabi Sawdit). Yo separe de 130 adaptè ki gen kouvèti ofisyèl an dirèk, e kouvèti pa peyi varye anpil (dosye nasyonal Kenya a gen 9 lwa). Lwa India yo tou soti nan dosye Lexifina a, paske kondisyon India Code yo entèdi aksè otomatik; jijman Tribinal Siprèm li yo an dirèk.
 
-Lexifina se pa editè ofisyèl la, e dosye li a pa an dirèk: Lexifina verifye chak peyi de tan zan tan, e rapò pa li sou 2026-11-26 te konte 338 sou 383 kò lwa nasyonal kòm pa verifye nan 7 dènye jou yo. Chak repons site Lexifina kòm sous, bay lyen paj editè ofisyèl la, epi di jiska ki kote dosye a ale.
+Lexifina se pa editè ofisyèl la, e dosye li a pa an dirèk: Lexifina verifye chak peyi de tan zan tan. Chak repons site Lexifina kòm sous, bay lyen paj editè ofisyèl la, epi di jiska ki kote dosye a ale.
 
-Politik sous Lexifina a diferan de Fontes la. Lexifina pran pozisyon ke tèks legal ofisyèl yo pa pwoteje pa dwa dotè, kidonk nan kèk peyi li kopye sit ki gen kondisyon oswa robots.txt Fontes menm respekte. Fontes toujou respekte robots.txt pou paj web yo ak kondisyon chak sous pou tout sa li menm chèche, men sa ki vini atravè Lexifina swiv jijman pwòp Lexifina a, anrejistre pou chak peyi nan depo li yo. Kèk restrenn: editè Kenya a: CC BY-NC. Mo rechèch ou yo, sitasyon ou yo ak dat ou yo ale sou sèvè Lexifina a pou sa yo. Mete `WLM_LEXIFINA=0` pou etenn li. Sèvè gratis la pèmèt 60 apèl pa minit ak 10,000 pa jou pou chak adrès entènèt; pa gen kle ni kont. Fontes pa afilye ak Lexifina.
+Politik sous Lexifina a diferan de Fontes la. Lexifina pran pozisyon ke tèks legal ofisyèl yo pa pwoteje pa dwa dotè, kidonk nan kèk peyi li kopye sit ki
+gen kondisyon ki entèdi Fontes itilize yo. Fontes swiv kondisyon ekri chak sous ak limit demann pou tout sa li
+menm chèche; men sa ki vini atravè Lexifina swiv jijman pwòp Lexifina a, anrejistre pou chak peyi nan depo li
+yo. Kèk restrenn: editè Kenya a: CC BY-NC. Mo rechèch ou yo, sitasyon ou yo ak dat ou yo ale sou sèvè Lexifina
+a pou sa yo. Mete `WLM_LEXIFINA=0` pou etenn li. Sèvè gratis la pèmèt 60 apèl pa minit ak 10,000 pa jou pou
+chak adrès entènèt; pa gen kle ni kont. Fontes pa afilye ak Lexifina.
 
 ## Kisa ki soti sou òdinatè m?
 

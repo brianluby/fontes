@@ -1,20 +1,17 @@
 """Live smoke tests for Mauritius: Privy Council (Find Case Law), AG Revised Laws, National
-Assembly Acts. The Supreme Court site is gated (robots.txt). Needs network."""
+Assembly Acts. The Supreme Court site is read like the others; its robots.txt is recorded as information only. Needs network."""
 
 from world_legal_mcp import server
 
 
 
-async def test_mu_supreme_court_site_is_gated():
-    # supremecourt.govmu.org robots.txt: Disallow: / for every agent since 2026-11-10.
-    # Off unless the operator permits "mu"; nothing below may touch that host.
-    for out in (await server.get_decision("mu", "2026 INT 291"),
-                await server.get_legislation_text("mu", "Act No. 10 of 2026"),
-                await server.search_legislation("mu", "abuse", filters={"type": "act"}),
-                await server.search_caselaw("mu", "", filters={"court": "Industrial"})):
-        assert out.startswith("Bad request (mu)") and "permission" in out, out[:300]
-    hits = await server.search_caselaw("mu", "Hurnam", limit=5)   # Privy Council only
-    assert "[2026] UKPC 29" in hits and "permission" in hits, hits
+def test_mu_supreme_court_source_keeps_the_personal_use_warning():
+    # supremecourt.govmu.org robots.txt is Disallow: / since 2026-11-10: recorded, not applied.
+    from world_legal_mcp.jurisdictions import mu
+    sc = next(s for s in mu.Mauritius().sources if "personal use" in (s.warning or "").lower())
+    assert "maintained for your personal use and viewing" in sc.warning and "not applied" in sc.warning
+    assert "may be reproduced free of charge in any format or medium" in sc.warning
+    assert not sc.needs_permission
 
 
 async def test_mu_privy_council_appeals():

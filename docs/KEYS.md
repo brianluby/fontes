@@ -6,12 +6,12 @@ Almost every source in Fontes works without a key. Four need a free one:
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | France: Judilibre (court decisions) and Légifrance (legislation) | France is off. `list_jurisdictions` shows it as inactive. |
 | `WLM_US_GOVINFO_KEY` | United States: govinfo search (federal court opinions, Statutes at Large, public laws) | Fontes uses the shared `DEMO_KEY`: about 10 searches a day per IP address. Opening a known decision and the US Code need no key. |
-| `WLM_US_COURTLISTENER_KEY` | US state courts (`us-states`): opinions of the supreme and appellate courts of all 50 states and DC, from CourtListener | CourtListener opinions are off (`list_jurisdictions` shows them as inactive). Illinois, South Dakota, Washington, West Virginia and Virginia courts, and older decisions from Lexifina's record, still answer. |
+| `WLM_US_COURTLISTENER_KEY` | US state courts (`us-states`): opinions of the supreme and appellate courts of all 50 states and DC, from CourtListener | CourtListener opinions are off (`list_jurisdictions` shows them as inactive). Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, the District of Columbia, Colorado, Connecticut, Ohio, Wyoming and Delaware courts, and older decisions from Lexifina's record, still answer. |
 | `WLM_NZ_LEGISLATION_KEY` | New Zealand: legislation from the Parliamentary Counsel Office (legislation.govt.nz), the official publisher | New Zealand still answers from Lexifina's record, as before (not the official publisher, and it can lag it). |
 | `WLM_NZ_OPENLAW_KEY` | New Zealand court decisions from OpenLaw NZ (unofficial; OpenLaw's terms apply; non-commercial use). The copy ends in January 2024 (District Court ACC appeals: August 2019) | New Zealand court decisions are off. |
 | `WLM_US_NY_KEY` | New York legislation (NYS Laws) from the NY Senate Open Legislation site, legislation.nysenate.gov | New York statutes still answer from Lexifina's record (not the official publisher, and it can lag it). |
 
-`WLM_LEXIFINA` is not a key. Lexifina's free server (past versions and 91 more countries) needs no
+`WLM_LEXIFINA` is not a key. Lexifina's free server (past versions and 86 more countries) needs no
 key or account. It is on by default; set `WLM_LEXIFINA=0` to turn it off. See
 [PRIVACY.md](PRIVACY.md).
 
@@ -198,7 +198,7 @@ An empty value counts as no key.
 This is not an API key, and the installer does not set it. **Set it only if you hold that
 permission yourself.**
 
-Some sources are off by default because their terms, or robots.txt for a web page, forbid automated use without
+Some sources are off by default because their written terms forbid automated use without
 permission. If you have permission from the publisher, turn a source on by adding its code to
 `WLM_PERMITTED`, comma-separated, in the `env` block: `"WLM_PERMITTED": "in,de"`.
 
@@ -213,5 +213,5 @@ permission. If you have permission from the publisher, turn a source on by addin
 | `mu` | Mauritius: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapore: court judgments (elitigation.sg) |
 
-Without permission, Fontes says: `Off by default (<code>): the terms or robots.txt of ... forbid
+Without permission, Fontes says: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

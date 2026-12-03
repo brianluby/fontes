@@ -42,7 +42,7 @@ pastaba, jei ją parašote. Nerašykite pastaboje klientų duomenų. Tam palaiky
 kompiuteryje saugo paskutinę klaidą (`last-error.json` savo talpyklos aplanke, kaskart
 pakeičiamą); ji niekada nesiunčiama atskirai.
 
-**4. Lexifina (įjungta pagal numatytuosius nustatymus).** `get_law_on_date`, `get_law_history`, 91 šalis ir Indijos aktai skaitomi per Lexifina teisės duomenų rinkinį, todėl jie siunčiami į Lexifina kartu su oficialia svetaine arba vietoj jos. Jūsų paieškos žodžiai,
+**4. Lexifina (įjungta pagal numatytuosius nustatymus).** `get_law_on_date`, `get_law_history`, 86 šalis ir Indijos aktai skaitomi per Lexifina teisės duomenų rinkinį, todėl jie siunčiami į Lexifina kartu su oficialia svetaine arba vietoj jos. Jūsų paieškos žodžiai,
 citatos ir datos siunčiami į Lexifina nemokamą serverį `global-law.lexifina.com`, kurį valdo Lexifina, o ne
 Fontes kūrėjai. Lexifina dokumentuoja, kad jos serveris registruoja, kuris įrankis buvo iškviestas ir kiek
 laiko tai užtruko, bet niekada – ko buvo klausiama; Fontes to patikrinti negali, taikomos pačios Lexifina

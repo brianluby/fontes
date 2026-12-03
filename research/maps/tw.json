@@ -255,11 +255,11 @@
       "via": "Ministry of Justice 全國法規資料庫 (law.moj.gov.tw, LawAll.aspx only)",
       "note": "opened by MOJ pcode only; no search (robots.txt allows only LawAll.aspx)",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "MOJ 全國法規資料庫 search and open-data API",
         "url": "https://law.moj.gov.tw/api/Ch/Law/JSON",
         "evidence": "src/world_legal_mcp/jurisdictions/tw.py docstring (robots.txt checked 2026-11-05)",
-        "note": "missing part = search: robots.txt is 'Disallow: /' except LawAll.aspx, NewsDetail.aspx and the sitemap, so the search pages and the bulk JSON API are off limits (content itself is under the Open Government Data Licence)"
+        "note": "missing part = search: robots.txt is 'Disallow: /' except LawAll.aspx, NewsDetail.aspx and the sitemap, so the search pages and the bulk JSON API are off limits (content itself is under the Open Government Data Licence); robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -270,11 +270,11 @@
       "via": "Ministry of Justice 全國法規資料庫 (law.moj.gov.tw, LawAll.aspx only)",
       "note": "by pcode only, no search; coverage of all orders unverified",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "MOJ 全國法規資料庫 search and open-data API",
         "url": "https://law.moj.gov.tw/api/Ch/Law/JSON",
         "evidence": "src/world_legal_mcp/jurisdictions/tw.py docstring (robots.txt checked 2026-11-05)",
-        "note": "missing part = search and a full list of orders: robots.txt 'Disallow: /' except LawAll.aspx"
+        "note": "missing part = search and a full list of orders: robots.txt 'Disallow: /' except LawAll.aspx; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {

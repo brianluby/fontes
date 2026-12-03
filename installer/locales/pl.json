@@ -63,7 +63,7 @@
  "bug_why_http": "usługa zgłoszeń odpowiedziała HTTP {status}",
  "bug_why_no_dialog": "ta aplikacja nie może poprosić Cię o potwierdzenie",
  "bug_sent": "Wysłano. Dziękujemy.",
- "mcpb_description": "Orzeczenia sądów i akty prawne ze stron instytucji państwowych i sądów w 125 jurysdykcjach, pobierane na żywo, z linkiem do oryginału. Dawne wersje ustaw i 91 innych krajów pochodzą ze zbioru Lexifiny (nie oficjalnego wydawcy).",
+ "mcpb_description": "Orzeczenia sądów i akty prawne ze stron instytucji państwowych i sądów w 130 jurysdykcjach, pobierane na żywo, z linkiem do oryginału. Dawne wersje ustaw i 86 innych krajów pochodzą ze zbioru Lexifiny (nie oficjalnego wydawcy).",
  "mcpb_long_description": "Fontes pobiera orzeczenia sądów i akty prawne na żywo z oficjalnych źródeł w chwili, gdy o nie prosisz, a każdy wynik zawiera link do oryginału. To rozszerzenie jest małym programem uruchamiającym: przy pierwszym uruchomieniu pobiera Fontes z PyPI za pomocą uv, a potem raz dziennie aktualizuje go w tle, zawsze wracając do ostatniej działającej wersji.",
  "mcpb_keywords": "prawo,orzecznictwo,prawodawstwo,badania prawnicze,oficjalne źródła",
  "mcpb_tool_list_jurisdictions": "Wyświetla objęte jurysdykcje, ich źródła, narzędzia i filtry.",

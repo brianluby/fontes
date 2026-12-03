@@ -63,7 +63,7 @@
  "bug_why_http": "storitev za prijave je odgovorila s HTTP {status}",
  "bug_why_no_dialog": "ta aplikacija vas ne more prositi za potrditev",
  "bug_sent": "Poslano. Hvala.",
- "mcpb_description": "Sodne odločbe in predpisi s spletnih strani državnih organov in sodišč v 125 jurisdikcijah, pridobljeni v živo, s povezavo do izvirnika. Pretekle različice zakonov in 91 dodatnih držav prihajajo iz zapisa Lexifine (ni uradni izdajatelj).",
+ "mcpb_description": "Sodne odločbe in predpisi s spletnih strani državnih organov in sodišč v 130 jurisdikcijah, pridobljeni v živo, s povezavo do izvirnika. Pretekle različice zakonov in 86 dodatnih držav prihajajo iz zapisa Lexifine (ni uradni izdajatelj).",
  "mcpb_long_description": "Fontes pridobi sodne odločbe in predpise v živo iz uradnih virov v trenutku, ko vprašate, in vsak rezultat vsebuje povezavo do izvirnika. Ta razširitev je majhen zaganjalnik: ob prvem zagonu z orodjem uv prenese Fontes s PyPI, nato pa ga enkrat na dan posodablja v ozadju in se vedno vrne na zadnjo različico, ki je delovala.",
  "mcpb_keywords": "pravo,sodna praksa,predpisi,pravno raziskovanje,uradni viri",
  "mcpb_tool_list_jurisdictions": "Seznam zajetih jurisdikcij, njihovih virov, orodij in filtrov.",

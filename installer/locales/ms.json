@@ -63,7 +63,7 @@
  "bug_why_http": "perkhidmatan laporan menjawab HTTP {status}",
  "bug_why_no_dialog": "aplikasi ini tidak boleh meminta pengesahan anda",
  "bug_sent": "Dihantar. Terima kasih.",
- "mcpb_description": "Keputusan mahkamah dan perundangan daripada laman web kerajaan dan mahkamah di 125 bidang kuasa, diambil secara langsung, dengan pautan kepada dokumen asal. Versi lampau undang-undang dan 91 lagi negara datang daripada rekod Lexifina (bukan penerbit rasmi).",
+ "mcpb_description": "Keputusan mahkamah dan perundangan daripada laman web kerajaan dan mahkamah di 130 bidang kuasa, diambil secara langsung, dengan pautan kepada dokumen asal. Versi lampau undang-undang dan 86 lagi negara datang daripada rekod Lexifina (bukan penerbit rasmi).",
  "mcpb_long_description": "Fontes mengambil keputusan mahkamah dan perundangan secara langsung daripada sumber rasmi pada saat anda bertanya, dan setiap hasil memaut kepada yang asal. Sambungan ini ialah pelancar kecil: pada permulaan pertama ia memuat turun Fontes daripada PyPI dengan uv, dan selepas itu mengemas kininya sekali sehari di latar belakang, sentiasa kembali kepada versi terakhir yang berfungsi.",
  "mcpb_keywords": "undang-undang,undang-undang kes,perundangan,penyelidikan undang-undang,sumber rasmi",
  "mcpb_tool_list_jurisdictions": "Senaraikan bidang kuasa yang diliputi, sumber, alat dan penapisnya.",

@@ -8,7 +8,7 @@ Fontes-daky çeşmeleriň hemmesi diýen ýaly açarsyz işleýär. Dördüsine 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Fransiýa: Judilibre (kazyýet çözgütleri) we Légifrance (kanunçylyk) | Fransiýa öçük. `list_jurisdictions` ony işjeň däl diýip görkezýär. |
 | `WLM_US_GOVINFO_KEY` | Amerikanyň Birleşen Ştatlary: govinfo gözlegi (federal kazyýet çözgütleri, Statutes at Large, public laws) | Fontes umumy `DEMO_KEY` ulanýar: bir IP salgy üçin günde takmynan 10 gözleg. Belli bir çözgüdi açmak we US Code üçin açar gerek däl. |
-| `WLM_US_COURTLISTENER_KEY` | ABŞ-nyň ştat kazyýetleri (`us-states`): CourtListener-den ähli 50 ştatyň we DC-niň ýokary we apellýasiýa kazyýetleriniň çözgütleri | Onsuz CourtListener çözgütleri öçük (`list_jurisdictions` olary işjeň däl hökmünde görkezýär). Illinoýs, Günorta Dakota, Washington, West Virginia we Virginia kazyýetleri we Lexifina-nyň ýazgysyndan gelýän köne çözgütler entek jogap berýär. |
+| `WLM_US_COURTLISTENER_KEY` | ABŞ-nyň ştat kazyýetleri (`us-states`): CourtListener-den ähli 50 ştatyň we DC-niň ýokary we apellýasiýa kazyýetleriniň çözgütleri | Onsuz CourtListener çözgütleri öçük (`list_jurisdictions` olary işjeň däl hökmünde görkezýär). Illinoýs, Günorta Dakota, Washington, West Virginia, Virginia, Montana, Men, Aýowa, Nýu-Meksiko, Rod-Aýlend, Kolumbiýa okrugy, Kolorado, Konnektikut, Ohaýo, Wayoming we Delaware kazyýetleri we Lexifina-nyň ýazgysyndan gelýän köne çözgütler entek jogap berýär. |
 | `WLM_NZ_LEGISLATION_KEY` | Täze Zelandiýa: Parliamentary Counsel Office-iň kanunlary (legislation.govt.nz), resmi neşirýat | Täze Zelandiýa öňki ýaly entek Lexifina-nyň ýazgysyndan jogap berýär (resmi neşirýat däl we yza galyp biler). |
 | `WLM_NZ_OPENLAW_KEY` | Täze Zelandiýa kazyýet kararlary: OpenLaw NZ (resmi däl; OpenLaw-yň şertleri ulanylýar; kommersiýa däl ulanylyş). Nusga 2024-nji ýylyň ýanwarynda gutarýar (District Court-da ACC şikaýatlary: 2019-njy ýylyň awgusty) | Täze Zelandiýanyň kazyýet kararlary öçürilen. |
 | `WLM_US_NY_KEY` | Nýu-Yorkuň kanunçylygy (NYS Laws) NY Senate Open Legislation sahypasyndan, legislation.nysenate.gov | Nýu-Yorkuň kanunlary entek Lexifina ýazgysyndan jogap berýär (resmi neşirçi däl we gijikdirilip biler). |
@@ -190,10 +190,7 @@ Boş baha açar ýok hasaplanýar.
 
 Bu API açary däl we gurnaýjy ony sazlamaýar. **Ony diňe özüňizde şol rugsat bar bolsa goýuň.**
 
-Käbir çeşmeler adaty ýagdaýda öçük, sebäbi olaryň şertleri, ýa-da web sahypasynyň robots.txt faýly, rugsatsyz
-awtomatik ulanylyşy gadagan edýär. Eger neşir edijiden rugsadyňyz bar bolsa, çeşmäniň kodyny
-`env` blokundaky `WLM_PERMITTED` içine otur bilen bölüp goşup, ony açyň:
-`"WLM_PERMITTED": "in,de"`.
+Käbir çeşmeler adaty ýagdaýda öçük, sebäbi olaryň ýazyljak şertleri rugsatsyz awtomatik ulanmagy gadagan edýär. Neşirçiden rugsadyňyz bar bolsa, çeşmäni açmak üçin onuň kodyny `env` blokundaky `WLM_PERMITTED` içine otur bilen bölüp goşuň: `"WLM_PERMITTED": "in,de"`.
 
 | Kod | Çeşme |
 |---|---|
@@ -206,5 +203,5 @@ awtomatik ulanylyşy gadagan edýär. Eger neşir edijiden rugsadyňyz bar bolsa
 | `mu` | Mawrikiý: Ýokary kazyýet (supremecourt.govmu.org) |
 | `sg` | Singapur: kazyýet çözgütleri (elitigation.sg) |
 
-Rugsatsyz Fontes şeýle diýýär: `Off by default (<code>): the terms or robots.txt of ... forbid
+Rugsatsyz Fontes şeýle diýýär: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

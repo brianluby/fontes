@@ -40,7 +40,7 @@ napišete. Ne unosite podatke o klijentima u napomenu. Da bi ovo bilo moguće, F
 posljednju grešku na vašem računaru (`last-error.json` u svojoj keš mapi, zamjenjuje se svaki
 put); ona se nikada ne šalje sama.
 
-**4. Lexifina (zadano uključena).** `get_law_on_date`, `get_law_history`, 91 zemlja i indijski zakoni čitaju se iz Lexifina zapisa o zakonima, pa idu Lexifini uz zvanične stranice ili umjesto njih. Vaše riječi za pretragu, citati i datumi idu na besplatni
+**4. Lexifina (zadano uključena).** `get_law_on_date`, `get_law_history`, 86 zemlja i indijski zakoni čitaju se iz Lexifina zapisa o zakonima, pa idu Lexifini uz zvanične stranice ili umjesto njih. Vaše riječi za pretragu, citati i datumi idu na besplatni
 server Lexifina, `global-law.lexifina.com`, koji vodi Lexifina, a ne programeri Fontesa. Lexifina navodi u
 dokumentaciji da njen server bilježi koji je alat pozvan i koliko je poziv trajao, nikada šta je traženo;
 Fontes to ne može provjeriti, a važe i uslovi korištenja samog Lexifina. Lexifina vidi vašu IP adresu, kao i

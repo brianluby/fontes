@@ -8,7 +8,7 @@ Niemal każde źródło w Fontes działa bez klucza. Cztery wymagają bezpłatne
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francja: Judilibre (orzeczenia sądów) i Légifrance (akty prawne) | Francja jest wyłączona. `list_jurisdictions` pokazuje ją jako nieaktywną. |
 | `WLM_US_GOVINFO_KEY` | Stany Zjednoczone: wyszukiwanie govinfo (orzeczenia sądów federalnych, Statutes at Large, public laws) | Fontes używa wspólnego `DEMO_KEY`: około 10 wyszukiwań dziennie na adres IP. Otwarcie znanego orzeczenia i US Code nie wymagają klucza. |
-| `WLM_US_COURTLISTENER_KEY` | Sądy stanowe USA (`us-states`): orzeczenia sądów najwyższych i apelacyjnych wszystkich 50 stanów oraz DC, z CourtListener | Orzeczenia CourtListener są wyłączone (`list_jurisdictions` pokazuje je jako nieaktywne). Sądy Illinois, South Dakota, Washington, West Virginia i Virginia oraz starsze orzeczenia ze zbioru Lexifiny nadal odpowiadają. |
+| `WLM_US_COURTLISTENER_KEY` | Sądy stanowe USA (`us-states`): orzeczenia sądów najwyższych i apelacyjnych wszystkich 50 stanów oraz DC, z CourtListener | Orzeczenia CourtListener są wyłączone (`list_jurisdictions` pokazuje je jako nieaktywne). Sądy Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, Nowy Meksyk, Rhode Island, Dystrykt Kolumbii, Kolorado, Connecticut, Ohio, Wyoming i Delaware oraz starsze orzeczenia ze zbioru Lexifiny nadal odpowiadają. |
 | `WLM_NZ_LEGISLATION_KEY` | Nowa Zelandia: ustawodawstwo z Parliamentary Counsel Office (legislation.govt.nz), oficjalny wydawca | Nowa Zelandia nadal odpowiada ze zbioru prawa Lexifiny, jak dotąd (nie jest to oficjalny wydawca i może mieć opóźnienia). |
 | `WLM_NZ_OPENLAW_KEY` | Orzeczenia sądów Nowej Zelandii z OpenLaw NZ (nieoficjalne; obowiązują warunki OpenLaw; użycie niekomercyjne). Kopia kończy się w styczniu 2024 r. (apelacje ACC w Sądzie Okręgowym: sierpień 2019 r.) | Orzeczenia sądów Nowej Zelandii są wyłączone. |
 | `WLM_US_NY_KEY` | Ustawodawstwo stanu Nowy Jork (NYS Laws) ze strony NY Senate Open Legislation, legislation.nysenate.gov | Ustawy stanu Nowy Jork nadal odpowiadają ze zbioru prawa Lexifiny (to nie oficjalny wydawca, a zbiór może się opóźniać). |
@@ -182,9 +182,7 @@ Pusta wartość jest traktowana jak brak klucza.
 To nie jest klucz API i instalator go nie ustawia. **Ustaw go tylko wtedy, gdy sam masz tę
 zgodę.**
 
-Niektóre źródła są domyślnie wyłączone, ponieważ ich warunki, lub robots.txt strony WWW, zabraniają
-zautomatyzowanego użycia bez zgody. Jeśli masz zgodę wydawcy, włącz źródło, dodając jego kod do
-`WLM_PERMITTED`, rozdzielając kody przecinkami, w bloku `env`: `"WLM_PERMITTED": "in,de"`.
+Niektóre źródła są domyślnie wyłączone, ponieważ ich pisemne warunki zabraniają zautomatyzowanego użycia bez zgody. Jeśli masz zgodę wydawcy, włącz źródło, dodając jego kod do `WLM_PERMITTED`, rozdzielając kody przecinkami, w bloku `env`: `"WLM_PERMITTED": "in,de"`.
 
 | Kod | Źródło |
 |---|---|
@@ -197,5 +195,5 @@ zautomatyzowanego użycia bez zgody. Jeśli masz zgodę wydawcy, włącz źród�
 | `mu` | Mauritius: Sąd Najwyższy (supremecourt.govmu.org) |
 | `sg` | Singapur: wyroki sądów (elitigation.sg) |
 
-Bez zgody Fontes informuje: `Off by default (<code>): the terms or robots.txt of ... forbid
+Bez zgody Fontes informuje: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

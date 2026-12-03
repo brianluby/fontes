@@ -463,7 +463,7 @@ class BosniaHerzegovina(Jurisdiction):
         "Ordinary courts' case law (csd.pravosudje.ba): needs registration and is paid",
         ("State-level acts: only the Parliament's selection of unofficial consolidated texts (135 "
          "entries, 81 distinct acts) is reached; the full set of acts as adopted sits behind /olaw/OLawDetails* "
-         "(robots disallow) and Službeni glasnik BiH (paid)"),
+         "(robots.txt disallows them: information, not applied; no adapter built yet) and Službeni glasnik BiH (paid)"),
         "Republika Srpska laws: Službeni glasnik RS (slglasnik.org) is paid",
         ("Brčko District laws (skupstinabd.ba): free, robots allow; source exists but not built "
          "yet"),

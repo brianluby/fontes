@@ -63,7 +63,7 @@
  "bug_why_http": "iṣẹ́ ìjábọ̀ náà dáhùn HTTP {status}",
  "bug_why_no_dialog": "áàpù yìí kò lè béèrè ìjẹ́rìísí lọ́wọ́ rẹ",
  "bug_sent": "A ti fi ránṣẹ́. A dúpẹ́.",
- "mcpb_description": "Ìdájọ́ ilé-ẹjọ́ àti òfin láti ojú-ìwé ayélujára ti ìjọba àti ti ilé-ẹjọ́ ní agbègbè ìdájọ́ 125, tí a mú wá láàyè, pẹ̀lú ìjápọ̀ sí ojúlówó. Àwọn ẹ̀yà àtijọ́ ti òfin àti 91 orílẹ̀-èdè àfikún wá láti inú ìwé-ìforúkọsílẹ̀ Lexifina (kì í ṣe olùtẹ̀jáde ìjọba).",
+ "mcpb_description": "Ìdájọ́ ilé-ẹjọ́ àti òfin láti ojú-ìwé ayélujára ti ìjọba àti ti ilé-ẹjọ́ ní agbègbè ìdájọ́ 130, tí a mú wá láàyè, pẹ̀lú ìjápọ̀ sí ojúlówó. Àwọn ẹ̀yà àtijọ́ ti òfin àti 86 orílẹ̀-èdè àfikún wá láti inú ìwé-ìforúkọsílẹ̀ Lexifina (kì í ṣe olùtẹ̀jáde ìjọba).",
  "mcpb_long_description": "Fontes ń mú àwọn ìdájọ́ ilé-ẹjọ́ àti òfin wá láàyè láti orísun ìjọba ní àkókò tí o bá béèrè, gbogbo èsì sì ní ìjápọ̀ sí ojúlówó. Àfikún yìí jẹ́ ẹ̀rọ ìbẹ̀rẹ̀ kékeré: nígbà àkọ́kọ́ tí ó bá bẹ̀rẹ̀ ó ń gba Fontes sílẹ̀ láti PyPI pẹ̀lú uv, lẹ́yìn náà ó ń mú un dé ìgbàlódé lẹ́ẹ̀kan lójúmọ́ lábẹ́lẹ̀, ó sì máa ń padà sí ẹ̀yà tí ó ṣiṣẹ́ kẹ́yìn nígbà gbogbo.",
  "mcpb_keywords": "law,case law,legislation,legal research,official sources,òfin,ìdájọ́,ilé-ẹjọ́,ìwádìí òfin",
  "mcpb_tool_list_jurisdictions": "Ṣe àkójọ àwọn agbègbè ìdájọ́ (jurisdictions) tí a bò, orísun wọn, irinṣẹ́ wọn àti àlẹ̀mọ́ (filters) wọn.",

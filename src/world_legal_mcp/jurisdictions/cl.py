@@ -338,9 +338,9 @@ class Chile(Jurisdiction):
     )
     min_interval = {"nuevo.leychile.cl": 1.0, "www.leychile.cl": 1.0}
     notes = ("Consolidated national legislation (laws, DFL, decrees) from BCN Ley Chile, latest version. "
-             "No case law: the Poder Judicial search (juris.pjud.cl) disallows all robots.")
+             "No case law: the Poder Judicial search (juris.pjud.cl) has a robots.txt that disallows all agents (information, not applied); no adapter built yet.")
     gaps = (
-        "Case law (all Poder Judicial courts, incl. Corte Suprema): juris.pjud.cl robots.txt disallows all (2026-11-05)",
+        "Case law (all Poder Judicial courts, incl. Corte Suprema): juris.pjud.cl robots.txt disallows all (2026-11-05; information, not applied); no adapter built yet",
         "Tribunal Constitucional decisions: not researched yet",
         "Earlier versions of a norm: only the latest consolidated version is fetched; not built",
     )

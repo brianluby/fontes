@@ -20,6 +20,7 @@ from world_legal_mcp.base import CASELAW, LEGISLATION, Jurisdiction
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import i18n_docs  # noqa: E402
+from readme_tables import has_method, nz_keyed  # noqa: E402
 from no_adapter import NO_ADAPTER  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -130,15 +131,21 @@ def _terms(s) -> str:
 
 def _half(j, methods) -> str:
     # the methods the adapter has, also when it is off here for want of a key (France, US states)
-    have = [m for m in methods if Jurisdiction.supports(j, m)]
+    have = [m for m in methods if has_method(j, m)]
     return L["cov_yes"] if len(have) == len(methods) else (L["cov_partly"] if have else L["cov_no"])
 
 
 def render(lang: str = "en") -> str:
+    with nz_keyed():
+        return _render(lang)
+
+
+def _render(lang: str = "en") -> str:
     global L
     L = i18n_docs.labels(lang)
     js = sorted((j for j in registry._all.values() if not getattr(j, "via_lexifina", False)), key=lambda j: j.name.lower())
-    counts = [L["cov_counts"].format(adapters=len(js), missing=len(NO_ADAPTER)), ""]
+    codes = {j.code for j in js}   # a country with an adapter is not listed as without one (New Zealand, keyed)
+    counts = [L["cov_counts"].format(adapters=len(js), missing=len(NO_ADAPTER) - len(codes & NO_ADAPTER.keys())), ""]
     if lang == "en":
         out = [f"# {L['cov_title']}", "", L["cov_intro"], "", L["cov_reliability"], "", L["cov_last_column"], ""]
     else:  # a translation is only the summary: counts and scorecard, then a link to the English file
@@ -191,7 +198,7 @@ def render(lang: str = "en") -> str:
     out += ["", f"## {L['cov_no_adapter']}", "",
             f"| {L['cov_col_code']} | {L['cov_col_country']} | {L['cov_col_why_not']} |", "|---|---|---|"]
     out += [f"| `{c}` | {n} | {why}{IN_RECORD if c in COUNTRIES else ''} |"
-            for c, (n, why) in sorted(NO_ADAPTER.items(), key=lambda x: x[1][0])]
+            for c, (n, why) in sorted(NO_ADAPTER.items(), key=lambda x: x[1][0]) if c not in codes]
     return "\n".join(out) + "\n"
 
 

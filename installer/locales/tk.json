@@ -63,7 +63,7 @@
  "bug_why_http": "hasabat hyzmaty HTTP {status} bilen jogap berdi",
  "bug_why_no_dialog": "bu programma sizden tassyklamagy sorap bilmeýär",
  "bug_sent": "Iberildi. Sag boluň.",
- "mcpb_description": "125 ýurisdiksiýada döwlet we kazyýet saýtlaryndan kazyýet çözgütleri we kanunçylyk, göni alnan, asyl nusga salgylanma bilen. Kanunlaryň geçmiş wersiýalary we ýene 91 ýurt Lexifina-nyň ýazgysyndan gelýär (resmi neşir edijisi däl).",
+ "mcpb_description": "130 ýurisdiksiýada döwlet we kazyýet saýtlaryndan kazyýet çözgütleri we kanunçylyk, göni alnan, asyl nusga salgylanma bilen. Kanunlaryň geçmiş wersiýalary we ýene 86 ýurt Lexifina-nyň ýazgysyndan gelýär (resmi neşir edijisi däl).",
  "mcpb_long_description": "Fontes kazyýet çözgütlerini we kanunçylygy siz soran pursadyňyzda resmi çeşmelerden göni alýar we her netije asyl nusga salgylanýar. Bu giňeltme kiçi işe giriziji programma: ilkinji gezek açylanda ol Fontes programmasyny PyPI saýtyndan uv guralynyň kömegi bilen ýükleýär, soňra bolsa günde bir gezek fonda täzeläp durýar we hemişe soňky işlän wersiýa gaýdyp gelýär.",
  "mcpb_keywords": "hukuk,kazyýet tejribesi,kanunçylyk,hukuk barlagy,resmi çeşmeler",
  "mcpb_tool_list_jurisdictions": "Öz içine alnan ýurisdiksiýalaryň, olaryň çeşmeleriniň, gurallarynyň we süzgüçleriniň sanawy.",

@@ -41,7 +41,7 @@ Notiz, wenn Sie eine schreiben. Schreiben Sie keine Mandantendaten in die Notiz.
 Fontes den letzten Fehler auf Ihrem Computer (`last-error.json` in seinem Cache-Ordner, jedes Mal
 ersetzt); er wird nie für sich allein gesendet.
 
-**4. Lexifina (standardmäßig an).** `get_law_on_date`, `get_law_history` die 91 Länder und Indiens Gesetze werden über
+**4. Lexifina (standardmäßig an).** `get_law_on_date`, `get_law_history` die 86 Länder und Indiens Gesetze werden über
 Lexifinas Rechtsbestand gelesen; sie gehen daher an Lexifina, je nach Fall zusätzlich zur amtlichen Website oder statt ihr. Ihre Suchbegriffe, Zitate
 und Daten gehen an den kostenlosen Server von Lexifina, `global-law.lexifina.com`, der von Lexifina
 betrieben wird, nicht von den Fontes-Entwicklern. Lexifina dokumentiert, dass sein Server protokolliert,

@@ -63,7 +63,7 @@
  "bug_why_http": "dịch vụ nhận báo cáo trả về HTTP {status}",
  "bug_why_no_dialog": "ứng dụng này không thể yêu cầu bạn xác nhận",
  "bug_sent": "Đã gửi. Xin cảm ơn.",
- "mcpb_description": "Bản án và văn bản quy phạm pháp luật từ các trang web của cơ quan nhà nước và tòa án ở 125 phạm vi tài phán, được lấy trực tiếp, kèm liên kết tới bản gốc. Các phiên bản cũ của luật và 91 quốc gia khác đến từ hồ sơ của Lexifina (không phải bên công bố chính thức).",
+ "mcpb_description": "Bản án và văn bản quy phạm pháp luật từ các trang web của cơ quan nhà nước và tòa án ở 130 phạm vi tài phán, được lấy trực tiếp, kèm liên kết tới bản gốc. Các phiên bản cũ của luật và 86 quốc gia khác đến từ hồ sơ của Lexifina (không phải bên công bố chính thức).",
  "mcpb_long_description": "Fontes lấy bản án và văn bản quy phạm pháp luật trực tiếp từ các nguồn chính thức ngay khi bạn hỏi, và mọi kết quả đều dẫn liên kết tới bản gốc. Tiện ích mở rộng này là một trình khởi chạy nhỏ: ở lần khởi động đầu tiên, nó tải Fontes từ PyPI bằng uv, sau đó tự cập nhật mỗi ngày một lần ở chế độ nền, và luôn quay về phiên bản gần nhất đã hoạt động được.",
  "mcpb_keywords": "pháp luật,án lệ,bản án,văn bản quy phạm pháp luật,nghiên cứu pháp lý,nguồn chính thức",
  "mcpb_tool_list_jurisdictions": "Liệt kê các phạm vi tài phán được hỗ trợ, cùng nguồn, công cụ và bộ lọc của từng phạm vi.",

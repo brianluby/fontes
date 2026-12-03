@@ -39,7 +39,7 @@ jurisdiksjonskoden, verktøyets navn og feilmeldingen fra det siste verktøykall
 merknaden. For dette formålet beholder Fontes den siste feilen på datamaskinen din
 (`last-error.json` i hurtigbuffermappen, erstattes hver gang); den sendes aldri av seg selv.
 
-**4. Lexifina (på som standard).** `get_law_on_date`, `get_law_history`, de 91 landene og indiske lover leses gjennom Lexifinas register over loven, så de går til Lexifina i tillegg til eller i stedet for det offisielle nettstedet. Søkeordene, siteringene og
+**4. Lexifina (på som standard).** `get_law_on_date`, `get_law_history`, de 86 landene og indiske lover leses gjennom Lexifinas register over loven, så de går til Lexifina i tillegg til eller i stedet for det offisielle nettstedet. Søkeordene, siteringene og
 datoene dine sendes til Lexifinas gratis server, `global-law.lexifina.com`, som drives av Lexifina,
 ikke av utviklerne av Fontes. Lexifina dokumenterer at serveren logger hvilket verktøy som ble kalt og
 hvor lang tid det tok, aldri hva som ble spurt; Fontes kan ikke kontrollere det, og Lexifinas egne

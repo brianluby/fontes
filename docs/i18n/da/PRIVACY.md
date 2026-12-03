@@ -39,7 +39,7 @@ mislykkedes (med dine søgeord og id'er fjernet), og en note, hvis du skriver en
 klientdata i noten. Til dette formål gemmer Fontes den seneste fejl på din computer
 (`last-error.json` i dens cachemappe, erstattes hver gang); den sendes aldrig af sig selv.
 
-**4. Lexifina (slået til som standard).** `get_law_on_date`, `get_law_history` de 91 lande og Indiens love læses gennem Lexifinas register over loven, så de sendes til Lexifina enten sammen med eller i stedet for det officielle websted. Dine søgeord,
+**4. Lexifina (slået til som standard).** `get_law_on_date`, `get_law_history` de 86 lande og Indiens love læses gennem Lexifinas register over loven, så de sendes til Lexifina enten sammen med eller i stedet for det officielle websted. Dine søgeord,
 citater og datoer sendes til Lexifinas gratis server, `global-law.lexifina.com`, som drives af
 Lexifina, ikke af Fontes' udviklere. Lexifina dokumenterer, at dens server logger, hvilket værktøj
 der blev kaldt, og hvor lang tid det tog, aldrig hvad der blev spurgt; Fontes kan ikke kontrollere

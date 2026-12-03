@@ -7,8 +7,8 @@
 Mana qullqiyuq, kichasqa pukyuyuq (open source) MCP servidormi (Apache 2.0). Model Context
 Protocol nisqata rimaq mayqin aplicacióntapas (Claude, Codex, Cursor, VS Code, Gemini CLI,
 hukkunatapas) taripana wasikunap taripayninkunata, kamachiykunatapas gobiernop, taripana wasikunap
-web sitionkunapi kawsaqta maskachin, 125 jurisdicciónkunapi, suyukuna pura taripana
-wasikunapipas, chaymanta 91 aswan suyukunap kamachiykunata Lexifinap recordninmanta (qhipaman
+web sitionkunapi kawsaqta maskachin, 130 jurisdicciónkunapi, suyukuna pura taripana
+wasikunapipas, chaymanta 86 aswan suyukunap kamachiykunata Lexifinap recordninmanta (qhipaman
 qhaway). Sapa kutichiymi pukyunta sutinchan, originalmantaq t'inkin.
 
 ## Qillqakunaqa oficialchu?
@@ -27,11 +27,11 @@ chayasqan tabla, `list_jurisdictions` nisqapas sapa jurisdicciónpa pukyunta sut
 
 ## Mayqin jurisdicciónkunatataq chayan, hayk'a allintataq?
 
-125 adaptadorkuna: ONUp 108 suyu kamachiqninkuna, Hong Kong, Kosovo, Palestina, Taiwán, DIFC taripana wasikuna, Estados Unidospa estado taripana wasikuna, 11 suyukuna pura taripana wasikuna, entidadkunapas (kayhina: Derechos
+130 adaptadorkuna: ONUp 113 suyu kamachiqninkuna, Hong Kong, Kosovo, Palestina, Taiwán, DIFC taripana wasikuna, Estados Unidospa estado taripana wasikuna, 11 suyukuna pura taripana wasikuna, entidadkunapas (kayhina: Derechos
 Humanos Corte Europea, Unión Europea, ICJ, OMC).
 
 Chayasqanqa ancham hukniray. Huk sinchi kamachiypi (aswan hatun general taripana wasip
-precedentenkuna, utaq constitución, primario leykunapas, llapanta chayasqa), 125 kaqmanta 72
+precedentenkuna, utaq constitución, primario leykunapas, llapanta chayasqa), 130 kaqmanta 72
 chayasqa hina yupakun. [COVERAGE.md](COVERAGE.md) nisqam sapa jurisdicciónpaq willan imata
 Fontes chayan, imata mana chayanchu, imaraykutaq.
 
@@ -47,7 +47,7 @@ Yaqa llapan jurisdicciónkunapaq, manam. Wakin pukyukunaqa mana qullqiyuq llavet
 - **Estados Unidos:** akllanapaq. Jurisprudencia maskayqa mana llaveyuqpas llamk'anmi, ichaqa
   rakinakusqa demo llaveqa sapa IP direcciónpaq p'unchawpi 10 maskaykunallatam yaqa
   saqin. `WLM_US_GOVINFO_KEY` nisqapi mana qullqiyuq api.data.gov llavem chayta wichachin.
-- **Estados Unidospa estado taripana wasikuna:** huk kaqllam. Estadokunap jurisprudencian (`us-states`) CourtListeñmanta hamun `WLM_US_COURTLISTENER_KEY` nisqata kikiyki mana qullqiyuq API token nisqawan churaspaykiqa. Illinois, South Dakota, Washington, West Virginia hinaspa Virginia tribunalkunap sitiokunamanta kikillanmi ñawinchakun, hinaspa qhipa kaq taripaykunaqa Lexifinap recordninmantam hamun, llaves mana munaspa. CourtListenerqa mana qhapaq kayta maskaq huñunakuy Free Law Project nisqap kamachisqanmi; manam oficial pukyuchu, sapa kutichiypas chayta willan.
+- **Estados Unidospa estado taripana wasikuna:** huk kaqllam. Estadokunap jurisprudencian (`us-states`) CourtListeñmanta hamun `WLM_US_COURTLISTENER_KEY` nisqata kikiyki mana qullqiyuq API token nisqawan churaspaykiqa. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, Nuevo México, Rhode Island, Columbia Distrito, Colorado, Connecticut, Ohio, Wyoming hinaspa Delaware tribunalkunap sitiokunamanta kikillanmi ñawinchakun, hinaspa qhipa kaq taripaykunaqa Lexifinap recordninmantam hamun, llaves mana munaspa. CourtListenerqa mana qhapaq kayta maskaq huñunakuy Free Law Project nisqap kamachisqanmi; manam oficial pukyuchu, sapa kutichiypas chayta willan.
 - **Nueva Zelanda:** akllasqa. Llaveta mana churaspaqa, Nueva Zelandap kamachikuynin Lexifinap recordninmanta kutichishanqam, ñawpaqhina hina. `WLM_NZ_LEGISLATION_KEY` nisqawan (Parliamentary Counsel Office nisqamanta kikin qullqiyuq llave, correo electrónico nisqawan contact@pco.govt.nz) Fontesqa chaytaqa legislation.govt.nz nisqamanta ñawinchan. Chay llaveqa qamllapaqmi, chaymi chay páginallaman utaq API-nman kachasqa.
 - **Nueva Zelanda, sentencias judiciales:** akllasqa. `WLM_NZ_OPENLAW_KEY` nisqawan (qampa kikiyki mana qullqiyuq llave, https://www.openlaw.nz/api-key nisqamanta), Fontes atinmi Nueva Zelandap tribunalninkunapa sentenciankunata maskhayta hinaspa ñawinchayta OpenLaw NZ nisqamanta. OpenLaw nisqap kamachikuyninkunan rantin, llamk'achiyqa mana qhatupaq, hinaspa kay pukyuqa mana oficial. Kopiyqa enero de 2024 tukukun (District Court ACC apelacionkuna: agosto de 2019). Llavéqa api.openlaw.nz nisqallaman apachinku.
 - **Nueva York kamachikuykuna:** akllasqa. Nueva Yorkqa NY Senate Open Legislation p'anqamanta (legislation.nysenate.gov) kikiykip mana qullqiyuq llaventa munan. `WLM_US_NY_KEY` hina churay, hinaptinmi Fontesqa Nueva Yorkpa kamachikuyninkunata chay p'anqamanta ñawinchan; mana chayqa Lexifinap recordninmantaraqmi kutichin. Llaveqa web direccionpi legislation.nysenate.gov nisqaman apachikun, API-pa sapallan willasqa ñanninmi, manataq huk cheqasmanpas. Fontes-pa kamachiqninmi 2026-12-02 p'unchawpi Nueva Yorkpa condicion p'anqanta ñawinchaspa, manan ima ch'aqwichiq rurasqatapas tarirqanchu.
@@ -63,11 +63,11 @@ Huk llaveqa manam chayta tikranchu; uyarichiqpa permisonllam tikran (chaymanta
 
 ## Qhipa kaq kamachiykuna, astawan suyukunamantaq maymanta hamun?
 
-[Lexifina](https://github.com/lexifina/global-law) 200 suyukunap kamachiyninta git historia hina waqaychan: sapa tikraymi chay p'unchawmanta qallarisqa kasqanman hina commit-pi qillqasqa. Fontes chaymanta ñawinchan Lexifinap mana qullqiyuq hosted servidorninwan. Iskay llamk'anamantam chaymanta llamk'achin: `get_law_on_date` (huk kamachiy pasaq p'unchawpi kasqanman hina, pasaq p'unchawpipas, chaywanmi tikrachisqa kamachiypas) hinaspa `get_law_history` (huk kamachiy tikrachisqa llapan leykuna, utaq iskay p'unchawkunap chawpinpi palabra palabralla tikrakuy). Fontesqa 91 aswan suyukunatapas kaymanta ñawinchan, kamachikuykunallam (kayhina: South Africa, Kenya, Mexico, New Zealand, Russia, South Korea, Belgium, Lithuania, Ukraine, Malaysia, Thailand, Saudi Arabia). Kaykunaqa 125 kawsaq oficial chayasqa adaptadorkunamanta aparte, sapa suyupa chayasqanqa ancha hukniraqmi (Kenyap nacional recordninqa 9 kamachiyllam qawan). India Actinkunapas Lexifinap recordninmantam hamun, India Code-pa términosninqa automatizado yaykuyta mana chaskinchu; Corte Suprema taripayninkunaqa kawsaqmi.
+[Lexifina](https://github.com/lexifina/global-law) 200 suyukunap kamachiyninta git historia hina waqaychan: sapa tikraymi chay p'unchawmanta qallarisqa kasqanman hina commit-pi qillqasqa. Fontes chaymanta ñawinchan Lexifinap mana qullqiyuq hosted servidorninwan. Iskay llamk'anamantam chaymanta llamk'achin: `get_law_on_date` (huk kamachiy pasaq p'unchawpi kasqanman hina, pasaq p'unchawpipas, chaywanmi tikrachisqa kamachiypas) hinaspa `get_law_history` (huk kamachiy tikrachisqa llapan leykuna, utaq iskay p'unchawkunap chawpinpi palabra palabralla tikrakuy). Fontesqa 86 aswan suyukunatapas kaymanta ñawinchan, kamachikuykunallam (kayhina: Ghana, Kenya, Sri Lanka, Kazakhstan, Russia, South Korea, Belgium, Lithuania, Ukraine, Malaysia, Thailand, Saudi Arabia). Kaykunaqa 130 kawsaq oficial chayasqa adaptadorkunamanta aparte, sapa suyupa chayasqanqa ancha hukniraqmi (Kenyap nacional recordninqa 9 kamachiyllam qawan). India Actinkunapas Lexifinap recordninmantam hamun, India Code-pa términosninqa automatizado yaykuyta mana chaskinchu; Corte Suprema taripayninkunaqa kawsaqmi.
 
-Lexifinaqa manam oficial publicadorchu, recordninpas manam kawsaqchu: sapa kutilla suyukunata chiqnichin, 2026-11-26 p'unchawpi reportenqa 383 nacional cuerpo de leykunamanta 338-ta qayna 7 p'unchawpi mana qhawasqa kasqanta willakun. Sapa kutichiypi fuententa sutichan, oficial publicadorpa páginanmanta linkinta qun, chaypas imatachus recordnin hayk'aq kasqanmanta willan.
+Lexifinaqa manam oficial publicadorchu, recordninpas manam kawsaqchu: sapa kutilla suyukunata chiqnichin. Sapa kutichiypi fuententa sutichan, oficial publicadorpa páginanmanta linkinta qun, chaypas imatachus recordnin hayk'aq kasqanmanta willan.
 
-Lexifina yuyaynin: oficial qillqakunaqa manam copyrightpichu kanku, chayrayku wakin suyukunapi sitionkunata copin, chaykunapa robots.txt utaq términosninkunata Fontes kikin respetan. Fontesqa web paginakunapi robots.txt-ta respetanmi, kikin tapukusqankunapi fuentekunapa términosninkunatam respetan; Lexifinawan chayamuqkunaqa Lexifinap kikin yuyaynin, suyu suyumanta repositorionkunapi waqaychasqa. Wakin ch'usaqmi (Kenyap editorninqa: CC BY-NC). Tapukuykikunap simikunan, citacionkunan hinaspa p'unchawkunan kaykunapaq Lexifinap servidorninman chayan. Wañuchinaykipaq `WLM_LEXIFINA=0` churay. Mana qullqiyuq servidorqa huk minutupi 60 llamadata, huk p'unchawpi 10,000 llamadata chaskin, huk internet direccionpi; mana key nitaq cuenta. Fontesqa manam Lexifinawan tinkisqachu.
+Lexifina yuyaynin: oficial qillqakunaqa manam copyrightpichu kanku, chayrayku wakin suyukunapi sitionkunata copin, chaykunapa términosninkunaqa Fontesta mana llamk'achiyta atichinchu. Fontesqa kikin tapukusqankunapi sapa fuentepa qillqasqa términosninkunata rate limitkunatam respetan; Lexifinawan chayamuqkunaqa Lexifinap kikin yuyaynin, suyu suyumanta repositorionkunapi waqaychasqa. Wakin ch'usaqmi (Kenyap editorninqa: CC BY-NC). Tapukuykikunap simikunan, citacionkunan hinaspa p'unchawkunan kaykunapaq Lexifinap servidorninman chayan. Wañuchinaykipaq `WLM_LEXIFINA=0` churay. Mana qullqiyuq servidorqa huk minutupi 60 llamadata, huk p'unchawpi 10,000 llamadata chaskin, huk internet direccionpi; mana key nitaq cuenta. Fontesqa manam Lexifinawan tinkisqachu.
 
 ## Imataq computadoraymanta lluqsin?
 

@@ -6,8 +6,8 @@
 
 Ab serwëer MCP bu ñu joxe ci neen te seen kood ubbiku na (Apache 2.0). Dafay may bépp aplikasioŋ bu mën
 Model Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI ak yeneen) wut ci saa si àtte yi
-àttekaay yi def ak yoon yi ci sit internet yu àttekaay yi ak yu Nguur gi, ci 125 juridiction ak
-àttekaay yu adduna, ak 91 réew yeneen ci mbind mu Lexifina (xoolal ci suuf). Bépp njeexital dafay tudd cosaanam te am lëkkalekaay bu jëm ci mbind
+àttekaay yi def ak yoon yi ci sit internet yu àttekaay yi ak yu Nguur gi, ci 130 juridiction ak
+àttekaay yu adduna, ak 86 réew yeneen ci mbind mu Lexifina (xoolal ci suuf). Bépp njeexital dafay tudd cosaanam te am lëkkalekaay bu jëm ci mbind
 mu njëkk mi.
 
 ## Ndax mbind yi yu Nguur gi lañu?
@@ -25,12 +25,12 @@ ak `list_jurisdictions` dañuy tudd cosaan bi ci juridiction bu nekk.
 
 ## Ban juridiction lay laal, te naka lay laale?
 
-125 adaptatëer: 108 réew yu bokk ci Mbootaayu Xeet yi (ONU), Hong Kong, Kosovo, Palestine, Taiwan,
+130 adaptatëer: 113 réew yu bokk ci Mbootaayu Xeet yi (ONU), Hong Kong, Kosovo, Palestine, Taiwan,
 Àttekaay yu DIFC, àttekaay yu stat yu Etaa-Sini yi ak 11 àttekaay ak organisme yu adduna (niki Àttekaayu Tugal bu Sañ-sañi Doomu-aadama,
 Uniyoŋ Tugal, CIJ ak OMC).
 
 Li mu laal wute na lool. Ci benn sàrt bu tar (àtte yu àttekaay bu gën a kawe ci yoon wu ñépp, walla
-ndeyu-àtte bi ak yoon yu mag yi, ñu mën a jot ci lépp), 72 ci 125 lañu lim ni yu mu laal.
+ndeyu-àtte bi ak yoon yu mag yi, ñu mën a jot ci lépp), 72 ci 130 lañu lim ni yu mu laal.
 [COVERAGE.md](../../COVERAGE.md) (ci Àngale) dafay wax, ci juridiction bu nekk, li Fontes mën a jot, li mu
 mënul a jot, ak lu tax.
 
@@ -45,7 +45,7 @@ Ci lu ëpp ci juridiction yi, déedéet. Am na ay cosaan yu soxla caabi bu ñu j
 - **Etaa-Sini:** su la neexee. Wut ci àtte yi dafay dox te amul caabi, waaye caabi demo bi ñuy bokk dafay
   may rekk lu tollu ci 10 gëstu ci bés bi ci adrees IP bu nekk. Caabi api.data.gov bu ñu joxe ci neen ci
   `WLM_US_GOVINFO_KEY` dafay yokk dayo boobu.
-- **Àttekaay yu stat yu Etaa-Sini yi:** ci wenn wenn. Àtte yi ci kawe ak ci àttekaay yi ci stat yi (`us-states`) dañuy jóge ci CourtListener bu nga def `WLM_US_COURTLISTENER_KEY` ak sa token API bu ñu joxe ci neen. Àtte yi ci tribinaal Illinois, South Dakota, Washington, West Virginia ak Virginia ñu jàng ci sit yi tribinaal yi, te àtte yu sax ñu jóge ci bataaxal bu Lexifina, ci caabi bu amul. CourtListener mooy dugal mbootaay (non-profit) Free Law Project; du cosaan bu am sañ-sañ, te tontu bu nekk dafay wax loolu.
+- **Àttekaay yu stat yu Etaa-Sini yi:** ci wenn wenn. Àtte yi ci kawe ak ci àttekaay yi ci stat yi (`us-states`) dañuy jóge ci CourtListener bu nga def `WLM_US_COURTLISTENER_KEY` ak sa token API bu ñu joxe ci neen. Àtte yi ci tribinaal Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Distrik Columbia, Colorado, Connecticut, Ohio, Wyoming ak Delaware ñu jàng ci sit yi tribinaal yi, te àtte yu sax ñu jóge ci bataaxal bu Lexifina, ci caabi bu amul. CourtListener mooy dugal mbootaay (non-profit) Free Law Project; du cosaan bu am sañ-sañ, te tontu bu nekk dafay wax loolu.
 - **Nouvelle-Zélande:** ci tànnal. Su amul caabi, Nouvelle-Zélande dafay tontu ci bataaxal bu Lexifina ni ca njëkk. Ak `WLM_NZ_LEGISLATION_KEY` (sa caabi bu ñu joxe ci neen bu Parliamentary Counsel Office, ci imeel ci contact@pco.govt.nz), Fontes dafay jàng ko ci legislation.govt.nz. Caabi bi sa moo tek, te dafay yónnee rekk ci site bi ak API bi.
 - **Nouvelle-Zélande, àtte yu kóllë:** ci tànnal. Ak `WLM_NZ_OPENLAW_KEY` (sa caabi bu ñu joxe ci https://www.openlaw.nz/api-key), Fontes mën na seet te jàng àtte yu kóllë yi ci Nouvelle-Zélande ci OpenLaw NZ. Yoonu OpenLaw yi dafa war a topp, jëfandikoo bi du ci njëg, te càmmoñ bi du bu njiitu. Kopi bi jeex ci Janvier 2024 (ACC yu kóllë ci District Court: Ut 2019). Caabi bi dafay yónnee rekk ci api.openlaw.nz.
 - **Yoon yi New York:** ñu jox ko bu nu bëggee. New York soxla caabi bu amul fay ci sit bi NY Senate Open Legislation (legislation.nysenate.gov). Defal ko ni `WLM_US_NY_KEY`, Fontes dina jàng yoon yi New York ci sit bi; bu caabi bi amul, ñu dinañ tontu ci Lexifina. Caabi bi ñu yonnee ko ci adrês web bi ba legislation.nysenate.gov, mooy kaw yoon bu API bi ñu bind, te du ñu yonnee ko ci yeneen. Njiitu Fontes bi dafa jàng sahifa bu New York bi ci kàddu yi (terms) 2026-12-02, te gisul dara bu tëral lii.
@@ -63,19 +63,17 @@ Ci [Lexifina](https://github.com/lexifina/global-law), mi denc yoonu ci ni mel 2
 soppiku mooy commit bu ñu bind ci bés bi mu jëmmoon. Fontes dafay ko jàng ci serwëer bu free bu Lexifina jox ci
 neen. Ñaari jumtukaay dañuy ko jëfandikoo: `get_law_on_date` (benn provision mu nekk ci kàttan ci bés bu nekk, ci
 bés bu njëkk itam, ak yoon bi ko soppe jëkk) ak `get_law_history` (yoon yépp yi soppe benn provision, walla soppiku
-mot ci mot ci diggante ñaari bés). Fontes jàng it 91 réew ak juridiction yu yeneen ci lii, yoon rekk lañu jàng, misaal
-Afrig bu Sud, Kenya, Mexique, Nouvel-Zélande, Ruusi, Kore bu Suuf, Beljig, Lituani, Ukrayn, Malaysia, Taylaand ak
-Arabi Sawdit. Dañu jëm ci 125 juridiction yi nga am cosaan yu Nguur gi ci saa si, te réew bu nekk soppe na lool
+mot ci mot ci diggante ñaari bés). Fontes jàng it 86 réew ak juridiction yu yeneen ci lii, yoon rekk lañu jàng, misaal
+Gana, Kenya, Siri Lànka, Kasaxstaŋ, Ruusi, Kore bu Suuf, Beljig, Lituani, Ukrayn, Malaysia, Taylaand ak
+Arabi Sawdit. Dañu jëm ci 130 juridiction yi nga am cosaan yu Nguur gi ci saa si, te réew bu nekk soppe na lool
 (mbind mu réew Kenya am na 9 yoon). India yoonam dañu koy jàng ci mbind mu Lexifina, ndax sàrtu India Code bàyyi
 jàng ci automatic; àtteem yu Kàmpu bu Kawe bi ci saa si lañu.
 
 Lexifina du cosaan bu Nguur gi, te mbindam du ci saa si: Lexifina dafay seet ben réew ci cosaanam bu Nguur gi ci ay
-jamono, te ci 2026-11-26 tontu bu ñu jox bu Lexifina wax ne ñu seetul 338 ci 383 yoon yu réew ci juróom-ñaari bés
-yi mujj. Njeexital bu nekk ci mbind mooy tudd Lexifina ni cosaan, dafay jox lëkkalekaayu cosaan bu Nguur gi, te
+jamono. Njeexital bu nekk ci mbind mooy tudd Lexifina ni cosaan, dafay jox lëkkalekaayu cosaan bu Nguur gi, te
 dafay wax ba fan mbind mi yeg.
 
-Lexifina dafay jàppale ne texte yu Nguur gi duñu yu copyright, ndax loolu ci yenn réew dafay kopi sit yi ñu sàrtam
-walla robots.txt bu Fontes sañ-sañ. Fontes dafay sañ-sañ robots.txt ci sit yi, ak sàrt yi ci lépp lu mu boppam jàng; lu ñu jël ci
+Lexifina dafay jàppale ne texte yu Nguur gi duñu yu copyright, ndax loolu ci yenn réew dafay kopi sit yi ñu sàrtam, Fontes du ko mën jëfandikoo. Fontes dafay sañ-sañ sàrt yi ak limit yi ci lépp lu mu boppam jàng; lu ñu jël ci
 Lexifina dafay topp jàppu bu Lexifina, ñu ko bind ci réew bu nekk ci seeni repositories. Ñenn ci ñoom dañuy tere
 jëfandikoo (cosaanu Kenya mooy CC BY-NC). Sa laaj, sa baat ak sa bés yi dañu yónnee serwëer bu Lexifina ngir yooyu.
 Set `WLM_LEXIFINA=0` ngir tëj ko. Amul caabi walla kont. Serwëer bu free dafay nangu 60 laaj ci simili ak 10,000 ci

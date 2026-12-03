@@ -3,7 +3,7 @@
 # Installere Fontes
 
 Fontes lar AI-appen din slå opp rettsavgjørelser og lovgivning direkte på domstolers og
-myndigheters nettsteder i 125 jurisdiksjoner. Hvert resultat lenker til originalen. Det er en
+myndigheters nettsteder i 130 jurisdiksjoner. Hvert resultat lenker til originalen. Det er en
 standard MCP-server, så den fungerer i enhver app som kan kjøre en lokal MCP-server: Claude
 Desktop, ChatGPT (skrivebordsapp), Codex, Claude Code, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio, Cline og andre.

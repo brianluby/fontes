@@ -350,7 +350,7 @@ class Georgia(Jurisdiction):
              "acts via language='en'). Case law: ECD holds only 2018-01 to 2020-04; "
              "Constitutional Court via court='constitutional'.")
     gaps = (
-        "Supreme Court decisions after April 2020: supremecourt.ge robots.txt disallows /ka/getCases*",
+        "Supreme Court decisions after April 2020: supremecourt.ge robots.txt disallows /ka/getCases* (information, not applied); no adapter built yet",
         "First-instance and appeal decisions outside 2018-01 to 2020-04: not in ECD; other sources not researched yet",
         "English text of acts without a Legislative Herald translation: not published online",
     )

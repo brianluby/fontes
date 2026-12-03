@@ -7,7 +7,7 @@
 Server MCP b'xejn u b'kodiċi miftuħ (Apache 2.0). Jippermetti lil kwalunkwe app li titkellem
 il-Model Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI u oħrajn) tfittex
 deċiżjonijiet tal-qorti u leġiżlazzjoni direttament fuq is-siti web tal-qrati u tal-gvern
-f'125 ġurisdizzjoni u qorti internazzjonali, pluss 91 pajjiż ieħor permezz tar-rekord ta' Lexifina (ara hawn taħt).
+f'130 ġurisdizzjoni u qorti internazzjonali, pluss 86 pajjiż ieħor permezz tar-rekord ta' Lexifina (ara hawn taħt).
 Kull riżultat isemmi s-sors tiegħu
 u għandu link għall-oriġinal.
 
@@ -26,11 +26,11 @@ tiċċita xi ħaġa, iċċekkja l-pubblikazzjoni uffiċjali. It-tabella tal-kope
 
 ## Liema ġurisdizzjonijiet ikopri, u kemm tajjeb?
 
-125 adapter: 108 stati membri tan-NU, Hong Kong, il-Kosovo, il-Palestina, Taiwan, id-DIFC Courts, il-qrati statali tal-Istati Uniti u 11-il qorti u korp internazzjonali (bħall-Qorti Ewropea tad-Drittijiet tal-Bniedem, l-UE,
+130 adapter: 113 stati membri tan-NU, Hong Kong, il-Kosovo, il-Palestina, Taiwan, id-DIFC Courts, il-qrati statali tal-Istati Uniti u 11-il qorti u korp internazzjonali (bħall-Qorti Ewropea tad-Drittijiet tal-Bniedem, l-UE,
 il-QIĠ u d-WTO).
 
 Il-kopertura tvarja ħafna. Taħt regola stretta (il-preċedenti tal-ogħla qorti ġenerali, jew
-il-kostituzzjoni u l-atti primarji, milħuqa għal kollox), 72 mill-125 jitqiesu koperti.
+il-kostituzzjoni u l-atti primarji, milħuqa għal kollox), 72 mill-130 jitqiesu koperti.
 [COVERAGE.md](../../COVERAGE.md) jelenka, għal kull ġurisdizzjoni, x'jilħaq Fontes, x'ma jilħaqx,
 u għaliex.
 
@@ -44,7 +44,7 @@ Għal kważi kull ġurisdizzjoni, le. Xi sorsi jeħtieġu ċavetta b'xejn: ara [
 - **Stati Uniti:** mhux obbligatorja. It-tfittxija tal-ġurisprudenza taħdem mingħajr ċavetta,
   iżda ċ-ċavetta demo komuni tippermetti biss madwar 10 tfittxijiet kuljum għal kull indirizz IP.
   Ċavetta b'xejn ta' api.data.gov f'`WLM_US_GOVINFO_KEY` togħlih.
-- **Il-qrati statali tal-Istati Uniti:** parzjalment. Sentenzi tal-qrati suprema u tal-appell tal-istati (`us-states`) jiġu minn CourtListener meta tissettja `WLM_US_COURTLISTENER_KEY` bit-token tal-API b'xejn tiegħek stess. Illinois, South Dakota, Washington, West Virginia u Virginia jinqraw direttament mis-siti tal-qrati, u d-deċiżjonijiet l-aktar qodma jiġu mir-rekord ta' Lexifina, mingħajr ċavetta. CourtListener huwa mmexxi mill-organizzazzjoni mingħajr skop ta' qligħ Free Law Project; mhuwiex sors uffiċjali, u kull tweġiba tgħid hekk.
+- **Il-qrati statali tal-Istati Uniti:** parzjalment. Sentenzi tal-qrati suprema u tal-appell tal-istati (`us-states`) jiġu minn CourtListener meta tissettja `WLM_US_COURTLISTENER_KEY` bit-token tal-API b'xejn tiegħek stess. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Distrett ta' Columbia, Colorado, Connecticut, Ohio, Wyoming u Delaware jinqraw direttament mis-siti tal-qrati, u d-deċiżjonijiet l-aktar qodma jiġu mir-rekord ta' Lexifina, mingħajr ċavetta. CourtListener huwa mmexxi mill-organizzazzjoni mingħajr skop ta' qligħ Free Law Project; mhuwiex sors uffiċjali, u kull tweġiba tgħid hekk.
 - **New Zealand:** fakultattiv. Mingħajr ċavetta, il-leġiżlazzjoni ta' New Zealand għadha twieġeb mir-rekord ta' Lexifina, kif kien qabel. B'`WLM_NZ_LEGISLATION_KEY` (iċ-ċavetta b'xejn tiegħek stess mill-Parliamentary Counsel Office, permezz ta' email lil contact@pco.govt.nz), Fontes jaqraha minn legislation.govt.nz. Iċ-ċavetta hija personali, u tintbagħat biss lil dak is-sit u lill-API tiegħu.
 - **Deċiżjonijiet tal-qorti ta' New Zealand:** fakultattiv. B'`WLM_NZ_OPENLAW_KEY` (iċ-ċavetta b'xejn tiegħek stess minn https://www.openlaw.nz/api-key), Fontes jista' ifittex u jaqra deċiżjonijiet tal-qorti ta' New Zealand minn OpenLaw NZ. Japplikaw it-termini ta' OpenLaw, l-użu huwa mhux kummerċjali, u s-sors mhuwiex uffiċjali. Il-kopja tispiċċa f'Jannar 2024 (appelli ACC fil-Qorti tad-Distrett: Awwissu 2019). Iċ-ċavetta tintbagħat biss lil api.openlaw.nz.
 - **Leġiżlazzjoni ta' New York:** fakultattiv. New York teħtieġ iċ-ċavetta b'xejn tiegħek stess mis-sit NY Senate Open Legislation (legislation.nysenate.gov). Issettjaha bħala `WLM_US_NY_KEY` u Fontes jaqra l-istatuti ta' New York minn dak is-sit; mingħajrha xorta jweġbu mir-rekord ta' Lexifina. Iċ-ċavetta tintbagħat fl-indirizz tal-web lil legislation.nysenate.gov, l-uniku metodu dokumentat tal-API, u mkien ieħor. Il-manutentur ta' Fontes qara l-paġna tat-termini ta' New York fit-2026-12-02 u ma sab xejn li jillimita dan l-użu.
@@ -59,11 +59,11 @@ tal-pubblikatur biss ibiddlu (imbagħad issettja `WLM_PERMITTED=<codes>`).
 
 ## Minn fejn ġejjin il-verżjonijiet preċedenti u l-pajjiżi oħra?
 
-Minn [Lexifina](https://github.com/lexifina/global-law), li iżomm il-liġi ta' madwar 200 pajjiż bħala storja ta' git: kull bidla hija commit datat bil-jum li daħlet fis-seħħ. Fontes jaqraha permezz tas-server b'xejn ospitat ta' Lexifina. Żewġ għodod jużawha: `get_law_on_date` (dispożizzjoni kif kienet fis-seħħ f'data, anke fil-passat, bil-liġi li l-aħħar biddlitha) u `get_law_history` (kull liġi li biddlet dispożizzjoni, jew il-bidla kelma b'kelma bejn żewġ dati). Fontes jaqra wkoll 91 pajjiż u territorju ieħor b'dan il-mod, għal leġiżlazzjoni biss (per eżempju Sudafrika, il-Kenja, il-Messiku, New Zealand, ir-Russja, il-Korea t'Isfel, il-Belġju, il-Litwanja, l-Ukraina, il-Malasja, it-Tajlandja u l-Arabja Sawdija). Dawn huma separati mill-125 adapter b'kopertura uffiċjali ħajja, u l-kopertura għal kull pajjiż tvarja ħafna (ir-rekord nazzjonali tal-Kenja fih 9 atti). L-Atti tal-Indja jinqraw ukoll mir-rekord ta' Lexifina, għax it-termini ta' India Code jipprojbixxu l-aċċess awtomatizzat; is-sentenzi tal-Qorti Suprema tagħha huma ħajjin.
+Minn [Lexifina](https://github.com/lexifina/global-law), li iżomm il-liġi ta' madwar 200 pajjiż bħala storja ta' git: kull bidla hija commit datat bil-jum li daħlet fis-seħħ. Fontes jaqraha permezz tas-server b'xejn ospitat ta' Lexifina. Żewġ għodod jużawha: `get_law_on_date` (dispożizzjoni kif kienet fis-seħħ f'data, anke fil-passat, bil-liġi li l-aħħar biddlitha) u `get_law_history` (kull liġi li biddlet dispożizzjoni, jew il-bidla kelma b'kelma bejn żewġ dati). Fontes jaqra wkoll 86 pajjiż u territorju ieħor b'dan il-mod, għal leġiżlazzjoni biss (per eżempju il-Ghana, il-Kenja, is-Sri Lanka, il-Każakistan, ir-Russja, il-Korea t'Isfel, il-Belġju, il-Litwanja, l-Ukraina, il-Malasja, it-Tajlandja u l-Arabja Sawdija). Dawn huma separati mill-130 adapter b'kopertura uffiċjali ħajja, u l-kopertura għal kull pajjiż tvarja ħafna (ir-rekord nazzjonali tal-Kenja fih 9 atti). L-Atti tal-Indja jinqraw ukoll mir-rekord ta' Lexifina, għax it-termini ta' India Code jipprojbixxu l-aċċess awtomatizzat; is-sentenzi tal-Qorti Suprema tagħha huma ħajjin.
 
-Lexifina mhix il-pubblikatur uffiċjali, u r-rekord tagħha mhuwiex ħaj: Lexifina tiċċekkja kull pajjiż minn żmien għal żmien, u r-rapport tagħha stess tat-2026-11-26 għadd 338 minn 383 korp nazzjonali tal-liġi bħala li ma ġewx iċċekkjati fl-aħħar 7 ijiem. Kull tweġiba ssemmi lil Lexifina bħala s-sors, torbot il-paġna tal-pubblikatur uffiċjali u tgħid sa liema punt jasal ir-rekord.
+Lexifina mhix il-pubblikatur uffiċjali, u r-rekord tagħha mhuwiex ħaj: Lexifina tiċċekkja kull pajjiż minn żmien għal żmien. Kull tweġiba ssemmi lil Lexifina bħala s-sors, torbot il-paġna tal-pubblikatur uffiċjali u tgħid sa liema punt jasal ir-rekord.
 
-Il-politika ta' sorsi ta' Lexifina tiddiffereġi minn dik ta' Fontes: hija tieħu l-pożizzjoni li t-testi legali uffiċjali ma humiex protetti mid-drittijiet tal-awtur, u għalhekk f'xi pajjiżi tikkopja siti li t-termini jew robots.txt tagħhom Fontes innifsu jirrispetta. Fontes jibqa' jirrispetta robots.txt għall-paġni tal-web u t-termini ta' kull sors għal kull ma jiġbed hu nnifsu; dak li jasal permezz ta' Lexifina jsegwi l-ġudizzju legali tagħha stess. Xi wħud jillimitaw l-użu (il-pubblikatur tal-Kenja huwa CC BY-NC). Il-kliem tat-tfittxija, iċ-ċitazzjonijiet u d-dati tiegħek jmorru għas-server ta' Lexifina għal dawn l-għodod u dawn il-pajjiżi. Dan huwa attiv b'mod awtomatiku; issettja `WLM_LEXIFINA=0` biex titfih. Ma hemm l-ebda ċavetta jew kont. Is-server b'xejn jippermetti 60 sejħa fil-minuta u 10,000 kuljum għal kull indirizz tal-internet. Fontes mhuwiex affiljat ma' Lexifina.
+Il-politika ta' sorsi ta' Lexifina tiddiffereġi minn dik ta' Fontes: hija tieħu l-pożizzjoni li t-testi legali uffiċjali ma humiex protetti mid-drittijiet tal-awtur, u għalhekk f'xi pajjiżi tikkopja siti li t-termini tagħhom iwaqqfu lil Fontes milli jużawhom. Fontes jirrispetta t-termini bil-miktub u l-limiti tar-rati ta' kull sors għal kull ma jiġbed hu nnifsu; dak li jasal permezz ta' Lexifina jsegwi l-ġudizzju legali tagħha stess. Xi wħud jillimitaw l-użu (il-pubblikatur tal-Kenja huwa CC BY-NC). Il-kliem tat-tfittxija, iċ-ċitazzjonijiet u d-dati tiegħek jmorru għas-server ta' Lexifina għal dawn l-għodod u dawn il-pajjiżi. Dan huwa attiv b'mod awtomatiku; issettja `WLM_LEXIFINA=0` biex titfih. Ma hemm l-ebda ċavetta jew kont. Is-server b'xejn jippermetti 60 sejħa fil-minuta u 10,000 kuljum għal kull indirizz tal-internet. Fontes mhuwiex affiljat ma' Lexifina.
 
 ## X'joħroġ mill-kompjuter tiegħi?
 

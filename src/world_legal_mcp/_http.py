@@ -2,7 +2,7 @@
 
 * One httpx.AsyncClient for the whole process.
 * An honest User-Agent naming this project on every request, so sites can see
-  (and block, via robots.txt or their firewall) who we are, with a contact email
+  (and block, via their firewall) who we are, with a contact email
   so a source operator can report a mistake. Checked 2026-11-10: all 191 source
   hosts answer it the same as without the email.
   Checked 2026-11-05: every live source answers it, including rechtspraak.nl,

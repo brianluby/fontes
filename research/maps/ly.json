@@ -267,11 +267,11 @@
       "via": "وزارة العدل - Ministry of Justice of Libya (aladel.gov.ly)",
       "note": "MoJ's own decisions 2012-2016, 2019",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Cabinet / ministries (pm.gov.ly)",
         "url": "https://pm.gov.ly/",
         "evidence": "adapter ly.py docstring",
-        "note": "Missing part: other ministries' decisions; pm.gov.ly robots.txt disallows /images/ where documents sit"
+        "note": "Missing part: other ministries' decisions; pm.gov.ly robots.txt disallows /images/ where documents sit; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {
@@ -282,11 +282,11 @@
       "via": null,
       "note": "pm.gov.ly robots.txt disallows /images/",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Presidency of the Council of Ministers (pm.gov.ly)",
         "url": "https://pm.gov.ly/",
         "evidence": "adapter ly.py docstring",
-        "note": "robots.txt disallows /images/, where the decision documents sit"
+        "note": "robots.txt disallows /images/, where the decision documents sit; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {

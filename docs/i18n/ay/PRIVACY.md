@@ -42,7 +42,7 @@ qillqat qillqsta ukhaxa ukasa. Uka qillqatan clientenakam tuqit yatiyäwinak jan
 Akar yanapt'añataki, Fontes ukax qhipa pantjasïw computadoraman imi (`last-error.json`
 caché carpetana, sapa kutiw lantisi); janipuniw pachpat apayaskiti.
 
-**4. Lexifina (nayratpach utji).** `get_law_on_date`, `get_law_history`, 91 markanakax ukat India ukan kamachinakax Lexifina ukan qillqatap liyt'atarakiwa, ukatwa Lexifina ukar sarapxi, oficial web sitio ukat ukhamarak, jan ukax ukat sipansa. Thaqañ arunakamax, citas
+**4. Lexifina (nayratpach utji).** `get_law_on_date`, `get_law_history`, 86 markanakax ukat India ukan kamachinakax Lexifina ukan qillqatap liyt'atarakiwa, ukatwa Lexifina ukar sarapxi, oficial web sitio ukat ukhamarak, jan ukax ukat sipansa. Thaqañ arunakamax, citas
 ukanakamax ukat urunakamax Lexifina ukan jan pagani servidorar sarapxi, `global-law.lexifina.com`,
 Lexifina lurat, Fontes luririnakat janiw. Lexifina uñacht'ayi: servidorax kuna tool mayt'ata ukat
 mayt'ata ch'ama pacha ukanak qillqi, janiw kuns thaqat uk qillqkiti. Fontes janiw uk uñakipkti;

@@ -39,7 +39,7 @@ de pesquisa e identificadores removidos), e uma nota, se escrever uma. Não colo
 na nota. Para o efeito, o Fontes guarda o último erro no seu computador (`last-error.json` na pasta
 de cache, substituído de cada vez); nunca é enviado por si só.
 
-**4. Lexifina (ativada por predefinição).** `get_law_on_date`, `get_law_history`, os 91 países e as leis da Índia lidos
+**4. Lexifina (ativada por predefinição).** `get_law_on_date`, `get_law_history`, os 86 países e as leis da Índia lidos
 através do registo da Lexifina sobre a lei vão para a Lexifina, além do sítio oficial ou em vez dele. As suas palavras de pesquisa,
 citações e datas vão para o servidor gratuito da Lexifina, `global-law.lexifina.com`, que é gerido pela
 Lexifina, e não pelos programadores do Fontes. A Lexifina documenta que o seu servidor regista qual a

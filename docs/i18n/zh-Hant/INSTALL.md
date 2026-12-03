@@ -2,7 +2,7 @@
 
 # 安裝 Fontes
 
-Fontes 讓您的 AI 應用程式在法院與政府網站上即時查詢法院裁判與法規，涵蓋 125 個法域。每筆結果都附有
+Fontes 讓您的 AI 應用程式在法院與政府網站上即時查詢法院裁判與法規，涵蓋 130 個法域。每筆結果都附有
 原文連結。它是標準的 MCP 伺服器，因此可在任何能執行本機 MCP 伺服器的應用程式中使用：Claude Desktop、
 ChatGPT（桌面應用程式）、Codex、Claude Code、Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、LM Studio、Cline 等。
 

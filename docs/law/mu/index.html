@@ -39,12 +39,12 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <h2>Sources</h2>
 <ul>
 <li><a href="https://caselaw.nationalarchives.gov.uk">Find Case Law, The National Archives (UK): Judicial Committee of the Privy Council judgments</a>: case law</li>
-<li><a href="https://supremecourt.govmu.org">Supreme Court of Mauritius website (supremecourt.govmu.org): judgment search (subordinate courts) and legislation library</a>: case law and legislation (off unless you hold the publisher's permission)</li>
+<li><a href="https://supremecourt.govmu.org">Supreme Court of Mauritius website (supremecourt.govmu.org): judgment search (subordinate courts) and legislation library</a>: case law and legislation</li>
 <li><a href="https://attorneygeneral.govmu.org/Pages/Laws%20of%20Mauritius/A-Z%20Acts/ActsAZ.aspx">Revised Laws of Mauritius, Attorney General&#x27;s Office (attorneygeneral.govmu.org)</a>: legislation</li>
 <li><a href="https://mauritiusassembly.govmu.org/mauritiusassembly/index.php/acts-2/">National Assembly of Mauritius (mauritiusassembly.govmu.org): Acts as passed</a>: legislation</li>
 </ul>
 <h2>What it covers</h2>
-<p>Case law: Privy Council (final court) judgments in Mauritian appeals, Nov 2009 on, full text, from Find Case Law (UK National Archives); subordinate courts (Intermediate, Industrial, District, Rodrigues, Children&#x27;s Court), 2020 on, OFF by default (the source&#x27;s robots.txt disallows all automated access since 2026-11-10; court=intermediate etc. fail unless the operator holds the Supreme Court&#x27;s permission); no Supreme Court (SCJ) judgments are published online by an allowed source. Legislation: the Constitution and ~660 Acts as consolidated in the Revised Laws of Mauritius (Attorney General&#x27;s Office; updated to June 2017, some later issues); Acts as passed 2009-2023 (National Assembly; 2018 from the AG); Acts, GNs, Bills, Proclamations and Reprints as enacted, 2024 on (Supreme Court library). Amendments after a Revised Laws issue are not merged: read the later amending Acts.</p>
+<p>Case law: Privy Council (final court) judgments in Mauritian appeals, Nov 2009 on, full text, from Find Case Law (UK National Archives); subordinate courts (Intermediate, Industrial, District, Rodrigues, Children&#x27;s Court), 2020 on, read from supremecourt.govmu.org (its robots.txt has said Disallow: / since 2026-11-10; recorded, not applied); no Supreme Court (SCJ) judgments are published online by an allowed source. Legislation: the Constitution and ~660 Acts as consolidated in the Revised Laws of Mauritius (Attorney General&#x27;s Office; updated to June 2017, some later issues); Acts as passed 2009-2023 (National Assembly; 2018 from the AG); Acts, GNs, Bills, Proclamations and Reprints as enacted, 2024 on (Supreme Court library). Amendments after a Revised Laws issue are not merged: read the later amending Acts.</p>
 <h2>What it does not cover</h2>
 <ul>
 <li>Privy Council judgments before Nov 2009: only on BAILII (no API, forbids scraping); Find Case Law&#x27;s UKPC collection starts 2009</li>
@@ -53,7 +53,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <li>Subordinate-court judgments before 2020: not published online on the site</li>
 <li>Consolidated Acts: the AG&#x27;s Revised Laws stop at 30 June 2017 for most Acts (a few later issues); later amendments are only in the amending Acts as passed; no official up-to-date consolidation online. Whether the AG&#x27;s A-Z list holds every Act in force is unverified (~660 titles); title search only (AG search API returns 500)</li>
 <li>Acts as passed: the National Assembly tables miss some PDFs (rows without links); 2018 Acts from the AG list have no titles (number only); Acts as passed before 2009 not online (their text is in the Revised Laws)</li>
-<li>MauritiusLII judgments: robots.txt disallows /judgments/ and sets Content-Signal ai-input=no</li>
+<li>MauritiusLII judgments: robots.txt disallows /judgments/ and sets Content-Signal ai-input=no (information; the Content-Signal is a stated preference, not applied); no adapter built yet</li>
 </ul>
 <h2>Past versions</h2>
 <p><code>get_law_on_date</code> and <code>get_law_history</code> read Lexifina's record (not the official publisher).</p>

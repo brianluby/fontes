@@ -8,7 +8,7 @@ Hầu hết mọi nguồn trong Fontes đều hoạt động không cần khóa.
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Pháp: Judilibre (bản án) và Légifrance (văn bản quy phạm pháp luật) | Pháp bị tắt. `list_jurisdictions` hiển thị Pháp là không hoạt động. |
 | `WLM_US_GOVINFO_KEY` | Hoa Kỳ: tìm kiếm govinfo (phán quyết của tòa án liên bang, Statutes at Large, public laws) | Fontes dùng `DEMO_KEY` dùng chung: khoảng 10 lượt tìm kiếm mỗi ngày cho mỗi địa chỉ IP. Mở một bản án đã biết và US Code không cần khóa. |
-| `WLM_US_COURTLISTENER_KEY` | Tòa án tiểu bang Hoa Kỳ (`us-states`): các phán quyết của tòa tối cao và tòa phúc thẩm của cả 50 tiểu bang và DC, từ CourtListener | Thiếu nó thì phán quyết CourtListener bị tắt (`list_jurisdictions` hiển thị chúng là không hoạt động). Tòa án Illinois, South Dakota, Washington, West Virginia và Virginia, cùng các quyết định cũ hơn từ bản ghi của Lexifina, vẫn trả lời. |
+| `WLM_US_COURTLISTENER_KEY` | Tòa án tiểu bang Hoa Kỳ (`us-states`): các phán quyết của tòa tối cao và tòa phúc thẩm của cả 50 tiểu bang và DC, từ CourtListener | Thiếu nó thì phán quyết CourtListener bị tắt (`list_jurisdictions` hiển thị chúng là không hoạt động). Tòa án Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Quận Columbia, Colorado, Connecticut, Ohio, Wyoming và Delaware, cùng các quyết định cũ hơn từ bản ghi của Lexifina, vẫn trả lời. |
 | `WLM_NZ_LEGISLATION_KEY` | New Zealand: văn bản pháp luật từ Parliamentary Counsel Office (legislation.govt.nz), cơ quan xuất bản chính thức | New Zealand vẫn trả lời từ bản ghi của Lexifina như trước (không phải cơ quan xuất bản chính thức, và có thể chậm hơn). |
 | `WLM_NZ_OPENLAW_KEY` | New Zealand: phán quyết của tòa án từ OpenLaw NZ (không chính thức; áp dụng điều khoản của OpenLaw; sử dụng phi thương mại). Bản sao kết thúc vào tháng 1 năm 2024 (kháng cáo ACC tại District Court: tháng 8 năm 2019) | Phán quyết của tòa án New Zealand bị tắt. |
 | `WLM_US_NY_KEY` | Luật New York (NYS Laws) từ trang NY Senate Open Legislation, legislation.nysenate.gov | Các đạo luật New York vẫn được trả lời từ hồ sơ của Lexifina (không phải nhà xuất bản chính thức, và có thể chậm cập nhật). |
@@ -177,7 +177,7 @@ Giá trị rỗng được tính là không có khóa.
 Đây không phải là khóa API, và trình cài đặt không đặt giá trị này. **Chỉ đặt nếu chính bạn có
 sự cho phép đó.**
 
-Một số nguồn mặc định bị tắt vì điều khoản của chúng, hoặc robots.txt của trang web, cấm sử dụng tự động khi chưa được
+Một số nguồn mặc định bị tắt vì điều khoản bằng văn bản của chúng cấm sử dụng tự động khi chưa được
 phép. Nếu bạn được bên công bố cho phép, hãy bật một nguồn bằng cách thêm mã của nguồn đó vào
 `WLM_PERMITTED`, phân tách bằng dấu phẩy, trong khối `env`: `"WLM_PERMITTED": "in,de"`.
 
@@ -192,5 +192,5 @@ phép. Nếu bạn được bên công bố cho phép, hãy bật một nguồn 
 | `mu` | Mauritius: Tòa án Tối cao (supremecourt.govmu.org) |
 | `sg` | Singapore: bản án của tòa án (elitigation.sg) |
 
-Khi chưa được phép, Fontes thông báo: `Off by default (<code>): the terms or robots.txt of ... forbid
+Khi chưa được phép, Fontes thông báo: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

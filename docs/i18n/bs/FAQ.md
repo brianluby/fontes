@@ -6,8 +6,8 @@
 
 Besplatan MCP server otvorenog koda (Apache 2.0). Omogućava svakoj aplikaciji koja koristi Model
 Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI i druge) da pretražuje sudske odluke
-propise uživo na stranicama sudova i državnih organa u 125 jurisdikcija i međunarodnih sudova (125
-adaptera), uz još 91 zemlju iz zapisa Lexifina (vidi niže). Svaki rezultat navodi svoj izvor i sadrži
+propise uživo na stranicama sudova i državnih organa u 130 jurisdikcija i međunarodnih sudova (130
+adaptera), uz još 86 zemalja iz zapisa Lexifina (vidi niže). Svaki rezultat navodi svoj izvor i sadrži
 link na original.
 
 ## Jesu li tekstovi zvanični?
@@ -26,12 +26,12 @@ Prije nego što bilo šta citirate, provjerite zvaničnu objavu. Tabela pokriven
 
 ## Koje jurisdikcije obuhvata i koliko dobro?
 
-125 adaptera: 108 država članica UN-a, Hong Kong, Kosovo, Palestina, Tajvan, sudovi DIFC, sudovi država SAD-a i 11
+130 adaptera: 113 država članica UN-a, Hong Kong, Kosovo, Palestina, Tajvan, sudovi DIFC, sudovi država SAD-a i 11
 međunarodnih sudova i tijela (kao što su Evropski sud za ljudska prava, EU, Međunarodni sud
 pravde i WTO).
 
 Pokrivenost se znatno razlikuje. Prema strogom pravilu (presedani najvišeg općeg suda ili ustav i
-primarni zakoni, dostupni u potpunosti), 72 od 125 smatraju se obuhvaćenim.
+primarni zakoni, dostupni u potpunosti), 72 od 130 smatraju se obuhvaćenim.
 [COVERAGE.md](COVERAGE.md) za svaku jurisdikciju navodi šta Fontes doseže, šta ne doseže i zašto.
 
 ## Treba li mi API ključ?
@@ -45,7 +45,7 @@ Za gotovo svaku jurisdikciju ne treba. Nekim izvorima je potreban besplatan klju
 - **Sjedinjene Američke Države:** opcionalno. Pretraga sudske prakse radi bez ključa, ali zajednički
   demo ključ dopušta samo oko 10 pretraga dnevno po IP adresi. Besplatan api.data.gov ključ u
   `WLM_US_GOVINFO_KEY` povećava to ograničenje.
-- **Sudovi država SAD-a:** djelimično. Mišljenja vrhovnih i apelacionih sudova država (`us-states`) dolaze iz CourtListenera nakon što `WLM_US_COURTLISTENER_KEY` postavite na vlastiti besplatan API token. Illinois, South Dakota, Washington, West Virginia i Virginia se čitaju direktno sa sajtova sudova, a stariji slučajevi dolaze iz Lexifina zapisa, bez ključa. CourtListener vodi neprofitna organizacija Free Law Project; nije zvaničan izvor i svaki odgovor to navodi.
+- **Sudovi država SAD-a:** djelimično. Mišljenja vrhovnih i apelacionih sudova država (`us-states`) dolaze iz CourtListenera nakon što `WLM_US_COURTLISTENER_KEY` postavite na vlastiti besplatan API token. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, District of Columbia, Colorado, Connecticut, Ohio, Wyoming i Delaware se čitaju direktno sa sajtova sudova, a stariji slučajevi dolaze iz Lexifina zapisa, bez ključa. CourtListener vodi neprofitna organizacija Free Law Project; nije zvaničan izvor i svaki odgovor to navodi.
 - **Novi Zeland:** opcionalno. Bez ključa, zakonodavstvo Novog Zelanda i dalje odgovara iz zapisa Lexifina, kao ranije. Sa `WLM_NZ_LEGISLATION_KEY` (vlastiti besplatan ključ iz Parliamentary Counsel Office, e-poštom na contact@pco.govt.nz), Fontes ga čita sa legislation.govt.nz. Ključ je lični i šalje se samo tom sajtu i njegovom API-ju.
 - **Sudske odluke Novog Zelanda:** opcionalno. Uz `WLM_NZ_OPENLAW_KEY` (vaš besplatni ključ sa https://www.openlaw.nz/api-key), Fontes može pretraživati i čitati sudske odluke Novog Zelanda iz OpenLaw NZ. Važe uslovi OpenLaw-a, upotreba je nekomercijalna, a izvor nije zvaničan. Kopija završava u januaru 2024. (žalbe ACC-a pred Okružnim sudom: august 2019). Ključ se šalje samo na api.openlaw.nz.
 - **Zakonodavstvo New Yorka:** opcionalno. New York zahtijeva vlastiti besplatan ključ sa sajta NY Senate Open Legislation (legislation.nysenate.gov). Postavite ga kao `WLM_US_NY_KEY` i Fontes čita zakone New Yorka sa tog sajta; bez njega, i dalje odgovaraju iz zapisa Lexifina. Ključ se šalje u web adresi na legislation.nysenate.gov, jedini dokumentovani način API-ja, i nigdje drugdje. Održavalac Fontesa je 2026-12-02 pročitao stranicu uslova za New York i nije pronašao ništa što ograničava ovu upotrebu.
@@ -64,25 +64,18 @@ Iz [Lexifina](https://github.com/lexifina/global-law), koji čuva zakone oko 200
 svaka izmjena je commit datiran danom kada je stupila na snagu. Fontes ih čita preko besplatnog hostovanog
 servera Lexifina. Dva alata to koriste: `get_law_on_date` (odredba onakva kakva je važila na datum, i prošli
 datumi, uz zakon koji ju je posljednji izmijenio) i `get_law_history` (svaki zakon koji je izmijenio
-odredbu, ili izmjena riječ po riječ između dva datuma). Fontes na isti način čita još 91 zemlju i teritoriju,
-samo za propise (na primjer Južna Afrika, Kenija, Meksiko, Novi Zeland, Rusija, Južna Koreja, Belgija,
-Litvanija, Ukrajina, Malezija, Tajland i Saudijska Arabija). One su odvojene od 125 adaptera sa živom
+odredbu, ili izmjena riječ po riječ između dva datuma). Fontes na isti način čita još 86 zemalja i teritorija,
+samo za propise (na primjer Gana, Kenija, Šri Lanka, Kazahstan, Rusija, Južna Koreja, Belgija,
+Litvanija, Ukrajina, Malezija, Tajland i Saudijska Arabija). One su odvojene od 130 adaptera sa živom
 zvaničnom pokrivenošću, a pokrivenost po zemlji jako varira (nacionalni zapis Kenije sadrži 9 zakona). Zakoni
 Indije takođe dolaze iz zapisa Lexifina, jer uslovi India Code-a zabranjuju automatizovani pristup; njene
 presude Vrhovnog suda su uživo.
 
 Lexifina nije zvanični izdavač, a njen zapis nije živ: Lexifina od vremena do vremena ponovo provjerava svaku
-zemlju, a njen vlastiti izvještaj od 2026-11-26 navodi da 338 od 383 nacionalne zbirke propisa nije provjereno
-u posljednjih 7 dana. Svaki odgovor navodi Lexifina kao izvor, daje link na stranicu zvaničnog izdavača i kaže
+zemlju. Svaki odgovor navodi Lexifina kao izvor, daje link na stranicu zvaničnog izdavača i kaže
 dokle zapis seže.
 
-Lexifina smatra da zvanični pravni tekstovi nisu zaštićeni autorskim pravom, pa u nekim zemljama kopira
-stranice čije uslove ili robots.txt Fontes sam poštuje. Fontes i dalje poštuje robots.txt za web stranice, a uslove svakog izvora za sve što
-sam preuzima; ono što dolazi preko Lexifina slijedi sopstvenu pravnu procjenu Lexifina, zabilježenu po zemlji
-u njihovim repozitorijima. Nekoliko ih ograničava upotrebu (izdavač za Keniju: CC BY-NC). Vaše riječi za
-pretragu, citati i datumi idu za ove izvore Lexifinovom serveru. Postavite `WLM_LEXIFINA=0` da to isključite.
-Besplatni server dozvoljava 60 poziva u minuti i 10.000 dnevno po internet adresi; nisu potrebni ključ ni
-korisnički račun. Fontes nije povezan sa Lexifinom.
+Lexifina smatra da zvanični pravni tekstovi nisu zaštićeni autorskim pravom, pa u nekim zemljama kopira stranice čiji pisani uslovi zabranjuju Fontesu da ih koristi. Fontes i dalje poštuje pisane uslove i ograničenja upita svakog izvora za sve što sam preuzima; ono što dolazi preko Lexifina slijedi sopstvenu pravnu procjenu Lexifina, zabilježenu po zemlji u njihovim repozitorijima. Nekoliko ih ograničava upotrebu (izdavač za Keniju: CC BY-NC). Vaše riječi za pretragu, citati i datumi idu za ove izvore Lexifinovom serveru. Postavite `WLM_LEXIFINA=0` da to isključite. Besplatni server dozvoljava 60 poziva u minuti i 10.000 dnevno po internet adresi; nisu potrebni ključ ni korisnički račun. Fontes nije povezan sa Lexifinom.
 
 ## Šta napušta moj računar?
 

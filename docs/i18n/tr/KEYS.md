@@ -8,7 +8,7 @@ Fontes'teki neredeyse her kaynak anahtarsız çalışır. Dördü ücretsiz bir 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Fransa: Judilibre (mahkeme kararları) ve Légifrance (mevzuat) | Fransa kapalıdır. `list_jurisdictions` onu etkin değil olarak gösterir. |
 | `WLM_US_GOVINFO_KEY` | Amerika Birleşik Devletleri: govinfo araması (federal mahkeme kararları, Statutes at Large, public laws) | Fontes ortak `DEMO_KEY`'i kullanır: IP adresi başına günde yaklaşık 10 arama. Bilinen bir kararı açmak ve US Code anahtar gerektirmez. |
-| `WLM_US_COURTLISTENER_KEY` | ABD eyalet mahkemeleri (`us-states`): CourtListener'dan, 50 eyaletin ve DC'nin yüksek ve istinaf mahkemelerinin kararları | Bu olmadan CourtListener kararları kapalıdır (`list_jurisdictions` bunları etkin değil olarak gösterir). Illinois, South Dakota, Washington, West Virginia ve Virginia mahkemeleri ile Lexifina kaydındaki daha eski kararlar yine yanıt verir. |
+| `WLM_US_COURTLISTENER_KEY` | ABD eyalet mahkemeleri (`us-states`): CourtListener'dan, 50 eyaletin ve DC'nin yüksek ve istinaf mahkemelerinin kararları | Bu olmadan CourtListener kararları kapalıdır (`list_jurisdictions` bunları etkin değil olarak gösterir). Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Columbia Bölgesi, Colorado, Connecticut, Ohio, Wyoming ve Delaware mahkemeleri ile Lexifina kaydındaki daha eski kararlar yine yanıt verir. |
 | `WLM_NZ_LEGISLATION_KEY` | Yeni Zelanda: Parliamentary Counsel Office'in mevzuatı (legislation.govt.nz), resmî yayımcı | Yeni Zelanda hâlâ önceki gibi Lexifina'nın kaydından yanıt verir (resmî yayımcı değildir ve geride kalabilir). |
 | `WLM_NZ_OPENLAW_KEY` | Yeni Zelanda mahkeme kararları, OpenLaw NZ'den (resmi değil; OpenLaw'ın koşulları geçerlidir; ticari olmayan kullanım). Kopya Ocak 2024'te sona erer (District Court'taki ACC itirazları: Ağustos 2019) | Yeni Zelanda mahkeme kararları kapalıdır. |
 | `WLM_US_NY_KEY` | New York mevzuatı (NYS Laws), NY Senate Open Legislation sitesinden, legislation.nysenate.gov | New York kanunları hâlâ Lexifina kaydından yanıtlanır (resmî yayımcı değildir ve gecikebilir). |
@@ -190,9 +190,7 @@ Boş bir değer, anahtar yok sayılır.
 Bu bir API anahtarı değildir ve kurulum programı bunu ayarlamaz. **Bunu yalnızca o izne kendiniz
 sahipseniz ayarlayın.**
 
-Bazı kaynaklar, kullanım koşulları veya bir web sayfasının robots.txt'i, izinsiz otomatik kullanımı yasakladığı için
-varsayılan olarak kapalıdır. Yayıncıdan izniniz varsa, bir kaynağı kodunu `env` bloğundaki
-`WLM_PERMITTED` içine virgülle ayırarak ekleyerek açın: `"WLM_PERMITTED": "in,de"`.
+Bazı kaynaklar, yazılı kullanım koşulları gereği izin olmadan otomatik kullanıma kapalı olduğu için varsayılan olarak kapalıdır. Yayıncıdan izniniz varsa, kodunu `env` bloğundaki `WLM_PERMITTED` içine virgülle ayırarak ekleyin: `"WLM_PERMITTED": "in,de"`.
 
 | Kod | Kaynak |
 |---|---|
@@ -205,5 +203,5 @@ varsayılan olarak kapalıdır. Yayıncıdan izniniz varsa, bir kaynağı kodunu
 | `mu` | Mauritius: Yüksek Mahkeme (supremecourt.govmu.org) |
 | `sg` | Singapur: mahkeme kararları (elitigation.sg) |
 
-İzin olmadan Fontes şunu söyler: `Off by default (<code>): the terms or robots.txt of ... forbid
+İzin olmadan Fontes şunu söyler: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

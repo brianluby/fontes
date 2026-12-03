@@ -350,9 +350,9 @@ class Colombia(Jurisdiction):
     gaps = (
         "Consolidated legislation (Gestor Normativo): terms forbid automated 'capturar ... o copiar'; off unless WLM_PERMITTED=co",
         "Corte Suprema de Justicia decisions: relatoría hosts answer 403 'Bloqueo por WafPolicy' to our client",
-        "Consejo de Estado decisions: SAMAI robots.txt disallows its search and document pages (/*.aspx?*)",
+        "Consejo de Estado decisions: SAMAI robots.txt disallows its search and document pages (/*.aspx?*) (information, not applied); no adapter built yet",
         "Norms outside the Gestor (e.g. Código Civil): Senado basedoc says 'Prohibida su reproducción'; SUIN has no endpoint",
-        "Full-text search of Constitutional Court judgments: the Court's buscador API (/API/) is disallowed by robots.txt",
+        "Full-text search of Constitutional Court judgments: the Court's buscador API (/API/) is disallowed by robots.txt (information, not applied); no adapter built yet",
     )
     samples = {
         "caselaw_query": "Pardo Schlesinger",

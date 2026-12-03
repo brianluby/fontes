@@ -6,8 +6,8 @@
 
 Een gratis opensource-MCP-server (Apache 2.0). Hiermee kan elke app die het Model Context Protocol
 spreekt (Claude, Codex, Cursor, VS Code, Gemini CLI en andere) rechterlijke uitspraken en
-wetgeving live doorzoeken op websites van gerechten en overheden in 125 rechtsstelsels en bij
-internationale gerechten (125 adapters), plus 91 meer landen via de verzameling van Lexifina (zie
+wetgeving live doorzoeken op websites van gerechten en overheden in 130 rechtsstelsels en bij
+internationale gerechten (130 adapters), plus 86 meer landen via de verzameling van Lexifina (zie
 hieronder). Elk resultaat noemt zijn bron en linkt naar het origineel.
 
 ## Zijn de teksten officieel?
@@ -26,12 +26,12 @@ komt. Controleer de officiële publicatie voordat u iets citeert. De dekkingstab
 
 ## Welke rechtsstelsels bestrijkt het, en hoe goed?
 
-125 adapters: 108 VN-lidstaten, Hongkong, Kosovo, Palestina, Taiwan, de DIFC Courts, de staatsgerechten van de VS en 11
+130 adapters: 113 VN-lidstaten, Hongkong, Kosovo, Palestina, Taiwan, de DIFC Courts, de staatsgerechten van de VS en 11
 internationale gerechten en organen (zoals het Europees Hof voor de Rechten van de Mens, de EU, het
 ICJ en de WTO).
 
 De dekking verschilt sterk. Volgens een strikte regel (de precedenten van het hoogste algemene
-gerecht, of de grondwet en de primaire wetten, volledig bereikt) gelden 72 van de 125 als gedekt.
+gerecht, of de grondwet en de primaire wetten, volledig bereikt) gelden 72 van de 130 als gedekt.
 [COVERAGE.md](COVERAGE.md) vermeldt voor elk rechtsstelsel wat Fontes bereikt, wat niet, en waarom.
 
 ## Heb ik een API-sleutel nodig?
@@ -45,7 +45,7 @@ Voor bijna elk rechtsstelsel niet. Sommige bronnen hebben een gratis sleutel nod
 - **Verenigde Staten:** optioneel. Zoeken in rechtspraak werkt zonder sleutel, maar de gedeelde
   demosleutel staat slechts ongeveer 10 zoekopdrachten per dag per IP-adres toe. Een gratis
   api.data.gov-sleutel in `WLM_US_GOVINFO_KEY` verhoogt dat.
-- **Staatsgerechten in de VS:** gedeeltelijk. Uitspraken van de hoogste en hoven van beroep van de staten (`us-states`) komen van CourtListener zodra u `WLM_US_COURTLISTENER_KEY` instelt op uw eigen gratis API-token. Illinois, South Dakota, Washington, West Virginia en Virginia worden live van de sites van de rechtbanken gelezen, en oudere uitspraken komen uit de verzameling van Lexifina, zonder sleutel. CourtListener wordt beheerd door de non-profitorganisatie Free Law Project; het is geen officiële bron, en elk antwoord zegt dat.
+- **Staatsgerechten in de VS:** gedeeltelijk. Uitspraken van de hoogste en hoven van beroep van de staten (`us-states`) komen van CourtListener zodra u `WLM_US_COURTLISTENER_KEY` instelt op uw eigen gratis API-token. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, District of Columbia, Colorado, Connecticut, Ohio, Wyoming en Delaware worden live van de sites van de rechtbanken gelezen, en oudere uitspraken komen uit de verzameling van Lexifina, zonder sleutel. CourtListener wordt beheerd door de non-profitorganisatie Free Law Project; het is geen officiële bron, en elk antwoord zegt dat.
 - **Nieuw-Zeeland:** optioneel. Zonder sleutel antwoordt de wetgeving van Nieuw-Zeeland nog steeds op basis van de verzameling van Lexifina, zoals voorheen. Met `WLM_NZ_LEGISLATION_KEY` (uw eigen gratis sleutel van het Parliamentary Counsel Office, per e-mail aan contact@pco.govt.nz) leest Fontes de wetgeving van legislation.govt.nz. De sleutel is persoonlijk en wordt alleen naar die site en de API ervan gestuurd.
 - **Uitspraken van Nieuw-Zeelandse rechters:** optioneel. Met `WLM_NZ_OPENLAW_KEY` (je eigen gratis sleutel van https://www.openlaw.nz/api-key) kan Fontes uitspraken van Nieuw-Zeelandse rechters zoeken en lezen bij OpenLaw NZ. De voorwaarden van OpenLaw gelden, het gebruik is niet-commercieel en de bron is niet officieel. De kopie eindigt in januari 2024 (ACC-beroepen bij de District Court: augustus 2019). De sleutel wordt alleen naar api.openlaw.nz gestuurd.
 - **Wetgeving van New York:** optioneel. New York heeft je eigen gratis sleutel nodig van de site NY Senate Open Legislation (legislation.nysenate.gov). Stel die in als `WLM_US_NY_KEY` en Fontes leest de wetten van New York van die site; zonder de sleutel worden ze nog steeds beantwoord op basis van de verzameling van Lexifina. De sleutel wordt meegestuurd in het webadres naar legislation.nysenate.gov, de enige gedocumenteerde methode van de API, en nergens anders naartoe. De beheerder van Fontes heeft de voorwaardenpagina van New York op 2026-12-02 gelezen en niets gevonden dat dit gebruik beperkt.
@@ -64,25 +64,18 @@ bijhoudt als git-geschiedenis: elke wijziging is een commit met de datum waarop 
 Fontes leest die via de gratis gehoste server van Lexifina. Twee tools gebruiken die: `get_law_on_date`
 (een bepaling zoals ze op een datum gold, ook in het verleden, met de wet die haar het laatst wijzigde)
 en `get_law_history` (elke wet die een bepaling wijzigde, of de woord-voor-woord-wijziging tussen twee
-datums). Fontes leest op die manier ook 91 meer landen en gebieden, alleen voor wetgeving (bijvoorbeeld
-Zuid-Afrika, Kenia, Mexico, Nieuw-Zeeland, Rusland, Zuid-Korea, België, Litouwen, Oekraïne, Maleisië,
-Thailand en Saoedi-Arabië). Ze staan los van de 125 adapters met live officiële dekking, en de dekking
+datums). Fontes leest op die manier ook 86 meer landen en gebieden, alleen voor wetgeving (bijvoorbeeld
+Ghana, Kenia, Sri Lanka, Kazachstan, Rusland, Zuid-Korea, België, Litouwen, Oekraïne, Maleisië,
+Thailand en Saoedi-Arabië). Ze staan los van de 130 adapters met live officiële dekking, en de dekking
 per land verschilt sterk (de nationale verzameling van Kenia bevat 9 wetten). De wetten van India komen
 ook uit de verzameling van Lexifina, omdat de voorwaarden van India Code geautomatiseerde toegang
 verbieden; de uitspraken van het Hooggerechtshof zijn live.
 
 Lexifina is niet de officiële uitgever, en de verzameling is niet live: Lexifina controleert elk land
-van tijd tot tijd opnieuw, en het eigen rapport van 2026-11-26 telde 338 van de 383 nationale
-wetsverzamelingen als niet gecontroleerd in de afgelopen 7 dagen. Elk antwoord noemt Lexifina als
+van tijd tot tijd opnieuw. Elk antwoord noemt Lexifina als
 bron, linkt naar de pagina van de officiële uitgever en zegt hoe ver de verzameling reikt.
 
-Lexifina vindt dat officiële wetteksten niet auteursrechtelijk beschermd zijn, en kopieert daarom in
-sommige landen sites waarvan de voorwaarden of robots.txt Fontes zelf respecteert. Fontes respecteert
-nog steeds de robots.txt van webpagina's en de voorwaarden van elke bron voor alles wat het zelf ophaalt; wat via Lexifina komt, volgt het eigen oordeel van
-Lexifina, per land vastgelegd in zijn repositories. Enkele bronnen beperken het gebruik (de uitgever
-van Kenia: CC BY-NC). Uw zoektermen, citaten en data gaan hiervoor naar de server van Lexifina. Zet
-`WLM_LEXIFINA=0` om het uit te zetten. De gratis server staat 60 aanroepen per minuut en 10.000 per dag
-per internetadres toe; geen sleutel en geen account. Fontes is niet gelieerd aan Lexifina.
+Lexifina vindt dat officiële wetteksten niet auteursrechtelijk beschermd zijn, en kopieert daarom in sommige landen sites waarvan de voorwaarden Fontes het gebruik verbieden. Fontes respecteert nog steeds de schriftelijke voorwaarden en rate limits van elke bron voor alles wat het zelf ophaalt; wat via Lexifina komt, volgt het eigen juridische oordeel van Lexifina, per land vastgelegd in zijn repositories. Enkele bronnen beperken het gebruik (de uitgever van Kenia: CC BY-NC). Uw zoektermen, citaten en data gaan voor deze landen en hulpmiddelen naar de server van Lexifina. Zet `WLM_LEXIFINA=0` om het uit te zetten. De gratis server staat 60 aanroepen per minuut en 10.000 per dag per internetadres toe; geen sleutel en geen account. Fontes is niet gelieerd aan Lexifina.
 
 ## Wat verlaat mijn computer?
 

@@ -63,7 +63,7 @@
  "bug_why_http": "sèvis rapò a reponn HTTP {status}",
  "bug_why_no_dialog": "aplikasyon sa a pa ka mande w konfime",
  "bug_sent": "Voye. Mèsi.",
- "mcpb_description": "Desizyon tribinal ak lejislasyon ki soti sou sit entènèt gouvènman ak tribinal nan 125 jiridiksyon, chèche an dirèk, ak yon lyen ki mennen nan orijinal la. Vèsyon ansyen lwa yo ak 91 lòt peyi soti nan dosye Lexifina a (se pa editè ofisyèl la).",
+ "mcpb_description": "Desizyon tribinal ak lejislasyon ki soti sou sit entènèt gouvènman ak tribinal nan 130 jiridiksyon, chèche an dirèk, ak yon lyen ki mennen nan orijinal la. Vèsyon ansyen lwa yo ak 86 lòt peyi soti nan dosye Lexifina a (se pa editè ofisyèl la).",
  "mcpb_long_description": "Fontes chèche desizyon tribinal ak lejislasyon an dirèk nan sous ofisyèl yo nan moman ou mande a, e chak rezilta gen yon lyen ki mennen nan orijinal la. Ekstansyon sa a se yon ti lansè: premye fwa li demare, li telechaje Fontes nan PyPI ak uv, epi apre sa li mete l ajou yon fwa pa jou an awyè-plan, e li toujou retounen sou dènye vèsyon ki te mache a.",
  "mcpb_keywords": "dwa,jirisprudans,lejislasyon,rechèch jiridik,sous ofisyèl",
  "mcpb_tool_list_jurisdictions": "Lis jiridiksyon yo kouvri, sous yo, zouti yo ak filt yo.",

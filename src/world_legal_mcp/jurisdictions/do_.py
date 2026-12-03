@@ -174,7 +174,7 @@ class DominicanRepublic(Jurisdiction):
             licence=("No open licence stated; Términos de Uso §4 reserves the portal's content to the "
                      "TSE; robots.txt Content-Signal search=yes, ai-train=no, use=reference"),
             commercial_use=None,   # terms silent on reuse
-            ai_use=False,          # robots.txt content signal ai-train=no (ai-input not set)
+            ai_use=None,           # AI opt-out only in robots.txt (ai-train=no): recorded, not applied; terms silent on AI
             auth="none",
             rate_limit=("unknown; 1 s spacing, no 429 seen in ~20 requests (2026-11-06); "
                         "no Crawl-delay in robots.txt"),

@@ -8,7 +8,7 @@ Fontes के लगभग सभी स्रोत बिना कुंज�
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | फ़्रांस: Judilibre (न्यायालयों के निर्णय) और Légifrance (विधान) | फ़्रांस बंद रहता है। `list_jurisdictions` उसे निष्क्रिय दिखाता है। |
 | `WLM_US_GOVINFO_KEY` | संयुक्त राज्य अमेरिका: govinfo खोज (संघीय न्यायालयों की opinions, Statutes at Large, public laws) | Fontes साझा `DEMO_KEY` का उपयोग करता है: प्रति IP पता दिन में लगभग 10 खोजें। किसी ज्ञात निर्णय को खोलने और US Code के लिए कुंजी की आवश्यकता नहीं। |
-| `WLM_US_COURTLISTENER_KEY` | अमेरिकी राज्यों के न्यायालय (`us-states`): सभी 50 राज्यों और DC के सर्वोच्च और अपीलीय न्यायालयों की opinions, CourtListener से | CourtListener की opinions बंद रहती हैं (`list_jurisdictions` उन्हें निष्क्रिय दिखाता है)। Illinois, South Dakota, Washington, West Virginia और Virginia के न्यायालय, तथा Lexifina के रिकॉर्ड से पुराने निर्णय, अब भी उत्तर देते हैं। |
+| `WLM_US_COURTLISTENER_KEY` | अमेरिकी राज्यों के न्यायालय (`us-states`): सभी 50 राज्यों और DC के सर्वोच्च और अपीलीय न्यायालयों की opinions, CourtListener से | CourtListener की opinions बंद रहती हैं (`list_jurisdictions` उन्हें निष्क्रिय दिखाता है)। Illinois, South Dakota, Washington, West Virginia, Virginia, मोंटाना, मेन, आयोवा, न्यू मैक्सिको, रोड आइलैंड, कोलंबिया ज़िला, कोलोराडो, कनेक्टिकट, ओहायो, वायोमिंग और डेलावेयर के न्यायालय, तथा Lexifina के रिकॉर्ड से पुराने निर्णय, अब भी उत्तर देते हैं। |
 | `WLM_NZ_LEGISLATION_KEY` | न्यूज़ीलैंड: Parliamentary Counsel Office (legislation.govt.nz) से कानून, आधिकारिक प्रकाशक | न्यूज़ीलैंड अब भी पहले की तरह Lexifina के रिकॉर्ड से उत्तर देता है (आधिकारिक प्रकाशक नहीं, और वह पीछे रह सकता है)। |
 | `WLM_NZ_OPENLAW_KEY` | OpenLaw NZ से न्यूज़ीलैंड के अदालती निर्णय (अनाधिकारिक; OpenLaw की शर्तें लागू; गैर-वाणिज्यिक उपयोग)। कॉपी जनवरी 2024 में समाप्त होती है (ज़िला अदालत में ACC अपीलें: अगस्त 2019) | न्यूज़ीलैंड के अदालती निर्णय बंद हैं। |
 | `WLM_US_NY_KEY` | NY Senate Open Legislation साइट, legislation.nysenate.gov से न्यूयॉर्क का कानून (NYS Laws) | न्यूयॉर्क के कानून अब भी Lexifina के रिकॉर्ड से उत्तर देते हैं (जो आधिकारिक प्रकाशक नहीं है, और उससे पीछे रह सकता है)। |
@@ -178,7 +178,7 @@ CourtListener को [Free Law Project](https://free.law) चलाता है
 
 यह API कुंजी नहीं है, और इंस्टॉलर इसे सेट नहीं करता। **इसे केवल तभी सेट करें जब वह अनुमति स्वयं आपके पास हो।**
 
-कुछ स्रोत डिफ़ॉल्ट रूप से बंद हैं क्योंकि उनकी शर्तें, या वेब पेज का robots.txt, बिना अनुमति स्वचालित उपयोग वर्जित करते हैं।
+कुछ स्रोत डिफ़ॉल्ट रूप से बंद हैं क्योंकि उनकी लिखित शर्तें बिना अनुमति स्वचालित उपयोग वर्जित करती हैं।
 यदि आपके पास प्रकाशक की अनुमति है, तो किसी स्रोत का कोड `env` ब्लॉक में `WLM_PERMITTED` में, अल्पविराम से अलग
 करके, जोड़कर उसे चालू करें: `"WLM_PERMITTED": "in,de"`।
 
@@ -193,5 +193,5 @@ CourtListener को [Free Law Project](https://free.law) चलाता है
 | `mu` | मॉरीशस: Supreme Court (supremecourt.govmu.org) |
 | `sg` | सिंगापुर: न्यायालयों के निर्णय (elitigation.sg) |
 
-अनुमति के बिना, Fontes कहता है: `Off by default (<code>): the terms or robots.txt of ... forbid
+अनुमति के बिना, Fontes कहता है: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

@@ -3,7 +3,7 @@
 Gotchas this code encodes (verified 2026-11-05 from a UK IP):
   * Legislation is NOT implemented. The National Database of Laws and Regulations
     (flk.npc.gov.cn) has a JSON API, but its robots.txt is `User-agent: * / Disallow: /`
-    with the comment 禁止使用任何自动化工具、脚本、爬虫程序采集或复制网站数据 ("using any
+    (information, not applied) and carries, as a written notice from the site, the comment 禁止使用任何自动化工具、脚本、爬虫程序采集或复制网站数据 ("using any
     automated tools, scripts or crawlers to collect or copy site data is prohibited").
     www.npc.gov.cn has no law index or search (it links to flk); www.gov.cn has none either.
   * Case law: only the SPC guiding cases. China Judgments Online (wenshu.court.gov.cn) needs
@@ -114,9 +114,9 @@ class China(Jurisdiction):
     )
     min_interval = {"www.court.gov.cn": 1.0}
     notes = ("SPC guiding cases (指导性案例) only, title search. No legislation: flk.npc.gov.cn "
-             "robots.txt forbids automated access. China Judgments Online needs a login.")
+             "states in a written notice (in its robots.txt file) that automated tools are prohibited. China Judgments Online needs a login.")
     gaps = (
-        "Laws and regulations (flk.npc.gov.cn): robots.txt disallows all and bans '任何自动化工具、脚本、爬虫程序'. "
+        "Laws and regulations (flk.npc.gov.cn): the site's written notice (in its robots.txt file) prohibits '任何自动化工具、脚本、爬虫程序'; the robots rule itself is information, not applied. "
         "Not available through this server; open https://flk.npc.gov.cn in a browser yourself to read the official consolidated texts",
         "Judgments of all courts (China Judgments Online): needs a login with a mainland phone number",
         "SPC judicial interpretations and typical cases other than guiding cases: not researched yet",

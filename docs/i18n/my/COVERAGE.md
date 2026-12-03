@@ -2,13 +2,13 @@
 
 # Fontes လွှမ်းခြုံမှု ကတ်တလောက်
 
-Adapter 125 ခု၊ adapter မရှိသော ကုလသမဂ္ဂအဖွဲ့ဝင်နိုင်ငံ 85 နိုင်ငံ။
+Adapter 130 ခု၊ adapter မရှိသော ကုလသမဂ္ဂအဖွဲ့ဝင်နိုင်ငံ 80 နိုင်ငံ။
 
 ## လွှမ်းခြုံမှု ရမှတ်ဇယား
 
 Fontes သည် နယ်ပယ်နှစ်ခုအနက် အနည်းဆုံး တစ်ခုကို အပြည့်အဝ ရောက်ရှိသည့်အခါ စီရင်ပိုင်ခွင့်နယ်မြေတစ်ခုကို လွှမ်းခြုံသည်ဟု သတ်မှတ်သည်: ၎င်း၏ အထွေထွေ အမြင့်ဆုံးတရားရုံး၏ စီရင်ထုံးများ (Yargıtay နှင့် ညီမျှသောတရားရုံး)၊ သို့မဟုတ် ၎င်း၏ ဖွဲ့စည်းပုံအခြေခံဥပဒေနှင့် အဓိကဥပဒေများ (kanun အဆင့်နှင့် အထက်)။ နည်းဥပဒေစသည့် ဒုတိယအဆင့်ဥပဒေများနှင့် အောက်အဆင့်တရားရုံးများကို ထည့်မတွက်ပါ။ ✅ ပြည့်စုံ (လိုအပ်ချက်အသေးများကို မှတ်ချက်ပြုထား)၊ ◐ လိုအပ်ချက်ရှိ (ထုတ်ဝေထားသော တစ်စုံတစ်ရာ ပျောက်နေသည်၊ သို့မဟုတ် ခွင့်ပြုချက်မရမချင်း ရင်းမြစ်ကို ပိတ်ထားသည်)၊ ❌ မရှိ။ ဆုံးဖြတ်ချက်ချရသည့်ကိစ္စများကို research/scorecard_overrides.json တွင် ဖော်ပြထားသည်။
 
-**လွှမ်းခြုံထားသည်: 125 အနက် 72။**
+**လွှမ်းခြုံထားသည်: 130 အနက် 72။**
 
 | ကုဒ် | စီရင်ပိုင်ခွင့်နယ်မြေ | အမြင့်ဆုံးတရားရုံး စီရင်ထုံးများ | ဖွဲ့စည်းပုံအခြေခံဥပဒေ + ဥပဒေများ | လွှမ်းခြုံထားသည် | ပျောက်နေသည့်အရာ |
 |---|---|---|---|---|---|
@@ -123,7 +123,9 @@ Fontes သည် နယ်ပယ်နှစ်ခုအနက် အနည်�
 | `mg` | [Madagascar](https://ykarapazar.github.io/fontes/law/mg/) | ❌ | ◐ | မရ | Supreme Court – Court of Cassation: no official online database / Acts, organic laws, ordinances: full text since 1998; before 1998 mostly references only: a 2026-11-10 sample of laws/ordinances numbered 62-0*, 75-0*, 85-0*, 93-0* had ~90% without HTML or PDF text (some major ones are full text, e.g |
 | `mv` | [Maldives](https://ykarapazar.github.io/fontes/law/mv/) | ❌ | ◐ | မရ | Supreme Court: court judgment hosts behind Cloudflare challenge; adapter is legislation-only (MvLaw); no case law / Laws: Dhivehi. MvLaw: ~215 laws, consolidated. Gazette (filter source=gazette): all 386 laws it lists, as published (PDF text layer, per-page provisions), Oct 2009 to now, incl. amendm |
 | `mu` | [Mauritius](https://ykarapazar.github.io/fontes/law/mu/) | ◐ | ◐ | မရ | Final appeal court (London): JCPC judgments in appeals from this country, Nov 2009 - present (Find Case Law's UKPC collection starts 2009): 100 found 2026-11-10; full-text search (all words), full text. Country filter is heuristic (title '(Mauritius)' or header 'From the Supreme Court of Mauritius') |
+| `mx` | [Mexico](https://ykarapazar.github.io/fontes/law/mx/) | – | – | မရ |  |
 | `me` | [Montenegro](https://ykarapazar.github.io/fontes/law/me/) | ❌ | ❌ | မရ | Supreme Court: sudovi.me: Cloudflare 403 and robots.txt disallows AI agents / Constitution: sluzbenilist.me: page images only; regis paid, terms forbid copying \| 2026-11-10: redesigned sluzbenilist.me (/propisi, filters act=0 Ustav, act=1 Zakon) still serves each act only as base64 JPEG page images |
+| `nz` | [New Zealand](https://ykarapazar.github.io/fontes/law/nz/) | – | – | မရ |  |
 | `ng` | [Nigeria](https://ykarapazar.github.io/fontes/law/ng/) | ◐ | ◐ | မရ | Supreme Court: full text 1960s–2012; 2023+ scans, metadata only; 2013–2022 missing; title search only / Constitution: full text with the 1st-5th Alterations (to April 2023), sections searchable by number; unofficial (PLAC print hosted by FAOLEX, FAO terms non-commercial); not verified whether any al |
 | `no` | [Norway](https://ykarapazar.github.io/fontes/law/no/) | ◐ | ❌ | မရ | Supreme Court: summary pages only, 2000 onwards; avdeling/ankeutvalg filter; Supreme Court Appeals Selection Committee: adapter filter court='ankeutvalg'; only rulings that get a domstol.no summary page; summaries only, 2000 onwards / Constitution: Lovdata robots.txt disallows; Acts: Lovdata robots. |
 | `pe` | [Peru](https://ykarapazar.github.io/fontes/law/pe/) | ❌ | ◐ | မရ | Supreme Court plenary cassation rulings: binding precedents / Laws, legislative and emergency decrees: as published in El Peruano, ~2009 onwards, not consolidated. Missing: laws before ~2009 and consolidated texts. Congress Archivo Digital (leyes.congreso.gob.pe, all laws since 1904) has them only a |
@@ -131,11 +133,14 @@ Fontes သည် နယ်ပယ်နှစ်ခုအနက် အနည်�
 | `sn` | [Senegal](https://ykarapazar.github.io/fontes/law/sn/) | ◐ | ◐ | မရ | Supreme Court, combined chambers: Cour suprême decisions via JURICAF (unofficial, ODbL; ~7,458 to 2025-04; full pseudonymised text by id). Search is page 1 only (10 hits) because robots.txt disallows ?page=, chambers not broken out, nothing after 2025-04; so the archive cannot be listed or searched  |
 | `sc` | [Seychelles](https://ykarapazar.github.io/fontes/law/sc/) | ❌ | ◐ | မရ | Court of Appeal: not on judiciary.sc; UNOFFICIAL SeyLII has Court of Appeal judgments / Constitution: full text, Government Printer 2010 edition revised up to August 2018 (judiciary.sc PDF, parsed by article); amendment Acts from 2020 on gazette.sc as enacted; missing: a merged current text and any  |
 | `sg` | [Singapore](https://ykarapazar.github.io/fontes/law/sg/) | ◐ | ❌ | မရ | Court of Appeal (apex): off unless WLM_PERMITTED=sg (eLitigation terms need written approval); written judgments only (SGCA) / Constitution: Singapore Statutes Online: CloudFront 403 'Request blocked'; terms add conditions for automated use; Acts: Singapore Statutes Online blocks our client (403) |
+| `za` | [South Africa](https://ykarapazar.github.io/fontes/law/za/) | – | – | မရ |  |
 | `tj` | [Tajikistan](https://ykarapazar.github.io/fontes/law/tj/) | ❌ | ◐ | မရ | Supreme Court, Plenum and Presidium: sud.tj times out from the UK (2026-11-06); Supreme Court, Civil Collegium: sud.tj times out from the UK (2026-11-06); Supreme Court, Criminal Collegium: sud.tj times out from the UK (2026-11-06) / Constitutional laws: constcourt.tj posts court-related ones; base. |
+| `tz` | [Tanzania](https://ykarapazar.github.io/fontes/law/tz/) | – | – | မရ |  |
 | `bs` | [The Bahamas](https://ykarapazar.github.io/fontes/law/bs/) | ◐ | ◐ | မရ | Final court of appeal (sits in London): JCPC judgments in appeals from this country, Nov 2009 - present (Find Case Law's UKPC collection starts 2009): 82 found 2026-11-10; full-text search (all words), full text. Country filter is heuristic (title '(Bahamas)'/'(The Bahamas)' or header 'From the Cour |
 | `untc` | [UN Treaty Collection (multilateral treaties deposited with the UN Secretary-General)](https://ykarapazar.github.io/fontes/law/untc/) | – | – | မရ |  |
 | `us-states` | [United States (states)](https://ykarapazar.github.io/fontes/law/us-states/) | – | – | မရ |  |
 | `vn` | [Vietnam](https://ykarapazar.github.io/fontes/law/vn/) | ◐ | ◐ | မရ | Supreme People's Court, Council of Judges (cassation/reopening; adopts precedents): only the ~90 precedents (án lệ); 2026 ones (83-90) scans only; judgments on congbobanan.toaan.gov.vn reset/timed out from the UK / Codes, Laws and Resolutions of the National Assembly: vbpl.vn central sitemap (~58k d |
 | `wto` | [WTO dispute settlement (World Trade Organization)](https://ykarapazar.github.io/fontes/law/wto/) | ◐ | – | မရ | Dispute Settlement Body (General Council; adopts reports, authorises retaliation): status, adoption and key facts per dispute from the data files; DSB minutes not fetched |
+| `zm` | [Zambia](https://ykarapazar.github.io/fontes/law/zm/) | – | – | မရ |  |
 
 ကတ်တလောက် အပြည့်အစုံ၊ ရင်းမြစ်အားလုံး (အင်္ဂလိပ်): [COVERAGE.md](../../COVERAGE.md)

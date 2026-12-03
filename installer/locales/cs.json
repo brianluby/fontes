@@ -63,7 +63,7 @@
  "bug_why_http": "služba pro hlášení odpověděla HTTP {status}",
  "bug_why_no_dialog": "tato aplikace vás nemůže požádat o potvrzení",
  "bug_sent": "Odesláno. Děkujeme.",
- "mcpb_description": "Soudní rozhodnutí a právní předpisy z webů státních orgánů a soudů ve 125 jurisdikcích, načítané živě, s odkazem na originál. Minulá znění zákonů a 91 dalších zemí pocházejí ze záznamu Lexifina (není oficiálním vydavatelem).",
+ "mcpb_description": "Soudní rozhodnutí a právní předpisy z webů státních orgánů a soudů ve 130 jurisdikcích, načítané živě, s odkazem na originál. Minulá znění zákonů a 86 dalších zemí pocházejí ze záznamu Lexifina (není oficiálním vydavatelem).",
  "mcpb_long_description": "Fontes načítá soudní rozhodnutí a právní předpisy přímo z oficiálních zdrojů v okamžiku, kdy se zeptáte, a každý výsledek odkazuje na originál. Toto rozšíření je malý spouštěč: při prvním spuštění stáhne Fontes z PyPI pomocí uv a poté ho jednou denně na pozadí aktualizuje, přičemž se vždy vrátí k poslední verzi, která fungovala.",
  "mcpb_keywords": "právo,judikatura,právní předpisy,právní rešerše,oficiální zdroje",
  "mcpb_tool_list_jurisdictions": "Vypíše pokryté jurisdikce, jejich zdroje, nástroje a filtry.",

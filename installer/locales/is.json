@@ -63,7 +63,7 @@
  "bug_why_http": "skýrsluþjónustan svaraði með HTTP {status}",
  "bug_why_no_dialog": "þetta forrit getur ekki beðið þig um staðfestingu",
  "bug_sent": "Sent. Takk fyrir.",
- "mcpb_description": "Dómar og löggjöf af vefsíðum stjórnvalda og dómstóla í 125 lögsögum, sótt í rauntíma, með tengli á frumritið. Fyrri útgáfur laga og 91 land til viðbótar koma úr skrá Lexifina (ekki opinber útgefandi).",
+ "mcpb_description": "Dómar og löggjöf af vefsíðum stjórnvalda og dómstóla í 130 lögsögum, sótt í rauntíma, með tengli á frumritið. Fyrri útgáfur laga og 86 land til viðbótar koma úr skrá Lexifina (ekki opinber útgefandi).",
  "mcpb_long_description": "Fontes sækir dóma og löggjöf í rauntíma frá opinberum heimildum á því augnabliki sem þú spyrð, og hver niðurstaða vísar á frumritið. Þessi viðbót er lítill ræsir: í fyrstu ræsingu sækir hún Fontes frá PyPI með uv og heldur því síðan uppfærðu einu sinni á dag í bakgrunni, og fellur alltaf aftur á síðustu útgáfu sem virkaði.",
  "mcpb_keywords": "lög,dómaframkvæmd,löggjöf,lögfræðileg heimildaleit,opinberar heimildir",
  "mcpb_tool_list_jurisdictions": "Telja upp lögsögur sem falla undir, heimildir þeirra, verkfæri og síur.",

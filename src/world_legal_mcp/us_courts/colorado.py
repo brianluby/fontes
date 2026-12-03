@@ -7,7 +7,7 @@ Source and what was checked (2026-12-02):
   * No terms-of-use, disclaimer or copyright page was found: the footer, the A-Z directory and the
     "Access Guide to Public Records" were read. The Access Guide speaks only of requests for
     compiled data not tied to a case (Chief Justice Directive 05-01). Nothing here claims
-    permission beyond robots.txt, and every answer says the written terms were not found.
+    permission beyond the terms, and every answer says the written terms were not found.
   * https://www.coloradojudicial.gov/supreme-court/opinions is a hand-edited list: a date line,
     then rows "26 CO 72, 25SC165 Crabtree, Charles v. People", each citation linking to a /node/
     page, which links the PDF under /system/files/opinions-YYYY-MM/. Only recent opinions are

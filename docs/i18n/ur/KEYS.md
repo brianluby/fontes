@@ -8,7 +8,7 @@ Fontes کا تقریباً ہر ماخذ کی (key) کے بغیر کام کرت�
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | فرانس: Judilibre (عدالتی فیصلے) اور Légifrance (قانون سازی) | فرانس بند ہے۔ `list_jurisdictions` اسے غیر فعال دکھاتا ہے۔ |
 | `WLM_US_GOVINFO_KEY` | امریکہ: govinfo تلاش (وفاقی عدالتوں کی آراء، Statutes at Large، عوامی قوانین) | Fontes مشترکہ `DEMO_KEY` استعمال کرتا ہے: ہر IP ایڈریس کے لیے دن میں تقریباً 10 تلاشیں۔ کسی معلوم فیصلے کو کھولنے اور US Code کے لیے کی درکار نہیں۔ |
-| `WLM_US_COURTLISTENER_KEY` | امریکی ریاستی عدالتیں (`us-states`): CourtListener سے، تمام 50 ریاستوں اور DC کی اعلیٰ اور اپیلی عدالتوں کے فیصلے | اس کے بغیر CourtListener کے فیصلے بند ہیں (`list_jurisdictions` انہیں غیر فعال دکھاتا ہے)۔ Illinois، South Dakota، Washington، West Virginia اور Virginia کی عدالتیں، اور Lexifina کے ریکارڈ کے پرانے فیصلے اب بھی جواب دیتے ہیں۔ |
+| `WLM_US_COURTLISTENER_KEY` | امریکی ریاستی عدالتیں (`us-states`): CourtListener سے، تمام 50 ریاستوں اور DC کی اعلیٰ اور اپیلی عدالتوں کے فیصلے | اس کے بغیر CourtListener کے فیصلے بند ہیں (`list_jurisdictions` انہیں غیر فعال دکھاتا ہے)۔ Illinois، South Dakota، Washington، West Virginia، Virginia، مونٹانا، مین، آئیوا، نیو میکسیکو، روڈ آئی لینڈ، ضلع کولمبیا، کولوراڈو، کنیکٹیکٹ، اوہائیو، وائیومنگ اور ڈیلاویئر کی عدالتیں، اور Lexifina کے ریکارڈ کے پرانے فیصلے اب بھی جواب دیتے ہیں۔ |
 | `WLM_NZ_LEGISLATION_KEY` | نیوزی لینڈ: قانون سازی Parliamentary Counsel Office (legislation.govt.nz) سے، سرکاری ناشر | نیوزی لینڈ اب بھی Lexifina کے ریکارڈ سے جواب دیتا ہے، پہلے کی طرح (سرکاری ناشر نہیں، اور یہ اس سے پیچھے رہ سکتا ہے)۔ |
 | `WLM_NZ_OPENLAW_KEY` | نیوزی لینڈ عدالتی فیصلے OpenLaw NZ سے (غیر سرکاری؛ OpenLaw کی شرائط لاگو؛ غیر تجارتی استعمال)۔ نقل جنوری 2024 میں ختم ہوتی ہے (District Court میں ACC اپیلیں: اگست 2019) | نیوزی لینڈ کے عدالتی فیصلے بند ہیں |
 | `WLM_US_NY_KEY` | نیویارک کی قانون سازی (NYS Laws) NY Senate Open Legislation سائٹ سے، legislation.nysenate.gov | نیویارک کے قوانین اب بھی Lexifina کے ریکارڈ سے جواب دیتے ہیں (یہ سرکاری ناشر نہیں، اور تاخیر کا شکار ہو سکتا ہے)۔ |
@@ -178,7 +178,7 @@ CourtListener کو [Free Law Project](https://free.law) چلاتا ہے، جو �
 یہ API کی نہیں ہے، اور انسٹالر اسے سیٹ نہیں کرتا۔ **اسے صرف اس صورت میں سیٹ کریں جب وہ
 اجازت خود آپ کے پاس ہو۔**
 
-کچھ ذرائع بطورِ ڈیفالٹ بند ہیں کیونکہ ان کی شرائط، یا ویب صفحے کا robots.txt، اجازت کے بغیر خودکار استعمال کی ممانعت
+کچھ ذرائع بطورِ ڈیفالٹ بند ہیں کیونکہ ان کی تحریری شرائط اجازت کے بغیر خودکار استعمال کی ممانعت
 کرتی ہیں۔ اگر آپ کے پاس ناشر کی اجازت ہے، تو کسی ماخذ کو آن کرنے کے لیے اس کا کوڈ
 `WLM_PERMITTED` میں، کوما سے الگ کر کے، `env` بلاک میں شامل کریں: `"WLM_PERMITTED": "in,de"`۔
 
@@ -193,5 +193,5 @@ CourtListener کو [Free Law Project](https://free.law) چلاتا ہے، جو �
 | `mu` | ماریشس: سپریم کورٹ (supremecourt.govmu.org) |
 | `sg` | سنگاپور: عدالتی فیصلے (elitigation.sg) |
 
-اجازت کے بغیر، Fontes کہتا ہے: `Off by default (<code>): the terms or robots.txt of ... forbid
+اجازت کے بغیر، Fontes کہتا ہے: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

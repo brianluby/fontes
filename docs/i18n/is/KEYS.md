@@ -8,7 +8,7 @@ Nánast allar heimildir í Fontes virka án lykils. Fjórar þurfa ókeypis lyki
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frakkland: Judilibre (dómar) og Légifrance (löggjöf) | Frakkland er óvirkt. `list_jurisdictions` sýnir það sem óvirkt. |
 | `WLM_US_GOVINFO_KEY` | Bandaríkin: govinfo-leit (dómar alríkisdómstóla, Statutes at Large, public laws) | Fontes notar sameiginlega `DEMO_KEY`: um 10 leitir á dag á hverja IP-tölu. Ekki þarf lykil til að opna þekktan dóm eða US Code. |
-| `WLM_US_COURTLISTENER_KEY` | Ríkisdómstólar Bandaríkjanna (`us-states`): dómar hæstaréttar og áfrýjunardómstóla allra 50 ríkjanna og DC, frá CourtListener | Álit CourtListener eru óvirk (`list_jurisdictions` sýnir þau sem óvirk). Dómstólar Illinois, South Dakota, Washington, West Virginia og Virginia, og eldri ákvarðanir úr skrá Lexifina, svara enn. |
+| `WLM_US_COURTLISTENER_KEY` | Ríkisdómstólar Bandaríkjanna (`us-states`): dómar hæstaréttar og áfrýjunardómstóla allra 50 ríkjanna og DC, frá CourtListener | Álit CourtListener eru óvirk (`list_jurisdictions` sýnir þau sem óvirk). Dómstólar Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Columbia-hérað, Colorado, Connecticut, Ohio, Wyoming og Delaware, og eldri ákvarðanir úr skrá Lexifina, svara enn. |
 | `WLM_NZ_LEGISLATION_KEY` | Nýja-Sjáland: löggjöf frá Skrifstofu þingskrifara (legislation.govt.nz), opinberum útgefanda | Nýja-Sjáland svarar áfram úr skrá Lexifina eins og áður (ekki opinber útgefandi, og getur verið á eftir) |
 | `WLM_NZ_OPENLAW_KEY` | Dómar frá Nýja-Sjálandi hjá OpenLaw NZ (ekki opinber; skilmálar OpenLaw gilda; notkun ekki í atvinnuskyni). Afritið endar í janúar 2024 (ACC-kærur í héraðsdómi: ágúst 2019) | Dómar frá Nýja-Sjálandi eru óvirkir. |
 | `WLM_US_NY_KEY` | Löggjöf New York (NYS Laws) frá vefnum NY Senate Open Legislation, legislation.nysenate.gov | Lög New York svara áfram úr skrá Lexifina (ekki opinber útgefandi, og hún getur dregist aftur úr honum). |
@@ -178,7 +178,7 @@ Tómt gildi telst sem enginn lykill.
 Þetta er ekki API-lykill, og uppsetningarforritið stillir það ekki. **Stilltu það aðeins ef þú hefur sjálfur
 það leyfi.**
 
-Sumar heimildir eru sjálfgefið óvirkar vegna þess að skilmálar þeirra, eða robots.txt fyrir vefsíðu, banna sjálfvirka notkun án
+Sumar heimildir eru sjálfgefið óvirkar vegna þess að skriflegir skilmálar þeirra banna sjálfvirka notkun án
 leyfis. Ef þú hefur leyfi frá útgefandanum, virkjaðu heimild með því að bæta kóða hennar við
 `WLM_PERMITTED`, aðskildum með kommu, í `env`-blokkinni: `"WLM_PERMITTED": "in,de"`.
 
@@ -193,5 +193,5 @@ leyfis. Ef þú hefur leyfi frá útgefandanum, virkjaðu heimild með því að
 | `mu` | Máritíus: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapúr: dómar (elitigation.sg) |
 
-Án leyfis segir Fontes: `Off by default (<code>): the terms or robots.txt of ... forbid
+Án leyfis segir Fontes: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

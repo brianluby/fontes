@@ -8,7 +8,7 @@ Gumagana nang walang key ang halos bawat sanggunian sa Fontes. Apat ang nanganga
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | France: Judilibre (mga desisyon ng korte) at Légifrance (lehislasyon) | Naka-off ang France. Ipinapakita ito ng `list_jurisdictions` bilang hindi aktibo. |
 | `WLM_US_GOVINFO_KEY` | United States: paghahanap sa govinfo (mga opinyon ng federal court, Statutes at Large, public laws) | Ginagamit ng Fontes ang shared na `DEMO_KEY`: mga 10 paghahanap bawat araw bawat IP address. Hindi kailangan ng key para magbukas ng kilalang desisyon at ng US Code. |
-| `WLM_US_COURTLISTENER_KEY` | Mga state court ng US (`us-states`): mga opinyon ng mga supreme at appellate court ng lahat ng 50 estado at ng DC, mula sa CourtListener | Naka-off ang mga opinyon ng CourtListener (ipinapakita ng `list_jurisdictions` bilang hindi aktibo). Sumasagot pa rin ang mga korte ng Illinois, South Dakota, Washington, West Virginia at Virginia, at ang mas lumang desisyon mula sa rekord ng Lexifina. |
+| `WLM_US_COURTLISTENER_KEY` | Mga state court ng US (`us-states`): mga opinyon ng mga supreme at appellate court ng lahat ng 50 estado at ng DC, mula sa CourtListener | Naka-off ang mga opinyon ng CourtListener (ipinapakita ng `list_jurisdictions` bilang hindi aktibo). Sumasagot pa rin ang mga korte ng Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, District of Columbia, Colorado, Connecticut, Ohio, Wyoming at Delaware, at ang mas lumang desisyon mula sa rekord ng Lexifina. |
 | `WLM_NZ_LEGISLATION_KEY` | New Zealand: legislation mula sa Parliamentary Counsel Office (legislation.govt.nz), ang opisyal na publisher | Sumasagot pa rin ang New Zealand mula sa rekord ng Lexifina, gaya ng dati (hindi ang opisyal na publisher, at maaaring mahuli ito). |
 | `WLM_NZ_OPENLAW_KEY` | Mga desisyon ng korte sa New Zealand mula sa OpenLaw NZ (hindi opisyal; nalalapat ang mga tuntunin ng OpenLaw; di-komersyal na paggamit). Nagtatapos ang kopya sa Enero 2024 (mga apela ng ACC sa District Court: Agosto 2019) | Naka-off ang mga desisyon ng korte sa New Zealand. |
 | `WLM_US_NY_KEY` | Batas ng New York (NYS Laws) mula sa NY Senate Open Legislation site, legislation.nysenate.gov | Patuloy na sumasagot ang mga batas ng New York mula sa rekord ng Lexifina (hindi ito ang opisyal na publisher, at maaari itong mahuli rito). |
@@ -188,7 +188,7 @@ Ang walang lamang value ay itinuturing na walang key.
 Hindi ito isang API key, at hindi ito itinatakda ng installer. **Itakda lamang ito kung ikaw mismo ang may
 hawak ng pahintulot na iyon.**
 
-Naka-off bilang default ang ilang sanggunian dahil ipinagbabawal ng kanilang mga tuntunin, o robots.txt ng isang web page, ang
+Naka-off bilang default ang ilang sanggunian dahil ipinagbabawal ng kanilang nakasulat na mga tuntunin ang
 awtomatikong paggamit nang walang pahintulot. Kung may pahintulot ka mula sa tagapaglathala, i-on ang isang
 sanggunian sa pamamagitan ng pagdaragdag ng code nito sa `WLM_PERMITTED`, na pinaghihiwalay ng kuwit, sa `env`
 block: `"WLM_PERMITTED": "in,de"`.
@@ -204,5 +204,5 @@ block: `"WLM_PERMITTED": "in,de"`.
 | `mu` | Mauritius: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapore: mga hatol ng korte (elitigation.sg) |
 
-Kung walang pahintulot, sinasabi ng Fontes: `Off by default (<code>): the terms or robots.txt of ... forbid
+Kung walang pahintulot, sinasabi ng Fontes: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

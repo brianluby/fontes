@@ -8,7 +8,7 @@ Bijna elke bron in Fontes werkt zonder sleutel. Vier hebben een gratis sleutel n
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frankrijk: Judilibre (rechterlijke uitspraken) en Légifrance (wetgeving) | Frankrijk staat uit. `list_jurisdictions` toont het als inactief. |
 | `WLM_US_GOVINFO_KEY` | Verenigde Staten: zoeken in govinfo (uitspraken van federale gerechten, Statutes at Large, public laws) | Fontes gebruikt de gedeelde `DEMO_KEY`: ongeveer 10 zoekopdrachten per dag per IP-adres. Voor het openen van een bekende uitspraak en voor de US Code is geen sleutel nodig. |
-| `WLM_US_COURTLISTENER_KEY` | Staatsgerechten in de VS (`us-states`): uitspraken van de hoogste gerechten en hoven van beroep van alle 50 staten en DC, van CourtListener | CourtListener-uitspraken staan uit (`list_jurisdictions` toont ze als inactief). De gerechten van Illinois, South Dakota, Washington, West Virginia en Virginia en oudere uitspraken uit de verzameling van Lexifina antwoorden nog. |
+| `WLM_US_COURTLISTENER_KEY` | Staatsgerechten in de VS (`us-states`): uitspraken van de hoogste gerechten en hoven van beroep van alle 50 staten en DC, van CourtListener | CourtListener-uitspraken staan uit (`list_jurisdictions` toont ze als inactief). De gerechten van Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, District of Columbia, Colorado, Connecticut, Ohio, Wyoming en Delaware en oudere uitspraken uit de verzameling van Lexifina antwoorden nog. |
 | `WLM_NZ_LEGISLATION_KEY` | Nieuw-Zeeland: wetgeving van het Parliamentary Counsel Office (legislation.govt.nz), de officiële uitgever | Nieuw-Zeeland antwoordt nog steeds op basis van de verzameling van Lexifina, zoals voorheen (niet de officiële uitgever, en die kan achterlopen). |
 | `WLM_NZ_OPENLAW_KEY` | Uitspraken van Nieuw-Zeelandse rechters van OpenLaw NZ (niet officieel; de voorwaarden van OpenLaw gelden; niet-commercieel gebruik). De kopie eindigt in januari 2024 (ACC-beroepen bij de District Court: augustus 2019) | Uitspraken van Nieuw-Zeelandse rechters staan uit. |
 | `WLM_US_NY_KEY` | Wetgeving van New York (NYS Laws) van de site NY Senate Open Legislation, legislation.nysenate.gov | Wetten van New York worden nog steeds beantwoord op basis van de verzameling van Lexifina (niet de officiële uitgever, en die kan achterlopen). |
@@ -190,10 +190,7 @@ Een lege waarde geldt als geen sleutel.
 Dit is geen API-sleutel, en het installatieprogramma stelt het niet in. **Stel het alleen in als u
 die toestemming zelf hebt.**
 
-Sommige bronnen staan standaard uit omdat hun voorwaarden, of de robots.txt van een webpagina, geautomatiseerd gebruik
-zonder toestemming verbieden. Als u toestemming van de uitgever hebt, zet u een bron aan door de
-code ervan, gescheiden door komma's, aan `WLM_PERMITTED` in het `env`-blok toe te voegen:
-`"WLM_PERMITTED": "in,de"`.
+Sommige bronnen staan standaard uit omdat hun schriftelijke voorwaarden geautomatiseerd gebruik zonder toestemming verbieden. Als u toestemming van de uitgever hebt, zet u een bron aan door de code ervan, gescheiden door komma's, aan `WLM_PERMITTED` in het `env`-blok toe te voegen: `"WLM_PERMITTED": "in,de"`.
 
 | Code | Bron |
 |---|---|
@@ -206,5 +203,5 @@ code ervan, gescheiden door komma's, aan `WLM_PERMITTED` in het `env`-blok toe t
 | `mu` | Mauritius: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapore: rechterlijke uitspraken (elitigation.sg) |
 
-Zonder toestemming meldt Fontes: `Off by default (<code>): the terms or robots.txt of ... forbid
+Zonder toestemming meldt Fontes: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

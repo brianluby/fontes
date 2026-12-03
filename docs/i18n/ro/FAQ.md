@@ -6,8 +6,8 @@
 
 Un server MCP gratuit, cu sursă deschisă (Apache 2.0). Permite oricărei aplicații care folosește Model
 Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI și altele) să caute hotărâri judecătorești și
-legislație în timp real pe site-urile instanțelor și ale autorităților publice, în 125 de jurisdicții
-și la instanțe internaționale, plus 91 de țări în plus prin registrul Lexifina (vedeți mai jos). Fiecare rezultat își numește sursa și are un link către original.
+legislație în timp real pe site-urile instanțelor și ale autorităților publice, în 130 de jurisdicții
+și la instanțe internaționale, plus 86 de țări în plus prin registrul Lexifina (vedeți mai jos). Fiecare rezultat își numește sursa și are un link către original.
 
 ## Sunt textele oficiale?
 
@@ -24,11 +24,11 @@ de a cita ceva, verificați publicația oficială. Tabelul de acoperire din [REA
 
 ## Ce jurisdicții acoperă și cât de bine?
 
-125 de adaptoare: 108 state membre ONU, Hong Kong, Kosovo, Palestina, Taiwan, instanțele DIFC, instanțele statale din SUA și 11 instanțe
+130 de adaptoare: 113 state membre ONU, Hong Kong, Kosovo, Palestina, Taiwan, instanțele DIFC, instanțele statale din SUA și 11 instanțe
 și organisme internaționale (precum Curtea Europeană a Drepturilor Omului, UE, CIJ și OMC).
 
 Acoperirea diferă mult. Conform unei reguli stricte (precedentele instanței generale supreme sau constituția
-și actele normative primare, accesate integral), 72 din cele 125 sunt considerate acoperite.
+și actele normative primare, accesate integral), 72 din cele 130 sunt considerate acoperite.
 [COVERAGE.md](../../COVERAGE.md) (în limba engleză) arată, pentru fiecare jurisdicție, ce accesează Fontes,
 ce nu accesează și de ce.
 
@@ -42,7 +42,7 @@ Pentru aproape toate jurisdicțiile, nu. Unele surse necesită o cheie gratuită
 - **Statele Unite:** opțional. Căutarea în jurisprudență funcționează fără cheie, dar cheia demo comună
   permite doar aproximativ 10 căutări pe zi pentru fiecare adresă IP. O cheie api.data.gov gratuită în
   `WLM_US_GOVINFO_KEY` crește această limită.
-- **Instanțele statale din SUA:** parțial. Hotărârile curților supreme și de apel ale statelor (`us-states`) vin de la CourtListener după ce setați `WLM_US_COURTLISTENER_KEY` cu propriul token API gratuit. Illinois, South Dakota, Washington, West Virginia și Virginia sunt citite direct de pe site-urile instanțelor, iar hotărârile mai vechi vin din înregistrarea Lexifina, fără cheie. CourtListener este administrat de organizația non-profit Free Law Project; nu este o sursă oficială, iar fiecare răspuns spune acest lucru.
+- **Instanțele statale din SUA:** parțial. Hotărârile curților supreme și de apel ale statelor (`us-states`) vin de la CourtListener după ce setați `WLM_US_COURTLISTENER_KEY` cu propriul token API gratuit. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Districtul Columbia, Colorado, Connecticut, Ohio, Wyoming și Delaware sunt citite direct de pe site-urile instanțelor, iar hotărârile mai vechi vin din înregistrarea Lexifina, fără cheie. CourtListener este administrat de organizația non-profit Free Law Project; nu este o sursă oficială, iar fiecare răspuns spune acest lucru.
 - **Noua Zeelandă:** opțional. Fără cheie, legislația Noii Zeelande răspunde în continuare din registrul legii al Lexifina, ca înainte. Cu `WLM_NZ_LEGISLATION_KEY` (cheia dumneavoastră gratuită de la Parliamentary Counsel Office, prin e-mail la contact@pco.govt.nz), Fontes o citește de pe legislation.govt.nz. Cheia este personală și este trimisă doar către acel site și API-ul său.
 - **Noua Zeelandă, hotărâri judecătorești:** opțional. Cu `WLM_NZ_OPENLAW_KEY` (cheia dumneavoastră gratuită de la https://www.openlaw.nz/api-key), Fontes poate căuta și citi hotărâri judecătorești din Noua Zeelandă de la OpenLaw NZ. Se aplică termenii OpenLaw, utilizarea este necomercială, iar sursa este neoficială. Copia se încheie în ianuarie 2024 (apelurile ACC la District Court: august 2019). Cheia este trimisă doar către api.openlaw.nz.
 - **Legislația New York:** opțională. New York are nevoie de propria cheie gratuită de la site-ul NY Senate Open Legislation (legislation.nysenate.gov). Setați-o ca `WLM_US_NY_KEY` și Fontes citește legislația New York de pe acest site; fără ea, aceasta răspunde în continuare din înregistrarea Lexifina. Cheia este trimisă în adresa web către legislation.nysenate.gov, singura metodă documentată a API-ului, și nicăieri altundeva. Întreținătorul Fontes a citit pagina de termeni a New York la 2026-12-02 și nu a găsit nimic care să restricționeze această utilizare.
@@ -57,11 +57,11 @@ face (setați apoi `WLM_PERMITTED=<codes>`).
 
 ## De unde vin versiunile anterioare și celelalte țări?
 
-Din [Lexifina](https://github.com/lexifina/global-law), care păstrează legea a aproximativ 200 de țări sub formă de istoric git: fiecare modificare este un commit datat cu ziua în care a intrat în vigoare. Fontes o citește prin serverul gratuit găzduit de Lexifina. Două instrumente o folosesc: `get_law_on_date` (o dispoziție așa cum era în vigoare la o dată, și în trecut, cu legea care a modificat-o ultima dată) și `get_law_history` (fiecare lege care a modificat o dispoziție sau modificarea cuvânt cu cuvânt între două date). Fontes citește în acest fel și alte 91 de țări și teritorii, doar pentru legislație (de exemplu Africa de Sud, Kenya, Mexic, Noua Zeelandă, Rusia, Coreea de Sud, Belgia, Lituania, Ucraina, Malaezia, Thailanda și Arabia Saudită). Acestea sunt separate de cele 125 de adaptoare cu acoperire oficială live, iar acoperirea variază mult de la o țară la alta (registrul național al Kenyei cuprinde 9 legi). Legile Indiei vin și ele din registrul Lexifina, deoarece condițiile India Code interzic accesul automatizat; hotărârile sale ale Curții Supreme sunt live.
+Din [Lexifina](https://github.com/lexifina/global-law), care păstrează legea a aproximativ 200 de țări sub formă de istoric git: fiecare modificare este un commit datat cu ziua în care a intrat în vigoare. Fontes o citește prin serverul gratuit găzduit de Lexifina. Două instrumente o folosesc: `get_law_on_date` (o dispoziție așa cum era în vigoare la o dată, și în trecut, cu legea care a modificat-o ultima dată) și `get_law_history` (fiecare lege care a modificat o dispoziție sau modificarea cuvânt cu cuvânt între două date). Fontes citește în acest fel și alte 86 de țări și teritorii, doar pentru legislație (de exemplu Ghana, Kenya, Sri Lanka, Kazahstan, Rusia, Coreea de Sud, Belgia, Lituania, Ucraina, Malaezia, Thailanda și Arabia Saudită). Acestea sunt separate de cele 130 de adaptoare cu acoperire oficială live, iar acoperirea variază mult de la o țară la alta (registrul național al Kenyei cuprinde 9 legi). Legile Indiei vin și ele din registrul Lexifina, deoarece condițiile India Code interzic accesul automatizat; hotărârile sale ale Curții Supreme sunt live.
 
-Lexifina nu este editorul oficial, iar registrul său nu este live: Lexifina verifică din când în când fiecare țară, iar raportul său propriu din 2026-11-26 număra 338 din 383 de organisme naționale de legislație ca neverificate în ultimele 7 zile. Fiecare răspuns numește Lexifina drept sursă, leagă pagina editorului oficial și spune până unde ajunge registrul.
+Lexifina nu este editorul oficial, iar registrul său nu este live: Lexifina verifică din când în când fiecare țară. Fiecare răspuns numește Lexifina drept sursă, leagă pagina editorului oficial și spune până unde ajunge registrul.
 
-Lexifina consideră că textele juridice oficiale nu sunt protejate de drepturi de autor, astfel încât, în unele țări, copiază site-uri ale căror condiții sau robots.txt sunt respectate chiar de Fontes. Fontes respectă în continuare robots.txt pentru paginile web și termenii fiecărei surse pentru tot ce preia el însuși; ce vine prin Lexifina urmează propria apreciere juridică a Lexifina, consemnată pentru fiecare țară în repozitoriile sale. Câteva restricționează uzul (editorul din Kenya: CC BY-NC). Cuvintele dumneavoastră de căutare, citările și datele ajung pentru acestea la serverul Lexifina. Setați `WLM_LEXIFINA=0` pentru a-l dezactiva. Serverul gratuit permite 60 de apeluri pe minut și 10.000 pe zi per adresă de internet; fără cheie și fără cont. Fontes nu este afiliat cu Lexifina.
+Lexifina consideră că textele juridice oficiale nu sunt protejate de drepturi de autor, astfel încât, în unele țări, copiază site-uri ale căror termeni scriși interzic Fontes să le folosească. Fontes respectă termenii scriși și limitele de cereri ale fiecărei surse pentru tot ce preia el însuși; ce vine prin Lexifina urmează propria apreciere juridică a Lexifina, consemnată pentru fiecare țară în repozitoriile sale. Câteva restricționează uzul (editorul din Kenya: CC BY-NC). Cuvintele dumneavoastră de căutare, citările și datele ajung pentru acestea la serverul Lexifina. Setați `WLM_LEXIFINA=0` pentru a-l dezactiva. Serverul gratuit permite 60 de apeluri pe minut și 10.000 pe zi per adresă de internet; fără cheie și fără cont. Fontes nu este afiliat cu Lexifina.
 
 ## Ce părăsește computerul meu?
 

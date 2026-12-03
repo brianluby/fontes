@@ -20,10 +20,9 @@ Gotchas this code encodes:
   * § numbers can carry a superscript (§ 11¹: paragrahvNr ylaIndeks="1"); kuvatavNr holds
     it as escaped "<sup>1</sup>" text, running text as real <sup> elements.
   * robots.txt disallows `*/akt/{id}/*` for ~5,600 listed (old, personal-data) acts and
-    all of `*/kohtulahendid/*` and `*/kohtuteave/*` (court decisions). We read robots.txt
-    once per process and refuse the listed ids. Case law is left out entirely: Riigi
-    Teataja's decision routes and the Supreme Court's rikos.rik.ee (Disallow: /) are
-    both closed to robots.
+    all of `*/kohtulahendid/*` and `*/kohtuteave/*` (court decisions). This is recorded
+    as information; it is not applied. Case law is left out: no adapter has been built
+    for Riigi Teataja's decision routes or the Supreme Court's rikos.rik.ee (Disallow: /).
   * English translations exist for many acts (not authentic texts). We serve Estonian
     only and point to the translation page when the source links one.
 """
@@ -57,23 +56,11 @@ _CURRENT_ONLY = ("\n\n(Fontes note: only the current consolidated wording is ser
                  "no as-at-date wording of earlier versions.)")
 
 _laws: dict = {}
-_blocked: set[str] | None = None
 
 
 # --------------------------------------------------------------------------- #
 # HTTP
 # --------------------------------------------------------------------------- #
-async def _robots_blocked() -> set[str]:
-    """Act ids robots.txt disallows (`Disallow: */akt/{id}/*`), read once per process."""
-    global _blocked
-    if _blocked is None:
-        r = await _http.get(f"{SITE}/robots.txt")
-        if r.status_code != 200:
-            raise SourceError("could not read riigiteataja.ee/robots.txt", r.status_code)
-        _blocked = set(re.findall(r"(?im)^Disallow:\s*\*/akt/(\d+)/", r.text))
-    return _blocked
-
-
 def _word_start(title, words) -> bool:
     """True if every query word starts a word of the title (not just sits inside a compound)."""
     ts = [t.casefold() for t in re.findall(r"\w+", title or "")]
@@ -111,9 +98,6 @@ async def _law(law_id: str) -> dict:
     aid = _parse_id(law_id)
     if aid in _laws:
         return _laws[aid]
-    if aid in await _robots_blocked():
-        raise SourceError(f"riigiteataja.ee/robots.txt disallows automated access to act {aid}; "
-                          f"open {SITE}/akt/{aid} in a browser", "robots")
     meta = await _api_json(f"akt/{aid}", f"act {aid}", headers={"Accept": "application/json"})
     r = await _http.get(f"{API}/akt/{aid}/xml")
     if r.status_code != 200 or not r.content.lstrip().startswith(b"<"):
@@ -338,12 +322,12 @@ class Estonia(Jurisdiction):
     min_interval = {"www.riigiteataja.ee": 1.0}
     notes = ("Consolidated legislation in Estonian from Riigi Teataja; ids are RT version ids "
              "('120062026018'), provisions '§ 5' / '§ 11¹'. English translations (unofficial) "
-             "are linked where RT has one. No case law here: robots.txt closes the court-decision routes; "
+             "are linked where RT has one. No case law here: robots.txt disallows the court-decision routes (information, not applied) and no adapter for them has been built; "
              "look up Supreme Court (Riigikohus) judgments on the court's own site, www.riigikohus.ee "
              "(Lahendid), or the courts' decision search at www.kohus.ee, by hand.")
     gaps = (
-        "Case law (Supreme Court and all courts; read them at www.riigikohus.ee / www.kohus.ee yourself): robots.txt disallows RT's decision routes and rikos.rik.ee ('Disallow: /')",
-        "About 5,600 old acts (personal data): robots.txt disallows their /akt/ pages",
+        "Case law (Supreme Court and all courts; read them at www.riigikohus.ee / www.kohus.ee yourself): robots.txt disallows RT's decision routes and rikos.rik.ee ('Disallow: /'; information, not applied); no adapter built yet",
+        "About 5,600 old acts (personal data): robots.txt disallows their /akt/ pages (information, not applied)",
         "English translations of acts: linked only, text not served; source works but not built",
         "Local government regulations: not researched yet",
     )

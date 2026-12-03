@@ -46,7 +46,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p>Legislation: the Ministry of Justice database vbpl.vn (all constitutions, codes, laws, ordinances, resolutions and lower central texts, HTML as issued; consolidated texts are separate documents), searched by URL slug; filter source=chinhphu for the Government Portal PDFs. Case law: only the Supreme People&#x27;s Court precedents (án lệ, ~90), searched by number, title and field; the 2026 ones are scans and can&#x27;t be read. Published judgments (congbobanan.toaan.gov.vn) are unreachable. Vietnamese only.</p>
 <h2>What it does not cover</h2>
 <ul>
-<li>Full-text / accented search on vbpl.vn: the site&#x27;s search runs through /api/, which robots.txt disallows, so search matches the sitemap URL slugs (words of the title without diacritics, plus the number)</li>
+<li>Full-text / accented search on vbpl.vn: the site&#x27;s search runs through /api/, which robots.txt disallows (information, not applied); no adapter for it is built, so search matches the sitemap URL slugs (words of the title without diacritics, plus the number)</li>
 <li>Consolidated constitution: vbpl.vn has the 2013 Constitution as issued and the 2025 amending resolution 203/2025/QH15 separately, no consolidated text</li>
 <li>Possibly missing laws: gaps in the vbpl.vn law-number sequences (checked 2026-11-10): QH12 no. 4, QH13 nos. 25 and 34, QH15 no. 115, QH16 nos. 13, 14, 17, 19-21 (not verified that these numbers are laws); completeness before 2002 not verified; documents published only as a file have no text</li>
 <li>Published court judgments (congbobanan.toaan.gov.vn): connection reset / timed out from the UK (2026-11-06)</li>

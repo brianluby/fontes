@@ -4,8 +4,8 @@
 
 A free, open-source MCP server (Apache 2.0). It lets any app that speaks the Model Context
 Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI and others) search court decisions and
-legislation live on court and government websites in 125 jurisdictions and international
-courts (125 adapters), plus 91 more countries through Lexifina's record (see below). Every result names its source and links to the original.
+legislation live on court and government websites in 130 jurisdictions and international
+courts (130 adapters), plus 86 more countries through Lexifina's record (see below). Every result names its source and links to the original.
 
 ## Are the texts official?
 
@@ -23,12 +23,12 @@ you cite anything, check the official publication. The coverage table in the
 
 ## Which jurisdictions does it cover, and how well?
 
-125 adapters: 108 UN member states, Hong Kong, Kosovo, Palestine, Taiwan, the DIFC Courts, the
+130 adapters: 113 UN member states, Hong Kong, Kosovo, Palestine, Taiwan, the DIFC Courts, the
 US state courts and 11 international courts and bodies (such as the European Court of Human Rights, the EU, the
 ICJ and the WTO).
 
 Coverage differs a lot. Under a strict rule (the top general court's precedents, or the
-constitution and primary acts, reached completely), 72 of the 125 count as covered.
+constitution and primary acts, reached completely), 72 of the 130 count as covered.
 [COVERAGE.md](COVERAGE.md) lists, for each jurisdiction, what Fontes reaches, what it doesn't,
 and why.
 
@@ -44,7 +44,7 @@ For almost every jurisdiction, no. Some sources need a free key: see [KEYS.md](K
   `WLM_US_GOVINFO_KEY` raises it.
 - **US state courts:** partly. Opinions of the states' supreme and appellate courts (`us-states`) come
   from CourtListener once you set `WLM_US_COURTLISTENER_KEY` to your own free API token. Illinois,
-  South Dakota, Washington, West Virginia and Virginia are read live from the courts' sites, and older decisions come from Lexifina's record,
+  South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, the District of Columbia, Colorado, Connecticut, Ohio, Wyoming and Delaware are read live from the courts' sites, and older decisions come from Lexifina's record,
   with no key. CourtListener is run by
   the non-profit Free Law Project; it is not an official source, and every answer says so.
 - **New Zealand:** optional. Without a key, New Zealand legislation still answers from
@@ -76,9 +76,9 @@ countries as git history: each change is a commit dated the day it took effect. 
 through Lexifina's free hosted server. Two tools use it: `get_law_on_date` (a provision as in
 force on a date, also in the past, with the law that last changed it) and `get_law_history`
 (every law that changed a provision, or the word-by-word change between two dates). Fontes also
-reads 91 more countries and territories this way, for legislation only (for example South Africa,
-Kenya, Mexico, New Zealand, Russia, South Korea, Belgium, Lithuania, Ukraine, Malaysia, Thailand
-and Saudi Arabia). They are separate from the 125 adapters with live official coverage, and
+reads 86 more countries and territories this way, for legislation only (for example Ghana,
+Kenya, Sri Lanka, Kazakhstan, Russia, South Korea, Belgium, Lithuania, Ukraine, Malaysia, Thailand
+and Saudi Arabia). They are separate from the 130 adapters with live official coverage, and
 coverage per country varies a lot (Kenya's national record holds 9 acts). India's Acts also come from
 Lexifina's record, because India Code's terms bar automated access; its Supreme Court judgments are live.
 
@@ -87,8 +87,8 @@ time, so the record can be days or weeks behind. Every answer names Lexifina as 
 far the record goes.
 
 Lexifina takes the view that official legal texts are not protected by copyright, so in some
-countries it copies sites whose terms or robots.txt Fontes itself respects. Fontes still
-respects robots.txt for web pages and each source's terms for everything it fetches itself; what comes through Lexifina follows Lexifina's
+countries it copies sites whose terms stop Fontes from using them. Fontes keeps each source's
+written terms and rate limits for everything it fetches itself; what comes through Lexifina follows Lexifina's
 own judgement, recorded per country in its repositories. A few restrict use (Kenya's publisher:
 CC BY-NC). Your search words, citations and dates go to Lexifina's server for these. Set
 `WLM_LEXIFINA=0` to turn it off. The free server allows 60 calls a minute and 10,000 a day per

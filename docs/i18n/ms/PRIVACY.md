@@ -40,7 +40,7 @@ anak guam dalam nota. Untuk menyokong ini, Fontes menyimpan ralat terakhir pada 
 (`last-error.json` dalam folder cachenya, diganti setiap kali); ia tidak sekali-kali dihantar dengan
 sendirinya.
 
-**4. Lexifina (dihidupkan secara lalai).** `get_law_on_date`, `get_law_history`, 91 negara dan akta India dibaca melalui rekod undang-undang Lexifina, jadi ia pergi kepada Lexifina sebagai tambahan kepada atau sebagai ganti laman rasmi. Kata carian, petikan dan tarikh anda pergi ke pelayan
+**4. Lexifina (dihidupkan secara lalai).** `get_law_on_date`, `get_law_history`, 86 negara dan akta India dibaca melalui rekod undang-undang Lexifina, jadi ia pergi kepada Lexifina sebagai tambahan kepada atau sebagai ganti laman rasmi. Kata carian, petikan dan tarikh anda pergi ke pelayan
 percuma Lexifina, `global-law.lexifina.com`, yang dikendalikan oleh Lexifina, bukan oleh pembangun Fontes.
 Lexifina mendokumentasikan bahawa pelayannya mencatat alat mana yang dipanggil dan berapa lama ia mengambil masa,
 tidak sekali-kali apa yang ditanya; Fontes tidak dapat menyemaknya, dan syarat Lexifina sendiri terpakai. Lexifina

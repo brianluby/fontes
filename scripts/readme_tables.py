@@ -10,6 +10,8 @@ dicts below (seeded from the README as it stood on 2026-11-06).
 """
 from __future__ import annotations
 
+import contextlib
+import os
 import re
 import sys
 from pathlib import Path
@@ -43,7 +45,7 @@ COV_LABEL: dict[tuple[str, str], str] = {('ar', 'legislation'): 'InfoLEG (nation
  ('br', 'legislation'): 'normas.leg.br',
  ('ca', 'caselaw'): 'Supreme Court of Canada',
  ('ca', 'legislation'): 'Justice Laws',
- ('ch', 'caselaw'): 'Federal Supreme Court (bger.ch)',
+ ('ch', 'caselaw'): 'Federal Supreme Court (bger.ch); entscheidsuche.ch copy as unofficial fallback',
  ('ch', 'legislation'): 'Fedlex (SR)',
  ('cl', 'legislation'): 'BCN Ley Chile',
  ('cn', 'caselaw'): "Supreme People's Court guiding cases",
@@ -126,9 +128,14 @@ CELL: dict[tuple[str, int], dict[str, str]] = {('ar', 0): {'notes': 'Credit "Inf
              'notes': 'robots.txt blocks only one crawler (BUbiNG).'},
  ('ca', 1): {'notes': 'No robots.txt. Must not be presented as the official version.'},
  ('ch', 0): {'source': 'Federal Supreme Court (search.bger.ch)'},
- ('ch', 1): {'notes': '**fedlex.data.admin.ch robots.txt disallows `/filestore/*`**; we fetch the '
-                      'same files from the www host, whose robots.txt allows them (what the Fedlex '
-                      'viewer itself loads). Defensible, not confirmed with Fedlex.',
+ ('ch', 1): {'notes': "UNOFFICIAL: an association's copy of the decisions, used only when bger.ch "
+                      'answers a bot check (or with collection=entscheidsuche); every answer says '
+                      'so.',
+             'source': 'entscheidsuche.ch, Federal Supreme Court decisions (UNOFFICIAL copy; '
+                       'association, open API)'},
+ ('ch', 2): {'notes': 'fedlex.data.admin.ch robots.txt disallows `/filestore/*` (information, not '
+                      'applied); the files are read from the www host, which is what the Fedlex '
+                      'viewer itself loads. Not confirmed with Fedlex.',
              'source': 'Fedlex (fedlex.data.admin.ch SPARQL + www.fedlex.admin.ch/filestore)'},
  ('cl', 0): {'notes': 'No robots.txt. No Ley Chile terms page found.',
              'source': 'BCN Ley Chile (www.leychile.cl, nuevo.leychile.cl)'},
@@ -153,8 +160,9 @@ CELL: dict[tuple[str, int], dict[str, str]] = {('ar', 0): {'notes': 'Credit "Inf
                       'Domsdatabasen only allows API access after an approved application**, so it '
                       'is not used.'},
  ('echr', 0): {'notes': "No robots.txt. A commercial deployment needs the Court's permission."},
- ('ee', 0): {'notes': 'robots.txt disallows ~5,600 listed acts (we refuse those) and the '
-                      'court-decision routes, so **no case law**.'},
+ ('ee', 0): {'notes': 'robots.txt disallows ~5,600 listed acts and the court-decision routes '
+                      '(information, not applied). **No case law: no adapter for the court '
+                      'decisions has been built yet.**'},
  ('efta', 0): {'notes': 'api.eftacourt.int robots.txt allows all; eftacourt.int has none.'},
  ('es', 0): {'notes': 'robots.txt has no Crawl-delay.',
              'source': 'BOE consolidated law (www.boe.es)'},
@@ -163,12 +171,13 @@ CELL: dict[tuple[str, int], dict[str, str]] = {('ar', 0): {'notes': 'Credit "Inf
  ('eu', 0): {'commercial': 'Yes (unconfirmed for CJEU material)',
              'notes': 'Allowed by robots.txt. Acknowledge the source; do not distort.'},
  ('fi', 0): {'source': 'Finlex open data (opendata.finlex.fi)'},
- ('gb', 0): {'ai': '**No** (robots.txt blocks named AI bots: GPTBot, ClaudeBot…)',
+ ('gb', 0): {'ai': '**No** (computational analysis needs a separate licence; robots.txt also blocks named AI bots, noted only)',
              'notes': 'Our User-Agent is not blocked. **Computational analysis needs the free '
                       'licence from caselaw@nationalarchives.gov.uk — get it before hosting.** '
                       'Coverage from 2003.'},
  ('gb', 1): {'notes': 'robots.txt: Crawl-delay 5.'},
- ('ge', 0): {'notes': 'Supreme Court search (supremecourt.ge) is robots-disallowed and not used.'},
+ ('ge', 0): {'notes': 'Supreme Court search (supremecourt.ge): robots.txt disallows /ka/getCases* '
+                      '(information, not applied); no adapter for it has been built yet.'},
  ('ge', 1): {'notes': 'Decisions dated 2018-01 to 2020-04 only.',
              'source': 'Courts of Georgia decisions (ecd.court.ge)'},
  ('gr', 0): {'notes': 'Supreme Civil and Criminal Court only.',
@@ -180,18 +189,24 @@ CELL: dict[tuple[str, int], dict[str, str]] = {('ar', 0): {'notes': 'Credit "Inf
              'source': 'Government Gazette search (search.et.gr, Εθνικό Τυπογραφείο)'},
  ('hk', 0): {'notes': 'Attribute the HKSAR Government, DoJ and DATA.GOV.HK. Open-data XML, not the '
                       "verified copies with legal status. **No case law: the Judiciary's Legal "
-                      'Reference System and HKLII both forbid automated access in robots.txt.** '
-                      'www.elegislation.gov.hk itself is robots-disallowed.'},
- ('hr', 0): {'notes': 'robots.txt disallows ~100 gazette articles by path (checked before each '
-                      'fetch) and searches of the notices part (not used). Case law = '
+                      'Reference System and HKLII disallow automated access in robots.txt '
+                      '(information, not applied); no adapter for either has been built yet.** '
+                      'www.elegislation.gov.hk also has a robots.txt `Disallow` (information); '
+                      'its verified copies are not built.'},
+ ('hr', 0): {'notes': 'robots.txt disallows ~100 gazette articles by path and searches of the '
+                      'notices part (information; not applied). Case law = '
                       'Constitutional Court decisions published in the gazette only: '
-                      'odluke.sudovi.hr and sljeme.usud.hr are `Disallow: /`.'},
+                      'odluke.sudovi.hr and sljeme.usud.hr have robots.txt `Disallow: /` '
+                      '(information); no adapter for them has been built yet.'},
  ('hu', 0): {'notes': 'Case law only, PDF full texts. **No legislation: the Nemzeti '
                       "Jogszabálytár's terms forbid automated requests without written "
                       'permission.**'},
  ('icsid', 0): {'notes': 'robots.txt allows /api and case pages. Text-layer PDFs only (no OCR).'},
  ('ie', 0): {'notes': "robots.txt 404. Search uses the site's undocumented Solr index. **No case "
-                      'law: judgments.courts.ie robots.txt is `Disallow: /`.**'},
+                      'law: judgments.courts.ie robots.txt is `Disallow: /` (information), and its '
+                      're-use page says the Courts Service may block automated agents in line with '
+                      'the Robots Exclusion Protocol and that re-users must apply the same '
+                      'restrictions, so it is not used until that is clarified.**'},
  ('ie', 1): {'notes': 'robots.txt allows all. Attribute the Oireachtas and the LRC separately.'},
  ('il', 0): {'notes': 'Official law index and metadata.'},
  ('il', 1): {'notes': 'Volunteer-maintained consolidated text (shown as a warning); check the '
@@ -199,25 +214,27 @@ CELL: dict[tuple[str, int], dict[str, str]] = {('ar', 0): {'notes': 'Credit "Inf
  ('in', 0): {'notes': "Not the official publisher. India Code's terms forbid automated access without written permission, so Fontes reads Lexifina's record of the Acts instead."},
  ('is', 0): {'notes': 'No robots.txt. Undocumented GraphQL backend of the portal.'},
  ('it', 0): {'source': 'Normattiva open data (dati/api.normattiva.it)'},
- ('lu', 0): {'notes': 'data.legilux.public.lu robots.txt disallows /eli/* and /filestore/*; files '
-                      'are read from legilux.public.lu, whose robots.txt allows them.',
+ ('lu', 0): {'notes': 'data.legilux.public.lu robots.txt disallows /eli/* and /filestore/* '
+                      '(information, not applied); files are read from legilux.public.lu.',
              'source': 'Legilux (legilux.public.lu, data.legilux.public.lu)'},
- ('lv', 0): {'notes': 'No robots.txt. Anonymised decisions. **No legislation: likumi.lv search is '
-                      "robots-disallowed and re-use needs Latvijas Vēstnesis' written consent.**",
+ ('lv', 0): {'notes': 'No robots.txt. Anonymised decisions. **No legislation: re-use of likumi.lv needs '
+                      "Latvijas Vēstnesis' written consent (its search is also disallowed in robots.txt: information only).**",
              'source': 'E-lietas portāls (gateway.elieta.lv, Tiesu administrācija)'},
  ('ng', 0): {'notes': 'Supreme Court judgments only. No legislation.'},
  ('nl', 0): {'notes': 'Allowed (PDF download path excluded; not used).',
              'source': 'rechtspraak.nl (uitspraken.rechtspraak.nl, data.rechtspraak.nl)'},
  ('nl', 1): {'rate': 'Unpublished fair-use policy; 1 s spacing',
-             'ai': '**No** (wetten.overheid.nl blocks AI agents by name; we only link to it)',
+             'ai': 'Not stated (wetten.overheid.nl robots.txt blocks AI agents by name; noted, not applied)',
              'notes': 'robots.txt `Disallow: /` for all clients. Officially documented developer '
                       'API ("Handleiding SRU BWB"/"SRU 2.0"); we read the blanket rule as a '
                       "template on KOOP's API hosts (unconfirmed). One search per question, ≤50 "
                       'records. Contact: cup@koop.overheid.nl.',
              'source': 'BWB legislation search (zoekservice.overheid.nl, SRU)'},
- ('no', 0): {'notes': '**Summaries only:** the full-judgment PDFs are under a robots-disallowed '
-                      'path. **No legislation and no lower courts: lovdata.no and api.lovdata.no '
-                      'robots.txt are `Disallow: /`.**',
+ ('no', 0): {'notes': '**Summaries only:** the full-judgment PDFs are under a path robots.txt '
+                      'disallows (information); no adapter reads them yet. **No legislation and no '
+                      'lower courts: lovdata.no and api.lovdata.no robots.txt are `Disallow: /` '
+                      '(information); the per-document API is paid, and no adapter for the free '
+                      'NLOD bulk files has been built yet.**',
              'source': 'domstol.no Supreme Court decision pages (Domstoladministrasjonen)'},
  ('pl', 0): {'notes': 'Has a CAPTCHA bot check (not triggered in testing).'},
  ('pl', 1): {'notes': 'No robots.txt (WAF rejects the path).'},
@@ -225,7 +242,8 @@ CELL: dict[tuple[str, int], dict[str, str]] = {('ar', 0): {'notes': 'Credit "Inf
  ('pt', 1): {'notes': 'robots.txt empty.'},
  ('pt', 2): {'notes': 'robots.txt 404. **Unofficial consolidations; ask PGDL before systematic or '
                       'commercial reuse** (shown as a warning).'},
- ('ro', 0): {'notes': '**Decision by id only:** search results come from a robots-disallowed path. '
+ ('ro', 0): {'notes': '**Decision by id only:** search results come from /Home/GetPage, which '
+                      'robots.txt disallows (information); no search adapter has been built. '
                       'iccj.ro, ccr.ro and ReJust sit behind bot checks and are not used.',
              'source': 'ÎCCJ decisions (www.scj.ro)'},
  ('ro', 1): {'notes': "Index search, no text ('nu au caracter oficial'). legislatie.just.ro was "
@@ -244,21 +262,24 @@ CELL: dict[tuple[str, int], dict[str, str]] = {('ar', 0): {'notes': 'Credit "Inf
  ('si', 0): {'source': 'Sodna praksa (www.sodnapraksa.si)'},
  ('si', 1): {'notes': 'robots.txt disallows only the /iskanje UI route, not /api. A 403 triggers a '
                       'proof-of-work bot check, which we do not solve. Unofficial consolidations.'},
- ('sk', 0): {'notes': 'Supreme Court only: obcan.justice.sk robots.txt disallows /pilot, so lower '
-                      'courts are not covered.'},
+ ('sk', 0): {'notes': 'Supreme Court only: obcan.justice.sk robots.txt disallows /pilot '
+                      '(information); no adapter for the lower courts has been built yet.'},
  ('sk', 1): {'notes': 'Undocumented search API behind the SPA.'},
  ('tr', 0): {'notes': 'Undocumented public-site API.',
              'source': 'Bedesten (bedesten.adalet.gov.tr)'},
  ('tr', 1): {'source': 'Constitutional Court decision banks (*.anayasa.gov.tr)'},
+ ('tr', 5): {'notes': "gib.gov.tr's robots.txt disallows automated access (`Disallow: /`); noted for "
+                      'information. Undocumented endpoint; one request at a time, 1 s apart.'},
  ('tw', 0): {'notes': 'Traditional Chinese; ROC dates converted.'},
- ('tw', 1): {'notes': 'robots.txt is `Disallow: /` except LawAll.aspx, so **no legislation '
-                      'search**: laws open by pcode (B0000001 = 民法).'},
+ ('tw', 1): {'notes': 'robots.txt is `Disallow: /` except LawAll.aspx (information); **no legislation '
+                      'search adapter has been built yet**: laws open by pcode (B0000001 = 民法).'},
  ('us', 0): {'auth': '**Search needs a free api.data.gov key** (`WLM_US_GOVINFO_KEY`, set in the '
                      'environment or a `.env` file); falls back to `DEMO_KEY`. Fetching needs none',
              'notes': 'A shared deployment must set its own key.',
              'source': 'govinfo (api.govinfo.gov, www.govinfo.gov)'},
  ('us', 1): {'notes': 'Its search endpoints return 403 (Akamai) and are not used.'},
- ('uy', 0): {'notes': "robots.txt disallows /cgi-bin/ (IMPO's search), so laws are found by code "
+ ('uy', 0): {'notes': "robots.txt disallows /cgi-bin/ (IMPO's search; information, not applied) and asks Crawl-Delay: 10. "
+                      "No search adapter has been built, so laws are found by code "
                       "name or number only. **Get IMPO's confirmation before redistributing or "
                       'commercial use** (shown as a warning).'},
  ('uy', 1): {'notes': 'No robots.txt.'}}
@@ -277,13 +298,42 @@ def _cell(s: str) -> str:
     return s.replace("|", "\\|").replace("\n", " ").strip()
 
 
+def has_method(j, m) -> bool:
+    # New Zealand's keys decide per method (nz_keyed sets the legislation one), so ask it; the rest as below
+    return j.supports(m) if j.code == "nz" else Jurisdiction.supports(j, m)
+
+
 def _status(j, methods) -> str:
     # the methods the adapter has, also when it is off here for want of a key (France, US states)
-    have = [m for m in methods if Jurisdiction.supports(j, m)]
+    have = [m for m in methods if has_method(j, m)]
     return "full" if len(have) == len(methods) else ("partial" if have else "none")
 
 
+@contextlib.contextmanager
+def nz_keyed():
+    """Show New Zealand the way it reads with its own PCO key (official legislation, like France with its
+    keys), whatever this machine's environment holds. The case law key stays off, so no case law is claimed;
+    the real environment is restored after."""
+    names = ("WLM_NZ_LEGISLATION_KEY", "WLM_NZ_OPENLAW_KEY")
+    saved = {n: os.environ.get(n) for n in names}
+    os.environ[names[0]] = "generator-placeholder"
+    os.environ.pop(names[1], None)
+    try:
+        yield
+    finally:
+        for n, v in saved.items():
+            if v is None:
+                os.environ.pop(n, None)
+            else:
+                os.environ[n] = v
+
+
 def coverage_rows(L: dict[str, str] | None = None) -> list[str]:
+    with nz_keyed():
+        return _coverage_rows(L)
+
+
+def _coverage_rows(L: dict[str, str] | None = None) -> list[str]:
     L = L or i18n_docs.labels()
     rows = ["| " + " | ".join(L[f"readme_col_{c}"] for c in ("code", "jurisdiction", "caselaw", "legislation"))
             + " |", "|---|---|---|---|"]
@@ -334,6 +384,11 @@ COLS = ("source", "licence", "commercial", "ai", "auth", "rate", "notes")
 
 
 def source_rows(L: dict[str, str] | None = None) -> list[str]:
+    with nz_keyed():
+        return _source_rows(L)
+
+
+def _source_rows(L: dict[str, str] | None = None) -> list[str]:
     L = L or i18n_docs.labels()
     rows = ["| " + " | ".join(L[f"readme_col_{c}"] for c in ("country",) + COLS) + " |",
             "|---|---|---|---|---|---|---|---|"]
@@ -352,8 +407,10 @@ def source_rows(L: dict[str, str] | None = None) -> list[str]:
 # What was checked against the record and the official sites on 2026-12-01 (raw evidence kept with the janitor
 # notes); these replace the generic text of the state. kind: cite | words | key (see us_map.py).
 STATE_NOTES = {
-    "idaho": ("Partly: about 5,300 files; of Title 28 the record holds only chapters 49, 50 and 51 "
-              "(chapter 2 has 0 files); other titles not checked", "words"),
+    "idaho": ("Yes, read live by title/chapter id (such as 18/40); no word search; unofficial copy (the site says so); "
+              "Not yet tested live by Fontes; the site was checked by hand on 2026-12-03. A citation that gives "
+              "the title and chapter (Idaho Code Title 18, Chapter 40, 18-4001) is read live; without them it goes "
+              "to Lexifina's record", "cite"),
     "new-hampshire": ("Partly: chapter 540-A is missing from the record (it lists 540, 540-b, 540-c, 541); "
                       "other chapters not checked", "words"),
     "new-york": ("Needs your own key: live official text via WLM_US_NY_KEY (the key is sent in the web address to "
@@ -387,6 +444,27 @@ STATE_NOTES = {
     "west-virginia": ("Yes, read live; no word search; web copy, not the official version", "cite"),
     "wyoming": ("Yes, read live from title PDFs; no word search; the site says it is not the official record",
                 "cite"),
+    "illinois": ("Yes, read live from the General Assembly's file repository; no word search; unofficial (the site says "
+                 "so); a static copy updated about each Fall, so it can lag; 10 s between requests, the first answer "
+                 "takes about 20 s; the www pages end \"All Rights Reserved\", no reuse licence stated; may not answer from outside the United States", "cite"),
+    "michigan": ("Yes, read live; no word search; unofficial (the site says its information is not intended to replace "
+                 "official versions); automated collection is allowed at one request per second, no reuse licence "
+                 "stated; may not answer from outside the United States", "cite"),
+    "nebraska": ("Yes, read live; no word search; web copy, the site says to refer to the printed official publication "
+                 "for matters affecting legal rights; all rights reserved by the Legislature, no reuse licence stated; "
+                 "3 s between requests; may not answer from outside the United States", "cite"),
+    "new-jersey": ("Yes, read live; no word search; the Legislature's web database, the site does not say it is "
+                   "official and says it may include laws that have not become operable, have expired or have been ruled inoperable; repealed sections were not seen; all "
+                   "rights reserved, no reuse licence stated", "cite"),
+    "rhode-island": ("Yes, read live; no word search; the General Assembly's own statutes server, the site does not "
+                     "say it is official and gives no edition date; no terms stated", "cite"),
+    "vermont": ("Yes, read live; no word search; unofficial copy (the site says so); copyright State of Vermont, all "
+                "rights reserved, no limit on automated reuse stated; 30 s between requests", "cite"),
+    "massachusetts": ("Yes, read live; no word search; unofficial copy (the site says it is not the official version); "
+                      "the General Court's terms forbid copying other than fair use and do not say if that covers the "
+                      "laws, no reuse licence stated; may not answer from outside the United States", "cite"),
+    "oregon": ("Yes, read live; no word search; unofficial copy (the site says it is not the official text; the "
+               "printed ORS is); no terms of use stated", "cite"),
     "pennsylvania": ("Yes, the General Assembly's online text, read live; no word search; the site says it is not "
                      "intended to replace official versions; its licence is not stated (the site's /legal page has no "
                      "clause on automated access or reuse)", "cite"),
@@ -397,10 +475,14 @@ STATE_NOTES = {
 COURT_LIMITS = {"washington": "last 14 days", "west-virginia": "case name or docket", "virginia": "no text search",
                 "montana": "only opinions the court wrote a summary for", "maine": "Supreme Judicial Court only, 2017 on; case names and citations, not text",
                 "iowa": "30 s between requests, no full-text search", "new-mexico": "case names, not text",
-                "rhode-island": "short list of recent items", "district-of-columbia": "Court of Appeals, case names, not text",
+                "rhode-island": "short list of recent items; older opinions by docket number", "district-of-columbia": "Court of Appeals, case names, not text",
                 "colorado": "Supreme Court only, mid-2025 on", "connecticut": "case names and dockets, not text",
                 "illinois": "newest 100 opinions of each court feed, Supreme and Appellate; no full-text search",
-                "south-dakota": "Supreme Court only, latest 1000 items of the feed, 2014 on; names, not text"}
+                "south-dakota": "Supreme Court only, latest 1000 items of the feed, 2014 on; names, not text",
+                "ohio": "Supreme Court and Courts of Appeals, 1992 on; first page of the newest 1000 matches, 1 s between requests",
+                "wyoming": "Supreme Court only, 2006 on; party names, dockets and citations, not text",
+                "delaware": "this year's opinions unless you give a year; party names and the court's summary line, not text",
+                "arkansas": "Supreme Court and Court of Appeals, full-text search, 25 results per page, 1 s between requests; Not yet tested live by Fontes; the site was checked by hand on 2026-12-03."}
 
 
 def us_state_status() -> list[dict]:
@@ -425,6 +507,18 @@ def us_state_status() -> list[dict]:
                     # section by its number (tests: 714.16 and 2.4 map to it; live: 1.1, 2.4, 2.12B); 562A.* is not tested
                 if slug == "maine":
                     cite = "Partly (needs the title, e.g. 17-A MRSA 201)"   # a bare section number has no title and resolves nothing
+                if slug == "vermont":
+                    cite = "Partly (needs the title, e.g. 12 V.S.A. 512)"   # a bare section number has no title and resolves nothing
+                if slug == "massachusetts":
+                    cite = "Partly (needs the chapter, e.g. M.G.L. c. 266 s. 30)"   # a bare section number names no chapter
+                if slug == "delaware":
+                    cite = "Partly (needs the title, e.g. 8 Del. C. 102)"   # a bare section number names no title
+                if slug == "pennsylvania":
+                    cite = "Partly (needs the title, e.g. 18 Pa.C.S. 2502)"   # a bare section number names no title
+                if slug == "idaho":
+                    cite = "Partly (needs the title and chapter, e.g. Idaho Code Title 18, Chapter 40, 18-4001)"   # the chapter is not in a section number
+                if slug == "illinois":
+                    cite = "Partly (needs the chapter and Act, e.g. 720 ILCS 5/9-1)"   # a bare section number names no Act
                 if kind == "cite" and cite != "Yes":
                     kind = "words"
         if slug in us_law.STATES:   # read live: from the registry, never listed by hand (see us_map.py)

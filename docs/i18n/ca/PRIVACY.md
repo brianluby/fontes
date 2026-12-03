@@ -40,7 +40,7 @@ vostres paraules de cerca i els identificadors eliminats), i una nota si n'escri
 dades de clients a la nota. Per a això, Fontes conserva el darrer error al vostre ordinador
 (`last-error.json` a la carpeta de memòria cau, substituït cada vegada); mai no s'envia per si sol.
 
-**4. Lexifina (activat per defecte).** `get_law_on_date`, `get_law_history`, els 91 països i les lleis de l'Índia es llegeixen a través
+**4. Lexifina (activat per defecte).** `get_law_on_date`, `get_law_history`, els 86 països i les lleis de l'Índia es llegeixen a través
 del registre de legislació de Lexifina, de manera que van a Lexifina a més del lloc oficial o en lloc seu. Les vostres paraules de cerca, citacions i
 dates van al servidor gratuït de Lexifina, `global-law.lexifina.com`, que gestiona Lexifina i no els
 desenvolupadors de Fontes. Lexifina documenta que el seu servidor registra quina eina s'ha cridat i quant

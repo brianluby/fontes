@@ -4,8 +4,8 @@ and the full text of the Constitution (revised 2003) from the Chamber's own page
 
 What is not here, and why (checked 2026-11-05 from a UK IP):
   * Case-law search: scj.ro loads results only from /Home/GetPage, which robots.txt
-    disallows ("Disallow: /home/getpage"). So we only fetch single decision pages
-    (/1093/Detalii-jurisprudenta?...id=N), which robots.txt allows.
+    disallows ("Disallow: /home/getpage"; information, not applied). No search adapter is built, so we only
+    fetch single decision pages (/1093/Detalii-jurisprudenta?...id=N), which robots.txt allows.
   * iccj.ro and ccr.ro (Constitutional Court) answer with a "Verifying your browser..."
     JavaScript challenge. ReJust (rejust.ro) is a Blazor app with Cloudflare Turnstile.
   * Legislation text: legislatie.just.ro (Portal Legislativ) drops HTTPS connections
@@ -224,12 +224,12 @@ class Romania(Jurisdiction):
                 + " (ordonanta_urgenta = OUG, hotarare = Government decision)",
     }
     min_interval = {"www.scj.ro": 1.0, "www.cdep.ro": 1.0}
-    notes = ("ÎCCJ decisions by scj.ro id only (robots.txt blocks scj.ro search). Legislation: "
+    notes = ("ÎCCJ decisions by scj.ro id only (robots.txt disallows scj.ro search: information, not applied; no search adapter built). Legislation: "
              "index search on cdep.ro (number, date, status, Monitorul Oficial); full text only "
              "for the Constitution (id 15346, revised 2003). Other texts: legislatie.just.ro is "
              "unreachable/down. CCR and ReJust sit behind bot checks.")
     gaps = (
-        ("ÎCCJ case-law search: robots.txt disallows scj.ro's /home/getpage, so decisions are "
+        ("ÎCCJ case-law search: robots.txt disallows scj.ro's /home/getpage (information, not applied); no search adapter built, so decisions are "
          "fetched by id only"),
         ("Text of laws, codes and ordinances (consolidated and as published; the Constitution "
          "is covered): legislatie.just.ro drops our HTTPS connections and its SOAP search "

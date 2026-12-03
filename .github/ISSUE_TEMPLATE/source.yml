@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thank you. Issues are public: do not include client details or other confidential facts.
-        If you run this source and the problem is your terms, robots.txt or rate limits, email fontesmcp@proton.me instead.
+        If you run this source and the problem is your terms or rate limits, email fontesmcp@proton.me instead.
   - type: input
     id: jurisdiction
     attributes:

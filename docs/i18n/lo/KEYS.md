@@ -8,7 +8,7 @@
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | ຝຣັ່ງ: Judilibre (ຄຳຕັດສິນຂອງສານ) ແລະ Légifrance (ນິຕິກຳ) | ຝຣັ່ງຖືກປິດ. `list_jurisdictions` ສະແດງມັນວ່າບໍ່ເຮັດວຽກ. |
 | `WLM_US_GOVINFO_KEY` | ສະຫະລັດ: ການຄົ້ນຫາ govinfo (ຄຳພິພາກສາຂອງສານລັດຖະບານກາງ, Statutes at Large, public laws) | Fontes ໃຊ້ `DEMO_KEY` ທີ່ໃຊ້ຮ່ວມກັນ: ປະມານ 10 ການຄົ້ນຫາຕໍ່ມື້ ຕໍ່ທີ່ຢູ່ IP. ການເປີດຄຳຕັດສິນທີ່ຮູ້ຈັກແລ້ວ ແລະ US Code ບໍ່ຕ້ອງການກະແຈ. |
-| `WLM_US_COURTLISTENER_KEY` | ສານລັດຂອງສະຫະລັດ (`us-states`): ຄຳພິພາກສາຂອງສານສູງສຸດ ແລະ ສານອຸທອນຂອງທັງ 50 ລັດ ແລະ DC, ຈາກ CourtListener | ຄຳຕັດສິນຈາກ CourtListener ຖືກປິດ (`list_jurisdictions` ສະແດງວ່າບໍ່ເຮັດວຽກ). ສານຂອງ Illinois, South Dakota, Washington, West Virginia ແລະ Virginia ພ້ອມທັງຄຳຕັດສິນເກົ່າຈາກບັນທຶກຂອງ Lexifina ຍັງຕອບຢູ່. |
+| `WLM_US_COURTLISTENER_KEY` | ສານລັດຂອງສະຫະລັດ (`us-states`): ຄຳພິພາກສາຂອງສານສູງສຸດ ແລະ ສານອຸທອນຂອງທັງ 50 ລັດ ແລະ DC, ຈາກ CourtListener | ຄຳຕັດສິນຈາກ CourtListener ຖືກປິດ (`list_jurisdictions` ສະແດງວ່າບໍ່ເຮັດວຽກ). ສານຂອງ Illinois, South Dakota, Washington, West Virginia, Virginia, ມອນຕານາ, ເມນ, ໄອໂອວາ, ນິວເມັກຊິໂກ, ໂຣດໄອແລນ, ເຂດໂຄລຳເບຍ, ໂຄໂລລາໂດ, ຄອນເນັກຕິຄັດ, ໂອໄຮໂອ, ວໍຢໍມິງ ແລະ ເດລາແວ ພ້ອມທັງຄຳຕັດສິນເກົ່າຈາກບັນທຶກຂອງ Lexifina ຍັງຕອບຢູ່. |
 | `WLM_NZ_LEGISLATION_KEY` | ນິວຊີແລນ: ນິຕິກຳຈາກຫ້ອງການ Parliamentary Counsel Office (legislation.govt.nz), ຜູ້ເຜີຍແຜ່ທາງການ | ນິວຊີແລນຍັງຕອບຈາກບັນທຶກຂອງ Lexifina ເໝືອນເດີມ (ບໍ່ແມ່ນຜູ້ເຜີຍແຜ່ທາງການ ແລະ ອາດຊ້າກວ່າ) |
 | `WLM_NZ_OPENLAW_KEY` | ຄຳຕັດສິນຂອງສານນິວຊີແລນຈາກ OpenLaw NZ (ບໍ່ເປັນທາງການ; ເງື່ອນໄຂຂອງ OpenLaw ໃຊ້ໄດ້; ການນຳໃຊ້ບໍ່ແມ່ນການຄ້າ). ສຳເນົາສິ້ນສຸດໃນເດືອນມັງກອນ 2024 (ການອຸທອນ ACC ຢູ່ສານເມືອງ: ສິງຫາ 2019) | ຄຳຕັດສິນຂອງສານນິວຊີແລນຖືກປິດ. |
 | `WLM_US_NY_KEY` | ນິຕິກຳຂອງນິວຢອກ (NYS Laws) ຈາກເວັບໄຊ NY Senate Open Legislation, legislation.nysenate.gov | ນິວຢອກຍັງຕອບຈາກບັນທຶກຂອງ Lexifina (ບໍ່ແມ່ນຜູ້ເຜີຍແຜ່ທາງການ ແລະ ອາດຊ້າກວ່າ). |
@@ -178,9 +178,7 @@ CourtListener ດຳເນີນງານໂດຍ [Free Law Project](https://fr
 ນີ້ບໍ່ແມ່ນກະແຈ API, ແລະ ໂປຣແກຣມຕິດຕັ້ງບໍ່ໄດ້ຕັ້ງມັນ. **ຕັ້ງມັນ ກໍຕໍ່ເມື່ອທ່ານເອງມີ
 ການອະນຸຍາດນັ້ນເທົ່ານັ້ນ.**
 
-ບາງແຫຼ່ງຖືກປິດເປັນຄ່າເລີ່ມຕົ້ນ ເພາະເງື່ອນໄຂຂອງພວກມັນ, ຫຼື robots.txt ຂອງໜ້າເວັບ, ຫ້າມການໃຊ້ແບບອັດຕະໂນມັດ ໂດຍບໍ່ມີ
-ການອະນຸຍາດ. ຖ້າທ່ານໄດ້ຮັບອະນຸຍາດຈາກຜູ້ເຜີຍແຜ່, ເປີດແຫຼ່ງໂດຍການເພີ່ມລະຫັດຂອງມັນໃສ່
-`WLM_PERMITTED`, ຂັ້ນດ້ວຍຈຸດ, ໃນບລັອກ `env`: `"WLM_PERMITTED": "in,de"`.
+ບາງແຫຼ່ງຖືກປິດເປັນຄ່າເລີ່ມຕົ້ນ ເພາະເງື່ອນໄຂທີ່ຂຽນໄວ້ຂອງພວກມັນຫ້າມການໃຊ້ແບບອັດຕະໂນມັດໂດຍບໍ່ມີການອະນຸຍາດ. ຖ້າທ່ານມີການອະນຸຍາດຈາກຜູ້ເຜີຍແຜ່, ໃຫ້ເປີດແຫຼ່ງໂດຍເພີ່ມລະຫັດຂອງມັນເຂົ້າ `WLM_PERMITTED` ຄັ່ນດ້ວຍເຄື່ອງໝາຍຈຸດ ໃນ block `env`: `"WLM_PERMITTED": "in,de"`.
 
 | ລະຫັດ | ແຫຼ່ງ |
 |---|---|
@@ -193,5 +191,5 @@ CourtListener ດຳເນີນງານໂດຍ [Free Law Project](https://fr
 | `mu` | ມໍຣິຊຽດ: ສານສູງສຸດ (supremecourt.govmu.org) |
 | `sg` | ສິງກະໂປ: ຄຳພິພາກສາຂອງສານ (elitigation.sg) |
 
-ຖ້າບໍ່ມີການອະນຸຍາດ, Fontes ຈະບອກວ່າ: `Off by default (<code>): the terms or robots.txt of ... forbid
+ຖ້າບໍ່ມີການອະນຸຍາດ, Fontes ຈະບອກວ່າ: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

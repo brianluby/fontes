@@ -23,11 +23,11 @@
       "via": "Courts of Georgia decision database (ecd.court.ge)",
       "note": "ECD holds only 2018-01 to 2020-04; supremecourt.ge robots.txt disallows /ka/getCases*",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "Supreme Court of Georgia decision search",
         "url": "https://www.supremecourt.ge",
         "evidence": "fetched 2026-11-07: supremecourt.ge robots.txt 'Disallow: /ka/getCases*' and '/api/'",
-        "note": "missing part: decisions after 2020-04 (ECD frozen); the Supreme Court's own search is robots-disallowed"
+        "note": "missing part: decisions after 2020-04 (ECD frozen); the Supreme Court's own search is robots-disallowed; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {

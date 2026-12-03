@@ -8,7 +8,7 @@ Fontes-dəki demək olar ki, hər mənbə açarsız işləyir. Dördü pulsuz a�
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Fransa: Judilibre (məhkəmə qərarları) və Légifrance (qanunvericilik) | Fransa söndürülüb. `list_jurisdictions` onu qeyri-aktiv kimi göstərir. |
 | `WLM_US_GOVINFO_KEY` | Amerika Birləşmiş Ştatları: govinfo axtarışı (federal məhkəmə qərarları, Statutes at Large, public laws) | Fontes ümumi `DEMO_KEY`-dən istifadə edir: IP ünvanı başına gündə təxminən 10 axtarış. Məlum qərarı açmaq və US Code açar tələb etmir. |
-| `WLM_US_COURTLISTENER_KEY` | ABŞ ştatlarının məhkəmələri (`us-states`): bütün 50 ştatın və DC-nin ali və apellyasiya məhkəmələrinin qərarları, CourtListener-dən | CourtListener qərarları söndürülüb (`list_jurisdictions` onları qeyri-aktiv kimi göstərir). Illinois, South Dakota, Washington, West Virginia və Virginia məhkəmələri, habelə Lexifina-nın qeydindəki köhnə qərarlar hələ də cavab verir. |
+| `WLM_US_COURTLISTENER_KEY` | ABŞ ştatlarının məhkəmələri (`us-states`): bütün 50 ştatın və DC-nin ali və apellyasiya məhkəmələrinin qərarları, CourtListener-dən | CourtListener qərarları söndürülüb (`list_jurisdictions` onları qeyri-aktiv kimi göstərir). Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Men, Ayova, Nyu-Meksiko, Rod-Aylend, Kolumbiya dairəsi, Kolorado, Konnektikut, Ohayo, Vayominq və Delaver məhkəmələri, habelə Lexifina-nın qeydindəki köhnə qərarlar hələ də cavab verir. |
 | `WLM_NZ_LEGISLATION_KEY` | Yeni Zelandiya: Parliamentary Counsel Office-dən (legislation.govt.nz) qanunvericilik, rəsmi naşir | Yeni Zelandiya hələ də əvvəlki kimi Lexifina-nın qeydindən cavab verir (rəsmi naşir deyil və gecikə bilər). |
 | `WLM_NZ_OPENLAW_KEY` | OpenLaw NZ-dən Yeni Zelandiya məhkəmə qərarları (rəsmi deyil; OpenLaw-ın şərtləri tətbiq olunur; kommersiya xarakterli olmayan istifadə). Surət 2024-cü ilin yanvarında bitir (Dairə Məhkəməsinin ACC şikayətləri: 2019-cu ilin avqust) | Yeni Zelandiya məhkəmə qərarları söndürülüb. |
 | `WLM_US_NY_KEY` | NY Senate Open Legislation saytından Nyu-York qanunvericiliyi (NYS Laws), legislation.nysenate.gov | Nyu-York qanunları hələ də Lexifina-nın qeydindən cavab verir (rəsmi nəşriyyat deyil, geridə qala bilər). |
@@ -190,7 +190,7 @@ Boş dəyər açarın olmaması kimi qəbul edilir.
 Bu, API açarı deyil və quraşdırıcı onu təyin etmir. **Onu yalnız həmin icazə özünüzdə varsa təyin
 edin.**
 
-Bəzi mənbələr defolt olaraq söndürülüb, çünki onların şərtləri, və ya veb səhifə üçün robots.txt-i, icazəsiz
+Bəzi mənbələr defolt olaraq söndürülüb, çünki onların yazılı şərtləri icazəsiz
 avtomatlaşdırılmış istifadəni qadağan edir. Naşirdən icazəniz varsa, mənbəni onun kodunu `env`
 blokunda `WLM_PERMITTED`-ə vergüllə ayıraraq əlavə etməklə yandırın: `"WLM_PERMITTED": "in,de"`.
 
@@ -205,5 +205,5 @@ blokunda `WLM_PERMITTED`-ə vergüllə ayıraraq əlavə etməklə yandırın: `
 | `mu` | Mavriki: Ali Məhkəmə (supremecourt.govmu.org) |
 | `sg` | Sinqapur: məhkəmə qərarları (elitigation.sg) |
 
-İcazə olmadan Fontes bunu deyir: `Off by default (<code>): the terms or robots.txt of ... forbid
+İcazə olmadan Fontes bunu deyir: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

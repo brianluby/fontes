@@ -7,7 +7,7 @@
 Ingyenes, nyílt forráskódú MCP-szerver (Apache 2.0). Lehetővé teszi, hogy bármely alkalmazás,
 amely ismeri a Model Context Protocolt (Claude, Codex, Cursor, VS Code, Gemini CLI és mások),
 közvetlenül bírósági és állami webhelyeken keressen bírósági határozatokat és jogszabályokat,
-125 joghatóságban és nemzetközi bíróságon, plusz 91 további országban a Lexifina nyilvántartásán
+130 joghatóságban és nemzetközi bíróságon, plusz 86 további országban a Lexifina nyilvántartásán
 keresztül (lásd lent). Minden találat megnevezi a forrását, és az eredetire hivatkozik.
 
 ## Hivatalosak a szövegek?
@@ -26,12 +26,12 @@ egyes joghatóságok forrását.
 
 ## Mely joghatóságokat fedi le, és milyen mértékben?
 
-125 adapter: 108 ENSZ-tagállam, Hongkong, Koszovó, Palesztina, Tajvan, a DIFC Courts, az Egyesült Államok állami bíróságai, valamint
+130 adapter: 113 ENSZ-tagállam, Hongkong, Koszovó, Palesztina, Tajvan, a DIFC Courts, az Egyesült Államok állami bíróságai, valamint
 11 nemzetközi bíróság és szerv (például az Emberi Jogok Európai Bírósága, az EU, a Nemzetközi
 Bíróság és a WTO).
 
 A lefedettség nagyon eltérő. Szigorú szabály szerint (a legfelső általános bíróság precedensei,
-illetve az alkotmány és az elsődleges törvények, teljes körűen elérve) a 125-ből 72 számít
+illetve az alkotmány és az elsődleges törvények, teljes körűen elérve) a 130-ből 72 számít
 lefedettnek. A [COVERAGE.md](../../COVERAGE.md) joghatóságonként felsorolja, mit ér el a Fontes,
 mit nem, és miért.
 
@@ -47,7 +47,7 @@ Szinte minden joghatóság esetében nem. Egyes forrásokhoz ingyenes kulcs kell
 - **Egyesült Államok:** opcionális. Az ítélkezési gyakorlat keresése kulcs nélkül is működik, de a
   közös demókulcs IP-címenként csak naponta körülbelül 10 keresést enged. Egy ingyenes
   api.data.gov kulcs a `WLM_US_GOVINFO_KEY` változóban megemeli ezt a korlátot.
-- **Az Egyesült Államok állami bíróságai:** részben. Az államok legfelsőbb és fellebbviteli bíróságainak határozatai (`us-states`) a CourtListenerből származnak, miután a `WLM_US_COURTLISTENER_KEY` változót a saját ingyenes API-tokenjére állítja. Illinois, South Dakota, Washington, West Virginia és Virginia adatait a bíróságok oldalairól olvassa élőben, a régebbi döntések pedig kulcs nélkül a Lexifina nyilvántartásából származnak. A CourtListenert a nonprofit Free Law Project működteti; nem hivatalos forrás, és minden válasz ezt jelzi.
+- **Az Egyesült Államok állami bíróságai:** részben. Az államok legfelsőbb és fellebbviteli bíróságainak határozatai (`us-states`) a CourtListenerből származnak, miután a `WLM_US_COURTLISTENER_KEY` változót a saját ingyenes API-tokenjére állítja. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Columbia kerület, Colorado, Connecticut, Ohio, Wyoming és Delaware adatait a bíróságok oldalairól olvassa élőben, a régebbi döntések pedig kulcs nélkül a Lexifina nyilvántartásából származnak. A CourtListenert a nonprofit Free Law Project működteti; nem hivatalos forrás, és minden válasz ezt jelzi.
 - **Új-Zéland:** opcionális. Kulcs nélkül az új-zélandi jogszabályok továbbra is a Lexifina nyilvántartásából válaszolnak, ahogy korábban. A `WLM_NZ_LEGISLATION_KEY` (saját ingyenes kulcs a Parliamentary Counsel Office-tól, e-mailben a contact@pco.govt.nz címen) segítségével a Fontes a legislation.govt.nz oldalról olvassa. A kulcs személyes, és csak ahhoz az oldalhoz és annak API-jához kerül el.
 - **Új-zélandi bírósági határozatok:** opcionális. A `WLM_NZ_OPENLAW_KEY` (saját ingyenes kulcs a https://www.openlaw.nz/api-key oldalról) megadásával a Fontes kereshet és olvashat új-zélandi bírósági határozatokat az OpenLaw NZ-től. Az OpenLaw feltételei érvényesek, a használat nem kereskedelmi, a forrás pedig nem hivatalos. A másolat 2024 januárjában ér véget (ACC-fellebbezések a kerületi bíróságon: 2019 augusztus). A kulcs csak az api.openlaw.nz címre kerül elküldésre.
 - **New York-i jogszabályok:** opcionális. New Yorkhoz saját ingyenes kulcs kell a NY Senate Open Legislation oldaláról (legislation.nysenate.gov). Állítsa be `WLM_US_NY_KEY` néven, és a Fontes a New York-i jogszabályokat arról az oldalról olvassa; nélküle továbbra is a Lexifina nyilvántartásából válaszol. A kulcs a webcímben kerül a legislation.nysenate.gov címre, mert az API csak ezt a módszert dokumentálja, máshová pedig nem. A Fontes karbantartója 2026-12-02-án elolvasta New York feltételeit tartalmazó oldalt, és nem talált benne semmit, ami korlátozná ezt a használatot.
@@ -62,11 +62,18 @@ változtat; csak a kiadó engedélye (ekkor állítsa be a `WLM_PERMITTED=<codes
 
 ## Honnan származnak a múltbeli változatok és a további országok?
 
-A [Lexifina](https://github.com/lexifina/global-law) mintegy 200 ország jogát tartja nyilván git-előzményként: minden változás egy commit, amelynek dátuma a hatálybalépés napja. A Fontes ezt a Lexifina ingyenes, üzemeltetett szerverén keresztül olvassa. Két eszköz használja: `get_law_on_date` (egy rendelkezés a megadott dátumon érvényes szövegében, múltbeli dátumokon is, a legutóbb módosító jogszabállyal együtt) és `get_law_history` (minden olyan jogszabály, amely egy rendelkezést módosított, vagy két dátum közötti szó szerinti változás). A Fontes ily módon 91 további ország és terület jogszabályait is olvassa, csak jogszabályokat (például Dél-Afrika, Kenya, Mexikó, Új-Zéland, Oroszország, Dél-Korea, Belgium, Litvánia, Ukrajna, Malajzia, Thaiföld és Szaúd-Arábia). Ezek elkülönülnek a 125 adaptertől, amelyek élő, hivatalos lefedettséget adnak, és a lefedettség országonként nagyon eltér (Kenya nemzeti nyilvántartása 9 törvényt tartalmaz). India törvényei is a Lexifina nyilvántartásából származnak, mert az India Code feltételei tiltják az automatizált hozzáférést; a Legfelsőbb Bíróság határozatai élőben érhetők el.
+A [Lexifina](https://github.com/lexifina/global-law) mintegy 200 ország jogát tartja nyilván git-előzményként: minden változás egy commit, amelynek dátuma a hatálybalépés napja. A Fontes ezt a Lexifina ingyenes, üzemeltetett szerverén keresztül olvassa. Két eszköz használja: `get_law_on_date` (egy rendelkezés a megadott dátumon érvényes szövegében, múltbeli dátumokon is, a legutóbb módosító jogszabállyal együtt) és `get_law_history` (minden olyan jogszabály, amely egy rendelkezést módosított, vagy két dátum közötti szó szerinti változás). A Fontes ily módon 86 további ország és terület jogszabályait is olvassa, csak jogszabályokat (például Ghána, Kenya, Srí Lanka, Kazahsztán, Oroszország, Dél-Korea, Belgium, Litvánia, Ukrajna, Malajzia, Thaiföld és Szaúd-Arábia). Ezek elkülönülnek a 130 adaptertől, amelyek élő, hivatalos lefedettséget adnak, és a lefedettség országonként nagyon eltér (Kenya nemzeti nyilvántartása 9 törvényt tartalmaz). India törvényei is a Lexifina nyilvántartásából származnak, mert az India Code feltételei tiltják az automatizált hozzáférést; a Legfelsőbb Bíróság határozatai élőben érhetők el.
 
-A Lexifina nem a hivatalos kiadó, nyilvántartása pedig nem élő: a Lexifina időnként újraellenőrzi az egyes országokat, és saját 2026-11-26-i jelentése szerint a 383 nemzeti jogi állományból 338-at nem ellenőriztek az elmúlt 7 napban. Minden válasz a Lexifinát nevezi meg forrásként, hivatkozik a hivatalos kiadó oldalára, és megmondja, meddig terjed a nyilvántartás.
+A Lexifina nem a hivatalos kiadó, nyilvántartása pedig nem élő: a Lexifina időnként újraellenőrzi az egyes országokat. Minden válasz a Lexifinát nevezi meg forrásként, hivatkozik a hivatalos kiadó oldalára, és megmondja, meddig terjed a nyilvántartás.
 
-A Lexifina azon az állásponton van, hogy a hivatalos jogi szövegeket nem védi szerzői jog, ezért egyes országokban olyan webhelyeket másol, amelyek feltételeit vagy robots.txt fájlját a Fontes maga tiszteletben tartja. A Fontes a weboldalak robots.txt fájljait, az általa maga lekért mindenre pedig az egyes források feltételeit továbbra is tiszteletben tartja; ami a Lexifinán keresztül érkezik, az a Lexifina saját megítélését követi, amelyet országonként a tárolóiban rögzít. Néhány forrás használatát korlátozza (Kenya kiadója: CC BY-NC). Keresési szavai, hivatkozásai és dátumai ezeknél a Lexifina szerveréhez jutnak el. A `WLM_LEXIFINA=0` beállításával kikapcsolható. Az ingyenes szerver percenként 60, internetcímenként naponta 10 000 hívást enged; kulcs és fiók nem kell. A Fontesnek nincs kapcsolata a Lexifinával.
+A Lexifina azon az állásponton van, hogy a hivatalos jogi szövegeket nem védi szerzői jog, ezért egyes
+országokban olyan webhelyeket másol, amelyek feltételei tiltják a Fontes általi felhasználásukat. A Fontes
+minden általa lekért forrás esetén betartja az egyes források írott feltételeit és lekérési korlátait; ami a
+Lexifinán keresztül érkezik, az a Lexifina saját megítélését követi, amelyet országonként a tárolóiban rögzít.
+Néhány forrás használatát korlátozza (Kenya kiadója: CC BY-NC). Keresési szavai, hivatkozásai és dátumai
+ezeknél a Lexifina szerveréhez jutnak el. A `WLM_LEXIFINA=0` beállításával kikapcsolható. Az ingyenes szerver
+percenként 60, internetcímenként naponta 10 000 hívást enged; kulcs és fiók nem kell. A Fontesnek nincs
+kapcsolata a Lexifinával.
 
 ## Mi hagyja el a számítógépemet?
 

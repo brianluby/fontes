@@ -8,7 +8,7 @@ Gotovo svaki izvor u programu Fontes radi bez ključa. Četiri izvora zahtijevaj
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francuska: Judilibre (sudske odluke) i Légifrance (propisi) | Francuska je isključena. `list_jurisdictions` je prikazuje kao neaktivnu. |
 | `WLM_US_GOVINFO_KEY` | Sjedinjene Američke Države: pretraživanje govinfo (mišljenja saveznih sudova, Statutes at Large, public laws) | Fontes upotrebljava zajednički `DEMO_KEY`: oko 10 pretraživanja dnevno po IP adresi. Za otvaranje poznate odluke i za US Code ključ nije potreban. |
-| `WLM_US_COURTLISTENER_KEY` | Sudovi saveznih država SAD-a (`us-states`): mišljenja vrhovnih i žalbenih sudova svih 50 saveznih država i DC-a, s CourtListenera | Mišljenja CourtListenera isključena su (`list_jurisdictions` ih prikazuje kao neaktivna). Sudovi Illinoisa, South Dakota, Washingtona, West Virginije i Virginije te stariji slučajevi iz evidencije Lexifine i dalje odgovaraju. |
+| `WLM_US_COURTLISTENER_KEY` | Sudovi saveznih država SAD-a (`us-states`): mišljenja vrhovnih i žalbenih sudova svih 50 saveznih država i DC-a, s CourtListenera | Mišljenja CourtListenera isključena su (`list_jurisdictions` ih prikazuje kao neaktivna). Sudovi Illinoisa, South Dakota, Washingtona, West Virginije, Virginije, Montana, Maine, Iowa, New Mexico, Rhode Island, District of Columbia, Colorado, Connecticut, Ohio, Wyoming i Delaware te stariji slučajevi iz evidencije Lexifine i dalje odgovaraju. |
 | `WLM_NZ_LEGISLATION_KEY` | Novi Zeland: zakonodavstvo iz Parliamentary Counsel Office (legislation.govt.nz), službeni izdavatelj | Novi Zeland i dalje odgovara iz evidencije Lexifine, kao i prije (nije službeni izdavatelj i može kasniti za njim). |
 | `WLM_NZ_OPENLAW_KEY` | Sudske odluke Novog Zelanda iz OpenLaw NZ-a (neslužbeno; vrijede uvjeti OpenLaw-a; nekomercijalna upotreba). Kopija završava u siječnju 2024. (ACC žalbe na Okružnom sudu: kolovoz 2019.) | Sudske odluke Novog Zelanda isključene su. |
 | `WLM_US_NY_KEY` | Zakonodavstvo New Yorka (NYS Laws) s web-mjesta NY Senate Open Legislation, legislation.nysenate.gov | Zakoni New Yorka i dalje odgovaraju iz evidencije Lexifine (koja nije službeni izdavatelj i može kasniti za njim). |
@@ -183,7 +183,7 @@ Prazna vrijednost smatra se kao da ključa nema.
 Ovo nije API ključ i instalacijski ga program ne postavlja. **Postavite ga samo ako to
 dopuštenje imate vi osobno.**
 
-Neki su izvori prema zadanim postavkama isključeni jer njihovi uvjeti, ili robots.txt za web-stranicu, zabranjuju
+Neki su izvori prema zadanim postavkama isključeni jer njihovi pisani uvjeti zabranjuju
 automatiziranu uporabu bez dopuštenja. Ako imate dopuštenje izdavača, uključite izvor tako da
 njegov kôd dodate u `WLM_PERMITTED`, odvojen zarezima, u bloku `env`: `"WLM_PERMITTED": "in,de"`.
 
@@ -198,5 +198,5 @@ njegov kôd dodate u `WLM_PERMITTED`, odvojen zarezima, u bloku `env`: `"WLM_PER
 | `mu` | Mauricijus: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapur: sudske presude (elitigation.sg) |
 
-Bez dopuštenja Fontes javlja: `Off by default (<code>): the terms or robots.txt of ... forbid
+Bez dopuštenja Fontes javlja: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

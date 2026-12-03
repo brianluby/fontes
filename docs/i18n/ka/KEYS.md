@@ -8,7 +8,7 @@ Fontes-ის თითქმის ყველა წყარო გასა
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | საფრანგეთი: Judilibre (სასამართლო გადაწყვეტილებები) და Légifrance (კანონმდებლობა) | საფრანგეთი გამორთულია. `list_jurisdictions` მას არააქტიურად აჩვენებს. |
 | `WLM_US_GOVINFO_KEY` | ამერიკის შეერთებული შტატები: govinfo ძიება (ფედერალური სასამართლოების გადაწყვეტილებები, Statutes at Large, public laws) | Fontes იყენებს საერთო `DEMO_KEY`-ს: IP მისამართზე დღეში დაახლოებით 10 ძიება. ცნობილი გადაწყვეტილების გასახსნელად და US Code-ისთვის გასაღები არ არის საჭირო. |
-| `WLM_US_COURTLISTENER_KEY` | აშშ-ის შტატების სასამართლოები (`us-states`): ყველა 50 შტატისა და DC-ის უზენაესი და სააპელაციო სასამართლოების გადაწყვეტილებები, CourtListener-იდან | CourtListener-ის გადაწყვეტილებები გამორთულია (`list_jurisdictions` მათ არააქტიურად აჩვენებს). Illinois-ის, South Dakota-ს, Washington-ის, West Virginia-ს და Virginia-ს სასამართლოები, აგრეთვე Lexifina-ს ჩანაწერიდან ძველი გადაწყვეტილებები, კვლავ პასუხობენ. |
+| `WLM_US_COURTLISTENER_KEY` | აშშ-ის შტატების სასამართლოები (`us-states`): ყველა 50 შტატისა და DC-ის უზენაესი და სააპელაციო სასამართლოების გადაწყვეტილებები, CourtListener-იდან | CourtListener-ის გადაწყვეტილებები გამორთულია (`list_jurisdictions` მათ არააქტიურად აჩვენებს). Illinois-ის, South Dakota-ს, Washington-ის, West Virginia-ს, Virginia-ს, Montana-ს, Maine-ს, Iowa-ს, New Mexico-ს, Rhode Island-ის, კოლუმბიის ოლქის, Colorado-ს, Connecticut-ის, Ohio-ს, Wyoming-ისა და Delaware-ს სასამართლოები, აგრეთვე Lexifina-ს ჩანაწერიდან ძველი გადაწყვეტილებები, კვლავ პასუხობენ. |
 | `WLM_NZ_LEGISLATION_KEY` | ახალი ზელანდია: კანონმდებლობა საპარლამენტო კონსულტაციის ოფისიდან (legislation.govt.nz), ოფიციალური გამომცემლისგან | ახალი ზელანდია კვლავ პასუხობს Lexifina-ის ჩანაწერიდან, როგორც უწინ (ოფიციალური გამომცემელი არ არის და შეიძლება ჩამორჩეს) |
 | `WLM_NZ_OPENLAW_KEY` | ახალი ზელანდიის სასამართლო გადაწყვეტილებები OpenLaw NZ-დან (არაოფიციალური; მოქმედებს OpenLaw-ის პირობები; არაკომერციული გამოყენება). ასლი მთავრდება 2024 წლის იანვარში (ACC-ის სააპელაციო საჩივრები რაიონულ სასამართლოში: 2019 წლის აგვისტო) | ახალი ზელანდიის სასამართლო გადაწყვეტილებები გამორთულია. |
 | `WLM_US_NY_KEY` | ნიუ-იორკის კანონმდებლობა (NYS Laws) NY Senate Open Legislation საიტიდან, legislation.nysenate.gov | ნიუ-იორკის კანონები კვლავ პასუხობს Lexifina-ის ჩანაწერიდან (ის არ არის ოფიციალური გამომცემელი და შეიძლება ჩამორჩეს). |
@@ -184,7 +184,7 @@ CourtListener-ს მართავს [Free Law Project](https://free.law), �
 ეს არ არის API გასაღები და ინსტალერი მას არ აყენებს. **დააყენეთ ის მხოლოდ მაშინ, თუ ეს
 ნებართვა თავად გაქვთ.**
 
-ზოგიერთი წყარო ნაგულისხმევად გამორთულია, რადგან მისი პირობები, ან ვებ-გვერდის robots.txt, კრძალავს
+ზოგიერთი წყარო ნაგულისხმევად გამორთულია, რადგან მისი წერილობითი პირობები კრძალავს
 ავტომატიზებულ გამოყენებას ნებართვის გარეშე. თუ გამომცემლის ნებართვა გაქვთ, ჩართეთ წყარო მისი
 კოდის დამატებით `WLM_PERMITTED`-ში, მძიმით გამოყოფილი, `env` ბლოკში:
 `"WLM_PERMITTED": "in,de"`.
@@ -200,5 +200,5 @@ CourtListener-ს მართავს [Free Law Project](https://free.law), �
 | `mu` | მავრიკი: უზენაესი სასამართლო (supremecourt.govmu.org) |
 | `sg` | სინგაპური: სასამართლო გადაწყვეტილებები (elitigation.sg) |
 
-ნებართვის გარეშე Fontes გატყობინებთ: `Off by default (<code>): the terms or robots.txt of ... forbid
+ნებართვის გარეშე Fontes გატყობინებთ: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

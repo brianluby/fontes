@@ -7,8 +7,8 @@
 Mä inaki, código abierto MCP servidorawa (Apache 2.0). Model Context Protocol arsuri kuna
 aplicacionarus (Claude, Codex, Cursor, VS Code, Gemini CLI, yaqhanakasa) taripañ utanakan
 taripäwinakap, kamachinaksa taripañ uta, gobierno web sitionakan jichhpach thaqañapatak
-yanapt'i, 125 jurisdiccionat ukat markanak taypin taripañ utanakansa, ukat Lexifina ukan
-qillqatat 91 yaqha markanakan (qhipaxa uñjam). Sapa jaysäwix jalsupan sutip siwa, originalaruw
+yanapt'i, 130 jurisdiccionat ukat markanak taypin taripañ utanakansa, ukat Lexifina ukan
+qillqatat 86 yaqha markanakan (qhipaxa uñjam). Sapa jaysäwix jalsupan sutip siwa, originalaruw
 mayachata.
 
 ## Qillqatanakax oficialati?
@@ -28,11 +28,11 @@ Kuns citkasa, oficial uñt'ayäw uñakipam. [README](README.md#purinipa) ukan pu
 
 ## Kawkïr jurisdiccionanakarus puri, kunjamas?
 
-125 adaptador: ONU ukan 108 markanakapa, Hong Kong, Kosovo, Palestina, Taiwán, DIFC Courts, Estados Unidos ukan estadonakapan taripañ utanakapa, ukat 11 markanak taypin taripañ utanaka, organonaka (amtañataki Tribunal Europeo de
+130 adaptador: ONU ukan 113 markanakapa, Hong Kong, Kosovo, Palestina, Taiwán, DIFC Courts, Estados Unidos ukan estadonakapan taripañ utanakapa, ukat 11 markanak taypin taripañ utanaka, organonaka (amtañataki Tribunal Europeo de
 Derechos Humanos, Unión Europea, CIJ, OMC).
 
 Purinipax wali mayj mayjawa. Mä ch'ama kamachimpi (jach'a general taripañ utan
-precedentenakapa, jan ukax constitución, nayrïr leyenakasa, taqpach purita), 125 taypit 72
+precedentenakapa, jan ukax constitución, nayrïr leyenakasa, taqpach purita), 130 taypit 72
 ukakiw purita sasin jakhthapisi. [COVERAGE.md](COVERAGE.md) ukax sapa jurisdiccionataki
 Fontes kunaru puri, kunar jan puri, kunatsa uk siqichi.
 
@@ -47,7 +47,7 @@ Niya taqi jurisdiccionanakatakix janiwa. Yaqhip jalsunakax inaki llaveniw wakisi
 - **Estados Unidos:** ajlliñataki. Jurisprudencia thaqañax jan llavempiw irnaqi, ukampis
   chikat apnaqat demo llavex sapa uru sapa IP direccionatak niya 10 thaqäwinakak jaytayi.
   `WLM_US_GOVINFO_KEY` ukan mä inaki api.data.gov llavex juk'amptayi.
-- **Estados Unidos ukan estadonakapan taripañ utanakapa:** Mayjt'ata. Estadonakan taripañ utanakan opinionanakapax (`us-states`) CourtListener ukat utjaraki, `WLM_US_COURTLISTENER_KEY` ukar pachpa inaki CourtListener API token ukamp uchañkama. Illinois, South Dakota, Washington, West Virginia ukat Virginia ukanakax tribunalan web ukanakat sapa uru lurasi; nayrïr taripañanakax Lexifina ukan qillqatapat utjaraki, janiw llavena. CourtListener ukax jan lucro apthapir Free Law Project ukan apnaqatawa; janiw oficial yatiyiri ukhamäkiti, sapa jaysäwix ukham siwa.
+- **Estados Unidos ukan estadonakapan taripañ utanakapa:** Mayjt'ata. Estadonakan taripañ utanakan opinionanakapax (`us-states`) CourtListener ukat utjaraki, `WLM_US_COURTLISTENER_KEY` ukar pachpa inaki CourtListener API token ukamp uchañkama. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, Nuevo México, Rhode Island, Distrito de Columbia, Colorado, Connecticut, Ohio, Wyoming ukat Delaware ukanakax tribunalan web ukanakat sapa uru lurasi; nayrïr taripañanakax Lexifina ukan qillqatapat utjaraki, janiw llavena. CourtListener ukax jan lucro apthapir Free Law Project ukan apnaqatawa; janiw oficial yatiyiri ukhamäkiti, sapa jaysäwix ukham siwa.
 - **Nueva Zelanda:** aynacha. Llave janiw utjkchixa, Nueva Zelanda kamachinakax nayrjama Lexifina ukan qillqatapat jawsatarakiwa. `WLM_NZ_LEGISLATION_KEY` pachpa inaki llavemampi (Parliamentary Counsel Office ukat, correo contact@pco.govt.nz ukar), Fontes legislation.govt.nz ukat lluqtarakiwa. Llavex pachpakiwa, ukat uka web ukar ukat API ukar sapakiw khithant'atarakiwa.
 - **Nueva Zelanda ukan qillqatanakapa:** aynacha. `WLM_NZ_OPENLAW_KEY` (https://www.openlaw.nz/api-key ukat juma pachpa jan qullqini llave) ukampi, Fontes OpenLaw NZ ukat Nueva Zelanda ukan qillqatanak thaqhañ ukat amuyañ atipasiwa. OpenLaw ukan kamachinakax lurasiwa, lurañax janiw comercial lurañakiti, ukat uka utjawix janiw oficial utjkiti. Uka qillqatax 2024 maran Enero phajsinakan tukuyi (District Court ukan ACC apelacionanaka: 2019 maran Agosto phajsinakan). Llave ukax api.openlaw.nz ukar sapakiw khithatarakiwa.
 - **Nueva York ukan kamachinakapa:** aynacha. Nueva York ukax pachpa inaki llave munaraki, NY Senate Open Legislation qhana (legislation.nysenate.gov). `WLM_US_NY_KEY` ukham churasaxa Fontes ukat qhanat Nueva York kamachinakap lluqatarakiwa; janiw ukhamaxa Lexifina qillqatat jawsatarakiwa. Llavex web jach'an legislation.nysenate.gov ukaru apaqatarakiwa, ukax API ukan sapa yatiyata thakiwa, ukat masa jani. Fontes ukan uñjiri 2026-12-02 uruna New York ukan kamachinakapa uñt'aña qillqat uñjäna, ukat janiw ukan kuna jan uñjkiti ukax ukham luraña jarkaqkiti.
@@ -66,27 +66,19 @@ uk mayjt'aykiti; uñt'ayirin permisopakiw mayjt'ayi (ukat `WLM_PERMITTED=<codes>
 ukhama imi: sapa mayjt'äwi, uruw chiqapar sarakiwa, commit ukhamawa. Fontes ukax Lexifina ukan jan
 pagani hosted servidor ukat liyt'i. Pä tools ukanakax akham irnaqapxi: `get_law_on_date` (mä provisión nayra
 uru ukhama sayt'aski, nayra urunakas, kuna kamachis mayjt'ayi ukampi) ukat `get_law_history` (provisión
-mayjt'ayiri kamachinak taqpach, jan ukax pä uru taypi palabra palabra mayjt'äwi). Fontes ukax 91 yaqha
-markanaka ukat territorionakas akham liyt'i, soloraki kamachinak (amtañataki Sudáfrica, Kenya, México,
-Nueva Zelanda, Rusia, Corea del Sur, Bélgica, Lituania, Ucrania, Malasia, Tailandia ukat Arabia Saudí).
-Ukanakax 125 adaptadornakat sapaki, jichhpach oficial cobertura utjki ukanakat; markan cobertura
+mayjt'ayiri kamachinak taqpach, jan ukax pä uru taypi palabra palabra mayjt'äwi). Fontes ukax 86 yaqha
+markanaka ukat territorionakas akham liyt'i, soloraki kamachinak (amtañataki Ghana, Kenya, Sri Lanka,
+Kazajistán, Rusia, Corea del Sur, Bélgica, Lituania, Ucrania, Malasia, Tailandia ukat Arabia Saudí).
+Ukanakax 130 adaptadornakat sapaki, jichhpach oficial cobertura utjki ukanakat; markan cobertura
 ch'iyanakawa (Kenya ukan nacional qillqatax 9 kamachinaka utjaraki). India ukan kamachinakapas Lexifina
 ukan qillqatat liyt'atawa, India Code ukan términos automático thaqañ jan yäkkiwa; Corte Suprema ukan
 taripäwinakapax jichhpachawa.
 
 Lexifina janiw oficial editorakiti, qillqatapax janiw jichhpachkiti: Lexifina sapa markan oficial jalsup
-uñakipasi, ukat 2026-11-26 ukan pachpa informe ukan, 383 nacional kamachi cuerpo ukanakat 338 ukanakax
-7 urunak pasado janiw uñakipatäkiti sasaw jaysi. Sapa jaysäwi ukan Lexifina sasaw sutip siwa, oficial
+uñakipasi. Sapa jaysäwi ukan Lexifina sasaw sutip siwa, oficial
 editorax página mayachi, ukat qillqatax kunjamäki sayt'asi uk yatiyi.
 
-Lexifina ukax oficial legal qillqatanakax copyright ukan janiw katuqatäkiti sasaw amuyi, ukatwa walja
-markanakan sitionak qillqatapxi, ukanakan términos jan ukax robots.txt Fontes pachpas katuqi. Fontes
-ukax web páginanakatakix robots.txt, taqi kunsa pachpa thaqkta markanakan términos ukanakan katuqatapuniw; Lexifina ukan apaqatanakax Lexifina ukan
-amuyuparuw sarapxi, sapa markatakix repositorionakan qillqatawa. Yaqhipanakax apnaqañ mayjt'ayapxi
-(Kenya ukan editorax CC BY-NC). Akanakatakix thaqañ arunakam, citas ukanakam ukat urunakam Lexifina
-ukan servidoraruw sarapxi. `WLM_LEXIFINA=0` uchañam jiwt'ayañataki. Jan pagani servidorax minutox 60
-llamada, uruxa 10.000 internet direccion sapa ukaru katuqi; janiw llave ni cuenta. Fontes ukax Lexifina
-ukat janiw mayjt'iw.
+Lexifina ukax oficial legal qillqatanakax copyright ukan janiw katuqatäkiti sasaw amuyi, ukatwa walja markanakan sitionak qillqatapxi, ukanakan términos Fontes jan apnaqañ munapxi. Fontes ukax taqi kunsa pachpa thaqkta ukanakan qillqat términos ukat rate limits ukanakar katuqaraki; Lexifina ukat mayachatanakax Lexifina ukan amuyuparuw sarapxi, sapa markatakix repositorionakan qillqatawa. Yaqhipanakax apnaqañ mayjt'ayapxi (Kenya ukan editorax CC BY-NC). Akanakatakix thaqañ arunakam, citas ukanakam ukat urunakam Lexifina ukan servidoraruw sarapxi. `WLM_LEXIFINA=0` uchañam jiwt'ayañataki. Jan pagani servidorax minutox 60 llamada, uruxa 10.000 internet direccion sapa ukaru katuqi; janiw llave ni cuenta. Fontes ukax Lexifina ukat janiw mayjt'iw.
 
 ## Kunas computadorajat mistu?
 

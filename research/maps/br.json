@@ -40,11 +40,11 @@
       "via": null,
       "note": "jurisprudencia.tst.jus.br robots.txt disallows all",
       "elsewhere": {
-        "status": "blocked",
+        "status": "available",
         "source": "TST Pesquisa de Jurisprudência",
         "url": "https://jurisprudencia.tst.jus.br/",
         "evidence": "fetched 2026-11-07: JS app; robots.txt 'User-agent: * / Disallow: /'",
-        "note": "robots.txt disallows the whole jurisprudence host"
+        "note": "robots.txt disallows the whole jurisprudence host; robots.txt is information, not applied; no adapter built yet"
       }
     },
     {

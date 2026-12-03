@@ -8,17 +8,17 @@ Gotchas this code encodes (verified 2026-11-05 from a UK IP):
     consolidation and is not used.
   * The id is the ELI path "{year}/{issue}/{act}" (eli/sluzbeni/2005/35/707). The ELI URL
     302-redirects to /clanci/sluzbeni/{year}_{month}_{issue}_{act}.html; a 404 redirects
-    to /stranica404.aspx. We read the redirect ourselves so the target can be checked
-    against robots.txt, which disallows ~100 individual gazette articles by path.
+    to /stranica404.aspx. We read the redirect ourselves to tell an act from the 404 page. robots.txt disallows ~100
+    individual gazette articles by path (information, not applied; the code does not read robots.txt).
   * Search is GET search.aspx (qtype=3, kategorija=1 = službeni dio). naslovi=da searches
     titles only; without it the full text is searched. Words are matched as a phrase when
     possible, quotes force a phrase, AND/OR and prefix* work, Croatian morphology is
     handled. str is the 0-based page, rpp any page size. The result pages are ~600 KB
     (every issue of the year is listed in a side panel).
-  * robots.txt disallows search.aspx with kategorija=3 (oglasni dio, notices): we only
-    ever search kategorija=1.
+  * robots.txt disallows search.aspx with kategorija=3 (oglasni dio, notices) (information, not applied): the
+    code only ever searches kategorija=1 because the tool is about the official part.
   * Case law: odluke.sudovi.hr (all courts) and sljeme.usud.hr (Constitutional Court
-    decision base) both have robots.txt "Disallow: /". The Constitutional Court's
+    decision base) both have robots.txt "Disallow: /" (information, not applied; no adapter built). The Constitutional Court's
     decisions that it orders published (all abstract-review U-I decisions and many
     U-III constitutional complaints) appear in the gazette; search_caselaw searches
     those only, by full text combined with the title phrase every such act carries.
@@ -47,7 +47,6 @@ _ARTICLE = re.compile(r"^Članak\s+(\d+)\s*\.?\s*([a-z])?\s*\.?$")
 _CASE_NO = re.compile(r"U-[IVX]+[A-Za-z]{0,3}-\s?\d+/\d{2,4}")
 
 _docs: dict = {}
-_robots: list[re.Pattern] | None = None
 
 
 # --------------------------------------------------------------------------- #
@@ -80,24 +79,6 @@ def _hr_date(s: str) -> str:
     if m and m[2].lower() in _MONTHS:
         return f"{m[3]}-{_MONTHS[m[2].lower()]:02d}-{int(m[1]):02d}"
     return ""
-
-
-async def _allowed(path: str) -> bool:
-    """robots.txt (User-agent: *) check for one path; read once per process."""
-    global _robots
-    if _robots is None:
-        r = await _http.get(f"{NN}/robots.txt")
-        rules = []
-        if r.status_code == 200:
-            for line in r.text.splitlines():
-                m = re.match(r"\s*Disallow:\s*(\S+)", line, re.I)
-                if m:
-                    pat = re.escape(m[1]).replace(r"\*", ".*")
-                    if pat.endswith(r"\$"):
-                        pat = pat[:-2] + "$"
-                    rules.append(re.compile(pat))
-        _robots = rules
-    return not any(p.match(path) for p in _robots)
 
 
 def _is_heading(p: str) -> bool:
@@ -161,12 +142,12 @@ class Croatia(Jurisdiction):
     min_interval = {HOST: 0.5}
     notes = ("Legislation is the Narodne novine gazette text as published (no official "
              "consolidated text). Case law: only Constitutional Court decisions published in "
-             "the gazette; the courts' own databases forbid robots.")
+             "the gazette; the courts' own databases have robots.txt `Disallow: /` (information, not applied); no adapter built yet.")
     gaps = (
-        "Ordinary-court case law (odluke.sudovi.hr): robots.txt disallows",
-        "Constitutional Court decisions not published in the gazette (sljeme.usud.hr): robots.txt disallows",
+        "Ordinary-court case law (odluke.sudovi.hr): robots.txt disallows (information, not applied); no adapter built yet",
+        "Constitutional Court decisions not published in the gazette (sljeme.usud.hr): robots.txt disallows (information, not applied); no adapter built yet",
         "Consolidated legislation: not published online officially (only a few pročišćeni tekst acts); zakon.hr is private",
-        "~100 individual gazette articles: robots.txt disallows",
+        "~100 individual gazette articles: robots.txt disallows them by path (information, not applied)",
         "International treaties part (Međunarodni ugovori): not searched (search uses kategorija=1, službeni dio, only)",
     )
     samples = {
@@ -318,7 +299,7 @@ class Croatia(Jurisdiction):
         return Results(out, total=total, note=(
             "Only Constitutional Court (Ustavni sud) decisions published in Narodne novine; "
             "no Vrhovni sud or other court decisions (odluke.sudovi.hr) and not the Court's own "
-            "base (sljeme.usud.hr): both forbid robots. The total counts gazette acts whose full "
+            "base (sljeme.usud.hr): both have robots.txt `Disallow: /` (information, not applied; no adapter built). The total counts gazette acts whose full "
             "text matches, so it can be higher than the decisions listed (non-decisions are "
             "dropped from the page, which may then show fewer than the page size), and "
             "court names in the query only match as words. Date range: date_from/date_to "
@@ -342,9 +323,6 @@ class Croatia(Jurisdiction):
         path = urlsplit(target).path
         if "stranica404" in path or "/clanci/sluzbeni/" not in path:
             raise NotFound(f"No Narodne novine act {key} (NN {issue}/{y}, act {act}).")
-        if not await _allowed(path):
-            raise SourceError(f"Narodne novine robots.txt disallows {path}; not fetched. "
-                              f"Open {eli} in a browser.", "robots")
         r = await _http.get(target)
         if r.status_code == 404:
             raise NotFound(f"No Narodne novine act {key}.")

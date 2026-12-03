@@ -63,7 +63,7 @@
  "bug_why_http": "hisobot xizmati HTTP {status} bilan javob berdi",
  "bug_why_no_dialog": "bu ilova sizdan tasdiqlashni soʻray olmaydi",
  "bug_sent": "Yuborildi. Rahmat.",
- "mcpb_description": "125 ta yurisdiksiyadagi davlat va sud veb-saytlaridan sud qarorlari va qonunchilik, jonli olinadi, asl nusxaga havola bilan. Oʻtgan qonun versiyalari va yana 91 ta mamlakat Lexifina yozuvidan olinadi (rasmiy nashriyotchi emas).",
+ "mcpb_description": "130 ta yurisdiksiyadagi davlat va sud veb-saytlaridan sud qarorlari va qonunchilik, jonli olinadi, asl nusxaga havola bilan. Oʻtgan qonun versiyalari va yana 86 ta mamlakat Lexifina yozuvidan olinadi (rasmiy nashriyotchi emas).",
  "mcpb_long_description": "Fontes sud qarorlari va qonunchilikni siz soʻragan paytda rasmiy manbalardan jonli oladi va har bir natija asl nusxaga havola beradi. Bu kengaytma kichik ishga tushiruvchi dastur: birinchi ishga tushganda u Fontes dasturini PyPI saytidan uv vositasi orqali yuklab oladi, keyin esa kuniga bir marta fonda yangilab turadi va har doim oxirgi ishlagan versiyaga qaytadi.",
  "mcpb_keywords": "huquq,sud amaliyoti,qonunchilik,huquqiy tadqiqot,rasmiy manbalar",
  "mcpb_tool_list_jurisdictions": "Qamrab olingan yurisdiksiyalar, ularning manbalari, vositalari va filtrlari roʻyxati.",

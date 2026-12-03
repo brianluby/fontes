@@ -8,7 +8,7 @@ Fontes-এর প্রায় প্রতিটি উৎস কোনো �
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | ফ্রান্স: Judilibre (আদালতের রায়) ও Légifrance (আইন ও বিধিমালা) | ফ্রান্স বন্ধ থাকে। `list_jurisdictions` এটিকে নিষ্ক্রিয় দেখায়। |
 | `WLM_US_GOVINFO_KEY` | যুক্তরাষ্ট্র: govinfo অনুসন্ধান (ফেডারেল আদালতের মতামত, Statutes at Large, public laws) | Fontes শেয়ার করা `DEMO_KEY` ব্যবহার করে: প্রতি IP ঠিকানায় দিনে প্রায় ১০টি অনুসন্ধান। জানা কোনো রায় খোলা এবং US Code-এর জন্য কোনো কী লাগে না। |
-| `WLM_US_COURTLISTENER_KEY` | মার্কিন অঙ্গরাজ্যের আদালত (`us-states`): ৫০টি অঙ্গরাজ্য ও DC-র সর্বোচ্চ ও আপিল আদালতের মতামত, CourtListener থেকে | CourtListener-এর মতামত বন্ধ থাকে (`list_jurisdictions` এগুলোকে নিষ্ক্রিয় দেখায়)। Illinois, South Dakota, Washington, West Virginia ও Virginia-র আদালত, এবং Lexifina-র রেকর্ডের পুরনো সিদ্ধান্ত, এখনও উত্তর দেয়। |
+| `WLM_US_COURTLISTENER_KEY` | মার্কিন অঙ্গরাজ্যের আদালত (`us-states`): ৫০টি অঙ্গরাজ্য ও DC-র সর্বোচ্চ ও আপিল আদালতের মতামত, CourtListener থেকে | CourtListener-এর মতামত বন্ধ থাকে (`list_jurisdictions` এগুলোকে নিষ্ক্রিয় দেখায়)। Illinois, South Dakota, Washington, West Virginia, Virginia, মন্টানা, মেইন, আইওয়া, নিউ মেক্সিকো, রোড আইল্যান্ড, কলম্বিয়া জেলা, কলোরাডো, কানেকটিকাট, ওহাইও, ওয়াইওমিং ও ডেলাওয়্যার-র আদালত, এবং Lexifina-র রেকর্ডের পুরনো সিদ্ধান্ত, এখনও উত্তর দেয়। |
 | `WLM_NZ_LEGISLATION_KEY` | নিউজিল্যান্ড: Parliamentary Counsel Office (legislation.govt.nz)-এর আইন, দাপ্তরিক প্রকাশক | নিউজিল্যান্ড আগের মতোই Lexifina-র রেকর্ড থেকে উত্তর দেয় (দাপ্তরিক প্রকাশক নয়, এবং পিছিয়ে থাকতে পারে)। |
 | `WLM_NZ_OPENLAW_KEY` | OpenLaw NZ থেকে নিউজিল্যান্ডের আদালতের রায় (অনধিকৃত; OpenLaw-এর শর্ত প্রযোজ্য; অবাণিজ্যিক ব্যবহার)। কপিটি জানুয়ারি 2024-এ শেষ হয় (ডিস্ট্রিক্ট কোর্টে ACC আপিল: আগস্ট 2019) | নিউজিল্যান্ডের আদালতের রায় বন্ধ থাকে। |
 | `WLM_US_NY_KEY` | NY Senate Open Legislation সাইট (legislation.nysenate.gov) থেকে নিউইয়র্কের আইন (NYS Laws) | নিউইয়র্কের আইন এখনও Lexifina-র রেকর্ড থেকে উত্তর দেয় (এটি দাপ্তরিক প্রকাশক নয়, এবং পিছিয়ে থাকতে পারে)। |
@@ -178,7 +178,7 @@ CourtListener পরিচালনা করে [Free Law Project](https://free
 
 এটি কোনো API কী নয়, এবং ইনস্টলার এটি সেট করে না। **কেবল তখনই এটি সেট করুন যদি সেই অনুমতি আপনার নিজের থাকে।**
 
-কিছু উৎস ডিফল্টভাবে বন্ধ, কারণ তাদের শর্তাবলি, বা ওয়েব পেজের জন্য robots.txt, অনুমতি ছাড়া স্বয়ংক্রিয় ব্যবহার নিষিদ্ধ করে। প্রকাশকের
+কিছু উৎস ডিফল্টভাবে বন্ধ, কারণ তাদের লিখিত শর্তাবলি অনুমতি ছাড়া স্বয়ংক্রিয় ব্যবহার নিষিদ্ধ করে। প্রকাশকের
 কাছ থেকে আপনার অনুমতি থাকলে, `env` ব্লকে `WLM_PERMITTED`-এ কমা দিয়ে আলাদা করে তার কোড যোগ করে একটি উৎস চালু
 করুন: `"WLM_PERMITTED": "in,de"`।
 
@@ -193,5 +193,5 @@ CourtListener পরিচালনা করে [Free Law Project](https://free
 | `mu` | মরিশাস: Supreme Court (supremecourt.govmu.org) |
 | `sg` | সিঙ্গাপুর: আদালতের রায় (elitigation.sg) |
 
-অনুমতি ছাড়া Fontes বলে: `Off by default (<code>): the terms or robots.txt of ... forbid
+অনুমতি ছাড়া Fontes বলে: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

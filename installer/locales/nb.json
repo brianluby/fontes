@@ -63,7 +63,7 @@
  "bug_why_http": "rapporttjenesten svarte HTTP {status}",
  "bug_why_no_dialog": "denne appen kan ikke be deg om å bekrefte",
  "bug_sent": "Sendt. Takk.",
- "mcpb_description": "Rettsavgjørelser og lovgivning fra myndigheters og domstolers nettsteder i 125 jurisdiksjoner, hentet direkte, med lenke til originalen. Tidligere versjoner av lover og 91 flere land kommer fra Lexifinas register (ikke den offisielle utgiveren).",
+ "mcpb_description": "Rettsavgjørelser og lovgivning fra myndigheters og domstolers nettsteder i 130 jurisdiksjoner, hentet direkte, med lenke til originalen. Tidligere versjoner av lover og 86 flere land kommer fra Lexifinas register (ikke den offisielle utgiveren).",
  "mcpb_long_description": "Fontes henter rettsavgjørelser og lovgivning direkte fra offisielle kilder i det øyeblikket du spør, og hvert resultat lenker til originalen. Denne utvidelsen er en liten starter: ved første oppstart laster den ned Fontes fra PyPI med uv, og deretter holder den det oppdatert én gang om dagen i bakgrunnen, og faller alltid tilbake til den siste versjonen som virket.",
  "mcpb_keywords": "jus,rettspraksis,lovgivning,juridisk research,offisielle kilder",
  "mcpb_tool_list_jurisdictions": "List opp jurisdiksjonene som dekkes, kildene, verktøyene og filtrene deres.",

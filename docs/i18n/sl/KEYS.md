@@ -8,7 +8,7 @@ Skoraj vsak vir v orodju Fontes deluje brez ključa. Štirje viri potrebujejo br
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Francija: Judilibre (sodne odločbe) in Légifrance (predpisi) | Francija je izklopljena. `list_jurisdictions` jo prikaže kot neaktivno. |
 | `WLM_US_GOVINFO_KEY` | Združene države Amerike: iskanje govinfo (mnenja zveznih sodišč, Statutes at Large, public laws) | Fontes uporablja skupni `DEMO_KEY`: približno 10 iskanj na dan na naslov IP. Za odpiranje znane odločbe in za US Code ključ ni potreben. |
-| `WLM_US_COURTLISTENER_KEY` | Sodišča zveznih držav ZDA (`us-states`): odločbe vrhovnih in pritožbenih sodišč vseh 50 zveznih držav in DC iz CourtListener | Brez njega so mnenja CourtListerja izklopljena (`list_jurisdictions` jih prikaže kot neaktivna). Sodišča Illinois, Južne Dakote, Washington, West Virginia in Virginia ter starejše odločbe iz zbirke Lexifina še vedno odgovarjajo. |
+| `WLM_US_COURTLISTENER_KEY` | Sodišča zveznih držav ZDA (`us-states`): odločbe vrhovnih in pritožbenih sodišč vseh 50 zveznih držav in DC iz CourtListener | Brez njega so mnenja CourtListerja izklopljena (`list_jurisdictions` jih prikaže kot neaktivna). Sodišča Illinois, Južne Dakote, Washington, West Virginia, Virginia, Montana, Maine, Iowa, Nova Mehika, Rhode Island, Distrikt Kolumbija, Kolorado, Connecticut, Ohio, Vajoming in Delaver ter starejše odločbe iz zbirke Lexifina še vedno odgovarjajo. |
 | `WLM_NZ_LEGISLATION_KEY` | Nova Zelandija: zakonodaja Parliamentary Counsel Office (legislation.govt.nz), uradni vir | Nova Zelandija še vedno odgovarja iz zapisa Lexifine, kot prej (ni uradni vir in lahko zaostaja). |
 | `WLM_NZ_OPENLAW_KEY` | Nova Zelandija: sodne odločbe pri OpenLaw NZ (neuradno; veljajo pogoji OpenLaw; nekomercialna uporaba). Kopija se konča januarja 2024 (pritožbe ACC na District Court: avgust 2019) | Sodne odločbe Nove Zelandije so izklopljene. |
 | `WLM_US_NY_KEY` | Zakonodaja države New York (NYS Laws) s spletnega mesta NY Senate Open Legislation, legislation.nysenate.gov | Zakoni države New York še vedno odgovarjajo iz zbirke Lexifina (to ni uradni izdajatelj in lahko zamuja). |
@@ -182,7 +182,7 @@ Prazna vrednost šteje, kot da ključa ni.
 To ni ključ API in namestitveni program ga ne nastavi. **Nastavite ga le, če to dovoljenje
 imate vi osebno.**
 
-Nekateri viri so privzeto izklopljeni, ker njihovi pogoji, ali robots.txt spletne strani, prepovedujejo
+Nekateri viri so privzeto izklopljeni, ker njihovi pisni pogoji prepovedujejo
 avtomatizirano uporabo brez dovoljenja. Če imate dovoljenje izdajatelja, vir vklopite tako, da
 njegovo kodo dodate v `WLM_PERMITTED`, ločeno z vejicami, v bloku `env`: `"WLM_PERMITTED": "in,de"`.
 
@@ -197,5 +197,5 @@ njegovo kodo dodate v `WLM_PERMITTED`, ločeno z vejicami, v bloku `env`: `"WLM_
 | `mu` | Mavricij: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapur: sodne sodbe (elitigation.sg) |
 
-Brez dovoljenja Fontes sporoči: `Off by default (<code>): the terms or robots.txt of ... forbid
+Brez dovoljenja Fontes sporoči: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

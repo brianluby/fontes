@@ -2,8 +2,8 @@
 
 Source and what was checked (2026-12-01 and 12-02):
   * robots.txt has one group, "User-agent: *", with no Crawl-delay. It allows the opinion list pages,
-    their filters and /sites/default/pubfilesmnt/ (the PDFs). It disallows /search/ and /search?:
-    this module never requests a path under /search.
+    their filters and /sites/default/pubfilesmnt/ (the PDFs). It disallows /search/ and /search? (information, not applied):
+    this module requests no path under /search because it reads only the opinion list pages and the PDFs.
   * https://www.courtswv.gov/terms-use has no sentence on copying, automated access, bots or reuse.
     Its only conduct sentence is in the Security Notice and is quoted in SOURCE.warning. What counts
     as "intended purposes" is not defined; the site says it is kept "for public information
@@ -63,7 +63,8 @@ SOURCE = Source(
     covers=("caselaw",),
     auth="none",
     rate_limit=("robots.txt sets no Crawl-delay; the project default spacing applies. The site-wide /search "
-                "is disallowed by robots.txt and is never used"),
+                "is disallowed by robots.txt (information, not applied); the code does not use it, it reads only the opinion "
+                "list pages and PDFs"),
     terms_url=TERMS,
     commercial_use=None,
     warning=("Slip opinions as posted by the court, not the final official opinions: they can change by "
@@ -134,8 +135,6 @@ def _parse(data: bytes | str, court: str, page_url: str) -> tuple[list[dict], in
 
 
 async def _page(url: str, court: str, what: str) -> tuple[list[dict], int | None]:
-    if urlsplit(url).path.startswith("/search"):      # robots.txt disallows it; never requested
-        raise BadRequest("West Virginia: the site's /search is disallowed by robots.txt and is not used.")
     hit = _cache.get(url)
     if hit and time.monotonic() - hit[0] < _TTL:
         return hit[1], hit[2]

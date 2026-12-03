@@ -4,7 +4,7 @@
 
 ## O que é o Fontes?
 
-Um servidor MCP gratuito e de código aberto (Apache 2.0). Ele permite que qualquer app que use o Model Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI e outros) pesquise decisões judiciais e legislação ao vivo nos sites de tribunais e governos de 125 jurisdições e tribunais internacionais, além de 91 outros países pelo registro da Lexifina (veja abaixo). Cada resultado indica sua fonte e traz o link para o original.
+Um servidor MCP gratuito e de código aberto (Apache 2.0). Ele permite que qualquer app que use o Model Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI e outros) pesquise decisões judiciais e legislação ao vivo nos sites de tribunais e governos de 130 jurisdições e tribunais internacionais, além de 86 outros países pelo registro da Lexifina (veja abaixo). Cada resultado indica sua fonte e traz o link para o original.
 
 ## Os textos são oficiais?
 
@@ -22,11 +22,11 @@ delas. Antes de citar qualquer coisa, verifique a publicação oficial. A tabela
 
 ## Quais jurisdições ele cobre, e em que medida?
 
-125 adaptadores: 108 Estados-membros da ONU, Hong Kong, Kosovo, Palestina, Taiwan, os DIFC Courts, os tribunais estaduais dos EUA e 11 tribunais e órgãos internacionais (como a Corte Europeia de Direitos Humanos, a UE, a CIJ e a
+130 adaptadores: 113 Estados-membros da ONU, Hong Kong, Kosovo, Palestina, Taiwan, os DIFC Courts, os tribunais estaduais dos EUA e 11 tribunais e órgãos internacionais (como a Corte Europeia de Direitos Humanos, a UE, a CIJ e a
 OMC).
 
 A cobertura varia muito. Por um critério estrito (os precedentes do tribunal de cúpula da justiça
-comum, ou a constituição e as leis, alcançados por completo), 72 das 125 contam como cobertas.
+comum, ou a constituição e as leis, alcançados por completo), 72 das 130 contam como cobertas.
 [COVERAGE.md](../../COVERAGE.md) lista, para cada jurisdição, o que o Fontes alcança, o que não
 alcança e por quê.
 
@@ -41,7 +41,7 @@ Para quase todas as jurisdições, não. Algumas fontes precisam de uma chave gr
 - **Estados Unidos:** opcional. A pesquisa de jurisprudência funciona sem chave, mas a chave de
   demonstração compartilhada permite apenas cerca de 10 pesquisas por dia por endereço IP. Uma chave
   gratuita do api.data.gov em `WLM_US_GOVINFO_KEY` aumenta esse limite.
-- **Tribunais estaduais dos EUA:** em parte. Os acórdãos dos tribunais supremos e de apelação estaduais (`us-states`) vêm do CourtListener quando você definir `WLM_US_COURTLISTENER_KEY` com o seu próprio token de API gratuito. Illinois, South Dakota, Washington, West Virginia e Virginia são lidos diretamente dos sites dos tribunais, e as decisões mais antigas vêm do registro da Lexifina, sem chave. O CourtListener é mantido pela organização sem fins lucrativos Free Law Project; não é uma fonte oficial, e toda resposta informa isso.
+- **Tribunais estaduais dos EUA:** em parte. Os acórdãos dos tribunais supremos e de apelação estaduais (`us-states`) vêm do CourtListener quando você definir `WLM_US_COURTLISTENER_KEY` com o seu próprio token de API gratuito. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, Novo México, Rhode Island, Distrito de Colúmbia, Colorado, Connecticut, Ohio, Wyoming e Delaware são lidos diretamente dos sites dos tribunais, e as decisões mais antigas vêm do registro da Lexifina, sem chave. O CourtListener é mantido pela organização sem fins lucrativos Free Law Project; não é uma fonte oficial, e toda resposta informa isso.
 - **Nova Zelândia:** opcional. Sem chave, a legislação da Nova Zelândia continua respondendo pelo registro da Lexifina, como antes. Com `WLM_NZ_LEGISLATION_KEY` (sua própria chave gratuita do Parliamentary Counsel Office, por e-mail para contact@pco.govt.nz), o Fontes a lê em legislation.govt.nz. A chave é pessoal e é enviada somente para esse site e para a API dele.
 - **Nova Zelândia, decisões judiciais:** opcional. Com `WLM_NZ_OPENLAW_KEY` (sua própria chave gratuita em https://www.openlaw.nz/api-key), o Fontes pode pesquisar e ler decisões judiciais da Nova Zelândia no OpenLaw NZ. Aplicam-se os termos do OpenLaw, o uso é não comercial, e a fonte não é oficial. A cópia termina em janeiro de 2024 (recursos ACC no District Court: agosto de 2019). A chave é enviada somente para api.openlaw.nz.
 - **Legislação de Nova York:** opcional. Nova York exige a sua própria chave gratuita do site NY Senate Open Legislation (legislation.nysenate.gov). Defina-a como `WLM_US_NY_KEY` e o Fontes lê as leis de Nova York desse site; sem ela, continuam respondendo pelo registro da Lexifina. A chave é enviada no endereço web para legislation.nysenate.gov, o único método documentado da API, e para nenhum outro lugar. O mantenedor do Fontes leu a página de termos de Nova York em 2026-12-02 e não encontrou nada que restrinja este uso.
@@ -56,11 +56,11 @@ permissão do publicador muda (então defina `WLM_PERMITTED=<codes>`).
 
 ## De onde vêm as versões anteriores e os países extras?
 
-Da [Lexifina](https://github.com/lexifina/global-law), que mantém a lei de cerca de 200 países como histórico do git: cada mudança é um commit datado do dia em que passou a valer. O Fontes a lê pelo servidor MCP gratuito hospedado da Lexifina. Duas ferramentas a usam: `get_law_on_date` (um dispositivo como estava em vigor numa data, também no passado, com a lei que o alterou por último) e `get_law_history` (cada lei que alterou um dispositivo, ou a mudança palavra por palavra entre duas datas). O Fontes também lê desse modo outros 91 países e territórios, só para legislação (por exemplo África do Sul, Quênia, México, Nova Zelândia, Rússia, Coreia do Sul, Bélgica, Lituânia, Ucrânia, Malásia, Tailândia e Arábia Saudita). Eles são separados das 125 jurisdições com cobertura oficial ao vivo, e a cobertura por país varia muito (o registro nacional do Quênia tem 9 leis). As leis da Índia também vêm do registro da Lexifina, porque os termos do India Code proíbem o acesso automatizado; os acórdãos da Suprema Corte dela são ao vivo.
+Da [Lexifina](https://github.com/lexifina/global-law), que mantém a lei de cerca de 200 países como histórico do git: cada mudança é um commit datado do dia em que passou a valer. O Fontes a lê pelo servidor MCP gratuito hospedado da Lexifina. Duas ferramentas a usam: `get_law_on_date` (um dispositivo como estava em vigor numa data, também no passado, com a lei que o alterou por último) e `get_law_history` (cada lei que alterou um dispositivo, ou a mudança palavra por palavra entre duas datas). O Fontes também lê desse modo outros 86 países e territórios, só para legislação (por exemplo Gana, Quênia, Sri Lanka, Cazaquistão, Rússia, Coreia do Sul, Bélgica, Lituânia, Ucrânia, Malásia, Tailândia e Arábia Saudita). Eles são separados das 130 jurisdições com cobertura oficial ao vivo, e a cobertura por país varia muito (o registro nacional do Quênia tem 9 leis). As leis da Índia também vêm do registro da Lexifina, porque os termos do India Code proíbem o acesso automatizado; os acórdãos da Suprema Corte dela são ao vivo.
 
-A Lexifina não é o publicador oficial, e o registro dela não é ao vivo: a Lexifina verifica cada país de tempos em tempos, e o relatório próprio dela de 2026-11-26 contou 338 de 383 corpos normativos nacionais como não verificados nos últimos 7 dias. Toda resposta indica a Lexifina como fonte, traz o link para a página do publicador oficial e diz até onde vai o registro.
+A Lexifina não é o publicador oficial, e o registro dela não é ao vivo: a Lexifina verifica cada país de tempos em tempos. Toda resposta indica a Lexifina como fonte, traz o link para a página do publicador oficial e diz até onde vai o registro.
 
-A Lexifina entende que os textos jurídicos oficiais não são protegidos por direitos autorais e, por isso, em alguns países copia sites cujos termos ou robots.txt o Fontes respeita. O Fontes continua respeitando o robots.txt das páginas web e os termos de cada fonte em tudo o que ele mesmo busca; o que vem pela Lexifina segue o juízo próprio da Lexifina, registrado por país nos repositórios dela. Algumas fontes restringem o uso (o publicador do Quênia: CC BY-NC). Nesses casos, as suas palavras de pesquisa, citações e datas vão para o servidor da Lexifina. Defina `WLM_LEXIFINA=0` para desativá-lo. O servidor gratuito permite 60 chamadas por minuto e 10.000 por dia por endereço de internet; sem chave nem conta. O Fontes não é afiliado à Lexifina.
+A Lexifina entende que os textos jurídicos oficiais não são protegidos por direitos autorais e, por isso, em alguns países copia sites cujos termos impedem o Fontes de os usar. O Fontes respeita os termos escritos e os limites de requisições de cada fonte, para tudo o que ele mesmo busca; o que vem pela Lexifina segue o juízo próprio da Lexifina, registrado por país nos repositórios dela. Algumas fontes restringem o uso (o publicador do Quênia: CC BY-NC). Nesses casos, as suas palavras de pesquisa, citações e datas vão para o servidor da Lexifina. Defina `WLM_LEXIFINA=0` para desativá-lo. O servidor gratuito permite 60 chamadas por minuto e 10.000 por dia por endereço de internet; sem chave nem conta. O Fontes não é afiliado à Lexifina.
 
 ## O que sai do meu computador?
 

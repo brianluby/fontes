@@ -8,7 +8,7 @@ Oibríonn beagnach gach foinse in Fontes gan eochair. Teastaíonn eochair saor i
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | An Fhrainc: Judilibre (breithiúnais chúirte) agus Légifrance (reachtaíocht) | Tá an Fhrainc múchta. Taispeánann `list_jurisdictions` í mar neamhghníomhach. |
 | `WLM_US_GOVINFO_KEY` | Na Stáit Aontaithe: cuardach govinfo (tuairimí cúirteanna feidearálacha, Statutes at Large, public laws) | Úsáideann Fontes an `DEMO_KEY` comhroinnte: thart ar 10 gcuardach sa lá in aghaidh an tseolta IP. Ní theastaíonn eochair chun breithiúnas aitheanta a oscailt ná don US Code. |
-| `WLM_US_COURTLISTENER_KEY` | Cúirteanna stáit na SA (`us-states`): tuairimí na gcúirteanna uachtaracha agus achomhairc i ngach ceann den 50 stát agus i DC, ó CourtListener | Tá tuairimí CourtListener múchta (taispeánann `list_jurisdictions` iad mar neamhghníomhach). Freagraíonn cúirteanna Illinois, South Dakota, Washington, West Virginia agus Virginia i gcónaí, chomh maith le cinntí níos sine ó thaifead Lexifina. |
+| `WLM_US_COURTLISTENER_KEY` | Cúirteanna stáit na SA (`us-states`): tuairimí na gcúirteanna uachtaracha agus achomhairc i ngach ceann den 50 stát agus i DC, ó CourtListener | Tá tuairimí CourtListener múchta (taispeánann `list_jurisdictions` iad mar neamhghníomhach). Freagraíonn cúirteanna Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, Nua-Mheicsiceo, Rhode Island, Ceantar Columbia, Colorado, Connecticut, Ohio, Wyoming agus Delaware i gcónaí, chomh maith le cinntí níos sine ó thaifead Lexifina. |
 | `WLM_NZ_LEGISLATION_KEY` | An Nua-Shéalainn: reachtaíocht ó Oifig an Chomhairleora Parlaiminte (legislation.govt.nz), an foilsitheoir oifigiúil | Freagraíonn an Nua-Shéalainn as taifead Lexifina fós, mar a rinne sí roimhe seo (ní hé an foilsitheoir oifigiúil, agus is féidir go bhfuil sé taobh thiar de). |
 | `WLM_NZ_OPENLAW_KEY` | Cinntí cúirte na Nua-Shéalainne ó OpenLaw NZ (neamhoifigiúil; baineann téarmaí OpenLaw leis; úsáid neamhthráchtála). Críochnaíonn an chóip i mí Eanáir 2024 (achomhairc ACC sa Chúirt Dúiche: Lúnasa 2019) | Tá cinntí cúirte na Nua-Shéalainne as. |
 | `WLM_US_NY_KEY` | Reachtaíocht Nua-Eabhrac (NYS Laws) ó shuíomh NY Senate Open Legislation, legislation.nysenate.gov | Freagraíonn reachtanna Nua-Eabhrac as taifead Lexifina fós (ní an foilsitheoir oifigiúil é, agus d'fhéadfadh sé a bheith ar deireadh ina dhiaidh). |
@@ -190,7 +190,7 @@ eochracha a chur leis. Scrios seanchóipeanna nach bhfuil uait.
 Ní eochair API é seo, agus ní shocraíonn an suiteálaí é. **Ná socraigh é ach amháin má tá an cead
 sin agat féin.**
 
-Tá roinnt foinsí múchta de réir réamhshocraithe toisc go dtoirmisceann a dtéarmaí, nó robots.txt leathanaigh ghréasáin,
+Tá roinnt foinsí múchta de réir réamhshocraithe toisc go dtoirmisceann a dtéarmaí scríofa
 úsáid uathoibrithe gan chead. Má tá cead agat ón bhfoilsitheoir, cas foinse air trína cód a chur le
 `WLM_PERMITTED`, scartha le camóga, sa bhloc `env`: `"WLM_PERMITTED": "in,de"`.
 
@@ -205,5 +205,5 @@ Tá roinnt foinsí múchta de réir réamhshocraithe toisc go dtoirmisceann a dt
 | `mu` | Oileán Mhuirís: an Chúirt Uachtarach (supremecourt.govmu.org) |
 | `sg` | Singeapór: breithiúnais chúirte (elitigation.sg) |
 
-Gan chead, deir Fontes: `Off by default (<code>): the terms or robots.txt of ... forbid
+Gan chead, deir Fontes: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

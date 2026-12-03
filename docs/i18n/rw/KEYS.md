@@ -8,7 +8,7 @@ Inkomoko hafi ya zose ziri muri Fontes zikora nta rufunguzo. Enye zikenera urufu
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | U Bufaransa: Judilibre (ibyemezo by'inkiko) na Légifrance (amategeko) | U Bufaransa burafunze. `list_jurisdictions` ibugaragaza nk'ubudakora. |
 | `WLM_US_GOVINFO_KEY` | Leta Zunze Ubumwe za Amerika: ishakisha rya govinfo (ibyemezo by'inkiko za leta yunze ubumwe, Statutes at Large, public laws) | Fontes ikoresha urufunguzo rusangiwe `DEMO_KEY`: ishakisha rigera ku 10 ku munsi kuri buri aderesi IP. Gufungura icyemezo usanzwe uzi na US Code ntibikenera urufunguzo. |
-| `WLM_US_COURTLISTENER_KEY` | Inkiko za Leta zigize Leta Zunze Ubumwe za Amerika (`us-states`): ibyemezo by'inkiko nkuru n'iz'ubujurire z'ama Leta yose 50 na DC, biturutse kuri CourtListener | Ibyemezo bya CourtListener birafunze (`list_jurisdictions` irazigaragaza nk'izidakora). Inkiko za Illinois, South Dakota, Washington, West Virginia na Virginia, n'imanza za kera ziva mu ibaruramakuru rya Lexifina, zikomeza gusubiza. |
+| `WLM_US_COURTLISTENER_KEY` | Inkiko za Leta zigize Leta Zunze Ubumwe za Amerika (`us-states`): ibyemezo by'inkiko nkuru n'iz'ubujurire z'ama Leta yose 50 na DC, biturutse kuri CourtListener | Ibyemezo bya CourtListener birafunze (`list_jurisdictions` irazigaragaza nk'izidakora). Inkiko za Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Akarere ka Columbia, Colorado, Connecticut, Ohio, Wyoming na Delaware, n'imanza za kera ziva mu ibaruramakuru rya Lexifina, zikomeza gusubiza. |
 | `WLM_NZ_LEGISLATION_KEY` | Nyuzelande: amategeko ava muri New Zealand Parliamentary Counsel Office (legislation.govt.nz), umushyira hanze w'ibanze | Nyuzelande isubiza mu ibaruramakuru rya Lexifina nk'uko byari bisanzwe (ntabwo ari umushyira hanze w'ibanze, kandi irashobora gutinda). |
 | `WLM_NZ_OPENLAW_KEY` | Nyuzelande: imanza z'inkiko ziva kuri OpenLaw NZ (ntiyemewe n'ubutegetsi; amategeko ya OpenLaw arakurikizwa; gukoresha ntibigamije ubucuruzi). Kopi irangira mu Mutarama 2024 (ubujurire bwa ACC mu Rukiko rw'Akarere: Kanama 2019) | Imanza z'inkiko za Nyuzelande ntizikora. |
 | `WLM_US_NY_KEY` | Amategeko ya New York (NYS Laws) avuye ku rubuga rwa NY Senate Open Legislation, legislation.nysenate.gov | Amategeko ya New York akomeza gusubizwa n'inyandiko ya Lexifina (si yo ibitangaza ku mugaragaro, kandi ishobora gutinda kuyavugurura). |
@@ -190,7 +190,7 @@ Agaciro gasa (karimo ubusa) kabarwa nk'aho nta rufunguzo.
 Iki si urufunguzo rwa API, kandi porogaramu yo gushyiraho ntiyigishyiraho. **Gishyireho gusa niba wowe
 ubwawe ufite urwo ruhushya.**
 
-Inkomoko zimwe zirafunze mu buryo busanzwe kubera ko amabwiriza yazo, cyangwa robots.txt y'urupapuro rw'urubuga, bibuza
+Inkomoko zimwe zirafunze mu buryo busanzwe kubera ko amabwiriza yazo yanditse bibuza
 gukoresha mu buryo bwikora nta ruhushya. Niba ufite uruhushya rw'uyitangaza, fungura inkomoko wongera
 kode yayo muri `WLM_PERMITTED`, zitandukanyijwe n'akitso, mu gice `env`: `"WLM_PERMITTED": "in,de"`.
 
@@ -205,5 +205,5 @@ kode yayo muri `WLM_PERMITTED`, zitandukanyijwe n'akitso, mu gice `env`: `"WLM_P
 | `mu` | Morise: Urukiko rw'Ikirenga (supremecourt.govmu.org) |
 | `sg` | Singapuru: imanza z'inkiko (elitigation.sg) |
 
-Nta ruhushya, Fontes ivuga: `Off by default (<code>): the terms or robots.txt of ... forbid
+Nta ruhushya, Fontes ivuga: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

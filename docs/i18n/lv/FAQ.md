@@ -6,8 +6,8 @@
 
 Bezmaksas atvērtā koda MCP serveris (Apache 2.0). Tas ļauj jebkurai lietotnei, kas izmanto
 Model Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI un citām), tiešsaistē meklēt
-tiesu nolēmumus un tiesību aktus tiesu un valsts iestāžu tīmekļa vietnēs 125 jurisdikcijās un starptautiskajās tiesās, kā arī
-vēl 91 valstī caur Lexifina ierakstu (skatiet tālāk). Katrs rezultāts nosauc savu avotu un
+tiesu nolēmumus un tiesību aktus tiesu un valsts iestāžu tīmekļa vietnēs 130 jurisdikcijās un starptautiskajās tiesās, kā arī
+vēl 86 valstī caur Lexifina ierakstu (skatiet tālāk). Katrs rezultāts nosauc savu avotu un
 sniedz saiti uz oriģinālu.
 
 ## Vai teksti ir oficiāli?
@@ -26,11 +26,11 @@ source”. Pirms kaut ko citējat, pārbaudiet oficiālo publikāciju. Pārklāj
 
 ## Kuras jurisdikcijas tas aptver un cik labi?
 
-125 adapteri: 108 ANO dalībvalstis, Honkonga, Kosova, Palestīna, Taivāna, DIFC Courts, ASV štatu tiesas un 11 starptautiskās tiesas un institūcijas (piemēram, Eiropas Cilvēktiesību tiesa, ES, Starptautiskā Tiesa un
+130 adapteri: 113 ANO dalībvalstis, Honkonga, Kosova, Palestīna, Taivāna, DIFC Courts, ASV štatu tiesas un 11 starptautiskās tiesas un institūcijas (piemēram, Eiropas Cilvēktiesību tiesa, ES, Starptautiskā Tiesa un
 PTO).
 
 Pārklājums ļoti atšķiras. Pēc stingra kritērija (pilnībā sasniegti augstākās vispārējās
-jurisdikcijas tiesas precedenti vai konstitūcija un primārie likumi) 72 no 125 tiek uzskatītas
+jurisdikcijas tiesas precedenti vai konstitūcija un primārie likumi) 72 no 130 tiek uzskatītas
 par aptvertām. [COVERAGE.md](../../COVERAGE.md) katrai jurisdikcijai uzskaita, ko Fontes
 sasniedz, ko nesasniedz un kāpēc.
 
@@ -46,7 +46,7 @@ Gandrīz visās jurisdikcijās – nē. Dažiem avotiem vajadzīga bezmaksas ats
   taču koplietotā demonstrācijas atslēga ļauj tikai aptuveni 10 meklējumus dienā no vienas IP
   adreses. Bezmaksas api.data.gov atslēga mainīgajā `WLM_US_GOVINFO_KEY` šo ierobežojumu
   palielina.
-- **ASV štatu tiesas:** daļēji. Štatu augstāko un apelācijas tiesu spriedumi (`us-states`) nāk no CourtListener, kad iestatāt `WLM_US_COURTLISTENER_KEY` ar savu bezmaksas API token. Illinois, South Dakota, Washington, West Virginia un Virginia tiek lasīti tieši no tiesu vietnēm, bet vecākie spriedumi nāk no Lexifina ieraksta, bez atslēgas. CourtListener uztur bezpeļņas organizācija Free Law Project; tas nav oficiāls avots, un katra atbilde to norāda.
+- **ASV štatu tiesas:** daļēji. Štatu augstāko un apelācijas tiesu spriedumi (`us-states`) nāk no CourtListener, kad iestatāt `WLM_US_COURTLISTENER_KEY` ar savu bezmaksas API token. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Ajova, Jaunmeksika, Rodailenda, Kolumbijas apgabals, Kolorādo, Konektikuta, Ohaio, Vaominga un Delavēra tiek lasīti tieši no tiesu vietnēm, bet vecākie spriedumi nāk no Lexifina ieraksta, bez atslēgas. CourtListener uztur bezpeļņas organizācija Free Law Project; tas nav oficiāls avots, un katra atbilde to norāda.
 - **Jaunzēlande:** pēc izvēles. Bez atslēgas Jaunzēlandes tiesību akti joprojām tiek atbildēti no Lexifina ieraksta, kā agrāk. Ar `WLM_NZ_LEGISLATION_KEY` (jūsu pašu bezmaksas atslēga no Parliamentary Counsel Office, e-pastā contact@pco.govt.nz) Fontes lasa tos no legislation.govt.nz. Atslēga ir personiska, un to sūta tikai uz šo vietni un tās API.
 - **Jaunzēlandes tiesas nolēmumi:** pēc izvēles. Ar `WLM_NZ_OPENLAW_KEY` (jūsu pašu bezmaksas atslēga no https://www.openlaw.nz/api-key) Fontes var meklēt un lasīt Jaunzēlandes tiesas nolēmumus no OpenLaw NZ. Piemērojami OpenLaw noteikumi, izmantošana ir nekomerciāla, un avots nav oficiāls. Kopija beidzas 2024. gada janvārī (ACC apelācijas apgabaltiesā: 2019. gada augusts). Atslēga tiek sūtīta tikai uz api.openlaw.nz.
 - **Ņujorkas tiesību akti:** pēc izvēles. Ņujorkai vajadzīga jūsu pašu bezmaksas atslēga no NY Senate Open Legislation vietnes (legislation.nysenate.gov). Iestatiet to kā `WLM_US_NY_KEY`, un Fontes lasīs Ņujorkas likumus no šīs vietnes; bez tās tie joprojām tiek atbildēti no Lexifina ieraksta. Atslēga tiek sūtīta tīmekļa adresē uz legislation.nysenate.gov (vienīgā API dokumentētā metode) un nekur citur. Fontes uzturētājs 2026-12-02 izlasīja Ņujorkas noteikumu lapu un neatrada nekā, kas ierobežotu šo lietojumu.
@@ -60,11 +60,11 @@ izdevēja atļauja (tad iestatiet `WLM_PERMITTED=<codes>`).
 
 ## No kurienes nāk iepriekšējās redakcijas un papildu valstis?
 
-No [Lexifina](https://github.com/lexifina/global-law), kas glabā apmēram 200 valstu tiesības kā git vēsturi: katrs grozījums ir commit ar datumu, kad tas stājās spēkā. Fontes to lasa caur Lexifina bezmaksas mitināto serveri. Divi rīki to izmanto: `get_law_on_date` (norma, kāda tā bija spēkā datumā, arī pagātnē, kopā ar likumu, kas to pēdējo reizi grozīja) un `get_law_history` (katrs likums, kas grozīja normu, vai vārdu pa vārdam izmaiņas starp diviem datumiem). Fontes tādā pat veidā lasa arī vēl 91 valsti un teritoriju, tikai tiesību aktiem (piemēram, Dienvidāfrika, Kenija, Meksika, Jaunzēlande, Krievija, Dienvidkoreja, Beļģija, Lietuva, Ukraina, Malaizija, Taizeme un Saūda Arābija). Tās ir atsevišķas no 125 adapteriem ar aktīvu oficiālo pārklājumu, un pārklājums katrā valstī ļoti atšķiras (Kenijas nacionālajā ierakstā ir 9 akti). Indijas akti arī nāk no Lexifina ieraksta, jo India Code noteikumi aizliedz automatizētu piekļuvi; tās Augstākās tiesas spriedumi ir aktīvi.
+No [Lexifina](https://github.com/lexifina/global-law), kas glabā apmēram 200 valstu tiesības kā git vēsturi: katrs grozījums ir commit ar datumu, kad tas stājās spēkā. Fontes to lasa caur Lexifina bezmaksas mitināto serveri. Divi rīki to izmanto: `get_law_on_date` (norma, kāda tā bija spēkā datumā, arī pagātnē, kopā ar likumu, kas to pēdējo reizi grozīja) un `get_law_history` (katrs likums, kas grozīja normu, vai vārdu pa vārdam izmaiņas starp diviem datumiem). Fontes tādā pat veidā lasa arī vēl 86 valsti un teritoriju, tikai tiesību aktiem (piemēram, Gana, Kenija, Šrilanka, Kazahstāna, Krievija, Dienvidkoreja, Beļģija, Lietuva, Ukraina, Malaizija, Taizeme un Saūda Arābija). Tās ir atsevišķas no 130 adapteriem ar aktīvu oficiālo pārklājumu, un pārklājums katrā valstī ļoti atšķiras (Kenijas nacionālajā ierakstā ir 9 akti). Indijas akti arī nāk no Lexifina ieraksta, jo India Code noteikumi aizliedz automatizētu piekļuvi; tās Augstākās tiesas spriedumi ir aktīvi.
 
-Lexifina nav oficiālais izdevējs, un tās ieraksts nav aktīvs: Lexifina laiku pa laikam pārbauda katru valsti, un tās pašas 2026-11-26 pārskatā 338 no 383 nacionālajām tiesību aktu struktūrām bija nepārbaudītas pēdējās 7 dienās. Katra atbilde nosauc Lexifina kā avotu, sniedz saiti uz oriģinālā izdevēja lapu un norāda, cik tālu sniedzas ieraksts.
+Lexifina nav oficiālais izdevējs, un tās ieraksts nav aktīvs: Lexifina laiku pa laikam pārbauda katru valsti. Katra atbilde nosauc Lexifina kā avotu, sniedz saiti uz oriģinālā izdevēja lapu un norāda, cik tālu sniedzas ieraksts.
 
-Lexifina uzskata, ka oficiālie juridiskie teksti nav aizsargāti ar autortiesībām, tāpēc dažās valstīs tā kopē vietnes, kuru noteikumus vai robots.txt Fontes pats respektē. Fontes joprojām respektē tīmekļa lapu robots.txt un katra avota noteikumus visam, ko pats iegūst; tas, kas nāk caur Lexifina, seko Lexifina pašas juridiskajam vērtējumam, ko tā fiksē katrai valstij savos repozitorijos. Dažus lietojumus ierobežo (piemēram, Kenijas izdevējs: CC BY-NC). Jūsu meklēšanas vārdi, citāti un datumi šiem diviem rīkiem un šīm valstīm tiek sūtīti uz Lexifina serveri. Lai to izslēgtu, iestatiet `WLM_LEXIFINA=0`. Atslēga vai konts nav vajadzīgs; bezmaksas serveris atļauj 60 izsaukumus minūtē un 10 000 dienā uz vienu interneta adresi. Fontes nav saistīts ar Lexifina.
+Lexifina uzskata, ka oficiālie juridiskie teksti nav aizsargāti ar autortiesībām, tāpēc dažās valstīs tā kopē vietnes, kuru noteikumi aizliedz Fontes tās izmantot. Fontes katra avota rakstītos lietošanas noteikumus un pieprasījumu ierobežojumus ievēro visam, ko pats iegūst; tas, kas nāk caur Lexifina, seko Lexifina pašas vērtējumam, ko tā fiksē katrai valstij savos repozitorijos. Dažus lietojumus ierobežo (piemēram, Kenijas izdevējs: CC BY-NC). Jūsu meklēšanas vārdi, citāti un datumi šiem gadījumiem tiek sūtīti uz Lexifina serveri. Lai to izslēgtu, iestatiet `WLM_LEXIFINA=0`. Atslēga vai konts nav vajadzīgs; bezmaksas serveris atļauj 60 izsaukumus minūtē un 10 000 dienā uz vienu interneta adresi. Fontes nav saistīts ar Lexifina.
 
 ## Kas atstāj manu datoru?
 

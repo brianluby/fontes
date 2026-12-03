@@ -2,7 +2,7 @@
 
 Checked 2026-12-01 from the saved logs pa-retry.txt, pa-round3.txt and the raw pages in pa/raw/; nothing else
 is claimed here.
-  * robots.txt has "Disallow: /cfdocs/" and "Disallow: /legislation/bills/*" (under a UserWay scanner agent)
+  * robots.txt has "Disallow: /cfdocs/" and "Disallow: /legislation/bills/*" (both under a UserWay scanner agent, not under "*")
     and no rule and no Crawl-delay for /statutes/. The 2 second interval is this adapter's own choice.
   * The Legal Notices page (/legal) says the site and all information on it is "an information service only",
     "not intended to replace official versions of the same information" and presented "AS IS without
@@ -55,7 +55,7 @@ SOURCE = Source(
             "content=\"Copyright 2026\"> in the page head",
     commercial_use=None, ai_use=None, auth="none",
     rate_limit="robots.txt has no rule or Crawl-delay for /statutes/ (it disallows /cfdocs/ and "
-               "/legislation/bills/*); 2 seconds between requests is this adapter's own choice; no 429 seen in "
+               "/legislation/bills/* under a UserWay scanner agent, not under '*'); 2 seconds between requests is this adapter's own choice; no 429 seen in "
                "the 11 requests of the 2026-12 check log",
     terms_url=f"https://{HOST}/legal",
     warning="This is the General Assembly's online text of the Pennsylvania Consolidated Statutes. The site says "

@@ -31,6 +31,14 @@ def _warnings(j: Jurisdiction, kind: str) -> list[str]:
     return out
 
 
+def _continued(j: Jurisdiction, kind: str, out: str, offset: int) -> str:
+    """A page after the first drops the head; sources with repeat_warning keep their warning on it."""
+    if not int(offset) or out.startswith("Bad request:"):
+        return out
+    ws = [f"> ⚠ {s.name}: {s.warning}" for s in j.sources if s.repeat_warning and s.warning and kind in s.covers]
+    return "\n".join(ws) + "\n\n" + out if ws else out
+
+
 def _header(j: Jurisdiction, kind: str, noun: str, query: str, r: Results, limit: int, page_no: int) -> str:
     """The first line. Never reads as a definitive count when the source gave none, as a
     keyword match when the keyword was ignored, or as a firm zero when the adapter explains it."""
@@ -112,7 +120,7 @@ def decision(j: Jurisdiction, d: Decision, *, max_chars: int, offset: int) -> st
     if d.summary:
         head.append(f"\n## Summary\n\n{d.summary}")
     body = "\n".join(head) + "\n\n## Text\n\n" + d.text
-    return page(body, offset, max_chars)
+    return _continued(j, "caselaw", page(body, offset, max_chars), offset)
 
 
 def legislation_results(j: Jurisdiction, query: str, r: Results, *, limit: int, page_no: int) -> str:
@@ -226,4 +234,4 @@ def law_text(j: Jurisdiction, t: LawText, *, max_chars: int, offset: int) -> str
                     ("Text as of", t.as_of)])
     head += _facts(list(t.metadata.items()))
     head.append(f"- Source: {t.url}")
-    return page("\n".join(head) + "\n\n" + t.text, offset, max_chars)
+    return _continued(j, "legislation", page("\n".join(head) + "\n\n" + t.text, offset, max_chars), offset)

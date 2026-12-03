@@ -8,7 +8,7 @@ Peaaegu iga Fontese allikas töötab ilma võtmeta. Neli vajavad tasuta võtit:
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Prantsusmaa: Judilibre (kohtulahendid) ja Légifrance (õigusaktid) | Prantsusmaa on välja lülitatud. `list_jurisdictions` näitab seda mitteaktiivsena. |
 | `WLM_US_GOVINFO_KEY` | Ameerika Ühendriigid: govinfo otsing (föderaalkohtute lahendid, Statutes at Large, public laws) | Fontes kasutab jagatud `DEMO_KEY`-d: umbes 10 otsingut päevas IP-aadressi kohta. Teadaoleva lahendi avamine ja US Code ei vaja võtit. |
-| `WLM_US_COURTLISTENER_KEY` | USA osariikide kohtud (`us-states`): kõigi 50 osariigi ja DC ülemkohtute ja apellatsioonikohtute otsused, CourtListenerist | CourtListeneri otsused on välja lülitatud (`list_jurisdictions` näitab neid mitteaktiivsena). Illinoisi, South Dakota, Washington, West Virginia ja Virginia kohtud ning vanemad otsused Lexifina registrist vastavad endiselt. |
+| `WLM_US_COURTLISTENER_KEY` | USA osariikide kohtud (`us-states`): kõigi 50 osariigi ja DC ülemkohtute ja apellatsioonikohtute otsused, CourtListenerist | CourtListeneri otsused on välja lülitatud (`list_jurisdictions` näitab neid mitteaktiivsena). Illinoisi, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Columbia ringkond, Colorado, Connecticut, Ohio, Wyoming ja Delaware kohtud ning vanemad otsused Lexifina registrist vastavad endiselt. |
 | `WLM_NZ_LEGISLATION_KEY` | Uus-Meremaa: Parliamentary Counsel Office'i õigusaktid (legislation.govt.nz), ametlik väljaandja | Uus-Meremaad vastatakse endiselt Lexifina registri põhjal, nagu varem (see ei ole ametlik väljaandja ja võib jääda maha). |
 | `WLM_NZ_OPENLAW_KEY` | Uus-Meremaa kohtulahendid allikast OpenLaw NZ (mitteametlik; kehtivad OpenLaw tingimused; mittekommertsiaalne kasutus). Koopia lõpeb 2024. aasta jaanuaris (ACC-kaebused ringkonnakohtus: 2019. aasta august) | Uus-Meremaa kohtulahendid on välja lülitatud. |
 | `WLM_US_NY_KEY` | New Yorgi seadused (NYS Laws) saidilt NY Senate Open Legislation, legislation.nysenate.gov | New Yorgi seadusi vastatakse endiselt Lexifina registri põhjal (mitte ametlik väljaandja ja võib jääda maha). |
@@ -177,7 +177,7 @@ Tühi väärtus tähendab, et võtit pole.
 See ei ole API-võti ja paigaldaja seda ei määra. **Määrake see ainult siis, kui teil endal on
 see luba.**
 
-Mõned allikad on vaikimisi välja lülitatud, sest nende tingimused, või veebilehe robots.txt, keelavad automatiseeritud kasutamise ilma
+Mõned allikad on vaikimisi välja lülitatud, sest nende kirjalikud tingimused keelavad automatiseeritud kasutamise ilma
 loata. Kui teil on avaldaja luba, lülitage allikas sisse, lisades selle koodi muutujasse
 `WLM_PERMITTED`, komadega eraldatult, plokis `env`: `"WLM_PERMITTED": "in,de"`.
 
@@ -192,5 +192,5 @@ loata. Kui teil on avaldaja luba, lülitage allikas sisse, lisades selle koodi m
 | `mu` | Mauritius: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapur: kohtuotsused (elitigation.sg) |
 
-Ilma loata ütleb Fontes: `Off by default (<code>): the terms or robots.txt of ... forbid
+Ilma loata ütleb Fontes: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

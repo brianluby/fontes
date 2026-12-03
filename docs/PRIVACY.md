@@ -36,7 +36,7 @@ a note if you write one. Do not put client details in the note. To support this,
 the last error on your computer (`last-error.json` in its cache folder, replaced each time);
 it is never sent on its own.
 
-**4. Lexifina (on by default).** `get_law_on_date`, `get_law_history`, the 91 countries and India's Acts
+**4. Lexifina (on by default).** `get_law_on_date`, `get_law_history`, the 86 countries and India's Acts
 are read through Lexifina's record of the law, so they go to Lexifina as well as, or instead of, the official site. Your search words, citations and
 dates go to Lexifina's free server, `global-law.lexifina.com`, which is run by Lexifina, not by the
 Fontes developers. Lexifina documents that its server logs which tool was called and how long it

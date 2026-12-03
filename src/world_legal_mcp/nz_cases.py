@@ -332,6 +332,9 @@ async def _search(query: str, *, limit: int, page: int) -> Results:
         note = NOTICE
         if not hits:
             note = f"No case with the citation {cite[0]} in OpenLaw's copy (that is not a finding that none exists). " + note
+        if page > 1:
+            return Results(items=[], total=len(hits), note="No more results: a citation matches one case, "
+                           "shown on page 1. " + note)
         return Results(items=hits[:max(1, limit)], total=len(hits), note=note)
     act = _by_act(q)
     if not act:

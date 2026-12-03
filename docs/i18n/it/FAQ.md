@@ -6,8 +6,8 @@
 
 Un server MCP gratuito e open source (Apache 2.0). Consente a qualsiasi app che parli il Model
 Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI e altre) di cercare decisioni
-giudiziarie e normativa in tempo reale dai siti web giudiziari e istituzionali in 125 giurisdizioni e
-corti internazionali, più altri 91 paesi tramite la raccolta di Lexifina (vedi sotto). Ogni risultato
+giudiziarie e normativa in tempo reale dai siti web giudiziari e istituzionali in 130 giurisdizioni e
+corti internazionali, più altri 86 paesi tramite la raccolta di Lexifina (vedi sotto). Ogni risultato
 indica la sua fonte e rimanda all'originale.
 
 ## I testi sono ufficiali?
@@ -27,11 +27,11 @@ giurisdizione.
 
 ## Quali giurisdizioni copre, e in che misura?
 
-125 adattatori: 108 Stati membri dell'ONU, Hong Kong, Kosovo, Palestina, Taiwan, le DIFC Courts, i tribunali statali degli Stati Uniti e 11
+130 adattatori: 113 Stati membri dell'ONU, Hong Kong, Kosovo, Palestina, Taiwan, le DIFC Courts, i tribunali statali degli Stati Uniti e 11
 corti e organismi internazionali (come la Corte europea dei diritti dell'uomo, l'UE, la CIG e l'OMC).
 
 La copertura varia molto. Secondo un criterio rigoroso (la giurisprudenza della corte suprema della
-giurisdizione ordinaria, oppure la costituzione e le leggi, coperte integralmente), 72 su 125 risultano
+giurisdizione ordinaria, oppure la costituzione e le leggi, coperte integralmente), 72 su 130 risultano
 coperte. [COVERAGE.md](../../COVERAGE.md) indica, per ogni giurisdizione, che cosa Fontes copre, che
 cosa non copre e perché.
 
@@ -46,7 +46,7 @@ Per quasi tutte le giurisdizioni, no. Alcune fonti richiedono una chiave gratuit
 - **Stati Uniti:** facoltativa. La ricerca nella giurisprudenza funziona senza chiave, ma la chiave
   dimostrativa condivisa consente solo circa 10 ricerche al giorno per indirizzo IP. Una chiave
   gratuita di api.data.gov in `WLM_US_GOVINFO_KEY` aumenta questo limite.
-- **Tribunali statali degli Stati Uniti:** in parte. Le sentenze delle corti supreme e d'appello statali (`us-states`) arrivano da CourtListener quando imposta `WLM_US_COURTLISTENER_KEY` con il Suo token API gratuito. Illinois, South Dakota, Washington, West Virginia e Virginia vengono letti in tempo reale dai siti dei tribunali, e le decisioni più vecchie vengono dalla raccolta di Lexifina, senza chiave. CourtListener è gestito da Free Law Project, un'organizzazione senza scopo di lucro; non è una fonte ufficiale, e ogni risposta lo dichiara.
+- **Tribunali statali degli Stati Uniti:** in parte. Le sentenze delle corti supreme e d'appello statali (`us-states`) arrivano da CourtListener quando imposta `WLM_US_COURTLISTENER_KEY` con il Suo token API gratuito. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, Nuovo Messico, Rhode Island, Distretto di Columbia, Colorado, Connecticut, Ohio, Wyoming e Delaware vengono letti in tempo reale dai siti dei tribunali, e le decisioni più vecchie vengono dalla raccolta di Lexifina, senza chiave. CourtListener è gestito da Free Law Project, un'organizzazione senza scopo di lucro; non è una fonte ufficiale, e ogni risposta lo dichiara.
 - **Nuova Zelanda:** facoltativa. Senza chiave, la normativa della Nuova Zelanda risponde ancora dalla raccolta di Lexifina, come prima. Con `WLM_NZ_LEGISLATION_KEY` (la Sua chiave gratuita personale del Parliamentary Counsel Office, da richiedere scrivendo a contact@pco.govt.nz), Fontes la legge da legislation.govt.nz. La chiave è personale e viene inviata solo a quel sito e alle sue API.
 - **Sentenze della Nuova Zelanda:** facoltativa. Con `WLM_NZ_OPENLAW_KEY` (la vostra chiave gratuita da https://www.openlaw.nz/api-key), Fontes può cercare e leggere le sentenze della Nuova Zelanda da OpenLaw NZ. Si applicano i termini di OpenLaw, l'uso è non commerciale e la fonte non è ufficiale. La copia termina a gennaio 2024 (ricorsi ACC presso il District Court: agosto 2019). La chiave viene inviata solo a api.openlaw.nz.
 - **Normativa di New York:** facoltativa. New York richiede una chiave gratuita personale dal sito NY Senate Open Legislation (legislation.nysenate.gov). La imposti come `WLM_US_NY_KEY` e Fontes legge le leggi di New York da quel sito; senza, continuano a rispondere dalla raccolta di Lexifina. La chiave viene inviata nell'indirizzo web a legislation.nysenate.gov, l'unico metodo documentato dell'API, e da nessun'altra parte. Il responsabile di Fontes ha letto la pagina dei termini di New York il 2026-12-02 e non vi ha trovato nulla che limiti questo uso.
@@ -67,26 +67,25 @@ Dalla [raccolta di Lexifina](https://github.com/lexifina/global-law), che conser
 Fontes la legge tramite il server gratuito ospitato da Lexifina. Due strumenti la usano:
 `get_law_on_date` (una disposizione come era in vigore a una data, anche passata, con la legge che
 l'ha modificata per ultima) e `get_law_history` (ogni legge che ha modificato una disposizione, oppure
-la modifica parola per parola tra due date). Fontes legge in questo modo altri 91 paesi e territori, solo
-per la normativa (ad esempio Sudafrica, Kenya, Messico, Nuova Zelanda, Russia, Corea del Sud, Belgio,
-Lituania, Ucraina, Malaysia, Thailandia e Arabia Saudita). Sono separati dalle 125 giurisdizioni con
+la modifica parola per parola tra due date). Fontes legge in questo modo altri 86 paesi e territori, solo
+per la normativa (ad esempio Ghana, Kenya, Sri Lanka, Kazakistan, Russia, Corea del Sud, Belgio,
+Lituania, Ucraina, Malaysia, Thailandia e Arabia Saudita). Sono separati dalle 130 giurisdizioni con
 copertura ufficiale in tempo reale, e la copertura di ciascun paese varia molto (il registro nazionale del
 Kenya contiene 9 atti). Anche gli atti dell'India provengono dalla raccolta di Lexifina, perché le
 condizioni di India Code vietano l'accesso automatizzato; le sue sentenze della Corte suprema sono in tempo
 reale.
 
 Lexifina non è l'editore ufficiale, e la sua raccolta non è in tempo reale: Lexifina ricontrolla ogni paese
-di tanto in tanto, e il suo stesso rapporto del 2026-11-26 contava 338 dei 383 corpus normativi nazionali
-come non verificati negli ultimi 7 giorni. Ogni risposta indica Lexifina come fonte, rimanda alla pagina
+di tanto in tanto. Ogni risposta indica Lexifina come fonte, rimanda alla pagina
 dell'editore ufficiale e dice fino a dove arriva la raccolta.
 
 Lexifina ritiene che i testi giuridici ufficiali non siano protetti da copyright, quindi in alcuni paesi copia
-siti i cui termini o robots.txt Fontes stesso rispetta. Fontes continua a rispettare il robots.txt delle pagine web e i termini di ogni fonte per tutto ciò che
-recupera direttamente; ciò che passa da Lexifina segue il giudizio di Lexifina, registrato per paese nei suoi
-repository. Alcuni editori limitano l'uso (quello del Kenya è CC BY-NC). Le Sue parole di ricerca, le citazioni
-e le date vanno al server di Lexifina per questi strumenti e paesi. Imposti `WLM_LEXIFINA=0` per disattivarlo.
-Il server gratuito consente 60 chiamate al minuto e 10.000 al giorno per indirizzo IP; nessuna chiave né
-account. Fontes non è affiliato a Lexifina.
+siti i cui termini vietano a Fontes di usarli. Fontes rispetta i termini scritti e i limiti di richiesta di
+ogni fonte per tutto ciò che recupera direttamente; ciò che passa da Lexifina segue il giudizio di Lexifina,
+registrato per paese nei suoi repository. Alcuni editori limitano l'uso (quello del Kenya è CC BY-NC). Le Sue
+parole di ricerca, le citazioni e le date vanno al server di Lexifina per questi strumenti e paesi. Imposti
+`WLM_LEXIFINA=0` per disattivarlo. Il server gratuito consente 60 chiamate al minuto e 10.000 al giorno per
+indirizzo IP; nessuna chiave né account. Fontes non è affiliato a Lexifina.
 
 ## Che cosa lascia il mio computer?
 

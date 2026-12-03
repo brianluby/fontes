@@ -8,7 +8,7 @@ Fontes のほとんどすべての情報源はキーなしで動作します。�
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | フランス: Judilibre（裁判例）と Légifrance（法令） | フランスはオフです。`list_jurisdictions` では無効と表示されます。 |
 | `WLM_US_GOVINFO_KEY` | 米国: govinfo 検索（連邦裁判所の判決意見、Statutes at Large、公法） | Fontes は共有の `DEMO_KEY` を使います: IP アドレスごとに 1 日約 10 回の検索。既知の裁判例と US Code を開くのにキーは不要です。 |
-| `WLM_US_COURTLISTENER_KEY` | 米国の州裁判所（`us-states`）: 50 州すべてと DC の最高裁判所・控訴裁判所の判決意見（CourtListener 提供） | CourtListener の判決意見はオフです（`list_jurisdictions` では無効と表示されます）。Illinois、South Dakota、Washington、West Virginia、Virginia の裁判所、および Lexifina の記録による古い判例は引き続き回答します。 |
+| `WLM_US_COURTLISTENER_KEY` | 米国の州裁判所（`us-states`）: 50 州すべてと DC の最高裁判所・控訴裁判所の判決意見（CourtListener 提供） | CourtListener の判決意見はオフです（`list_jurisdictions` では無効と表示されます）。Illinois、South Dakota、Washington、West Virginia、Virginia、モンタナ、メイン、アイオワ、ニューメキシコ、ロードアイランド、コロンビア特別区、コロラド、コネチカット、オハイオ、ワイオミング、デラウェアの裁判所、および Lexifina の記録による古い判例は引き続き回答します。 |
 | `WLM_NZ_LEGISLATION_KEY` | ニュージーランド: Parliamentary Counsel Office による法令（legislation.govt.nz、公式の発行元） | ニュージーランドは従来どおり Lexifina の記録から回答します（公式の発行元ではなく、遅れることがあります）。 |
 | `WLM_NZ_OPENLAW_KEY` | OpenLaw NZ によるニュージーランドの裁判所判決（非公式。OpenLaw の利用規約が適用。非商用利用に限る）。このコピーは2024年1月で終わります（地方裁判所での ACC 控訴：2019年8月） | ニュージーランドの裁判所判決はオフです。 |
 | `WLM_US_NY_KEY` | NY Senate Open Legislation サイト（legislation.nysenate.gov）からのニューヨークの法令（NYS Laws） | ニューヨークの制定法は従来どおり Lexifina の記録から回答します（公式の発行元ではなく、遅れることがあります）。 |
@@ -181,7 +181,7 @@ CourtListener は [Free Law Project](https://free.law) が運営しています�
 これは API キーではなく、インストーラーでは設定されません。**その許可をあなた自身が得ている場合にのみ
 設定してください。**
 
-一部の情報源は、利用条件、またはウェブページの robots.txt が許可のない自動利用を禁じているため、デフォルトでオフです。
+一部の情報源は、書面による利用条件が許可のない自動利用を禁じているため、デフォルトでオフです。
 発行元から許可を得ている場合は、`env` ブロックの `WLM_PERMITTED` にその情報源のコードをカンマ区切りで
 追加すると、オンになります: `"WLM_PERMITTED": "in,de"`。
 
@@ -196,5 +196,5 @@ CourtListener は [Free Law Project](https://free.law) が運営しています�
 | `mu` | モーリシャス: 最高裁判所（supremecourt.govmu.org） |
 | `sg` | シンガポール: 裁判所の判決（elitigation.sg） |
 
-許可がない場合、Fontes は次のように表示します: `Off by default (<code>): the terms or robots.txt of ... forbid
+許可がない場合、Fontes は次のように表示します: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

@@ -6,8 +6,8 @@
 
 Bepul, ochiq kodli MCP server (Apache 2.0). U Model Context Protocol’ni qoʻllab-quvvatlaydigan
 har qanday ilovaga (Claude, Codex, Cursor, VS Code, Gemini CLI va boshqalar) sud qarorlari va
-qonunchilikni sud va davlat veb-saytlarida jonli qidirish imkonini beradi: 125 ta yurisdiksiya va
-xalqaro sudlarda, shuningdek Lexifina yozuvi orqali yana 91 ta mamlakatda (quyida qarang). Har bir
+qonunchilikni sud va davlat veb-saytlarida jonli qidirish imkonini beradi: 130 ta yurisdiksiya va
+xalqaro sudlarda, shuningdek Lexifina yozuvi orqali yana 86 ta mamlakatda (quyida qarang). Har bir
 natija oʻz manbasini koʻrsatadi va asl nusxaga havola beradi.
 
 ## Matnlar rasmiymi
@@ -25,12 +25,12 @@ keltirishdan oldin rasmiy nashrni tekshiring. [README](README.md#qamrov) dagi qa
 
 ## Qaysi yurisdiksiyalarni qamrab oladi va qanchalik yaxshi
 
-125 ta adapter: BMTning 108 aʼzo davlati, Gonkong, Kosovo, Falastin, Tayvan, DIFC sudlari, AQSh shtatlari sudlari va 11 ta
+130 ta adapter: BMTning 113 aʼzo davlati, Gonkong, Kosovo, Falastin, Tayvan, DIFC sudlari, AQSh shtatlari sudlari va 11 ta
 xalqaro sud va organ (masalan, Inson huquqlari boʻyicha Yevropa sudi, Yevropa Ittifoqi, Xalqaro
 sud va Jahon savdo tashkiloti).
 
 Qamrov keskin farq qiladi. Qatʼiy qoidaga koʻra (umumiy yurisdiksiyadagi eng yuqori sudning
-pretsedent qarorlari yoki konstitutsiya va asosiy hujjatlar toʻliq qamrab olingan) 125 tadan 72
+pretsedent qarorlari yoki konstitutsiya va asosiy hujjatlar toʻliq qamrab olingan) 130 tadan 72
 tasi qamrab olingan hisoblanadi. [COVERAGE.md](../../COVERAGE.md) har bir yurisdiksiya uchun
 Fontes nimani qamrab olishi, nimani qamrab olmasligi va nima uchunligini koʻrsatadi.
 
@@ -45,7 +45,7 @@ Deyarli har bir yurisdiksiya uchun yoʻq. Baʼzi manbalar bepul kalit talab qila
 - **Amerika Qoʻshma Shtatlari:** ixtiyoriy. Sud amaliyoti qidiruvi kalitsiz ham ishlaydi, lekin
   umumiy namoyish kaliti har bir IP manzil uchun kuniga taxminan 10 ta qidiruvga ruxsat beradi.
   `WLM_US_GOVINFO_KEY` dagi bepul api.data.gov kaliti bu cheklovni oshiradi.
-- **AQSh shtatlari sudlari:** qisman. Shtatlarning oliy va apellyatsiya sudlari qarorlari (`us-states`) `WLM_US_COURTLISTENER_KEY` ni oʻzingizning bepul API tokeningizga oʻrnatganingizdan soʻng CourtListener’dan keladi. Illinoys, Janubiy Dakota, Washington, West Virginia va Virginia sudlari toʻgʻridan-toʻgʻri sudlarning saytlaridan oʻqiladi, eski qarorlar esa kalitsiz Lexifina yozuvidan keladi. CourtListener’ni notijorat tashkilot Free Law Project yuritadi; u rasmiy manba emas va har bir javob buni bildiradi.
+- **AQSh shtatlari sudlari:** qisman. Shtatlarning oliy va apellyatsiya sudlari qarorlari (`us-states`) `WLM_US_COURTLISTENER_KEY` ni oʻzingizning bepul API tokeningizga oʻrnatganingizdan soʻng CourtListener’dan keladi. Illinoys, Janubiy Dakota, Washington, West Virginia, Virginia, Montana, Men, Ayova, Nyu-Meksiko, Rod-Aylend, Kolumbiya okrugi, Kolorado, Konnektikut, Ogayo, Vayoming va Delaver sudlari toʻgʻridan-toʻgʻri sudlarning saytlaridan oʻqiladi, eski qarorlar esa kalitsiz Lexifina yozuvidan keladi. CourtListener’ni notijorat tashkilot Free Law Project yuritadi; u rasmiy manba emas va har bir javob buni bildiradi.
 - **Yangi Zelandiya:** ixtiyoriy. Kalitsiz, Yangi Zelandiya qonunchiligi oldingidek Lexifina yozuvidan javob beradi. `WLM_NZ_LEGISLATION_KEY` bilan (Parliamentary Counsel Office dan oʻzingizning bepul kalitingiz, contact@pco.govt.nz ga elektron pochta orqali), Fontes uni legislation.govt.nz dan oʻqiydi. Kalit shaxsiy va faqat oʻsha saytga va uning API siga yuboriladi.
 - **Yangi Zelandiya, sud qarorlari:** ixtiyoriy. `WLM_NZ_OPENLAW_KEY` bilan (https://www.openlaw.nz/api-key dan oʻzingizning bepul kalitingiz), Fontes Yangi Zelandiya sud qarorlarini OpenLaw NZ dan qidirishi va oʻqishi mumkin. OpenLaw shartlari qoʻllaniladi, foydalanish tijorat maqsadida emas va manba rasmiy emas. Nusxa 2024-yil yanvarida tugaydi (District Court dagi ACC apellyatsiyalari: 2019-yil avgust). Kalit faqat api.openlaw.nz ga yuboriladi.
 - **Nyu-York qonunchiligi:** ixtiyoriy. Nyu-York uchun NY Senate Open Legislation saytidan (legislation.nysenate.gov) oʻzingizning bepul kalitingiz kerak. Uni `WLM_US_NY_KEY` sifatida sozlang, shunda Fontes Nyu-York qonunlarini oʻsha saytdan oʻqiydi; kalitsiz ular hali ham Lexifina yozuvidan javob beradi. Kalit veb-manzilda legislation.nysenate.gov ga yuboriladi, bu API ning yagona hujjatlashtirilgan usuli, boshqa joyga emas. Fontes mas'ul shaxsi 2026-12-02 kuni Nyu-Yorkning shartlar sahifasini oʻqidi va bu foydalanishni cheklaydigan hech narsa topmadi.
@@ -65,21 +65,20 @@ sifatida saqlaydi: har bir oʻzgarish kuchga kirgan kunga qoʻyilgan commit sifa
 uni Lexifina’ning bepul xostlangan serveri orqali oʻqiydi. Ikkita vosita undan foydalanadi:
 `get_law_on_date` (qoidaning sana boʻyicha, oʻtmishdagi sanada ham kuchda boʻlgan matni va uni oxirgi
 marta oʻzgartirgan qonun) va `get_law_history` (normani oʻzgartirgan har bir qonun yoki ikki sana
-orasidagi soʻzma-soʻz oʻzgarish). Fontes yana 91 ta mamlakat va hududni shu usulda oʻqiydi, faqat
-qonunchilik uchun (masalan, Janubiy Afrika, Keniya, Meksika, Yangi Zelandiya, Rossiya, Janubiy Koreya,
+orasidagi soʻzma-soʻz oʻzgarish). Fontes yana 86 ta mamlakat va hududni shu usulda oʻqiydi, faqat
+qonunchilik uchun (masalan, Gana, Keniya, Shri-Lanka, Qozogʻiston, Rossiya, Janubiy Koreya,
 Belgiya, Litva, Ukraina, Malayziya, Tailand va Saudiya Arabistoni). Ular jonli rasmiy qamrovga ega
-125 ta adapterdan alohida, va mamlakatlar boʻyicha qamrov keskin farq qiladi (Keniyaning milliy
+130 ta adapterdan alohida, va mamlakatlar boʻyicha qamrov keskin farq qiladi (Keniyaning milliy
 yozuvida 9 ta akt bor). Hindistonning qonunlari ham Lexifina yozuvidan olinadi, chunki India Code
 shartlari avtomatlashtirilgan kirishni taqiqlaydi; uning Oliy sud hukmlari esa jonli.
 
 Lexifina rasmiy nashriyotchi emas va uning yozuvi jonli emas: Lexifina har bir mamlakatni vaqti-vaqti
-bilan qayta tekshiradi, uning 2026-yil 26-noyabrdagi hisobotida 383 ta milliy qonun organidan 338 tasi
-oxirgi 7 kun ichida tekshirilmagan deb sanalgan. Har bir javobda manba sifatida Lexifina nomi
+bilan qayta tekshiradi. Har bir javobda manba sifatida Lexifina nomi
 koʻrsatiladi, rasmiy nashriyotchi sahifasiga havola beriladi va yozuv qay darajada toʻliqligi aytiladi.
 
 Lexifina rasmiy huquqiy matnlar mualliflik huquqi bilan himoyalanmagan deb hisoblaydi, shuning uchun
-baʼzi mamlakatlarda Fontes oʻzi hurmat qiladigan shartlari yoki robots.txt boʻlgan saytlardan nusxa
-koʻchiradi. Fontes veb-sahifalar uchun robots.txt ni, oʻzi oladigan hamma narsa uchun esa har bir manba shartlarini hurmat qilishda davom etadi; Lexifina orqali
+baʼzi mamlakatlarda Fontes’dan foydalanishni taqiqlaydigan shartlari bor saytlardan nusxa
+koʻchiradi. Fontes oʻzi oladigan hamma narsa uchun esa har bir manbaning yozma shartlari va soʻrovlar cheklovlarini saqlaydi; Lexifina orqali
 kelganlar esa Lexifina’ning oʻz huquqiy xulosasiga amal qiladi, u har bir mamlakat uchun uning
 omborlarida qayd etilgan. Baʼzilari foydalanishni cheklaydi (Keniya nashriyotchisi: CC BY-NC). Bu
 hollarda qidiruv soʻzlaringiz, iqtiboslaringiz va sanalaringiz Lexifina serveriga yuboriladi.

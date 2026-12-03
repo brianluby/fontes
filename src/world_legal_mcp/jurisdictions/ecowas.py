@@ -386,7 +386,7 @@ class ECOWAS(Jurisdiction):
                      "indicated (Legal Notice); robots.txt Content-Signal search=yes, ai-train=no, "
                      "use=reference"),
             commercial_use=None,   # terms allow reuse with credit; silent on commercial use
-            ai_use=False,          # robots.txt content signal ai-train=no (ai-input not set)
+            ai_use=None,           # AI opt-out only in robots.txt (ai-train=no): recorded in licence/warning, not applied
             auth="none",
             rate_limit=("unknown; 1 s spacing, decision list (21 requests) cached in memory 12 h; "
                         "no 429 seen in ~110 requests (2026-11-06)"),
@@ -403,7 +403,7 @@ class ECOWAS(Jurisdiction):
                      "indicated (Legal Notice); robots.txt Content-Signal search=yes, ai-train=no, "
                      "use=reference"),
             commercial_use=None,
-            ai_use=False,
+            ai_use=None,           # AI opt-out only in robots.txt: recorded, not applied
             auth="none",
             rate_limit=("same host as the decision list (1 s spacing); one 3-7 MB PDF per volume, "
                         "2 volumes kept in memory; no 429 seen (2026-11-10)"),

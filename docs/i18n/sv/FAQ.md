@@ -6,7 +6,7 @@
 
 En kostnadsfri MCP-server med öppen källkod (Apache 2.0). Den låter alla appar som talar Model Context
 Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI med flera) söka i domstolsavgöranden och
-lagstiftning direkt på domstolars och myndigheters webbplatser i 125 jurisdiktioner och internationella domstolar, plus 91 fler länder genom Lexifinas register (se nedan). Varje resultat anger sin källa och länkar till originalet.
+lagstiftning direkt på domstolars och myndigheters webbplatser i 130 jurisdiktioner och internationella domstolar, plus 86 fler länder genom Lexifinas register (se nedan). Varje resultat anger sin källa och länkar till originalet.
 
 ## Är texterna officiella?
 
@@ -24,11 +24,11 @@ du citerar något, kontrollera den officiella publiceringen. Täckningstabellen 
 
 ## Vilka jurisdiktioner täcker det, och hur väl?
 
-125 adaptrar: 108 FN-medlemsstater, Hongkong, Kosovo, Palestina, Taiwan, DIFC Courts, de amerikanska delstatsdomstolarna och 11 internationella domstolar och organ (som Europeiska domstolen för de mänskliga rättigheterna, EU,
+130 adaptrar: 113 FN-medlemsstater, Hongkong, Kosovo, Palestina, Taiwan, DIFC Courts, de amerikanska delstatsdomstolarna och 11 internationella domstolar och organ (som Europeiska domstolen för de mänskliga rättigheterna, EU,
 ICJ och WTO).
 
 Täckningen skiljer sig mycket. Enligt en strikt regel (den högsta allmänna domstolens prejudikat, eller
-grundlagen och de primära lagarna, nådda fullständigt) räknas 72 av de 125 som täckta.
+grundlagen och de primära lagarna, nådda fullständigt) räknas 72 av de 130 som täckta.
 [COVERAGE.md](../../COVERAGE.md) anger för varje jurisdiktion vad Fontes når, vad det inte når
 och varför.
 
@@ -42,7 +42,7 @@ För nästan alla jurisdiktioner, nej. Vissa källor kräver en kostnadsfri nyck
 - **USA:** valfritt. Sökning i rättspraxis fungerar utan nyckel, men den delade demonyckeln
   tillåter bara omkring 10 sökningar om dagen per IP-adress. En kostnadsfri api.data.gov-nyckel i
   `WLM_US_GOVINFO_KEY` höjer gränsen.
-- **USA:s delstatsdomstolar:** delvis. Yttranden från delstaternas högsta och appellationsdomstolar (`us-states`) hämtas från CourtListener när du anger din egen kostnadsfria API-token i `WLM_US_COURTLISTENER_KEY`. Domstolarna i Illinois, South Dakota, Washington, West Virginia och Virginia läses direkt från domstolarnas webbplatser, och äldre avgöranden kommer från Lexifinas register, utan nyckel. CourtListener drivs av den ideella organisationen Free Law Project; det är ingen officiell källa, och varje svar anger detta.
+- **USA:s delstatsdomstolar:** delvis. Yttranden från delstaternas högsta och appellationsdomstolar (`us-states`) hämtas från CourtListener när du anger din egen kostnadsfria API-token i `WLM_US_COURTLISTENER_KEY`. Domstolarna i Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, District of Columbia, Colorado, Connecticut, Ohio, Wyoming och Delaware läses direkt från domstolarnas webbplatser, och äldre avgöranden kommer från Lexifinas register, utan nyckel. CourtListener drivs av den ideella organisationen Free Law Project; det är ingen officiell källa, och varje svar anger detta.
 - **Nya Zeeland:** valfritt. Utan nyckel svarar Nya Zeelands lagstiftning fortfarande från Lexifinas lagregister, som förut. Med `WLM_NZ_LEGISLATION_KEY` (din egen kostnadsfria nyckel från Parliamentary Counsel Office, via e-post till contact@pco.govt.nz) läser Fontes den från legislation.govt.nz. Nyckeln är personlig och skickas bara till den webbplatsen och dess API.
 - **Nya Zeeland, domstolsavgöranden:** valfritt. Med `WLM_NZ_OPENLAW_KEY` (din egen kostnadsfria nyckel från https://www.openlaw.nz/api-key) kan Fontes söka efter och läsa domstolsavgöranden från Nya Zeeland från OpenLaw NZ. OpenLaws villkor gäller, användningen är icke-kommersiell och källan är inte officiell. Kopian slutar i januari 2024 (ACC-överklaganden i District Court: augusti 2019). Nyckeln skickas bara till api.openlaw.nz.
 - **New York-lagstiftning:** valfritt. New York behöver en egen gratis nyckel från webbplatsen NY Senate Open Legislation (legislation.nysenate.gov). Ange den som `WLM_US_NY_KEY` så läser Fontes New York-lagar från den webbplatsen; utan den svarar de fortfarande från Lexifinas register. Nyckeln skickas i webbadressen till legislation.nysenate.gov, API:ts enda dokumenterade metod, och ingen annanstans. Fontes underhållare läste New Yorks villkorssida den 2026-12-02 och hittade inget som begränsar denna användning.
@@ -57,11 +57,11 @@ utgivarens tillstånd gör det (ange då `WLM_PERMITTED=<codes>`).
 
 ## Var kommer de äldre versionerna och de extra länderna ifrån?
 
-Från [Lexifina](https://github.com/lexifina/global-law), som behåller lagen i ungefär 200 länder som git-historik: varje ändring är en commit daterad den dag den trädde i kraft. Fontes läser den via Lexifinas kostnadsfria hostade server. Två verktyg använder den: `get_law_on_date` (en bestämmelse så som den gällde på ett datum, även i det förflutna, med lagen som senast ändrade den) och `get_law_history` (varje lag som ändrade en bestämmelse, eller den ordagranna ändringen mellan två datum). Fontes läser även 91 fler länder och territorier på detta sätt, enbart för lagstiftning (till exempel Sydafrika, Kenya, Mexiko, Nya Zeeland, Ryssland, Sydkorea, Belgien, Litauen, Ukraina, Malaysia, Thailand och Saudiarabien). De är separata från de 125 adaptrarna med direkt officiell täckning, och täckningen per land varierar mycket (Kenyas nationella register innehåller 9 lagar). Indiens lagar kommer också från Lexifinas register, eftersom India Codes villkor förbjuder automatiserad åtkomst; dess domar från högsta domstolen hämtas direkt.
+Från [Lexifina](https://github.com/lexifina/global-law), som behåller lagen i ungefär 200 länder som git-historik: varje ändring är en commit daterad den dag den trädde i kraft. Fontes läser den via Lexifinas kostnadsfria hostade server. Två verktyg använder den: `get_law_on_date` (en bestämmelse så som den gällde på ett datum, även i det förflutna, med lagen som senast ändrade den) och `get_law_history` (varje lag som ändrade en bestämmelse, eller den ordagranna ändringen mellan två datum). Fontes läser även 86 fler länder och territorier på detta sätt, enbart för lagstiftning (till exempel Ghana, Kenya, Sri Lanka, Kazakstan, Ryssland, Sydkorea, Belgien, Litauen, Ukraina, Malaysia, Thailand och Saudiarabien). De är separata från de 130 adaptrarna med direkt officiell täckning, och täckningen per land varierar mycket (Kenyas nationella register innehåller 9 lagar). Indiens lagar kommer också från Lexifinas register, eftersom India Codes villkor förbjuder automatiserad åtkomst; dess domar från högsta domstolen hämtas direkt.
 
-Lexifina är inte den officiella utgivaren, och dess register är inte löpande: Lexifina kontrollerar varje land mot sin officiella källa från tid till annan, och dess egen rapport från 2026-11-26 räknade 338 av 383 nationella lagsamlingar som inte kontrollerade under de senaste 7 dagarna. Varje svar anger Lexifina som källa, länkar till den officiella utgivarens sida och anger hur långt registret når.
+Lexifina är inte den officiella utgivaren, och dess register är inte löpande: Lexifina kontrollerar varje land mot sin officiella källa från tid till annan. Varje svar anger Lexifina som källa, länkar till den officiella utgivarens sida och anger hur långt registret når.
 
-Lexifinas källpolicy skiljer sig från Fontes. Den anser att officiella rättstexter inte omfattas av upphovsrätt, och därför kopierar den i vissa länder webbplatser vars villkor eller robots.txt Fontes själv respekterar (ibland via Internet Archives kopior). Fontes respekterar fortfarande robots.txt för webbsidor och varje källas villkor för allt det hämtar själv; det som kommer via Lexifina följer Lexifinas egen juridiska bedömning, som registreras per land i dess arkiv. Några begränsar användningen (Kenyas utgivare: CC BY-NC).
+Lexifina anser att officiella rättstexter inte skyddas av upphovsrätt, så i vissa länder kopierar den webbplatser vars villkor hindrar Fontes från att använda dem. Fontes följer varje källas skriftliga användarvillkor och hastighetsgränser för allt det hämtar själv; det som kommer via Lexifina följer Lexifinas egen bedömning, registrerad per land i deras arkiv. Några begränsar användningen (utgivaren för Kenya: CC BY-NC). Dina sökord, citat och datum går för dessa till Lexifinas server. Sätt `WLM_LEXIFINA=0` för att stänga av det. Den kostnadsfria servern tillåter 60 anrop per minut och 10 000 per dygn och internetadress; ingen nyckel eller konto krävs. Fontes är inte kopplat till Lexifina.
 
 Dina sökord, citat och datum går till Lexifinas server (`global-law.lexifina.com`) för dessa. Ange `WLM_LEXIFINA=0` för att stänga av det. Ingen nyckel eller konto krävs. Den kostnadsfria servern tillåter 60 anrop per minut och 10 000 per dag och internetadress. Fontes är inte anknutet till Lexifina.
 

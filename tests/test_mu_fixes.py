@@ -85,3 +85,72 @@ async def test_local_search_note_warns_no_status(monkeypatch):
     monkeypatch.setattr(mu, "_index", idx)
     r = await mu.Mauritius().search_legislation("data protection act", filters={"type": "revised"})
     assert "No in-force status" in r.note and "repealed" in r.note
+
+
+# Both sentences copied character-for-character from https://supremecourt.govmu.org/basic-page/4527
+# (Terms and Conditions, 1. Disclaimer and 3. Intellectual property and copyright), fetched 2026-12-03.
+SC_TERMS_URL = "https://supremecourt.govmu.org/basic-page/4527"
+SC_REPRODUCE = ("The copyright protected material may be reproduced free of charge in any format or "
+                "medium provided it is reproduced accurately and not used in a misleading context; "
+                "and the source of the material must be identified and the copyright status "
+                "acknowledged.")
+SC_PERSONAL = ("The Supreme Court of Mauritius website is maintained for your personal use and viewing "
+               "and the decisions of the Supreme Court of Mauritius on this site have been prepared "
+               "for convenience of reference only.")
+
+
+def test_supreme_court_answers_quote_both_terms_sentences_verbatim():
+    from world_legal_mcp import render
+    from world_legal_mcp.models import Decision, LawHit, Results
+    j = mu.Mauritius()
+    outs = [
+        render.caselaw_results(j, "q", Results(items=[DecisionHit(id="2026 INT 291", title="t")], total=None),
+                               limit=10, page_no=1),
+        render.decision(j, Decision(id="2026 INT 291", title="t", text="body", url="u"), max_chars=5000, offset=0),
+        render.legislation_results(j, "q", Results(items=[LawHit(id="x", title="t")], total=None),
+                                   limit=10, page_no=1),
+    ]
+    for out in outs:
+        assert SC_REPRODUCE in out and SC_PERSONAL in out, out[:1500]
+        assert SC_TERMS_URL in out, out[:1500]
+
+
+def _sc_quotes_all(out):
+    assert SC_REPRODUCE in out and SC_PERSONAL in out and SC_TERMS_URL in out, out[:1500]
+
+
+def test_supreme_court_toc_provision_law_text_quote_both_terms_sentences():
+    from world_legal_mcp import render
+    from world_legal_mcp.models import LawText, Provision, Toc, TocEntry
+    j = mu.Mauritius()
+    _sc_quotes_all(render.toc(j, Toc(id="x", title="t", url="u", entries=[TocEntry(title="1. A", provision="1")]),
+                              keyword=None))
+    _sc_quotes_all(render.provision(j, Provision(law_id="x", law_title="t", provision="1", text="x", url="u")))
+    _sc_quotes_all(render.law_text(j, LawText(id="x", title="t", text="x" * 3000, url="u"),
+                                   max_chars=1000, offset=0))
+
+
+def test_supreme_court_continuation_pages_repeat_both_quotes():
+    from world_legal_mcp import render
+    from world_legal_mcp.models import Decision, LawText
+    j = mu.Mauritius()
+    _sc_quotes_all(render.decision(j, Decision(id="d", title="t", text="x" * 5000, url="u"),
+                                   max_chars=1000, offset=2000))
+    _sc_quotes_all(render.law_text(j, LawText(id="x", title="t", text="x" * 5000, url="u"),
+                                   max_chars=1000, offset=2000))
+
+
+def test_other_source_continuation_page_is_unchanged():
+    from world_legal_mcp import render
+    from world_legal_mcp.base import Jurisdiction, Source
+    from world_legal_mcp.models import Decision
+
+    class Other(Jurisdiction):
+        code = "zz"
+        name = "Other"
+        sources = (Source("S", "https://s.example", covers=("caselaw",), warning="SOMEWARNING"),)
+    d = Decision(id="d", title="t", text="x" * 5000, url="u")
+    first = render.decision(Other(), d, max_chars=1000, offset=0)
+    assert "SOMEWARNING" in first
+    cont = render.decision(Other(), d, max_chars=1000, offset=2000)
+    assert cont.startswith("… [continuing from char 2000]") and "SOMEWARNING" not in cont

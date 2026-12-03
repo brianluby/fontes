@@ -75,7 +75,7 @@ SOURCE = Source(
     warning="Title PDFs of the Wyoming Statutes from the Legislative Service Office's site, not the official record by the "
             f"site's own words: \"{DISCLAIMER}\" One title PDF is read per lookup; a section number the PDF text shows "
             "more than once or out of order is refused. This source has no word search.",
-    official=True)
+    official=False)
 
 _NUM = r"[1-9][0-9]*(?:\.[0-9]+)?"
 _ID = re.compile(rf"0?([1-9][0-9]?)(?:-({_NUM}))?")

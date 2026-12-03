@@ -2,6 +2,69 @@
 
 Plain-language notes for each release. Newest first.
 
+## 0.1.8 (2026-12-03)
+
+**New**
+
+- US state statutes read live, with no key, in 30 states (up from 21), and New York with your own key. New this
+  release: Idaho, Illinois, Massachusetts, Michigan, Nebraska, New Jersey, Oregon, Rhode Island and Vermont. Most have
+  no word search; look a section up by its citation.
+- Each answer says what the source says about itself. Idaho, Illinois, Massachusetts, Oregon and Vermont say their text
+  is unofficial. Michigan says its information is not intended to replace official versions. Nebraska calls its site
+  official but points to the printed edition. New Jersey and Rhode Island do not say whether their text is the
+  official version.
+- Citations such as "720 ILCS 5/9-1", "M.G.L. c. 266, s. 30", "12 V.S.A. 512" and Nebraska's "28-3,100" are now found
+  by section number. Idaho needs the title and chapter, for example "Idaho Code Title 18, Chapter 40, 18-4001" or
+  "18/40" as the id; a bare "18-4001" is not found in the live source and is answered from Lexifina's record.
+- Fontes has not tested Idaho live; the site was checked by hand on 2026-12-03.
+- State court opinions read live, with no key, in 17 states (up from 13). New: Ohio (Supreme Court, Courts of Appeals
+  and Court of Claims, 1992 on), Wyoming (Supreme Court only, 2006 on; search matches party names and dockets),
+  Delaware and Arkansas (Supreme Court and Court of Appeals).
+- Delaware: this year's opinions unless you give a year. Search matches party names and the court's summary line, not
+  the full text. The court's site reserves its rights and says its electronic orders can differ from the printed
+  versions; the answer quotes both notices.
+- Arkansas has not been tested live by Fontes; the site was checked by hand on 2026-12-03.
+- Mexico: federal laws, codes and regulations from the Chamber of Deputies (diputados.gob.mx). No case law.
+- Tanzania: Acts of Parliament from the POLIS portal. The list covers Acts 1963-1995 and 2015-2026 as enacted, plus 13
+  Revised Edition chapters; Acts of 1963-1995 are scans with a rough text layer.
+- Zambia: Acts of Parliament from the National Assembly. The site is read slowly, so a search that is not yet cached
+  can stop early and says so; repeat it to continue.
+- South Africa: Acts read live from gov.za, as enacted in the Government Gazette (not consolidated). gov.za's terms
+  allow non-commercial use only; commercial use needs written permission. Consolidated text still comes from
+  Lexifina's record, which is not the official publisher.
+- Italy: Corte costituzionale decisions (sentenze and ordinanze) from the Court's open-data files, licence CC BY-SA 3.0
+  (credit the source and keep the same licence). The files are downloaded once and kept on your disk: about 149 MB for
+  2001 to today, and about 140 MB more for 1956 to 2000. The answer says where.
+- Switzerland: when bger.ch answers a search or a decision with a bot check or refuses the request, Federal Supreme
+  Court decisions come from entscheidsuche.ch, an association's copy, not the court. Every such answer says it is
+  unofficial, how current the copy is, and to check the decision at bger.ch.
+- The README maps now show the new states.
+
+**Changed**
+
+- Fontes no longer follows robots.txt; it keeps each source's written terms and rate limits. Delays between requests
+  still apply, and Fontes still does not get around bot checks or blocks. Each source's notes record what its
+  robots.txt says.
+- Türkiye: GİB tax rulings (court `gib_ozelge`) are read again. Requests to gib.gov.tr go one at a time, at least 1 s
+  apart.
+- Mauritius: subordinate-court judgments and the 2024+ legislation library from supremecourt.govmu.org are on again.
+  Every answer from that site quotes its terms and conditions and its personal-use line.
+- Mozambique: www.ts.gov.mz now shows Fontes a bot check, which Fontes does not bypass. Its Supreme Court and
+  appeal-court judgments and its legislation page cannot be read until it stops, and the answer says so. A search over
+  all courts still returns Conselho Constitucional results.
+- Myanmar: the Union Supreme Court site was rebuilt; Fontes now reads its new list of laws and court procedures.
+- Uruguay: the Poder Judicial has replaced its case-law search with a notice, so the answer says search is
+  unavailable until the new one opens.
+- The README and coverage tables now count 130 jurisdictions with live coverage, up from 125. The four new ones are
+  Mexico, South Africa, Tanzania and Zambia. New Zealand is now counted too, because its legislation is live with your
+  own key.
+- Two more README languages, Swahili and Māori, bring the total to 82. Both are machine-assisted translations, and the
+  installer has both languages too.
+
+**Fixed**
+
+- Wyoming statute answers now say the text is not the official record (the site's own disclaimer).
+
 ## 0.1.7 (2026-12-02)
 
 **New**

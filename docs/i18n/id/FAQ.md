@@ -6,8 +6,8 @@
 
 Server MCP gratis dan bersumber terbuka (Apache 2.0). Fontes memungkinkan aplikasi apa pun yang menggunakan
 Model Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI, dan lainnya) mencari putusan pengadilan
-dan peraturan perundang-undangan secara langsung di situs web pengadilan dan pemerintah di 125 yurisdiksi
-dan pengadilan internasional, ditambah 91 negara lain melalui catatan Lexifina (lihat di bawah). Setiap hasil menyebutkan sumbernya dan menautkan ke dokumen aslinya.
+dan peraturan perundang-undangan secara langsung di situs web pengadilan dan pemerintah di 130 yurisdiksi
+dan pengadilan internasional, ditambah 86 negara lain melalui catatan Lexifina (lihat di bawah). Setiap hasil menyebutkan sumbernya dan menautkan ke dokumen aslinya.
 
 ## Apakah teksnya resmi?
 
@@ -25,12 +25,12 @@ sumber tersebut. Sebelum Anda mengutip apa pun, periksa publikasi resminya. Tabe
 
 ## Yurisdiksi mana yang dicakup, dan seberapa baik?
 
-125 adapter: 108 negara anggota PBB, Hong Kong, Kosovo, Palestina, Taiwan, DIFC Courts, pengadilan negara bagian AS, serta
+130 adapter: 113 negara anggota PBB, Hong Kong, Kosovo, Palestina, Taiwan, DIFC Courts, pengadilan negara bagian AS, serta
 11 pengadilan dan badan internasional (seperti Pengadilan Hak Asasi Manusia Eropa, Uni Eropa,
 ICJ, dan WTO).
 
 Cakupannya sangat berbeda-beda. Menurut aturan yang ketat (preseden pengadilan umum tertinggi, atau
-konstitusi dan undang-undang, yang dijangkau sepenuhnya), 72 dari 125 dihitung tercakup.
+konstitusi dan undang-undang, yang dijangkau sepenuhnya), 72 dari 130 dihitung tercakup.
 [COVERAGE.md](COVERAGE.md) mencantumkan, untuk setiap yurisdiksi, apa yang dijangkau Fontes, apa yang tidak,
 dan alasannya.
 
@@ -44,7 +44,7 @@ Untuk hampir semua yurisdiksi, tidak. Beberapa sumber memerlukan kunci gratis: l
 - **Amerika Serikat:** opsional. Pencarian putusan pengadilan berfungsi tanpa kunci, tetapi kunci demo
   bersama hanya mengizinkan sekitar 10 pencarian per hari per alamat IP. Kunci api.data.gov gratis di
   `WLM_US_GOVINFO_KEY` menaikkan batas tersebut.
-- **Pengadilan negara bagian AS:** sebagian. Putusan mahkamah agung dan pengadilan banding negara bagian (`us-states`) berasal dari CourtListener setelah Anda menetapkan `WLM_US_COURTLISTENER_KEY` ke token API gratis milik Anda sendiri. Illinois, South Dakota, Washington, West Virginia dan Virginia dibaca langsung dari situs pengadilan, dan putusan lama berasal dari catatan Lexifina, tanpa kunci. CourtListener dikelola oleh organisasi nirlaba Free Law Project; CourtListener bukan sumber resmi, dan setiap jawaban menyebutkannya.
+- **Pengadilan negara bagian AS:** sebagian. Putusan mahkamah agung dan pengadilan banding negara bagian (`us-states`) berasal dari CourtListener setelah Anda menetapkan `WLM_US_COURTLISTENER_KEY` ke token API gratis milik Anda sendiri. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Distrik Columbia, Colorado, Connecticut, Ohio, Wyoming dan Delaware dibaca langsung dari situs pengadilan, dan putusan lama berasal dari catatan Lexifina, tanpa kunci. CourtListener dikelola oleh organisasi nirlaba Free Law Project; CourtListener bukan sumber resmi, dan setiap jawaban menyebutkannya.
 - **Selandia Baru:** opsional. Tanpa kunci, perundang-undangan Selandia Baru tetap menjawab dari catatan Lexifina, seperti sebelumnya. Dengan `WLM_NZ_LEGISLATION_KEY` (kunci gratis milik Anda sendiri dari Kantor Penasihat Hukum Parlemen, lewat email ke contact@pco.govt.nz), Fontes membacanya dari legislation.govt.nz. Kunci itu bersifat pribadi dan hanya dikirim ke situs tersebut dan API-nya.
 - **Putusan pengadilan Selandia Baru:** opsional. Dengan `WLM_NZ_OPENLAW_KEY` (kunci gratis milik Anda sendiri dari https://www.openlaw.nz/api-key), Fontes dapat mencari dan membaca putusan pengadilan Selandia Baru dari OpenLaw NZ. Ketentuan OpenLaw berlaku, penggunaannya nonkomersial, dan sumbernya tidak resmi. Salinannya berakhir pada Januari 2024 (banding ACC di Pengadilan Distrik: Agustus 2019). Kunci hanya dikirim ke api.openlaw.nz.
 - **Perundang-undangan New York:** opsional. New York memerlukan kunci gratis milik Anda sendiri dari situs NY Senate Open Legislation (legislation.nysenate.gov). Tetapkan sebagai `WLM_US_NY_KEY` dan Fontes membaca undang-undang New York dari situs tersebut; tanpanya, undang-undang itu tetap dijawab dari catatan Lexifina. Kunci dikirim dalam alamat web ke legislation.nysenate.gov, satu-satunya metode yang didokumentasikan API tersebut, dan tidak ke tempat lain. Pengelola Fontes membaca halaman ketentuan New York pada 2026-12-02 dan tidak menemukan apa pun yang membatasi penggunaan ini.
@@ -59,11 +59,18 @@ penerbit yang dapat mengubahnya (lalu tetapkan `WLM_PERMITTED=<codes>`).
 
 ## Dari mana asal versi lama dan negara-negara tambahan?
 
-Dari [Lexifina](https://github.com/lexifina/global-law), yang menyimpan hukum dari sekitar 200 negara sebagai riwayat git: setiap perubahan adalah commit yang bertanggal hari perubahan itu berlaku. Fontes membacanya melalui server hosting gratis milik Lexifina. Dua alat menggunakannya: `get_law_on_date` (sebuah ketentuan sebagaimana berlaku pada suatu tanggal, juga pada masa lampau, beserta undang-undang yang terakhir mengubahnya) dan `get_law_history` (setiap undang-undang yang mengubah sebuah ketentuan, atau perubahan kata demi kata di antara dua tanggal). Fontes juga membaca 91 negara dan wilayah lain dengan cara ini, khusus peraturan perundang-undangan (misalnya Afrika Selatan, Kenya, Meksiko, Selandia Baru, Rusia, Korea Selatan, Belgia, Lituania, Ukraina, Malaysia, Thailand dan Arab Saudi). Negara-negara itu terpisah dari 125 adapter dengan cakupan resmi langsung, dan cakupan tiap negara sangat bervariasi (catatan nasional Kenya memuat 9 undang-undang). Undang-undang India juga berasal dari catatan Lexifina, karena ketentuan India Code melarang akses otomatis; putusan Mahkamah Agung India bersifat langsung.
+Dari [Lexifina](https://github.com/lexifina/global-law), yang menyimpan hukum dari sekitar 200 negara sebagai riwayat git: setiap perubahan adalah commit yang bertanggal hari perubahan itu berlaku. Fontes membacanya melalui server hosting gratis milik Lexifina. Dua alat menggunakannya: `get_law_on_date` (sebuah ketentuan sebagaimana berlaku pada suatu tanggal, juga pada masa lampau, beserta undang-undang yang terakhir mengubahnya) dan `get_law_history` (setiap undang-undang yang mengubah sebuah ketentuan, atau perubahan kata demi kata di antara dua tanggal). Fontes juga membaca 86 negara dan wilayah lain dengan cara ini, khusus peraturan perundang-undangan (misalnya Ghana, Kenya, Sri Lanka, Kazakhstan, Rusia, Korea Selatan, Belgia, Lituania, Ukraina, Malaysia, Thailand dan Arab Saudi). Negara-negara itu terpisah dari 130 adapter dengan cakupan resmi langsung, dan cakupan tiap negara sangat bervariasi (catatan nasional Kenya memuat 9 undang-undang). Undang-undang India juga berasal dari catatan Lexifina, karena ketentuan India Code melarang akses otomatis; putusan Mahkamah Agung India bersifat langsung.
 
-Lexifina bukan penerbit resmi, dan catatannya tidak bersifat langsung: Lexifina memeriksa ulang setiap negara dari waktu ke waktu, dan laporannya sendiri pada 2026-11-26 mencatat 338 dari 383 kumpulan hukum nasional tidak diperiksa dalam 7 hari terakhir. Setiap jawaban menyebutkan Lexifina sebagai sumber, menautkan halaman penerbit resmi, dan menyatakan sejauh mana catatan itu mencakup.
+Lexifina bukan penerbit resmi, dan catatannya tidak bersifat langsung: Lexifina memeriksa ulang setiap negara dari waktu ke waktu. Setiap jawaban menyebutkan Lexifina sebagai sumber, menautkan halaman penerbit resmi, dan menyatakan sejauh mana catatan itu mencakup.
 
-Lexifina berpendapat bahwa teks hukum resmi tidak dilindungi hak cipta, sehingga di sebagian negara ia menyalin situs yang ketentuan atau robots.txt-nya dihormati Fontes sendiri. Fontes tetap menghormati robots.txt untuk halaman web dan ketentuan setiap sumber untuk semua yang diambilnya sendiri; apa yang datang melalui Lexifina mengikuti pertimbangan Lexifina sendiri, yang dicatat per negara dalam repositorinya. Beberapa membatasi penggunaan (penerbit Kenya: CC BY-NC). Kata pencarian, kutipan dan tanggal Anda dikirim ke server Lexifina untuk ini. Tetapkan `WLM_LEXIFINA=0` untuk mematikannya. Server gratis mengizinkan 60 panggilan per menit dan 10.000 per hari per alamat internet; tanpa kunci atau akun. Fontes tidak berafiliasi dengan Lexifina.
+Lexifina berpendapat bahwa teks hukum resmi tidak dilindungi hak cipta, sehingga di sebagian negara ia
+menyalin situs yang ketentuan tertulisnya melarang Fontes menggunakannya. Fontes tetap menghormati ketentuan
+tertulis setiap sumber dan batas permintaannya untuk semua yang diambilnya sendiri; apa yang datang melalui
+Lexifina mengikuti pertimbangan Lexifina sendiri, yang dicatat per negara dalam repositorinya. Beberapa
+membatasi penggunaan (penerbit Kenya: CC BY-NC). Kata pencarian, kutipan dan tanggal Anda dikirim ke server
+Lexifina untuk ini. Tetapkan `WLM_LEXIFINA=0` untuk mematikannya. Server gratis mengizinkan 60 panggilan per
+menit dan 10.000 per hari per alamat internet; tanpa kunci atau akun. Fontes tidak berafiliasi dengan
+Lexifina.
 
 ## Apa yang keluar dari komputer saya?
 

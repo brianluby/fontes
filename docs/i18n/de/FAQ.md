@@ -6,8 +6,8 @@
 
 Ein kostenloser Open-Source-MCP-Server (Apache 2.0). Mit ihm kann jede App, die das Model Context
 Protocol spricht (Claude, Codex, Cursor, VS Code, Gemini CLI und andere), Gerichtsentscheidungen und
-Rechtsvorschriften live auf Websites von Gerichten und Behörden durchsuchen, in 125
-Rechtsordnungen und internationalen Gerichten, dazu 91 weitere Länder über Lexifinas Rechtsbestand
+Rechtsvorschriften live auf Websites von Gerichten und Behörden durchsuchen, in 130
+Rechtsordnungen und internationalen Gerichten, dazu 86 weitere Länder über Lexifinas Rechtsbestand
 (siehe unten). Jedes Ergebnis nennt seine Quelle und verlinkt auf das Original.
 
 ## Sind die Texte amtlich?
@@ -26,12 +26,12 @@ der [README](README.md#abdeckung) und `list_jurisdictions` nennen die Quelle fü
 
 ## Welche Rechtsordnungen deckt es ab, und wie gut?
 
-125 Adapter: 108 UN-Mitgliedstaaten, Hongkong, Kosovo, Palästina, Taiwan, die DIFC Courts, die Gerichte der US-Bundesstaaten und 11 internationale Gerichte und Gremien (etwa der Europäische Gerichtshof für Menschenrechte, die EU,
+130 Adapter: 113 UN-Mitgliedstaaten, Hongkong, Kosovo, Palästina, Taiwan, die DIFC Courts, die Gerichte der US-Bundesstaaten und 11 internationale Gerichte und Gremien (etwa der Europäische Gerichtshof für Menschenrechte, die EU,
 der IGH und die WTO).
 
 Die Abdeckung unterscheidet sich stark. Nach einer strengen Regel (die Präjudizien des obersten
 ordentlichen Gerichts oder die Verfassung und die Parlamentsgesetze, jeweils vollständig erreicht)
-gelten 72 der 125 als abgedeckt. [COVERAGE.md](COVERAGE.md) gibt für jede Rechtsordnung an, was Fontes
+gelten 72 der 130 als abgedeckt. [COVERAGE.md](COVERAGE.md) gibt für jede Rechtsordnung an, was Fontes
 erreicht, was nicht, und warum.
 
 ## Brauche ich einen API-Schlüssel?
@@ -45,7 +45,7 @@ Für fast jede Rechtsordnung nicht. Einige Quellen benötigen einen kostenlosen 
 - **Vereinigte Staaten:** optional. Die Suche in der Rechtsprechung funktioniert ohne Schlüssel, aber
   der gemeinsame Demo-Schlüssel erlaubt nur etwa 10 Suchen pro Tag und IP-Adresse. Ein kostenloser
   api.data.gov-Schlüssel in `WLM_US_GOVINFO_KEY` erhöht diese Grenze.
-- **Gerichte der US-Bundesstaaten:** teilweise. Entscheidungen der obersten und Berufungsgerichte der Bundesstaaten (`us-states`) kommen von CourtListener, sobald Sie `WLM_US_COURTLISTENER_KEY` auf Ihr eigenes kostenloses API-Token setzen. Illinois, South Dakota, Washington, West Virginia und Virginia werden direkt von den Websites der Gerichte gelesen, ältere Entscheidungen stammen aus Lexifinas Rechtsbestand, ohne Schlüssel. CourtListener wird von der gemeinnützigen Organisation Free Law Project betrieben; es ist keine amtliche Quelle, und jede Antwort sagt das.
+- **Gerichte der US-Bundesstaaten:** teilweise. Entscheidungen der obersten und Berufungsgerichte der Bundesstaaten (`us-states`) kommen von CourtListener, sobald Sie `WLM_US_COURTLISTENER_KEY` auf Ihr eigenes kostenloses API-Token setzen. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, District of Columbia, Colorado, Connecticut, Ohio, Wyoming und Delaware werden direkt von den Websites der Gerichte gelesen, ältere Entscheidungen stammen aus Lexifinas Rechtsbestand, ohne Schlüssel. CourtListener wird von der gemeinnützigen Organisation Free Law Project betrieben; es ist keine amtliche Quelle, und jede Antwort sagt das.
 - **Neuseeland:** optional. Ohne Schlüssel wird die neuseeländische Gesetzgebung weiterhin aus Lexifinas Rechtsbestand beantwortet, wie bisher. Mit `WLM_NZ_LEGISLATION_KEY` (Ihr eigener kostenloser Schlüssel des Parliamentary Counsel Office, per E-Mail an contact@pco.govt.nz) liest Fontes die Gesetze von legislation.govt.nz. Der Schlüssel ist persönlich und wird nur an diese Website und ihre API gesendet.
 - **Gerichtsentscheidungen aus Neuseeland:** optional. Mit `WLM_NZ_OPENLAW_KEY` (Ihr eigener kostenloser Schlüssel von https://www.openlaw.nz/api-key) kann Fontes Gerichtsentscheidungen aus Neuseeland bei OpenLaw NZ suchen und lesen. Es gelten die Bedingungen von OpenLaw, die Nutzung ist nicht kommerziell, und die Quelle ist inoffiziell. Der Bestand endet im Januar 2024 (ACC-Berufungen beim District Court: August 2019). Der Schlüssel wird nur an api.openlaw.nz gesendet.
 - **New Yorker Gesetze:** optional. New York braucht Ihren eigenen kostenlosen Schlüssel von der Seite NY Senate Open Legislation (legislation.nysenate.gov). Setzen Sie ihn als `WLM_US_NY_KEY`, dann liest Fontes die New Yorker Gesetze von dieser Seite; ohne ihn beantworten sie weiterhin aus Lexifinas Rechtsbestand. Der Schlüssel wird in der Webadresse an legislation.nysenate.gov gesendet, die einzige dokumentierte Methode der API, und sonst nirgends hin. Der Betreuer von Fontes hat die Nutzungsbedingungen von New York am 2026-12-02 gelesen und nichts gefunden, was diese Nutzung einschränkt.
@@ -67,27 +67,19 @@ Fontes liest es über den kostenlosen gehosteten Server von Lexifina. Zwei Tools
 `get_law_on_date` (eine Vorschrift, wie sie an einem Datum galt, auch in der Vergangenheit, mit dem
 Gesetz, das sie zuletzt geändert hat) und `get_law_history` (jedes Gesetz, das eine Vorschrift
 geändert hat, oder die Wort-für-Wort-Änderung zwischen zwei Daten). Auf diesem Weg liest Fontes
-außerdem 91 weitere Länder und Territorien, nur für Gesetzgebung (z. B. Südafrika, Kenia, Mexiko,
-Neuseeland, Russland, Südkorea, Belgien, Litauen, Ukraine, Malaysia, Thailand und Saudi-Arabien). Sie
-sind getrennt von den 125 Adaptern mit live amtlicher Abdeckung, und die Abdeckung je Land variiert
+außerdem 86 weitere Länder und Territorien, nur für Gesetzgebung (z. B. Ghana, Kenia, Sri Lanka,
+Kasachstan, Russland, Südkorea, Belgien, Litauen, Ukraine, Malaysia, Thailand und Saudi-Arabien). Sie
+sind getrennt von den 130 Adaptern mit live amtlicher Abdeckung, und die Abdeckung je Land variiert
 stark (der nationale Bestand Kenias umfasst 9 Gesetze). Die Gesetze Indiens stammen ebenfalls aus
 Lexifinas Rechtsbestand, weil die Nutzungsbedingungen von India Code den automatisierten Zugriff
 ausschließen; seine Urteile des Obersten Gerichtshofs sind live.
 
 Lexifina ist nicht der amtliche Herausgeber, und sein Rechtsbestand ist nicht live: Lexifina prüft
-jedes Land von Zeit zu Zeit erneut, und sein eigener Bericht vom 2026-11-26 zählte 338 von 383
-nationalen Rechtsbeständen, die in den letzten 7 Tagen nicht geprüft waren. Jede Antwort nennt
+jedes Land von Zeit zu Zeit erneut. Jede Antwort nennt
 Lexifina als Quelle, verlinkt die Seite des amtlichen Herausgebers und sagt, wie weit der Bestand
 reicht.
 
-Lexifina vertritt die Auffassung, dass amtliche Rechtstexte nicht urheberrechtlich geschützt sind;
-deshalb kopiert es in einigen Ländern Websites, deren Nutzungsbedingungen oder robots.txt Fontes selbst
-respektiert. Fontes respektiert weiterhin robots.txt für Webseiten und die Nutzungsbedingungen jeder Quelle für alles, was es selbst abruft; was über Lexifina kommt,
-folgt Lexifinas eigener Einschätzung, die für jedes Land in deren Repositories festgehalten ist. Einige
-schränken die Nutzung ein (Kenias Herausgeber: CC BY-NC). Für diese Quellen gehen Ihre Suchbegriffe,
-Zitate und Daten an den Server von Lexifina. Setzen Sie `WLM_LEXIFINA=0`, um es abzuschalten. Der
-kostenlose Server erlaubt 60 Aufrufe pro Minute und 10.000 pro Tag und Internetadresse; kein Schlüssel
-und kein Konto. Fontes ist nicht mit Lexifina verbunden.
+Lexifina vertritt die Auffassung, dass amtliche Rechtstexte nicht urheberrechtlich geschützt sind; deshalb kopiert es in einigen Ländern Websites, deren Nutzungsbedingungen Fontes die Nutzung verbieten. Fontes respektiert weiterhin die schriftlichen Nutzungsbedingungen und Ratenbegrenzungen jeder Quelle für alles, was es selbst abruft; was über Lexifina kommt, folgt Lexifinas eigener Einschätzung, die für jedes Land in deren Repositories festgehalten ist. Einige schränken die Nutzung ein (Kenias Herausgeber: CC BY-NC). Für diese Quellen gehen Ihre Suchbegriffe, Zitate und Daten an den Server von Lexifina. Setzen Sie `WLM_LEXIFINA=0`, um es abzuschalten. Der kostenlose Server erlaubt 60 Aufrufe pro Minute und 10.000 pro Tag und Internetadresse; kein Schlüssel und kein Konto. Fontes ist nicht mit Lexifina verbunden.
 
 ## Was verlässt meinen Computer?
 

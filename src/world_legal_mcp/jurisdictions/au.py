@@ -356,7 +356,7 @@ class Australia(Jurisdiction):
         "Federal Court judgments: Cloudflare managed challenge (403) even for robots.txt",
         ("State and territory legislation: Qld API needs a free key we have not signed up for; NSW"
          " Cloudflare; others not built"),
-        ("State court judgments: NSW Caselaw robots.txt disallows /decision and /search; other "
+        ("State court judgments: NSW Caselaw robots.txt disallows /decision and /search (information, not applied), no adapter built yet; other "
          "states not researched yet"),
         ("Full-text search of Commonwealth legislation: FRL API answers 400 to body search; title "
          "search only"),

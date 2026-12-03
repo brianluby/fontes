@@ -6,8 +6,8 @@
 
 Un servidor MCP gratuït i de codi obert (Apache 2.0). Permet que qualsevol aplicació que parli el
 Model Context Protocol (Claude, Codex, Cursor, VS Code, Gemini CLI i altres) cerqui resolucions
-judicials i legislació en directe des de llocs web judicials i governamentals en 125
-jurisdiccions i tribunals internacionals, i 91 països més a través del registre de Lexifina (vegeu més avall).
+judicials i legislació en directe des de llocs web judicials i governamentals en 130
+jurisdiccions i tribunals internacionals, i 86 països més a través del registre de Lexifina (vegeu més avall).
 Cada resultat indica la seva font i enllaça amb l'original.
 
 ## Els textos són oficials?
@@ -26,11 +26,11 @@ d'aquestes. Abans de citar res, comproveu la publicació oficial. La taula de co
 
 ## Quines jurisdiccions cobreix, i fins a quin punt?
 
-125 adaptadors: 108 estats membres de l'ONU, Hong Kong, Kosovo, Palestina, Taiwan, els DIFC Courts, els tribunals estatals dels EUA i 11 tribunals i organismes internacionals (com ara el Tribunal Europeu de Drets Humans, la UE, la CIJ i
+130 adaptadors: 113 estats membres de l'ONU, Hong Kong, Kosovo, Palestina, Taiwan, els DIFC Courts, els tribunals estatals dels EUA i 11 tribunals i organismes internacionals (com ara el Tribunal Europeu de Drets Humans, la UE, la CIJ i
 l'OMC).
 
 La cobertura varia molt. Segons un criteri estricte (la jurisprudència del tribunal suprem de la
-jurisdicció ordinària, o la constitució i les lleis, abastades íntegrament), 72 de les 125 compten com
+jurisdicció ordinària, o la constitució i les lleis, abastades íntegrament), 72 de les 130 compten com
 a cobertes. [COVERAGE.md](../../COVERAGE.md) indica, per a cada jurisdicció, què abasta Fontes, què no
 abasta i per què.
 
@@ -45,7 +45,7 @@ Per a gairebé totes les jurisdiccions, no. Algunes fonts necessiten una clau gr
 - **Estats Units:** opcional. La cerca de jurisprudència funciona sense clau, però la clau de
   demostració compartida només permet unes 10 cerques al dia per adreça IP. Una clau gratuïta
   d'api.data.gov a `WLM_US_GOVINFO_KEY` augmenta aquest límit.
-- **Tribunals estatals dels EUA:** parcialment. Les opinions dels tribunals suprems i d'apel·lació dels estats (`us-states`) arriben de CourtListener un cop definiu `WLM_US_COURTLISTENER_KEY` amb el vostre propi token d'API gratuït. Illinois, South Dakota, Washington, West Virginia i Virginia es llegeixen en directe des dels llocs dels tribunals, i les decisions més antigues venen del registre de Lexifina, sense clau. CourtListener el gestiona Free Law Project, una organització sense ànim de lucre; no és una font oficial, i cada resposta ho indica.
+- **Tribunals estatals dels EUA:** parcialment. Les opinions dels tribunals suprems i d'apel·lació dels estats (`us-states`) arriben de CourtListener un cop definiu `WLM_US_COURTLISTENER_KEY` amb el vostre propi token d'API gratuït. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, Nou Mèxic, Rhode Island, Districte de Colúmbia, Colorado, Connecticut, Ohio, Wyoming i Delaware es llegeixen en directe des dels llocs dels tribunals, i les decisions més antigues venen del registre de Lexifina, sense clau. CourtListener el gestiona Free Law Project, una organització sense ànim de lucre; no és una font oficial, i cada resposta ho indica.
 - **Nova Zelanda:** opcional. Sense clau, la legislació de Nova Zelanda continua responent des del registre de Lexifina, com abans. Amb `WLM_NZ_LEGISLATION_KEY` (la vostra pròpia clau gratuïta del Parliamentary Counsel Office, per correu a contact@pco.govt.nz), Fontes la llegeix de legislation.govt.nz. La clau és personal i només s'envia a aquest lloc i a la seva API.
 - **Sentències de Nova Zelanda:** opcional. Amb `WLM_NZ_OPENLAW_KEY` (la teva clau gratuïta des de https://www.openlaw.nz/api-key), Fontes pot cercar i llegir sentències de Nova Zelanda des d'OpenLaw NZ. S'apliquen les condicions d'OpenLaw, l'ús és no comercial i la font no és oficial. La còpia acaba el gener de 2024 (apel·lacions ACC al Tribunal de Districte: agost de 2019). La clau només s'envia a api.openlaw.nz.
 - **Legislació de Nova York:** opcional. Nova York necessita la vostra pròpia clau gratuïta del lloc NY Senate Open Legislation (legislation.nysenate.gov). Definiu-la com a `WLM_US_NY_KEY` i Fontes llegeix les lleis de Nova York d'aquest lloc; sense ella, continuen responent des del registre de Lexifina. La clau s'envia a l'adreça web a legislation.nysenate.gov, l'únic mètode documentat de l'API, i a cap altre lloc. El mantenidor de Fontes va llegir la pàgina de condicions de Nova York el 2026-12-02 i no hi va trobar res que restringeixi aquest ús.
@@ -65,25 +65,17 @@ països com a historial de git: cada canvi és una confirmació datada el dia en
 Fontes la llegeix a través del servidor allotjat gratuït de Lexifina. Dues eines en fan ús:
 `get_law_on_date` (una disposició tal com estava en vigor en una data, també en el passat, amb la llei
 que la va canviar per darrera vegada) i `get_law_history` (cada llei que ha canviat una disposició, o el
-canvi paraula per paraula entre dues dates). Fontes també llegeix així 91 països i territoris més, només
-per a legislació (per exemple Sud-àfrica, Kenya, Mèxic, Nova Zelanda, Rússia, Corea del Sud, Bèlgica,
-Lituània, Ucraïna, Malàisia, Tailàndia i Aràbia Saudita). Són independents dels 125 adaptadors amb
+canvi paraula per paraula entre dues dates). Fontes també llegeix així 86 països i territoris més, només
+per a legislació (per exemple Ghana, Kenya, Sri Lanka, Kazakhstan, Rússia, Corea del Sud, Bèlgica,
+Lituània, Ucraïna, Malàisia, Tailàndia i Aràbia Saudita). Són independents dels 130 adaptadors amb
 cobertura oficial en directe, i la cobertura per país varia molt (el registre nacional de Kenya conté 9
 lleis). Les lleis de l'Índia també provenen del registre de Lexifina, perquè les condicions d'India Code
 prohibeixen l'accés automatitzat; les seves sentències del Tribunal Suprem són en directe.
 
-Lexifina no és l'editor oficial, i el seu registre no és en directe: Lexifina el revisa de tant en tant,
-i el seu propi informe del 2026-11-26 va comptar 338 de 383 cossos normatius nacionals com a no revisats
-en els darrers 7 dies. Cada resposta indica Lexifina com a font, enllaça la pàgina de l'editor oficial i
+Lexifina no és l'editor oficial, i el seu registre no és en directe: Lexifina el revisa de tant en tant. Cada resposta indica Lexifina com a font, enllaça la pàgina de l'editor oficial i
 diu fins on arriba el registre.
 
-Lexifina considera que els textos jurídics oficials no estan protegits per drets d'autor, de manera que
-en alguns països copia llocs web les condicions o el robots.txt dels quals Fontes sí que respecta. Fontes
-continua respectant el robots.txt de les pàgines web i les condicions de cada font per a tot el que obté directament; el que arriba a través de Lexifina segueix el
-criteri propi de Lexifina, registrat per país als seus repositoris. Alguns en restringeixen l'ús (l'editor
-de Kenya: CC BY-NC). Per a aquests casos, les vostres paraules de cerca, citacions i dates van al servidor
-de Lexifina. Definiu `WLM_LEXIFINA=0` per desactivar-ho. El servidor gratuït permet 60 crides per minut i
-10.000 al dia per adreça d'internet; sense clau ni compte. Fontes no està afiliada a Lexifina.
+Lexifina considera que els textos jurídics oficials no estan protegits per drets d'autor, de manera que en alguns països copia llocs web amb condicions escrites que prohibeixen a Fontes usar-los. Fontes continua respectant les condicions escrites i els límits de peticions de cada font per a tot el que obté directament; el que arriba a través de Lexifina segueix el criteri propi de Lexifina, registrat per país als seus repositoris. Alguns en restringeixen l'ús (l'editor de Kenya: CC BY-NC). Per a aquests casos, les vostres paraules de cerca, citacions i dates van al servidor de Lexifina. Definiu `WLM_LEXIFINA=0` per desactivar-ho. El servidor gratuït permet 60 crides per minut i 10.000 al dia per adreça d'internet; sense clau ni compte. Fontes no està afiliada a Lexifina.
 
 ## Què surt del meu ordinador?
 

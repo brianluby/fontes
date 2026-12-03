@@ -8,7 +8,7 @@
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | ፈረንሳይ፦ Judilibre (የፍርድ ቤት ውሳኔዎች) እና Légifrance (ሕጎች) | ፈረንሳይ ጠፍቷል። `list_jurisdictions` እንደ ንቁ ያልሆነ (inactive) ያሳየዋል። |
 | `WLM_US_GOVINFO_KEY` | አሜሪካ፦ የ govinfo ፍለጋ (የፌዴራል ፍርድ ቤት ውሳኔዎች (opinions)፣ Statutes at Large፣ public laws) | Fontes የጋራውን `DEMO_KEY` ይጠቀማል፦ በአንድ የ IP አድራሻ በቀን ወደ 10 ፍለጋዎች። የታወቀ ውሳኔን መክፈትና US Code ቁልፍ አያስፈልጋቸውም። |
-| `WLM_US_COURTLISTENER_KEY` | የአሜሪካ ግዛት ፍርድ ቤቶች (`us-states`)፦ የሁሉም 50 ግዛቶችና የ DC ጠቅላይና ይግባኝ ፍርድ ቤቶች ውሳኔዎች (opinions)፣ ከ CourtListener | CourtListener ውሳኔዎች (opinions) ጠፍተዋል (`list_jurisdictions` እንደ ንቁ ያልሆነ ያሳየዋል)። Illinois፣ South Dakota፣ Washington፣ West Virginia እና Virginia ፍርድ ቤቶች፣ እንዲሁም ያለፉ ውሳኔዎች ከ Lexifina መዝገብ፣ አሁንም ይመልሳሉ። |
+| `WLM_US_COURTLISTENER_KEY` | የአሜሪካ ግዛት ፍርድ ቤቶች (`us-states`)፦ የሁሉም 50 ግዛቶችና የ DC ጠቅላይና ይግባኝ ፍርድ ቤቶች ውሳኔዎች (opinions)፣ ከ CourtListener | CourtListener ውሳኔዎች (opinions) ጠፍተዋል (`list_jurisdictions` እንደ ንቁ ያልሆነ ያሳየዋል)። Illinois፣ South Dakota፣ Washington፣ West Virginia፣ Virginia፣ ሞንታና፣ ሜይን፣ አዮዋ፣ ኒው ሜክሲኮ፣ ሮድ አይላንድ፣ ዲስትሪክት ኦፍ ኮሎምቢያ፣ ኮሎራዶ፣ ኮነቲከት፣ ኦሃዮ፣ ዋዮሚንግ እና ዴላዌር ፍርድ ቤቶች፣ እንዲሁም ያለፉ ውሳኔዎች ከ Lexifina መዝገብ፣ አሁንም ይመልሳሉ። |
 | `WLM_NZ_LEGISLATION_KEY` | ኒውዚላንድ፦ ሕጎች ከ Parliamentary Counsel Office (legislation.govt.nz)፣ ይፋዊው አሳታሚ | ኒውዚላንድ እንደ ቀድሞው አሁንም ከ Lexifina መዝገብ ይመልሳል (ይፋዊ አሳታሚ አይደለም፣ ሊዘገይም ይችላል)። |
 | `WLM_NZ_OPENLAW_KEY` | የኒውዚላንድ የፍርድ ቤት ውሳኔዎች ከ OpenLaw NZ (ይፋዊ ያልሆነ፤ የ OpenLaw ውሎች ተፈጻሚ ናቸው፤ ለንግድ ያልሆነ አጠቃቀም)። ቅጂው በጃንዋሪ 2024 ያበቃል (የወረዳ ፍርድ ቤት የ ACC ይግባኞች: ነሐሴ 2019) | የኒውዚላንድ የፍርድ ቤት ውሳኔዎች ጠፍተዋል። |
 | `WLM_US_NY_KEY` | የኒውዮርክ ሕጎች (NYS Laws) ከ NY Senate Open Legislation ድረ ገጽ፣ legislation.nysenate.gov | የኒውዮርክ ሕጎች አሁንም ከ Lexifina መዝገብ ምላሽ ይሰጣሉ (ይፋዊ አሳታሚ አይደለም፤ ሊዘገይም ይችላል)። |
@@ -175,7 +175,7 @@ CourtListener የሚተዳደረው ከ2010 ጀምሮ የአሜሪካ ፍርድ 
 
 ይህ የ API ቁልፍ አይደለም፣ መጫኛውም አያዘጋጀውም። **ያዘጋጁት ያ ፈቃድ ራስዎ ካለዎት ብቻ ነው።**
 
-አንዳንድ ምንጮች ውሎቻቸው፣ ወይም ለድረ ገጽ robots.txt፣ ያለፈቃድ በራስ-ሰር (automated) መጠቀምን ስለሚከለክሉ በነባሪ (default) ጠፍተዋል።
+አንዳንድ ምንጮች የጽሑፍ ውሎቻቸው ያለፈቃድ በራስ-ሰር (automated) መጠቀምን ስለሚከለክሉ በነባሪ (default) ጠፍተዋል።
 ከአሳታሚው ፈቃድ ካለዎት፣ የምንጩን ኮድ በ `env` ክፍል ውስጥ ወደ `WLM_PERMITTED`፣ በኮማ ተለያይቶ፣ በመጨመር ያብሩት፦
 `"WLM_PERMITTED": "in,de"`።
 
@@ -190,5 +190,5 @@ CourtListener የሚተዳደረው ከ2010 ጀምሮ የአሜሪካ ፍርድ 
 | `mu` | ሞሪሸስ፦ Supreme Court (supremecourt.govmu.org) |
 | `sg` | ሲንጋፖር፦ የፍርድ ቤት ፍርዶች (elitigation.sg) |
 
-ያለ ፈቃድ፣ Fontes እንዲህ ይላል፦ `Off by default (<code>): the terms or robots.txt of ... forbid
+ያለ ፈቃድ፣ Fontes እንዲህ ይላል፦ `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

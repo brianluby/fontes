@@ -41,7 +41,7 @@ scríobhann tú ceann. Ná cuir sonraí cliant sa nóta. Chun tacú leis seo, co
 is déanaí ar do ríomhaire (`last-error.json` ina fhillteán taisce, a chuirtear ina áit gach uair);
 ní sheoltar riamh léi féin í.
 
-**4. Lexifina (ar siúl de réir réamhshocraithe).** Léitear `get_law_on_date`, `get_law_history`, na 91 tír agus Achtanna na hIndia trí thaifead dlí Lexifina, agus mar sin téann siad chuig Lexifina chomh maith leis an suíomh oifigiúil nó ina ionad. Téann d'fhocail chuardaigh, do
+**4. Lexifina (ar siúl de réir réamhshocraithe).** Léitear `get_law_on_date`, `get_law_history`, na 86 tír agus Achtanna na hIndia trí thaifead dlí Lexifina, agus mar sin téann siad chuig Lexifina chomh maith leis an suíomh oifigiúil nó ina ionad. Téann d'fhocail chuardaigh, do
 chuid tagairtí agus do dhátaí chuig freastalaí saor in aisce Lexifina, `global-law.lexifina.com`, a
 reáchtálann Lexifina, ní forbróirí Fontes. Deir Lexifina ina doiciméadú go logálann a fhreastalaí cén
 uirlis a glaodh agus cé chomh fada is a thóg sé, ach ní logálann sé riamh cad a fiafraíodh; ní féidir le Fontes sin a

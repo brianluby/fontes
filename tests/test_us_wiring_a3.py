@@ -130,3 +130,54 @@ async def test_maryland_citation_is_not_answered_live(monkeypatch):
     with pytest.raises(Exception):
         await U.UnitedStatesStates().search_legislation("Md. Code, Crim. Law 3-202", limit=5, page=1, filters={"state": "MD"})
     assert not seen      # the live module was never asked: the citation stays on the record
+
+
+def test_idaho_is_registered():
+    m = us_law.LAW["idaho"]
+    assert us_law.live("idaho") is m and m.SOURCE in us_law.SOURCES and m.SOURCE in U.UnitedStatesStates().sources
+    assert us_law.MIN_INTERVALS["legislature.idaho.gov"] == 3.0 and "idaho" in us_law.CITE_LEAD
+
+
+@pytest.mark.parametrize("q", ["Idaho Code Title 18, Chapter 40, § 18-4001", "Idaho Code tit. 18 ch. 40 18-4001",
+                               "18 Idaho Code 40 18-4001"])
+def test_idaho_title_and_chapter_citation_maps_to_the_id(q):
+    cite = us_cite.parse(q, "idaho")
+    assert cite and us_law.CITE_TO_ID["idaho"](cite[3], cite[2]) == "18/40"
+
+
+@pytest.mark.parametrize("section, lead", [("18-4001", []), ("18-4001", ["18"]), ("18-4001", ["19", "40"]),
+                                           ("18-4001", ["18", "40", "1"]), ("28-2-201", ["28", "2"]),
+                                           ("18-4001", ["0", "40"]), ("18-4001", ["18", "x"]), ("18-4001", ["18", "0"])])
+def test_idaho_citation_without_a_usable_title_and_chapter_has_no_id(section, lead):
+    assert us_law.CITE_TO_ID["idaho"](section, lead) == ""
+
+
+async def test_idaho_title_chapter_citation_is_answered_live(monkeypatch):
+    seen = []
+    _fake(monkeypatch, "idaho", seen)
+
+    async def rows(*a):
+        return []
+    monkeypatch.setattr(U.us_cite, "rows", rows)
+    r = await U.UnitedStatesStates().search_legislation("Idaho Code Title 18, Chapter 40, § 18-4001", limit=5, page=1,
+                                                        filters={"state": "ID"})
+    assert [h.id for h in r.items] == ["us-live/idaho/18/40"] and seen == [("provision", "18/40", "18-4001")]
+
+
+async def test_idaho_bare_citation_is_not_answered_live(monkeypatch):
+    seen = []
+    _fake(monkeypatch, "idaho", seen)
+    cite = us_cite.parse("Idaho Code § 18-4001", "idaho")
+    assert await U.UnitedStatesStates()._search_live(us_law.LAW["idaho"], "idaho", "Idaho Code § 18-4001", cite, 5, 1) is None
+    assert not seen
+
+    async def rows(*a):
+        return []
+    monkeypatch.setattr(U.us_cite, "rows", rows)
+
+    async def record(tool, **args):
+        raise RuntimeError("the record was asked")
+    monkeypatch.setattr(U.lexifina, "call", record)
+    with pytest.raises(Exception):
+        await U.UnitedStatesStates().search_legislation("Idaho Code § 18-4001", limit=5, page=1, filters={"state": "ID"})
+    assert not seen

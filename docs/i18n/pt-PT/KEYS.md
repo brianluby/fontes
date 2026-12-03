@@ -8,7 +8,7 @@ Quase todas as fontes do Fontes funcionam sem chave. Quatro precisam de uma chav
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | França: Judilibre (decisões judiciais) e Légifrance (legislação) | A França fica desativada. `list_jurisdictions` mostra-a como inativa. |
 | `WLM_US_GOVINFO_KEY` | Estados Unidos: pesquisa no govinfo (decisões de tribunais federais, Statutes at Large, public laws) | O Fontes utiliza a `DEMO_KEY` partilhada: cerca de 10 pesquisas por dia por endereço IP. Abrir uma decisão conhecida e o US Code não exigem chave. |
-| `WLM_US_COURTLISTENER_KEY` | Tribunais estaduais dos EUA (`us-states`): decisões dos tribunais supremos e de recurso dos 50 estados e do DC, do CourtListener | As decisões do CourtListener ficam desativadas (`list_jurisdictions` as mostra como inativas). Os tribunais de Illinois, South Dakota, Washington, West Virginia e Virginia e as decisões mais antigas do registo da Lexifina continuam a responder. |
+| `WLM_US_COURTLISTENER_KEY` | Tribunais estaduais dos EUA (`us-states`): decisões dos tribunais supremos e de recurso dos 50 estados e do DC, do CourtListener | As decisões do CourtListener ficam desativadas (`list_jurisdictions` as mostra como inativas). Os tribunais de Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, Novo México, Rhode Island, Distrito de Columbia, Colorado, Connecticut, Ohio, Wyoming e Delaware e as decisões mais antigas do registo da Lexifina continuam a responder. |
 | `WLM_NZ_LEGISLATION_KEY` | Nova Zelândia: legislação do Parliamentary Counsel Office (legislation.govt.nz), a editora oficial | A Nova Zelândia continua a responder pelo registo da Lexifina, como antes (não é a editora oficial, e pode estar atrasada). |
 | `WLM_NZ_OPENLAW_KEY` | Decisões judiciais da Nova Zelândia do OpenLaw NZ (não oficial; aplicam-se os termos do OpenLaw; utilização não comercial). A cópia termina em janeiro de 2024 (recursos ACC no District Court: agosto de 2019) | As decisões judiciais da Nova Zelândia ficam desativadas. |
 | `WLM_US_NY_KEY` | Legislação de Nova Iorque (NYS Laws) do site NY Senate Open Legislation, legislation.nysenate.gov | A legislação de Nova Iorque continua a responder pelo registo da Lexifina (não é a editora oficial, e pode estar desatualizado). |
@@ -188,7 +188,7 @@ Um valor vazio conta como ausência de chave.
 Isto não é uma chave de API, e o instalador não o define. **Defina-o apenas se tiver, o próprio,
 essa autorização.**
 
-Algumas fontes estão desativadas por predefinição porque os seus termos, ou o robots.txt de uma página web, proíbem
+Algumas fontes estão desativadas por predefinição porque os seus termos escritos proíbem
 a utilização automatizada sem autorização. Se tiver a autorização do editor, ative uma fonte
 adicionando o respetivo código a `WLM_PERMITTED`, separado por vírgulas, no bloco `env`:
 `"WLM_PERMITTED": "in,de"`.
@@ -204,5 +204,5 @@ adicionando o respetivo código a `WLM_PERMITTED`, separado por vírgulas, no bl
 | `mu` | Maurícia: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapura: decisões judiciais (elitigation.sg) |
 
-Sem autorização, o Fontes indica: `Off by default (<code>): the terms or robots.txt of ... forbid
+Sem autorização, o Fontes indica: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

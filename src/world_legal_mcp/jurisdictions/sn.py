@@ -294,8 +294,8 @@ class Senegal(Jurisdiction):
             terms_url=f"{JC}/static/mentionslegales",
             official=False,
             warning=("Cour suprême decisions come from JURICAF, the unofficial AHJUCAF database "
-                     "(pseudonymised, ODbL licence, attribute JURICAF); its robots.txt forbids "
-                     "paging, so only the first 10 hits of a search are shown."),
+                     "(pseudonymised, ODbL licence, attribute JURICAF); its robots.txt disallows ?page= "
+                     "(information, not applied) and no paging adapter is built, so only the first 10 hits of a search are shown."),
         ),
     )
     caselaw_filters = {"year": "year of the decision category, e.g. 2024 (2019, 2022-2026 online)",
@@ -312,7 +312,7 @@ class Senegal(Jurisdiction):
              "Code du travail, OHADA acts). Not every law: no Journal officiel online.")
     gaps = (
         ("Cour suprême: official site coursupreme.gouv.sn is a maintenance page (2026-11-10). JURICAF "
-         "(unofficial, ODbL) holds ~7,458 decisions to 2025-04, but its robots.txt disallows ?page=, so "
+         "(unofficial, ODbL) holds ~7,458 decisions to 2025-04, its robots.txt disallows ?page= (information, not applied) and no paging adapter is built, so "
          "search shows 10 hits per query and the archive cannot be listed or searched exhaustively"),
         ("Appeal courts (cours d'appel) and first-instance courts / tribunaux du travail: no decisions in any "
          "source here; Cour suprême decisions that review them can be read, the lower judgment cannot"),
@@ -338,7 +338,7 @@ class Senegal(Jurisdiction):
     # ----------------------------------------------------------------- case law
     async def _jc_search(self, query, limit, page):
         if int(page) > 1:
-            raise BadRequest("JURICAF's robots.txt forbids paging, so only page 1 (10 hits) is available; "
+            raise BadRequest("paging is not supported (JURICAF's robots.txt disallows ?page=: information), so only page 1 (10 hits) is available; "
                              "narrow the query instead.")
         q = quote((query or "").strip() or "+", safe="") if (query or "").strip() else ""
         fac = "facet_pays:S%C3%A9n%C3%A9gal,facet_pays_juridiction:S%C3%A9n%C3%A9gal_%7C_Cour_supr%C3%AAme"

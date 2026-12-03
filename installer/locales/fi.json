@@ -63,7 +63,7 @@
  "bug_why_http": "raporttipalvelu vastasi HTTP {status}",
  "bug_why_no_dialog": "tämä sovellus ei voi pyytää sinulta vahvistusta",
  "bug_sent": "Lähetetty. Kiitos.",
- "mcpb_description": "Tuomioistuinten ratkaisuja ja lainsäädäntöä viranomaisten ja tuomioistuinten verkkosivustoilta 125 lainkäyttöalueelta, haettuna reaaliajassa, linkillä alkuperäiseen. Lakien aiemmat versiot ja 91 muuta maata tulevat Lexifinan tietueesta (ei virallinen julkaisija).",
+ "mcpb_description": "Tuomioistuinten ratkaisuja ja lainsäädäntöä viranomaisten ja tuomioistuinten verkkosivustoilta 130 lainkäyttöalueelta, haettuna reaaliajassa, linkillä alkuperäiseen. Lakien aiemmat versiot ja 86 muuta maata tulevat Lexifinan tietueesta (ei virallinen julkaisija).",
  "mcpb_long_description": "Fontes hakee tuomioistuinten ratkaisut ja lainsäädännön suoraan virallisista lähteistä sillä hetkellä, kun kysyt, ja jokainen tulos linkittää alkuperäiseen. Tämä laajennus on pieni käynnistin: ensimmäisellä käynnistyskerralla se lataa Fontesin PyPI:stä uv:n avulla ja pitää sen sen jälkeen ajan tasalla kerran päivässä taustalla, palaten aina viimeisimpään toimineeseen versioon.",
  "mcpb_keywords": "oikeus,oikeuskäytäntö,lainsäädäntö,oikeudellinen tiedonhaku,viralliset lähteet",
  "mcpb_tool_list_jurisdictions": "Luettele katetut lainkäyttöalueet, niiden lähteet, työkalut ja suodattimet.",

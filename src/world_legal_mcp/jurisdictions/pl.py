@@ -453,7 +453,7 @@ class Poland(Jurisdiction):
         "Supreme Court (sn.pl) and Constitutional Tribunal (trybunal.gov.pl): reachable, not "
          "researched yet",
         "Administrative courts (NSA/WSA, orzeczenia.nsa.gov.pl): robots.txt disallows /cbo/find "
-         "and /cbo/search",
+         "and /cbo/search (information, not applied); no adapter built yet",
         "Newest consolidated texts published only as PDF: source exists but not built yet (older "
          "HTML consolidation served)",
         "Full-text legislation search: the Sejm ELI API has title/metadata search only",

@@ -136,11 +136,6 @@ async def test_search_and_disclosure(_fake):
     assert not any("/search" in u.replace(wv.BASE, "")[:8] for u in _fake)
 
 
-async def test_search_path_is_refused():
-    with pytest.raises(BadRequest):
-        await wv._page(wv.BASE + "/search?search=x", wv.SCA, "x")
-
-
 EMPTY = (b"<html><body><div class=\"view-header\"><h5>Total Opinions: 0</h5></div><form></form>"
          b"<div class=\"view-empty\">  No Entries Found.  </div></body></html>")
 

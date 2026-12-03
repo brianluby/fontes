@@ -59,17 +59,22 @@ Raise, don't return text:
 ## Source terms (needed before anything is hosted)
 
 For each `Source` set: `covers`, `licence`, `commercial_use` (True/False/None = unknown),
-`ai_use` (False if robots.txt or terms opt out of AI/TDM use), `auth`, `terms_url`.
-Check the terms page, and robots.txt for web pages. For an API the publisher documents for
-public use, its documentation and terms decide. Do not guess; `None` plus a line in your
-report is fine.
+`ai_use` (False only if the written terms opt out of AI/TDM use), `auth`, `terms_url`.
+Check the terms page. Record what the source's robots.txt says in the Source notes (`warning`,
+`rate_limit` or the module docstring) as information: it does not decide whether to build, and an
+AI opt-out in robots.txt alone does not make `ai_use` False. Do not guess; `None` plus a line in
+your report is fine.
 
-If a source's terms forbid automated use without permission, or its robots.txt does for a
-web page, do not build on it. An API the publisher documents for public use is decided by
-its own documentation and terms. Undocumented endpoints behind a website don't count as
-such an API. Set `warning` only for lighter limits that still allow on-demand automated reading
-(non-commercial only, attribution, unofficial text): one plain sentence, shown on every
-response from that source and in `list_jurisdictions`.
+What still binds, whatever robots.txt says:
+- the written terms of use and an API's documented terms;
+- any stated crawl delay or rate limit, kept as the minimum interval between requests;
+- the honest User-Agent, through `_http.py` only;
+- no getting around bot checks, CAPTCHAs, WAFs or connection blocks. If a source blocks us that way, leave the method out and report it.
+
+If a source's written terms forbid automated use without permission, do not build on it. Set
+`warning` only for lighter limits that still allow on-demand automated reading (non-commercial
+only, attribution, unofficial text): one plain sentence, shown on every response from that source
+and in `list_jurisdictions`.
 
 Existing adapters for sources that need permission set `needs_permission=True` (with a
 `warning`). The server never calls such a source unless the operator lists the code in
@@ -80,8 +85,8 @@ kind, the adapter must skip the gated source itself unless `j.code in permitted_
 ## Hard rules
 
 - Official or public-body sources only. No commercial databases.
-- Do not scrape a web page that robots.txt or the terms forbid, and do not go outside the
-  terms of an API. If the only route is forbidden, leave that method out and report it.
+- Do not scrape a web page whose written terms forbid it, and do not go outside the
+  terms of an API. If the only route is forbidden by the terms, leave that method out and report it.
 - No API keys in code. Sources that need a free key: read it from an env var
   `WLM_<CODE>_<NAME>_KEY`, and say "needs free key" in `auth`. Skip paid ones.
 - No headless browsers, no OCR, no bulk download, no disk cache.

@@ -29,6 +29,7 @@ from world_legal_mcp import registry
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalogue  # noqa: E402
 import i18n_docs  # noqa: E402
+from readme_tables import nz_keyed  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 GEO = Path(__file__).resolve().parent / "data" / "countries.json"
@@ -67,12 +68,13 @@ def scorecard() -> tuple[dict[str, str], dict[str, str]]:
     """code -> 'covered' | 'partial', and code -> name, for every adapter (as COVERAGE.md counts them)."""
     registry.discover()
     cat, names = {}, {}
-    for j in registry._all.values():
-        if getattr(j, "via_lexifina", False):
-            continue
-        (a, _), (b, _) = catalogue._score(j.code, catalogue._map(j.code))
-        cat[j.code] = "covered" if "complete" in (a, b) else "partial"
-        names[j.code] = j.name
+    with nz_keyed():   # New Zealand with its PCO key counts, like France (README and COVERAGE.md do the same)
+        for j in registry._all.values():
+            if getattr(j, "via_lexifina", False):
+                continue
+            (a, _), (b, _) = catalogue._score(j.code, catalogue._map(j.code))
+            cat[j.code] = "covered" if "complete" in (a, b) else "partial"
+            names[j.code] = j.name
     return cat, names
 
 

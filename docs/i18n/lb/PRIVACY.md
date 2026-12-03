@@ -42,7 +42,7 @@ Dir eng schreift. Schreift keng Donnéeë vu Clienten an d'Notiz. Dofir hält Fo
 Feeler op Ärem Computer (`last-error.json` a sengem Cache-Dossier, gëtt all Kéier ersat); e gëtt ni
 eleng geschéckt.
 
-**4. Lexifina (standardméisseg un).** `get_law_on_date`, `get_law_history`, déi 91 Länner an d'Gesetzer vun Indien, déi
+**4. Lexifina (standardméisseg un).** `get_law_on_date`, `get_law_history`, déi 86 Länner an d'Gesetzer vun Indien, déi
 iwwer Lexifina sengem Record vum Gesetz gelies ginn, ginn zu Lexifina, zousätzlech zu oder amplaz vun enger offizieller Säit. Är Sichwieder,
 Zitater an Datume ginn un Lexifina sengen gratis Server, `global-law.lexifina.com`, deen vu Lexifina
 gefouert gëtt, net vun den Entwéckler vu Fontes. Lexifina dokumentéiert, datt säi Server logt, wéi

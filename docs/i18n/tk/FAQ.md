@@ -6,8 +6,8 @@
 
 Mugt, açyk çeşme kodly MCP serweri (Apache 2.0). Ol Model Context Protocol bilen işleýän
 islendik programma (Claude, Codex, Cursor, VS Code, Gemini CLI we beýlekiler) kazyýet we döwlet
-saýtlarynda kazyýet çözgütlerini we kanunçylygy göni gözlemäge mümkinçilik berýär: 125 ýurisdiksiýada
-we halkara kazyýetlerinde, we Lexifina-nyň ýazgysy arkaly ýene 91 ýurtda (aşakda serediň). Her netije
+saýtlarynda kazyýet çözgütlerini we kanunçylygy göni gözlemäge mümkinçilik berýär: 130 ýurisdiksiýada
+we halkara kazyýetlerinde, we Lexifina-nyň ýazgysy arkaly ýene 86 ýurtda (aşakda serediň). Her netije
 öz çeşmesini atlandyrýar we asyl nusga salgylanýar.
 
 ## Tekstler resmimi?
@@ -25,11 +25,11 @@ we `list_jurisdictions` her ýurisdiksiýa üçin çeşmäni atlandyrýar.
 
 ## Ol haýsy ýurisdiksiýalary we näderejede gowy öz içine alýar?
 
-125 adapter: BMG-niň 108 agza döwleti, Gonkong, Kosowo, Palestina, Taýwan, DIFC Courts, ABŞ-nyň ştat kazyýetleri we 11 halkara kazyýeti we edarasy (meselem, Adam hukuklary boýunça Ýewropa kazyýeti, ÝB, Halkara
+130 adapter: BMG-niň 113 agza döwleti, Gonkong, Kosowo, Palestina, Taýwan, DIFC Courts, ABŞ-nyň ştat kazyýetleri we 11 halkara kazyýeti we edarasy (meselem, Adam hukuklary boýunça Ýewropa kazyýeti, ÝB, Halkara
 kazyýeti (ICJ) we BSG).
 
 Gerim ep-esli tapawutlanýar. Berk düzgün boýunça (iň ýokary umumy kazyýetiň presedentleri
-ýa-da konstitusiýa we esasy kanunlar doly ýetilýän bolsa) 125-den 72-si öz içine alnan
+ýa-da konstitusiýa we esasy kanunlar doly ýetilýän bolsa) 130-den 72-si öz içine alnan
 hasaplanýar. [COVERAGE.md](../../COVERAGE.md) her ýurisdiksiýa üçin Fontes-iň nämä ýetýändigini,
 nämä ýetmeýändigini we näme üçindigini görkezýär.
 
@@ -44,7 +44,7 @@ nämä ýetmeýändigini we näme üçindigini görkezýär.
 - **Amerikanyň Birleşen Ştatlary:** islege bagly. Kazyýet tejribesi boýunça gözleg açarsyz
   işleýär, ýöne umumy demo açar bir IP salgy üçin günde takmynan 10 gözlege rugsat berýär.
   `WLM_US_GOVINFO_KEY` içindäki mugt api.data.gov açary bu çägi ýokarlandyrýar.
-- **ABŞ-nyň ştat kazyýetleri:** bölekleýin. Ştatlaryň ýokary we apellýasiýa kazyýetleriniň çözgütleri (`us-states`) `WLM_US_COURTLISTENER_KEY`-i öz mugt API tokeniňize goýandan soň CourtListener-dan gelýär. Illinoýs, Günorta Dakota, Washington, West Virginia we Virginia kazyýetleri bada-bat kazyýetleriň sahypalaryndan okalýar, köne çözgütler bolsa Lexifina-nyň ýazgysyndan açarsyz gelýär. CourtListener-i girdejisiz gurama Free Law Project dolandyrýar; ol resmi çeşme däl we her jogap muny aýdýar.
+- **ABŞ-nyň ştat kazyýetleri:** bölekleýin. Ştatlaryň ýokary we apellýasiýa kazyýetleriniň çözgütleri (`us-states`) `WLM_US_COURTLISTENER_KEY`-i öz mugt API tokeniňize goýandan soň CourtListener-dan gelýär. Illinoýs, Günorta Dakota, Washington, West Virginia, Virginia, Montana, Men, Aýowa, Nýu-Meksiko, Rod-Aýlend, Kolumbiýa okrugy, Kolorado, Konnektikut, Ohaýo, Wayoming we Delaware kazyýetleri bada-bat kazyýetleriň sahypalaryndan okalýar, köne çözgütler bolsa Lexifina-nyň ýazgysyndan açarsyz gelýär. CourtListener-i girdejisiz gurama Free Law Project dolandyrýar; ol resmi çeşme däl we her jogap muny aýdýar.
 - **Täze Zelandiýa:** islege bagly. Açarsyz, Täze Zelandiýanyň kanunçylygy öňki ýaly Lexifina-nyň ýazgysyndan jogap berýär. `WLM_NZ_LEGISLATION_KEY` (Parliamentary Counsel Office-den öz mugt açaryňyz, contact@pco.govt.nz-a e-poçta bilen) bilen Fontes ony legislation.govt.nz-dan okaýar. Açar size degişli we diňe şol sahypa we onuň API-sine iberilýär.
 - **Täze Zelandiýa, kazyýet kararlary:** islege bagly. `WLM_NZ_OPENLAW_KEY` bilen (https://www.openlaw.nz/api-key salgysyndan öz mugt açaryňyz), Fontes Täze Zelandiýanyň kazyýet kararlaryny OpenLaw NZ-dan gözläp we okap biler. OpenLaw-yň şertleri ulanylýar, ulanylyşy kommersiýa däldir we çeşme resmi däldir. Nusga 2024-nji ýylyň ýanwarynda gutarýar (District Court-da ACC şikaýatlary: 2019-njy ýylyň awgusty). Açar diňe api.openlaw.nz-a iberilýär.
 - **Nýu-Yorkuň kanunçylygy:** islege görä. Nýu-York öz mugt açaryňyzy NY Senate Open Legislation sahypasyndan (legislation.nysenate.gov) talap edýär. Ony `WLM_US_NY_KEY` hökmünde goýuň, Fontes Nýu-Yorkuň kanunlaryny şol sahypadan okaýar; onsuz olar entek Lexifina ýazgysyndan jogap berýär. Açar web salgysynda legislation.nysenate.gov-a iberilýär, bu API-niň ýeke resminama görnüşli usuly, we başga ýere iberilmeýär. Fontes-iň saklaýjysy 2026-12-02-de Nýu-Yorkuň şertleri sahypasyny okady we bu ulanylyşy çäklendirýän hiç zat tapmady.
@@ -63,26 +63,18 @@ rugsadynyň gerekdigini aýdýar. Olar OFF diýlip bellenen we öçük galýar. 
 saklaýar: her üýtgeşme güýje giren güni senesi bilen commit bolup ýazylýar. Fontes oňa Lexifina-nyň
 mugt serweri arkaly girýär. Iki gural ony ulanýar: `get_law_on_date` (bir maddanyň geçmişdäki bir
 güne güýjünde bolan görnüşi, ony iň soňky üýtgeden kanun bilen) we `get_law_history` (maddany üýtgeden
-her kanun, ýa-da iki gün aralygyndaky sözme-söz üýtgeme). Fontes şeýle hem 91 has köp ýurt we
-territoriýany diňe kanunçylyk üçin şol ýol bilen okaýar (meselem, Günorta Afrika, Keniýa, Meksika,
-Täze Zelandiýa, Russiýa, Günorta Koreýa, Belgiýa, Litwa, Ukraina, Malaýziýa, Taýland we Saud
-Arabystany). Olar resmi göni gerimi bolan 125 adapterden aýry; ýurtlar boýunça gerim ep-esli üýtgeýär
+her kanun, ýa-da iki gün aralygyndaky sözme-söz üýtgeme). Fontes şeýle hem 86 has köp ýurt we
+territoriýany diňe kanunçylyk üçin şol ýol bilen okaýar (meselem, Gana, Keniýa, Şri-Lanka,
+Gazagystan, Russiýa, Günorta Koreýa, Belgiýa, Litwa, Ukraina, Malaýziýa, Taýland we Saud
+Arabystany). Olar resmi göni gerimi bolan 130 adapterden aýry; ýurtlar boýunça gerim ep-esli üýtgeýär
 (Keniýanyň milli ýazgysynda 9 kanun bar). Hindistanyň kanunlary hem Lexifina-nyň ýazgysyndan gelýär,
 sebäbi India Code-nyň şertleri awtomatik girişi gadagan edýär; onuň Ýokary kazyýetiniň çözgütleri bolsa göni.
 
 Lexifina resmi neşir edijisi däl, onuň ýazgysy hem göni däl: Lexifina her ýurdy wagtal-wagtal gaýtadan
-barlaýar, we onuň öz täzelik hasabaty (2026-njy ýylyň 26-njy noýabry) 383 milli kanun edarasynyň 338-siniň
-soňky 7 günde barlanmandygyny görkezýär. Oňa girýän her jogap Lexifina-ny çeşme hökmünde atlandyrýar,
+barlaýar. Oňa girýän her jogap Lexifina-ny çeşme hökmünde atlandyrýar,
 resmi neşir edijiniň sahypasyny baglanyşdyrýar we ýazgynyň nähili aralyga çenli barýandygyny aýdýar.
 
-Lexifina resmi kanuny tekstleriň awtorlyk hukugy bilen goralmaýandygyny hasaplaýar, şonuň üçin käbir
-ýurtlarda Fontes-iň özi hormatlaýan şertleri ýa-da robots.txt-si bar saýtlaryň mazmunyny göçürýär.
-Fontes web sahypalary üçin robots.txt-e eýerýär, özi getirýän hemme zatda bolsa her çeşmäniň şertlerine eýerýär; Lexifina arkaly gelýän zat bolsa Lexifina-nyň öz hukuk
-garaýşyna eýerýär, ol her ýurduň ýazgysynda kesgitlenýär. Käbirleri ulanylyşy çäklendirýär (Keniýanyň
-neşir edijisi: CC BY-NC). Bu üçin gözleg sözleriňiz, sitatalaryňyz we senäleriňiz Lexifina-nyň serwerine
-gidýär. Ol adaty ýagdaýda açyk; öçürmek üçin `WLM_LEXIFINA=0` goýuň. Mugt serwer bir minutda 60
-çagyryşa we bir internet adresi üçin günde 10 000 çagyryşa rugsat berýär; açar ýa-da hasap gerek däl.
-Fontes Lexifina bilen baglanyşykly däl.
+Lexifina resmi kanuny tekstleriň awtorlyk hukugy bilen goralmaýandygyny hasaplaýar, şonuň üçin käbir ýurtlarda Fontes-iň ulanmagyny şertleri gadagan edýän saýtlary göçürýär. Fontes özi getirýän hemme zat üçin her çeşmäniň ýazyljak ulanyş şertlerine we sorag çäklerine hormat goýýar; Lexifina arkaly gelýän zat Lexifina-nyň öz pikirine eýerýär, ol her ýurduň ýazgysynda bellenýär. Käbirleri ulanylyşy çäklendirýär (Keniýanyň neşirçisi: CC BY-NC).
 
 ## Kompýuterimden näme çykýar?
 

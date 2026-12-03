@@ -9,12 +9,12 @@ from importlib import import_module
 
 _SLUGS = ["illinois", "south-dakota", "washington", "west-virginia", "virginia",
           "montana", "maine", "iowa", "new-mexico", "rhode-island",
-          "district-of-columbia", "colorado", "connecticut"]
+          "district-of-columbia", "colorado", "connecticut", "ohio", "wyoming", "delaware", "arkansas"]
 _MODULES = {"illinois": "illinois", "south-dakota": "south_dakota", "washington": "washington",
             "west-virginia": "west_virginia", "virginia": "virginia", "montana": "montana",
             "maine": "maine", "iowa": "iowa", "new-mexico": "new_mexico",
             "rhode-island": "rhode_island",
-            "district-of-columbia": "district_of_columbia", "colorado": "colorado", "connecticut": "connecticut"}
+            "district-of-columbia": "district_of_columbia", "colorado": "colorado", "connecticut": "connecticut", "ohio": "ohio", "wyoming": "wyoming", "delaware": "delaware", "arkansas": "arkansas"}
 
 COURTS: dict[str, object] = {}
 for _slug in _SLUGS:

@@ -6,8 +6,8 @@
 
 Peteĩ servidor MCP reigua ha código abierto (Apache 2.0). Oheja oimeraẽ aplicación oñe'ẽva
 Model Context Protocol-pe (Claude, Codex, Cursor, VS Code, Gemini CLI ha ambue) oheka
-tribunalkuéra sentencia ha léikuéra ko'ag̃aite tribunal ha gobierno sitio web-pe, 125
-jurisdicción ha tribunal internacional-pe, ha 91 ambue tetã Lexifina rehegua registro rupive (ehecha upéi). Opaite mbohovái he'i
+tribunalkuéra sentencia ha léikuéra ko'ag̃aite tribunal ha gobierno sitio web-pe, 130
+jurisdicción ha tribunal internacional-pe, ha 86 ambue tetã Lexifina rehegua registro rupive (ehecha upéi). Opaite mbohovái he'i
 hypykue ha ojoaju pe original rehe.
 
 ## Umi jehaipy ha'épa oficial?
@@ -27,12 +27,12 @@ jurisdicción-pe g̃uarã.
 
 ## Mba'e jurisdicción-pepa ohupyty, ha mba'eichaitépa?
 
-125 adaptador: 108 tetã ONU miembro, Hong Kong, Kosovo, Palestina, Taiwán, DIFC Courts, Estados Unidos estado-kuéra tribunal ha 11
+130 adaptador: 113 tetã ONU miembro, Hong Kong, Kosovo, Palestina, Taiwán, DIFC Courts, Estados Unidos estado-kuéra tribunal ha 11
 tribunal ha órgano internacional (techapyrãramo Tribunal Europeo de Derechos Humanos, Unión
 Europea, CIJ ha OMC).
 
 Ñemohupyty iñambue heta. Peteĩ regla mbarete reheve (tribunal general yvatevéva
-precedentekuéra, térã constitución ha léi primaria, ohupytýva opaite), 125-gui 72 oñemohupyty.
+precedentekuéra, térã constitución ha léi primaria, ohupytýva opaite), 130-gui 72 oñemohupyty.
 [COVERAGE.md](COVERAGE.md) he'i, peteĩteĩ jurisdicción-pe g̃uarã, mba'épa Fontes ohupyty,
 mba'épa nahániri, ha mba'érepa.
 
@@ -47,7 +47,7 @@ ehecha [KEYS.md](KEYS.md).
 - **Estados Unidos:** reiporavo hag̃ua. Jurisprudencia jeheka oiko clave'ỹre, ha katu demo clave
   ojepurúva oñondive oheja 10 jeheka rupi añoite ára ha ára peteĩteĩ IP dirección-pe g̃uarã.
   Peteĩ clave api.data.gov reigua `WLM_US_GOVINFO_KEY`-pe omboheta.
-- **Estados Unidos estado-kuéra tribunal:** parcial. Estado supremo ha apelación tribunal-kuéra opinión-kuéra (`us-states`) oúta CourtListener-gui, `WLM_US_COURTLISTENER_KEY` nde API token reigua ndive peve. Illinois, South Dakota, Washington, West Virginia ha Virginia oñeme'ẽ tribunal-kuéra sitio-gui, ha mboyve decisión-kuéra Lexifina registro-gui, clave'ỹre. CourtListener omotenondéva Free Law Project, organización ojehepyme'ẽ'ỹva; ndaha'éi fuente oficial, ha opaite mbohovái he'i upéva.
+- **Estados Unidos estado-kuéra tribunal:** parcial. Estado supremo ha apelación tribunal-kuéra opinión-kuéra (`us-states`) oúta CourtListener-gui, `WLM_US_COURTLISTENER_KEY` nde API token reigua ndive peve. Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, Distrito Columbia, Colorado, Connecticut, Ohio, Wyoming ha Delaware oñeme'ẽ tribunal-kuéra sitio-gui, ha mboyve decisión-kuéra Lexifina registro-gui, clave'ỹre. CourtListener omotenondéva Free Law Project, organización ojehepyme'ẽ'ỹva; ndaha'éi fuente oficial, ha opaite mbohovái he'i upéva.
 - **Nueva Zelanda:** reiporavo hag̃ua. Clave'ỹre, Nueva Zelanda léi oñeme'ẽ ainda Lexifina registro-gui, umi ára yma guare ichupe. `WLM_NZ_LEGISLATION_KEY`-pe (nde reigua clave Parliamentary Counsel Office-gui, correo-gui contact@pco.govt.nz-pe), Fontes omoañete legislation.govt.nz-gui. Clave ha'e nde rehegua, ha omondo añónte chupe site ha ipa API-pe.
 - **Nueva Zelanda ñemboheko ñe'ẽ:** reiporavo hag̃ua. Ko `WLM_NZ_OPENLAW_KEY` ndive (nde clave hepyve'ỹ ha tee, ejuhu https://www.openlaw.nz/api-key ), Fontes oikuaa oñeheka ha omoñe'ẽ Nueva Zelanda ñemboheko OpenLaw NZ-gui. OpenLaw-pe ñe'ẽ ojapo, ojoguaʼỹ comercial ndaha'éi, ha mba'eporãite oficial ndaha'éi. Kopia oñemboty 2024 jasyo (ACC apelación Distrito Tribunal-pe: 2019 agosto). Clave oñemondo api.openlaw.nz-pe añónte.
 - **New York legislation:** reiporavo hag̃ua. New York oipota nde clave hepy'ỹ ha tee NY Senate Open Legislation sitio-gui (legislation.nysenate.gov). Emoĩ `WLM_US_NY_KEY`-ramo ha Fontes omoñe'ẽ New York estatuto-kuéra upe sitio-gui; clave'ỹre oiko ainda Lexifina registro-gui. Clave oñemondo web dirección-pe legislation.nysenate.gov-pe, API ojeikuaauka añónte hague, ha ndaipóri ambue hendápe. Fontes ohenduhára ohecha New York términos página 2026-12-02-pe ha ndojuhúi ningo ojerrestrinjíva ko mba'apo rehe.
@@ -62,11 +62,11 @@ omoambue (upéi emoĩ `WLM_PERMITTED=<codes>`).
 
 ## Ymaguare versiónkuéra ha ambue tetã, moõpa ojehupyty?
 
-Lexifina-gui ([Lexifina](https://github.com/lexifina/global-law)), ha'e oguereko 200 aproximadamente tetã léi git historia-pe: peteĩteĩ oñemoambue ha'e peteĩ commit, ha'e árape oiko vove. Fontes oheka chupe Lexifina ndaipórigui servidor-gui. Mokõi tembiporu oheka upe: `get_law_on_date` (peteĩ provisión oiko vove peteĩ árape, ymaguare-pe avei, ha upe léi oñemoambuevéva) ha `get_law_history` (opaite léi oñemoambuévagui peteĩ provisión, térã ñe'ẽ ñe'ẽ ñemoambue mokõi árape apytépe). Fontes oheka avei 91 ambue tetã ha teritorio upe rupive, léi añoite, jurisprudencia'ỹre (techapyrãramo Sudáfrica, Kenya, México, Nueva Zelanda, Rusia, Corea del Sur, Bélgica, Lituania, Ucrania, Malasia, Tailandia ha Arabia Saudita). Umi ojehai separado 125 adaptador-gui ko'ag̃aite ypykue oficial cobertura-gui, ha peteĩteĩ tetã cobertura heta iñambue (Kenya tetã registro-pe oguereko 9 acta). India léi Lexifina rehegua registro-gui avei ojehupyty, India Code términos ndojepuruvái acceso automatizado upévare; ijuicio Corte Suprema sentencia ha ko'ag̃aite.
+Lexifina-gui ([Lexifina](https://github.com/lexifina/global-law)), ha'e oguereko 200 aproximadamente tetã léi git historia-pe: peteĩteĩ oñemoambue ha'e peteĩ commit, ha'e árape oiko vove. Fontes oheka chupe Lexifina ndaipórigui servidor-gui. Mokõi tembiporu oheka upe: `get_law_on_date` (peteĩ provisión oiko vove peteĩ árape, ymaguare-pe avei, ha upe léi oñemoambuevéva) ha `get_law_history` (opaite léi oñemoambuévagui peteĩ provisión, térã ñe'ẽ ñe'ẽ ñemoambue mokõi árape apytépe). Fontes oheka avei 86 ambue tetã ha teritorio upe rupive, léi añoite, jurisprudencia'ỹre (techapyrãramo Ghana, Kenya, Sri Lanka, Kazajistán, Rusia, Corea del Sur, Bélgica, Lituania, Ucrania, Malasia, Tailandia ha Arabia Saudita). Umi ojehai separado 130 adaptador-gui ko'ag̃aite ypykue oficial cobertura-gui, ha peteĩteĩ tetã cobertura heta iñambue (Kenya tetã registro-pe oguereko 9 acta). India léi Lexifina rehegua registro-gui avei ojehupyty, India Code términos ndojepuruvái acceso automatizado upévare; ijuicio Corte Suprema sentencia ha ko'ag̃aite.
 
-Lexifina ndaha'éi ypykue oficial, ha iregistro ndaha'éi ko'ag̃aite: Lexifina peteĩteĩ tetã oñemoañete jeyhápe, ha 2026-11-26-pe ijuicio informe frescura-pe ohechauka 383 tetã léi órgano-gui 338 noñemoañetéi 7 ára ryepýpe. Opaite mbohovái Lexifina-gui he'i Lexifina ypykue ramo, ojoaju ypykue oficial editor-pe ha he'i mba'éichapa registro oguerohóva.
+Lexifina ndaha'éi ypykue oficial, ha iregistro ndaha'éi ko'ag̃aite: Lexifina peteĩteĩ tetã oñemoañete jeyhápe. Opaite mbohovái Lexifina-gui he'i Lexifina ypykue ramo, ojoaju ypykue oficial editor-pe ha he'i mba'éichapa registro oguerohóva.
 
-Lexifina ohechauka ypykue oficial léi texto ndoguerekói derecho de autor, upévare peteĩ tetãme ojopia sitio-kuéra, umi terms térã robots.txt Fontes chupe respeta. Fontes respeta robots.txt páginas web-pe ha peteĩteĩ fuente-pe terms opavave ojeheka rehe, ha Lexifina-gui oúva oiko Lexifina ijuicio legal-pe, ojehai peteĩteĩ tetã rehe repositorios-pe. Ypykue mbovy ombotove jeporu (Kenya editor: CC BY-NC). Ko tembiporu ha tetã-kuérape, nde porandu ñe'ẽ, citación ha árape ohendu Lexifina servidor-pe. Emoĩ `WLM_LEXIFINA=0` ema'ẽ hag̃ua. Servidor ndaipórigui oguereko 60 llamada peteĩ minuto-pe ha 10.000 peteĩ árape peteĩteĩ internet dirección-pe; clave térã cuenta'ỹre. Fontes ndoĩri Lexifina ndive ojoajúvape.
+Lexifina ohechauka ypykue oficial léi texto ndoguerekói derecho de autor, upévare peteĩ tetãme ojopia sitio-kuéra, umi terms Fontes chupe ojejokóva. Fontes respeta peteĩteĩ fuente-pe terms escritos ha rate limit opavave ojeheka rehe, ha Lexifina-gui oúva oiko Lexifina ijuicio legal-pe, ojehai peteĩteĩ tetã rehe repositorios-pe. Ypykue mbovy ombotove jeporu (Kenya editor: CC BY-NC). Ko tembiporu ha tetã-kuérape, nde porandu ñe'ẽ, citación ha árape ohendu Lexifina servidor-pe. Emoĩ `WLM_LEXIFINA=0` ema'ẽ hag̃ua. Servidor ndaipórigui oguereko 60 llamada peteĩ minuto-pe ha 10.000 peteĩ ára-pe peteĩteĩ internet dirección-pe; ndaipóri clave térã cuenta. Fontes ndoúi Lexifina-pe.
 
 ## Mba'épa osẽ che computadora-gui?
 

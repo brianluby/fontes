@@ -4,8 +4,8 @@ Checked 2026-12-02 (8 requests for the terms and first shape, 7 more for the sha
 request log are the evidence):
   * robots.txt (https://www.scstatehouse.gov/robots.txt): "User-Agent:*" with Disallow: /images/ /jpeg/ /gif/
     /dashboard/ /sys/ /query /votehistory /pdfvotehistory.php. No Crawl-delay. /code/ is not disallowed. The site's
-    word search lives under /query, which IS disallowed, so this module has no search; it is left out and
-    disclosed, never faked. The pages used here (/code/tTTcCCC.php) are ordinary web pages, not an API.
+    word search lives under /query, which robots.txt disallows (information, not applied). This module has no
+    search because none was built: the code never requests /query. It is left out and disclosed, never faked. The pages used here (/code/tTTcCCC.php) are ordinary web pages, not an API.
   * Terms, two statements, both quoted word for word in SOURCE:
       Disclaimer (https://www.scstatehouse.gov/disclaimer.php): "This information is intended for personal, not
       commercial, uses."
@@ -70,7 +70,7 @@ SOURCE = Source(
     terms_url=DISCLAIMER_URL,
     warning=f'This is the web text of the General Assembly\'s site, not the official version. The site says '
             f'({INDEX_URL}): "{NOT_OFFICIAL}" The site\'s disclaimer ({DISCLAIMER_URL}) says: "{COMMERCIAL}" '
-            "This source has no word search: the site's search is under /query, which robots.txt disallows. "
+            "This source has no word search: the site's search is under /query, which robots.txt disallows (information, not applied); no search was built, so the code never requests /query. "
             "Only the Code text and its history line are returned, not the Editor's notes or comments.",
     official=True)
 

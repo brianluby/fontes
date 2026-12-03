@@ -8,7 +8,7 @@ Nästan alla källor i Fontes fungerar utan nyckel. Fyra kräver en kostnadsfri 
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | Frankrike: Judilibre (domstolsavgöranden) och Légifrance (lagstiftning) | Frankrike är avstängt. `list_jurisdictions` visar det som inaktivt. |
 | `WLM_US_GOVINFO_KEY` | USA: govinfo-sökning (federala domstolsavgöranden, Statutes at Large, public laws) | Fontes använder den delade `DEMO_KEY`: omkring 10 sökningar om dagen per IP-adress. Att öppna ett känt avgörande och US Code kräver ingen nyckel. |
-| `WLM_US_COURTLISTENER_KEY` | USA:s delstatsdomstolar (`us-states`): avgöranden från högsta och appellationsdomstolarna i alla 50 delstater och DC, från CourtListener | Utan den är CourtListener-yttranden avstängda (`list_jurisdictions` visar dem som inaktiva). Domstolarna i Illinois, South Dakota, Washington, West Virginia och Virginia samt äldre avgöranden från Lexifinas register svarar fortfarande. |
+| `WLM_US_COURTLISTENER_KEY` | USA:s delstatsdomstolar (`us-states`): avgöranden från högsta och appellationsdomstolarna i alla 50 delstater och DC, från CourtListener | Utan den är CourtListener-yttranden avstängda (`list_jurisdictions` visar dem som inaktiva). Domstolarna i Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, District of Columbia, Colorado, Connecticut, Ohio, Wyoming och Delaware samt äldre avgöranden från Lexifinas register svarar fortfarande. |
 | `WLM_NZ_LEGISLATION_KEY` | Nya Zeeland: lagstiftning från Parliamentary Counsel Office (legislation.govt.nz), den officiella utgivaren | Nya Zeeland svarar fortfarande från Lexifinas lagregister, som förut (inte den officiella utgivaren, och kan släpa efter). |
 | `WLM_NZ_OPENLAW_KEY` | Nya Zeeland: domstolsavgöranden från OpenLaw NZ (inte officiell; OpenLaws villkor gäller; icke-kommersiell användning). Kopian slutar i januari 2024 (ACC-överklaganden i District Court: augusti 2019) | Domstolsavgöranden från Nya Zeeland är av. |
 | `WLM_US_NY_KEY` | New York-lagstiftning (NYS Laws) från webbplatsen NY Senate Open Legislation, legislation.nysenate.gov | New York-lagar svarar fortfarande från Lexifinas register (inte den officiella utgivaren, och det kan släpa efter). |
@@ -177,9 +177,7 @@ Ett tomt värde räknas som ingen nyckel.
 Detta är inte en API-nyckel, och installationsprogrammet anger den inte. **Ange den endast om du själv har
 det tillståndet.**
 
-Vissa källor är avstängda som standard eftersom deras villkor, eller robots.txt för en webbsida, förbjuder automatiserad användning utan
-tillstånd. Om du har tillstånd från utgivaren, slå på en källa genom att lägga till dess kod i
-`WLM_PERMITTED`, kommaseparerat, i `env`-blocket: `"WLM_PERMITTED": "in,de"`.
+Vissa källor är avstängda som standard eftersom deras skriftliga villkor förbjuder automatiserad användning utan tillstånd. Om du har tillstånd från utgivaren aktiverar du en källa genom att lägga till dess kod i `WLM_PERMITTED`, kommaseparerad, i `env`-blocket: `"WLM_PERMITTED": "in,de"`.
 
 | Kod | Källa |
 |---|---|
@@ -192,5 +190,5 @@ tillstånd. Om du har tillstånd från utgivaren, slå på en källa genom att l
 | `mu` | Mauritius: Supreme Court (supremecourt.govmu.org) |
 | `sg` | Singapore: domstolsavgöranden (elitigation.sg) |
 
-Utan tillstånd säger Fontes: `Off by default (<code>): the terms or robots.txt of ... forbid
+Utan tillstånd säger Fontes: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

@@ -8,7 +8,7 @@
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | فەرەنسا: Judilibre (بڕیارەکانی دادگا) و Légifrance (یاسا و ڕێساکان) | فەرەنسا کوژاوەیە. `list_jurisdictions` وەک ناچالاک پیشانی دەدات. |
 | `WLM_US_GOVINFO_KEY` | ویلایەتە یەکگرتووەکان: گەڕانی govinfo (بۆچوونەکانی دادگا فیدراڵییەکان، Statutes at Large، یاسا گشتییەکان) | Fontes `DEMO_KEY`ی هاوبەش بەکار دەهێنێت: نزیکەی 10 گەڕان لە ڕۆژێکدا بۆ هەر ناونیشانێکی IP. کردنەوەی بڕیارێکی ناسراو و US Code پێویستیان بە کلیل نییە. |
-| `WLM_US_COURTLISTENER_KEY` | دادگاکانی ویلایەتەکانی ئەمریکا (`us-states`): بۆچوونەکانی دادگا باڵاکان و دادگاکانی تێهەڵچوونەوەی هەر 50 ویلایەتەکە و DC، لە CourtListener | بۆچوونەکانی CourtListener کوژاوەن (`list_jurisdictions` وەک ناچالاک پیشانیان دەدات). دادگاکانی Illinois، South Dakota، Washington، West Virginia و Virginia، و بڕیارە کۆنەکانی تۆمارەکەی Lexifina، هێشتا وەڵام دەدەنەوە. |
+| `WLM_US_COURTLISTENER_KEY` | دادگاکانی ویلایەتەکانی ئەمریکا (`us-states`): بۆچوونەکانی دادگا باڵاکان و دادگاکانی تێهەڵچوونەوەی هەر 50 ویلایەتەکە و DC، لە CourtListener | بۆچوونەکانی CourtListener کوژاوەن (`list_jurisdictions` وەک ناچالاک پیشانیان دەدات). دادگاکانی Illinois، South Dakota، Washington، West Virginia، Virginia، مۆنتانا، مەین، ئایۆوا، نیو مەکسیکۆ، رۆد ئایلاند، دیستریکتی کۆلۆمبیا، کۆلۆرادۆ، کۆنێکتیکەت، ئۆهایۆ، وایۆمینگ و دیلاوەر، و بڕیارە کۆنەکانی تۆمارەکەی Lexifina، هێشتا وەڵام دەدەنەوە. |
 | `WLM_NZ_LEGISLATION_KEY` | نیوزیلەندا: یاسا لە Parliamentary Counsel Office (legislation.govt.nz)، بڵاوکەرەوەی فەرمی | نیوزیلەندا هەروەک پێشتر لە تۆمارەکەی Lexifina وەڵام دەداتەوە (بڵاوکەرەوەی فەرمی نییە، و دەکرێت دوای ئەو بکەوێت). |
 | `WLM_NZ_OPENLAW_KEY` | بڕیارە دادگاییەکانی نیوزیلەندا لە OpenLaw NZ (فەرمی نییە؛ مەرجەکانی OpenLaw جێبەجێ دەبن؛ بەکارهێنانی نابازرگانی). کۆپییەکە لە کانوونی دووەمی ٢٠٢٤ کۆتایی دێت (مەسەلەی ACC لە دادگای ناوچەیی: ئابی ٢٠١٩) | بڕیارە دادگاییەکانی نیوزیلەندا کوژاونەتەوە. |
 | `WLM_US_NY_KEY` | یاساکانی نیویۆرک (NYS Laws) لە ماڵپەڕی NY Senate Open Legislation، legislation.nysenate.gov | یاساکانی نیویۆرک هێشتا لە تۆماری Lexifina وەڵام دەدرێنەوە (بڵاوکەرەوەی فەرمی نییە، و دەکرێت دوا بکەوێت). |
@@ -177,7 +177,7 @@ CourtListener لەلایەن [Free Law Project](https://free.law)ەوە بەڕێ
 ئەمە کلیلی API نییە، و دامەزرێنەرەکە داینانێت. **تەنها کاتێک دایبنێن کە ئەو
 ڕێگەپێدانەتان خۆتان هەبێت.**
 
-هەندێک سەرچاوە بە شێوەی بنەڕەتی کوژاوەن چونکە مەرجەکانیان، یان robots.txt بۆ پەڕەیەکی وێب، بەکارهێنانی خۆکار بەبێ
+هەندێک سەرچاوە بە شێوەی بنەڕەتی کوژاوەن چونکە مەرجە نووسراوەکانیان بەکارهێنانی خۆکار بەبێ
 ڕێگەپێدان قەدەغە دەکەن. ئەگەر ڕێگەپێدانی بڵاوکەرەوەتان هەیە، سەرچاوەیەک هەڵبکەن بە زیادکردنی کۆدەکەی بۆ
 `WLM_PERMITTED`، بە کۆما جیاکراوە، لە بلۆکی `env`دا: `"WLM_PERMITTED": "in,de"`.
 
@@ -192,5 +192,5 @@ CourtListener لەلایەن [Free Law Project](https://free.law)ەوە بەڕێ
 | `mu` | مۆریشیۆس: دادگای باڵا (supremecourt.govmu.org) |
 | `sg` | سەنگافوورە: بڕیارەکانی دادگا (elitigation.sg) |
 
-بەبێ ڕێگەپێدان، Fontes دەڵێت: `Off by default (<code>): the terms or robots.txt of ... forbid
+بەبێ ڕێگەپێدان، Fontes دەڵێت: `Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

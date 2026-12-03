@@ -42,12 +42,12 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <li><a href="https://www.parliament.bg/bg/laws">Народно събрание (National Assembly), parliament.bg API: Constitution and laws as adopted</a>: legislation</li>
 </ul>
 <h2>What it covers</h2>
-<p>Constitutional Court acts (constcourt.bg; its text search is broken, so query words are matched against the act list). Constitution: consolidated (id &#x27;const&#x27;). Laws: as adopted/promulgated, never consolidated; search covers the current National Assembly, or 2006 onwards with a year filter (parliament.bg). Supreme courts&#x27; sites time out or are robots-blocked.</p>
+<p>Constitutional Court acts (constcourt.bg; its text search is broken, so query words are matched against the act list). Constitution: consolidated (id &#x27;const&#x27;). Laws: as adopted/promulgated, never consolidated; search covers the current National Assembly, or 2006 onwards with a year filter (parliament.bg). Supreme courts&#x27; sites time out (the Supreme Administrative Court&#x27;s /wp-json/ is also disallowed in robots.txt: information only).</p>
 <h2>What it does not cover</h2>
 <ul>
 <li>Supreme Court of Cassation (vks.bg): times out, https and http (2026-11-05 and -06)</li>
 <li>Lower courts (legalacts.justice.bg): https times out, http serves a JavaScript cookie challenge (bot check)</li>
-<li>Supreme Administrative Court: search only via /wp-json/, which robots.txt disallows</li>
+<li>Supreme Administrative Court: search only via /wp-json/, which robots.txt disallows (information, not applied); no adapter built yet</li>
 <li>Consolidated laws and codes (the Constitution is covered): no official free source; State Gazette search is a stateful JSF postback, lex.bg is private</li>
 <li>Laws adopted before 2006 (e.g. the base texts of the Penal Code 1968, Obligations and Contracts Act 1950): not in the parliament.bg archive; only their later amending laws are</li>
 <li>Secondary legislation (Council of Ministers decrees, ordinances): not researched yet</li>

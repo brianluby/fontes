@@ -63,7 +63,7 @@
  "bug_why_http": "ziņojumu pakalpojums atbildēja ar HTTP {status}",
  "bug_why_no_dialog": "šī lietotne nevar lūgt jums apstiprinājumu",
  "bug_sent": "Nosūtīts. Paldies.",
- "mcpb_description": "Tiesu nolēmumi un tiesību akti no valsts iestāžu un tiesu tīmekļa vietnēm 125 jurisdikcijās, iegūti tiešsaistē, ar saiti uz oriģinālu. Tiesību aktu iepriekšējās redakcijas un vēl 91 valsts nāk no Lexifina ieraksta (nevis oficiālā izdevēja).",
+ "mcpb_description": "Tiesu nolēmumi un tiesību akti no valsts iestāžu un tiesu tīmekļa vietnēm 130 jurisdikcijās, iegūti tiešsaistē, ar saiti uz oriģinālu. Tiesību aktu iepriekšējās redakcijas un vēl 86 valsts nāk no Lexifina ieraksta (nevis oficiālā izdevēja).",
  "mcpb_long_description": "Fontes iegūst tiesu nolēmumus un tiesību aktus tieši no oficiāliem avotiem brīdī, kad jūs jautājat, un katrā rezultātā ir saite uz oriģinālu. Šis paplašinājums ir neliela palaišanas programma: pirmajā startēšanas reizē tā ar uv lejupielādē Fontes no PyPI un pēc tam reizi dienā fonā to atjaunina, vienmēr atgriežoties pie pēdējās versijas, kas darbojās.",
  "mcpb_keywords": "tiesības,tiesu prakse,tiesību akti,juridiskā izpēte,oficiālie avoti",
  "mcpb_tool_list_jurisdictions": "Uzskaita aptvertās jurisdikcijas, to avotus, rīkus un filtrus.",

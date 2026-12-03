@@ -1470,11 +1470,15 @@ def test_the_exact_set_of_live_states(monkeypatch):
     assert set(us_law.STATES) == {"florida", "minnesota", "montana", "new-york", "pennsylvania", "virginia", "west-virginia",
                                     "south-dakota", "maryland", "wyoming", "south-carolina", "utah",
                                     "delaware", "iowa", "north-dakota", "louisiana", "washington", "hawaii",
-                                    "missouri", "connecticut", "kentucky", "maine"}
+                                    "missouri", "connecticut", "kentucky", "maine",
+                                    "vermont", "rhode-island", "new-jersey",
+                                    "michigan", "illinois", "nebraska", "massachusetts", "oregon", "idaho"}
     keyless = {"florida", "minnesota", "montana", "pennsylvania", "virginia", "west-virginia",
                "south-dakota", "maryland", "wyoming", "south-carolina", "utah",
                "delaware", "iowa", "north-dakota", "louisiana", "washington", "hawaii",
-               "missouri", "connecticut", "kentucky", "maine"}
+               "missouri", "connecticut", "kentucky", "maine",
+               "vermont", "rhode-island", "new-jersey",
+               "michigan", "illinois", "nebraska", "massachusetts", "oregon", "idaho"}
     for blank in (None, "", "   "):
         monkeypatch.delenv(ny.ENV, raising=False)
         if blank is not None:
@@ -1952,3 +1956,238 @@ async def test_w3c_kentucky_answer_never_says_official(monkeypatch, no_record):
     assert "Official source" not in r.note
     p = await j.get_legislation_provision("us-live/kentucky/507", "507.020")
     assert p.note.startswith("Unofficial source, read live:") and "Official source" not in p.note
+
+
+# ---- Michigan, Illinois (wave 4) ----
+
+def test_w4_michigan_illinois_are_registered_and_merged():
+    for slug, host, gap in (("michigan", "legislature.mi.gov", 2.0), ("illinois", "ftp.ilga.gov", 10.0)):
+        m = us_law.LAW[slug]
+        assert us_law.live(slug) is m and m.SOURCE in us_law.SOURCES and m.SOURCE in U.UnitedStatesStates().sources
+        assert us_law.MIN_INTERVALS[host] == gap == m.MIN_INTERVAL[m.HOST]
+        assert m.SOURCE.official is False
+    assert "illinois" in us_law.CITE_LEAD and "michigan" not in us_law.CITE_LEAD
+
+
+@pytest.mark.parametrize("q, ident, sec", [
+    ("MCL 750.316", "750", "750.316"), ("M.C.L. 750.316", "750", "750.316"), ("MCLA 750.317a", "750", "750.317a"),
+    ("Mich. Comp. Laws § 750.316", "750", "750.316"), ("Mich. Comp. Laws Ann. 600.2591", "600", "600.2591"),
+    ("MCL 8.3", "8", "8.3")])
+async def test_w4_michigan_citation_gives_the_live_hit_then_the_record(monkeypatch, no_record, q, ident, sec):
+    calls = _fake_live(monkeypatch, "michigan", {sec})
+    rec = _rows(monkeypatch, [])
+    r = await _state_search("MI", q)
+    assert [h.id for h in r.items] == [f"us-live/michigan/{ident}"] and r.items[0].snippet == f"provision: {sec}"
+    assert r.items[0].type == "unofficial, live" and calls == [(ident, sec)] and len(rec) == 1
+
+
+def test_w4_michigan_other_shapes_have_no_live_id():
+    f = us_law.CITE_TO_ID["michigan"]
+    for s in ["750", "750.", "7500.316", ".316", "x.316", "750.3.16", "750-316", "750:316", "750.316abcd", "0750.316", "750.31 6"]:
+        assert f(s) == "", s
+    assert f("750.316") == "750" and f("750.317A") == "750" and f("8.3") == "8"
+
+
+@pytest.mark.parametrize("q, ident, sec", [
+    ("720 ILCS 5/9-1", "720/5", "9-1"), ("720 ILCS 5/9-1.2", "720/5", "9-1.2"),
+    ("750 ILCS 5/401", "750/5", "401"), ("35 ILCS 5/201", "35/5", "201"), ("5 ILCS 140/7", "5/140", "7")])
+async def test_w4_illinois_citation_gives_the_live_hit_then_the_record(monkeypatch, no_record, q, ident, sec):
+    calls = _fake_live(monkeypatch, "illinois", {sec})
+    rec = _rows(monkeypatch, [])
+    r = await _state_search("IL", q)
+    assert [h.id for h in r.items] == [f"us-live/illinois/{ident}"] and r.items[0].snippet == f"provision: {sec}"
+    assert r.items[0].type == "unofficial, live" and calls == [(ident, sec)] and len(rec) == 1
+
+
+def test_w4_illinois_other_shapes_have_no_live_id():
+    f = us_law.CITE_TO_ID["illinois"]
+    assert f("9-1", ["720", "5"]) == "720/5" and f("9-1.2", ["720", "5"]) == "720/5"
+    for sec, lead in [("9-1", []), ("9-1", ["5"]), ("9-1", ["720", "5", "1"]),            # no chapter/act pair
+                      ("1-1", ["5", "5.5"]), ("5.5", ["5"]),                              # decimal Act (the module refuses it)
+                      ("9-1", ["0", "5"]), ("9-1", ["720", "0"]), ("9-1", ["7200", "5"]),  # not a chapter or Act
+                      ("9-1", ["720", "5/9-1"]), ("", ["720", "5"]), ("x", ["720", "5"]), ("9 1", ["720", "5"])]:
+        assert f(sec, lead) == "", (sec, lead)
+
+
+async def test_w4_illinois_decimal_act_is_not_answered_live(monkeypatch):
+    calls = _fake_live(monkeypatch, "illinois", {"1-1"})
+    _rows(monkeypatch, [])
+
+    async def record(*a, **k):
+        raise NotFound("not in the record")
+    monkeypatch.setattr(lexifina, "call", record)
+    try:
+        await _state_search("IL", "5 ILCS 5.5/1-1")
+    except (BadRequest, NotFound):
+        pass
+    assert calls == []
+
+
+def test_w4_illinois_act_slash_section_is_one_section_not_two():
+    assert U.us_cite.several("5 ILCS 140/7", True) is None and U.us_cite.several("820 ILCS 105/4", True) is None
+    assert U.us_cite.several("5 ILCS 140/7 and 5 ILCS 140/8", True)[1:] == ("140/7", ["140/8"])
+
+
+async def test_w4_michigan_illinois_other_code_name_is_not_answered_live(monkeypatch):
+    calls = [_fake_live(monkeypatch, "michigan", set()), _fake_live(monkeypatch, "illinois", set())]
+    monkeypatch.setattr(lexifina, "enabled", lambda: False)
+    for code, q in (("MI", "Mich. Penal Code 750.316"), ("IL", "Ill. Criminal Code 720 ILCS 5/9-1")):
+        try:
+            await _state_search(code, q)
+        except (BadRequest, NotFound):
+            pass
+    assert calls == [[], []]
+
+
+@pytest.mark.parametrize("slug, code, q, ident, sec", [
+    ("michigan", "MI", "MCL 750.316", "750", "750.316"), ("illinois", "IL", "720 ILCS 5/9-1", "720/5", "9-1")])
+async def test_w4_michigan_illinois_answer_never_says_official(monkeypatch, no_record, slug, code, q, ident, sec):
+    _fake_live(monkeypatch, slug, {sec})
+    _rows(monkeypatch, [])
+
+    async def record(*a, **k):
+        raise NotFound("not in the record")
+    monkeypatch.setattr(lexifina, "call", record)
+    j = U.UnitedStatesStates()
+    r = await j.search_legislation(q, limit=5, page=1, filters={"state": code})
+    assert "Official source" not in r.note and r.note.startswith("Unofficial source, read live:")
+    p = await j.get_legislation_provision(f"us-live/{slug}/{ident}", sec)
+    assert p.note.startswith("Unofficial source, read live:") and "Official source" not in p.note
+
+
+# ---- Nebraska (wave 4) ----
+
+def test_w4_nebraska_is_registered_and_merged():
+    m = us_law.LAW["nebraska"]
+    assert us_law.live("nebraska") is m and m.SOURCE in us_law.SOURCES and m.SOURCE in U.UnitedStatesStates().sources
+    assert us_law.MIN_INTERVALS["nebraskalegislature.gov"] == 3.0 == m.MIN_INTERVAL[m.HOST]
+    assert m.SOURCE.official is False and "nebraska" not in us_law.CITE_LEAD
+
+
+@pytest.mark.parametrize("q, ident, sec", [
+    ("Neb. Rev. Stat. 28-303", "28", "28-303"), ("R.R.S. Neb. 28-303", "28", "28-303"),
+    ("Neb. Rev. Stat. Ann. § 28-303(1)", "28", "28-303"), ("Neb. Rev. Stat. 28-105.01", "28", "28-105.01"),
+    ("Neb. Rev. Stat. 28-3,100", "28", "28-3,100"), ("R.R.S. Neb. § 77-27,119", "77", "77-27,119")])
+async def test_w4_nebraska_citation_gives_the_live_hit_then_the_record(monkeypatch, no_record, q, ident, sec):
+    calls = _fake_live(monkeypatch, "nebraska", {sec})
+    rec = _rows(monkeypatch, [])
+    r = await _state_search("NE", q)
+    assert [h.id for h in r.items] == [f"us-live/nebraska/{ident}"] and r.items[0].snippet == f"provision: {sec}"
+    assert r.items[0].type == "unofficial, live" and calls == [(ident, sec)] and len(rec) == 1
+    assert r.note.startswith("Unofficial source, read live:") and "more than one section" not in r.note
+
+
+def test_w4_nebraska_other_shapes_have_no_live_id():
+    f = us_law.CITE_TO_ID["nebraska"]
+    for s in ["28", "28-", "-303", "28.303", "28:303", "0028-303", "28-303-1", "28-3,", "28-3,12345", "x-303", "28-303a", "28 303"]:
+        assert f(s) == "", s
+    assert f("28-303") == "28" and f("28-3,100") == "28" and f("28-105.01") == "28" and f("77-27,119") == "77"
+
+
+async def test_w4_nebraska_two_sections_still_read_only_the_first(monkeypatch, no_record):
+    calls = _fake_live(monkeypatch, "nebraska", {"28-303", "28-3,100"})
+    _rows(monkeypatch, [])
+    r = await _state_search("NE", "Neb. Rev. Stat. 28-303 and 28-3,100")
+    assert calls == [("28", "28-303")] and "Not read: 28-3,100" in r.note
+
+
+async def test_w4_nebraska_other_code_name_is_not_answered_live(monkeypatch):
+    calls = _fake_live(monkeypatch, "nebraska", set())
+    monkeypatch.setattr(lexifina, "enabled", lambda: False)
+    try:
+        await _state_search("NE", "Neb. Penal Code 28-303")
+    except (BadRequest, NotFound):
+        pass
+    assert calls == []
+
+
+async def test_w4_nebraska_answer_says_official(monkeypatch, no_record):
+    _fake_live(monkeypatch, "nebraska", {"28-303"})
+    _rows(monkeypatch, [])
+
+    async def record(*a, **k):
+        raise NotFound("not in the record")
+    monkeypatch.setattr(lexifina, "call", record)
+    j = U.UnitedStatesStates()
+    r = await j.search_legislation("Neb. Rev. Stat. 28-303", limit=5, page=1, filters={"state": "NE"})
+    assert r.note.startswith("Unofficial source, read live:")
+    p = await j.get_legislation_provision("us-live/nebraska/28", "28-303")
+    assert p.note.startswith("Unofficial source, read live:")
+
+
+# ---- Massachusetts ----
+
+def test_ma_is_registered_and_merged():
+    m = us_law.LAW["massachusetts"]
+    assert us_law.live("massachusetts") is m and m.SOURCE in us_law.SOURCES and m.SOURCE in U.UnitedStatesStates().sources
+    assert us_law.MIN_INTERVALS["malegislature.gov"] == 1.0 == m.MIN_INTERVAL[m.HOST]
+    assert m.SOURCE.official is False and "massachusetts" in us_law.CITE_LEAD
+    assert us_law.CITE_WORDS["massachusetts"] == {"gl", "mgla"}
+
+
+@pytest.mark.parametrize("q, ident, sec", [
+    ("M.G.L. c. 266, § 30", "266", "30"), ("Mass. Gen. Laws ch. 93A, § 2", "93A", "2"),
+    ("G.L. c. 266, § 30", "266", "30"), ("M.G.L.A. c. 90, § 24L", "90", "24L")])
+async def test_ma_citation_gives_the_live_hit_then_the_record(monkeypatch, no_record, q, ident, sec):
+    calls = _fake_live(monkeypatch, "massachusetts", {sec})
+    rec = _rows(monkeypatch, [])
+    r = await _state_search("MA", q)
+    assert [h.id for h in r.items] == [f"us-live/massachusetts/{ident}"] and r.items[0].snippet == f"provision: {sec}"
+    assert calls == [(ident, sec)] and len(rec) == 1
+    assert r.note.startswith("Unofficial source, read live:")
+
+
+def test_ma_other_shapes_have_no_live_id():
+    f = us_law.CITE_TO_ID["massachusetts"]
+    for lead, s in [([], "30"), (["266", "3"], "4"), (["0266"], "30"), (["266"], "x"), (["266"], "30-1"), (["2660"], "30"),
+                    (["266"], "")]:
+        assert f(s, lead) == "", (lead, s)
+    assert f("30", ["266"]) == "266" and f("2", ["93a"]) == "93A" and f("24L", ["90"]) == "90"
+
+
+async def test_ma_other_code_name_is_not_answered_live(monkeypatch):
+    calls = _fake_live(monkeypatch, "massachusetts", set())
+    monkeypatch.setattr(lexifina, "enabled", lambda: False)
+    try:
+        await _state_search("MA", "Mass. Penal Code c. 266, § 30")
+    except (BadRequest, NotFound):
+        pass
+    assert calls == []
+
+
+# ---- Oregon ----
+
+def test_or_is_registered_and_merged():
+    m = us_law.LAW["oregon"]
+    assert us_law.live("oregon") is m and m.SOURCE in us_law.SOURCES and m.SOURCE in U.UnitedStatesStates().sources
+    assert us_law.MIN_INTERVALS["www.oregonlegislature.gov"] == 1.0 == m.MIN_INTERVAL[m.HOST]
+    assert m.SOURCE.official is False and "oregon" not in us_law.CITE_LEAD
+
+
+@pytest.mark.parametrize("q, ident, sec", [
+    ("ORS 163.005", "163", "163.005"), ("O.R.S. 163.005", "163", "163.005"), ("Or. Rev. Stat. 646A.075", "646A", "646A.075"),
+    ("ORS \u00a7 163.005(1)", "163", "163.005"), ("Or Rev Stat 1.002", "1", "1.002")])
+async def test_or_citation_gives_the_live_hit_then_the_record(monkeypatch, no_record, q, ident, sec):
+    calls = _fake_live(monkeypatch, "oregon", {sec})
+    rec = _rows(monkeypatch, [])
+    r = await _state_search("OR", q)
+    assert [h.id for h in r.items] == [f"us-live/oregon/{ident}"] and r.items[0].snippet == f"provision: {sec}"
+    assert r.items[0].type == "unofficial, live" and calls == [(ident, sec)] and len(rec) == 1
+
+
+def test_or_other_shapes_have_no_live_id():
+    f = us_law.CITE_TO_ID["oregon"]
+    for s in ["163", "163.", "1630.005", ".005", "x.005", "163.0", "163.00", "163-005", "163:005", "0163.005", "163.005.1",
+              "163.005ab", "163.0000001", "163 .005"]:
+        assert f(s) == "", s
+    assert f("163.005") == "163" and f("646A.075") == "646A" and f("646a.075") == "646A" and f("1.002") == "1"
+
+
+async def test_or_other_code_name_is_not_answered_live(monkeypatch):
+    calls = _fake_live(monkeypatch, "oregon", set())
+    monkeypatch.setattr(lexifina, "enabled", lambda: False)
+    try:
+        await _state_search("OR", "Or. Penal Code 163.005")
+    except (BadRequest, NotFound):
+        pass
+    assert calls == []

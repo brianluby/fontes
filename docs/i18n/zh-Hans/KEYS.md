@@ -8,7 +8,7 @@ Fontes 中几乎所有来源都无需密钥即可使用。有四个需要免费�
 |---|---|---|
 | `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` | 法国：Judilibre（裁判文书）和 Légifrance（法律法规） | 法国处于关闭状态。`list_jurisdictions` 将其显示为未启用。 |
 | `WLM_US_GOVINFO_KEY` | 美国：govinfo 检索（联邦法院判决意见、Statutes at Large、公法） | Fontes 使用共享的 `DEMO_KEY`：每个 IP 地址每天约 10 次检索。打开已知的裁判文书和 US Code 无需密钥。 |
-| `WLM_US_COURTLISTENER_KEY` | 美国州法院（`us-states`）：来自 CourtListener 的全部 50 个州及 DC 的最高法院和上诉法院的裁判意见 | 没有它时，CourtListener 裁判意见处于关闭状态（`list_jurisdictions` 会将其显示为未启用）。伊利诺伊州、南达科他州、华盛顿州、西弗吉尼亚州和弗吉尼亚州的法院，以及 Lexifina 记录中较早的裁判，仍会作答。 |
+| `WLM_US_COURTLISTENER_KEY` | 美国州法院（`us-states`）：来自 CourtListener 的全部 50 个州及 DC 的最高法院和上诉法院的裁判意见 | 没有它时，CourtListener 裁判意见处于关闭状态（`list_jurisdictions` 会将其显示为未启用）。伊利诺伊州、南达科他州、华盛顿州、西弗吉尼亚州、弗吉尼亚州、蒙大拿州、缅因州、爱荷华州、新墨西哥州、罗得岛州、哥伦比亚特区、科罗拉多州、康涅狄格州、俄亥俄州、怀俄明州和特拉华州的法院，以及 Lexifina 记录中较早的裁判，仍会作答。 |
 | `WLM_NZ_LEGISLATION_KEY` | 新西兰：来自 Parliamentary Counsel Office（legislation.govt.nz）的法律文本，官方发布者 | 新西兰仍像以前一样从 Lexifina 的记录中回答（并非官方发布者，可能滞后）。 |
 | `WLM_NZ_OPENLAW_KEY` | 新西兰法院判决，来自 OpenLaw NZ（非官方；适用 OpenLaw 的条款；仅限非商业用途）。该副本止于 2024 年 1 月（地区法院 ACC 上诉：2019 年 8 月） | 新西兰法院判决未启用。 |
 | `WLM_US_NY_KEY` | 纽约法规（NYS Laws），来自 NY Senate Open Legislation 网站 legislation.nysenate.gov | 纽约法规仍从 Lexifina 的记录中作答（并非官方发布者，记录可能滞后）。 |
@@ -176,7 +176,7 @@ CourtListener 由 [Free Law Project](https://free.law) 运营，这是一家非�
 
 这不是 API 密钥，安装程序也不会设置它。**只有在您本人持有该许可时才可设置。**
 
-有些来源默认关闭，因为其条款，或网页的 robots.txt，禁止未经许可的自动使用。如果您已获得发布者的许可，可将该来源的
+有些来源默认关闭，因为其书面条款禁止未经许可的自动使用。如果您已获得发布者的许可，可将该来源的
 代码以逗号分隔添加到 `env` 块中的 `WLM_PERMITTED`，以开启该来源：`"WLM_PERMITTED": "in,de"`。
 
 | 代码 | 来源 |
@@ -190,5 +190,5 @@ CourtListener 由 [Free Law Project](https://free.law) 运营，这是一家非�
 | `mu` | 毛里求斯：最高法院（supremecourt.govmu.org） |
 | `sg` | 新加坡：法院判决（elitigation.sg） |
 
-没有许可时，Fontes 会显示：`Off by default (<code>): the terms or robots.txt of ... forbid
+没有许可时，Fontes 会显示：`Off by default (<code>): the written terms of ... forbid
 automated use without the operator's permission.`

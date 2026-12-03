@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="../../assets/brand/favicon.ico" sizes="32x32">
 <link rel="icon" href="../../assets/brand/favicon-32.svg" type="image/svg+xml">
-<title>Italy legislation: MCP server | Fontes</title>
-<meta name="description" content="Let Claude, Codex, Cursor and other AI apps look up Italy legislation live from Normattiva open-data API (Istituto Poligrafico e Zecca dello Stato), Normattiva — www.normattiva.it (texts by URN:NIR). Free and open source; every result links to the original.">
+<title>Italy case law and legislation: MCP server | Fontes</title>
+<meta name="description" content="Let Claude, Codex, Cursor and other AI apps look up Italy case law and legislation from the sources listed on this page. Free and open source; every result links to the original.">
 <link rel="canonical" href="https://ykarapazar.github.io/fontes/law/it/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Italy legislation: MCP server | Fontes">
-<meta property="og:description" content="Let Claude, Codex, Cursor and other AI apps look up Italy legislation live from Normattiva open-data API (Istituto Poligrafico e Zecca dello Stato), Normattiva — www.normattiva.it (texts by URN:NIR). Free and open source; every result links to the original.">
+<meta property="og:title" content="Italy case law and legislation: MCP server | Fontes">
+<meta property="og:description" content="Let Claude, Codex, Cursor and other AI apps look up Italy case law and legislation from the sources listed on this page. Free and open source; every result links to the original.">
 <meta property="og:url" content="https://ykarapazar.github.io/fontes/law/it/">
 <meta property="og:image" content="https://ykarapazar.github.io/fontes/assets/brand/social-preview.png">
 <style>
@@ -34,18 +34,19 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <main>
 <p class="mute"><a href="../../">Fontes</a> / <a href="../../law/">Coverage by jurisdiction</a></p>
 
-<h1>Italy: legislation for your AI app</h1>
-<p class="lead">Fontes lets your AI app search Italy legislation at the source and link every result to the original. It is a free, open-source MCP server for Claude Desktop, Claude Code, Codex, Cursor, VS Code and other apps.</p>
+<h1>Italy: case law and legislation for your AI app</h1>
+<p class="lead">Fontes lets your AI app search Italy case law and legislation at the source and link every result to the original. It is a free, open-source MCP server for Claude Desktop, Claude Code, Codex, Cursor, VS Code and other apps.</p>
 <h2>Sources</h2>
 <ul>
 <li><a href="https://dati.normattiva.it/">Normattiva open-data API (Istituto Poligrafico e Zecca dello Stato)</a>: legislation</li>
 <li><a href="https://www.normattiva.it/">Normattiva — www.normattiva.it (texts by URN:NIR)</a>: legislation</li>
+<li><a href="https://dati.cortecostituzionale.it/">Corte costituzionale open data (dati.cortecostituzionale.it): decisions 1956-today</a>: case law</li>
 </ul>
 <h2>What it covers</h2>
-<p>National legislation from Normattiva, text in force today. Law id = URN:NIR (Codice civile: urn:nir:stato:regio.decreto:1942-03-16;262; Costituzione: urn:nir:stato:costituzione:1947-12-27, transitional provisions as &#x27;art. XVIII (all. 1)&#x27;). Search ORs words and sorts by date; cite as &#x27;legge 241/1990&#x27; or use type/number/year filters. No case law: Cassazione (Italgiure) is unreachable from outside Italy; Corte costituzionale search works (no captcha, 2026-11) but is not built yet.</p>
+<p>National legislation from Normattiva, text in force today. Law id = URN:NIR (Codice civile: urn:nir:stato:regio.decreto:1942-03-16;262; Costituzione: urn:nir:stato:costituzione:1947-12-27, transitional provisions as &#x27;art. XVIII (all. 1)&#x27;). Search ORs words and sorts by date; cite as &#x27;legge 241/1990&#x27; or use type/number/year filters. Case law: Corte costituzionale only (sentenze and ordinanze 1956-today, id = ECLI like ECLI:IT:COST:2014:238), read from the Corte&#x27;s open data (CC BY-SA 3.0) kept in a local copy: the first search downloads 57 MB (2001-today; 1956-2000 is a further 51 MB, fetched for a year filter before 2001). Words are AND-ed; cite &#x27;sentenza 238/2014&#x27; for one decision. Cassazione (Italgiure) is unreachable from outside Italy.</p>
 <h2>What it does not cover</h2>
 <ul>
-<li>Corte costituzionale decisions: source exists and works but not built yet (2026-11 validation: POST search works, no captcha)</li>
+<li>Corte costituzionale: no head notes (massime are a separate open-data file, not read) and no English translations; the text is the open-data copy, refreshed every 30 days (www.cortecostituzionale.it is not read)</li>
 <li>Corte di cassazione case law (Italgiure): site down / unreachable from outside Italy (2026-11)</li>
 <li>Administrative, appeal and lower-court case law: not researched yet</li>
 <li>Regional legislation: not researched yet (Normattiva is national law only)</li>
@@ -55,6 +56,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <h2>Questions to try</h2>
 <p>Ask in any language; the search words work best in the language of the source.</p>
 <ul>
+<li><em>Find Italy case law on immunità giurisdizionale Stati</em></li>
 <li><em>Find Italy legislation: r.d. 262/1942</em></li>
 </ul>
 <h2>Install</h2>

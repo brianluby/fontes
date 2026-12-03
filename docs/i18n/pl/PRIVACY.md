@@ -41,7 +41,7 @@ notatkę, jeśli ją napiszesz. Nie umieszczaj w notatce danych klientów. W tym
 przechowuje ostatni błąd na Twoim komputerze (`last-error.json` w folderze pamięci podręcznej,
 zastępowany za każdym razem); nigdy nie jest on wysyłany samodzielnie.
 
-**4. Lexifina (domyślnie włączona).** `get_law_on_date`, `get_law_history`, 91 krajów i indyjskie akty prawne odczytywane
+**4. Lexifina (domyślnie włączona).** `get_law_on_date`, `get_law_history`, 86 krajów i indyjskie akty prawne odczytywane
 ze zbioru prawa Lexifiny trafiają do Lexifiny, obok oficjalnej strony albo zamiast niej. Wyrazy wyszukiwania, cytowania i daty
 trafiają na bezpłatny serwer Lexifiny, `global-law.lexifina.com`, który prowadzi Lexifina, a nie
 twórcy Fontes. Lexifina podaje, że jej serwer zapisuje, które narzędzie zostało wywołane i jak długo

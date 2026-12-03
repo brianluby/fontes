@@ -15,6 +15,7 @@ from html import escape
 from pathlib import Path
 
 import i18n_docs
+from readme_tables import has_method, nz_keyed  # New Zealand is shown keyed, like README and COVERAGE.md
 from world_legal_mcp import lexifina, registry, server
 from world_legal_mcp.base import CASELAW, LEGISLATION, Jurisdiction
 from world_legal_mcp.jurisdictions._lexifina_data import LIVE_IN_RECORD
@@ -46,8 +47,8 @@ def _short(j) -> str:
 
 def _what(j) -> str:
     # the methods the adapter has, also when it is off here for want of a key (France, US states)
-    c = all(Jurisdiction.supports(j, m) for m in CASELAW)
-    l = all(Jurisdiction.supports(j, m) for m in LEGISLATION)
+    c = all(has_method(j, m) for m in CASELAW)
+    l = all(has_method(j, m) for m in LEGISLATION)
     return "case law and legislation" if c and l else "case law" if c else "legislation"
 
 
@@ -184,9 +185,20 @@ def sitemap(js) -> str:
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
 
 
-def main() -> None:
+def listed() -> list:
+    """Every adapter with a page; New Zealand counts as live (its PCO key, see readme_tables.nz_keyed)."""
     registry.discover()
-    js = sorted((j for j in registry._all.values() if not getattr(j, "via_lexifina", False)), key=lambda j: j.name.lower())
+    return sorted((j for j in registry._all.values() if j.code == "nz" or not getattr(j, "via_lexifina", False)),
+                  key=lambda j: j.name.lower())
+
+
+def main() -> None:
+    with nz_keyed():
+        _main()
+
+
+def _main() -> None:
+    js = listed()
     for j in js:
         d = OUT / j.code
         d.mkdir(parents=True, exist_ok=True)
