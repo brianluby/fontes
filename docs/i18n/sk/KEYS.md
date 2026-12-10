@@ -111,7 +111,7 @@ Podmienky v skratke:
 - Kľúč je osobný: nikdy ho nezdieľajte a nebaľte ho so softvérom pre iných.
 - Limit je 10 000 požiadaviek denne na kľúč (resetuje sa o polnoci novozélandského času) a 2 000 požiadaviek na IP adresu za 5 minút.
 - Sekundárne právne predpisy, ktoré zverejňuje agentúra (nie PCO), pochádzajú z pilotnej služby a môžu byť nepresné alebo neúplné (klauzula 8). Fontes takéto nástroje uvádza s odkazmi. Čítajú sa len vtedy, keď je ich text na legislation.govt.nz, a to s upozornením; keď je text na stránke agentúry, Fontes zobrazí odkazy a text nečíta.
-- Fontes číta najnovšie znenie zákona. Staršie znenia (`get_law_on_date`, `get_law_history`) stále pochádzajú zo záznamu Lexifiny.
+- S kľúčom Fontes číta aj staršie znenia z oficiálnej stránky: zadajte `date` do `get_legislation_provision`, `get_legislation_text` alebo `get_legislation_toc`. `get_law_on_date` a `get_law_history` stále používajú záznam Lexifiny.
 - Kľúč sa posiela len na `api.legislation.govt.nz` a `www.legislation.govt.nz`, v hlavičke, cez https. Nikam inam sa neposiela, ani po presmerovaní.
 
 ## New York: Open Legislation (zdarma)

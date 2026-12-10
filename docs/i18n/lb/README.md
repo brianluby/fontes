@@ -16,8 +16,8 @@
 Fontes ass e gratis Open-Source-MCP-Server. Mat him kann Är KI-App **Geriichtsentscheedungen a
 Gesetzgebung live op de Websäite vu Regierungen a Geriichter nokucken** an 130 Rechtsuerdnungen an
 internationale Geriichter. All Resultat verlinkt op d'Original. Et kann och eng Gesetz weisen, wéi
-se un engem vergaangene Datum a Kraaft war, an Gesetzgebung aus 86 aneren Länner liesen, aus dem
-Record vu Lexifina (net dem offiziellen Editeur). Et ass e Standard-Model-Context-Protocol-(MCP-)Server a funktionéiert dofir an all App, déi e lokale MCP-Server lafe loosse kann:
+se un engem vergaangene Datum a Kraaft war, a 13 Länner vum offiziellen Editeur an anzwousch anescht aus dem
+Record vu Lexifina (net dem offiziellen Editeur), an Gesetzgebung aus 86 aneren Länner iwwer Lexifina liesen. Et ass e Standard-Model-Context-Protocol-(MCP-)Server a funktionéiert dofir an all App, déi e lokale MCP-Server lafe loosse kann:
 Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf,
 Zed, LM Studio a méi.
 
@@ -142,6 +142,7 @@ E puer Quelle brauchen e gratis Schlëssel: kuckt [KEYS.md](KEYS.md). Neiseeland
 ass. Fontes liest se iwwer de gratis gehuustene MCP-Server vu Lexifina (`https://global-law.lexifina.com/mcp`), deen dobäi bréngt:
 - `get_law_on_date` an `get_law_history`: eng Bestëmmung, wéi se op engem vergaangene Datum a Kraaft war, an
   wat se geännert huet, fir all Land an dem Record vu Lexifina.
+  An deenen 13 Länner, wou `list_jurisdictions` „Past dates“ weist (Neiseeland nëmme mat Ärem eegene Schlëssel), gëtt den `date`-Argument vun de Gesetzgebungs-Tools amplaz déi offiziell Versioun.
 - 86 aner Länner a Territoiren (zum Beispill Ghana, Kenia, Sri Lanka, Kasachstan, Russland, Südkorea,
 Belsch, Litauen, Ukrainn, Malaysia, Thailand, Saudi-Arabien) iwwer déi véier Gesetzgebungs-Tools.
 Nëmmen Gesetzgebung, keng Rechtsprechung. D'Ofdeckung pro Land ass ganz ënnerschiedlech (Kenias

@@ -16,8 +16,8 @@
 Fontes je besplatan MCP server otvorenog koda. On omogućava vašoj AI aplikaciji da **pretražuje
 sudske odluke i propise uživo na sajtovima državnih organa i sudova** u 130 jurisdikcija i
 međunarodnih sudova. Svaki rezultat sadrži vezu ka originalu. Može i da prikaže zakon onakav kakav
-je bio na prošli datum, i da čita propise iz još 86 države, iz Lexifinog zapisa (nije zvanični
-izdavač). To je standardni server za Model Context Protocol (MCP), pa radi u svakoj aplikaciji koja
+je bio na prošli datum, od zvaničnog izdavača u 13 država i iz Lexifinog zapisa (nije zvanični
+izdavač) drugde, i da čita propise iz još 86 država preko Lexifine. To je standardni server za Model Context Protocol (MCP), pa radi u svakoj aplikaciji koja
 može da pokrene lokalni MCP server: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code
 (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio i drugima.
 
@@ -142,7 +142,7 @@ Nekim izvorima je potreban besplatan ključ: pogledajte [KEYS.md](KEYS.md). Novi
 
 [Lexifina](https://github.com/lexifina/global-law) čuva zakone oko 200 država kao istoriju git-a: svaka promena je commit datiran danom kada je stupila na snagu. Fontes ih čita preko Lexifinog besplatnog hostovanog MCP servera (`https://global-law.lexifina.com/mcp`), koji dodaje:
 
-- `get_law_on_date` i `get_law_history`: odredba onakva kakva je važila na prošli datum, i šta ju je promenilo, za svaku državu u zapisu Lexifine.
+- `get_law_on_date` i `get_law_history`: odredba onakva kakva je važila na prošli datum, i šta ju je promenilo, za svaku državu u zapisu Lexifine. U 13 država u kojima `list_jurisdictions` prikazuje „Past dates“, argument `date` alata za propise umesto toga daje zvaničnu verziju (Novi Zeland samo uz vaš sopstveni ključ).
 - 86 država i teritorija (na primer Gana, Kenija, Šri Lanka, Kazahstan, Rusija, Južna Koreja, Belgija, Litvanija, Ukrajina, Malezija, Tajland, Saudijska Arabija) kroz četiri alata za propise. Samo propisi, bez sudske prakse. Pokrivenost po državi znatno varira (nacionalni zapis Kenije sadrži 9 zakona); `list_jurisdictions` pokazuje šta svaka sadrži. One se opisuju odvojeno od 130 jurisdikcija sa aktivnom zvaničnom pokrivenošću. Indija je jedna od tih 130 (sudske odluke Vrhovnog suda, uživo), a njeni zakoni se čitaju i iz Lexifinog zapisa.
 
 Lexifina nije zvanični izdavač, a njen zapis nije uživo. Lexifina s vremena na vreme proverava svaku državu u odnosu na njen zvanični izvor. Svaki njen odgovor navodi Lexifinu kao izvor, povezuje stranicu zvaničnog izdavača i kaže koliko zapis seže. Pre nego što se oslonite na njega, proverite zvanični tekst.

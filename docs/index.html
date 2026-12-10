@@ -95,22 +95,22 @@
 <link rel="alternate" hreflang="x-default" href="https://ykarapazar.github.io/fontes/">
 <!-- seo:end -->
 <title>Fontes: live case law and legislation for your AI app</title>
-<meta name="description" content="Fontes is a free, open-source MCP server that lets Claude, Codex, Cursor, VS Code and other AI apps look up court decisions and legislation live on government and court websites in 130 jurisdictions. Every result links to the original. Past versions of laws and 86 more countries come from Lexifina's record, kept separate.">
+<meta name="description" content="Fontes is a free, open-source MCP server that lets Claude, Codex, Cursor, VS Code and other AI apps look up court decisions and legislation live on government and court websites in 130 jurisdictions. Every result links to the original. Past versions of laws come from the official publisher in 13 countries and from Lexifina's record elsewhere; 86 more countries come from Lexifina's record too, kept separate.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fontes: live case law and legislation for your AI app">
-<meta property="og:description" content="Fontes is a free, open-source MCP server that lets Claude, Codex, Cursor, VS Code and other AI apps look up court decisions and legislation live on government and court websites in 130 jurisdictions. Every result links to the original. Past versions of laws and 86 more countries come from Lexifina's record, kept separate.">
+<meta property="og:description" content="Fontes is a free, open-source MCP server that lets Claude, Codex, Cursor, VS Code and other AI apps look up court decisions and legislation live on government and court websites in 130 jurisdictions. Every result links to the original. Past versions of laws come from the official publisher in 13 countries and from Lexifina's record elsewhere; 86 more countries come from Lexifina's record too, kept separate.">
 <meta property="og:url" content="https://ykarapazar.github.io/fontes/">
 <meta property="og:image" content="https://ykarapazar.github.io/fontes/assets/brand/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fontes: live case law and legislation for your AI app">
-<meta name="twitter:description" content="Fontes is a free, open-source MCP server that lets Claude, Codex, Cursor, VS Code and other AI apps look up court decisions and legislation live on government and court websites in 130 jurisdictions. Every result links to the original. Past versions of laws and 86 more countries come from Lexifina's record, kept separate.">
+<meta name="twitter:description" content="Fontes is a free, open-source MCP server that lets Claude, Codex, Cursor, VS Code and other AI apps look up court decisions and legislation live on government and court websites in 130 jurisdictions. Every result links to the original. Past versions of laws come from the official publisher in 13 countries and from Lexifina's record elsewhere; 86 more countries come from Lexifina's record too, kept separate.">
 <meta name="twitter:image" content="https://ykarapazar.github.io/fontes/assets/brand/social-preview.png">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "SoftwareApplication",
  "name": "Fontes",
- "description": "Court decisions and legislation from government and court websites in 130 jurisdictions, fetched live, with a link to the original. Past versions of laws and 86 more countries come from Lexifina's record (not the official publisher), kept separate.",
+ "description": "Court decisions and legislation from government and court websites in 130 jurisdictions, fetched live, with a link to the original. Past versions of laws come from the official publisher in 13 countries and from Lexifina's record (not the official publisher) elsewhere; 86 more countries come from Lexifina's record too, kept separate.",
  "applicationCategory": "DeveloperApplication",
  "operatingSystem": "macOS, Windows, Linux",
  "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -151,7 +151,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <!-- logo:end -->
 <p class="lead">Case law and legislation for your AI app, read live from court and government websites.</p>
 <p class="note"><b>Beta</b> · free · open source · <a href="status/">sources checked daily</a></p>
-<p>Fontes is a free, open-source MCP server. It works in any app that can run a local Model Context Protocol server: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio and more. Ask a legal question in plain language: your AI app searches court decisions and legislation live on government and court websites, in 130 jurisdictions and international courts, and links each result to the original. It can also show a law as it stood on a past date, and read legislation from 86 more countries, from Lexifina's record (not the official publisher). It is made for lawyers and legal researchers, and for anyone who wants to read the law at its source.</p>
+<p>Fontes is a free, open-source MCP server. It works in any app that can run a local Model Context Protocol server: Claude Desktop, Claude Code, Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio and more. Ask a legal question in plain language: your AI app searches court decisions and legislation live on government and court websites, in 130 jurisdictions and international courts, and links each result to the original. It can also show a law as it stood on a past date, from the official publisher in 13 countries and from Lexifina's record (not the official publisher) elsewhere, and read legislation from 86 more countries through Lexifina. It is made for lawyers and legal researchers, and for anyone who wants to read the law at its source.</p>
 <p><a class="btn" href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb">Download Fontes.mcpb for Claude Desktop</a></p>
 <p class="mute">Open the file and click Install, on Mac or Windows. To set up all your AI apps at once, use the <a href="https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip">Mac installer</a> or the <a href="https://github.com/ykarapazar/fontes/releases/latest">Windows installer</a> (Windows shows a warning for the installer; the <code>.mcpb</code> file avoids it). Developers: see <a href="#install">Install</a>.</p>
 <nav aria-label="Main links"><ul>
@@ -174,7 +174,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <ul>
 <li>Searches case law and legislation at the moment you ask, from the publisher's own website or API.</li>
 <li>Every result names its source and links to it, so you can check the original.</li>
-<li>Fontes keeps no database and needs no account. Your questions go to the source being searched; for past versions of laws and for the 86 more countries (and India's Acts), they go to Lexifina's public service as well as, or instead of, the official site. Set <code>WLM_LEXIFINA=0</code> to turn that off. Usage counts and bug reports are opt-in.</li>
+<li>Fontes keeps no database and needs no account. Your questions go to the source being searched; for past versions of laws outside the 13 countries with official past versions, and for the 86 more countries (and India's Acts), they go to Lexifina's public service as well as, or instead of, the official site. Set <code>WLM_LEXIFINA=0</code> to turn that off. Usage counts and bug reports are opt-in.</li>
 </ul>
 <p class="note">Fontes is a research aid, not legal advice, and using it does not create a lawyer–client relationship. It is provided as is, with no warranty (see the <a href="https://github.com/ykarapazar/fontes/blob/main/LICENSE">Apache 2.0 licence</a>). Some sources are expressly unofficial versions, and each has its own terms of use; Fontes says so in its answers. Read the full decision or provision before you rely on it. Fontes is independent and not affiliated with any court, government or publisher.</p>
 

@@ -61,6 +61,13 @@ autorização do editor o altera (defina então `WLM_PERMITTED=<codes>`).
 
 ## De onde vêm as versões passadas e os países adicionais?
 
+Em 13 países, as versões passadas vêm do editor oficial: Austrália, Áustria, Espanha, Japão,
+França, Países Baixos, Eslováquia, Brasil, Reino Unido, Nova Zelândia, Costa Rica, Albânia e
+Trinidad e Tobago. Passe `date` a `get_legislation_provision`, `get_legislation_text` ou
+`get_legislation_toc`; a resposta indica a versão e as datas em que esteve em vigor. A Nova Zelândia precisa da sua própria chave gratuita (ver KEYS.md). A Albânia e
+Trinidad e Tobago mantêm instantâneos, pelo que uma alteração posterior pode faltar. Em todos os
+outros países, as versões passadas vêm da Lexifina.
+
 Do [registo da Lexifina](https://github.com/lexifina/global-law), que mantém a legislação de cerca de 200
 países como histórico git: cada alteração é um commit datado do dia em que entrou em vigor. O Fontes lê-o
 através do servidor gratuito e alojado da Lexifina. Duas ferramentas usam-no: `get_law_on_date` (uma

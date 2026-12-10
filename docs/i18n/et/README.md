@@ -13,7 +13,7 @@
 
 <!-- mcp-name: io.github.ykarapazar/fontes -->
 
-Fontes on tasuta, avatud lähtekoodiga MCP-server. Selle abil saab teie tehisintellekti rakendus **otsida kohtulahendeid ja õigusakte reaalajas valitsuste ja kohtute veebisaitidelt** 130 jurisdiktsioonis ja rahvusvahelistes kohtutes. Iga tulemus sisaldab linki originaalile. Samuti saab see näidata seadust sellisena, nagu see kehtis varasemal kuupäeval, ja lugeda õigusakte veel 86 riigist Lexifina registrist (see ei ole ametlik avaldaja). See on tavaline Model Context Protocoli (MCP) server, nii et see töötab igas rakenduses, mis suudab käivitada kohalikku MCP-serverit: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ja teised.
+Fontes on tasuta, avatud lähtekoodiga MCP-server. Selle abil saab teie tehisintellekti rakendus **otsida kohtulahendeid ja õigusakte reaalajas valitsuste ja kohtute veebisaitidelt** 130 jurisdiktsioonis ja rahvusvahelistes kohtutes. Iga tulemus sisaldab linki originaalile. Samuti saab see näidata seadust sellisena, nagu see kehtis varasemal kuupäeval, ametlikult avaldajalt 13 riigis ja mujal Lexifina registrist (see ei ole ametlik avaldaja), ning lugeda õigusakte veel 86 riigist Lexifina kaudu. See on tavaline Model Context Protocoli (MCP) server, nii et see töötab igas rakenduses, mis suudab käivitada kohalikku MCP-serverit: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ja teised.
 
 **Paigaldamine:**
 
@@ -128,7 +128,7 @@ Mõni allikas vajab tasuta võtit: vt [KEYS.md](KEYS.md). Uus-Meremaa töötab t
 ### Varasemad versioonid ja rohkem riike Lexifina kaudu
 
 [Lexifina](https://github.com/lexifina/global-law) hoiab umbes 200 riigi õigust git-ajaloona: iga muudatus on commit, mis on dateeritud päeval, mil see jõustus. Fontes loeb seda Lexifina tasuta hostitud MCP-serveri kaudu (`https://global-law.lexifina.com/mcp`), mis lisab:
-- `get_law_on_date` ja `get_law_history`: säte sellisena, nagu see kehtis varasemal kuupäeval, ja see, mis seda muutis, mis tahes riigi kohta Lexifina registris.
+- `get_law_on_date` ja `get_law_history`: säte sellisena, nagu see kehtis varasemal kuupäeval, ja see, mis seda muutis, mis tahes riigi kohta Lexifina registris. 13 riigis, kus `list_jurisdictions` näitab „Past dates“ (Uus-Meremaa ainult teie enda võtmega), annab õigusaktide tööriistade argument `date` selle asemel ametliku versiooni.
 - 86 veel riiki ja territooriumi (näiteks Ghana, Keenia, Sri Lanka, Kasahstan, Venemaa, Lõuna-Korea, Belgia, Leedu, Ukraina, Malaisia, Tai ja Saudi Araabia) neli õigusaktide tööriista kaudu. Ainult õigusaktid, mitte kohtupraktika. Katvus riigiti varieerub palju (Keenia riiklik register sisaldab 9 akti); `list_jurisdictions` näitab, mida iga riik sisaldab. Neid kirjeldatakse eraldi 130 jurisdiktsioonist, millel on reaalajas ametlik katvus. Indija kuulub nende 130 hulka (Ülemkohtu otsused, reaalajas), ja selle aktid loetakse samuti Lexifina registrist.
 
 Lexifina ei ole ametlik avaldaja ja tema register ei ole reaalajas. Lexifina kontrollib iga riiki aeg-ajalt oma ametliku allika vastu. Iga vastus sealt nimetab Lexifinat allikana, lingib ametliku avaldaja lehe ja ütleb, kui kaugele register ulatub. Kontrollige ametlikku teksti enne, kui sellele tuginete.

@@ -116,7 +116,7 @@ Términos, mbykipaite:
 - Clave ha'e nde rehegua: ani jesarekoke chupe, ha ani embojoapy mboʼehára ambue-kuérape.
 - Límite ha'e 10,000 jeheka ára-pe clave-pe (pemoĩ ára pyhare Nueva Zelanda pehẽngue-pe), ha 2,000 jeheka IP dirección-pe 5 minutopegua.
 - Ajúva ojehechaukahápe agencia-pe (ndaha'éi PCO) oúva piloto servicio-gui ha ikatu iporã'ỹ térã ndojehechaukavéi (clause 8). Fontes omoĩ chupe hína enlace-nduápe. Ohenói chupe texto legislation.govt.nz-pe hína rire, ha omombe'u rabhadh-pe; agencia site-pe hína rire, omoĩ enlace-kuéra ha ndoheni.
-- Fontes ohenda versión pyahúva léi-kuéra. Versión yma guare (`get_law_on_date`, `get_law_history`) oúva ainda Lexifina registro-gui.
+- Clave-pe, Fontes ohenda avei versión ymaguarekuéra sitio oficial-gui: eme'ẽ `date` `get_legislation_provision`, `get_legislation_text` térã `get_legislation_toc`-pe. `get_law_on_date` ha `get_law_history` oipuru ainda Lexifina registro.
 - Clave oñemondo añónte `api.legislation.govt.nz` ha `www.legislation.govt.nz`-pe, header-pe, https-pe. Ndoñemondói ambue dirección-pe, ndaipórigui redirect rire.
 
 ## New York: Open Legislation (reigua)

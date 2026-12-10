@@ -119,7 +119,7 @@ Bu açarla Yeni Zelandiya qanunvericiliyi (Acts və regulations) rəsmi naşir l
 - Açar sizə məxsusdur: heç vaxt paylaşmayın və başqaları üçün proqrama daxil etməyin.
 - Limit açar üzrə gündə 10,000 sorğudur (Yeni Zelandiya vaxtı ilə gecə yarısı sıfırlanır) və IP ünvanına 5 dəqiqədə 2,000 sorğu.
 - Agentlik tərəfindən (PCO tərəfindən deyil) dərc olunan ikinci dərəcəli qanunvericilik sınaq xidmətindən gəlir və qeyri-dəqiq və ya natamam ola bilər (bənd 8). Fontes belə sənədləri linkləri ilə sadalayır. Yalnız mətni legislation.govt.nz-də olduqda oxuyur və bunu xəbərdarlıqla bildirir; mətn agentliyin öz saytındadırsa, linkləri göstərir və oxumur.
-- Fontes qanunun ən yeni versiyasını oxuyur. Keçmiş versiyalar (`get_law_on_date`, `get_law_history`) hələ də Lexifina-nın qeydindən gəlir.
+- Açarla Fontes keçmiş versiyaları da rəsmi saytdan oxuyur: `date` arqumentini `get_legislation_provision`, `get_legislation_text` və ya `get_legislation_toc` alətlərinə verin. `get_law_on_date` və `get_law_history` hələ də Lexifina-nın qeydindən istifadə edir.
 - Açar yalnız `api.legislation.govt.nz` və `www.legislation.govt.nz`-ə, sorğu başlığında (header), https üzərindən göndərilir. Yönləndirmədən sonra belə başqa heç bir ünvana göndərilmir.
 
 ## Nyu-York: Open Legislation (pulsuz)

@@ -13,7 +13,7 @@
 
 <!-- mcp-name: io.github.ykarapazar/fontes -->
 
-Fontes jẹ́ sáfà MCP ọ̀fẹ́ àti open source. Ó ń jẹ́ kí áàpù AI rẹ **wá àwọn ìdájọ́ ilé-ẹjọ́ àti òfin láàyè lórí ojú-ìwé ayélujára ti ìjọba àti ti ilé-ẹjọ́** ní agbègbè ìdájọ́ 130 àti ilé-ẹjọ́ àgbáyé. Gbogbo èsì ní ìjápọ̀ sí ìwé ojúlówó. Ó tún lè fi òfin hàn bí ó ti wà ní ọjọ́ àtijọ́ kan, ó sì lè ka òfin láti orílẹ̀-èdè 86 mìíràn, láti ìwé-ìforúkọsílẹ̀ Lexifina (kì í ṣe olùtẹ̀jáde ìjọba). Sáfà Model Context Protocol (MCP) àbọ̀dé ni, nítorí náà ó ń ṣiṣẹ́ nínú áàpù èyíkéyìí tí ó lè ṣe ìfilọ́lẹ̀ sáfà MCP lórí kọ̀ǹpútà rẹ: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio àti ọ̀pọ̀lọpọ̀ mìíràn.
+Fontes jẹ́ sáfà MCP ọ̀fẹ́ àti open source. Ó ń jẹ́ kí áàpù AI rẹ **wá àwọn ìdájọ́ ilé-ẹjọ́ àti òfin láàyè lórí ojú-ìwé ayélujára ti ìjọba àti ti ilé-ẹjọ́** ní agbègbè ìdájọ́ 130 àti ilé-ẹjọ́ àgbáyé. Gbogbo èsì ní ìjápọ̀ sí ìwé ojúlówó. Ó tún lè fi òfin hàn bí ó ti wà ní ọjọ́ àtijọ́ kan, láti ọ̀dọ̀ olùtẹ̀jáde ìjọba ní orílẹ̀-èdè 13 àti láti ìwé-ìforúkọsílẹ̀ Lexifina (kì í ṣe olùtẹ̀jáde ìjọba) níbòmíràn, ó sì lè ka òfin láti orílẹ̀-èdè 86 mìíràn nípasẹ̀ Lexifina. Sáfà Model Context Protocol (MCP) àbọ̀dé ni, nítorí náà ó ń ṣiṣẹ́ nínú áàpù èyíkéyìí tí ó lè ṣe ìfilọ́lẹ̀ sáfà MCP lórí kọ̀ǹpútà rẹ: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio àti ọ̀pọ̀lọpọ̀ mìíràn.
 
 **Ìfisílẹ̀:**
 
@@ -125,7 +125,7 @@ láti inú [ìtújáde tuntun jùlọ](https://github.com/ykarapazar/fontes/rele
 
 [Lexifina](https://github.com/lexifina/global-law) ń pa òfin nǹkan bí orílẹ̀-èdè 200 mọ́ gẹ́gẹ́ bí ìtàn git: àyípadà kọ̀ọ̀kan jẹ́ commit tí a dá ní ọjọ́ tí ó bẹ̀rẹ̀ sí ní ipa. Fontes ń kà á nípasẹ̀ sáfà MCP ọ̀fẹ́ tí Lexifina ń gbàlejò (`https://global-law.lexifina.com/mcp`), èyí tí ó fi kún:
 
-- `get_law_on_date` àti `get_law_history`: ìpèsè kan gẹ́gẹ́ bí ó ṣe wà ní ipa ní ọjọ́ àtijọ́, àti ohun tí ó yí i padà, fún orílẹ̀-èdè èyíkéyìí nínú ìwé-ìforúkọsílẹ̀ Lexifina.
+- `get_law_on_date` àti `get_law_history`: ìpèsè kan gẹ́gẹ́ bí ó ṣe wà ní ipa ní ọjọ́ àtijọ́, àti ohun tí ó yí i padà, fún orílẹ̀-èdè èyíkéyìí nínú ìwé-ìforúkọsílẹ̀ Lexifina. Ní orílẹ̀-èdè 13 tí `list_jurisdictions` ti fi "Past dates" hàn (New Zealand nìkan pẹ̀lú kọ́kọ́rọ́ tìrẹ), ariyanjiyan `date` ti àwọn irinṣẹ́ òfin ń fúnni ní ẹ̀yà ìjọba dípò rẹ̀.
 - 86 orílẹ̀-èdè àti agbègbè mìíràn (fún àpẹẹrẹ Ghana, Kenya, Sri Lanka, Kazakhstan, Russia, South Korea, Belgium, Lithuania, Ukraine, Malaysia, Thailand, Saudi Arabia) nípasẹ̀ irinṣẹ́ òfin mẹ́rin. Òfin nìkan, kò sí ìdájọ́ ilé-ẹjọ́. Ìbòrí orílẹ̀-èdè kọ̀ọ̀kan yàtọ̀ gidigidi (ìwé-ìforúkọsílẹ̀ orílẹ̀-èdè Kenya ní ìwé òfin mẹ́sàn-án); `list_jurisdictions` fi ohun tí ọ̀kọ̀ọ̀kan ní hàn. A ṣàpèjúwe wọn lọ́tọ̀ sí àwọn agbègbè ìdájọ́ 130 tí ìbòrí ìjọba wọn wà láàyè. India wà lára àwọn 130 náà (àwọn ìdájọ́ Ilé-ẹjọ́ Gíga Jùlọ rẹ̀ wà láàyè), àwọn Òfin rẹ̀ sì tún wá láti inú ìwé-ìforúkọsílẹ̀ Lexifina.
 
 Lexifina kì í ṣe olùtẹ̀jáde ìjọba, ìwé-ìforúkọsílẹ̀ rẹ̀ kì í sì í ṣe ti àkókò gidi. Lexifina ń ṣàyẹ̀wò orílẹ̀-èdè kọ̀ọ̀kan lẹ́ẹ̀kọ̀ọ̀kan. Gbogbo ìdáhùn láti ọ̀dọ̀ rẹ̀ ń dárúkọ Lexifina gẹ́gẹ́ bí orísun, ó ń so ojú-ìwé olùtẹ̀jáde ìjọba pọ̀, ó sì ń sọ bí ìwé-ìforúkọsílẹ̀ náà ṣe jìnnà tó. Ṣàyẹ̀wò ọ̀rọ̀ ìjọba ṣáájú kí o tó gbẹ́kẹ̀lé e.

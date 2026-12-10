@@ -13,7 +13,7 @@
 
 <!-- mcp-name: io.github.ykarapazar/fontes -->
 
-Fontes er ókeypis MCP-þjónn með opnum hugbúnaði. Hann gerir gervigreindarforritinu þínu kleift að **fletta upp dómum og löggjöf í rauntíma á vefsíðum stjórnvalda og dómstóla** í 130 lögsögum og alþjóðlegum dómstólum. Hver niðurstaða tengir á frumritið. Hann getur einnig sýnt lög eins og þau voru á liðinni dagsetningu og lesið löggjöf frá 86 landi til viðbótar, úr skrá Lexifina (ekki opinber útgefandi). Þetta er staðlaður þjónn fyrir Model Context Protocol (MCP), svo hann virkar í hvaða forriti sem getur keyrt staðbundinn MCP-þjón: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio og fleirum.
+Fontes er ókeypis MCP-þjónn með opnum hugbúnaði. Hann gerir gervigreindarforritinu þínu kleift að **fletta upp dómum og löggjöf í rauntíma á vefsíðum stjórnvalda og dómstóla** í 130 lögsögum og alþjóðlegum dómstólum. Hver niðurstaða tengir á frumritið. Hann getur einnig sýnt lög eins og þau voru á liðinni dagsetningu, frá opinbera útgefandanum í 13 löndum og úr skrá Lexifina (ekki opinber útgefandi) annars staðar, og lesið löggjöf frá 86 löndum til viðbótar í gegnum Lexifina. Þetta er staðlaður þjónn fyrir Model Context Protocol (MCP), svo hann virkar í hvaða forriti sem getur keyrt staðbundinn MCP-þjón: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio og fleirum.
 
 **Uppsetning:**
 
@@ -125,7 +125,7 @@ Sumar heimildir þurfa ókeypis lykil: sjá [KEYS.md](KEYS.md). Nýja-Sjáland e
 ### Fyrri útgáfur og fleiri lönd frá Lexifina
 
 [Lexifina](https://github.com/lexifina/global-law) geymir lög um það bil 200 landa sem git-sögu: hver breyting er færsla dagsett þeim degi sem hún tók gildi. Fontes les hana í gegnum ókeypis hýsta MCP-þjón Lexifina (`https://global-law.lexifina.com/mcp`), sem bætir við:
-- `get_law_on_date` og `get_law_history`: ákvæði eins og það var í gildi á liðinni dagsetningu, og hvað breytti því, fyrir hvaða land sem er í skrá Lexifina.
+- `get_law_on_date` og `get_law_history`: ákvæði eins og það var í gildi á liðinni dagsetningu, og hvað breytti því, fyrir hvaða land sem er í skrá Lexifina. Í þeim 13 löndum þar sem `list_jurisdictions` sýnir „Past dates“ (Nýja-Sjáland aðeins með þínum eigin lykli) gefur `date`-færibreyta löggjafarverkfæranna opinberu útgáfuna í staðinn.
 - 86 land og landsvæði til viðbótar (til dæmis Gana, Kenía, Srí Lanka, Kasakstan, Rússland, Suður-Kóreu, Belgíu, Litháen, Úkraínu, Malasíu, Taíland og Sádi-Arabíu) í gegnum fjögur löggjafarverkfærin. Aðeins löggjöf, engin dómaframkvæmd. Umfang eftir landi er mjög misjafnt (landsskrá Kenía geymir 9 lög); `list_jurisdictions` sýnir hvað hver skrá geymir. Þau eru talin sér frá 130 lögsögum með opinberri umfjöllun í rauntíma. Indland er eitt af þessum 130 (dómar Hæstaréttar, í rauntíma), en lög þess eru einnig lesin úr skrá Lexifina.
 
 Lexifina er ekki opinber útgefandi og skrá hennar er ekki í rauntíma. Lexifina athugar hvert land aftur við opinbera heimild sína öðru hverju. Hvert svar frá henni nefnir Lexifina sem heimild, tengir á síðu opinbera útgefandans og segir hversu langt skráin nær. Athugaðu opinbera textann áður en þú treystir á hann.

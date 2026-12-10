@@ -16,8 +16,9 @@
 He tūmau MCP Fontes, he waehere tuwhera, he utu kore. Ka āwhina ia i tō taupānga AI kia **rapu
 whakataunga kōti me ngā ture i runga i ngā pūkaha ipurangi a te kāwanatanga me te kōti, tōtika**,
 i ngā mafai ture 130 me ngā kōti whakawhiti whenua. Ka hono ia ki te puna taketake o ia otinga. Ka
-taea hoki e ia te whakaatu i tētahi ture pēnei i tōna āhua i tētahi rā o mua, ā, ka pānui ia i ngā
-ture o ētahi atu whenua e 86, mai i te rekoata a Lexifina (ehara i te kaiwhakaputa whaimana). He
+taea hoki e ia te whakaatu i tētahi ture pēnei i tōna āhua i tētahi rā o mua, mai i te kaiwhakaputa
+whaimana i ngā whenua e 13 me te rekoata a Lexifina (ehara i te kaiwhakaputa whaimana) i wāhi kē, ā,
+ka pānui ia i ngā ture o ētahi atu whenua e 86 mā Lexifina. He
 tūmau Model Context Protocol (MCP) paerewa tēnei, nō reira ka mahi ia i ngā taupānga katoa ka taea
 te whakahaere i tētahi tūmau MCP ā-rohe: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code
 (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio me ētahi atu.
@@ -150,6 +151,8 @@ utu kore, [tūmau MCP](https://global-law.lexifina.com/mcp), ka whai atu:
 
 - `get_law_on_date` me `get_law_history`: he tikanga pēnei i tōna āhua i tētahi rā o mua, me te ture
   i whakarerekē i a ia, mō ngā whenua katoa o te rekoata a Lexifina.
+  I ngā whenua e 13 e whakaatu ana te `list_jurisdictions` i "Past dates", ka hoatu e te tohu `date` o ngā taputapu ture
+  te putanga ōkawa hei utu (Aotearoa anake me tō ake kī).
 - Ngā whenua me ngā rohe e 86 atu (hei tauira Kāna, Kenya, Hiri Rānaka, Katatānga, Ruhia, Kōrea
   ki te Tonga, Pelhiama, Lithuania, Ukraine, Malaysia, Thailand, Saudi Arabia) mā ngā mahi ture e whā.
   Ko te ture anake, ehara ko ngā whakataunga kōti. He rerekē te whānuitanga i ia whenua

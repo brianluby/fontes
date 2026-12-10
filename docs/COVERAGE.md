@@ -17,7 +17,7 @@ A jurisdiction counts as covered when Fontes reaches at least one of two areas c
 | Code | Jurisdiction | Top court precedents | Constitution + acts | Covered | What is missing |
 |---|---|---|---|---|---|
 | `afchpr` | [African Court on Human and Peoples' Rights](https://ykarapazar.github.io/fontes/law/afchpr/) | ✅ | – | yes |  |
-| `al` | [Albania](https://ykarapazar.github.io/fontes/law/al/) | ✅ | ◐ | yes | full-text search from 2005; 1999–2004 monthly volumes browse-only / Constitution: only as indexed in QBZ's act archive; search matches title/number, not full text; Codes: 1990s base codes not in QBZ's act archive; priced code editions not used; Council of Ministers normative acts with force of law:  |
+| `al` | [Albania](https://ykarapazar.github.io/fontes/law/al/) | ✅ | ◐ | yes | full-text search from 2005; 1999–2004 monthly volumes browse-only / Council of Ministers normative acts with force of law: in QBZ archive as published in Fletorja Zyrtare; QBZ type name not checked |
 | `ad` | [Andorra](https://ykarapazar.github.io/fontes/law/ad/) | ❌ | ✅ | yes | High Court of Justice, Civil Chamber: justicia.ad TLS now verifies (2026-11-10), but its search is the CGPJ/CENDOJ instance jurisprudencia.poderjudicial.es/andorra: POST search.action answers 403 without browser XHR headers, CAPTCHA flow in its JS, meta robots 'none', notice allows personal consulta |
 | `ar` | [Argentina](https://ykarapazar.github.io/fontes/law/ar/) | ❌ | ✅ | yes | Supreme Court of Justice: sj.csjn.gov.ar behind reCAPTCHA; datos.csjn.gov.ar has no judgments |
 | `am` | [Armenia](https://ykarapazar.github.io/fontes/law/am/) | ✅ | ✅ | yes | Anti-Corruption Chamber publication unverified |
@@ -153,7 +153,7 @@ A jurisdiction counts as covered when Fontes reaches at least one of two areas c
 |---|---|---|---|---|---|---|---|
 | `af` | [Afghanistan](https://ykarapazar.github.io/fontes/law/af/) | no | yes | 0/14 | – | 0+6½/7 | ⚫13 ❓8 |
 | `afchpr` | [African Court on Human and Peoples' Rights](https://ykarapazar.github.io/fontes/law/afchpr/) | yes | no | 5+1½/8 | – | 0/5 | 🟢7 ❓1 |
-| `al` | [Albania](https://ykarapazar.github.io/fontes/law/al/) | yes | yes | 4/19 | – | 5+4½/10 | 🟢3 🔒13 ❓4 |
+| `al` | [Albania](https://ykarapazar.github.io/fontes/law/al/) | yes | yes | 4/19 | – | 7+2½/10 | 🟢3 🔒12 ❓3 |
 | `dz` | [Algeria](https://ykarapazar.github.io/fontes/law/dz/) | yes | yes | 0+1½/19 | – | 1+6½/7 | 🟢1 🔒5 ❓19 |
 | `ad` | [Andorra](https://ykarapazar.github.io/fontes/law/ad/) | yes | yes | 1/10 | – | 3+1½/7 | 🟢4 🔒5 ⚫4 |
 | `ar` | [Argentina](https://ykarapazar.github.io/fontes/law/ar/) | no | yes | 0/33 | 0/328 | 5+1½/9 | 🟢26 🔒334 ❓5 |
@@ -402,9 +402,9 @@ _Court and legislation lists drafted 2026-11-07; references: https://www.african
 
 | Instrument | Level | In Fontes | Via / what is missing | If not in Fontes: can it be reached? |
 |---|---|---|---|---|
-| Kushtetuta e Republikës së Shqipërisë (Constitution) | constitution | ◐ partly | Qendra e Botimeve Zyrtare (qbz.gov.al, Ministry of Justice); only as indexed in QBZ's act archive; search matches title/number, not full text | ❓ unknown — [Qendra e Botimeve Zyrtare (qbz.gov.al)](https://qbz.gov.al/) — missing part: base law 8417/1998 not in QBZ's act archive. No official consolidated text confirmed; copies on other gov sites are partial or old — _evidence: fetched 2026-11-07: QBZ search 'Kushtetuta e Republikës së Shqipërisë' (type Ligj) lists only amending laws (9675/2007, 88/2012, 137/2015, 115/2020, 16/2022)_ |
-| Ligj (Laws of the Kuvendi) | primary | ✅ yes | Qendra e Botimeve Zyrtare (qbz.gov.al, Ministry of Justice); latest consolidated version where QBZ has one; 1990s base codes (Civil, Penal, Labour) missing, only their amendments |  |
-| Kodet (Civil, Penal, Punës etj.) (Codes) | primary | ◐ partly | Qendra e Botimeve Zyrtare (qbz.gov.al, Ministry of Justice); 1990s base codes not in QBZ's act archive; priced code editions not used | 🔒 blocked — [Qendra e Botimeve Zyrtare (qbz.gov.al): code editions](https://qbz.gov.al/) — 1990s base codes exist only as priced QBZ code editions (/publications?type=kode, priceLek): paid — _evidence: research/al.md_ |
+| Kushtetuta e Republikës së Shqipërisë (Constitution) | constitution | ✅ yes | Qendra e Botimeve Zyrtare (qbz.gov.al, Ministry of Justice); base law 8417/1998 is in QBZ's act archive (id 123442) with a consolidated version from 2019; search matches title/number, not full text |  |
+| Ligj (Laws of the Kuvendi) | primary | ✅ yes | Qendra e Botimeve Zyrtare (qbz.gov.al, Ministry of Justice); latest consolidated version where QBZ has one; the 1990s base codes (Civil, Penal, Labour) are there too, with consolidated versions from 2019 |  |
+| Kodet (Civil, Penal, Punës etj.) (Codes) | primary | ✅ yes | Qendra e Botimeve Zyrtare (qbz.gov.al, Ministry of Justice); 1990s base codes are in QBZ's act archive (Civil 122412, Penal 122686, Labour 122665) with consolidated versions from 2019; priced code editions not used |  |
 | Akt normativ me fuqinë e ligjit (Council of Ministers normative acts with force of law) | primary | ◐ partly | Qendra e Botimeve Zyrtare (qbz.gov.al, Ministry of Justice); in QBZ archive as published in Fletorja Zyrtare; QBZ type name not checked | 🟢 available — [Qendra e Botimeve Zyrtare (qbz.gov.al)](https://qbz.gov.al/api/v1/acts/types) — same source Fontes uses; only needs type=Akt normativ — _evidence: fetched 2026-11-07: /api/v1/acts/types lists 'Akt normativ' (210 acts)_ |
 | Dekret i Presidentit (Presidential decrees) | secondary | ✅ yes | Qendra e Botimeve Zyrtare (qbz.gov.al, Ministry of Justice); type=Dekret |  |
 | Vendim i Këshillit të Ministrave (Council of Ministers decisions) | secondary | ✅ yes | Qendra e Botimeve Zyrtare (qbz.gov.al, Ministry of Justice); type=Vendim |  |
@@ -420,14 +420,13 @@ _Court and legislation lists drafted 2026-11-10; references: https://aksesdrejte
 - Qendra e Botimeve Zyrtare (qbz.gov.al, Ministry of Justice) — https://qbz.gov.al (legislation) — Not stated. FAQ: published information is accessible to the general public without any restriction
 - Gjykata e Lartë (High Court of Albania, gjykataelarte.gov.al) — https://gjykataelarte.gov.al (caselaw) — Not stated. Terms: the website is free to use and available to all users; only unlawful use is forbidden
 - Tools: search_caselaw, get_decision, search_legislation, get_legislation_toc, get_legislation_provision, get_legislation_text
-- Notes: Albanian only. Legislation: acts in the Fletorja Zyrtare from qbz.gov.al, with the latest consolidated version where QBZ has one; search matches titles and numbers, not full text; 1990s base laws (Constitution 8417/1998, Civil, Penal, Labour Codes) are missing: a search for their number returns only amending acts. Case law: High Court decisions 2005 on, full-text search; Joint Colleges unifying decisions 1999 on (category=joint); 1999-2019 monthly volumes (archive_year); not anonymised. The Constitutional Court is not covered.
+- Notes: Albanian only. Legislation: acts in the Fletorja Zyrtare from qbz.gov.al, with the latest consolidated version where QBZ has one; search matches titles and numbers, not full text; the 1990s base laws (Constitution 8417/1998, Civil, Penal, Labour Codes) are there, with consolidated versions from 2019 (ids 123442, 122412, 122686, 122665), but a search for their number also returns the many amending acts. Case law: High Court decisions 2005 on, full-text search; Joint Colleges unifying decisions 1999 on (category=joint); 1999-2019 monthly volumes (archive_year); not anonymised. The Constitutional Court is not covered.
 
 **Does not reach**
 
 - Constitutional Court (gjykatakushtetuese.gov.al): WordPress pages with PDFs, Imunify bot check present; not built yet
 - Appeal, first-instance and administrative courts: not researched yet
 - High Court decisions 1999-2004: only in the monthly volumes (archive_year), which are read whole and are not full-text searchable
-- 1990s base laws (Constitution 8417/1998, Civil Code 7850/1994, Penal Code 7895/1995, Labour Code 7961/1995): not in QBZ's act archive, only their amendments
 - Full-text search of legislation: QBZ's API matches title, number and institution only
 
 ## Algeria (`dz`)

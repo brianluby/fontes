@@ -119,7 +119,7 @@ Fepetra, amin'ny fomba fohy:
 - Manokana ho anao ny fanalahidy: aza mizara azy mihitsy, ary aza ampiana amin'ny rindranasa ho an'ny hafa.
 - Ny fetra dia 10 000 fangatahana isan'andro isaky ny fanalahidy (miverina amin'ny tsy misy alina any Zelandy Vaovao), ary 2 000 fangatahana isaky ny adiresy IP ao anatin'ny 5 minitra.
 - Ny lalàna faharoa navoaka nataon'ny sampana (fa tsy ny PCO) dia avy amin'ny serivisy fitsapana ary mety tsy marina na tsy feno (andalana 8). Fontes dia mampiseho ireo toy izany miaraka amin'ny rohy. Mamaky azy izy raha ny lahatsoratra dia ao amin'ny legislation.govt.nz ihany, ary milaza izany miaraka amin'ny fampitandremana; raha ao amin'ny tranonkalan'ny sampana ny lahatsoratra, mampiseho ny rohy fotsiny izy ka tsy mamaky.
-- Fontes dia mamaky ny dikan-teny farany indrindra amin'ny lalàna. Ny dikan-teny teo aloha (`get_law_on_date`, `get_law_history`) mbola avy amin'ny tahiry an'i Lexifina ihany.
+- Miaraka amin'ny fanalahidy, mamaky koa ny dikan-teny teo aloha avy amin'ny tranonkala ofisialy ny Fontes: alefaso ny `date` amin'ny `get_legislation_provision`, `get_legislation_text` na `get_legislation_toc`. Mbola mampiasa ny tahiry an'i Lexifina ny `get_law_on_date` sy `get_law_history`.
 - Alefa amin'ny `api.legislation.govt.nz` sy `www.legislation.govt.nz` ihany ny fanalahidy, ao amin'ny header, amin'ny https. Tsy alefa any amin'ny adiresy hafa izy, na dia taorian'ny redirect aza.
 
 ## New York: Open Legislation (maimaim-poana)

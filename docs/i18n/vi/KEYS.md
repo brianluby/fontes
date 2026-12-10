@@ -108,7 +108,7 @@ Tóm tắt điều khoản:
 - Khóa là của riêng bạn: không chia sẻ, và không gói kèm với phần mềm dành cho người khác.
 - Giới hạn là 10.000 yêu cầu mỗi ngày cho mỗi khóa (đặt lại lúc nửa đêm theo giờ New Zealand), và 2.000 yêu cầu cho mỗi địa chỉ IP trong 5 phút.
 - Văn bản thứ cấp do một cơ quan (không phải PCO) công bố đến từ một dịch vụ thí điểm và có thể không chính xác hoặc không đầy đủ (clause 8). Fontes liệt kê các văn bản này kèm liên kết. Nó chỉ đọc khi nội dung có trên legislation.govt.nz, và nói rõ điều đó kèm cảnh báo; khi nội dung nằm trên trang của cơ quan, nó chỉ hiển thị liên kết và không đọc.
-- Fontes đọc phiên bản mới nhất của một đạo luật. Các phiên bản cũ (`get_law_on_date`, `get_law_history`) vẫn lấy từ bản ghi của Lexifina.
+- Với khóa, Fontes cũng đọc các phiên bản cũ từ trang chính thức: hãy truyền `date` cho `get_legislation_provision`, `get_legislation_text` hoặc `get_legislation_toc`. `get_law_on_date` và `get_law_history` vẫn dùng bản ghi của Lexifina.
 - Khóa chỉ được gửi tới `api.legislation.govt.nz` và `www.legislation.govt.nz`, trong header, qua https. Khóa không được gửi tới địa chỉ nào khác, kể cả sau khi chuyển hướng.
 
 ## New York: Open Legislation (miễn phí)

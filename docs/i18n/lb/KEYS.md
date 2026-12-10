@@ -121,7 +121,7 @@ Bedéngungen, kuerz:
 - De Schlëssel ass perséinlech: deelt en ni, a bündelt en net mat Software fir anerer.
 - D'Limit ass 10.000 Ufroen am Dag pro Schlëssel (et setzt sech um Mëtternuecht Neiseeland-Zäit zréck), an 2.000 Ufroen pro IP-Adress an 5 Minutten.
 - Sekundär Gesetzgebung, déi vun enger Agence (net vum PCO) publizéiert gëtt, kënnt vun engem Pilotservice a kann ongenau oder onvollstänneg sinn (Klausel 8). Fontes lëscht esou Instrumenter mat hiren Linken op. Den Text gëtt nëmmen gelies, wann en op legislation.govt.nz steet, a mat der Warnung gesot; wann den Text op der eegener Säit vun der Agence steet, weist Fontes nëmmen d'Linken a liest en net.
-- Fontes liest déi neiste Versioun vun engem Gesetz. Fréier Versioune (`get_law_on_date`, `get_law_history`) kommen nach ëmmer aus dem Lexifina-Rekord.
+- Mam Schlëssel liest Fontes och fréier Versioune vun der offizieller Websäit: gitt `date` un `get_legislation_provision`, `get_legislation_text` oder `get_legislation_toc`. `get_law_on_date` an `get_law_history` benotzen nach ëmmer den Lexifina-Rekord.
 - De Schlëssel gëtt nëmmen un `api.legislation.govt.nz` an `www.legislation.govt.nz` geschéckt, an engem Header, iwwer https. Et gëtt un keng aner Adress geschéckt, och net nach no enger Viruleedung.
 
 ## New York: Open Legislation (gratis)

@@ -115,7 +115,7 @@ Condicions, en resum:
 - La clau és personal: no la compartiu mai ni l'incloeu en programari per a altres.
 - El límit és de 10.000 sol·licituds al dia per clau (es reinicia a mitjanit, hora de Nova Zelanda), i 2.000 sol·licituds per adreça IP en 5 minuts.
 - La legislació subordinada publicada per una agència (no pel PCO) prové d'un servei pilot i pot ser inexacta o incompleta (clàusula 8). Fontes les enumera amb els seus enllaços. Només en llegeix una quan el text és a legislation.govt.nz, i ho indica amb l'avís; quan el text és al web de l'agència, mostra els enllaços i no el llegeix.
-- Fontes llegeix la versió més recent d'una llei. Les versions anteriors (`get_law_on_date`, `get_law_history`) encara provenen del registre de Lexifina.
+- Amb la clau, Fontes també llegeix les versions anteriors del lloc oficial: passeu `date` a `get_legislation_provision`, `get_legislation_text` o `get_legislation_toc`. `get_law_on_date` i `get_law_history` encara fan servir el registre de Lexifina.
 - La clau només s'envia a `api.legislation.govt.nz` i `www.legislation.govt.nz`, en una capçalera, per https. No s'envia a cap altra adreça, ni tan sols després d'una redirecció.
 
 ## Nova York: Open Legislation (gratuït)

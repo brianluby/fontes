@@ -13,7 +13,7 @@
 
 <!-- mcp-name: io.github.ykarapazar/fontes -->
 
-Fontes là một máy chủ MCP miễn phí, mã nguồn mở. Fontes cho phép ứng dụng AI của bạn **tra cứu bản án và văn bản quy phạm pháp luật trực tiếp trên các trang web của cơ quan nhà nước và tòa án** ở 130 phạm vi tài phán và tòa án quốc tế. Mọi kết quả đều dẫn liên kết tới bản gốc. Fontes cũng có thể hiển thị một đạo luật như đã có hiệu lực vào một ngày trong quá khứ, và đọc văn bản pháp luật của 86 quốc gia khác từ hồ sơ của Lexifina (không phải bên công bố chính thức). Đây là một máy chủ Model Context Protocol (MCP) chuẩn, nên hoạt động trong mọi ứng dụng có thể chạy máy chủ MCP cục bộ: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio và nhiều ứng dụng khác.
+Fontes là một máy chủ MCP miễn phí, mã nguồn mở. Fontes cho phép ứng dụng AI của bạn **tra cứu bản án và văn bản quy phạm pháp luật trực tiếp trên các trang web của cơ quan nhà nước và tòa án** ở 130 phạm vi tài phán và tòa án quốc tế. Mọi kết quả đều dẫn liên kết tới bản gốc. Fontes cũng có thể hiển thị một đạo luật như đã có hiệu lực vào một ngày trong quá khứ, từ bên công bố chính thức ở 13 quốc gia và từ hồ sơ của Lexifina (không phải bên công bố chính thức) ở những nơi khác, và đọc văn bản pháp luật của 86 quốc gia khác thông qua Lexifina. Đây là một máy chủ Model Context Protocol (MCP) chuẩn, nên hoạt động trong mọi ứng dụng có thể chạy máy chủ MCP cục bộ: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio và nhiều ứng dụng khác.
 
 **Cài đặt:**
 
@@ -126,7 +126,7 @@ Một số nguồn cần khóa miễn phí: xem [KEYS.md](KEYS.md). New Zealand 
 
 [Lexifina](https://github.com/lexifina/global-law) lưu giữ pháp luật của khoảng 200 quốc gia dưới dạng lịch sử git: mỗi thay đổi là một commit ghi ngày nó có hiệu lực. Fontes đọc dữ liệu này qua máy chủ MCP miễn phí của Lexifina (`https://global-law.lexifina.com/mcp`), máy chủ này bổ sung:
 
-- `get_law_on_date` và `get_law_history`: một điều khoản có hiệu lực vào một ngày trong quá khứ, và đạo luật nào đã sửa đổi nó, cho mọi quốc gia có trong hồ sơ của Lexifina.
+- `get_law_on_date` và `get_law_history`: một điều khoản có hiệu lực vào một ngày trong quá khứ, và đạo luật nào đã sửa đổi nó, cho mọi quốc gia có trong hồ sơ của Lexifina. Tại 13 quốc gia mà `list_jurisdictions` hiển thị "Past dates" (New Zealand chỉ khi dùng khóa riêng của bạn), đối số `date` của các công cụ văn bản pháp luật sẽ trả về phiên bản chính thức.
 - 86 quốc gia và vùng lãnh thổ khác (ví dụ Ghana, Kenya, Sri Lanka, Kazakhstan, Nga, Hàn Quốc, Bỉ, Lithuania, Ukraine, Malaysia, Thái Lan, Ả Rập Xê Út) thông qua bốn công cụ văn bản pháp luật. Chỉ có văn bản pháp luật, không có án lệ. Phạm vi bao quát của từng quốc gia khác nhau rất nhiều (hồ sơ quốc gia của Kenya có 9 đạo luật); `list_jurisdictions` cho biết mỗi quốc gia có gì. Các quốc gia này được mô tả riêng, tách khỏi 130 phạm vi tài phán có phạm vi bao quát chính thức trực tiếp. Ấn Độ là một trong 130 phạm vi đó (các phán quyết của Tòa án Tối cao, trực tiếp), và các đạo luật của Ấn Độ cũng được đọc từ hồ sơ của Lexifina.
 
 Lexifina không phải là bên công bố chính thức, và hồ sơ của họ không trực tiếp (live). Lexifina kiểm tra lại từng quốc gia với nguồn chính thức của nó theo thời gian. Mọi câu trả lời từ nguồn này đều nêu Lexifina là nguồn, dẫn liên kết tới trang của bên công bố chính thức và cho biết hồ sơ bao quát đến đâu. Hãy kiểm tra văn bản chính thức trước khi dựa vào.

@@ -110,7 +110,7 @@ Ehdot lyhyesti:
 - Avain on henkilökohtainen: älä koskaan jaa sitä äläkä liitä sitä ohjelmistoon, jonka jaat muille.
 - Raja on 10 000 pyyntöä vuorokaudessa avainta kohden (nollautuu keskiyöllä Uuden-Seelannin aikaa) ja 2 000 pyyntöä IP-osoitetta kohden viidessä minuutissa.
 - Viraston (ei PCO:n) julkaisema alemman asteen lainsäädäntö tulee pilottipalvelusta ja voi olla epätarkka tai puutteellinen (kohta 8). Fontes listaa tällaiset säädökset linkkeineen. Se lukee yhden vain, kun sen teksti on legislation.govt.nz:ssä, ja kertoo sen varoituksen kanssa; kun teksti on viraston omalla sivulla, se näyttää linkit eikä lue sitä.
-- Fontes lukee lain uusimman version. Aiemmat versiot (`get_law_on_date`, `get_law_history`) tulevat edelleen Lexifinan tietueesta.
+- Avaimella Fontes lukee myös aiemmat versiot virallisesta sivustosta: anna `date` työkalulle `get_legislation_provision`, `get_legislation_text` tai `get_legislation_toc`. `get_law_on_date` ja `get_law_history` käyttävät edelleen Lexifinan tietuetta.
 - Avain lähetetään vain osoitteisiin `api.legislation.govt.nz` ja `www.legislation.govt.nz`, otsakkeessa, https:n kautta. Sitä ei lähetetä mihinkään muuhun osoitteeseen, ei edes uudelleenohjauksen jälkeen.
 
 ## New York: Open Legislation (maksuton)

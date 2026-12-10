@@ -13,7 +13,7 @@
 
 <!-- mcp-name: io.github.ykarapazar/fontes -->
 
-Fontes huk mana qullqiyuq, kichasqa pukyuyuq (open source) MCP servidormi. Chaywanqa IA aplicacionniykiqa **gobiernop, taripana wasikunap web sitionkunapi kawsaqta taripayninkunata kamachiykunatapas maskachin**, 130 jurisdicciónkunapi, suyukuna pura taripana wasikunapipas. Sapa kutichiymi originalman t'inkin. Kamachiyta mayqin p'unchawpi kasqanman hina rikuchiytapas atinmi (pasaq p'unchawkunapipas), 86 aswan suyukunamantapas kamachikuykunata ñawinchanmi, Lexifinap recordninmanta (manam oficial publicadormanta). Huk estándar Model Context Protocol (MCP) servidormi, chayrayku local MCP servidorta purichiyta atiq mayqin aplicacionpipas llamk'an: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, aswan kaqkunapipas.
+Fontes huk mana qullqiyuq, kichasqa pukyuyuq (open source) MCP servidormi. Chaywanqa IA aplicacionniykiqa **gobiernop, taripana wasikunap web sitionkunapi kawsaqta taripayninkunata kamachiykunatapas maskachin**, 130 jurisdicciónkunapi, suyukuna pura taripana wasikunapipas. Sapa kutichiymi originalman t'inkin. Kamachiyta mayqin p'unchawpi kasqanman hina rikuchiytapas atinmi (pasaq p'unchawkunapipas), 13 suyukunapi oficial publicadormanta, hukkunapitaq Lexifinap recordninmanta (manam oficial publicadormanta), 86 aswan suyukunamantapas kamachikuykunata Lexifinawan ñawinchanmi. Huk estándar Model Context Protocol (MCP) servidormi, chayrayku local MCP servidorta purichiyta atiq mayqin aplicacionpipas llamk'an: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, aswan kaqkunapipas.
 
 **Churay:**
 
@@ -134,7 +134,7 @@ Wakin pukyukunaqa mana qullqiyuq llavetam necesitan: [KEYS.md](KEYS.md) qhaway. 
 
 [Lexifina](https://github.com/lexifina/global-law) 200 suyukunap kamachiyninta git historiakuna hina waqaychan: sapa tikraymi chay p'unchawmanta qallarisqa kasqanman hina commit-pi qillqasqa. Fontes chaymanta ñawinchan Lexifinap mana qullqiyuq hosted MCP servidorninwan (`https://global-law.lexifina.com/mcp`), chaymi yapan:
 
-- `get_law_on_date` hinaspa `get_law_history`: huk kamachiy pasaq p'unchawpi kasqanman hina, imachus tikrachisqanpas, Lexifinap recordninpi llapan suyupaq.
+- `get_law_on_date` hinaspa `get_law_history`: huk kamachiy pasaq p'unchawpi kasqanman hina, imachus tikrachisqanpas, Lexifinap recordninpi llapan suyupaq. 13 suyukunapi, maypichus `list_jurisdictions` "Past dates" rikuchin (Nueva Zelandaqa kikiykip llaveykiwanlla), kamachiy llamk'anakunap `date` argumentonmi rantinpi oficial versionta qun.
 - 86 aswan suyukuna, llaqtakuna (kayhina: Ghana, Kenya, Sri Lanka, Kazakhstan, Russia, South Korea, Belgium, Lithuania, Ukraine, Malaysia, Thailand, Saudi Arabia) tawa kamachiy llamk'anakunawan. Kamachikuykunallam, manam taripayninkuna. Sapa suyupa chayasqanqa ancha hukniraqmi (Kenyap nacional recordninqa 9 leyta qawan); `list_jurisdictions` rikuchin sapa suyupa imatachus qawasqanta. Kaykunaqa 130 jurisdicciónkunamanta, kawsaq oficial chayasqanmanta aparte willakunmi. India kaykunamanta huk (Corte Suprema taripayninkuna, kawsaq), Actinkunapas Lexifinap recordninmantam ñawinchasqa.
 
 Lexifina manam oficial publicadorchu, recordninpas manam kawsaqchu. Lexifinaqa sapa kutilla suyukunata oficial fuentenkunawan chiqnichin. Lexifinamanta sapa kutichiyqa fuenten sutichan, oficial publicadorpa páginanmanta linkinta qun, chaypas imatachus recordnin hayk'aq kasqanmanta willan. Confiakunaykipaq ñawpaqta oficial qillqata qhawariy.

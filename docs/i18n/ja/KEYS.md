@@ -112,7 +112,7 @@ CourtListener は [Free Law Project](https://free.law) が運営しています�
 - キーは個人のものです。決して共有せず、他の人向けのソフトウェアに同梱しないでください。
 - 上限は、キーごとに 1 日 10,000 リクエスト（ニュージーランド時間の真夜中にリセット）、および IP アドレスごとに 5 分間で 2,000 リクエストです。
 - 機関（PCO ではない）が公開する従属法令は試験的なサービスから提供され、不正確または不完全な場合があります（条項 8）。Fontes はそのような文書をリンク付きで一覧表示します。本文が legislation.govt.nz にある場合のみ読み込み、その警告とともに示します。本文が機関自身のサイトにある場合は、リンクを表示するだけで読み込みません。
-- Fontes は法律の最新版を読み込みます。過去の版（`get_law_on_date`、`get_law_history`）は従来どおり Lexifina の記録から提供されます。
+- キーがあれば、Fontes は過去の版も公式サイトから読み取ります。`get_legislation_provision`、`get_legislation_text`、`get_legislation_toc` に `date` を渡してください。`get_law_on_date` と `get_law_history` は従来どおり Lexifina の記録を使います。
 - キーは、https を使うヘッダーで、`api.legislation.govt.nz` と `www.legislation.govt.nz` にのみ送信されます。リダイレクト後も、他のアドレスには送信されません。
 
 ## ニューヨーク: Open Legislation（無料）

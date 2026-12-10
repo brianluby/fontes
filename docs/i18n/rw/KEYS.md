@@ -118,7 +118,7 @@ Mu magambo make:
 - Urufunguzo ni urwawe bwite: ntuzigere uruhana, kandi ntuzarushyire muri porogaramu z'abandi.
 - Imbibi ni ibyifuzo 10.000 ku munsi ku rufunguzo (rwongera gutangira saa sita z'ijoro, igihe cya Nyuzelande), n'ibyifuzo 2.000 kuri aderesi ya IP mu minota 5.
 - Amategeko ya kabiri yashyizwe hanze n'ikigo (si PCO) aturuka kuri serivisi y'igerageza, kandi ashobora kuba atari yo cyangwa atuzuye (ingingo ya 8). Fontes yerekana ibyo bikoresho hamwe n'amahuza yabyo. Fontes isoma kimwe muri byo gusa iyo inyandiko iri kuri legislation.govt.nz, ikabivuga hamwe n'umuburo; iyo inyandiko iri ku rubuga rw'icyo kigo, yerekana amahuza ntiyayisoma.
-- Fontes isoma verisiyo nshya y'itegeko. Verisiyo za kera (`get_law_on_date`, `get_law_history`) ziracyava mu ibaruramakuru rya Lexifina.
+- Hamwe n'urufunguzo, Fontes isoma kandi verisiyo za kera ku rubuga rwa leta: shyiramo `date` muri `get_legislation_provision`, `get_legislation_text` cyangwa `get_legislation_toc`. `get_law_on_date` na `get_law_history` biracyakoresha ibaruramakuru rya Lexifina.
 - Urufunguzo rwoherezwa gusa kuri `api.legislation.govt.nz` na `www.legislation.govt.nz`, mu mutwe w'ubutumwa (header), binyuze kuri https. Ntirwoherezwa kuri indi aderesi iyo ari yo yose, na nyuma yo kohererezwa ahandi (redirect).
 
 ## New York: Open Legislation (ku buntu)

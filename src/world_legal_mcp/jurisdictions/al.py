@@ -16,7 +16,7 @@ Gotchas this code encodes:
   * Do not use /publications?type=kode: those are priced (priceLek) code editions.
   * The 1990s base codes ARE in the act archive (checked 2026-12-10: Civil Code 7850/1994 id 122412,
     Penal Code 7895/1995 id 122686, Labour Code 7961/1995 id 122665, Constitution 8417/1998 id 123442),
-    each with consolidated versions from 2019. The user-facing notes below that say otherwise are stale.
+    each with consolidated versions from 2019.
   * Dated text (`date`): each version in GET /acts/<id>/versions has only "validFrom". The first
     consolidated versions of the base codes are all dated Oct 2019, so it is the date QBZ built the
     consolidation, not an entry-into-force date (nothing written says otherwise): kind "snapshot".
@@ -396,9 +396,12 @@ _AMENDING = re.compile(r"\b(?:ndryshim\w*|shtes\w*|plotesim\w*)\b.*\bligj\w*\s+n
 def _amending_warning(a: dict) -> str:
     """Plain warning when the act is an amending act: its text is the amendment, not the base law."""
     if _AMENDING.search(_fold(_http.clean(a.get("title")))):
-        return ("> Warning: this is an AMENDING act. Its text is the amendment instructions, not the "
-                "consolidated text of the law it amends (the base law is not in QBZ's archive if it "
-                "dates from the 1990s).\n\n")
+        w = ("> Warning: this is an AMENDING act. Its text is the amendment instructions, not the "
+             "consolidated text of the law it amends.")
+        for num, (name, aid) in _BASE_IDS.items():
+            if re.search(rf"\bnr\.?\s*{num}\b", _http.clean(a.get("title")), re.I):
+                w += f" The {name} itself is id {aid}."
+        return w + "\n\n"
     return ""
 
 
@@ -436,15 +439,20 @@ def _act_rank(a: dict, q: str):
             len(t))
 
 
-_BASE_LAWS = ("7850", "8417", "7895", "7961", "kodi civil", "kodi penal", "kodi i punes", "kushtetut")
+# QBZ act ids of the 1990s base laws, checked live 2026-12-10 (consolidated versions from 2019).
+_BASE_IDS = {"7850": ("Civil Code 7850/1994", "122412"), "7895": ("Penal Code 7895/1995", "122686"),
+             "7961": ("Labour Code 7961/1995", "122665"), "8417": ("Constitution 8417/1998", "123442")}
+_BASE_WORDS = {"7850": ("7850", "kodi civil"), "7895": ("7895", "kodi penal"),
+               "7961": ("7961", "kodi i punes"), "8417": ("8417", "kushtetut")}
 
 
 def _base_law_note(query: str) -> str:
-    if not any(w in _fold(query) for w in _BASE_LAWS):
+    q = _fold(query)
+    found = [f"{name} is id {aid}" for k, (name, aid) in _BASE_IDS.items()
+             if any(w in q for w in _BASE_WORDS[k])]
+    if not found:
         return ""
-    return ("NOT AVAILABLE: the base text of the Civil Code (7850/1994), Penal Code (7895/1995), Labour Code "
-            "(7961/1995) and Constitution (8417/1998) is not in QBZ's archive and cannot be fetched through "
-            "Fontes; the hits below are only acts amending them. ")
+    return "Base text in QBZ's archive (use these ids): " + "; ".join(found) + ". "
 
 
 async def _page_files(slug: str) -> list[dict]:
@@ -554,7 +562,7 @@ class Albania(Jurisdiction):
                     "vendimet-perfundimtare.s3.eu-central-1.amazonaws.com": 1.0}
     notes = ("Albanian only. Legislation: acts in the Fletorja Zyrtare from qbz.gov.al, with the "
              "latest consolidated version where QBZ has one; search matches titles and numbers, "
-             "not full text; 1990s base laws (Constitution 8417/1998, Civil, Penal, Labour Codes) are missing: a search for their number returns only amending acts. Case law: High "
+             "not full text; the 1990s base laws (Constitution 8417/1998, Civil, Penal, Labour Codes) are there, with consolidated versions from 2019 (ids 123442, 122412, 122686, 122665), but a search for their number also returns the many amending acts. Case law: High "
              "Court decisions 2005 on, full-text search; Joint Colleges unifying decisions 1999 on "
              "(category=joint); 1999-2019 monthly volumes (archive_year); not anonymised. The "
              "Constitutional Court is not covered.")
@@ -564,8 +572,6 @@ class Albania(Jurisdiction):
         "Appeal, first-instance and administrative courts: not researched yet",
         ("High Court decisions 1999-2004: only in the monthly volumes (archive_year), which are read "
          "whole and are not full-text searchable"),
-        ("1990s base laws (Constitution 8417/1998, Civil Code 7850/1994, Penal Code 7895/1995, Labour "
-         "Code 7961/1995): not in QBZ's act archive, only their amendments"),
         "Full-text search of legislation: QBZ's API matches title, number and institution only",
     )
     samples = {
@@ -775,8 +781,7 @@ class Albania(Jurisdiction):
         return Results(items=hits, total=total if isinstance(total, int) else None,
                        note=(_base_law_note(query) +
                              "Matches act titles, numbers and institutions, not full text. Hits titled 'për disa "
-                             "ndryshime në ligjin nr. X' are amending acts, not law X itself; 1990s base laws "
-                             "(Constitution 8417/1998, Civil Code 7850/1994, ...) are not in QBZ's archive."))
+                             "ndryshime në ligjin nr. X' are amending acts, not law X itself."))
 
     async def get_legislation_toc(self, id, *, date=None) -> Toc:
         a = await _act(id)

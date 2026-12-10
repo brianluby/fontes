@@ -11,7 +11,7 @@
   Yapay zekâ uygulamanız için içtihat ve mevzuat, mahkeme ve devlet internet sitelerinden canlı olarak okunur.
 </p>
 
-Fontes ücretsiz ve açık kaynaklı bir MCP sunucusudur. Yapay zekâ uygulamanızın, 130 yargı alanında ve uluslararası mahkemelerde, devlet ve mahkeme internet sitelerinde **mahkeme kararlarını ve mevzuatı canlı olarak aramasını** sağlar. Her sonuç asıl metne bağlantı verir. Bir yasanın geçmiş bir tarihte yürürlükte olan hâlini de gösterebilir ve Lexifina'nın kaydından (resmî yayıncı değil) 86 ülkenin daha mevzuatını okuyabilir. Standart bir Model Context Protocol (MCP) sunucusu olduğundan, yerel bir MCP sunucusu çalıştırabilen her uygulamada çalışır: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ve diğerleri.
+Fontes ücretsiz ve açık kaynaklı bir MCP sunucusudur. Yapay zekâ uygulamanızın, 130 yargı alanında ve uluslararası mahkemelerde, devlet ve mahkeme internet sitelerinde **mahkeme kararlarını ve mevzuatı canlı olarak aramasını** sağlar. Her sonuç asıl metne bağlantı verir. Bir yasanın geçmiş bir tarihte yürürlükte olan hâlini de gösterebilir; bunu 13 ülkede resmî yayıncıdan, başka yerlerde ise Lexifina'nın kaydından (resmî yayıncı değil) sunar; ayrıca 86 ülkenin daha mevzuatını Lexifina üzerinden okuyabilir. Standart bir Model Context Protocol (MCP) sunucusu olduğundan, yerel bir MCP sunucusu çalıştırabilen her uygulamada çalışır: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ve diğerleri.
 
 **Kurulum:**
 
@@ -124,7 +124,7 @@ Bazı kaynaklar ücretsiz bir anahtar gerektirir: bkz. [KEYS.md](KEYS.md). Yeni 
 
 [Lexifina](https://github.com/lexifina/global-law), yaklaşık 200 ülkenin hukukunu git geçmişi olarak tutar: her değişiklik, yürürlüğe girdiği güne tarihlenmiş bir commit'tir. Fontes bunu Lexifina'nın ücretsiz barındırılan MCP sunucusu (`https://global-law.lexifina.com/mcp`) üzerinden okur ve şunları ekler:
 
-- `get_law_on_date` ve `get_law_history`: Lexifina'nın kaydındaki herhangi bir ülke için, bir hükmün geçmiş bir tarihte yürürlükteki hâli ve onu değiştiren kanun.
+- `get_law_on_date` ve `get_law_history`: Lexifina'nın kaydındaki herhangi bir ülke için, bir hükmün geçmiş bir tarihte yürürlükteki hâli ve onu değiştiren kanun. `list_jurisdictions` çıktısında "Past dates" görünen 13 ülkede (Yeni Zelanda yalnızca kendi anahtarınızla), mevzuat araçlarının `date` argümanı bunun yerine resmî sürümü verir.
 - Dört mevzuat aracı üzerinden 86 ülke ve bölge daha (örneğin Gana, Kenya, Sri Lanka, Kazakistan, Rusya, Güney Kore, Belçika, Litvanya, Ukrayna, Malezya, Tayland, Suudi Arabistan). Yalnızca mevzuat, içtihat yok. Ülkeye göre kapsam çok değişir (Kenya'nın ulusal kaydı 9 kanun içerir); her birinin ne tuttuğunu `list_jurisdictions` gösterir. Bunlar, resmî olarak canlı kapsanan 130 yargı alanından ayrı tanımlanır. Hindistan bu 130 alandan biridir (Yüksek Mahkeme kararları, canlı), kanunları da Lexifina'nın kaydından okunur.
 
 Lexifina resmî yayıncı değildir ve kaydı canlı değildir. Lexifina her ülkeyi zaman zaman resmî kaynağına karşı yeniden denetler. Ondan gelen her yanıt Lexifina'yı kaynak olarak adlandırır, resmî yayıncının sayfasına bağlantı verir ve kaydın ne kadar ileri gittiğini belirtir. Resmî metni kullanmadan önce kontrol edin.

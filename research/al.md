@@ -8,7 +8,7 @@
 - API: https://qbz.gov.al/api/v1 (no auth): /acts?q=&type=&from=&to=&page=&size=, /acts/{id},
   /acts/{id}/versions, /eli?path=, /acts/types. Files: /files/{sha}.docx|.doc, /pdf/{sha}.pdf.
 - Not used: /publications?type=kode (priced editions, priceLek).
-- Gap: 1990s base codes (Civil 7850/1994, Penal 7895/1995, Labour 7961/1995) are not in the archive.
+- 1990s base laws ARE in the archive (checked 2026-12-10): Civil 7850/1994 id 122412, Penal 7895/1995 id 122686, Labour 7961/1995 id 122665, Constitution 8417/1998 id 123442; consolidated versions from 2019. (An earlier note here said they were missing; that was wrong.)
 
 ## gjykataelarte.gov.al — Gjykata e Lartë (High Court) — USED (case law)
 - robots.txt (2026-11-05): none on www/apex (redirect to /sq/), JSON 404 on be.gjykataelarte.gov.al,

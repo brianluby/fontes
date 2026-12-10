@@ -113,7 +113,7 @@ Ní kúkúrú nípa àwọn ìpínlẹ̀:
 - Kọ́kọ́rọ́ náà jẹ́ ti ara ẹni: má ṣe pín in, má sì so ó mọ́ sọ́fítíwia fún àwọn ẹlòmíràn.
 - Ààlà ni 10,000 ìbéèrè lójoojúmọ́ fún kọ́kọ́rọ́ kọ̀ọ̀kan (ó tún bẹ̀rẹ̀ ní ọ̀gànjọ́ ní àkókò New Zealand), àti 2,000 ìbéèrè fún àdírẹ́sì IP kọ̀ọ̀kan ní ìṣẹ́jú 5.
 - Òfin àkọ́kọ́ tí ilé-iṣẹ́ kan tẹ̀ jáde (kì í ṣe PCO) wá láti iṣẹ́ àdánwò, ó sì lè jẹ́ àìpéye tàbí àìpé (clause 8). Fontes ń fi irú àwọn wọ̀nyí hàn pẹ̀lú àwọn ìsopọ̀ wọn. Ó ń kà wọ́n nìkan nígbà tí ọ̀rọ̀ wọn bá wà lórí legislation.govt.nz, ó sì ń sọ ọ́ pẹ̀lú ìkìlọ̀; nígbà tí ọ̀rọ̀ bá wà lórí ojú-òpó ilé-iṣẹ́ náà, ó ń fi ìsopọ̀ hàn nìkan, kì í kà á.
-- Fontes ń ka ẹ̀dà tuntun jùlọ ti òfin kan. Àwọn ẹ̀dà àtijọ́ (`get_law_on_date`, `get_law_history`) ṣì ń wá láti àkọsílẹ̀ Lexifina.
+- Pẹ̀lú kọ́kọ́rọ́ náà, Fontes tún ń ka àwọn ẹ̀dà àtijọ́ láti ojú-ìwé ìjọba: fi `date` ránṣẹ́ sí `get_legislation_provision`, `get_legislation_text` tàbí `get_legislation_toc`. `get_law_on_date` àti `get_law_history` ṣì ń lo àkọsílẹ̀ Lexifina.
 - Kọ́kọ́rọ́ náà ni a ń fi ránṣẹ́ sí `api.legislation.govt.nz` àti `www.legislation.govt.nz` nìkan, nínú header, lórí https. A kì í fi ránṣẹ́ sí àdírẹ́sì mìíràn, kódà lẹ́yìn redirect.
 
 ## New York: Open Legislation (ọ̀fẹ́)

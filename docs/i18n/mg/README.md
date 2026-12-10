@@ -17,8 +17,9 @@ Ny Fontes dia mpizara MCP maimaim-poana sy open source. Ahafahan'ny rindranasa A
 sy lalàna mivantana ao amin'ny tranonkalam-panjakana sy ny an'ny fitsarana** izy, amin'ny faritra
 ara-pitsarana 130 sy fitsarana iraisam-pirenena. Misy rohy mankany amin'ny antontan-taratasy
 tany am-boalohany ny valiny tsirairay. Afaka mampiseho koa izy ny lalàna tahaka ny nanan-kery tamin'ny
-daty lasa iray, ary mamaky lalàna avy amin'ny firenena 86 hafa, avy amin'ny tahiry an'i Lexifina (tsy ny
-mpamoaka ofisialy). Mpizara Model Context Protocol (MCP) mahazatra izy, ka mandeha amin'ny
+daty lasa iray, avy amin'ny mpamoaka ofisialy any amin'ny firenena 13 ary avy amin'ny tahiry an'i
+Lexifina (tsy ny mpamoaka ofisialy) any an-kafa, ary mamaky lalàna avy amin'ny firenena 86 hafa amin'ny
+alalan'i Lexifina. Mpizara Model Context Protocol (MCP) mahazatra izy, ka mandeha amin'ny
 rindranasa rehetra afaka mandefa mpizara MCP eo an-toerana: Claude Desktop, Claude Code, OpenAI Codex,
 Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio sy maro hafa.
 
@@ -145,7 +146,7 @@ Mila fanalahidy maimaim-poana ny loharano sasany: jereo ny [KEYS.md](KEYS.md). N
 (git history): ny fanovana tsirairay dia commit misy daty ny andro nanan-kery azy. Ny Fontes dia mamaky azy amin'ny alalan'ny
 servera MCP an-tserasera maimaim-poana an'i Lexifina (`https://global-law.lexifina.com/mcp`), izay manampy:
 
-- `get_law_on_date` sy `get_law_history`: andininy tahaka ny nanan-kery tamin'ny daty lasa, sy izay nanova azy, ho an'ny firenena rehetra ao amin'ny tahiry an'i Lexifina.
+- `get_law_on_date` sy `get_law_history`: andininy tahaka ny nanan-kery tamin'ny daty lasa, sy izay nanova azy, ho an'ny firenena rehetra ao amin'ny tahiry an'i Lexifina. Any amin'ny firenena 13 izay asehon'ny `list_jurisdictions` ny "Past dates", ny tohan-kevitra `date` an'ny fitaovana lalàna dia manome ny kinova ofisialy ho solony (Zelanda Vaovao ihany amin'ny alalan'ny fanalahidinao manokana).
 - Firenena sy faritany 86 hafa (ohatra Ghana, Kenya, Sri Lanka, Kazakhstan, Rosia, Korea Atsimo, Belzika, Lituania, Okraina, Malezia, Taylandy, Arabia Saodita) amin'ny alalan'ny fitaovana lalàna efatra. Lalàna ihany, tsy jurisprudence. Miovaova be ny fandrakofana isaky ny firenena (ny tahiry nasionaly an'i Kenya misy lalàna 9); asehon'ny `list_jurisdictions` izay ao amin'ny tsirairay. Misaraka amin'ny faritra ara-pitsarana 130 misy fandrakofana ofisialy mivantana izy ireny. Ao amin'ireo 130 i India (didim-pitsarana an'ny Fitsarana Tampony, mivantana), ary ny lalàna-ny dia avy amin'ny tahiry an'i Lexifina koa.
 
 Tsy ny mpamoaka ofisialy i Lexifina, ary tsy mivantana ny tahiriny. Mijery indray ny firenena tsirairay amin'ny loharano ofisialiny indraindray i Lexifina. Ny valiny tsirairay avy aminy dia manonona an'i Lexifina ho loharano, mampifandray ny pejin'ny mpamoaka ofisialy, ary milaza hatramin'ny ahoana ny tahiry. Hamarino ny lahatsoratra ofisialy alohan'ny hianteheranao aminy.

@@ -110,7 +110,7 @@ Uslovi, ukratko:
 - Ključ je lični za vas: nikada ga ne dijelite i ne ugrađujte ga u softver za druge.
 - Ograničenje je 10.000 zahtjeva dnevno po ključu (resetuje se u ponoć po novozelandskom vremenu) i 2.000 zahtjeva po IP adresi u 5 minuta.
 - Podzakonski akti koje objavi agencija (ne PCO) dolaze iz pilot-usluge i mogu biti netačni ili nepotpuni (tačka 8). Fontes takve dokumente navodi s linkovima. Čita ih samo kad je njihov tekst na legislation.govt.nz, i to kaže uz upozorenje; kad je tekst na sajtu same agencije, prikazuje linkove i ne čita ga.
-- Fontes čita najnoviju verziju zakona. Ranije verzije (`get_law_on_date`, `get_law_history`) i dalje dolaze iz zapisa Lexifina.
+- Uz ključ, Fontes čita i ranije verzije sa zvaničnog sajta: proslijedite `date` u `get_legislation_provision`, `get_legislation_text` ili `get_legislation_toc`. `get_law_on_date` i `get_law_history` i dalje koriste zapis Lexifina.
 - Ključ se šalje samo na `api.legislation.govt.nz` i `www.legislation.govt.nz`, u zaglavlju zahtjeva, preko https-a. Ne šalje se ni na jednu drugu adresu, čak ni nakon preusmjeravanja.
 
 ## New York: Open Legislation (besplatno)

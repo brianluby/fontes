@@ -60,6 +60,13 @@ tillatelse (sett da `WLM_PERMITTED=<codes>`).
 
 ## Hvor kommer de tidligere versjonene og de ekstra landene fra?
 
+I 13 land kommer tidligere versjoner fra den offisielle utgiveren: Australia, Østerrike, Spania,
+Japan, Frankrike, Nederland, Slovakia, Brasil, Storbritannia, New Zealand, Costa Rica, Albania og
+Trinidad og Tobago. Send `date` til `get_legislation_provision`, `get_legislation_text` eller
+`get_legislation_toc`; svaret oppgir versjonen og datoene den var i kraft. New Zealand trenger din egen gratis nøkkel (se KEYS.md). Albania og Trinidad og
+Tobago beholder øyeblikksbilder, så en senere endring kan mangle. Alle andre steder kommer tidligere
+versjoner fra Lexifina.
+
 Fra [Lexifina](https://github.com/lexifina/global-law), som holder lovene i omtrent 200 land som
 git-historikk: hver endring er en commit datert den dagen den trådte i kraft. Fontes leser dem
 gjennom Lexifinas gratis hostede server. To verktøy bruker den: `get_law_on_date` (en bestemmelse

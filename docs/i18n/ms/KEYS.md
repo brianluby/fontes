@@ -112,7 +112,7 @@ Terma, ringkasnya:
 - Kunci itu peribadi untuk anda: jangan sekali-kali kongsikannya, dan jangan bundelkannya dengan perisian untuk orang lain.
 - Had ialah 10,000 permintaan sehari setiap kunci (ia ditetapkan semula pada tengah malam waktu New Zealand), dan 2,000 permintaan setiap alamat IP dalam masa 5 minit.
 - Perundangan sekunder yang diterbitkan oleh sesebuah agensi (bukan oleh PCO) datang daripada perkhidmatan perintis dan mungkin tidak tepat atau tidak lengkap (klausa 8). Fontes menyenaraikan instrumen sebegini dengan pautannya. Ia hanya membacanya apabila teksnya berada di legislation.govt.nz, dan menyatakannya dengan amaran; apabila teks berada di laman agensi, ia menunjukkan pautan dan tidak membacanya.
-- Fontes membaca versi terkini sesuatu undang-undang. Versi terdahulu (`get_law_on_date`, `get_law_history`) masih datang daripada rekod Lexifina.
+- Dengan kunci itu, Fontes turut membaca versi lampau daripada laman rasmi: hantar `date` kepada `get_legislation_provision`, `get_legislation_text` atau `get_legislation_toc`. `get_law_on_date` dan `get_law_history` masih menggunakan rekod Lexifina.
 - Kunci itu hanya dihantar ke `api.legislation.govt.nz` dan `www.legislation.govt.nz`, dalam header, melalui https. Ia tidak dihantar ke alamat lain, walaupun selepas ubah hala.
 
 ## New York: Open Legislation (percuma)

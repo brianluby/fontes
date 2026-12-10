@@ -116,7 +116,7 @@ Qisqacha shartlar:
 - Kalit sizga shaxsiy: uni hech qachon ulashmang va boshqalar uchun dasturiy taʼminot bilan birga joylashtirmang.
 - Limit har bir kalit uchun kuniga 10 000 so’rov (Yangi Zelandiya vaqti bilan yarim tunda yangilanadi) va 5 daqiqada har bir IP manzil uchun 2 000 so’rov.
 - Agentlik tomonidan nashr etilgan ikkilamchi qonunchilik (PCO tomonidan emas) pilot xizmatdan keladi va noto’g’ri yoki to’liq bo’lmasligi mumkin (clause 8). Fontes bunday hujjatlarni ularning havolalari bilan ko’rsatadi. U faqat matni legislation.govt.nz da bo’lganda o’qiydi va buni ogohlantirish bilan aytadi; matn agentlikning o’z saytida bo’lsa, faqat havolalarni ko’rsatadi va uni o’qimaydi.
-- Fontes qonunning eng so’nggi versiyasini o’qiydi. O’tgan versiyalar (`get_law_on_date`, `get_law_history`) hali ham Lexifina yozuvidan keladi.
+- Kalit bilan Fontes oʻtgan versiyalarni ham rasmiy saytdan oʻqiydi: `get_legislation_provision`, `get_legislation_text` yoki `get_legislation_toc` ga `date` bering. `get_law_on_date` va `get_law_history` hali ham Lexifina yozuvidan foydalanadi.
 - Kalit faqat `api.legislation.govt.nz` va `www.legislation.govt.nz` ga, sarlavhada, https orqali yuboriladi. U boshqa manzilga, hatto qayta yo’naltirishdan keyin ham yuborilmaydi.
 
 ## Nyu-York: Open Legislation (bepul)

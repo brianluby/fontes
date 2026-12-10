@@ -120,7 +120,7 @@ Kamachinak jaqinchañataki:
 - Llavex pachpakiwa: janipuniw mayninakar uñjayañamäkiti, mayninakatakix softwarenakan janiw apsuñamäkiti.
 - Chiqa limite: llave sapa uru 10,000 mayt'awinakaw (Nueva Zelanda ukan medianoche ukhar qalltarakiwa), ukat IP direccion sapa 5 minutonakan 2,000 mayt'awi.
 - Agencia ukan (PCO janiw) lurat kamachinakax yatiyawi servicio ukat jan chiqapar jan tukuyat utjaraki (clause 8). Fontes ukanakan links ukampi uñachtayi. Legislation.govt.nz ukan qillqatapchixa irnaqi, advertencia ukamp uñachtayi; agencia ukan propio web ukan utjchixa links uñachtayi, janiw irnaqkiti.
-- Fontes machaq kamachi versionan irnaqi. Nayra versionanakax (`get_law_on_date`, `get_law_history`) Lexifina ukan qillqatapat utjarakiwa.
+- Llave ukampix, Fontes ukax nayra versionanakaw oficial sitio ukat liyt'araki: `date` ukax `get_legislation_provision`, `get_legislation_text` jan ukax `get_legislation_toc` ukar churam. `get_law_on_date` ukat `get_law_history` ukax Lexifina ukan qillqatap apnaqaskakiwa.
 - Llavex `api.legislation.govt.nz` ukat `www.legislation.govt.nz` ukar sapakiw khithant'atarakiwa, header ukan, https ukan. Mayni direccionar janiw khithant'atarakiti, redirect ukat qhipatpach.
 
 ## Nueva York: Open Legislation (inaki)

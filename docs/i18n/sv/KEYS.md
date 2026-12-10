@@ -108,7 +108,7 @@ Villkor i korthet:
 - Nyckeln är personlig: dela den aldrig och paketera den inte med programvara för andra.
 - Gränsen är 10 000 förfrågningar per dygn och nyckel (den återställs vid midnatt, nyzeeländsk tid), och 2 000 förfrågningar per IP-adress på 5 minuter.
 - Sekundär lagstiftning som publiceras av en myndighet (inte av PCO) kommer från en pilottjänst och kan vara felaktig eller ofullständig (punkt 8). Fontes visar sådana författningar med deras länkar. Den läser en endast när dess text finns på legislation.govt.nz, och säger det med varningen; när texten finns på myndighetens egen webbplats visar den länkarna och läser inte texten.
-- Fontes läser den senaste versionen av en lag. Tidigare versioner (`get_law_on_date`, `get_law_history`) kommer fortfarande från Lexifinas lagregister.
+- Med nyckeln läser Fontes även tidigare versioner från den officiella webbplatsen: ange `date` till `get_legislation_provision`, `get_legislation_text` eller `get_legislation_toc`. `get_law_on_date` och `get_law_history` använder fortfarande Lexifinas lagregister.
 - Nyckeln skickas bara till `api.legislation.govt.nz` och `www.legislation.govt.nz`, i en header, över https. Den skickas inte till någon annan adress, inte ens efter en omdirigering.
 
 ## New York: Open Legislation (gratis)

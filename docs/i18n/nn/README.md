@@ -16,8 +16,8 @@
 Fontes er ein gratis MCP-server med open kjeldekode. Han lèt KI-appen din **slå opp rettsavgjerder og
 lovgjeving direkte på nettstadene til styresmakter og domstolar** i 130 jurisdiksjonar og
 internasjonale domstolar. Kvart resultat lenkjer til originalen. Han kan òg vise ei lov slik ho stod på
-ein tidlegare dato, og lese lovgjeving frå 86 andre land, frå Lexifina sitt register (ikkje den offisielle
-utgjevaren). Det er ein standard Model Context Protocol-server (MCP), så han verkar i alle appar som kan
+ein tidlegare dato, frå den offisielle utgjevaren i 13 land og frå Lexifina sitt register (ikkje den offisielle
+utgjevaren) elles, og lese lovgjeving frå 86 andre land gjennom Lexifina. Det er ein standard Model Context Protocol-server (MCP), så han verkar i alle appar som kan
 køyre ein lokal MCP-server: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot),
 Gemini CLI, Windsurf, Zed, LM Studio med fleire.
 
@@ -137,7 +137,7 @@ Somme kjelder krev ein gratis nøkkel: sjå [KEYS.md](KEYS.md). New Zealand fung
 
 [Lexifina](https://github.com/lexifina/global-law) tek vare på lova i om lag 200 land som git-historikk: kvar endring er ein commit datert den dagen ho tok til å gjelde. Fontes les frå henne gjennom Lexifina sin gratis vertsbaserte MCP-server (`https://global-law.lexifina.com/mcp`), som legg til:
 
-- `get_law_on_date` og `get_law_history`: ei føresegn slik ho galdt på ein tidlegare dato, og kva som endra ho, for alle land i Lexifina sitt register.
+- `get_law_on_date` og `get_law_history`: ei føresegn slik ho galdt på ein tidlegare dato, og kva som endra ho, for alle land i Lexifina sitt register. I dei 13 landa der `list_jurisdictions` viser «Past dates» (New Zealand berre med din eigen nøkkel), gir argumentet `date` i lovgjevingsverktøya den offisielle versjonen i staden.
 - 86 fleire land og territorium (til dømes Ghana, Kenya, Sri Lanka, Kasakhstan, Russland, Sør-Korea, Belgia, Litauen, Ukraina, Malaysia, Thailand, Saudi-Arabia) gjennom dei fire lovgjevingsverktøya. Berre lovgjeving, ingen rettspraksis. Dekninga per land varierer mykje (Kenya sitt nasjonale register har 9 lover); `list_jurisdictions` viser kva kvart land har. Dei blir skildra for seg frå dei 130 jurisdiksjonane med live offisiell dekning. India er ein av desse 130 (Høgsterettsavgjerder, live), og lovene deira blir òg lesne frå Lexifina sitt register.
 
 Lexifina er ikkje den offisielle utgjevaren, og registeret deira er ikkje live. Lexifina kontrollerer kvart land mot den offisielle kjelda si frå tid til annan. Kvart svar frå henne oppgjev Lexifina som kjelde, lenkjer til den offisielle utgjevaren si side og seier kor langt registeret går. Kontroller den offisielle teksten før du stolar på han.

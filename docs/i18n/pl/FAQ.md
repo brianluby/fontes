@@ -30,7 +30,7 @@ Zanim cokolwiek zacytujesz, sprawdź oficjalną publikację. Tabela zakresu w
 Międzynarodowy Trybunał Sprawiedliwości i WTO).
 
 Zakres bardzo się różni. Według ścisłej zasady (precedensy najwyższego sądu powszechnego albo
-konstytucja i ustawy podstawowe, osiągnięte w pełni) za objęte uznaje się 72 ze 125.
+konstytucja i ustawy podstawowe, osiągnięte w pełni) za objęte uznaje się 72 ze 130.
 [COVERAGE.md](../../COVERAGE.md) podaje dla każdej jurysdykcji, do czego Fontes dociera, do
 czego nie i dlaczego.
 
@@ -58,6 +58,13 @@ wydawcy. Są oznaczone jako OFF i pozostają wyłączone. Klucz tego nie zmienia
 zgoda wydawcy (wtedy ustaw `WLM_PERMITTED=<codes>`).
 
 ## Skąd biorą się dawne wersje i dodatkowe kraje?
+
+W 13 krajach dawne wersje pochodzą od oficjalnego wydawcy: Australia, Austria, Hiszpania, Japonia,
+Francja, Holandia, Słowacja, Brazylia, Wielka Brytania, Nowa Zelandia, Kostaryka, Albania oraz
+Trynidad i Tobago. Przekaż `date` do `get_legislation_provision`, `get_legislation_text` lub
+`get_legislation_toc`; odpowiedź wskazuje wersję i daty, w których obowiązywała. Nowa Zelandia wymaga własnego bezpłatnego klucza (zob. KEYS.md). Albania oraz
+Trynidad i Tobago przechowują migawki, więc późniejsza zmiana może nie być uwzględniona. Wszędzie
+indziej dawne wersje pochodzą z Lexifina.
 
 Ze zbioru [Lexifina](https://github.com/lexifina/global-law), który prowadzi prawo około 200
 krajów jako historię w git: każda zmiana to commit z datą dnia, od którego obowiązuje. Fontes

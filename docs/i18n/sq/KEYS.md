@@ -119,7 +119,7 @@ Kushtet, shkurtimisht:
 - Çelësi është personal: mos e ndani kurrë dhe mos e paketoni me softuer për të tjerët.
 - Kufiri është 10.000 kërkesa në ditë për çelës (rivendoset në mesnatën e kohës së Zelandës së Re), dhe 2.000 kërkesa për adresë IP në 5 minuta.
 - Legjislacioni dytësor i botuar nga një agjenci (jo nga PCO) vjen nga një shërbim pilot dhe mund të jetë i pasaktë ose i paplotë (klauzola 8). Fontes i shfaq këto instrumente me lidhjet e tyre. E lexon vetëm kur teksti i tyre është në legislation.govt.nz, dhe e thotë këtë me paralajmërimin; kur teksti është në faqen e vetë agjencisë, shfaq lidhjet dhe nuk e lexon.
-- Fontes lexon versionin më të ri të një ligji. Versionet e mëparshme (`get_law_on_date`, `get_law_history`) vijnë akoma nga regjistri i Lexifina-s.
+- Me çelësin, Fontes lexon edhe versionet e mëparshme nga faqja zyrtare: jepni `date` te `get_legislation_provision`, `get_legislation_text` ose `get_legislation_toc`. `get_law_on_date` dhe `get_law_history` përdorin akoma regjistrin e Lexifina-s.
 - Çelësi dërgohet vetëm te `api.legislation.govt.nz` dhe `www.legislation.govt.nz`, në një header, përmes https. Nuk dërgohet në asnjë adresë tjetër, as pas një ridrejtimi.
 
 ## New York: Open Legislation (falas)

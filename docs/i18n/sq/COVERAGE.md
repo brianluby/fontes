@@ -13,7 +13,7 @@ Një juridiksion llogaritet si i mbuluar kur Fontes arrin plotësisht të paktë
 | Kodi | Juridiksioni | Precedentët e gjykatës më të lartë | Kushtetuta + aktet | I mbuluar | Çfarë mungon |
 |---|---|---|---|---|---|
 | `afchpr` | [African Court on Human and Peoples' Rights](https://ykarapazar.github.io/fontes/law/afchpr/) | ✅ | – | po |  |
-| `al` | [Albania](https://ykarapazar.github.io/fontes/law/al/) | ✅ | ◐ | po | full-text search from 2005; 1999–2004 monthly volumes browse-only / Constitution: only as indexed in QBZ's act archive; search matches title/number, not full text; Codes: 1990s base codes not in QBZ's act archive; priced code editions not used; Council of Ministers normative acts with force of law:  |
+| `al` | [Albania](https://ykarapazar.github.io/fontes/law/al/) | ✅ | ◐ | po | full-text search from 2005; 1999–2004 monthly volumes browse-only / Council of Ministers normative acts with force of law: in QBZ archive as published in Fletorja Zyrtare; QBZ type name not checked |
 | `ad` | [Andorra](https://ykarapazar.github.io/fontes/law/ad/) | ❌ | ✅ | po | High Court of Justice, Civil Chamber: justicia.ad TLS now verifies (2026-11-10), but its search is the CGPJ/CENDOJ instance jurisprudencia.poderjudicial.es/andorra: POST search.action answers 403 without browser XHR headers, CAPTCHA flow in its JS, meta robots 'none', notice allows personal consulta |
 | `ar` | [Argentina](https://ykarapazar.github.io/fontes/law/ar/) | ❌ | ✅ | po | Supreme Court of Justice: sj.csjn.gov.ar behind reCAPTCHA; datos.csjn.gov.ar has no judgments |
 | `am` | [Armenia](https://ykarapazar.github.io/fontes/law/am/) | ✅ | ✅ | po | Anti-Corruption Chamber publication unverified |

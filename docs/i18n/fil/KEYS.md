@@ -116,7 +116,7 @@ Mga tuntunin, sa madaling sabi:
 - Personal sa iyo ang key: huwag itong ibahagi kailanman, at huwag itong ibundle sa software para sa iba.
 - Ang limitasyon ay 10,000 request bawat araw bawat key (nire-reset ito sa hatinggabi ayon sa oras sa New Zealand), at 2,000 request bawat IP address sa loob ng 5 minuto.
 - Ang secondary legislation na inilathala ng isang ahensya (hindi ng PCO) ay mula sa pilot service at maaaring hindi tumpak o kumpleto (clause 8). Inililista ito ng Fontes kasama ang mga link. Binabasa lamang ito kapag nasa legislation.govt.nz ang teksto nito, at sinasabi ito kasama ang babala; kapag nasa sariling site ng ahensya ang teksto, ipinapakita nito ang mga link at hindi ito binabasa.
-- Binabasa ng Fontes ang pinakabagong bersyon ng batas. Ang mga nakaraang bersyon (`get_law_on_date`, `get_law_history`) ay galing pa rin sa rekord ng Lexifina.
+- Sa key, binabasa rin ng Fontes ang mga nakaraang bersyon mula sa opisyal na site: ipasa ang `date` sa `get_legislation_provision`, `get_legislation_text` o `get_legislation_toc`. Ang `get_law_on_date` at `get_law_history` ay gumagamit pa rin ng rekord ng Lexifina.
 - Ipinapadala lamang ang key sa `api.legislation.govt.nz` at `www.legislation.govt.nz`, sa isang header, sa https. Hindi ito ipinapadala sa anumang ibang address, kahit pagkatapos ng redirect.
 
 ## New York: Open Legislation (libre)

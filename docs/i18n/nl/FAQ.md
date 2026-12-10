@@ -59,6 +59,13 @@ alleen de toestemming van de uitgever doet dat (stel dan `WLM_PERMITTED=<codes>`
 
 ## Waar komen de eerdere versies en de extra landen vandaan?
 
+In 13 landen komen eerdere versies van de officiële uitgever: Australië, Oostenrijk, Spanje,
+Japan, Frankrijk, Nederland, Slowakije, Brazilië, het Verenigd Koninkrijk, Nieuw-Zeeland, Costa
+Rica, Albanië en Trinidad en Tobago. Geef `date` mee aan `get_legislation_provision`,
+`get_legislation_text` of `get_legislation_toc`; het antwoord noemt de versie en de data waarop ze
+van kracht was. Nieuw-Zeeland heeft uw eigen gratis sleutel nodig (zie KEYS.md). Albanië en Trinidad en Tobago bewaren momentopnamen, dus een latere wijziging kan
+ontbreken. Overal elders komen eerdere versies van Lexifina.
+
 Van [Lexifina](https://github.com/lexifina/global-law), dat de wetgeving van ongeveer 200 landen
 bijhoudt als git-geschiedenis: elke wijziging is een commit met de datum waarop ze in werking trad.
 Fontes leest die via de gratis gehoste server van Lexifina. Twee tools gebruiken die: `get_law_on_date`

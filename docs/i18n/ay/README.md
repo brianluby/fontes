@@ -17,7 +17,7 @@ Fontes ukax inaki, código abierto (open source) MCP servidorawa. Taripañ utana
 kamachinaksa gobierno, taripañ uta web sitionakan **jichhpach thaqañapatak** IA aplicacionamar
 yanapt'i, 130 jurisdicción ukat markanak taypin taripañ utanakansa. Sapa jaysäwix originalaruw
 mayachata. Mä kamachin nayra mä urun kunjamäki sayt'aski ukhamakisa uñacht'ayañatakis yanapt'i,
-ukat 86 yaqha markanakan kamachinak liyt'ayi, Lexifina ukan qillqatat (janiw oficial editorakiti).
+13 markanakanx oficial editorat, yaqha chiqanakanx Lexifina ukan qillqatat (janiw oficial editorakiti), ukat 86 yaqha markanakan kamachinak Lexifina tuqi liyt'ayi.
 Mä estándar Model Context Protocol (MCP) servidorawa, ukatwa mä local MCP servidor irnaqayañ
 puedki uka kuna aplicacionansa irnaqi: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code
 (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio, yaqhanakansa.
@@ -140,7 +140,7 @@ Yaqhip jalsunakax inaki llaveniw wakisi: [KEYS.md](KEYS.md) uñjam. Nueva Zeland
 ### Nayra kamachinaka, yaqha markanaka: Lexifina ukat
 
 [Lexifina](https://github.com/lexifina/global-law) ukax markan kamachinakap aproximadamente 200 markan git history ukhama imi: sapa mayjt'äwi commit ukhamawa, uruw chiqapar mayjt'at uru uñtatawa. Fontes ukax Lexifina ukan jan pagani hosted MCP servidor (`https://global-law.lexifina.com/mcp`) liyt'i, ukax akanakampi yapxatasi:
-- `get_law_on_date` ukat `get_law_history`: mä provisión nayra uru kunjamäki sayt'aski ukhama, ukat kuna kamachis mayjt'ayi uk, Lexifina ukan qillqatan kuna markatakis.
+- `get_law_on_date` ukat `get_law_history`: mä provisión nayra uru kunjamäki sayt'aski ukhama, ukat kuna kamachis mayjt'ayi uk, Lexifina ukan qillqatan kuna markatakis. 13 markanakanx `list_jurisdictions` ukax "Past dates" uñacht'ayki ukanx (Nueva Zelanda ukax juma pachpa llave ukampikiw), kamachi yänakan `date` argumento ukax lantix versión oficial churi.
 - 86 yaqha markanaka ukat territorionaka (amtañataki Ghana, Kenya, Sri Lanka, Kazajistán, Rusia, Corea del Sur, Bélgica, Lituania, Ucrania, Malasia, Tailandia, Arabia Saudí) pusi legislación yanapt'at irnaqañanakampi. Kamachinakasa soloraki, taripañ utanakax janiw. Sapa markan cobertura ch'iyawa (Kenya ukan nacional qillqatax 9 kamachinaka utjaraki); `list_jurisdictions` ukax sapa markan kuntï utji uk uñacht'ayi. Akanakax 130 jurisdicción oficial jichhpach cobertura ukanakat sapaki uñacht'ayatawa. India ukax 130 ukan mä (Corte Suprema ukan taripäwinakapax jichhpachawa), kamachinakapas Lexifina ukan qillqatat liyt'atawa.
 
 Lexifina janiw oficial editorakiti, qillqatapax janiw jichhpachkiti. Lexifina sapa markan oficial jalsup uñakipasi uka pachanakan. Sapa jaysäwi ukan Lexifina sasaw sutip siwa, oficial editorax página mayachi, ukat qillqatax kunjamäki sayt'asi uk yatiyi. Oficial qillqat uñakipam, janïr confiañ sataxa.

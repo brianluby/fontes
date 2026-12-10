@@ -11,7 +11,7 @@
   Süni intellekt proqramınız üçün məhkəmə təcrübəsi və qanunvericilik, məhkəmə və dövlət saytlarından canlı oxunur.
 </p>
 
-Fontes pulsuz, açıq mənbəli MCP serveridir. O, süni intellekt proqramınıza **məhkəmə qərarlarını və qanunvericiliyi dövlət və məhkəmə saytlarında canlı olaraq axtarmağa** imkan verir: 130 yurisdiksiyada və beynəlxalq məhkəmədə. Hər nəticə orijinala keçid verir. O, qanunun keçmiş bir tarixdəki vəziyyətini də göstərə bilir və Lexifina-nın qeydindən (rəsmi naşir deyil) 86 digər ölkənin qanunvericiliyini oxuya bilir. Bu, standart Model Context Protocol (MCP) serveridir, buna görə yerli MCP serverini işə sala bilən istənilən proqramda işləyir: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio və digərləri.
+Fontes pulsuz, açıq mənbəli MCP serveridir. O, süni intellekt proqramınıza **məhkəmə qərarlarını və qanunvericiliyi dövlət və məhkəmə saytlarında canlı olaraq axtarmağa** imkan verir: 130 yurisdiksiyada və beynəlxalq məhkəmədə. Hər nəticə orijinala keçid verir. O, qanunun keçmiş bir tarixdəki vəziyyətini də göstərə bilir, 13 ölkədə rəsmi naşirdən, başqa yerlərdə isə Lexifina-nın qeydindən (rəsmi naşir deyil), və 86 digər ölkənin qanunvericiliyini Lexifina vasitəsilə oxuya bilir. Bu, standart Model Context Protocol (MCP) serveridir, buna görə yerli MCP serverini işə sala bilən istənilən proqramda işləyir: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio və digərləri.
 
 **Quraşdırma:**
 
@@ -125,7 +125,7 @@ Bəzi mənbələr pulsuz açar tələb edir: bax [KEYS.md](KEYS.md). Yeni Zeland
 ### Keçmiş versiyalar və daha çox ölkə, Lexifina-dan
 
 [Lexifina](https://github.com/lexifina/global-law) təxminən 200 ölkənin qanununu git tarixçəsi kimi saxlayır: hər dəyişiklik qüvvəyə mindiyi gün tarixli commit-dir. Fontes ona Lexifina-nın pulsuz hostinq olunan MCP serveri (`https://global-law.lexifina.com/mcp`) vasitəsilə müraciət edir, bu server isə bunları əlavə edir:
-- `get_law_on_date` və `get_law_history`: keçmiş bir tarixdə qüvvədə olan müddəa və onu dəyişdirən qanun, Lexifina-nın qeydindəki istənilən ölkə üçün.
+- `get_law_on_date` və `get_law_history`: keçmiş bir tarixdə qüvvədə olan müddəa və onu dəyişdirən qanun, Lexifina-nın qeydindəki istənilən ölkə üçün. `list_jurisdictions` "Past dates" göstərən 13 ölkədə (Yeni Zelandiya yalnız öz açarınızla) qanunvericilik alətlərinin `date` arqumenti əvəzində rəsmi versiyanı verir.
 - 86 digər ölkə və ərazi (məsələn, Qana, Keniya, Şri-Lanka, Qazaxıstan, Rusiya, Cənubi Koreya, Belçika, Litva, Ukrayna, Malayziya, Tailand, Səudiyyə Ərəbistanı) dörd qanunvericilik aləti vasitəsilə. Yalnız qanunvericilik, məhkəmə təcrübəsi yoxdur. Ölkələr üzrə əhatə çox fərqlidir (Keniyanın milli qeydində 9 akt var); `list_jurisdictions` hər birinin nəyi saxladığını göstərir. Onlar canlı rəsmi əhatəsi olan 130 yurisdiksiyadan ayrıca təsvir olunur. Hindistan həmin 130-dən biridir (Ali Məhkəmənin qərarları, canlı), onun aktları da Lexifina-nın qeydindən oxunur.
 
 Lexifina rəsmi naşir deyil və onun qeydi canlı deyil. Lexifina hər ölkəni vaxtaşırı rəsmi mənbəsi ilə yoxlayır. Ondan gələn hər cavab Lexifina-nı mənbə kimi adlandırır, rəsmi naşirin səhifəsinə keçid verir və qeydin nə dərəcədə getdiyini deyir. Ona etibar etməzdən əvvəl rəsmi mətni yoxlayın.

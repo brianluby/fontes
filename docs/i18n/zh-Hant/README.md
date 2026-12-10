@@ -12,8 +12,8 @@
 </p>
 
 Fontes 是免費、開放原始碼的 MCP 伺服器。它讓您的 AI 應用程式**在政府與法院網站上即時查詢法院裁判與法規**，
-涵蓋 130 個法域及國際法院。每筆結果都附有原文連結。它也能顯示某部法律在過去某日的生效版本，並從 Lexifina 的紀錄
-（非官方發布者）讀取另外 86 個國家的法規。它是標準的 Model Context Protocol（MCP）伺服器，因此可在任何能執行本機 MCP 伺服器的應用程式中使用：
+涵蓋 130 個法域及國際法院。每筆結果都附有原文連結。它也能顯示某部法律在過去某日的生效版本，在 13 個國家取自官方發布者，其他地方取自 Lexifina 的紀錄
+（非官方發布者），並透過 Lexifina 讀取另外 86 個國家的法規。它是標準的 Model Context Protocol（MCP）伺服器，因此可在任何能執行本機 MCP 伺服器的應用程式中使用：
 Claude Desktop、Claude Code、OpenAI Codex、Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、LM Studio 等。
 
 **安裝：**
@@ -124,7 +124,7 @@ Gemini CLI、Zed、LM Studio 與 Cline 中設定 Fontes（您電腦上有的每�
 
 [Lexifina](https://github.com/lexifina/global-law) 以 git 歷史的形式保存約 200 個國家的法律：每項修正都是一次提交，其日期即為生效日。Fontes 透過 Lexifina 的免費託管 MCP 伺服器（`https://global-law.lexifina.com/mcp`）讀取，該伺服器提供：
 
-- `get_law_on_date` 與 `get_law_history`：針對 Lexifina 紀錄中的任一國家，提供某一條文在過去某日的生效內容，以及修改它的法律。
+- `get_law_on_date` 與 `get_law_history`：針對 Lexifina 紀錄中的任一國家，提供某一條文在過去某日的生效內容，以及修改它的法律。 在 `list_jurisdictions` 顯示「Past dates」的 13 個國家（紐西蘭僅限使用您自己的金鑰），法規工具的 `date` 參數會改為回傳官方版本。
 - 另外 86 個國家及地區（例如迦納、肯亞、斯里蘭卡、哈薩克、俄羅斯、南韓、比利時、立陶宛、烏克蘭、馬來西亞、泰國、沙烏地阿拉伯），透過四個法規工具提供。僅限法規，不含判例。各國的涵蓋範圍差異很大（肯亞的國家紀錄僅有 9 部法律）；`list_jurisdictions` 會列出每個法域所含的內容。這些國家與擁有即時官方涵蓋的 130 個法域分開說明。印度是其中之一（最高法院判決為即時取得），其法律也是從 Lexifina 的紀錄讀取。
 
 Lexifina 不是官方發布者，其紀錄也不是即時的。Lexifina 會不定期對照各國的官方來源重新檢查。每個來自它的答案都會標明 Lexifina 為來源、連結官方發布者的頁面，並說明紀錄涵蓋到何種程度。依賴之前，請核對官方文本。

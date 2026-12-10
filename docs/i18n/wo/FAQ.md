@@ -59,6 +59,13 @@ defal `WLM_PERMITTED=<codes>`).
 
 ## Ban lay bawoo yoon yu njëkk ak réew yu yeneen yi?
 
+Ci 13 réew, yoon yu njëkk yi dañuy bawoo ci cosaan bu Nguur gi: Ostraali, Otiriis, Espaañ, Sapoŋ,
+Faraans, Peyi-Baa, Slovaki, Beresil, Ruwaayom-Ini, Nouvelle-Zélande, Kosta Rika, Albani ak Trinite ak
+Tobago. Jox `date` ci `get_legislation_provision`, `get_legislation_text` walla
+`get_legislation_toc`; tontu bi dafay tudd version bi ak bés yi mu nekkoon ci kàttan. Nouvelle-Zélande dafa soxla sa caabi bopp bu amul njëg (gisal KEYS.md). Albani ak
+Trinite ak Tobago denc nañu snapshots, kon soppi bu mujj mën na ñàkk. Ci yeneen bérëb yépp, yoon yu
+njëkk yi dañuy bawoo ci Lexifina.
+
 Ci [Lexifina](https://github.com/lexifina/global-law), mi denc yoonu ci ni mel 200 réew ci ab historique git: benn
 soppiku mooy commit bu ñu bind ci bés bi mu jëmmoon. Fontes dafay ko jàng ci serwëer bu free bu Lexifina jox ci
 neen. Ñaari jumtukaay dañuy ko jëfandikoo: `get_law_on_date` (benn provision mu nekk ci kàttan ci bés bu nekk, ci

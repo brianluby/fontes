@@ -113,7 +113,7 @@ Resumo dos termos:
 - A chave é pessoal: nunca a compartilhe, nem a inclua em software para outras pessoas.
 - O limite é de 10.000 requisições por dia por chave (zera à meia-noite, horário da Nova Zelândia), e de 2.000 requisições por endereço IP em 5 minutos.
 - A legislação secundária publicada por um órgão (e não pelo PCO) vem de um serviço piloto e pode estar imprecisa ou incompleta (cláusula 8). O Fontes lista esses instrumentos com seus links. Ele lê um deles somente quando o texto está em legislation.govt.nz, e informa isso com o aviso; quando o texto está no próprio site do órgão, ele mostra os links e não o lê.
-- O Fontes lê a versão mais recente de uma lei. As versões anteriores (`get_law_on_date`, `get_law_history`) ainda vêm do registro da Lexifina.
+- Com a chave, o Fontes também lê versões anteriores do site oficial: passe `date` a `get_legislation_provision`, `get_legislation_text` ou `get_legislation_toc`. `get_law_on_date` e `get_law_history` ainda usam o registro da Lexifina.
 - A chave é enviada somente para `api.legislation.govt.nz` e `www.legislation.govt.nz`, em um cabeçalho, por https. Não é enviada a nenhum outro endereço, nem depois de um redirecionamento.
 
 ## Nova York: Open Legislation (gratuito)

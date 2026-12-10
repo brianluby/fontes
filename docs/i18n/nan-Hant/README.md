@@ -12,8 +12,8 @@
 </p>
 
 Fontes 是免費、開放原始碼的 MCP 伺服器。伊予你的 AI 應用程式**佇政府佮法院的網站頂即時查法院裁判佮法規**，
-涵蓋 130 个法域佮國際法院。逐筆結果攏有附原文的連結。伊閣會當顯示法律佇過去一个日期的條文，閣會當讀另外 86 个國家的法規，
-這寡資料是對 Lexifina 的記錄來的（毋是官方發布者）。伊是標準的 Model Context Protocol（MCP）
+涵蓋 130 个法域佮國際法院。逐筆結果攏有附原文的連結。伊閣會當顯示法律佇過去一个日期的條文，佇 13 个國家是對官方發布者，其他所在是對 Lexifina 的記錄（毋是官方發布者），
+閣會當經過 Lexifina 讀另外 86 个國家的法規。伊是標準的 Model Context Protocol（MCP）
 伺服器，所以佇任何會當執行本機 MCP 伺服器的應用程式內底攏會當用：Claude Desktop、Claude Code、
 OpenAI Codex、Cursor、VS Code（GitHub Copilot）、Gemini CLI、Windsurf、Zed、LM Studio 等等。
 
@@ -124,7 +124,7 @@ Gemini CLI、Zed、LM Studio 佮 Cline 內底設定 Fontes（你電腦頂有的�
 
 [Lexifina](https://github.com/lexifina/global-law) 用 git 歷史保存約 200 个國家的法律：逐擺改變攏是一个 commit，日期是伊生效的那一工。Fontes 經過 Lexifina 的免費託管 MCP 伺服器（`https://global-law.lexifina.com/mcp`）讀這寡資料，會加：
 
-- `get_law_on_date` 佮 `get_law_history`：任何 Lexifina 記錄內底國家的條文，佇過去一个日期的效力，佮改變伊的法律。
+- `get_law_on_date` 佮 `get_law_history`：任何 Lexifina 記錄內底國家的條文，佇過去一个日期的效力，佮改變伊的法律。佇 `list_jurisdictions` 顯示「Past dates」的 13 个國家，法規工具的 `date` 參數改成提供官方版本（紐西蘭干焦用你家己的金鑰）。
 - 另外 86 个國家佮領土（比如迦納、肯亞、斯里蘭卡、哈薩克、俄羅斯、南韓、比利時、立陶宛、烏克蘭、馬來西亞、泰國、沙烏地阿拉伯），經過四个法規工具提供。干焦法規，無裁判。逐國的涵蓋範圍差真濟（肯亞的國家記錄干焦有 9 部法）；`list_jurisdictions` 會顯示逐國有啥物。這寡國家佮有官方即時涵蓋的 130 个法域分開講。印度是彼 130 个之一（最高法院判決，即時），伊的法（Acts）嘛是對 Lexifina 的記錄讀的。
 
 Lexifina 毋是官方發布者，伊的記錄嘛毋是即時的。Lexifina 會時常對照逐个國家的官方來源重新檢查。逐筆 Lexifina 的答案攏會寫明 Lexifina 是來源，連結官方發布者的頁面，閣講記錄到佗位。引用進前請核對官方文本。
@@ -323,9 +323,9 @@ OFF = 彼个來源的條款愛有營運者的許可，所以預設是關掉的�
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | 全文檢索法院裁判。 |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | 用 markdown 格式提一則裁判（nl：ECLI；gb：neutral citation 抑是 slug）。 |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | 揣法律 / 法令 / 法規命令。 |
-| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | 法律的架構，有條文標號。 用 `date`，該日有效的官方內容，佢 `list_jurisdictions` 顯示「Past dates」的所在。 |
-| `get_legislation_provision(jurisdiction, id, provision, date?)` | 某一條 / 節 / 規定。 用 `date`（YYYY-MM-DD），該日有效的官方條文，佢 `list_jurisdictions` 顯示「Past dates」的所在。 |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | 完整的經過整合的現行條文，會當分頁。 用 `date`，該日有效的官方全文，佢 `list_jurisdictions` 顯示「Past dates」的所在。 |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | 法律的架構，有條文標號。 用 `date`，該日有效的官方內容，若 `list_jurisdictions` 對彼个法域顯示「Past dates」。 |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | 某一條 / 節 / 規定。 用 `date`（YYYY-MM-DD），該日有效的官方條文，若 `list_jurisdictions` 對彼个法域顯示「Past dates」。 |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | 完整的經過整合的現行條文，會當分頁。 用 `date`，該日有效的官方全文，若 `list_jurisdictions` 對彼个法域顯示「Past dates」。 |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | 一條條文佇某一个日期的文本（過去的日期嘛會當），連同最後改變伊的法律。會當用「Art. 1 GG」之類的引註抑是路徑。來自 Lexifina 的記錄（毋是官方發布者）。 |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | 逐部改變一條條文的法律，或是兩个日期之間逐字的改變。來自 Lexifina 的記錄（毋是官方發布者）。 |
 | `report_bug(note?)` | 準備一份有關 Fontes 的錯誤回報。你會先看著；干焦佇你確認了後才會送出去。請看 [PRIVACY.md](PRIVACY.md)。 |

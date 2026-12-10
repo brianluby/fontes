@@ -13,7 +13,7 @@
 
 <!-- mcp-name: io.github.ykarapazar/fontes -->
 
-Fontes ni seriveri MCP y'ubuntu ifite kode ifunguye. Ituma porogaramu yawe ya AI **ishakisha ibyemezo by'inkiko n'amategeko ako kanya ku mbuga za Leta n'iz'inkiko** mu mafasi y'ubutabera 130 no mu nkiko mpuzamahanga. Buri gisubizo gifite ihuza rijya ku nyandiko y'umwimerere. Inashobora kwerekana itegeko uko ryari rimeze ku itariki yo mu gihe cyashize, kandi igasoma amategeko y'ibihugu 86 by'inyongera biva mu ibaruramakuru rya Lexifina (si utangaza wemewe). Ni seriveri isanzwe ya Model Context Protocol (MCP), bityo ikora muri porogaramu iyo ari yo yose ishobora gukoresha seriveri MCP iri kuri mudasobwa: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio n'izindi.
+Fontes ni seriveri MCP y'ubuntu ifite kode ifunguye. Ituma porogaramu yawe ya AI **ishakisha ibyemezo by'inkiko n'amategeko ako kanya ku mbuga za Leta n'iz'inkiko** mu mafasi y'ubutabera 130 no mu nkiko mpuzamahanga. Buri gisubizo gifite ihuza rijya ku nyandiko y'umwimerere. Inashobora kwerekana itegeko uko ryari rimeze ku itariki yo mu gihe cyashize, riturutse ku utangaza wemewe mu bihugu 13 no mu ibaruramakuru rya Lexifina (si utangaza wemewe) ahandi hose, kandi igasoma amategeko y'ibihugu 86 by'inyongera binyuze kuri Lexifina. Ni seriveri isanzwe ya Model Context Protocol (MCP), bityo ikora muri porogaramu iyo ari yo yose ishobora gukoresha seriveri MCP iri kuri mudasobwa: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio n'izindi.
 
 **Kwishyiriraho:**
 
@@ -128,7 +128,7 @@ Inkomoko zimwe zikenera urufunguzo rw'ubuntu: reba [KEYS.md](KEYS.md). Nyuzeland
 ### Amateka ya kera n'ibihugu by'inyongera, biva kuri Lexifina
 
 [Lexifina](https://github.com/lexifina/global-law) ibika amategeko y'ibihugu hafi 200 nk'amateka ya git: buri mpinduka ni commit yanditswe ku itariki yatangiyeho gukurikizwa. Fontes iyasoma binyuze kuri seriveri y'ubuntu ya Lexifina ikoresha MCP (`https://global-law.lexifina.com/mcp`), kandi yongeraho:
-- `get_law_on_date` na `get_law_history`: ingingo uko yari imeze ku itariki yashize, n'itegeko ryayihinduye riheruka, ku gihugu icyo ari cyo cyose kiri mu ibaruramakuru rya Lexifina.
+- `get_law_on_date` na `get_law_history`: ingingo uko yari imeze ku itariki yashize, n'itegeko ryayihinduye riheruka, ku gihugu icyo ari cyo cyose kiri mu ibaruramakuru rya Lexifina. Mu bihugu 13 aho `list_jurisdictions` yerekana "Past dates", `date` y'ibikoresho by'amategeko itanga ahubwo verisiyo ya leta (Nyuzelande gusa ukoresheje urufunguzo rwawe bwite).
 - ibihugu 86 by'inyongera (urugero Ghana, Kenya, Sri Lanka, Kazakhstan, Russia, South Korea, Belgium, Lithuania, Ukraine, Malaysia, Thailand, Saudi Arabia) binyuze mu bikoresho bine by'amategeko. Amategeko gusa, nta manza. Ibyo buri gihugu gifite biratandukana cyane (ibaruramakuru ry'igihugu cya Kenya rifite amategeko 9); `list_jurisdictions` yerekana icyo buri kimwe gifite. Byitandukanyije n'amafasi 130 y'ubutabera afite ibyo akurikirana ku nkomoko za Leta zibaho. U Buhinde ni kimwe muri ibyo 130 (imanza z'Urukiko rw'Ikirenga, zibaho), kandi amategeko yarwo nayo aturuka ku ibaruramakuru rya Lexifina.
 
 Lexifina ntiyo itangaza wemewe, kandi ibaruramakuru ryayo ntiribaho ako kanya. Lexifina isuzuma buri gihugu ku nkomoko yacyo rimwe na rimwe. Buri gisubizo kiva muri yo kivuga Lexifina nk'inkomoko, kigatanga ihuza ry'urubuga rw'utangaza wemewe, kandi kikavuga uko ibaruramakuru rigera kure. Genzura inyandiko y'umwimerere mbere yo kuyishingiraho.
@@ -335,9 +335,9 @@ Shyiraho `WLM_PERMITTED=<code>` gusa niba ufite urwo ruhushya (reba imbonerahamw
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Gushakisha mu nyandiko yose y'ibyemezo by'inkiko. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Icyemezo kimwe muri markdown (nl: ECLI; gb: neutral citation cyangwa slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Gushakisha amategeko / acts / statutory instruments. |
-| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Ishakiro ry'itegeko, hamwe n'imitwe y'ingingo. Hamwe na `date`, ibirimo bya leta byemewe uwo munsi, aho `list_jurisdictions` yerekana "Past dates". |
-| `get_legislation_provision(jurisdiction, id, provision, date?)` | Ingingo imwe / igice kimwe / regulation imwe. Hamwe na `date` (YYYY-MM-DD), inyandiko ya leta yemewe uwo munsi, aho `list_jurisdictions` yerekana "Past dates". |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Inyandiko yose ivuguruye, ku mapaji. Hamwe na `date`, inyandiko ya leta yemewe uwo munsi, aho `list_jurisdictions` yerekana "Past dates". |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Ishakiro ry'itegeko, hamwe n'imitwe y'ingingo. Hamwe na `date`, ibirimo bya leta byari bikurikizwa kuri iyo tariki, aho `list_jurisdictions` yerekana "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Ingingo imwe / igice kimwe / regulation imwe. Hamwe na `date` (YYYY-MM-DD), inyandiko ya leta yari ikurikizwa kuri iyo tariki, aho `list_jurisdictions` yerekana "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Inyandiko yose ivuguruye, ku mapaji. Hamwe na `date`, inyandiko ya leta yari ikurikizwa kuri iyo tariki, aho `list_jurisdictions` yerekana "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Uko ingingo yari imeze ku itariki (n'iz'ibihe byashize), hamwe n'itegeko riheruka kuyihindura. Yemera ivugwa nka "Art. 1 GG" cyangwa inzira (path). Biva mu ibaruramakuru rya Lexifina (si utangaza wemewe). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Amategeko yose yahinduye ingingo, cyangwa impinduka y'ijambo ku rindi hagati y'amatariki abiri. Biva mu ibaruramakuru rya Lexifina (si utangaza wemewe). |
 | `report_bug(note?)` | Itegura raporo y'ikosa rya Fontes. Ni wowe uyibanza kuyibona; yoherezwa gusa iyo ubyemeje. Reba [PRIVACY.md](PRIVACY.md). |

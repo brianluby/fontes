@@ -124,8 +124,9 @@ Terms, in short:
   be inaccurate or incomplete (clause 8). Fontes lists such instruments with their links. It reads
   one only when its text is on legislation.govt.nz, and says so with the warning; when the text is
   on the agency's own site, it shows the links and does not read it.
-- Fontes reads the newest version of a law. Past versions (`get_law_on_date`, `get_law_history`)
-  still come from Lexifina's record.
+- With the key, Fontes also reads past versions from the official site: pass `date` to
+  `get_legislation_provision`, `get_legislation_text` or `get_legislation_toc`.
+  `get_law_on_date` and `get_law_history` still use Lexifina's record.
 - The key is sent only to `api.legislation.govt.nz` and `www.legislation.govt.nz`, in a header,
   over https. It is not sent to any other address, even after a redirect.
 

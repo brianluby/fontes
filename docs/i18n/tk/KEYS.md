@@ -118,7 +118,7 @@ Bu açar bilen Täze Zelandiýanyň kanunçylygy (kanunlar we düzgünler) resmi
 - Açar size degişlidir: hiç wagt paýlaşmaň we başgalar üçin programma bilen birleşdirmäň.
 - Çäk her açar üçin günde 10,000 haýyş (Täze Zelandiýa wagty bilen gijäniň ýarymynda täzelenýär), 5 minutda her IP salgysy üçin 2,000 haýyş.
 - Bir edara tarapyndan (PCO däl) neşir edilýän ikinji derejeli kanunçylyk synag hyzmatyndan gelýär we nädogry ýa-da doly däl bolup biler (8-nji bent). Fontes şeýle gurallary baglanyşyklary bilen görkezýär. Diňe teksti legislation.govt.nz-da bolanda okaýar we muny duýduryş bilen aýdýar; teksti edaranyň öz sahypasynda bolanda baglanyşyklary görkezýär we okamaýar.
-- Fontes kanunyň iň täze wersiýasyny okaýar. Öňki wersiýalar (`get_law_on_date`, `get_law_history`) entek Lexifina-nyň ýazgysyndan gelýär.
+- Açar bilen Fontes geçmiş wersiýalary hem resmi saýtdan okaýar: `get_legislation_provision`, `get_legislation_text` ýa-da `get_legislation_toc` gurallaryna `date` iberiň. `get_law_on_date` we `get_law_history` entek Lexifina-nyň ýazgysyny ulanýar.
 - Açar diňe `api.legislation.govt.nz` we `www.legislation.govt.nz`-a, sähelçede, https arkaly iberilýär. Gaýtadan ugradylandan soň-da başga salgylara iberilmeýär.
 
 ## Nýu-York: Open Legislation (mugt)

@@ -61,6 +61,13 @@ die Erlaubnis des Herausgebers erfordert. Sie sind mit OFF markiert und bleiben 
 
 ## Woher kommen die früheren Fassungen und die zusätzlichen Länder?
 
+In 13 Ländern stammen frühere Fassungen vom amtlichen Herausgeber: Australien, Österreich, Spanien,
+Japan, Frankreich, die Niederlande, die Slowakei, Brasilien, das Vereinigte Königreich, Neuseeland,
+Costa Rica, Albanien sowie Trinidad und Tobago. Übergeben Sie `date` an `get_legislation_provision`,
+`get_legislation_text` oder `get_legislation_toc`; die Antwort nennt die Fassung und die Daten ihrer
+Geltung. Neuseeland braucht Ihren eigenen kostenlosen Schlüssel (siehe KEYS.md). Albanien sowie Trinidad und Tobago führen Momentaufnahmen, daher kann eine spätere Änderung
+fehlen. Überall sonst stammen frühere Fassungen von Lexifina.
+
 Aus [Lexifina](https://github.com/lexifina/global-law), das das Recht von rund 200 Ländern als
 Git-Historie vorhält: Jede Änderung ist ein Commit mit dem Datum des Tages, an dem sie in Kraft trat.
 Fontes liest es über den kostenlosen gehosteten Server von Lexifina. Zwei Tools nutzen ihn:

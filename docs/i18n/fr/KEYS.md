@@ -115,7 +115,7 @@ En bref :
 - La clé vous est personnelle : ne la partagez jamais, et ne la fournissez pas avec un logiciel destiné à d'autres personnes.
 - La limite est de 10 000 requêtes par jour et par clé (elle se réinitialise à minuit, heure de Nouvelle-Zélande), et de 2 000 requêtes par adresse IP en 5 minutes.
 - La législation secondaire publiée par un organisme (et non par le PCO) provient d'un service pilote et peut être inexacte ou incomplète (clause 8). Fontes répertorie ces textes avec leurs liens. Elle ne lit un texte que lorsqu'il figure sur legislation.govt.nz, et l'indique avec l'avertissement ; lorsqu'il se trouve sur le site de l'organisme, elle affiche les liens et ne le lit pas.
-- Fontes lit la version la plus récente d'une loi. Les versions antérieures (`get_law_on_date`, `get_law_history`) proviennent toujours de la base de Lexifina.
+- Avec la clé, Fontes lit aussi les versions antérieures sur le site officiel : passez `date` à `get_legislation_provision`, `get_legislation_text` ou `get_legislation_toc`. `get_law_on_date` et `get_law_history` utilisent toujours la base de Lexifina.
 - La clé n'est envoyée qu'à `api.legislation.govt.nz` et `www.legislation.govt.nz`, dans un en-tête, via https. Elle n'est envoyée à aucune autre adresse, même après une redirection.
 
 ## New York : Open Legislation (gratuit)

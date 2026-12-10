@@ -32,8 +32,9 @@ Języki: **polski** · [English](../../../README.md) · [简体中文](../zh-Han
 Fontes to bezpłatny serwer MCP o otwartym kodzie źródłowym. Pozwala Twojej aplikacji AI
 **wyszukiwać orzeczenia sądów i akty prawne na żywo na stronach instytucji państwowych i sądów**
 w 130 jurysdykcjach i sądach międzynarodowych. Każdy wynik zawiera link do oryginału. Może też
-pokazać prawo w brzmieniu obowiązującym w dawnej dacie oraz odczytać akty prawne z 86 innych
-krajów ze zbioru prawa Lexifina (nie oficjalnego wydawcy). Jest to standardowy serwer Model Context
+pokazać prawo w brzmieniu obowiązującym w dawnej dacie, od oficjalnego wydawcy w 13 krajach i ze zbioru prawa
+Lexifina (nie oficjalnego wydawcy) w pozostałych, oraz odczytać akty prawne z 86 innych
+krajów za pośrednictwem Lexifina. Jest to standardowy serwer Model Context
 Protocol (MCP), więc działa w każdej aplikacji, która potrafi uruchomić lokalny serwer MCP: Claude
 Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio i innych.
@@ -148,6 +149,8 @@ bezpłatny hostowany serwer MCP Lexifiny (`https://global-law.lexifina.com/mcp`)
 
 - `get_law_on_date` i `get_law_history`: przepis w brzmieniu obowiązującym w dawnej dacie oraz to,
   co go zmieniło, dla dowolnego kraju ze zbioru Lexifiny.
+  W 13 krajach, w których `list_jurisdictions` pokazuje „Past dates” (Nowa Zelandia tylko z własnym kluczem), argument `date` narzędzi do
+  aktów prawnych zwraca zamiast tego wersję oficjalną.
 - 86 innych krajów i terytoriów (na przykład Ghana, Kenia, Sri Lanka, Kazachstan, Rosja, Korea
   Południowa, Belgia, Litwa, Ukraina, Malezja, Tajlandia, Arabia Saudyjska) przez cztery narzędzia
   dotyczące aktów prawnych. Tylko akty prawne, bez orzecznictwa. Zakres dla poszczególnych krajów

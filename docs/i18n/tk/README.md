@@ -16,8 +16,9 @@
 Fontes mugt, açyk çeşme kodly MCP serweri. Ol AI programmaňyza 130 ýurisdiksiýada we
 halkara kazyýetlerinde **kazyýet çözgütlerini we kanunçylygy döwlet we kazyýet saýtlarynda göni
 gözlemäge** mümkinçilik berýär. Her netije asyl nusga salgylanýar. Ol kanunyň geçmişdäki bir güne
-degişli görnüşini hem görkezip biler, we Lexifina-nyň ýazgysyndan (resmi neşir edijisi däl) ýene
-86 ýurduň kanunçylygyny okaýar. Ol adaty Model Context Protocol (MCP) serweri, şonuň üçin ýerli MCP
+degişli görnüşini hem görkezip biler: 13 ýurtda resmi neşir edijisinden, galan ýerlerde Lexifina-nyň
+ýazgysyndan (resmi neşir edijisi däl); şeýle hem Lexifina arkaly ýene 86 ýurduň kanunçylygyny
+okaýar. Ol adaty Model Context Protocol (MCP) serweri, şonuň üçin ýerli MCP
 serweri işledip bilýän islendik programmada işleýär: Claude Desktop, Claude Code, OpenAI Codex,
 Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio we beýlekiler.
 
@@ -146,6 +147,8 @@ girýär, ol şulary goşýar:
 
 - `get_law_on_date` we `get_law_history`: Lexifina-nyň ýazgysyndaky islendik ýurt üçin, geçmişdäki
   bir güne güýjünde bolan maddanyň görnüşi we ony nähili kanunyň üýtgedendigi.
+  “Past dates” görkezilýän 13 ýurtda (Täze Zelandiýa diňe öz açaryňyz bilen), kanunçylyk gurallarynyň `date` argumenti munuň ýerine resmi
+  görnüşi berýär.
 - 86 has köp ýurt we territoriýa (meselem, Gana, Keniýa, Şri-Lanka, Gazagystan, Russiýa,
   Günorta Koreýa, Belgiýa, Litwa, Ukraina, Malaýziýa, Taýland, Saud Arabystany) dört kanunçylyk
   guraly arkaly. Diňe kanunçylyk, kazyýet tejribesi ýok. Ýurtlar boýunça gerim ep-esli üýtgeýär

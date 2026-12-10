@@ -16,7 +16,8 @@
 Fontes ialah pelayan MCP percuma dan sumber terbuka. Ia membolehkan aplikasi AI anda **mencari keputusan
 mahkamah dan perundangan secara langsung di laman web kerajaan dan mahkamah** dalam 130 bidang kuasa dan mahkamah
 antarabangsa. Setiap hasil memaut kepada dokumen asal. Ia juga boleh menunjukkan undang-undang seperti keadaannya
-pada tarikh lepas, dan membaca perundangan dari 86 lagi negara, daripada rekod Lexifina (bukan penerbit rasmi). Ia
+pada tarikh lepas, daripada penerbit rasmi di 13 negara dan daripada rekod Lexifina (bukan penerbit rasmi) di
+tempat lain, dan membaca perundangan dari 86 lagi negara melalui Lexifina. Ia
 ialah pelayan Model Context Protocol (MCP) standard, jadi ia berfungsi dalam mana-mana aplikasi yang boleh
 menjalankan pelayan MCP setempat: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot),
 Gemini CLI, Windsurf, Zed, LM Studio dan banyak lagi.
@@ -138,7 +139,7 @@ Sesetengah sumber memerlukan kunci percuma: lihat [KEYS.md](KEYS.md). New Zealan
 
 [Lexifina](https://github.com/lexifina/global-law) menyimpan undang-undang kira-kira 200 negara sebagai sejarah git: setiap perubahan ialah commit yang bertarikh pada hari ia berkuat kuasa. Fontes membacanya melalui pelayan MCP hos percuma Lexifina (`https://global-law.lexifina.com/mcp`), yang menambah:
 
-- `get_law_on_date` dan `get_law_history`: peruntukan seperti yang berkuat kuasa pada tarikh lepas, dan apa yang mengubahnya, untuk mana-mana negara dalam rekod Lexifina.
+- `get_law_on_date` dan `get_law_history`: peruntukan seperti yang berkuat kuasa pada tarikh lepas, dan apa yang mengubahnya, untuk mana-mana negara dalam rekod Lexifina. Di 13 negara yang `list_jurisdictions` menunjukkan "Past dates", hujah `date` bagi alat perundangan memberikan versi rasmi sebagai gantinya (New Zealand hanya dengan kunci anda sendiri).
 - 86 lagi negara dan wilayah (contohnya Ghana, Kenya, Sri Lanka, Kazakhstan, Rusia, Korea Selatan, Belgium, Lithuania, Ukraine, Malaysia, Thailand, Arab Saudi) melalui empat alat perundangan. Perundangan sahaja, tiada undang-undang kes. Liputan bagi setiap negara sangat berbeza (rekod nasional Kenya memuatkan 9 akta); `list_jurisdictions` menunjukkan apa yang dimuatkan oleh setiap satu. Ia diterangkan secara berasingan daripada 130 bidang kuasa dengan liputan rasmi yang hidup. India ialah salah satu daripada 130 itu (keputusan Mahkamah Agung, hidup), dan Aktanya juga dibaca daripada rekod Lexifina.
 
 Lexifina bukan penerbit rasmi, dan rekodnya tidak hidup. Lexifina menyemak setiap negara terhadap sumber rasminya dari semasa ke semasa. Setiap jawapan daripadanya menamakan Lexifina sebagai sumber, memaut halaman penerbit rasmi dan menyatakan sejauh mana rekod itu merangkumi. Semak teks rasmi sebelum anda bergantung padanya.

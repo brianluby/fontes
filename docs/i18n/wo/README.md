@@ -17,7 +17,7 @@ Fontes ab serwëer MCP la bu ñu joxe ci neen te seen kood ubbiku na (open sourc
 AI **wut àtte yi àttekaay yi def (décisions de justice) ak yoon yi (législation) ci saa si ci sit internet
 yu Nguur gi ak yu àttekaay yi**, ci 130 juridiction ak àttekaay yu adduna (internationales). Bépp
 njeexital am na lëkkalekaay (lien) bu jëm ci mbind mu njëkk mi. Mën na it wone benn yoon ni mu tegoon ci benn
-bés bu njëkk, te mu jàng yoonu 86 réew yeneen ci mbind mu Lexifina (du cosaan bu Nguur gi). Serwëer Model
+bés bu njëkk (ci cosaan bu Nguur gi ci 13 réew, ak ci mbind mu Lexifina (du cosaan bu Nguur gi) ci yeneen bërëb), te mu jàng yoonu 86 réew yeneen jaare ko ci Lexifina. Serwëer Model
 Context Protocol (MCP) bu ñépp mën a jëfandikoo la, kon dafay dox ci bépp aplikasioŋ bu mën a doxal ab serwëer
 MCP ci ordinatëer bi: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio ak yeneen.
@@ -140,6 +140,8 @@ jox ci neen (`https://global-law.lexifina.com/mcp`), bu jox lii:
 
 - `get_law_on_date` ak `get_law_history`: benn provision mu nekk ci kàttan ci bés bu njëkk, ak yoon bi ko soppe
   jëkk, ci réew bu nekk ci mbind mu Lexifina.
+  Ci 13 réew yi `list_jurisdictions` wone "Past dates" (Nouvelle-Zélande rekk su am sa caabi bopp), argument `date` bu jumtukaay yoon yi dafay
+  jox mbind mu oficiel mi.
 - 86 réew ak juridiction yu yeneen (misaal Gana, Kenya, Siri Lànka, Kasaxstaŋ, Ruusi, Kore bu Suuf,
   Beljig, Lituani, Ukrayn, Malaysia, Taylaand, Arabi Sawdit) ci ñent jumtukaayu yoon yi. Yoon rekk, àtte amul.
   Njaaram réew yu nekk soppe na lool (mbind mu réew Kenya am na 9 yoon); `list_jurisdictions` dafay wonn li

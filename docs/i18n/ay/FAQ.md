@@ -62,6 +62,13 @@ uk mayjt'aykiti; uñt'ayirin permisopakiw mayjt'ayi (ukat `WLM_PERMITTED=<codes>
 
 ## Nayra kamachinakax, yaqha markanakax kawkirutsa jutapxi?
 
+13 markanakanx nayra versionanakax oficial editorat juti: Australia, Austria, España, Japón,
+Francia, Países Bajos, Eslovaquia, Brasil, Reino Unido, Nueva Zelanda, Costa Rica, Albania ukat
+Trinidad y Tobago. `date` ukax `get_legislation_provision`, `get_legislation_text` jan ukax
+`get_legislation_toc` ukar churam; jaysäwix versión ukat kuna urunakanits sayt'asïna ukanak sutichi. Nueva Zelanda ukax juma pachpa inaki llave munaraki (KEYS.md uñjam).
+Albania ukat Trinidad y Tobago ukax snapshots imapxi, ukhamasti jutir mayjt'äwix jan utjkaspawa.
+Yaqha taqpach chiqanakanx nayra versionanakax Lexifina ukat juti.
+
 [Lexifina](https://github.com/lexifina/global-law) ukat, markan kamachinakap aproximadamente 200 markan git history
 ukhama imi: sapa mayjt'äwi, uruw chiqapar sarakiwa, commit ukhamawa. Fontes ukax Lexifina ukan jan
 pagani hosted servidor ukat liyt'i. Pä tools ukanakax akham irnaqapxi: `get_law_on_date` (mä provisión nayra

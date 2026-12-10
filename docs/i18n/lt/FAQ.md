@@ -31,7 +31,7 @@ Tarptautinis Teisingumo Teismas ir PPO).
 
 Aprėptis labai skiriasi. Pagal griežtą taisyklę (aukščiausiojo bendrosios kompetencijos teismo
 precedentai arba konstitucija ir pagrindiniai įstatymai, pasiekti visa apimtimi) aprėptomis
-laikomos 72 iš 125. [COVERAGE.md](../../COVERAGE.md) kiekvienai jurisdikcijai nurodo, ką Fontes
+laikomos 72 iš 130. [COVERAGE.md](../../COVERAGE.md) kiekvienai jurisdikcijai nurodo, ką Fontes
 pasiekia, ko nepasiekia ir kodėl.
 
 ## Ar man reikia API rakto?
@@ -58,6 +58,13 @@ Jie pažymėti OFF ir lieka išjungti. Raktas to nepakeičia; tai pakeičia tik 
 (tada nustatykite `WLM_PERMITTED=<codes>`).
 
 ## Iš kur ankstesnės redakcijos ir papildomos šalys?
+
+13 šalių ankstesnės redakcijos gaunamos iš oficialaus leidėjo: Australijos, Austrijos, Ispanijos,
+Japonijos, Prancūzijos, Nyderlandų, Slovakijos, Brazilijos, Jungtinės Karalystės, Naujosios
+Zelandijos, Kosta Rikos, Albanijos bei Trinidado ir Tobago. Perduokite `date` į
+`get_legislation_provision`, `get_legislation_text` arba `get_legislation_toc`; atsakyme nurodoma
+redakcija ir datos, kada ji galiojo. Naujajai Zelandijai reikia jūsų pačių nemokamo rakto (žr. KEYS.md). Albanija bei Trinidadas ir Tobagas saugo momentines kopijas,
+todėl vėlesnio pakeitimo gali trūkti. Visur kitur ankstesnės redakcijos gaunamos iš Lexifina.
 
 Iš [Lexifina](https://github.com/lexifina/global-law), kuri saugo maždaug 200 šalių teisę kaip git
 istoriją: kiekvienas pakeitimas yra įrašas, datuotas diena, kai jis įsigaliojo. Fontes ją skaito per

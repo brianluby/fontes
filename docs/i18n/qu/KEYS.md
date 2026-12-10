@@ -112,7 +112,7 @@ Pisillapi:
 - Llaveqa qamllapaqmi: ima ratopipas ama rakinchu, runakunapaq softwarepipas ama huñuychu.
 - Llave kada p'unchawmi 10.000 mañakuylla (Nueva Zelanda horapi tuta chawpinpi yapakunmi), hinaspa IP chaymanta 5 minutupi 2.000 mañakuy.
 - Ente (PCO mana) qillqasqa iskay kamachikuykunaqa pilotu servicio-manta hamun, chaymi pantasqa utaq mana tukuy kanman (klausula 8). Fontes chaykunata linkunkunawan rikuchin. Fontes ñawinchanqa chaylla, texto legislation.govt.nz-pi kaqtinqa, advertenciawan; texto entepa kikin páginapi kaqtinqa, linkunkullanmi rikuchin, mana ñawinchanchu.
-- Fontes kamachikuyta musuq versionta ñawinchan. Ñawpaq versionkunaqa (`get_law_on_date`, `get_law_history`) Lexifinap recordninmanta kutichinmi.
+- Llaveyuq, Fontesqa oficial p'anqamantapas ñawpaq versionkunata ñawinchan: `date`-ta qoy `get_legislation_provision`, `get_legislation_text` utaq `get_legislation_toc` nisqaman. `get_law_on_date` hinaspa `get_law_history` ichaqa Lexifinap recordninta llamk'achinkuraqmi.
 - Llaveqa `api.legislation.govt.nz` y `www.legislation.govt.nz` nisqallaman kachasqa, header ukhupi, https nisqawan. Mana huk chay hawaman kachasqachu, redirect qhipakuspapas mana.
 
 ## Nueva York: Open Legislation (mana qullqiyuq)

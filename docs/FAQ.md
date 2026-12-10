@@ -71,6 +71,14 @@ publisher's permission does (then set `WLM_PERMITTED=<codes>`).
 
 ## Where do the past versions and the extra countries come from?
 
+In 13 countries, past versions come from the official publisher: Australia, Austria, Spain,
+Japan, France, the Netherlands, Slovakia, Brazil, the United Kingdom, New Zealand, Costa Rica,
+Albania and Trinidad and Tobago. Pass `date` to `get_legislation_provision`,
+`get_legislation_text` or `get_legislation_toc`; the answer names the version and the dates it was
+in force. New Zealand needs your own free key (see KEYS.md). Albania and Trinidad and Tobago keep
+snapshots, so a later amendment may be missing.
+Everywhere else, past versions come from Lexifina.
+
 From [Lexifina](https://github.com/lexifina/global-law), which keeps the law of about 200
 countries as git history: each change is a commit dated the day it took effect. Fontes reads it
 through Lexifina's free hosted server. Two tools use it: `get_law_on_date` (a provision as in

@@ -13,7 +13,7 @@ adapter 130; រដ្ឋជាសមាជិកអង្គការសហប�
 | កូដ | យុត្តាធិការ | សេចក្ដីសម្រេចគំរូនៃតុលាការកំពូល | រដ្ឋធម្មនុញ្ញ + ច្បាប់ | ត្រូវបានគ្របដណ្ដប់ | អ្វីដែលខ្វះ |
 |---|---|---|---|---|---|
 | `afchpr` | [African Court on Human and Peoples' Rights](https://ykarapazar.github.io/fontes/law/afchpr/) | ✅ | – | បាទ/ចាស |  |
-| `al` | [Albania](https://ykarapazar.github.io/fontes/law/al/) | ✅ | ◐ | បាទ/ចាស | full-text search from 2005; 1999–2004 monthly volumes browse-only / Constitution: only as indexed in QBZ's act archive; search matches title/number, not full text; Codes: 1990s base codes not in QBZ's act archive; priced code editions not used; Council of Ministers normative acts with force of law:  |
+| `al` | [Albania](https://ykarapazar.github.io/fontes/law/al/) | ✅ | ◐ | បាទ/ចាស | full-text search from 2005; 1999–2004 monthly volumes browse-only / Council of Ministers normative acts with force of law: in QBZ archive as published in Fletorja Zyrtare; QBZ type name not checked |
 | `ad` | [Andorra](https://ykarapazar.github.io/fontes/law/ad/) | ❌ | ✅ | បាទ/ចាស | High Court of Justice, Civil Chamber: justicia.ad TLS now verifies (2026-11-10), but its search is the CGPJ/CENDOJ instance jurisprudencia.poderjudicial.es/andorra: POST search.action answers 403 without browser XHR headers, CAPTCHA flow in its JS, meta robots 'none', notice allows personal consulta |
 | `ar` | [Argentina](https://ykarapazar.github.io/fontes/law/ar/) | ❌ | ✅ | បាទ/ចាស | Supreme Court of Justice: sj.csjn.gov.ar behind reCAPTCHA; datos.csjn.gov.ar has no judgments |
 | `am` | [Armenia](https://ykarapazar.github.io/fontes/law/am/) | ✅ | ✅ | បាទ/ចាស | Anti-Corruption Chamber publication unverified |

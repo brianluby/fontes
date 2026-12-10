@@ -114,7 +114,7 @@ Ci kurdiku sàrt yi:
 - Caabi bi sa moo tek: bul ko jox kenn, te bul ko takk ak yeneen yu ñuy jëfandikoo ngir kenn.
 - Limit bi mooy 10,000 laaj ci bés bi ci caabi bu nekk, (dafay wood ci guddi ci waxtu Nouvelle-Zélande), ak 2,000 laaj ci IP bu nekk ci 5 minit.
 - Sàrt yu aginsi ñoo yónni (waaye PCO la) ñëw ci benn service pilot te mën na nekk sañul walla amul lépp (clause 8). Fontes dafay wone sàrt yooyu ak sa lien. Dafay jàng ko rekk bu texte bi nekkee ci legislation.govt.nz, te dafay ko wax ak ñaaq; bu texte bi nekkee ci site bu agence bi, dafay wone liens yi rekk te du ko jàng.
-- Fontes dafay jàng versioŋ bu mujj bu loi bi. Versions yu njëkk (`get_law_on_date`, `get_law_history`) dañuy tontu ci bataaxal bu Lexifina.
+- Ak caabi bi, Fontes dafay jàng it versions yu njëkk ci sit bu Nguur gi: jox `date` ci `get_legislation_provision`, `get_legislation_text` walla `get_legislation_toc`. `get_law_on_date` ak `get_law_history` ñu ngi jëfandikoo ba tey bataaxal bu Lexifina.
 - Caabi bi dañuy yónnee rekk ci `api.legislation.govt.nz` ak `www.legislation.govt.nz`, ci header, ci https. Du ci yeneen adresse, xanaa ba ci redirection.
 
 ## New York: Open Legislation (bu amul fay)

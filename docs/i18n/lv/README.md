@@ -13,7 +13,7 @@
 
 <!-- mcp-name: io.github.ykarapazar/fontes -->
 
-Fontes ir bezmaksas, atvērtā pirmkoda MCP serveris. Tas ļauj jūsu MI lietotnei **meklēt tiesu nolēmumus un tiesību aktus tiešsaistē tieši valsts iestāžu un tiesu tīmekļa vietnēs** 130 jurisdikcijās un starptautiskajās tiesās. Katrs rezultāts sniedz saiti uz oriģinālu. Tas var arī parādīt likumu tādu, kāds tas bija spēkā pagātnes datumā, un lasīt tiesību aktus no vēl 86 valsts – no Lexifina ieraksta (nevis oficiālā izdevēja). Tas ir standarta Model Context Protocol (MCP) serveris, tāpēc tas darbojas jebkurā lietotnē, kas var palaist lokālu MCP serveri: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio un citās.
+Fontes ir bezmaksas, atvērtā pirmkoda MCP serveris. Tas ļauj jūsu MI lietotnei **meklēt tiesu nolēmumus un tiesību aktus tiešsaistē tieši valsts iestāžu un tiesu tīmekļa vietnēs** 130 jurisdikcijās un starptautiskajās tiesās. Katrs rezultāts sniedz saiti uz oriģinālu. Tas var arī parādīt likumu tādu, kāds tas bija spēkā pagātnes datumā, 13 valstīs no oficiālā izdevēja un citur no Lexifina ieraksta (nevis oficiālā izdevēja), un lasīt tiesību aktus no vēl 86 valstīm caur Lexifina. Tas ir standarta Model Context Protocol (MCP) serveris, tāpēc tas darbojas jebkurā lietotnē, kas var palaist lokālu MCP serveri: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio un citās.
 
 **Instalēšana:**
 
@@ -131,7 +131,7 @@ Dažiem avotiem nepieciešama bezmaksas atslēga: skatiet [KEYS.md](KEYS.md). Ja
 ### Iepriekšējās redakcijas un papildu valstis no Lexifina
 
 [Lexifina](https://github.com/lexifina/global-law) glabā apmēram 200 valstu tiesības kā git vēsturi: katrs grozījums ir commit ar datumu, kad tas stājās spēkā. Fontes to lasa caur Lexifina bezmaksas mitināto MCP serveri (`https://global-law.lexifina.com/mcp`), kas nodrošina:
-- `get_law_on_date` un `get_law_history`: normu, kāda tā bija spēkā pagātnes datumā, un to, kas to grozījis, jebkurai valstij Lexifina ierakstā.
+- `get_law_on_date` un `get_law_history`: normu, kāda tā bija spēkā pagātnes datumā, un to, kas to grozījis, jebkurai valstij Lexifina ierakstā. 13 valstīs, kur `list_jurisdictions` rāda “Past dates”, tiesību aktu rīku arguments `date` tā vietā sniedz oficiālo redakciju (Jaunzēlandei tikai ar jūsu pašu atslēgu).
 - 86 papildu valsti un teritoriju (piemēram, Gana, Kenija, Šrilanka, Kazahstāna, Krievija, Dienvidkoreja, Beļģija, Lietuva, Ukraina, Malaizija, Taizeme, Saūda Arābija) caur četriem tiesību aktu rīkiem. Tikai tiesību akti, bez tiesu prakses. Pārklājums katrā valstī ļoti atšķiras (Kenijas nacionālajā ierakstā ir 9 akti); `list_jurisdictions` parāda, ko katrs satur. Tās ir aprakstītas atsevišķi no 130 jurisdikcijām ar aktīvu oficiālo pārklājumu. Indija ir viena no šīm 130 (Augstākās tiesas spriedumi, aktīvi), un tās akti tiek lasīti arī no Lexifina ieraksta.
 
 Lexifina nav oficiālais izdevējs, un tā ieraksts nav aktīvs. Lexifina laiku pa laikam pārbauda katru valsti pret tās oficiālo avotu. Katra atbilde no tā nosauc Lexifina kā avotu, sniedz saiti uz oriģinālā izdevēja lapu un norāda, cik tālu sniedzas ieraksts. Pirms paļaujaties, pārbaudiet oficiālo tekstu.

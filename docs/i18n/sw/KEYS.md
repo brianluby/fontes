@@ -103,7 +103,7 @@ Masharti, kwa ufupi:
 - Ufunguo ni wako binafsi: usiushiriki kamwe, na usiufunge pamoja na programu kwa ajili ya wengine.
 - Kikomo ni maombi 10,000 kwa siku kwa kila ufunguo (huanza upya saa sita usiku kwa saa za New Zealand), na maombi 2,000 kwa kila anwani ya IP ndani ya dakika 5.
 - Sheria ndogo zilizochapishwa na wakala (si na PCO) zinatoka kwenye huduma ya majaribio na huenda zikawa si sahihi au kamili (kifungu 8). Fontes inazionyesha na viungo vyake. Inazisoma tu pale maandishi yake yako kwenye legislation.govt.nz, na inasema hivyo pamoja na onyo; maandishi yakiwa kwenye tovuti ya wakala, inaonyesha viungo na haisomi.
-- Fontes inasoma toleo jipya zaidi la sheria. Matoleo ya zamani (`get_law_on_date`, `get_law_history`) bado yanatoka kwenye rekodi ya Lexifina.
+- Kwa ufunguo, Fontes pia husoma matoleo ya zamani kutoka tovuti rasmi: weka `date` kwenye `get_legislation_provision`, `get_legislation_text` au `get_legislation_toc`. `get_law_on_date` na `get_law_history` bado hutumia rekodi ya Lexifina.
 - Ufunguo unatumwa tu kwa `api.legislation.govt.nz` na `www.legislation.govt.nz`, kwenye kichwa cha ombi, kupitia https. Hautumwi kwa anwani nyingine yoyote, hata baada ya uelekezaji mpya.
 
 ## New York: Open Legislation (bure)

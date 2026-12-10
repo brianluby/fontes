@@ -140,8 +140,7 @@ Ngā tikanga, poto noa:
   hē, he kore rānei (wāhanga 8). Ka rārangitia e Fontes ēnei ture me ō rātou hononga. Ka pānuitia e
   ia tētahi mēnā kei legislation.govt.nz tōna kupu, ā, ka kī ia me te whakatūpato; ina kei te pae
   ipurangi a te tari tōna kupu, ka whakaatu ia i ngā hononga, ā, kāore e pānuitia.
-- Ka pānuitia e Fontes te putanga hou rawa o tētahi ture. Ko ngā putanga o mua
-  (`get_law_on_date`, `get_law_history`) ka haere tonu mai i te rekoata a Lexifina.
+- Me te kī, ka pānui hoki a Fontes i ngā putanga o mua mai i te pae ōkawa: tukuna te `date` ki `get_legislation_provision`, `get_legislation_text` rānei `get_legislation_toc`. Ko `get_law_on_date` me `get_law_history` ka whakamahi tonu i te rekoata a Lexifina.
 - Ka tukuna te kī ki `api.legislation.govt.nz` me `www.legislation.govt.nz` anake, i roto i tētahi
   pane, mā te https. Kāore ia e tukuna ki tētahi atu wāhitau, ahakoa i muri i te tuku anō.
 

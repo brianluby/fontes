@@ -13,7 +13,7 @@
 
 <!-- mcp-name: io.github.ykarapazar/fontes -->
 
-Fontes ⴷ ⴰⵎⵥⵍⴰ MCP ⴰⵍⴰⵡⴰⵏ ⴷ ⵓⵎⵍⵉⵍ (open source). ⵉⵜⵜⴰⵡⵉ ⴰⵙⵏⵙ ⵏⵏⴽ ⵏ AI **ⴰⴷ ⵉⵙⵓⴼⴽⵓⵍ ⵜⵉⴳⵜⵜⴰⵡⵉⵏ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⴷ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵜⵓⵔⴷⵉⵜ ⴳ ⵓⵙⴰⵢ ⵏ ⵉⵙⴰⴳⵎⵏ ⵏ ⵜⵏⴱⴰⴹⵉⵏ ⴷ ⵜⵎⵃⴽⵎⵉⵏ** ⴳ 130 ⵜⴰⵣⵔⴼⴰⵏⵉⵏ ⴷ ⵜⵎⵃⴽⵎⵉⵏ ⵜⵉⵏⴰⵎⵓⵔⴰⵏⵉⵏ. ⴽⵓ ⵜⴰⵢⴰⴼⵓⵜ ⵜⵇⵇⵏ ⵖⵔ ⵓⵙⴰⴳⵎ ⵏⵏⵙ. ⵉⵙⵙⵎⵔⵙ ⴰⴷ ⵉⴳⵔ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵏ ⵓⵙⵏⵙ ⵉⵎⴰⴹⵏⵏ ⴳ ⵡⴰⵡⴰⵔ, ⴷ ⴰⴷ ⵉⵔⵣⵓ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵏ 86 ⵜⵙⴳⴰ ⵓⵏⵥⵉⵏ ⵙ ⵜⵓⵔⵏⴰ ⵏ Lexifina (ⵓⵔ ⴷ ⵓⵙⴰⴳⵎ ⵏ ⵜⵏⴱⴰⴹⵉⵏ ⵉⵏⵚⵉⴱⵏ). ⴰⵢⴰ ⴷ ⴰⵎⵥⵍⴰ Model Context Protocol (MCP) ⴰⵏⴰⵡⴰⵍⴰⵏ, ⴰⵔ ⵉⵙⵡⵓⵔⵉ ⴳ ⴽⵓ ⴰⵙⵏⵙ ⵉⵣⵎⵔⵏ ⴰⴷ ⵉⵙⵙⵡⵓⵔⵉ ⴰⵎⵥⵍⴰ MCP ⴰⴷⵖⵔⴰⵏ: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ⴷ ⵡⵉⵢⵢⴰⴹ.
+Fontes ⴷ ⴰⵎⵥⵍⴰ MCP ⴰⵍⴰⵡⴰⵏ ⴷ ⵓⵎⵍⵉⵍ (open source). ⵉⵜⵜⴰⵡⵉ ⴰⵙⵏⵙ ⵏⵏⴽ ⵏ AI **ⴰⴷ ⵉⵙⵓⴼⴽⵓⵍ ⵜⵉⴳⵜⵜⴰⵡⵉⵏ ⵏ ⵜⵎⵃⴽⵎⵉⵏ ⴷ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵜⵓⵔⴷⵉⵜ ⴳ ⵓⵙⴰⵢ ⵏ ⵉⵙⴰⴳⵎⵏ ⵏ ⵜⵏⴱⴰⴹⵉⵏ ⴷ ⵜⵎⵃⴽⵎⵉⵏ** ⴳ 130 ⵜⴰⵣⵔⴼⴰⵏⵉⵏ ⴷ ⵜⵎⵃⴽⵎⵉⵏ ⵜⵉⵏⴰⵎⵓⵔⴰⵏⵉⵏ. ⴽⵓ ⵜⴰⵢⴰⴼⵓⵜ ⵜⵇⵇⵏ ⵖⵔ ⵓⵙⴰⴳⵎ ⵏⵏⵙ. ⵉⵙⵙⵎⵔⵙ ⴰⴷ ⵉⴳⵔ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵏ ⵓⵙⵏⵙ ⵉⵎⴰⴹⵏⵏ ⴳ ⵡⴰⵡⴰⵔ, ⵙ ⵓⵙⴰⴳⵎ ⵏ ⵜⵏⴱⴰⴹⵉⵏ ⵉⵏⵚⵉⴱⵏ ⴳ 13 ⵜⵙⴳⴰ ⴷ ⵙ ⵜⵓⵔⵏⴰ ⵏ Lexifina (ⵓⵔ ⴷ ⵓⵙⴰⴳⵎ ⵏ ⵜⵏⴱⴰⴹⵉⵏ ⵉⵏⵚⵉⴱⵏ) ⴳ ⵡⵉⵢⵢⴰⴹ, ⴷ ⴰⴷ ⵉⵔⵣⵓ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵏ 86 ⵜⵙⴳⴰ ⵓⵏⵥⵉⵏ ⵙ Lexifina. ⴰⵢⴰ ⴷ ⴰⵎⵥⵍⴰ Model Context Protocol (MCP) ⴰⵏⴰⵡⴰⵍⴰⵏ, ⴰⵔ ⵉⵙⵡⵓⵔⵉ ⴳ ⴽⵓ ⴰⵙⵏⵙ ⵉⵣⵎⵔⵏ ⴰⴷ ⵉⵙⵙⵡⵓⵔⵉ ⴰⵎⵥⵍⴰ MCP ⴰⴷⵖⵔⴰⵏ: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio ⴷ ⵡⵉⵢⵢⴰⴹ.
 
 **ⴰⵙⵔⵙ:**
 
@@ -126,7 +126,7 @@ Windsurf, Gemini CLI, Zed, LM Studio ⴷ Cline, ⴳ ⴽⵓ ⵢⴰⵏ ⵍⵍⵉ �
 
 [Lexifina](https://github.com/lexifina/global-law) ⵉⵜⵜⵓⵙⵙⵓⵔ ⵜⵉⵙⵙⵓⵜⵔⴰⵏ ⵏ ⵓⵙⵏⵙ ⵏ ⴷⴼⴼⵓⵏ ⵏ 200 ⵜⵙⴳⴰ ⴳ git: ⴽⵓ ⵜⵙⵏⴼⴰⵔⵜ ⵉⵜⵜⵓⵙⵎⵓⵏ ⵙ ⵜⴰⵙⴰⵡⵉⵜ ⵏ ⵡⴰⵙⵙ ⵏ ⵜⵙⵏⴼⴰⵔⵜ. Fontes ⵉⵜⵜⵓⵙⵙⵓⵔ ⵙ ⵓⵎⵙⵔⵙ ⴰⴼⵔⴰⵏ ⵏ Lexifina (`https://global-law.lexifina.com/mcp`), ⵉⵜⵜⵓⵙⵏⴼⵍⵏ ⵉⵍⵍⴰⵏ:
 
-- `get_law_on_date` ⴷ `get_law_history`: ⵜⵉⵙⵙⵓⵜⵔⴰ ⵏ ⵓⴼⵚⵍ ⴷⴼⴼⵓⵏ ⴳ ⵡⴰⵡⴰⵔ ⵏ ⵡⴰⵡⴰⵔ ⵏ ⵓⵙⴰⴳⵎ (ⵓⵔ ⴷ ⴰⵙⵏⵙ ⵓⵔⵏⴰⵏ ⴷ ⵓⵙⴰⴳⵎ ⵓⵏⴳⵍ), ⴷ ⵓⵙⵏⵙ ⵓⵔⵏⴰⵏ ⴰⴼⵔⴰⵏ ⴰⵔ ⵉⵙⵏⵓⵜⵏ ⵓⴼⵚⵍ, ⴳ ⵜⵙⴳⴰ ⴽⵓⵍⵍⵓ ⴳ ⵜⵓⵔⵏⴰ ⵏ Lexifina.
+- `get_law_on_date` ⴷ `get_law_history`: ⵜⵉⵙⵙⵓⵜⵔⴰ ⵏ ⵓⴼⵚⵍ ⴷⴼⴼⵓⵏ ⴳ ⵡⴰⵡⴰⵔ ⵏ ⵡⴰⵡⴰⵔ ⵏ ⵓⵙⴰⴳⵎ (ⵓⵔ ⴷ ⴰⵙⵏⵙ ⵓⵔⵏⴰⵏ ⴷ ⵓⵙⴰⴳⵎ ⵓⵏⴳⵍ), ⴷ ⵓⵙⵏⵙ ⵓⵔⵏⴰⵏ ⴰⴼⵔⴰⵏ ⴰⵔ ⵉⵙⵏⵓⵜⵏ ⵓⴼⵚⵍ, ⴳ ⵜⵙⴳⴰ ⴽⵓⵍⵍⵓ ⴳ ⵜⵓⵔⵏⴰ ⵏ Lexifina. ⴳ 13 ⵜⵙⴳⴰ, ⴳ ⵉⵙⵓⵍⵙⴰⵏ ⵉⵙⵙⴽⴰⵍ `list_jurisdictions` "Past dates" (ⵏⵢⵓ ⵣⵉⵍⴰⵏⴷ ⵖⴰⵙ ⵙ ⵜⴰⵙⴰⵔⵓⵜ ⵏⵏⴽ), ⴰⵙⵏⵜⵉ `date` ⵏ ⵉⵎⵙⴽⵔⵏ ⵏ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵉⴼⴽ ⴰⴷⵕⵉⵚ ⴰⵏⵚⵉⴱ.
 - 86 ⵜⵙⴳⴰⵡⵉⵏ ⴷ ⵜⵉⵎⵓⵔⴰⵏ ⵓⵏⵥⵉⵏ (ⴰⵎⴷ. Ghana, Kenya, Sri Lanka, Kazakhstan, Russia, South Korea, Belgium, Lithuania, Ukraine, Malaysia, Thailand, Saudi Arabia) ⵙ ⵉⵎⵙⵏⴼⵍⵓⵍⵏ ⵉⵔⵢⴰⵏ ⵓⵔ ⵉⵍⵍⵉ ⵜⵉⵙⵙⵓⵜⵔⴰⵏ ⵏ ⵓⵙⵏⵙ ⴰⵔ ⵉⵙⵓⵍⴼⵏ. ⵜⵓⵔⵏⴰ ⵏ ⵜⵙⴳⴰⵡⵉⵏ ⵜⵉⵏⴰ ⵜⵜⴰⵙⵏⴰⵢⵏ ⵉⵏⴰⵙⵏ (ⴰⵎⴷ. ⴰⵙⵏⵙ ⵏ ⴽⵉⵏⵢⴰ ⵉⵙⵏⵙ 9 ⵉⵙⵉⵍⵉⵏ); `list_jurisdictions` ⵉⵙⵙⵓⵖⵓⵍ ⵎⴰⴷ ⵜⵙⵎⵓⵔⴰ ⵓⵔⵏⴰ ⵏ ⴽⵓ ⵜⵙⴳⴰ.
 - ⵉⵏⴷⵢⴰ ⴳⵉⵏ ⴳ 130 ⵜⴰⵣⵔⴼⴰⵏⵉⵏ (ⵜⵉⵙⵙⵓⵜⵔⴰⵏ ⵏ ⵜⵎⵃⴽⵎⵜ ⵜⴰⵎⴰⵢⵜ ⵙ ⵜⵉⵙⵙⵓⵜⵔⴰ ⵓⵔⵏⴰⵏ), ⴷ ⵜⵉⵙⵙⵓⵜⵔⴰⵏ ⵏ ⵓⵙⵏⵙ ⵏⵏⵙ ⴰⵔ ⵜⵙⵙⵓⵜⵔⴰⵏ ⵙ ⵓⵙⵏⵙ ⵏ Lexifina.
 

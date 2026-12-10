@@ -121,7 +121,7 @@ Feltételek, röviden:
 - A kulcs az Ön személyes kulcsa: soha neossza meg, és ne csomagolja más szoftverével együtt.
 - A korlát kulcsonként napi 10 000 kérés (éjfélkor áll vissza új-zélandi idő szerint), és IP-címenként 5 perc alatt 2 000 kérés.
 - Egy hatóság (nem a PCO) által közzétett másodlagos jogszabály egy kísérleti szolgáltatásból származik, és pontatlan vagy hiányos lehet (8. pont). A Fontes ezeket a dokumentumokat a linkjeikkel együtt sorolja fel. Csak akkor olvassa, ha szövege a legislation.govt.nz oldalon van, és ezt a figyelmeztetéssel együtt jelzi; ha a szöveg a hatóság saját oldalán van, csak a linkeket mutatja, és nem olvassa.
-- A Fontes a jogszabály legújabb változatát olvassa. A korábbi változatok (`get_law_on_date`, `get_law_history`) továbbra is a Lexifina nyilvántartásából érkeznek.
+- A kulccsal a Fontes a korábbi változatokat is a hivatalos webhelyről olvassa: adja át a `date` paramétert a `get_legislation_provision`, `get_legislation_text` vagy `get_legislation_toc` eszköznek. A `get_law_on_date` és a `get_law_history` továbbra is a Lexifina nyilvántartását használja.
 - A kulcs csak az `api.legislation.govt.nz` és a `www.legislation.govt.nz` címre megy, fejlécben, https-en keresztül. Más címre nem kerül el, még átirányítás után sem.
 
 ## New York: Open Legislation (ingyenes)

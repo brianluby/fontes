@@ -117,7 +117,7 @@ It-termini, b'mod qasir:
 - Iċ-ċavetta hija personali għalik: qatt tikkondividiha, u tgħaqqadhiex ma' softwer għal oħrajn.
 - Il-limitu huwa 10,000 talba kuljum għal kull ċavetta (titterġa' tibda f'nofsillejl ħin New Zealand), u 2,000 talba għal kull indirizz IP f'5 minuti.
 - Leġiżlazzjoni sekondarja ppubblikata minn aġenzija (mhux mill-PCO) ġejja minn servizz pilota u tista' tkun inkorretta jew mhux kompleta (klawsola 8). Fontes jelenka tali strumenti bil-links tagħhom. Taqrahom biss meta t-test tagħhom ikun fuq legislation.govt.nz, u jgħid dan bil-avviż; meta t-test ikun fuq is-sit tal-aġenzija stess, juri l-links u ma jaqrahx.
-- Fontes jaqra l-aħħar verżjoni ta' liġi. Il-verżjonijiet preċedenti (`get_law_on_date`, `get_law_history`) għadhom ġejjin mir-rekord ta' Lexifina.
+- Bil-kjavi, Fontes jaqra wkoll verżjonijiet preċedenti mis-sit uffiċjali: għaddi `date` lil `get_legislation_provision`, `get_legislation_text` jew `get_legislation_toc`. `get_law_on_date` u `get_law_history` għadhom jużaw ir-rekord ta' Lexifina.
 - Iċ-ċavetta tintbagħat biss lil `api.legislation.govt.nz` u `www.legislation.govt.nz`, f'header, permezz ta' https. Ma tintbagħatx lil indirizz ieħor, anqas wara redirect.
 
 ## New York: Open Legislation (b'xejn)

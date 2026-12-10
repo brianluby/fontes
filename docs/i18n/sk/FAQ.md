@@ -30,7 +30,7 @@ medzinárodných súdov a orgánov (napríklad Európsky súd pre ľudské práv
 dvor a WTO).
 
 Pokrytie sa výrazne líši. Podľa prísneho pravidla (precedensy najvyššieho všeobecného súdu alebo
-ústava a primárne zákony, dosiahnuté úplne) sa za pokryté považuje 72 zo 125.
+ústava a primárne zákony, dosiahnuté úplne) sa za pokryté považuje 72 zo 130.
 [COVERAGE.md](../../COVERAGE.md) pre každú jurisdikciu uvádza, čo Fontes dosahuje, čo nie a prečo.
 
 ## Potrebujem kľúč API?
@@ -56,6 +56,13 @@ povolenie vydavateľa. Sú označené OFF a zostávajú vypnuté. Kľúč na tom
 povolenie vydavateľa (potom nastavte `WLM_PERMITTED=<codes>`).
 
 ## Odkiaľ pochádzajú staršie znenia a ďalšie krajiny?
+
+V 13 krajinách pochádzajú staršie znenia od oficiálneho vydavateľa: Austrália, Rakúsko, Španielsko,
+Japonsko, Francúzsko, Holandsko, Slovensko, Brazília, Spojené kráľovstvo, Nový Zéland, Kostarika,
+Albánsko a Trinidad a Tobago. Zadajte `date` do `get_legislation_provision`, `get_legislation_text`
+alebo `get_legislation_toc`; odpoveď uvádza znenie a dátumy, kedy bolo účinné. Nový Zéland vyžaduje váš vlastný bezplatný kľúč (pozri KEYS.md). Albánsko a Trinidad a
+Tobago uchovávajú snímky stavu, takže neskoršia novela môže chýbať. Všade inde pochádzajú staršie
+znenia z Lexifiny.
 
 Z [Lexifiny](https://github.com/lexifina/global-law), ktorá uchováva právo asi 200 krajín ako
 históriu v gite: každá zmena je commit s dátumom, keď nadobudla účinnosť. Fontes ho číta cez

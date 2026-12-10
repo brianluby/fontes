@@ -62,6 +62,13 @@ questa situazione; solo l'autorizzazione dell'editore la cambia (poi imposti
 
 ## Da dove vengono le versioni passate e i paesi in più?
 
+In 13 paesi le versioni passate provengono dall'editore ufficiale: Australia, Austria, Spagna, Giappone,
+Francia, Paesi Bassi, Slovacchia, Brasile, Regno Unito, Nuova Zelanda, Costa Rica, Albania e Trinidad e
+Tobago. Passi `date` a `get_legislation_provision`, `get_legislation_text` o `get_legislation_toc`; la
+risposta indica la versione e le date in cui era in vigore. La Nuova Zelanda richiede una Sua chiave gratuita (veda KEYS.md). Albania e Trinidad e Tobago conservano
+istantanee, quindi una modifica successiva può mancare. Ovunque altrove le versioni passate provengono da
+Lexifina.
+
 Dalla [raccolta di Lexifina](https://github.com/lexifina/global-law), che conserva la normativa di circa
 200 paesi come cronologia git: ogni modifica è un commit datato al giorno in cui è entrata in vigore.
 Fontes la legge tramite il server gratuito ospitato da Lexifina. Due strumenti la usano:

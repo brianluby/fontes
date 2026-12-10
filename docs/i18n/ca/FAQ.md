@@ -60,6 +60,13 @@ permís de l'editor ho canvia (llavors definiu `WLM_PERMITTED=<codes>`).
 
 ## D'on vénen les versions passades i els països addicionals?
 
+En 13 països, les versions passades vénen de l'editor oficial: Austràlia, Àustria, Espanya, Japó,
+França, Països Baixos, Eslovàquia, Brasil, Regne Unit, Nova Zelanda, Costa Rica, Albània i Trinidad
+i Tobago. Passeu `date` a `get_legislation_provision`, `get_legislation_text` o
+`get_legislation_toc`; la resposta indica la versió i les dates en què va estar en vigor. Nova Zelanda necessita la vostra pròpia clau gratuïta (vegeu KEYS.md). Albània i
+Trinidad i Tobago conserven instantànies (snapshots), de manera que pot faltar una modificació
+posterior. A la resta de llocs, les versions passades vénen de Lexifina.
+
 Del [registre de Lexifina](https://github.com/lexifina/global-law), que conserva la llei de vora 200
 països com a historial de git: cada canvi és una confirmació datada el dia en què va entrar en vigor.
 Fontes la llegeix a través del servidor allotjat gratuït de Lexifina. Dues eines en fan ús:

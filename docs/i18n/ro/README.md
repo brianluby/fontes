@@ -16,8 +16,8 @@
 Fontes este un server MCP gratuit și open source. Permite aplicației dumneavoastră de IA **să caute
 hotărâri judecătorești și legislație în timp real pe site-urile autorităților publice și ale
 instanțelor**, în 130 de jurisdicții și instanțe internaționale. Fiecare rezultat are un link către
-original. Poate, de asemenea, să arate o lege așa cum era la o dată din trecut și să citească
-legislația din alte 86 de țări, din registrul Lexifina (nu este editorul oficial). Este un server Model
+original. Poate, de asemenea, să arate o lege așa cum era la o dată din trecut, de la editorul oficial în 13 țări și din registrul Lexifina
+(nu este editorul oficial) în rest, și să citească legislația din alte 86 de țări prin Lexifina. Este un server Model
 Context Protocol (MCP) standard, deci funcționează în orice aplicație care poate rula un server MCP local:
 Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio și altele.
@@ -135,7 +135,7 @@ Unele surse necesită o cheie gratuită: vedeți [KEYS.md](KEYS.md). Noua Zeelan
 ### Versiuni anterioare și mai multe țări, din Lexifina
 
 [Lexifina](https://github.com/lexifina/global-law) păstrează legea a aproximativ 200 de țări sub formă de istoric git: fiecare modificare este un commit datat cu ziua în care a intrat în vigoare. Fontes o citește prin serverul MCP gratuit găzduit de Lexifina (`https://global-law.lexifina.com/mcp`), care adaugă:
-- `get_law_on_date` și `get_law_history`: o dispoziție așa cum era în vigoare la o dată din trecut și ce a modificat-o, pentru orice țară din registrul Lexifina.
+- `get_law_on_date` și `get_law_history`: o dispoziție așa cum era în vigoare la o dată din trecut și ce a modificat-o, pentru orice țară din registrul Lexifina. În cele 13 țări în care `list_jurisdictions` arată „Past dates” (Noua Zeelandă doar cu cheia dumneavoastră proprie), argumentul `date` al instrumentelor de legislație oferă în schimb versiunea oficială.
 - 86 de țări și teritorii în plus (de exemplu Ghana, Kenya, Sri Lanka, Kazahstan, Rusia, Coreea de Sud, Belgia, Lituania, Ucraina, Malaezia, Thailanda, Arabia Saudită) prin cele patru instrumente de legislație. Doar legislație, fără jurisprudență. Acoperirea variază mult de la o țară la alta (registrul național al Kenyei cuprinde 9 legi); `list_jurisdictions` arată ce conține fiecare. Acestea sunt descrise separat de cele 130 de jurisdicții cu acoperire oficială live. India este una dintre cele 130 (hotărâri ale Curții Supreme, live), iar legile sale sunt citite și ele din registrul Lexifina.
 
 Lexifina nu este editorul oficial, iar registrul său nu este live. Lexifina verifică din când în când fiecare țară față de sursa sa oficială. Fiecare răspuns de la Lexifina numește Lexifina drept sursă, leagă pagina editorului oficial și spune până unde ajunge registrul. Verificați textul oficial înainte de a vă baza pe el.

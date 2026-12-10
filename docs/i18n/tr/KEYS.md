@@ -120,7 +120,7 @@ Koşullar kısaca:
 - Anahtar size özeldir: asla paylaşmayın ve başkaları için yazılımla birlikte paketlemeyin.
 - Sınır, anahtar başına günde 10.000 istektir (Yeni Zelanda saatiyle gece yarısı sıfırlanır) ve 5 dakikada IP adresi başına 2.000 istek.
 - Bir kurum (PCO değil) tarafından yayımlanan ikincil mevzuat bir pilot hizmetten gelir ve yanlış veya eksik olabilir (madde 8). Fontes bu tür metinleri bağlantılarıyla gösterir. Metni yalnızca legislation.govt.nz'de olduğunda okur ve bunu uyarıyla belirtir; metin kurumun kendi sitesindeyse bağlantıları gösterir, metni okumaz.
-- Fontes bir kanunun en yeni sürümünü okur. Önceki sürümler (`get_law_on_date`, `get_law_history`) hâlâ Lexifina'nın kaydından gelir.
+- Anahtarla Fontes eski sürümleri de resmî siteden okur: `get_legislation_provision`, `get_legislation_text` veya `get_legislation_toc` araçlarına `date` verin. `get_law_on_date` ve `get_law_history` hâlâ Lexifina'nın kaydını kullanır.
 - Anahtar yalnızca `api.legislation.govt.nz` ve `www.legislation.govt.nz` adreslerine, bir başlıkta, https üzerinden gönderilir. Yönlendirmeden sonra bile başka bir adrese gönderilmez.
 
 ## New York: Open Legislation (ücretsiz)

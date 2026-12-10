@@ -109,7 +109,7 @@ Kondisyon, an kout:
 - Kle a pèsonèl pou ou: pa janm pataje l, epi pa mete l ansanm ak lojisyèl pou lòt moun.
 - Limit la se 10,000 demann pa jou pou chak kle (li rekòmanse minwi lè Nouvèl Zelann), ak 2,000 demann pou chak adrès IP nan 5 minit.
 - Lwa segondè ki pibliye pa yon ajans (pa PCO) soti nan yon sèvis pilòt epi li ka inexact oswa enkonplè (klòz 8). Fontes lis enstriman sa yo ak lyen yo. Li li sèlman lè tèks la nan legislation.govt.nz, epi li di sa ak avètisman an; lè tèks la nan pwòp sit ajans lan, li montre lyen yo epi li pa li l.
-- Fontes li dènye vèsyon yon lwa. Ansyen vèsyon yo (`get_law_on_date`, `get_law_history`) toujou soti nan dosye Lexifina a.
+- Ak kle a, Fontes li tou ansyen vèsyon yo sou sit ofisyèl la: pase `date` bay `get_legislation_provision`, `get_legislation_text` oswa `get_legislation_toc`. `get_law_on_date` ak `get_law_history` toujou sèvi ak dosye Lexifina a.
 - Kle a voye sèlman bay `api.legislation.govt.nz` ak `www.legislation.govt.nz`, nan yon header, sou https. Li pa voye bay yon lòt adrès, menm apre yon redirection.
 
 ## New York: Open Legislation (gratis)

@@ -13,7 +13,7 @@
 
 <!-- mcp-name: io.github.ykarapazar/fontes -->
 
-Fontes ni seva ya MCP ya bure, yenye chanzo wazi. Inaruhusu programu yako ya AI **kutafuta maamuzi ya mahakama na sheria moja kwa moja kwenye tovuti za serikali na mahakama** katika mamlaka 130 na mahakama za kimataifa. Kila matokeo linaunganisha kwenye asili. Inaweza pia kuonyesha sheria kama ilivyokuwa siku ya zamani, na kusoma sheria za nchi 86 zaidi, kutoka rekodi ya Lexifina (si mchapishaji rasmi). Ni seva ya kawaida ya Model Context Protocol (MCP), kwa hiyo inafanya kazi katika programu yoyote inayoweza kuendesha seva ya MCP ya ndani: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio na nyingine.
+Fontes ni seva ya MCP ya bure, yenye chanzo wazi. Inaruhusu programu yako ya AI **kutafuta maamuzi ya mahakama na sheria moja kwa moja kwenye tovuti za serikali na mahakama** katika mamlaka 130 na mahakama za kimataifa. Kila matokeo linaunganisha kwenye asili. Inaweza pia kuonyesha sheria kama ilivyokuwa siku ya zamani, kutoka kwa mchapishaji rasmi katika nchi 13 na kutoka rekodi ya Lexifina (si mchapishaji rasmi) mahali pengine, na kusoma sheria za nchi 86 zaidi kupitia Lexifina. Ni seva ya kawaida ya Model Context Protocol (MCP), kwa hiyo inafanya kazi katika programu yoyote inayoweza kuendesha seva ya MCP ya ndani: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio na nyingine.
 
 **Sakinisha:**
 
@@ -110,7 +110,7 @@ Ili kupata taarifa za matoleo mapya: kwenye GitHub chagua **Watch**, kisha **Cus
 
 [Lexifina](https://github.com/lexifina/global-law) huhifadhi sheria za nchi takriban 200 kama historia ya git: kila mabadiliko ni commit yenye tarehe ya siku yalipoanza kutumika. Fontes inaisoma kupitia seva ya bure ya MCP inayoendeshwa na Lexifina (`https://global-law.lexifina.com/mcp`), ambayo inaongeza:
 
-- `get_law_on_date` na `get_law_history`: kifungu kama kilivyokuwa kinatumika tarehe ya zamani, na kilichokibadilisha, kwa nchi yoyote iliyo kwenye rekodi ya Lexifina.
+- `get_law_on_date` na `get_law_history`: kifungu kama kilivyokuwa kinatumika tarehe ya zamani, na kilichokibadilisha, kwa nchi yoyote iliyo kwenye rekodi ya Lexifina. Katika nchi 13 ambapo `list_jurisdictions` inaonyesha "Past dates", hoja `date` ya zana za sheria inatoa toleo rasmi badala yake (New Zealand tu kwa ufunguo wako mwenyewe).
 - Nchi na maeneo 86 zaidi (kwa mfano Ghana, Kenya, Sri Lanka, Kazakistani, Urusi, Korea Kusini, Ubelgiji, Lithuania, Ukraine, Malaysia, Thailand, Saudi Arabia) kupitia zana nne za sheria. Ni sheria pekee, si maamuzi ya mahakama. Ufikiaji kwa kila nchi unatofautiana sana (rekodi ya kitaifa ya Kenya ina sheria 9); `list_jurisdictions` inaonyesha kila rekodi inashikilia nini. Hizi zimeelezwa tofauti na mamlaka 130 zenye ufikiaji rasmi wa moja kwa moja. India ni mojawapo ya 130 hizo (maamuzi ya Mahakama ya Juu, moja kwa moja), na Sheria zake nazo zinasomwa kutoka rekodi ya Lexifina.
 
 Lexifina si mchapishaji rasmi, na rekodi yake si ya moja kwa moja. Lexifina hukagua kila nchi dhidi ya chanzo chake rasmi mara kwa mara, kwa hiyo rekodi inaweza kuwa nyuma kwa siku au wiki. Kila jibu linalotoka huko linataja Lexifina kama chanzo, linaunganisha ukurasa wa mchapishaji rasmi na kusema rekodi inafikia wapi. Kabla ya kuitegemea, angalia maandishi rasmi.

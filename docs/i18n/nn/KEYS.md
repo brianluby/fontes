@@ -110,7 +110,7 @@ Kort oppsummert:
 - Nøkkelen er personleg for deg: del han aldri, og bunt han ikkje saman med programvare for andre.
 - Grensa er 10 000 førespurnader per døgn per nøkkel (han blir nullstilt ved midnatt New Zealand-tid), og 2 000 førespurnader per IP-adresse på 5 minutt.
 - Sekundærlovgjeving som eit organ (ikkje PCO) har publisert, kjem frå ei pilotteneste og kan vere feil eller ufullstendig (klausul 8). Fontes listar slike instrument med lenkjene deira. Fontes les eitt berre når teksten står på legislation.govt.nz, og seier det med advarselen; når teksten står på organet sin eigen nettstad, viser det lenkjene og les ikkje.
-- Fontes les den nyaste versjonen av ei lov. Eldre versjonar (`get_law_on_date`, `get_law_history`) kjem framleis frå Lexifina sitt register.
+- Med nøkkelen les Fontes òg tidlegare versjonar frå den offisielle sida: send `date` til `get_legislation_provision`, `get_legislation_text` eller `get_legislation_toc`. `get_law_on_date` og `get_law_history` brukar framleis Lexifina sitt register.
 - Nøkkelen blir berre sendt til `api.legislation.govt.nz` og `www.legislation.govt.nz`, i ein header, over https. Han blir ikkje sendt til nokon annan adresse, heller ikkje etter ein omdirigering.
 
 ## New York: Open Legislation (gratis)

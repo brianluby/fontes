@@ -16,8 +16,9 @@
 Is freastalaí MCP saor in aisce, foinse oscailte é Fontes. Ligeann sé do d'aip IS **breithiúnais
 chúirte agus reachtaíocht a chuardach beo ar shuíomhanna gréasáin rialtais agus cúirteanna** i
 130 dlínse agus cúirt idirnáisiúnta. Tá nasc chuig an mbunleagan i ngach toradh. Is féidir leis
-freisin dlí a thaispeáint mar a bhí sé ar dháta san am atá caite, agus reachtaíocht a léamh ó 86
-tír eile, ó thaifead Lexifina (ní an foilsitheoir oifigiúil). Is freastalaí caighdeánach Model
+freisin dlí a thaispeáint mar a bhí sé ar dháta san am atá caite, ón bhfoilsitheoir oifigiúil i 13 tír
+agus ó thaifead Lexifina (ní an foilsitheoir oifigiúil) i dtíortha eile, agus reachtaíocht a léamh ó 86 tír
+eile trí Lexifina. Is freastalaí caighdeánach Model
 Context Protocol (MCP) é, mar sin oibríonn sé in aon aip ar féidir léi freastalaí MCP áitiúil a
 rith: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio agus tuilleadh.
@@ -148,6 +149,8 @@ sé seo leis:
 
 - `get_law_on_date` agus `get_law_history`: foráil mar a bhí i bhfeidhm ar dháta san am atá caite,
   agus cad a d'athraigh í, do aon tír i dtaifead Lexifina.
+  Sna 13 tír ina dtaispeánann `list_jurisdictions` "Past dates", tugann argóint `date` na n-uirlisí
+  reachtaíochta an leagan oifigiúil ina ionad (an Nua-Shéalainn amháin le d'eochair féin).
 - 86 tír agus críoch eile (mar shampla Gána, an Chéinia, Srí Lanca, an Chasacstáin, an
   Rúis, an Chóiré Theas, an Bheilg, an Liotuáin, an Úcráin, an Mhalaeisia, an Téalainn, an Araib
   Shádach) tríd na ceithre uirlis reachtaíochta. Reachtaíocht amháin, gan cásdlí. Bíonn an clúdach

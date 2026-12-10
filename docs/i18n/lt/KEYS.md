@@ -120,7 +120,7 @@ Trumpai apie sąlygas:
 - Raktas asmeninis: niekam jo neatskleiskite ir nepridėkite prie programinės įrangos, skirtos kitiems.
 - Riba – 10 000 užklausų per parą vienam raktui (atsistatoma Naujosios Zelandijos vidurnaktį), ir 2 000 užklausų vienam IP adresui per 5 minutes.
 - Agentūros (ne PCO) paskelbti antriniai teisės aktai ateina iš bandomosios paslaugos ir gali būti netikslūs ar neišsamūs (8 punktas). Fontes tokius aktus išvardija su nuorodomis. Jį skaito tik tada, kai jo tekstas yra legislation.govt.nz, ir apie tai įspėja; kai tekstas yra agentūros svetainėje, rodo nuorodas ir neskaito.
-- Fontes skaito naujausią įstatymo versiją. Ankstesnės versijos (`get_law_on_date`, `get_law_history`) vis dar ateina iš Lexifina duomenų rinkinio.
+- Su raktu Fontes taip pat skaito ankstesnes versijas iš oficialios svetainės: perduokite `date` į `get_legislation_provision`, `get_legislation_text` arba `get_legislation_toc`. `get_law_on_date` ir `get_law_history` vis dar naudoja Lexifina duomenų rinkinį.
 - Raktas siunčiamas tik `api.legislation.govt.nz` ir `www.legislation.govt.nz`, antraštėje, per https. Jis nesiunčiamas jokiu kitu adresu, net po peradresavimo.
 
 ## Niujorkas: Open Legislation (nemokamai)

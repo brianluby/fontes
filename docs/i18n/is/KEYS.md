@@ -109,7 +109,7 @@ Skilmálar, í stuttu máli:
 - Lykillinn er persónulegur: deildu honum aldrei, og settu hann ekki með hugbúnaði fyrir aðra.
 - Mörkin eru 10.000 beiðnir á dag á hvern lykil (þær endurstillast á miðnætti að tíma Nýja-Sjálands), og 2.000 beiðnir á hverja IP-tölu á 5 mínútum.
 - Afleidd löggjöf sem stofnun gefur út (ekki PCO) kemur úr tilraunaþjónustu og getur verið ónákvæm eða ófullkomin (liður 8). Fontes sýnir slíka gerninga með tenglum. Fontes les texta aðeins þegar hann er á legislation.govt.nz, og segir það með aðvöruninni; þegar textinn er á vefsíðu stofnunarinnar sjálfrar sýnir hann tenglana og les hann ekki.
-- Fontes les nýjustu útgáfu laga. Eldri útgáfur (`get_law_on_date`, `get_law_history`) koma enn úr skrá Lexifina.
+- Með lyklinum les Fontes einnig eldri útgáfur af opinberu vefsíðunni: sendu `date` til `get_legislation_provision`, `get_legislation_text` eða `get_legislation_toc`. `get_law_on_date` og `get_law_history` nota enn skrá Lexifina.
 - Lykillinn er aðeins sendur á `api.legislation.govt.nz` og `www.legislation.govt.nz`, í haus, yfir https. Hann er ekki sendur á neitt annað vistfang, jafnvel eftir endurbeiningu.
 
 ## New York: Open Legislation (ókeypis)

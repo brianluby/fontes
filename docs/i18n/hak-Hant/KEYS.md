@@ -109,7 +109,7 @@ CourtListener 係 [Free Law Project](https://free.law) 在營運个，這係一�
 - 金鑰係你个人个：千萬毋好分享俾別人，也毋好同別人个軟體包在共下。
 - 每日限額係每把金鑰 10,000 个請求（紐西蘭時間半暝重新計算），另外 5 分鐘內每一个 IP 位址 2,000 个請求。
 - 機關（毋係 PCO）發佈个次級法規來自一个試行服務，可能毋準確或者毋完整（第 8 條）。Fontes 會列出這類文件个連結。若文本在 legislation.govt.nz，佢會讀，而且會連同警告講明；若文本在機關自家个網站，佢淨顯示連結，毋讀。
-- Fontes 讀个係法律个最新版本。過去版本（`get_law_on_date`、`get_law_history`）仍然係從 Lexifina 个法律記錄來。
+- 有金鑰个時節，Fontes 也會從官方網站讀過去版本：將 `date` 傳分 `get_legislation_provision`、`get_legislation_text` 或者 `get_legislation_toc`。`get_law_on_date` 同 `get_law_history` 仍然用 Lexifina 个記錄。
 - 金鑰淨會以標頭个方式、透過 https 送到 `api.legislation.govt.nz` 同 `www.legislation.govt.nz`，毋會送到其他位址，就算經過重新導向都無。
 
 ## 紐約州：Open Legislation（免費）

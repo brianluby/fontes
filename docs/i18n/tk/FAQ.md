@@ -59,6 +59,13 @@ rugsadynyň gerekdigini aýdýar. Olar OFF diýlip bellenen we öçük galýar. 
 
 ## Geçmiş wersiýalar we goşmaça ýurtlar nireden gelýär?
 
+13 ýurtda geçmiş wersiýalar resmi neşir edijiden gelýär: Awstraliýa, Awstriýa, Ispaniýa, Ýaponiýa,
+Fransiýa, Niderlandlar, Slowakiýa, Braziliýa, Birleşen Patyşalyk, Täze Zelandiýa, Kosta-Rika,
+Albaniýa we Trinidad we Tobago. `get_legislation_provision`, `get_legislation_text` ýa-da
+`get_legislation_toc` gurallaryna `date` iberiň; jogap wersiýanyň adyny we onuň güýjünde bolan
+senelerini aýdýar. Täze Zelandiýa öz mugt açaryňyzy talap edýär (KEYS.md serediň). Albaniýa we Trinidad we Tobago suratlary saklaýar, şonuň üçin soňky bir üýtgetme
+ýetmezçilik edip biler. Galan ähli ýerlerde geçmiş wersiýalar Lexifina-dan gelýär.
+
 [Lexifina](https://github.com/lexifina/global-law) takmynan 200 ýurduň kanunyny git taryhy görnüşinde
 saklaýar: her üýtgeşme güýje giren güni senesi bilen commit bolup ýazylýar. Fontes oňa Lexifina-nyň
 mugt serweri arkaly girýär. Iki gural ony ulanýar: `get_law_on_date` (bir maddanyň geçmişdäki bir

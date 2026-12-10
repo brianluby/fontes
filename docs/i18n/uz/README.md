@@ -13,7 +13,7 @@
 
 <!-- mcp-name: io.github.ykarapazar/fontes -->
 
-Fontes bepul, ochiq kodli MCP server. U AI ilovangizga **sud qarorlari va qonunchilikni davlat va sud veb-saytlarida jonli qidirish** imkonini beradi, bunda 130 ta yurisdiksiya va xalqaro sudlar qamrab olinadi. Har bir natija asl nusxaga havola beradi. U qonunning oʻtmishdagi sanada qanday amal qilganini ham koʻrsata oladi va 86 ta boshqa mamlakat qonunchiligini Lexifina yozuvidan oʻqiy oladi (rasmiy nashriyotchi emas). Bu standart Model Context Protocol (MCP) server, shuning uchun u lokal MCP serverni ishga tushira oladigan har qanday ilovada ishlaydi: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio va boshqalar.
+Fontes bepul, ochiq kodli MCP server. U AI ilovangizga **sud qarorlari va qonunchilikni davlat va sud veb-saytlarida jonli qidirish** imkonini beradi, bunda 130 ta yurisdiksiya va xalqaro sudlar qamrab olinadi. Har bir natija asl nusxaga havola beradi. U qonunning oʻtmishdagi sanada qanday amal qilganini ham koʻrsata oladi (13 ta mamlakatda rasmiy nashriyotchidan, boshqa joylarda esa Lexifina yozuvidan; u rasmiy nashriyotchi emas) va 86 ta boshqa mamlakat qonunchiligini Lexifina orqali oʻqiy oladi. Bu standart Model Context Protocol (MCP) server, shuning uchun u lokal MCP serverni ishga tushira oladigan har qanday ilovada ishlaydi: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio va boshqalar.
 
 **Oʻrnatish:**
 
@@ -140,6 +140,8 @@ uni Lexifina’ning bepul xostlangan MCP serveri (`https://global-law.lexifina.c
 u quyidagilarni qoʻshadi:
 - `get_law_on_date` va `get_law_history`: Lexifina yozuvidagi istalgan mamlakat uchun qoidaning
   oʻtmishdagi sanada kuchda boʻlgan matni va uni nima oʻzgartirgani.
+  `list_jurisdictions` “Past dates” koʻrsatadigan 13 ta mamlakatda (Yangi Zelandiya faqat oʻz kalitingiz bilan) qonunchilik vositalarining
+  `date` argumenti oʻrniga rasmiy versiyani beradi.
 - Yana 86 ta mamlakat va hudud (masalan, Gana, Keniya, Shri-Lanka, Qozogʻiston, Rossiya,
   Janubiy Koreya, Belgiya, Litva, Ukraina, Malayziya, Tailand, Saudiya Arabistoni) toʻrtta qonunchilik
   vositasi orqali. Faqat qonunchilik, sud amaliyoti yoʻq. Mamlakatlar boʻyicha qamrov keskin farq

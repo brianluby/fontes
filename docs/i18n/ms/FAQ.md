@@ -56,6 +56,12 @@ penerbit yang mengubahnya (kemudian tetapkan `WLM_PERMITTED=<codes>`).
 
 ## Dari manakah versi lama dan negara tambahan itu datang?
 
+Di 13 negara, versi lama datang daripada penerbit rasmi: Australia, Austria, Sepanyol, Jepun, Perancis, Belanda,
+Slovakia, Brazil, United Kingdom, New Zealand, Costa Rica, Albania serta Trinidad dan Tobago. Hantar `date` kepada
+`get_legislation_provision`, `get_legislation_text` atau `get_legislation_toc`; jawapan menamakan versi itu dan
+tarikh ia berkuat kuasa. New Zealand memerlukan kunci percuma anda sendiri (lihat KEYS.md). Albania serta Trinidad dan Tobago menyimpan snapshot, jadi pindaan yang lebih baharu
+mungkin tiada. Di tempat lain, versi lama datang daripada Lexifina.
+
 Daripada [Lexifina](https://github.com/lexifina/global-law), yang menyimpan undang-undang kira-kira 200 negara
 sebagai sejarah git: setiap perubahan ialah commit yang bertarikh pada hari ia berkuat kuasa. Fontes membacanya
 melalui pelayan MCP hos percuma Lexifina. Dua alat menggunakannya: `get_law_on_date` (peruntukan seperti yang

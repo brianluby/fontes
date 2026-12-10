@@ -111,7 +111,7 @@ W skrócie:
 - Klucz jest osobisty: nigdy go nie udostępniaj i nie dołączaj do oprogramowania dla innych.
 - Limit to 10 000 żądań dziennie na klucz (resetuje się o północy czasu nowozelandzkiego) oraz 2 000 żądań na adres IP w ciągu 5 minut.
 - Akty wykonawcze publikowane przez urząd (a nie przez PCO) pochodzą z usługi pilotażowej i mogą być niedokładne lub niepełne (klauzula 8). Fontes wyświetla takie akty wraz z linkami. Odczytuje tekst tylko wtedy, gdy znajduje się on na legislation.govt.nz, i mówi o tym wraz z ostrzeżeniem; gdy tekst jest na stronie urzędu, pokazuje linki i go nie odczytuje.
-- Fontes odczytuje najnowszą wersję ustawy. Wcześniejsze wersje (`get_law_on_date`, `get_law_history`) nadal pochodzą ze zbioru prawa Lexifiny.
+- Z kluczem Fontes odczytuje też dawne wersje z oficjalnej strony: przekaż `date` do `get_legislation_provision`, `get_legislation_text` lub `get_legislation_toc`. `get_law_on_date` i `get_law_history` nadal korzystają ze zbioru prawa Lexifiny.
 - Klucz jest wysyłany wyłącznie do `api.legislation.govt.nz` i `www.legislation.govt.nz`, w nagłówku, przez https. Nie jest wysyłany na żaden inny adres, nawet po przekierowaniu.
 
 ## Nowy Jork: Open Legislation (bezpłatnie)

@@ -122,7 +122,7 @@ Bedingungen in Kürze:
 - Der Schlüssel ist persönlich: geben Sie ihn niemandem weiter und bündeln Sie ihn nicht mit Software für andere.
 - Das Limit beträgt 10.000 Anfragen pro Tag und Schlüssel (Zurücksetzung um Mitternacht neuseeländischer Zeit) und 2.000 Anfragen pro IP-Adresse in 5 Minuten.
 - Nachgeordnete Rechtsvorschriften, die von einer Behörde (nicht vom PCO) veröffentlicht wurden, stammen aus einem Pilotdienst und können ungenau oder unvollständig sein (Klausel 8). Fontes listet solche Instrumente mit ihren Links auf. Gelesen wird eines nur, wenn sein Text auf legislation.govt.nz steht, und Fontes sagt das zusammen mit dem Hinweis; steht der Text auf der Website der Behörde, zeigt Fontes die Links und liest ihn nicht.
-- Fontes liest die neueste Fassung eines Gesetzes. Frühere Fassungen (`get_law_on_date`, `get_law_history`) kommen weiterhin aus Lexifinas Rechtsbestand.
+- Mit dem Schlüssel liest Fontes auch frühere Fassungen von der amtlichen Website: Übergeben Sie `date` an `get_legislation_provision`, `get_legislation_text` oder `get_legislation_toc`. `get_law_on_date` und `get_law_history` nutzen weiterhin Lexifinas Rechtsbestand.
 - Der Schlüssel wird nur an `api.legislation.govt.nz` und `www.legislation.govt.nz` gesendet, in einem Header, über https. Er wird an keine andere Adresse gesendet, auch nicht nach einer Weiterleitung.
 
 ## New York: Open Legislation (kostenlos)

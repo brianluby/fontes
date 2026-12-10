@@ -288,16 +288,9 @@
    "name": "Kushtetuta e Republikës së Shqipërisë",
    "en": "Constitution",
    "level": "constitution",
-   "reached": "partly",
+   "reached": "yes",
    "via": "Qendra e Botimeve Zyrtare (qbz.gov.al, Ministry of Justice)",
-   "note": "only as indexed in QBZ's act archive; search matches title/number, not full text",
-   "elsewhere": {
-    "status": "unknown",
-    "source": "Qendra e Botimeve Zyrtare (qbz.gov.al)",
-    "url": "https://qbz.gov.al/",
-    "evidence": "fetched 2026-11-07: QBZ search 'Kushtetuta e Republikës së Shqipërisë' (type Ligj) lists only amending laws (9675/2007, 88/2012, 137/2015, 115/2020, 16/2022)",
-    "note": "missing part: base law 8417/1998 not in QBZ's act archive. No official consolidated text confirmed; copies on other gov sites are partial or old"
-   }
+   "note": "base law 8417/1998 is in QBZ's act archive (id 123442) with a consolidated version from 2019; search matches title/number, not full text"
   },
   {
    "name": "Ligj",
@@ -305,22 +298,15 @@
    "level": "primary",
    "reached": "yes",
    "via": "Qendra e Botimeve Zyrtare (qbz.gov.al, Ministry of Justice)",
-   "note": "latest consolidated version where QBZ has one; 1990s base codes (Civil, Penal, Labour) missing, only their amendments"
+   "note": "latest consolidated version where QBZ has one; the 1990s base codes (Civil, Penal, Labour) are there too, with consolidated versions from 2019"
   },
   {
    "name": "Kodet (Civil, Penal, Punës etj.)",
    "en": "Codes",
    "level": "primary",
-   "reached": "partly",
+   "reached": "yes",
    "via": "Qendra e Botimeve Zyrtare (qbz.gov.al, Ministry of Justice)",
-   "note": "1990s base codes not in QBZ's act archive; priced code editions not used",
-   "elsewhere": {
-    "status": "blocked",
-    "source": "Qendra e Botimeve Zyrtare (qbz.gov.al): code editions",
-    "url": "https://qbz.gov.al/",
-    "evidence": "research/al.md",
-    "note": "1990s base codes exist only as priced QBZ code editions (/publications?type=kode, priceLek): paid"
-   }
+   "note": "1990s base codes are in QBZ's act archive (Civil 122412, Penal 122686, Labour 122665) with consolidated versions from 2019; priced code editions not used"
   },
   {
    "name": "Akt normativ me fuqinë e ligjit",

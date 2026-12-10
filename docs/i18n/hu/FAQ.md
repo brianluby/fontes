@@ -62,6 +62,13 @@ változtat; csak a kiadó engedélye (ekkor állítsa be a `WLM_PERMITTED=<codes
 
 ## Honnan származnak a múltbeli változatok és a további országok?
 
+13 országban a múltbeli változatok a hivatalos kiadótól származnak: Ausztrália, Ausztria, Spanyolország, Japán,
+Franciaország, Hollandia, Szlovákia, Brazília, Egyesült Királyság, Új-Zéland, Costa Rica, Albánia és Trinidad és
+Tobago. Adja át a `date` paramétert a `get_legislation_provision`, `get_legislation_text` vagy
+`get_legislation_toc` eszköznek; a válasz megnevezi a változatot és azokat a dátumokat, amikor hatályban volt. Új-Zéland saját ingyenes kulcsot igényel (lásd KEYS.md).
+Albánia és Trinidad és Tobago pillanatfelvételeket őriz, ezért előfordulhat, hogy egy későbbi módosítás hiányzik.
+Mindenhol máshol a múltbeli változatok a Lexifinától származnak.
+
 A [Lexifina](https://github.com/lexifina/global-law) mintegy 200 ország jogát tartja nyilván git-előzményként: minden változás egy commit, amelynek dátuma a hatálybalépés napja. A Fontes ezt a Lexifina ingyenes, üzemeltetett szerverén keresztül olvassa. Két eszköz használja: `get_law_on_date` (egy rendelkezés a megadott dátumon érvényes szövegében, múltbeli dátumokon is, a legutóbb módosító jogszabállyal együtt) és `get_law_history` (minden olyan jogszabály, amely egy rendelkezést módosított, vagy két dátum közötti szó szerinti változás). A Fontes ily módon 86 további ország és terület jogszabályait is olvassa, csak jogszabályokat (például Ghána, Kenya, Srí Lanka, Kazahsztán, Oroszország, Dél-Korea, Belgium, Litvánia, Ukrajna, Malajzia, Thaiföld és Szaúd-Arábia). Ezek elkülönülnek a 130 adaptertől, amelyek élő, hivatalos lefedettséget adnak, és a lefedettség országonként nagyon eltér (Kenya nemzeti nyilvántartása 9 törvényt tartalmaz). India törvényei is a Lexifina nyilvántartásából származnak, mert az India Code feltételei tiltják az automatizált hozzáférést; a Legfelsőbb Bíróság határozatai élőben érhetők el.
 
 A Lexifina nem a hivatalos kiadó, nyilvántartása pedig nem élő: a Lexifina időnként újraellenőrzi az egyes országokat. Minden válasz a Lexifinát nevezi meg forrásként, hivatkozik a hivatalos kiadó oldalára, és megmondja, meddig terjed a nyilvántartás.

@@ -60,6 +60,13 @@ haghaidh rochtana uathoibrithe. Tá siad marcáilte OFF agus fanann siad múchta
 
 ## Cá as a dtagann na seanleaganacha agus na tíortha breise?
 
+I 13 tír, tagann na seanleaganacha ón bhfoilsitheoir oifigiúil: an Astráil, an Ostair, an Spáinn, an tSeapáin,
+an Fhrainc, an Ísiltír, an tSlóvaic, an Bhrasaíl, an Ríocht Aontaithe, an Nua-Shéalainn, Cósta Ríce, an Albáin
+agus Oileán na Tríonóide agus Tobága. Cuir `date` chuig `get_legislation_provision`, `get_legislation_text`
+nó `get_legislation_toc`; ainmníonn an freagra an leagan agus na dátaí a raibh sé i bhfeidhm. Teastaíonn d'eochair shaor in aisce féin ón Nua-Shéalainn (féach KEYS.md). Coinníonn an
+Albáin agus Oileán na Tríonóide agus Tobága íomhánna pointe-in-am, mar sin d'fhéadfadh leasú níos déanaí
+a bheith ar iarraidh. I ngach áit eile, tagann na seanleaganacha ó Lexifina.
+
 Ó [Lexifina](https://github.com/lexifina/global-law), a choinníonn dlí thart ar 200 tír mar stair
 git: bíonn gach athrú ina thiomantas (commit) dátaithe don lá a tháinig sé i bhfeidhm. Léann Fontes
 é trí fhreastalaí saor in aisce óstáilte Lexifina. Úsáideann dhá uirlis é: `get_law_on_date` (foráil

@@ -112,7 +112,7 @@ Noteikumi īsumā:
 - Atslēga ir jūsu personiska: nekad to nedalieties un nepievienojiet programmatūrai, kas paredzēta citiem.
 - Limits ir 10 000 pieprasījumu dienā vienai atslēgai (atiestatās Jaunzēlandes pusnaktī), un 2000 pieprasījumi vienai IP adresei 5 minūtēs.
 - Aģentūras (nevis PCO) publicētie sekundārie tiesību akti nāk no izmēģinājuma pakalpojuma un var būt neprecīzi vai nepilnīgi (8. klauzula). Fontes šādus aktus uzskaita ar saitēm. Tos lasa tikai tad, kad to teksts atrodas legislation.govt.nz, un par to brīdina; ja teksts ir aģentūras vietnē, tas rāda saites un nelasa.
-- Fontes lasa likuma jaunāko versiju. Iepriekšējās versijas (`get_law_on_date`, `get_law_history`) joprojām nāk no Lexifina ieraksta.
+- Ar atslēgu Fontes lasa arī iepriekšējās versijas no oficiālās vietnes: nododiet `date` rīkiem `get_legislation_provision`, `get_legislation_text` vai `get_legislation_toc`. `get_law_on_date` un `get_law_history` joprojām izmanto Lexifina ierakstu.
 - Atslēga tiek sūtīta tikai uz `api.legislation.govt.nz` un `www.legislation.govt.nz`, galvenē, pa https. Tā netiek sūtīta uz citu adresi, pat pēc pāradresācijas.
 
 ## Ņujorka: Open Legislation (bezmaksas)

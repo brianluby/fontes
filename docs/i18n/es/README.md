@@ -16,8 +16,8 @@
 Fontes es un servidor MCP gratuito y de código abierto. Permite que su aplicación de IA **consulte
 resoluciones judiciales y legislación en directo en sitios web gubernamentales y judiciales** en 130
 jurisdicciones y tribunales internacionales. Cada resultado enlaza al original. También puede mostrar una
-ley tal como estaba en una fecha pasada, y leer legislación de otros 86 países, del registro de Lexifina
-(no del editor oficial). Es un servidor estándar del Model Context Protocol (MCP), por lo que funciona en
+ley tal como estaba en una fecha pasada, del editor oficial en 13 países y del registro de Lexifina
+(no del editor oficial) en el resto, y leer legislación de otros 86 países a través de Lexifina. Es un servidor estándar del Model Context Protocol (MCP), por lo que funciona en
 cualquier aplicación que pueda ejecutar un servidor MCP local: Claude Desktop, Claude Code, OpenAI Codex,
 Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio y otras.
 
@@ -150,6 +150,8 @@ MCP alojado gratuito de Lexifina (`https://global-law.lexifina.com/mcp`), que a�
 
 - `get_law_on_date` y `get_law_history`: una disposición tal como estaba en vigor en una fecha pasada, y
   qué la cambió, para cualquier país del registro de Lexifina.
+  En los 13 países en que `list_jurisdictions` muestra «Past dates» (Nueva Zelanda solo con su propia clave), el argumento `date` de las
+  herramientas de legislación da en su lugar la versión oficial.
 - 86 países y territorios más (por ejemplo, Ghana, Kenia, Sri Lanka, Kazajistán, Rusia, Corea del Sur,
   Bélgica, Lituania, Ucrania, Malasia, Tailandia, Arabia Saudí) a través de las cuatro herramientas de
   legislación. Solo legislación, sin jurisprudencia. La cobertura por país varía mucho (el registro

@@ -13,7 +13,7 @@
 
 <!-- mcp-name: io.github.ykarapazar/fontes -->
 
-O Fontes é um servidor MCP gratuito e de código aberto. Ele permite que o seu app de IA **consulte decisões judiciais e legislação ao vivo nos sites de governos e tribunais** em 130 jurisdições e tribunais internacionais. Cada resultado traz o link para o original. Ele também pode mostrar uma lei como estava em vigor numa data passada, e ler a legislação de 86 outros países, do registro da Lexifina (não o publicador oficial). É um servidor padrão do Model Context Protocol (MCP), então funciona em qualquer app capaz de executar um servidor MCP local: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio e outros.
+O Fontes é um servidor MCP gratuito e de código aberto. Ele permite que o seu app de IA **consulte decisões judiciais e legislação ao vivo nos sites de governos e tribunais** em 130 jurisdições e tribunais internacionais. Cada resultado traz o link para o original. Ele também pode mostrar uma lei como estava em vigor numa data passada, do publicador oficial em 13 países e do registro da Lexifina (não o publicador oficial) nos demais, e ler a legislação de 86 outros países por meio da Lexifina. É um servidor padrão do Model Context Protocol (MCP), então funciona em qualquer app capaz de executar um servidor MCP local: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio e outros.
 
 **Instalar:**
 
@@ -126,7 +126,7 @@ Algumas fontes precisam de uma chave gratuita: veja [KEYS.md](KEYS.md). A Nova Z
 
 [Lexifina](https://github.com/lexifina/global-law) mantém a lei de cerca de 200 países como histórico do git: cada mudança é um commit datado do dia em que passou a valer. O Fontes a lê pelo servidor MCP gratuito hospedado da Lexifina (`https://global-law.lexifina.com/mcp`), que acrescenta:
 
-- `get_law_on_date` e `get_law_history`: um dispositivo como estava em vigor numa data passada, e o que o alterou, para qualquer país do registro da Lexifina.
+- `get_law_on_date` e `get_law_history`: um dispositivo como estava em vigor numa data passada, e o que o alterou, para qualquer país do registro da Lexifina. Nos 13 países em que `list_jurisdictions` mostra "Past dates" (a Nova Zelândia apenas com a sua própria chave), o argumento `date` das ferramentas de legislação fornece a versão oficial.
 - 86 outros países e territórios (por exemplo Gana, Quênia, Sri Lanka, Cazaquistão, Rússia, Coreia do Sul, Bélgica, Lituânia, Ucrânia, Malásia, Tailândia, Arábia Saudita) pelas quatro ferramentas de legislação. Apenas legislação, sem jurisprudência. A cobertura varia muito de um país para outro (o registro nacional do Quênia tem 9 leis); `list_jurisdictions` mostra o que cada um tem. Eles são descritos separadamente das 130 jurisdições com cobertura oficial ao vivo. A Índia é uma dessas 130 (acórdãos da Suprema Corte, ao vivo), e as leis dela também são lidas do registro da Lexifina.
 
 A Lexifina não é o publicador oficial, e o registro dela não é ao vivo. A Lexifina verifica cada país contra a fonte oficial de tempos em tempos. Toda resposta vinda dela indica a Lexifina como fonte, traz o link para a página do publicador oficial e diz até onde vai o registro. Confira o texto oficial antes de confiar nele.

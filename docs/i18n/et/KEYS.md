@@ -108,7 +108,7 @@ Tingimused lühidalt:
 - Võti on isiklik: ärge seda kunagi jagage ega pakkige koos tarkvaraga teistele.
 - Piir on 10 000 päringut päevas võtme kohta (lähtestub keskööl Uus-Meremaa aja järgi) ja 2000 päringut IP-aadressi kohta 5 minuti jooksul.
 - Asutuse (mitte PCO) avaldatud alamakt pärineb pilootteenusest ja võib olla ebatäpne või puudulik (punkt 8). Fontes loetleb sellised aktid koos linkidega. Ta loeb ühte neist ainult siis, kui selle tekst on legislation.govt.nz-l, ja ütleb seda hoiatusega; kui tekst on asutuse enda lehel, näitab ta linke ega loe seda.
-- Fontes loeb seaduse uusimat versiooni. Varasemad versioonid (`get_law_on_date`, `get_law_history`) tulevad endiselt Lexifina registrist.
+- Võtmega loeb Fontes ka varasemaid versioone ametlikult saidilt: andke `date` edasi tööriistale `get_legislation_provision`, `get_legislation_text` või `get_legislation_toc`. `get_law_on_date` ja `get_law_history` kasutavad endiselt Lexifina registrit.
 - Võti saadetakse ainult aadressidele `api.legislation.govt.nz` ja `www.legislation.govt.nz`, päises, üle https. Seda ei saadeta ühelegi teisele aadressile, isegi pärast ümbersuunamist.
 
 ## New York: Open Legislation (tasuta)

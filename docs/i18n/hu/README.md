@@ -16,8 +16,9 @@
 A Fontes ingyenes, nyílt forráskódú MCP-szerver. Lehetővé teszi, hogy az Ön MI-alkalmazása
 **közvetlenül állami és bírósági webhelyeken keressen bírósági határozatokat és jogszabályokat**,
 130 joghatóságban és nemzetközi bíróságon. Minden találat az eredetire hivatkozik. Egy jogszabályt
-meg tud mutatni a múltbeli dátumon érvényes állapotában is, és 86 további ország jogszabályait is
-olvassa a Lexifina nyilvántartásából (nem a hivatalos kiadótól). Szabványos Model Context Protocol
+meg tud mutatni a múltbeli dátumon érvényes állapotában is, 13 országban a hivatalos kiadótól, máshol a
+Lexifina nyilvántartásából (nem a hivatalos kiadótól), és 86 további ország jogszabályait is olvassa a
+Lexifinán keresztül. Szabványos Model Context Protocol
 (MCP) szerver, így minden olyan alkalmazásban működik, amely helyi MCP-szervert tud futtatni: Claude
 Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio és mások.
@@ -143,7 +144,7 @@ Egyes forrásokhoz ingyenes kulcs kell: lásd [KEYS.md](KEYS.md). Új-Zéland a 
 
 A [Lexifina](https://github.com/lexifina/global-law) mintegy 200 ország jogát tartja nyilván git-előzményként: minden változás egy commit, amelynek dátuma a hatálybalépés napja. A Fontes ezt a Lexifina ingyenes, üzemeltetett MCP-szerverén keresztül olvassa, amely a következőket adja hozzá:
 
-- `get_law_on_date` és `get_law_history`: egy rendelkezés a múltbeli dátumon érvényes szövegében, és az, hogy mi módosította, bármely olyan országra, amely szerepel a Lexifina nyilvántartásában.
+- `get_law_on_date` és `get_law_history`: egy rendelkezés a múltbeli dátumon érvényes szövegében, és az, hogy mi módosította, bármely olyan országra, amely szerepel a Lexifina nyilvántartásában. Abban a 13 országban, ahol a `list_jurisdictions` a „Past dates” feliratot mutatja, a jogszabály-eszközök `date` argumentuma ehelyett a hivatalos változatot adja (Új-Zéland esetében csak a saját kulcsával).
 - 86 további ország és terület (például Ghána, Kenya, Srí Lanka, Kazahsztán, Oroszország, Dél-Korea, Belgium, Litvánia, Ukrajna, Malajzia, Thaiföld, Szaúd-Arábia) a négy jogszabály-eszközön keresztül. Csak jogszabályok, ítélkezési gyakorlat nincs. A lefedettség országonként nagyon eltér (Kenya nemzeti nyilvántartása 9 törvényt tartalmaz); a `list_jurisdictions` megmutatja, mit tartalmaz az egyes ország. Ezeket külön írjuk le, az élő, hivatalos lefedettséggel rendelkező 130 joghatóságtól elkülönítve. India a 130 közé tartozik (a Legfelsőbb Bíróság határozatai élőben), törvényei pedig szintén a Lexifina nyilvántartásából származnak.
 
 A Lexifina nem a hivatalos kiadó, nyilvántartása pedig nem élő. A Lexifina időnként újraellenőrzi az egyes országokat a hivatalos forrásukkal szemben. Minden válasz, amelyet tőle kap, a Lexifinát nevezi meg forrásként, hivatkozik a hivatalos kiadó oldalára, és megmondja, meddig terjed a nyilvántartás. Mielőtt hagyatkozna rá, ellenőrizze a hivatalos szöveget.

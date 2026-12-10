@@ -55,6 +55,8 @@ etenn. Yon kle pa chanje sa; se sèlman pèmisyon piblikatè a ki chanje l (apre
 
 ## Kote vèsyon ansyen yo ak peyi siplemantè yo soti?
 
+Nan 13 peyi, vèsyon ansyen yo soti nan editè ofisyèl la: Ostrali, Otrich, Espay, Japon, Frans, Peyba, Slovaki, Brezil, Wayòm Ini, Nouvèl Zeland, Kosta Rika, Albani ak Trinite ak Tobago. Pase `date` bay `get_legislation_provision`, `get_legislation_text` oswa `get_legislation_toc`; repons lan site vèsyon an ak dat li te an vigè yo. Nouvèl Zelann mande pwòp kle gratis ou (gade KEYS.md). Albani ak Trinite ak Tobago kenbe kopi enstantane, kidonk yon amannman ki pi resan ka manke. Toupatou ankò, vèsyon ansyen yo soti nan Lexifina.
+
 Soti nan [Lexifina](https://github.com/lexifina/global-law), ki kenbe lwa anviron 200 peyi kòm istwa git: chak chanjman se yon commit ki date jou li te pran efè a. Fontes li l atravè sèvè gratis Lexifina a. De zouti sèvi ak li: `get_law_on_date` (yon dispozisyon jan li te an vigè nan yon dat, menm nan tan pase a, ak lwa ki te dènyèman chanje l) ak `get_law_history` (chak lwa ki chanje yon dispozisyon, oswa chanjman mo pa mo ant de dat). Fontes li tou 86 lòt peyi ak teritwa konsa, pou lejislasyon sèlman (pa egzanp Ghana, Kenya, Sri Lanka, Kazakhstan, Larisi, Kore di Sid, Bèlj, Lityani, Ikrèn, Malezi, Tayilann ak Arabi Sawdit). Yo separe de 130 adaptè ki gen kouvèti ofisyèl an dirèk, e kouvèti pa peyi varye anpil (dosye nasyonal Kenya a gen 9 lwa). Lwa India yo tou soti nan dosye Lexifina a, paske kondisyon India Code yo entèdi aksè otomatik; jijman Tribinal Siprèm li yo an dirèk.
 
 Lexifina se pa editè ofisyèl la, e dosye li a pa an dirèk: Lexifina verifye chak peyi de tan zan tan. Chak repons site Lexifina kòm sous, bay lyen paj editè ofisyèl la, epi di jiska ki kote dosye a ale.

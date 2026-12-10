@@ -16,8 +16,8 @@
 Fontes se yon sèvè MCP gratis ak sous louvri. Li pèmèt aplikasyon IA ou **chèche desizyon tribinal ak
 lejislasyon an dirèk sou sit entènèt gouvènman ak tribinal yo** nan 130 jiridiksyon ak tribinal
 entènasyonal. Chak rezilta gen yon lyen ki mennen nan orijinal la. Li ka montre tou yon lwa jan li te ye
-nan yon dat ki pase, epi li ka li lejislasyon nan 86 lòt peyi ankò, soti nan dosye Lexifina a (se pa editè
-ofisyèl la). Se yon sèvè Model Context Protocol (MCP) estanda, kidonk li mache nan nenpòt aplikasyon ki ka fè
+nan yon dat ki pase, soti nan editè ofisyèl la nan 13 peyi ak soti nan dosye Lexifina a (se pa editè
+ofisyèl la) lòt kote, epi li ka li lejislasyon nan 86 lòt peyi ankò atravè Lexifina. Se yon sèvè Model Context Protocol (MCP) estanda, kidonk li mache nan nenpòt aplikasyon ki ka fè
 yon sèvè MCP lokal mache: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio ak lòt ankò.
 
@@ -135,7 +135,7 @@ Kèk sous bezwen yon kle gratis: gade [KEYS.md](KEYS.md). Nouvèl Zelann disponi
 
 [Lexifina](https://github.com/lexifina/global-law) kenbe lwa anviron 200 peyi kòm istwa git: chak chanjman se yon commit ki date jou li te pran efè a. Fontes li l atravè sèvè MCP gratis ki an liy Lexifina a (`https://global-law.lexifina.com/mcp`), ki ajoute:
 
-- `get_law_on_date` ak `get_law_history`: yon dispozisyon jan li te an vigè nan yon dat ki pase, ak sa ki chanje l, pou nenpòt peyi ki nan dosye Lexifina a.
+- `get_law_on_date` ak `get_law_history`: yon dispozisyon jan li te an vigè nan yon dat ki pase, ak sa ki chanje l, pou nenpòt peyi ki nan dosye Lexifina a. Nan 13 peyi kote `list_jurisdictions` montre "Past dates", agiman `date` zouti lejislasyon yo bay vèsyon ofisyèl la olye de sa (Nouvèl Zelann sèlman ak pwòp kle ou).
 - 86 lòt peyi ak teritwa (pa egzanp Ghana, Kenya, Sri Lanka, Kazakhstan, Larisi, Kore di Sid, Bèlj, Lityani, Ikrèn, Malezi, Tayilann, Arabi Sawdit) atravè kat zouti lejislasyon yo. Lejislasyon sèlman, pa gen jirisprudans. Kouvèti pa peyi varye anpil (dosye nasyonal Kenya a gen 9 lwa); `list_jurisdictions` montre sa chak peyi genyen. Yo dekri yo separeman de 130 jiridiksyon ak kouvèti ofisyèl an dirèk la. India fè pati de 130 sa yo (jijman Tribinal Siprèm yo, an dirèk), e lwa li yo tou soti nan dosye Lexifina a.
 
 Lexifina se pa editè ofisyèl la, e dosye li a pa an dirèk. Lexifina verifye chak peyi kont sous ofisyèl li a de tan zan tan. Chak repons ki soti nan Lexifina site Lexifina kòm sous, bay lyen paj editè ofisyèl la, epi di jiska ki pwen dosye a ale. Verifye tèks ofisyèl la anvan ou konte sou li.

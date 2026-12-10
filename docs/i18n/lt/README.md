@@ -16,8 +16,9 @@
 Fontes yra nemokamas atvirojo kodo MCP serveris. Jis leidžia jūsų DI programai **tiesiogiai
 ieškoti teismų sprendimų ir teisės aktų valstybės institucijų ir teismų svetainėse** 130 jurisdikcijose
 ir tarptautiniuose teismuose. Kiekvienas rezultatas pateikia nuorodą į originalą. Jis taip pat gali
-parodyti įstatymo redakciją, galiojusią praeities datai, ir skaityti teisės aktus dar iš 86 valstybių
-iš Lexifina duomenų rinkinio (ne oficialaus leidėjo). Tai standartinis Model Context Protocol (MCP)
+parodyti įstatymo redakciją, galiojusią praeities datai, 13 šalių – iš oficialaus leidėjo, o kitur –
+iš Lexifina duomenų rinkinio (ne oficialaus leidėjo), ir skaityti teisės aktus dar iš 86 valstybių
+per Lexifina. Tai standartinis Model Context Protocol (MCP)
 serveris, todėl jis veikia bet kurioje programoje, galinčioje paleisti vietinį MCP serverį: Claude
 Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed,
 LM Studio ir kitose.
@@ -147,6 +148,8 @@ nemokamą Lexifina talpinamą MCP serverį (`https://global-law.lexifina.com/mcp
 
 - `get_law_on_date` ir `get_law_history`: nuostata, galiojusi praeities dieną, ir tai, kas ją
   pakeitė, bet kurios šalies, esančios Lexifina duomenų rinkinyje.
+  13 šalių, kuriose `list_jurisdictions` rodo „Past dates“, teisės aktų įrankių argumentas `date`
+  vietoj to pateikia oficialią redakciją (Naująją Zelandiją – tik su jūsų pačių raktu).
 - dar 86 šalis ir teritorija (pavyzdžiui, Gana, Kenija, Šri Lanka, Kazachstanas, Rusija,
   Pietų Korėja, Belgija, Lietuva, Ukraina, Malaizija, Tailandas, Saudo Arabija) per keturis teisės
   aktų įrankius. Tik teisės aktai, be teismų praktikos. Aprėptis kiekvienoje šalyje labai skiriasi

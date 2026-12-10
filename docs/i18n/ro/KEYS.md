@@ -110,7 +110,7 @@ Pe scurt:
 - Cheia este personală: nu o împărtășiți niciodată și nu o includeți în software pentru alții.
 - Limita este de 10.000 de cereri pe zi, pe cheie (se resetează la miezul nopții, ora Noii Zeelande), și 2.000 de cereri pe adresă IP în 5 minute.
 - Legislația secundară publicată de o agenție (nu de PCO) provine de la un serviciu pilot și poate fi inexactă sau incompletă (clauza 8). Fontes listează aceste instrumente cu linkurile lor. Fontes citește unul doar când textul este pe legislation.govt.nz, și spune acest lucru împreună cu avertismentul; când textul este pe site-ul propriu al agenției, afișează linkurile și nu îl citește.
-- Fontes citește cea mai nouă versiune a unei legi. Versiunile anterioare (`get_law_on_date`, `get_law_history`) provin în continuare din registrul legii al Lexifina.
+- Cu cheia, Fontes citește și versiunile anterioare de pe site-ul oficial: transmiteți `date` către `get_legislation_provision`, `get_legislation_text` sau `get_legislation_toc`. `get_law_on_date` și `get_law_history` folosesc în continuare registrul Lexifina.
 - Cheia este trimisă doar către `api.legislation.govt.nz` și `www.legislation.govt.nz`, într-un antet, prin https. Nu este trimisă niciunei alte adrese, nici după o redirecționare.
 
 ## New York: Open Legislation (gratuit)

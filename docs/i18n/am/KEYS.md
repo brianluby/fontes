@@ -108,7 +108,7 @@ CourtListener የሚተዳደረው ከ2010 ጀምሮ የአሜሪካ ፍርድ 
 - ቁልፉ የእርስዎ ግላዊ ነው፦ በጭራሽ አያጋሩት፣ ለሌሎች ሶፍትዌሮችም አያካትቱት።
 - ገደቡ በቁልፍ በቀን 10,000 ጥያቄዎች ነው (በኒውዚላንድ ሰዓት እኩለ ሌሊት ዳግም ይጀምራል)፣ እና በ IP አድራሻ በ5 ደቂቃ 2,000 ጥያቄዎች።
 - በኤጀንሲ (በPCO ያልሆነ) የታተመ ሁለተኛ ደረጃ ሕግ ከሙከራ አገልግሎት የመጣ ነው፣ ትክክል ያልሆነ ወይም ያልተሟላ ሊሆን ይችላል (clause 8)። Fontes እንዲህ ያሉ ሰነዶችን ከሊንካቸው ጋር ይዘረዝራል። ጽሑፉ legislation.govt.nz ላይ ሲሆን ብቻ ያነባል፣ ይህንንም በማስጠንቀቂያው ይናገራል፤ ጽሑፉ የኤጀንሲው የራሱ ድረ ገጽ ላይ ከሆነ ሊንኮቹን ያሳያል እንጂ አያነብም።
-- Fontes የሕጉን አዲሱን ቅጂ ያነባል። የቀድሞ ቅጆች (`get_law_on_date`, `get_law_history`) አሁንም ከ Lexifina መዝገብ ይመጣሉ።
+- በቁልፉ፣ Fontes የቀድሞ ቅጆችንም ከይፋዊው ድረ ገጽ ያነባል፦ `date` ን ወደ `get_legislation_provision`፣ `get_legislation_text` ወይም `get_legislation_toc` ያስተላልፉ። `get_law_on_date` እና `get_law_history` አሁንም የ Lexifina መዝገብን ይጠቀማሉ።
 - ቁልፉ የሚላከው ወደ `api.legislation.govt.nz` እና `www.legislation.govt.nz` ብቻ ነው፣ በጥያቄ ራስጌ (header)፣ በ https። ድጋሚ መምራት (redirect) ቢኖርም ወደ ሌላ አድራሻ አይላክም።
 
 ## ኒውዮርክ፦ Open Legislation (ነፃ)

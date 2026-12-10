@@ -109,7 +109,7 @@ CourtListener 由 [Free Law Project](https://free.law) 运营，这是一家非�
 - 密钥只属于您个人：请勿分享，也不要将其与供他人使用的软件捆绑。
 - 每个密钥每天限 10,000 次请求（新西兰时间午夜重置），每个 IP 地址 5 分钟内限 2,000 次请求。
 - 由机构（而非 PCO）发布的次级立法来自试点服务，可能不准确或不完整（第 8 条）。Fontes 会列出此类文件及其链接。只有当文本位于 legislation.govt.nz 上时才会读取，并附带警告；当文本位于机构自己的网站上时，它只显示链接，不予读取。
-- Fontes 读取法律的最新版本。旧版本（`get_law_on_date`、`get_law_history`）仍从 Lexifina 的记录获取。
+- 有了密钥，Fontes 也会从官方网站读取旧版本：将 `date` 传给 `get_legislation_provision`、`get_legislation_text` 或 `get_legislation_toc`。`get_law_on_date` 和 `get_law_history` 仍使用 Lexifina 的记录。
 - 密钥仅通过 https 以请求头的形式发送至 `api.legislation.govt.nz` 和 `www.legislation.govt.nz`。即使经过重定向，也不会发送到其他地址。
 
 ## 纽约：Open Legislation（免费）

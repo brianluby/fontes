@@ -60,6 +60,13 @@ buni faqat nashriyotchining ruxsati oʻzgartiradi (unda `WLM_PERMITTED=<codes>` 
 
 ## Oʻtgan versiyalar va qoʻshimcha mamlakatlar qayerdan keladi?
 
+13 ta mamlakatda oʻtgan versiyalar rasmiy nashriyotchidan keladi: Avstraliya, Avstriya, Ispaniya,
+Yaponiya, Fransiya, Niderlandiya, Slovakiya, Braziliya, Buyuk Britaniya, Yangi Zelandiya, Kosta-
+Rika, Albaniya va Trinidad va Tobago. `get_legislation_provision`, `get_legislation_text` yoki
+`get_legislation_toc` ga `date` bering; javob versiyani va u kuchda boʻlgan sanalarni nomlaydi. Yangi Zelandiya uchun oʻzingizning bepul kalitingiz kerak (KEYS.md ga qarang).
+Albaniya va Trinidad va Tobago oniy nusxalarni saqlaydi, shuning uchun keyingi bir oʻzgartirish
+yetishmasligi mumkin. Boshqa hamma joyda oʻtgan versiyalar Lexifina’dan keladi.
+
 [Lexifina](https://github.com/lexifina/global-law) taxminan 200 mamlakat qonunchiligini git tarixi
 sifatida saqlaydi: har bir oʻzgarish kuchga kirgan kunga qoʻyilgan commit sifatida yoziladi. Fontes
 uni Lexifina’ning bepul xostlangan serveri orqali oʻqiydi. Ikkita vosita undan foydalanadi:

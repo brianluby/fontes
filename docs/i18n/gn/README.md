@@ -16,8 +16,9 @@
 Fontes ha'e peteĩ servidor MCP ojeheja ndaipórigui ha código abierto. Oheja nde aplicación IA-pe
 **oheka tribunalkuéra sentencia ha léikuéra ko'ag̃aite gobierno ha tribunalkuéra sitio
 web-pe** 130 jurisdicción ha tribunal tetã ojoapytegua-pe. Opaite mbohovái ojoaju pe
-original rehe. Ojehechauka avei mba'éichapa léi oiko peteĩ ára ymaguare-pe, ha oheka léi 86
-ambue tetãgui, Lexifina rehegua registro-gui (ndaha'éi ypykue oficial). Ha'e peteĩ servidor
+original rehe. Ojehechauka avei mba'éichapa léi oiko peteĩ ára ymaguare-pe, 13 tetãme ypykue oficial-gui
+ha ambue tetãme Lexifina rehegua registro-gui (ndaha'éi ypykue oficial), ha oheka léi 86 ambue tetãgui
+Lexifina rupi. Ha'e peteĩ servidor
 Model Context Protocol (MCP) estándar, upévare oiko oimeraẽ aplicación ikatúvape omboguata
 peteĩ servidor MCP local: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub
 Copilot), Gemini CLI, Windsurf, Zed, LM Studio ha hetave.
@@ -140,7 +141,7 @@ Oĩ ypykue oikotevẽva peteĩ clave reigua: ehecha [KEYS.md](KEYS.md). Nueva Ze
 
 [Lexifina](https://github.com/lexifina/global-law) oguereko 200 aproximadamente tetã léi git historia-pe: peteĩteĩ oñemoambue ha'e peteĩ commit, ha'e árape oiko vove. Fontes oheka chupe Lexifina rehegua servidor MCP ndaipórigui (`https://global-law.lexifina.com/mcp`), ha ome'ẽ avei:
 
-- `get_law_on_date` ha `get_law_history`: peteĩ provisión oiko vove peteĩ ára ymaguare-pe, ha mba'e léi oñemoambue, opaite tetã Lexifina rehegua registro-pe.
+- `get_law_on_date` ha `get_law_history`: peteĩ provisión oiko vove peteĩ ára ymaguare-pe, ha mba'e léi oñemoambue, opaite tetã Lexifina rehegua registro-pe. 13 tetãme `list_jurisdictions` ohechaukahápe "Past dates", `date` argumento léi tembiporu-kuéra rehegua ome'ẽ upépe versión oficial (Nueva Zelanda añoite nde clave-pe).
 - 86 ambue tetã ha teritorio (techapyrãramo Ghana, Kenya, Sri Lanka, Kazajistán, Rusia, Corea del Sur, Bélgica, Lituania, Ucrania, Malasia, Tailandia, Arabia Saudita) cuatro léi tembiporu rupive. Léi añoite, jurisprudencia'ỹre. Peteĩteĩ tetã cobertura heta iñambue (Kenya tetã registro-pe oguereko 9 acta); `list_jurisdictions` ohechauka mba'e oguereko peteĩteĩ. Ojehai separado 130 jurisdicción ko'ag̃aite ypykue oficial cobertura-gui. India ha'e peteĩ upe 130-gui (Corte Suprema sentencia, ko'ag̃aite), ha iléi avei oheka Lexifina rehegua registro-gui.
 
 Lexifina ndaha'éi ypykue oficial, ha iregistro ndaha'éi ko'ag̃aite. Lexifina oñemoañete peteĩteĩ tetã ypykue oficial-pe jeyhápe. Opaite mbohovái Lexifina-gui he'i Lexifina ypykue ramo, ojoaju ypykue oficial editor-pe ha he'i mba'éichapa registro oguerohóva. Ehecha ypykue oficial texto jerovia mboyve.
@@ -348,9 +349,9 @@ OFF = ypykue condicionkuéra oikotevẽ operador permiso, upévare oĩ mbogue ij
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Tribunal sentencia jeheka jehaipy opaitépe. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Peteĩ sentencia markdown-icha (nl: ECLI; gb: neutral citation térã slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Eheka léi / acta / instrumento. |
-| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Peteĩ léi estructura, disposición téra reheve. Ko `date`-pe, upe ára oĩva jurídico oficial rehegua, `list_jurisdictions` ohechaukáva "Past dates". |
-| `get_legislation_provision(jurisdiction, id, provision, date?)` | Peteĩ artículo / sección / reglamento. Ko `date` (YYYY-MM-DD)-pe, upe ára oĩva texto oficial, `list_jurisdictions` ohechaukáva "Past dates". |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Jehaipy consolidado opaite, rogue rogue. Ko `date`-pe, upe ára oĩva texto oficial, `list_jurisdictions` ohechaukáva "Past dates". |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Peteĩ léi estructura, disposición téra reheve. Ko `date`-pe, upe ára vigor-pe oĩva jurídico oficial rehegua, umi tenda `list_jurisdictions` ohechaukahápe "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Peteĩ artículo / sección / reglamento. Ko `date` (YYYY-MM-DD)-pe, upe ára vigor-pe oĩva texto oficial, umi tenda `list_jurisdictions` ohechaukahápe "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Jehaipy consolidado opaite, rogue rogue. Ko `date`-pe, upe ára vigor-pe oĩva texto oficial, umi tenda `list_jurisdictions` ohechaukahápe "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Peteĩ provisión texto oiko peteĩ árape (ymaguarégui avei), ha upe léi oñemoambuevéva. Ombohovái citación térã ruta, techapyrãramo "Art. 1 GG". Lexifina rehegua registro-gui (ndaha'éi ypykue oficial). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Peteĩ provisión oñemoambue vaekue opaite léi, térã mokõi árape apytépe ñe'ẽ ñe'ẽ ñemoambue. Lexifina rehegua registro-gui (ndaha'éi ypykue oficial). |
 | `report_bug(note?)` | Ombosako'i peteĩ jejavy marandu Fontes rehegua. Rehecha raẽ; oñemondo remoneĩ ramo añoite. Ehecha [PRIVACY.md](PRIVACY.md). |

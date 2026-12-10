@@ -16,7 +16,8 @@
 Fontes je besplatan MCP poslužitelj otvorenog koda. Omogućuje vašoj AI aplikaciji da **pretražuje
 sudske odluke i propise uživo na mrežnim stranicama državnih tijela i sudova** u 130 jurisdikcija i
 međunarodnih sudova. Svaki rezultat sadrži poveznicu na izvornik. Može i prikazati zakon kakav je bio na
-prošli datum te čitati propise iz još 86 države, iz Lexifinina zapisa (nije službeni izdavač). To je
+prošli datum, od službenog izdavača u 13 država i iz Lexifinina zapisa (nije službeni izdavač) drugdje,
+te čitati propise iz još 86 država putem Lexifine. To je
 standardni Model Context Protocol (MCP) poslužitelj, pa radi u svakoj aplikaciji koja može pokrenuti lokalni
 MCP poslužitelj: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio i drugima.
@@ -142,6 +143,8 @@ hostiranog MCP poslužitelja (`https://global-law.lexifina.com/mcp`), koji dodaj
 
 - `get_law_on_date` i `get_law_history`: odredba kakva je bila na snazi na prošli datum i što ju je
   izmijenilo, za bilo koju državu u Lexifininu zapisu.
+  U 13 država u kojima `list_jurisdictions` prikazuje „Past dates”, argument `date` alata za propise
+  umjesto toga daje službenu verziju (Novi Zeland samo uz vaš vlastiti ključ).
 - 86 dodatnih država i teritorija (na primjer Ganu, Keniju, Šri Lanku, Kazahstan, Rusiju, Južnu
   Koreju, Belgiju, Litvu, Ukrajinu, Malezija, Tajland, Saudijsku Arabiju) kroz četiri alata za propise.
   Samo propisi, bez sudske prakse. Obuhvat po državi jako varira (nacionalni zapis Kenije sadrži 9

@@ -58,6 +58,13 @@ jen povolení vydavatele (pak nastavte `WLM_PERMITTED=<codes>`).
 
 ## Odkud pocházejí minulé verze a další země?
 
+Ve 13 zemích pocházejí minulé verze od oficiálního vydavatele: Austrálie, Rakousko, Španělsko,
+Japonsko, Francie, Nizozemsko, Slovensko, Brazílie, Spojené království, Nový Zéland, Kostarika,
+Albánie a Trinidad a Tobago. Zadejte `date` u `get_legislation_provision`, `get_legislation_text`
+nebo `get_legislation_toc`; odpověď uvádí verzi a data, kdy byla v platnosti. Nový Zéland potřebuje váš vlastní bezplatný klíč (viz KEYS.md). Albánie a Trinidad a
+Tobago uchovávají snímky, takže pozdější novela může chybět. Jinde pocházejí minulé verze z
+Lexifina.
+
 Z [Lexifina](https://github.com/lexifina/global-law), který vede právo asi 200 zemí jako historii
 v gitu: každá změna je commit datovaný dnem, kdy nabyla účinnosti. Fontes ho čte přes bezplatný
 hostovaný server Lexifina. Dva nástroje ho používají: `get_law_on_date` (ustanovení v podobě

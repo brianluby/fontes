@@ -61,6 +61,8 @@ näischt; just d'Erlaabnes vum Editeur mécht dat (setzt dann `WLM_PERMITTED=<co
 
 ## Vu wou kommen déi vergaangen Versiounen an déi extra Länner?
 
+A 13 Länner kommen déi vergaangen Versiounen vum offiziellen Editeur: Australien, Éisträich, Spuenien, Japan, Frankräich, Nidderlanden, Slowakei, Brasilien, Vereenegt Kinnekräich, Neiseeland, Costa Rica, Albanien an Trinidad an Tobago. Gitt `date` un `get_legislation_provision`, `get_legislation_text` oder `get_legislation_toc`; d'Äntwert nennt d'Versioun an d'Datumer, un deenen se a Kraaft war. Neiseeland brauch Äre eegene gratis Schlëssel (kuckt KEYS.md). Albanien an Trinidad an Tobago halen Schnappschëss, dofir kann eng méi spéit Ännerung feelen. Anzwousch anescht kommen déi vergaangen Versiounen vu Lexifina.
+
 Vun [Lexifina](https://github.com/lexifina/global-law), deen d'Gesetzgebung vu ronn 200 Länner als
 Git-Versiounsgeschicht hält: all Ännerung ass en Commit, datéiert op de Dag, un deem se a Kraaft
 getrueden ass. Fontes liest se iwwer de gratis gehuustene Server vu Lexifina. Zwee Tools benotzen

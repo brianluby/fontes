@@ -73,6 +73,12 @@ whakaritea te `WLM_PERMITTED=<codes>`).
 
 ## He aha te pūtake o ngā putanga o mua me ngā whenua atu anō?
 
+I ngā whenua e 13, nā te kaiwhakaputa whaimana ngā putanga o mua: Ahitereiria, Ōtereiria, Peina, Hapani, Wīwī,
+Hōrana, Horowākia, Parahi, Te Kīngitanga Kotahi, Aotearoa, Kōta Rika, Albania me Trinidad me Tobago. Tukuna te
+`date` ki `get_legislation_provision`, `get_legislation_text` rānei `get_legislation_toc`; ka whakaingoatia e te
+whakautu te putanga me ngā rā i whai mana ai. Me whai kī utu kore tāu ake a Aotearoa (tirohia KEYS.md). Ka pupuri a Albania me Trinidad me Tobago i ngā tīwhanga (snapshots),
+nō reira tērā pea kāore he whakatika o muri mai. I ngā wāhi katoa atu, nā Lexifina ngā putanga o mua.
+
 Nā [Lexifina](https://github.com/lexifina/global-law), ka pupuri ia i te ture o tata ki te 200 whenua hei hitori
 git: he commit ia huringa, he rā tōna i tīmata ai te ture. Ka pānuitia e Fontes mā tana tūmau utu kore, tūmau
 hosting. E rua ngā mahi e whakamahi ana: `get_law_on_date` (tētahi kupu e mana ana i tētahi rā, ngā rā o mua anō,

@@ -60,6 +60,13 @@ mijenja samo dozvola izdavača (tada postavite `WLM_PERMITTED=<codes>`).
 
 ## Odakle dolaze prethodne verzije i dodatne zemlje?
 
+U 13 zemalja prethodne verzije dolaze od zvaničnog izdavača: Australija, Austrija, Španija, Japan,
+Francuska, Nizozemska, Slovačka, Brazil, Ujedinjeno Kraljevstvo, Novi Zeland, Kostarika, Albanija i
+Trinidad i Tobago. Proslijedite `date` u `get_legislation_provision`, `get_legislation_text` ili
+`get_legislation_toc`; odgovor navodi verziju i datume u kojima je bila na snazi. Novom Zelandu je potreban vaš vlastiti besplatni ključ (vidi KEYS.md). Albanija i
+Trinidad i Tobago čuvaju snimke (snapshots), pa kasnija izmjena može nedostajati. Svuda drugdje
+prethodne verzije dolaze iz Lexifina.
+
 Iz [Lexifina](https://github.com/lexifina/global-law), koji čuva zakone oko 200 zemalja kao git historiju:
 svaka izmjena je commit datiran danom kada je stupila na snagu. Fontes ih čita preko besplatnog hostovanog
 servera Lexifina. Dva alata to koriste: `get_law_on_date` (odredba onakva kakva je važila na datum, i prošli

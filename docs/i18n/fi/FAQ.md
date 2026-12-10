@@ -58,6 +58,13 @@ julkaisijan lupa muuttaa (aseta silloin `WLM_PERMITTED=<codes>`).
 
 ## Mistä lakien aiemmat versiot ja lisämaat tulevat?
 
+13 maassa aiemmat versiot tulevat virallisesta julkaisijasta: Australia, Itävalta, Espanja, Japani,
+Ranska, Alankomaat, Slovakia, Brasilia, Yhdistynyt kuningaskunta, Uusi-Seelanti, Costa Rica, Albania
+sekä Trinidad ja Tobago. Anna `date` työkalulle `get_legislation_provision`, `get_legislation_text`
+tai `get_legislation_toc`; vastaus nimeää version ja päivämäärät, joina se oli voimassa. Uusi-Seelanti tarvitsee oman maksuttoman avaimesi (katso KEYS.md). Albania
+sekä Trinidad ja Tobago pitävät tilannekuvia, joten myöhempi muutos voi puuttua. Kaikkialla muualla
+aiemmat versiot tulevat Lexifinasta.
+
 Ne tulevat [Lexifinasta](https://github.com/lexifina/global-law), joka ylläpitää noin 200 maan lakia git-historiana: jokainen muutos on commit,
 joka on päivätty sinä päivänä, jona muutos astui voimaan. Fontes lukee sitä Lexifinan maksuttoman isännöidyn palvelimen kautta.
 Kaksi työkalua käyttää sitä: `get_law_on_date` (säännös voimassa olevana päivänä, myös menneenä, ja laki, joka sitä viimeksi muutti)

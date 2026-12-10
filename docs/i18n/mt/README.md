@@ -16,8 +16,9 @@
 Fontes huwa server MCP b'xejn u b'kodiċi miftuħ (open source). Jippermetti lill-app tal-AI tiegħek
 **tfittex deċiżjonijiet tal-qorti u leġiżlazzjoni direttament fuq is-siti web tal-gvern u tal-qrati**
 f'130 ġurisdizzjoni u qorti internazzjonali. Kull riżultat għandu link għall-oriġinal. Jista' wkoll juri
-liġi kif kienet f'data passata, u jaqra leġiżlazzjoni minn 86 pajjiż ieħor, mir-rekord ta' Lexifina (mhux
-il-pubblikatur uffiċjali). Huwa server standard tal-Model Context Protocol (MCP), għalhekk jaħdem fi kwalunkwe
+liġi kif kienet f'data passata, mill-pubblikatur uffiċjali f'13-il pajjiż u mir-rekord ta' Lexifina
+(mhux il-pubblikatur uffiċjali) x'imkien ieħor, u jaqra leġiżlazzjoni minn 86 pajjiż ieħor permezz ta'
+Lexifina. Huwa server standard tal-Model Context Protocol (MCP), għalhekk jaħdem fi kwalunkwe
 app li tista' tħaddem server MCP lokali: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub
 Copilot), Gemini CLI, Windsurf, Zed, LM Studio u oħrajn.
 
@@ -140,7 +141,7 @@ Xi sorsi jeħtieġu ċavetta b'xejn: ara [KEYS.md](KEYS.md). New Zealand taħdem
 ### Verżjonijiet preċedenti u aktar pajjiżi, minn Lexifina
 
 [Lexifina](https://github.com/lexifina/global-law) iżomm il-liġi ta' madwar 200 pajjiż bħala storja ta' git: kull bidla hija commit datat bil-jum li daħlet fis-seħħ. Fontes jaqraha permezz tas-server b'xejn ospitat ta' Lexifina (`https://global-law.lexifina.com/mcp`), li jżid:
-- `get_law_on_date` u `get_law_history`: dispożizzjoni kif kienet fis-seħħ f'data passata, u l-liġi li l-aħħar biddlitha, għal kwalunkwe pajjiż fir-rekord ta' Lexifina.
+- `get_law_on_date` u `get_law_history`: dispożizzjoni kif kienet fis-seħħ f'data passata, u l-liġi li l-aħħar biddlitha, għal kwalunkwe pajjiż fir-rekord ta' Lexifina. Fit-13-il pajjiż fejn `list_jurisdictions` juri "Past dates", l-argument `date` tal-għodod tal-leġiżlazzjoni jagħti l-verżjoni uffiċjali minflok (New Zealand biss bil-kjavi tiegħek stess).
 - 86 pajjiż u territorju ieħor (per eżempju il-Ghana, il-Kenja, is-Sri Lanka, il-Każakistan, ir-Russja, il-Korea t'Isfel, il-Belġju, il-Litwanja, l-Ukraina, il-Malasja, it-Tajlandja u l-Arabja Sawdija) permezz tal-erba' għodod tal-leġiżlazzjoni. Leġiżlazzjoni biss, l-ebda ġurisprudenza. Il-kopertura għal kull pajjiż tvarja ħafna (ir-rekord nazzjonali tal-Kenja fih 9 atti); `list_jurisdictions` juri x'fih kull wieħed. Dawn huma deskritti separatament mill-130 ġurisdizzjoni b'kopertura uffiċjali ħajja. L-Indja hija waħda minn dawk il-130 (sentenzi tal-Qorti Suprema, ħajjin), u l-Atti tagħha jinqraw ukoll mir-rekord ta' Lexifina.
 
 Lexifina mhix il-pubblikatur uffiċjali, u r-rekord tagħha mhuwiex ħaj. Lexifina tiċċekkja kull pajjiż kontra s-sors uffiċjali tiegħu minn żmien għal żmien. Kull tweġiba minnha ssemmi lil Lexifina bħala s-sors, torbot il-paġna tal-pubblikatur uffiċjali u tgħid sa liema punt jasal ir-rekord. Iċċekkja t-test uffiċjali qabel ma tistrieħ fuqu.

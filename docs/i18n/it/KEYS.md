@@ -117,7 +117,7 @@ Condizioni, in breve:
 - La chiave è personale: non la condivida mai e non la includa in software destinati ad altri.
 - Il limite è di 10.000 richieste al giorno per chiave (si azzera a mezzanotte, ora della Nuova Zelanda), e 2.000 richieste per indirizzo IP in 5 minuti.
 - La normativa secondaria pubblicata da un'agenzia (non dal PCO) proviene da un servizio pilota e può essere inesatta o incompleta (clausola 8). Fontes elenca tali strumenti con i loro link. Ne legge il testo solo quando è su legislation.govt.nz, e lo dichiara con l'avviso; quando il testo è sul sito dell'agenzia, mostra i link e non lo legge.
-- Fontes legge la versione più recente di una legge. Le versioni passate (`get_law_on_date`, `get_law_history`) provengono ancora dalla raccolta di Lexifina.
+- Con la chiave, Fontes legge anche le versioni passate dal sito ufficiale: passi `date` a `get_legislation_provision`, `get_legislation_text` o `get_legislation_toc`. `get_law_on_date` e `get_law_history` usano ancora la raccolta di Lexifina.
 - La chiave viene inviata solo a `api.legislation.govt.nz` e `www.legislation.govt.nz`, in un'intestazione, via https. Non viene inviata a nessun altro indirizzo, nemmeno dopo un reindirizzamento.
 
 ## New York: Open Legislation (gratuita)

@@ -118,7 +118,7 @@ Téarmaí, go hachomair:
 - Is pearsanta an eochair duit: ná roinn riamh í, agus ná tabhair í le bogearraí do dhaoine eile.
 - Is é an teorainn 10,000 iarratas in aghaidh an lae in aghaidh na heochrach (athshocraítear ag meán oíche, am na Nua-Shéalainne), agus 2,000 iarratas in aghaidh seoladh IP i gceann 5 nóiméad.
 - Tagann reachtaíocht fho-dhlíthiúil a fhoilsíonn gníomhaireacht (ní an PCO) ó sheirbhís phíolótach agus d'fhéadfadh sí a bheith mícheart nó neamhiomlán (clásal 8). Liostálann Fontes na hionstraimí sin lena naisc. Léann sé ceann ach amháin nuair a bhíonn a théacs ar legislation.govt.nz, agus deir sé é sin leis an rabhadh; nuair a bhíonn an téacs ar shuíomh na gníomhaireachta féin, taispeánann sé na naisc agus ní léann sé é.
-- Léann Fontes an leagan is nuaí de dhlí. Tagann leaganacha roimhe seo (`get_law_on_date`, `get_law_history`) fós ó thaifead Lexifina.
+- Leis an eochair, léann Fontes seanleaganacha ón suíomh oifigiúil freisin: cuir `date` chuig `get_legislation_provision`, `get_legislation_text` nó `get_legislation_toc`. Úsáideann `get_law_on_date` agus `get_law_history` taifead Lexifina fós.
 - Ní sheoltar an eochair ach chuig `api.legislation.govt.nz` agus `www.legislation.govt.nz`, i gceanntásc, thar https. Ní sheoltar chuig seoladh ar bith eile í, fiú tar éis athsheolta.
 
 ## Nua-Eabhrac: Open Legislation (saor in aisce)

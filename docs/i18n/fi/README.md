@@ -16,7 +16,7 @@
 Fontes on maksuton avoimen lähdekoodin MCP-palvelin. Sen avulla tekoälysovelluksesi voi **hakea tuomioistuinten
 ratkaisuja ja lainsäädäntöä reaaliajassa viranomaisten ja tuomioistuinten verkkosivustoilta** 130 lainkäyttöalueelta
 ja kansainvälisistä tuomioistuimista. Jokaisessa tuloksessa on linkki alkuperäiseen. Se voi myös näyttää lain sellaisena
-kuin se oli menneenä päivänä, ja lukea lainsäädäntöä 86 muusta maasta Lexifinan tietueesta (ei virallinen julkaisija).
+kuin se oli menneenä päivänä, virallisen julkaisijan antamana 13 maassa ja muualla Lexifinan tietueesta (ei virallinen julkaisija), ja lukea lainsäädäntöä 86 muusta maasta Lexifinan kautta.
 Se on tavallinen Model Context Protocol (MCP) -palvelin, joten se toimii missä tahansa sovelluksessa, joka voi ajaa
 paikallista MCP-palvelinta: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI,
 Windsurf, Zed, LM Studio ja muut.
@@ -145,6 +145,8 @@ kautta (`https://global-law.lexifina.com/mcp`), ja se lisää:
 
 - `get_law_on_date` ja `get_law_history`: säännöksen voimassa oleva sisältö menneenä päivänä ja se, mikä sitä muutti,
   mistä tahansa maasta Lexifinan tietueessa.
+  Niissä 13 maassa, joissa `list_jurisdictions` näyttää ”Past dates” (Uusi-Seelanti vain omalla avaimellasi), lainsäädäntötyökalujen
+  `date`-argumentti antaa sen sijaan virallisen version.
 - 86 muuta maata ja aluetta (esimerkiksi Ghana, Kenia, Sri Lanka, Kazakstan, Venäjä, Etelä-Korea, Belgia,
   Liettua, Ukraina, Malesia, Thaimaa ja Saudi-Arabia) neljän lainsäädäntötyökalun kautta. Vain lainsäädäntöä, ei
   oikeuskäytäntöä. Kattavuus vaihtelee maittain paljon (Kenian kansallisessa tietueessa on 9 lakia); `list_jurisdictions`

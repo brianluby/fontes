@@ -16,7 +16,7 @@
 Fontes är en kostnadsfri MCP-server med öppen källkod. Den låter din AI-app **slå upp domstolsavgöranden och
 lagstiftning direkt på myndigheters och domstolars webbplatser** i 130 jurisdiktioner och internationella
 domstolar. Varje resultat länkar till originalet. Den kan också visa en lag så som den gällde vid ett tidigare
-datum, och läsa lagstiftning från 86 fler länder, från Lexifinas register (inte den officiella utgivaren). Det är en
+datum, från den officiella utgivaren i 13 länder och från Lexifinas register (inte den officiella utgivaren) på andra håll, och läsa lagstiftning från 86 fler länder via Lexifina. Det är en
 standardserver för Model Context Protocol (MCP), så den fungerar i alla appar som kan köra en lokal MCP-server:
 Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub Copilot), Gemini CLI, Windsurf, Zed, LM Studio med flera.
 
@@ -138,7 +138,7 @@ Vissa källor kräver en kostnadsfri nyckel: se [KEYS.md](KEYS.md). Nya Zeeland 
 ### Tidigare versioner och fler länder, från Lexifina
 
 [Lexifina](https://github.com/lexifina/global-law) håller lagen i ungefär 200 länder som git-historik: varje ändring är en commit daterad den dag den trädde i kraft. Fontes läser den via Lexifinas kostnadsfria hostade MCP-server (`https://global-law.lexifina.com/mcp`), som lägger till:
-- `get_law_on_date` och `get_law_history`: en bestämmelse så som den gällde vid ett tidigare datum, och vilken lag som ändrade den, för alla länder i Lexifinas register.
+- `get_law_on_date` och `get_law_history`: en bestämmelse så som den gällde vid ett tidigare datum, och vilken lag som ändrade den, för alla länder i Lexifinas register. I de 13 länder där `list_jurisdictions` visar ”Past dates” ger argumentet `date` i lagstiftningsverktygen i stället den officiella versionen (Nya Zeeland endast med din egen nyckel).
 - 86 fler länder och territorier (till exempel Ghana, Kenya, Sri Lanka, Kazakstan, Ryssland, Sydkorea, Belgien, Litauen, Ukraina, Malaysia, Thailand och Saudiarabien) genom de fyra lagstiftningsverktygen. Enbart lagstiftning, ingen rättspraxis. Täckningen per land varierar mycket (Kenyas nationella register innehåller 9 lagar); `list_jurisdictions` visar vad varje innehåller. De beskrivs separat från de 130 jurisdiktionerna med löpande officiell täckning. Indien är ett av dessa 130 (domar från högsta domstolen, direkt), och dess lagar läses också från Lexifinas register.
 
 Lexifina är inte den officiella utgivaren, och dess register är inte löpande. Lexifina kontrollerar varje land mot sin officiella källa från tid till annan. Varje svar anger Lexifina som källa, länkar till den officiella utgivarens sida och anger hur långt registret når. Kontrollera den officiella texten innan du förlitar dig på den.

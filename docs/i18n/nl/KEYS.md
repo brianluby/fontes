@@ -118,7 +118,7 @@ Kort samengevat:
 - De sleutel is persoonlijk: deel hem nooit, en bundel hem niet met software voor anderen.
 - De limiet is 10.000 verzoeken per dag per sleutel (die wordt om middernacht Nieuw-Zeelandse tijd opnieuw ingesteld), en 2.000 verzoeken per IP-adres in 5 minuten.
 - Secundaire wetgeving die door een overheidsinstantie (niet door het PCO) is gepubliceerd, komt van een proefdienst en kan onjuist of onvolledig zijn (clausule 8). Fontes toont zulke instrumenten met hun links. Fontes leest er een alleen als de tekst op legislation.govt.nz staat, en zegt dat erbij met de waarschuwing; staat de tekst op de eigen site van de instantie, dan toont het alleen de links en leest het niet.
-- Fontes leest de nieuwste versie van een wet. Eerdere versies (`get_law_on_date`, `get_law_history`) komen nog steeds uit de verzameling van Lexifina.
+- Met de sleutel leest Fontes ook eerdere versies van de officiële site: geef `date` mee aan `get_legislation_provision`, `get_legislation_text` of `get_legislation_toc`. `get_law_on_date` en `get_law_history` gebruiken nog steeds de verzameling van Lexifina.
 - De sleutel wordt alleen verstuurd naar `api.legislation.govt.nz` en `www.legislation.govt.nz`, in een header, via https. Hij wordt naar geen enkel ander adres gestuurd, ook niet na een redirect.
 
 ## New York: Open Legislation (gratis)
