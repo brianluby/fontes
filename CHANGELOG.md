@@ -2,7 +2,7 @@
 
 Plain-language notes for each release. Newest first.
 
-## Unreleased
+## 0.1.9 (2026-12-10)
 
 **New**
 
@@ -27,6 +27,11 @@ Plain-language notes for each release. Newest first.
   gives Not found). Costa Rica and Albania give the version whose single date is on or before the date, and say that
   date may not be the day it came into force. Trinidad and Tobago gives the latest "as at" snapshot on or before the
   date, flagged as a snapshot, with the 2015 unofficial update and pre-2004 scans marked.
+
+**Fixed**
+
+- Albania: Fontes said the base texts of the Civil, Penal and Labour codes and the 1998 Constitution are not in the
+  official archive (QBZ). They are, with consolidated versions from 2019. A search for one now names its id.
 
 ## 0.1.8 (2026-12-03)
 

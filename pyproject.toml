@@ -1,6 +1,6 @@
 [project]
 name = "fontes-mcp"
-version = "0.1.8"
+version = "0.1.9"
 description = "Court decisions and legislation from government and court websites in 130 jurisdictions, fetched live, with a link to the original. Past versions of laws and 86 more countries come from Lexifina's record (not the official publisher)."
 dynamic = ["readme"]
 license = "Apache-2.0"
