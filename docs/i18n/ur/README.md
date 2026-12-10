@@ -339,9 +339,9 @@ OFF = ماخذ کی شرائط کے تحت آپریٹر کی اجازت درکا
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | عدالتی فیصلوں میں مکمل متن کی تلاش۔ |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | ایک فیصلہ markdown کی صورت میں (nl: ECLI؛ gb: neutral citation یا slug)۔ |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | قوانین / ایکٹس / instruments تلاش کریں۔ |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | کسی قانون کی ساخت، شقوں کے لیبلز کے ساتھ۔ |
-| `get_legislation_provision(jurisdiction, id, provision)` | ایک آرٹیکل / سیکشن / ضابطہ۔ |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | مکمل یکجا شدہ متن، صفحہ وار۔ |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | کسی قانون کی ساخت، شقوں کے لیبلز کے ساتھ۔ `date` کے ساتھ، اُس تاریخ پر نافذ سرکاری مواد، جہاں `list_jurisdictions` "Past dates" دکھاتا ہے۔ |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | ایک آرٹیکل / سیکشن / ضابطہ۔ `date` (YYYY-MM-DD) کے ساتھ، اُس تاریخ پر نافذ سرکاری متن، جہاں `list_jurisdictions` "Past dates" دکھاتا ہے۔ |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | مکمل یکجا شدہ متن، صفحہ وار۔ `date` کے ساتھ، اُس تاریخ پر نافذ سرکاری متن، جہاں `list_jurisdictions` "Past dates" دکھاتا ہے۔ |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | کسی شق کا متن جس شکل میں کسی تاریخ پر نافذ تھا (ماضی کی تاریخیں بھی)، اور وہ قانون جس نے اسے آخری بار بدلا۔ "Art. 1 GG" جیسا حوالہ یا راستہ لیتا ہے۔ Lexifina کے ریکارڈ سے (سرکاری ناشر سے نہیں)۔ |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | ہر وہ قانون جس نے کسی شق کو بدلا، یا دو تاریخوں کے درمیان لفظ بہ لفظ تبدیلی۔ Lexifina کے ریکارڈ سے (سرکاری ناشر سے نہیں)۔ |
 | `report_bug(note?)` | Fontes کے بارے میں بگ رپورٹ تیار کرتا ہے۔ آپ اسے پہلے دیکھتے ہیں؛ یہ صرف آپ کی تصدیق پر بھیجی جاتی ہے۔ [PRIVACY.md](PRIVACY.md) دیکھیں۔ |

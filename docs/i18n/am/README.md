@@ -328,9 +328,9 @@ OFF = የምንጩ ውሎች የኦፕሬተሩን (operator) ፈቃድ ስለ�
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | በፍርድ ቤት ውሳኔዎች ሙሉ ጽሑፍ ውስጥ መፈለግ። |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | አንድ ውሳኔ በ markdown (nl: ECLI፤ gb: neutral citation ወይም slug)። |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | ሕጎችን / አዋጆችን / ደንቦችን መፈለግ። |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | የአንድ ሕግ አወቃቀር፣ ከድንጋጌዎቹ መለያዎች ጋር። |
-| `get_legislation_provision(jurisdiction, id, provision)` | አንድ አንቀጽ / ክፍል / ደንብ። |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | ማሻሻያዎች የተካተቱበት (consolidated) ሙሉ ጽሑፍ፣ በገጽ በገጽ። |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | የአንድ ሕግ አወቃቀር፣ ከድንጋጌዎቹ መለያዎች ጋር። `date` ሲሰጥ፣ በዚያ ቀን ተፈጻሚ የሆነ ይፋዊ ይዘት፤ `list_jurisdictions` "Past dates" የሚያሳየው ስልጣን ላይ። |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | አንድ አንቀጽ / ክፍል / ደንብ። `date` (YYYY-MM-DD) ሲሰጥ፣ በዚያ ቀን ተፈጻሚ የሆነ ይፋዊ ጽሑፍ፤ `list_jurisdictions` "Past dates" የሚያሳየው ስልጣን ላይ። |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | ማሻሻያዎች የተካተቱበት (consolidated) ሙሉ ጽሑፍ፣ በገጽ በገጽ። `date` ሲሰጥ፣ በዚያ ቀን ተፈጻሚ የሆነ ይፋዊ ጽሑፍ፤ `list_jurisdictions` "Past dates" የሚያሳየው ስልጣን ላይ። |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | ድንጋጌ በአንድ ቀን ተፈጻሚ የነበረበት ጽሑፍ (ያለፉ ቀናትንም ጨምሮ)፣ ከዚያ በኋላ የለወጠው ሕግ ጋር። እንደ "Art. 1 GG" ያለ ጥቅስ ወይም መንገድ (path) ይወስዳል። ከ Lexifina መዝገብ (ይፋዊ አሳታሚ አይደለም)። |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | ድንጋጌ የለወጠው እያንዳንዱ ሕግ፣ ወይም በሁለት ቀኖች መካከል ቃል በቃል የተደረገው ለውጥ። ከ Lexifina መዝገብ (ይፋዊ አሳታሚ አይደለም)። |
 | `report_bug(note?)` | ስለ Fontes የስህተት ሪፖርት ያዘጋጃል። መጀመሪያ እርስዎ ያዩታል፤ የሚላከው እርስዎ ካረጋገጡ ብቻ ነው። [PRIVACY.md](PRIVACY.md) ን ይመልከቱ። |

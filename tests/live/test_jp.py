@@ -27,3 +27,12 @@ async def test_jp_fulltext_search_with_type_filter():
                                           filters={"search": "text", "law_type": "Act"})
     assert "Full-text search" in out and "129AC0000000089" in out
     assert set(re.findall(r"- Type: (\w+)", out)) == {"Act"}
+
+
+async def test_jp_dated_minpo_415_before_and_after_the_2020_reform_and_before_the_records():
+    old = await server.get_legislation_provision("jp", "129AC0000000089", "415", date="2019-06-01")
+    new = await server.get_legislation_provision("jp", "129AC0000000089", "415", date="2020-04-01")
+    assert "債務者がその債務の本旨に従った履行をしないときは" in old and "129AC0000000089_20190517_" in old
+    assert "債務の履行が不能であるときは" in new and "129AC0000000089_20200401_" in new
+    early = await server.get_legislation_provision("jp", "129AC0000000089", "415", date="2010-01-01")
+    assert early.startswith("Not found (jp)") and "2017-04-01" in early

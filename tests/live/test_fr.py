@@ -69,3 +69,12 @@ async def test_fr_journal_officiel():
     assert t.metadata.get("Version") == "as published in the Journal officiel" and t.as_of
     p = await j.get_legislation_provision("JORFTEXT000028933611", "Article 1")
     assert "Code monétaire et financier" in p.text
+
+
+async def test_fr_dated_code_civil_1240_on_the_day_before_and_of_the_2016_reform():
+    old = await server.get_legislation_provision("fr", "LEGITEXT000006070721", "Article 1240", date="2016-09-30")
+    new = await server.get_legislation_provision("fr", "LEGITEXT000006070721", "Article 1240", date="2016-10-01")
+    assert "LEGIARTI000006437044" in old and "Le paiement fait de bonne foi" in old
+    assert "LEGIARTI000032041571" in new and "Tout fait quelconque de l'homme" in new
+    before = await server.get_legislation_provision("fr", "LEGITEXT000006070721", "Article 1240", date="1804-03-20")
+    assert before.startswith("Not found (fr)")

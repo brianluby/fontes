@@ -20,14 +20,15 @@ Gotchas this code encodes:
 """
 from __future__ import annotations
 
+import datetime
 import re
 import unicodedata
 
 from lxml import etree
 
-from .._http import get, iso_date, lru_put
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
-from ..models import LawHit, LawText, Provision, Results, Toc, TocEntry
+from .._http import get, iso_date, lru_put, today
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, no_version
+from ..models import LawHit, LawText, Provision, Results, Toc, TocEntry, Version
 
 HOST = "https://laws.e-gov.go.jp"
 API = f"{HOST}/api/2"
@@ -194,10 +195,13 @@ class _Law:
         self.law_id = info.findtext("law_id", "")
         self.law_num = info.findtext("law_num", "")
         self.title = rev.findtext("law_title", "") if rev is not None else ""
-        self.as_of = iso_date(rev.findtext("amendment_enforcement_date", "") if rev is not None else "")
+        self.as_of = iso_date((rev.findtext("amendment_enforcement_date", "") or
+                               rev.findtext("amendment_scheduled_enforcement_date", "")) if rev is not None else "")
         self.revision_id = rev.findtext("law_revision_id", "") if rev is not None else ""
         self.category = rev.findtext("category", "") if rev is not None else ""
         self.status = _status(rev)
+        self.rev_status = rev.findtext("current_revision_status", "") if rev is not None else ""
+        self.amendment = rev.findtext("amendment_law_title", "") if rev is not None else ""
         self.url = LAW_URL.format(id=self.law_id)
         self.law = root.find("law_full_text/Law")
         if self.law is None:
@@ -315,26 +319,60 @@ async def _resolve_title(title: str) -> str:
     return lru_put(_titles, title, sorted(exact)[0][1], 64)
 
 
-async def _load(law_id: str) -> _Law:
+_FIRST_ASOF = "2017-04-01"   # e-Gov's `asof` refuses anything earlier (HTTP 400)
+
+
+async def _load(law_id: str, date: str | None = None) -> _Law:
     key = unicodedata.normalize("NFKC", law_id or "").strip()
     key = re.sub(rf"^{re.escape(HOST)}/law/", "", key).strip("/")
     if not key:
         raise BadRequest("empty law id. Use an e-Gov law_id such as '129AC0000000089' (民法).")
-    if key in _cache:
-        return _cache[key]
+    at = f"@{date}" if date else ""   # a dated text never shares a cache slot with today's
+    if key + at in _cache:
+        return _cache[key + at]
     ident = key
     if not (_LAW_ID.match(key) or key.endswith("号")):
         ident = await _resolve_title(law_id.strip())
-        if ident in _cache:
-            return _cache[ident]
-    r = await _api(f"law_data/{ident}", {"response_format": "xml"})
+        if ident + at in _cache:
+            return _cache[ident + at]
+    params = {"response_format": "xml", **({"asof": date} if date else {})}
+    try:
+        r = await _api(f"law_data/{ident}", params)
+    except BadRequest:
+        if date and date < _FIRST_ASOF:
+            no_version(date, "", "", f"e-Gov's dated text starts {_FIRST_ASOF}; it refuses earlier dates")
+        raise
     if r is None:
         raise NotFound(f"e-Gov has no law {law_id!r}. Ids look like '129AC0000000089' (民法); "
                        "a 法令番号 ('明治二十九年法律第八十九号') or exact title ('民法') also works.")
     if not r.content.lstrip().startswith(b"<"):
         raise SourceError("e-Gov law_data returned a non-XML body")
-    law = lru_put(_cache, key, _Law(etree.fromstring(r.content)), 4)
-    return lru_put(_cache, ident, law, 4)
+    law = lru_put(_cache, key + at, _Law(etree.fromstring(r.content)), 4)
+    return lru_put(_cache, ident + at, law, 4)
+
+
+async def _version(law: _Law, date: str) -> Version:
+    """The revision e-Gov answered with for `asof`: its enforcement date, the day before the next
+    revision's, and a note when several revisions share the date (asof gives the last of them)."""
+    r = await _api(f"law_revisions/{law.law_id}", {"response_format": "json"})
+    revs = (r.json().get("revisions") or []) if r is not None else []
+    start = law.as_of
+    later = sorted(x["amendment_enforcement_date"] for x in revs
+                   if (x.get("amendment_enforcement_date") or "") > start)
+    end = ((datetime.date.fromisoformat(later[0]) - datetime.timedelta(days=1)).isoformat()
+           if later else "")
+    same = [x for x in revs if x.get("amendment_enforcement_date") == start]
+    notes = []
+    if len(same) > 1:
+        notes.append(f"{len(same)} revisions take effect on {start}; e-Gov gives the last of them, "
+                     "the state at the end of that day.")
+    if law.rev_status != "UnEnforced" and date > today():
+        notes.append(f"{date} is after today ({today()}); this is the version in force today and a "
+                     "later law could still change it.")
+    return Version(id=law.revision_id, start=start, end=end, label=law.amendment,
+                   url=LAW_URL.format(id=law.revision_id), note=" ".join(notes),
+                   current=not end and law.rev_status == "CurrentEnforced",
+                   kind="scheduled" if law.rev_status == "UnEnforced" else "in_force")
 
 
 def _clip(s: str, n: int = 300) -> str:
@@ -370,7 +408,12 @@ class Japan(Jurisdiction):
         "law_type": "comma-separated: " + ", ".join(_LAW_TYPES),
     }
     min_interval = {"laws.e-gov.go.jp": 1.0}
-    notes = ("Legislation only, Japanese text (e-Gov 法令API). Official English translations "
+    dated_legislation = (f"the revision in force on a date from {_FIRST_ASOF} (the earliest e-Gov's dated "
+                         "text goes; earlier dates give Not found); a date after today gives the "
+                         "scheduled revision, marked as not yet in force; revisions that share a date "
+                         "give the last of them")
+    notes = ("Legislation only, Japanese text (e-Gov 法令API; the current text, or the revision in "
+             "force on a past `date`). Official English translations "
              "for some laws: japaneselawtranslation.go.jp (not wired in). Case law "
              "(courts.go.jp) not available: search under maintenance 2026-11.")
     gaps = (
@@ -428,22 +471,25 @@ class Japan(Jurisdiction):
             note = "No law title matched; showing full-text results. " + note
         return Results(items=items, total=d.get("total_count"), note=note)
 
-    async def get_legislation_toc(self, id):
-        law = await _load(id)
-        return Toc(id=law.law_id, title=law.title, url=law.url, entries=law.toc)
+    async def get_legislation_toc(self, id, *, date=None):
+        law = await _load(id, date)
+        return Toc(id=law.law_id, title=law.title, url=law.url, entries=law.toc,
+                   version=await _version(law, date) if date else None)
 
-    async def get_legislation_provision(self, id, provision):
-        law = await _load(id)
+    async def get_legislation_provision(self, id, provision, *, date=None):
+        law = await _load(id, date)
         label, el = law.find(provision)
         return Provision(law_id=law.law_id, law_title=law.title, provision=label,
-                         text=_md(el), url=law.url, as_of=law.as_of)
+                         text=_md(el), url=law.url, as_of=law.as_of,
+                         version=await _version(law, date) if date else None)
 
-    async def get_legislation_text(self, id):
-        law = await _load(id)
+    async def get_legislation_text(self, id, *, date=None):
+        law = await _load(id, date)
         meta = {k: v for k, v in (("法令番号", law.law_num), ("law_revision_id", law.revision_id),
                                   ("分類", law.category), ("Status", law.status)) if v}
         return LawText(id=law.law_id, title=law.title, text=_md(law.law), url=law.url,
-                       as_of=law.as_of, metadata=meta)
+                       as_of=law.as_of, metadata=meta,
+                       version=await _version(law, date) if date else None)
 
 
 def _hit(x: dict, rev: dict, snippet: str = "") -> LawHit:

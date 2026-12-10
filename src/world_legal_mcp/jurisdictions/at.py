@@ -11,7 +11,9 @@ Gotchas this code encodes:
     resolved with a full-text search for the ECLI string, then an exact match.
   * Bundesrecht konsolidiert is one document per paragraph/article (NOR... ids);
     the law-level "§ 0" document carries the title. Without Fassung.FassungVom,
-    searches also return every historical version, so we always pass today.
+    searches also return every historical version, so we always pass a date: today, or
+    the `date` of a dated call (each hit is then the paragraph's own version in force
+    that day, with its own in-force and out-of-force dates, both inclusive).
   * `Abschnitt.Von/Bis/Typ` selects a provision; `Paragraph.Von` is ignored.
   * There is no whole-law text on the OGD hosts (GeltendeFassung.wxe redirects to
     www.ris.bka.gv.at, which sits behind a bot check), so get_legislation_text is
@@ -30,8 +32,8 @@ import lxml.html
 from markdownify import markdownify as _md
 
 from .. import _http
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
-from ..models import Decision, DecisionHit, LawHit, Provision, Results, Toc, TocEntry
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, no_version
+from ..models import Decision, DecisionHit, LawHit, Provision, Results, Toc, TocEntry, Version
 
 API = "https://data.bka.gv.at/ris/api/v2.6"
 OGD = "https://ogd.ris.bka.gv.at"
@@ -67,7 +69,7 @@ _LABEL_RE = re.compile(
 _META_BLOCKS = {"Gericht", "Entscheidungsdatum", "Geschäftszahl", "European Case Law Identifier",
                 "Rechtssatznummer"}
 
-_toc_cache: dict[str, Toc] = {}
+_toc_cache: dict[tuple, Toc] = {}
 
 
 # --------------------------------------------------------------------------- #
@@ -264,6 +266,38 @@ def _check_gesnr(law_id: str) -> str:
     return law_id
 
 
+def _version(d: dict, date: str) -> Version:
+    """The paragraph version a RIS hit is. Start and end are inclusive in RIS, as in Version."""
+    k = _brkons(d)
+    today = _http.today()
+    start, end = _iso(k.get("Inkrafttretensdatum")), _iso(k.get("Ausserkrafttretensdatum"))
+    notes = []
+    if not start:
+        notes.append("RIS gives no in-force date for this version.")
+    if date > today and start and start <= today:
+        notes.append(f"{date} is after today ({today}); this is the version in force today and a "
+                     "later law could still change it.")
+    doc_id = d["Metadaten"]["Technisch"]["ID"]
+    return Version(id=doc_id, start=start, end=end, note=" ".join(notes),
+                   url=d["Metadaten"]["Allgemein"].get("DokumentUrl")
+                   or f"{OGD}/Dokumente/Bundesnormen/{doc_id}/{doc_id}.html",
+                   current=not end and start <= today,
+                   kind="scheduled" if start > today else "in_force")
+
+
+async def _none_held(params: dict, date: str, what: str):
+    """No hit on `date`: say so, and name the nearest version RIS does hold (one more call, no date)."""
+    docs, _ = await _search("Bundesrecht", {k: v for k, v in params.items() if k != "Fassung.FassungVom"},
+                            "Ten", 1)
+    held = sorted((_iso(_brkons(d).get("Inkrafttretensdatum")), d["Metadaten"]["Technisch"]["ID"])
+                  for d in docs if _iso(_brkons(d).get("Inkrafttretensdatum")))
+    before = [h for h in held if h[0] <= date]
+    near = before[-1] if before else (held[0] if held else ("", ""))
+    no_version(date, near[1], near[0],
+               f"RIS holds no consolidated version of {what} for that date (its record starts at "
+               "different dates for different provisions; this does not mean the provision did not exist)")
+
+
 def _law_hit(d: dict, with_provision: bool) -> LawHit:
     b = d["Metadaten"]["Bundesrecht"]
     k = b["BrKons"]
@@ -314,15 +348,16 @@ class Austria(Jurisdiction):
         "type": "RIS type, e.g. BG (federal act), BVG (constitutional act), V (regulation)",
     }
     min_interval = {"data.bka.gv.at": 2.0, "ogd.ris.bka.gv.at": 2.0}
-    notes = ("Federal consolidated law (current version) and decisions of OGH/ordinary courts, VfGH, "
+    dated_legislation = ("federal law, one version per provision with RIS's own in-force dates; the record "
+                         "starts at different dates for different provisions (ABGB § 21 from 1973), and "
+                         "a date before a provision's record gives Not found; no whole-law text")
+    notes = ("Federal consolidated law (current version, or the version in force on a past `date`) and decisions of OGH/ordinary courts, VfGH, "
              "VwGH, BVwG, LVwG and DSB. Law id = Gesetzesnummer (ABGB 10001622). Party names are "
              "anonymised. Decision ids: RIS document number or ECLI.")
     gaps = (
         "State law (Landesrecht): in the RIS OGD API (LrKons); source exists but not built yet",
         ("Whole-law text in one call: only on www.ris.bka.gv.at, which sits behind a bot check "
          "(per-paragraph text only)"),
-        ("Historical versions of federal law: in the API (Fassung.FassungVom); not built yet, "
-         "current version only"),
         ("Municipal and district law (Gemeinden, Bezirke endpoints): source exists but not built "
          "yet"),
         "Bundesfinanzgericht (BFG) decisions: not in the court filter",
@@ -450,11 +485,12 @@ class Austria(Jurisdiction):
         return Results([_law_hit(d, with_provision=search_in == "text") for d in docs], total=total,
                        note=note)
 
-    async def get_legislation_toc(self, id):
+    async def get_legislation_toc(self, id, *, date=None):
         law_id = _check_gesnr(id)
-        if law_id in _toc_cache:
-            return _toc_cache[law_id]
-        params = {"Applikation": "BrKons", "Gesetzesnummer": law_id, "Fassung.FassungVom": _http.today()}
+        if (law_id, date) in _toc_cache:
+            return _toc_cache[(law_id, date)]
+        params = {"Applikation": "BrKons", "Gesetzesnummer": law_id,
+                  "Fassung.FassungVom": date or _http.today()}
         docs, total = await _search("Bundesrecht", params, "OneHundred", 1)
         n = 1
         while len(docs) < total and n < 60:
@@ -463,6 +499,9 @@ class Austria(Jurisdiction):
             if not more:
                 break
             docs += more
+        if not docs and date:
+            await _none_held({**params, "Abschnitt.Von": "0", "Abschnitt.Bis": "0", "Abschnitt.Typ": "Alle"},
+                             date, f"law {law_id}")
         if not docs:
             raise NotFound(f"no federal law with Gesetzesnummer {law_id} in force today")
         title = _clean(docs[0]["Metadaten"]["Bundesrecht"].get("Kurztitel"))
@@ -476,10 +515,13 @@ class Austria(Jurisdiction):
         toc = Toc(id=law_id, title=title, entries=entries,
                   url=_brkons(docs[0]).get("GesamteRechtsvorschriftUrl")
                   or f"{OGD}/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer={law_id}")
-        _toc_cache[law_id] = toc
+        if date:
+            toc.note = (f"The provisions RIS held on {date}. Each provision has its own versions and "
+                        "dates; ask for one with `date` to see its version.")
+        _toc_cache[(law_id, date)] = toc
         return toc
 
-    async def get_legislation_provision(self, id, provision):
+    async def get_legislation_provision(self, id, provision, *, date=None):
         law_id = _check_gesnr(id)
         comp = _COMPOUND_RE.match(re.sub(r"\s+", " ", (provision or "").strip()))
         if comp:  # e.g. DSG 'Art. 1 § 1': RIS indexes it as paragraph 1 within article 1
@@ -488,9 +530,10 @@ class Austria(Jurisdiction):
         else:
             typ, num = _parse_label(provision)
             want = ""
-        docs, _ = await _search("Bundesrecht", {
-            "Applikation": "BrKons", "Gesetzesnummer": law_id, "Fassung.FassungVom": _http.today(),
-            "Abschnitt.Von": num, "Abschnitt.Bis": num, "Abschnitt.Typ": typ}, "Ten", 1)
+        params = {
+            "Applikation": "BrKons", "Gesetzesnummer": law_id, "Fassung.FassungVom": date or _http.today(),
+            "Abschnitt.Von": num, "Abschnitt.Bis": num, "Abschnitt.Typ": typ}
+        docs, _ = await _search("Bundesrecht", params, "Ten", 1)
         order = {"Paragraph": 0, "Artikel": 1, "Anlage": 2}
 
         def rank(d):
@@ -503,6 +546,8 @@ class Austria(Jurisdiction):
                 return (9, 9)
             return (0 if n.lower() == num.lower() else 1, order.get(t, 3))
         docs = [d for d in docs if rank(d)[0] == 0]
+        if not docs and date:
+            await _none_held(params, date, f"{provision!r} in law {law_id}")
         if not docs:
             raise NotFound(f"{provision!r} not found in law {law_id} (version in force today). "
                            "See get_legislation_toc for the labels.")
@@ -510,9 +555,10 @@ class Austria(Jurisdiction):
         doc_id = d["Metadaten"]["Technisch"]["ID"]
         blocks = _html_blocks(await _content("Bundesnormen", doc_id))
         text = next((b for t, b in blocks if t == "Text"), "") or "\n\n".join(b for _, b in blocks)
+        v = _version(d, date) if date else None
         return Provision(law_id=law_id,
                          law_title=_clean(d["Metadaten"]["Bundesrecht"].get("Kurztitel")),
                          provision=_clean(_brkons(d).get("ArtikelParagraphAnlage")), text=text,
                          url=d["Metadaten"]["Allgemein"].get("DokumentUrl")
                          or f"{OGD}/Dokumente/Bundesnormen/{doc_id}/{doc_id}.html",
-                         as_of=_http.today())
+                         as_of=v.start if v else _http.today(), version=v)

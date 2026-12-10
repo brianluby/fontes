@@ -360,9 +360,9 @@ OFF = lähteen käyttöehdot edellyttävät ylläpitäjän lupaa, joten se on ol
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Tuomioistuinten ratkaisujen kokotekstihaku. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Yksi ratkaisu markdownina (nl: ECLI; gb: neutral citation tai slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Etsi lakeja / säädöksiä / alemmanasteisia säädöksiä. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Lain rakenne säännösten tunnisteineen. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Yksi artikla / pykälä / asetus. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Koko ajantasainen teksti, sivutettuna. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Lain rakenne säännösten tunnisteineen. Kun `date` on annettu, virallinen sisältö, joka oli voimassa kyseisenä päivänä, niissä joissa `list_jurisdictions` näyttää ”Past dates”. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Yksi artikla / pykälä / asetus. Kun `date` (YYYY-MM-DD) on annettu, virallinen teksti, joka oli voimassa kyseisenä päivänä, niissä joissa `list_jurisdictions` näyttää ”Past dates”. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Koko ajantasainen teksti, sivutettuna. Kun `date` on annettu, virallinen teksti, joka oli voimassa kyseisenä päivänä, niissä joissa `list_jurisdictions` näyttää ”Past dates”. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Säännöksen teksti voimassa olevana päivänä (myös menneinä päivinä) sekä laki, joka sitä viimeksi muutti. Ottaa viittauksen, kuten "Art. 1 GG", tai polun. Lexifinan tietueesta (ei virallinen julkaisija). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Jokainen laki, joka muutti säännöstä, tai sanatason muutos kahden päivämäärän välillä. Lexifinan tietueesta (ei virallinen julkaisija). |
 | `report_bug(note?)` | Valmistelee virheraportin Fontesista. Näet sen ensin; se lähetetään vain, jos vahvistat. Katso [PRIVACY.md](PRIVACY.md). |

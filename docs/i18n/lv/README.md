@@ -337,9 +337,9 @@ OFF = avota noteikumi prasa operatora atļauju, tāpēc pēc noklusējuma tas ir
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Tiesu nolēmumu pilnteksta meklēšana. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Viens nolēmums markdown formātā (nl: ECLI; gb: neutral citation vai slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Likumu / tiesību aktu / aktu meklēšana. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Tiesību akta struktūra ar normu apzīmējumiem. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Viens pants / sadaļa / noteikums. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Pilns konsolidētais teksts, sadalīts lappusēs. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Tiesību akta struktūra ar normu apzīmējumiem. Ar `date` — oficiālais saturs, kas bija spēkā šajā datumā, tajās jurisdikcijās, kur `list_jurisdictions` rāda “Past dates”. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Viens pants / sadaļa / noteikums. Ar `date` (YYYY-MM-DD) — oficiālais teksts, kas bija spēkā šajā datumā, tajās jurisdikcijās, kur `list_jurisdictions` rāda “Past dates”. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Pilns konsolidētais teksts, sadalīts lappusēs. Ar `date` — oficiālais teksts, kas bija spēkā šajā datumā, tajās jurisdikcijās, kur `list_jurisdictions` rāda “Past dates”. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Normas teksts, kāds tas bija spēkā noteiktā datumā (arī pagātnē), kopā ar likumu, kas to pēdējo reizi grozīja. Pieņem citātu, piemēram, "Art. 1 GG", vai ceļu. No Lexifina ieraksta (nevis oficiālā izdevēja). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Katrs likums, kas grozīja normu, vai vārdu pa vārdam izmaiņas starp diviem datumiem. No Lexifina ieraksta (nevis oficiālā izdevēja). |
 | `report_bug(note?)` | Sagatavo Fontes kļūdas ziņojumu. Vispirms to redzat jūs; tas tiek nosūtīts tikai pēc jūsu apstiprinājuma. Skatiet [PRIVACY.md](PRIVACY.md). |

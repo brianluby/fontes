@@ -330,9 +330,9 @@ OFF = स्रोतका सर्तहरूमा सञ्चालक (o
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | अदालतका फैसलाहरूको पूर्ण-पाठ खोज। |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | एउटा फैसला markdown मा (nl: ECLI; gb: neutral citation वा slug)। |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | कानुन / ऐन / कानुनी दस्तावेज खोज्छ। |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | कानुनको संरचना, दफाका शीर्षकसहित। |
-| `get_legislation_provision(jurisdiction, id, provision)` | एउटा धारा / दफा / नियम। |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | पूरा एकीकृत पाठ, पृष्ठ-पृष्ठ गरी। |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | कानुनको संरचना, दफाका शीर्षकसहित। `date` सहित, त्यस मितिमा लागू आधिकारिक सामग्री, जहाँ `list_jurisdictions` "Past dates" देखाउँछ। |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | एउटा धारा / दफा / नियम। `date` (YYYY-MM-DD) सहित, त्यस मितिमा लागू आधिकारिक पाठ, जहाँ `list_jurisdictions` "Past dates" देखाउँछ। |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | पूरा एकीकृत पाठ, पृष्ठ-पृष्ठ गरी। `date` सहित, त्यस मितिमा लागू आधिकारिक पाठ, जहाँ `list_jurisdictions` "Past dates" देखाउँछ। |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | विगतका मितिहरू समेत, मिति अनुसार लागू रहेको प्रावधानको पाठ, त्यसलाई अन्तिम पटक परिवर्तन गर्ने कानुनसहित। "Art. 1 GG" जस्तो उद्धरण वा path लिन्छ। Lexifina को अभिलेखबाट (आधिकारिक प्रकाशकबाट होइन)। |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | प्रावधान परिवर्तन गर्ने हरेक कानुन, वा दुई मितिबीचको शब्दशः परिवर्तन। Lexifina को अभिलेखबाट (आधिकारिक प्रकाशक होइन)। |
 | `report_bug(note?)` | Fontes बारे त्रुटि रिपोर्ट तयार गर्छ। तपाईंले पहिले हेर्नुहुन्छ; तपाईंले पुष्टि गरेमा मात्र पठाइन्छ। हेर्नुहोस् [PRIVACY.md](PRIVACY.md)। |

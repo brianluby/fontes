@@ -330,9 +330,9 @@ OFF = òfin ìlò orísun náà béèrè àṣẹ olùṣiṣẹ́ (operator), n
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Ìwádìí ọ̀rọ̀ kíkún nínú àwọn ìdájọ́ ilé-ẹjọ́. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Ìdájọ́ kan ní markdown (nl: ECLI; gb: neutral citation tàbí slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Wá òfin / ìlànà / ọ̀rọ̀ mìíràn. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Ètò òfin kan, pẹ̀lú àmì ìtọ́ka àwọn abala. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Abala / ìpín / ìlànà kan. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Ọ̀rọ̀ kíkún tí a ti ṣàkópọ̀, tí a lè kà ní ojú-ìwé ní ojú-ìwé. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Ètò òfin kan, pẹ̀lú àmì ìtọ́ka àwọn abala. Pẹ̀lú `date`, àwọn àkóónú ìjọba tó wúlò ní ọjọ́ yẹn, níbi tí `list_jurisdictions` ti fi "Past dates" hàn. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Abala / ìpín / ìlànà kan. Pẹ̀lú `date` (YYYY-MM-DD), ọ̀rọ̀ ìjọba tó wúlò ní ọjọ́ yẹn, níbi tí `list_jurisdictions` ti fi "Past dates" hàn. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Ọ̀rọ̀ kíkún tí a ti ṣàkópọ̀, tí a lè kà ní ojú-ìwé ní ojú-ìwé. Pẹ̀lú `date`, ọ̀rọ̀ ìjọba tó wúlò ní ọjọ́ yẹn, níbi tí `list_jurisdictions` ti fi "Past dates" hàn. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Ọ̀rọ̀ ìpèsè kan gẹ́gẹ́ bí ó ṣe wà ní ipa ní ọjọ́ kan (àwọn ọjọ́ àtijọ́ pẹ̀lú), pẹ̀lú òfin tí ó yí i padà kẹ́yìn. Ó gba ìtọ́kasí bíi "Art. 1 GG" tàbí ọ̀nà kan. Láti ìwé-ìforúkọsílẹ̀ Lexifina (kì í ṣe olùtẹ̀jáde ìjọba). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Gbogbo òfin tí ó yí ìpèsè kan padà, tàbí àyípadà ọ̀rọ̀-sí-ọ̀rọ̀ láàárín ọjọ́ méjì. Láti ìwé-ìforúkọsílẹ̀ Lexifina (kì í ṣe olùtẹ̀jáde ìjọba). |
 | `report_bug(note?)` | Ń pèsè ìròyìn àṣìṣe nípa Fontes. O máa rí i ní àkọ́kọ́; a máa fi ránṣẹ́ kìkì bí o bá jẹ́rìí sí i. Wo [PRIVACY.md](PRIVACY.md). |

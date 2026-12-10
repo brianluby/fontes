@@ -331,9 +331,9 @@ OFF = மூலத்தின் நிபந்தனைகளுக்கு 
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | நீதிமன்றத் தீர்ப்புகளின் முழு உரைத் தேடல். |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | ஒரு தீர்ப்பு, markdown வடிவில் (nl: ECLI; gb: neutral citation அல்லது slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | சட்டங்கள் / acts / instruments-ஐக் கண்டறிகிறது. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | ஒரு சட்டத்தின் கட்டமைப்பு, சட்டப் பிரிவுகளின் குறிப்புகளுடன். |
-| `get_legislation_provision(jurisdiction, id, provision)` | ஓர் உறுப்புரை / பிரிவு / ஒழுங்குமுறை. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | முழு ஒருங்கிணைக்கப்பட்ட உரை, பக்கம் பக்கமாக. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | ஒரு சட்டத்தின் கட்டமைப்பு, சட்டப் பிரிவுகளின் குறிப்புகளுடன். `date` கொடுத்தால், அந்நாளில் நடைமுறையில் இருந்த அதிகாரபூர்வ உள்ளடக்கம், `list_jurisdictions` "Past dates" காட்டும் அதிகார எல்லைகளில். |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | ஓர் உறுப்புரை / பிரிவு / ஒழுங்குமுறை. `date` (YYYY-MM-DD) கொடுத்தால், அந்நாளில் நடைமுறையில் இருந்த அதிகாரபூர்வ உரை, `list_jurisdictions` "Past dates" காட்டும் அதிகார எல்லைகளில். |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | முழு ஒருங்கிணைக்கப்பட்ட உரை, பக்கம் பக்கமாக. `date` கொடுத்தால், அந்நாளில் நடைமுறையில் இருந்த அதிகாரபூர்வ உரை, `list_jurisdictions` "Past dates" காட்டும் அதிகார எல்லைகளில். |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | கொடுக்கப்பட்ட தேதியில் நடைமுறையிலுள்ள ஒரு பிரிவின் உரை (கடந்த தேதிகளும்), அதை கடைசியாக மாற்றிய சட்டத்துடன். `"Art. 1 GG"` போன்ற மேற்கோளையோ ஒரு பாதையையோ ஏற்கிறது. Lexifina-வின் பதிவிலிருந்து (அதிகாரப்பூர்வ வெளியீட்டாளரிடமிருந்து அல்ல). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | ஒரு பிரிவை மாற்றிய ஒவ்வொரு சட்டமும், அல்லது இரண்டு தேதிகளுக்கு இடையிலான சொல்-சொல்லான மாற்றம். Lexifina-வின் பதிவிலிருந்து (அதிகாரப்பூர்வ வெளியீட்டாளரிடமிருந்து அல்ல). |
 | `report_bug(note?)` | Fontes பற்றிய பிழை அறிக்கையைத் தயாரிக்கிறது. முதலில் நீங்கள் அதைப் பார்ப்பீர்கள்; நீங்கள் உறுதிப்படுத்தினால் மட்டுமே அது அனுப்பப்படும். [PRIVACY.md](PRIVACY.md) பார்க்கவும். |

@@ -341,9 +341,9 @@ OFF = წყაროს პირობები მოითხოვს ო�
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | სასამართლო გადაწყვეტილებების სრულტექსტური ძიება. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | ერთი გადაწყვეტილება markdown ფორმატში (nl: ECLI, gb: neutral citation ან slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | კანონების / აქტების / კანონქვემდებარე აქტების ძიება. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | ნორმატიული აქტის სტრუქტურა დებულებების აღნიშვნებით. |
-| `get_legislation_provision(jurisdiction, id, provision)` | ერთი მუხლი / პარაგრაფი / დებულება. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | სრული კონსოლიდირებული ტექსტი, გვერდებად. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | ნორმატიული აქტის სტრუქტურა დებულებების აღნიშვნებით. `date`-ით: იმ დღეს მოქმედი ოფიციალური შინაარსი, იმ იურისდიქციებში, სადაც `list_jurisdictions` აჩვენებს „Past dates“. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | ერთი მუხლი / პარაგრაფი / დებულება. `date` (YYYY-MM-DD)-ით: იმ დღეს მოქმედი ოფიციალური ტექსტი, იმ იურისდიქციებში, სადაც `list_jurisdictions` აჩვენებს „Past dates“. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | სრული კონსოლიდირებული ტექსტი, გვერდებად. `date`-ით: იმ დღეს მოქმედი ოფიციალური ტექსტი, იმ იურისდიქციებში, სადაც `list_jurisdictions` აჩვენებს „Past dates“. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | დებულების ტექსტი თარიღზე მოქმედი სახით (წარსული თარიღებიც), იმ კანონთან ერთად, რომელმაც ის ბოლოს შეცვალა. იღებს ციტატას, მაგალითად "Art. 1 GG", ან გზას. Lexifina-ს ჩანაწერიდან (არა ოფიციალური გამომცემლისგან). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | დებულების შემცვლელი ყოველი კანონი, ან სიტყვა-სიტყვით ცვლილება ორ თარიღს შორის. Lexifina-ს ჩანაწერიდან (არა ოფიციალური გამომცემლისგან). |
 | `report_bug(note?)` | ამზადებს Fontes-ის შეცდომის ანგარიშს. ჯერ თქვენ ხედავთ მას; იგზავნება მხოლოდ თქვენი დადასტურებით. იხილეთ [PRIVACY.md](PRIVACY.md). |

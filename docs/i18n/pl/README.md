@@ -369,9 +369,9 @@ OFF = warunki źródła wymagają zgody operatora, dlatego jest ono domyślnie w
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Wyszukiwanie pełnotekstowe orzeczeń sądów. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Jedno orzeczenie w formacie markdown (nl: ECLI; gb: neutral citation lub slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Wyszukiwanie ustaw / aktów / aktów wykonawczych. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Struktura aktu prawnego z oznaczeniami przepisów. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Jeden artykuł / paragraf / przepis. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Pełny tekst jednolity, stronicowany. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Struktura aktu prawnego z oznaczeniami przepisów. Z `date` oficjalna treść obowiązująca w tym dniu, tam gdzie `list_jurisdictions` pokazuje „Past dates”. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Jeden artykuł / paragraf / przepis. Z `date` (YYYY-MM-DD) oficjalny tekst obowiązujący w tym dniu, tam gdzie `list_jurisdictions` pokazuje „Past dates”. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Pełny tekst jednolity, stronicowany. Z `date` oficjalny tekst obowiązujący w tym dniu, tam gdzie `list_jurisdictions` pokazuje „Past dates”. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Tekst przepisu w brzmieniu obowiązującym w dniu (także w dawnych datach), wraz z prawem, które go ostatnio zmieniło. Przyjmuje odniesienie, np. "Art. 1 GG", lub ścieżkę. Ze zbioru Lexifiny (nie oficjalnego wydawcy). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Każde prawo, które zmieniło przepis, albo zmiana słowo po słowie między dwiema datami. Ze zbioru Lexifiny (nie oficjalnego wydawcy). |
 | `report_bug(note?)` | Przygotowuje zgłoszenie błędu w Fontes. Najpierw je widzisz; zostaje wysłane tylko wtedy, gdy je potwierdzisz. Zobacz [PRIVACY.md](PRIVACY.md). |

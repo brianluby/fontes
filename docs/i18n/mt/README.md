@@ -347,9 +347,9 @@ Issettja `WLM_PERMITTED=<code>` biss meta jkollok dak il-permess (ara t-tabella 
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Tfittxija fit-test sħiħ tad-deċiżjonijiet tal-qorti. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Deċiżjoni waħda bħala markdown (nl: ECLI; gb: neutral citation jew slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Isib liġijiet / atti / strumenti. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | L-istruttura ta' liġi, bit-tikketti tad-dispożizzjonijiet. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Artikolu / sezzjoni / regolament wieħed. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | It-test konsolidat sħiħ, f'paġni. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | L-istruttura ta' liġi, bit-tikketti tad-dispożizzjonijiet. Bil-`date`, il-kontenut uffiċjali li kien fis-seħħ f'dik id-data, fejn `list_jurisdictions` juri "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Artikolu / sezzjoni / regolament wieħed. Bil-`date` (YYYY-MM-DD), it-test uffiċjali li kien fis-seħħ f'dik id-data, fejn `list_jurisdictions` juri "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | It-test konsolidat sħiħ, f'paġni. Bil-`date`, it-test uffiċjali li kien fis-seħħ f'dik id-data, fejn `list_jurisdictions` juri "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Test ta' dispożizzjoni kif fis-seħħ f'data (anke dati passati), flimkien mal-liġi li l-aħħar biddlitha. Jaċċetta ċitazzjoni bħal "Art. 1 GG" jew path. Mir-rekord ta' Lexifina (mhux il-pubblikatur uffiċjali). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Kull liġi li biddlet dispożizzjoni, jew il-bidla kelma b'kelma bejn żewġ dati. Mir-rekord ta' Lexifina (mhux il-pubblikatur uffiċjali). |
 | `report_bug(note?)` | Iħejji rapport ta' żball dwar Fontes. Tarah int l-ewwel; jintbagħat biss jekk tikkonferma. Ara [PRIVACY.md](PRIVACY.md). |

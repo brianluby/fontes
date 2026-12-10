@@ -363,9 +363,9 @@ Nastavte `WLM_PERMITTED=<code>` teprve tehdy, když toto povolení máte (viz ta
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Fulltextové vyhledávání soudních rozhodnutí. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Jedno rozhodnutí jako markdown (nl: ECLI; gb: neutrální citace nebo slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Vyhledání zákonů / aktů / předpisů. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Struktura předpisu s označením ustanovení. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Jeden článek / paragraf / předpis. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Celé úplné znění, po stránkách. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Struktura předpisu s označením ustanovení. S `date` oficiální obsah platný k tomuto datu, u jurisdikcí, kde `list_jurisdictions` zobrazuje „Past dates“. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Jeden článek / paragraf / předpis. S `date` (YYYY-MM-DD) oficiální text platný k tomuto datu, u jurisdikcí, kde `list_jurisdictions` zobrazuje „Past dates“. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Celé úplné znění, po stránkách. S `date` oficiální text platný k tomuto datu, u jurisdikcí, kde `list_jurisdictions` zobrazuje „Past dates“. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Znění ustanovení platné k datu (i k minulým datům), se zákonem, který ho naposledy změnil. Přijímá citaci, např. "Art. 1 GG", nebo cestu. Z pramene Lexifina (není oficiálním vydavatelem). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Každý zákon, který ustanovení změnil, nebo změnu slovo po slovu mezi dvěma daty. Z pramene Lexifina (není oficiálním vydavatelem). |
 | `report_bug(note?)` | Připraví hlášení chyby Fontes. Nejprve ho uvidíte; odešle se pouze, pokud ho potvrdíte. Viz [PRIVACY.md](PRIVACY.md). |

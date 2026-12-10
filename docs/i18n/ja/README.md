@@ -332,9 +332,9 @@ OFF = 情報源の利用条件により運用者の許可が必要なため、�
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | 裁判例の全文検索。 |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | 1 件の裁判例を markdown で取得（nl: ECLI、gb: neutral citation または slug）。 |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | 法律・法令・委任立法を検索。 |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | 法令の構成（条項番号付き）。 |
-| `get_legislation_provision(jurisdiction, id, provision)` | 1 つの条・節・規則。 |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | 現行統合版の全文（ページ分割可）。 |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | 法令の構成（条項番号付き）。 `date` 指定時：その日に施行されていた公式の構成。`list_jurisdictions` が「Past dates」と表示する法域で。 |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | 1 つの条・節・規則。 `date`（YYYY-MM-DD）指定時：その日に施行されていた公式の条文。`list_jurisdictions` が「Past dates」と表示する法域で。 |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | 現行統合版の全文（ページ分割可）。 `date` 指定時：その日に施行されていた公式の全文。`list_jurisdictions` が「Past dates」と表示する法域で。 |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | 過去の日付を含め、ある日付に施行されていた条文の本文と、それを最後に改正した法律。"Art. 1 GG" のような引用またはパスを受け付けます。Lexifina の記録（公式の発行元ではありません）から取得します。 |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | 条文を改正したすべての法律、または 2 つの日付の間の語ごとの変更。Lexifina の記録（公式の発行元ではありません）から取得します。 |
 | `report_bug(note?)` | Fontes のバグ報告を作成します。まず内容が表示され、確認した場合にのみ送信されます。[PRIVACY.md](PRIVACY.md) をご覧ください。 |

@@ -334,9 +334,9 @@ OFF = উৎসের শর্ত অনুযায়ী অপারেট�
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | আদালতের রায়ের পূর্ণ-পাঠ অনুসন্ধান। |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | markdown হিসেবে একটি রায় (nl: ECLI; gb: neutral citation বা slug)। |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | আইন / অ্যাক্ট / দলিল খুঁজুন। |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | একটি আইনের কাঠামো, বিধানের লেবেলসহ। |
-| `get_legislation_provision(jurisdiction, id, provision)` | একটি অনুচ্ছেদ / ধারা / প্রবিধান। |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | পূর্ণ সংকলিত হালনাগাদ পাঠ, পৃষ্ঠা অনুযায়ী। |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | একটি আইনের কাঠামো, বিধানের লেবেলসহ। `date` দিলে, ঐ তারিখে কার্যকর সরকারি বিষয়বস্তু, যেখানে `list_jurisdictions` "Past dates" দেখায়। |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | একটি অনুচ্ছেদ / ধারা / প্রবিধান। `date` (YYYY-MM-DD) দিলে, ঐ তারিখে কার্যকর সরকারি পাঠ, যেখানে `list_jurisdictions` "Past dates" দেখায়। |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | পূর্ণ সংকলিত হালনাগাদ পাঠ, পৃষ্ঠা অনুযায়ী। `date` দিলে, ঐ তারিখে কার্যকর সরকারি পাঠ, যেখানে `list_jurisdictions` "Past dates" দেখায়। |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | একটি বিধানের পাঠ একটি তারিখে কার্যকর ছিল সেভাবে (অতীতের তারিখও), সঙ্গে যে আইন সর্বশেষ সেটি বদলেছে। "Art. 1 GG" বা একটি পথের মতো উদ্ধৃতি নেয়। Lexifina-র রেকর্ড থেকে (দাপ্তরিক প্রকাশক নয়)। |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | প্রতিটি আইন যা একটি বিধান বদলেছে, অথবা দুই তারিখের মধ্যে শব্দ-ধরে-শব্দ পরিবর্তন। Lexifina-র রেকর্ড থেকে (দাপ্তরিক প্রকাশক নয়)। |
 | `report_bug(note?)` | Fontes সম্পর্কে একটি বাগ রিপোর্ট প্রস্তুত করে। আপনি আগে এটি দেখেন; আপনি নিশ্চিত করলেই কেবল পাঠানো হয়। দেখুন [PRIVACY.md](PRIVACY.md)। |

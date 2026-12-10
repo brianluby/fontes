@@ -335,9 +335,9 @@ OFF = манбанинг шартлари операторнинг рухсат�
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Суд қарорлари бўйича тўлиқ матнли қидирув. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Битта қарор markdown кўринишида (nl: ECLI; gb: neutral citation ёки slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Қонунлар / ҳужжатлар / норматив ҳужжатларни топиш. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Қонун тузилиши, модда белгилари билан. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Битта модда / бўлим / қоида. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Барча ўзгартишлар киритилган тўлиқ матн, саҳифалаб. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Қонун тузилиши, модда белгилари билан. `date` билан, шу санада амалда бўлган расмий мазмун, `list_jurisdictions` “Past dates” кўрсатадиган юрисдикцияларда. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Битта модда / бўлим / қоида. `date` (YYYY-MM-DD) билан, шу санада амалда бўлган расмий матн, `list_jurisdictions` “Past dates” кўрсатадиган юрисдикцияларда. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Барча ўзгартишлар киритилган тўлиқ матн, саҳифалаб. `date` билан, шу санада амалда бўлган расмий матн, `list_jurisdictions` “Past dates” кўрсатадиган юрисдикцияларда. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Модданинг санадаги кучда бўлган матни (ўтмишдаги саналар ҳам), уни охирги марта ўзгартирган қонун билан. "Art. 1 GG" каби иқтибос ёки йўлни қабул қилади. Lexifina ёзувидан (расмий нашриёт эмас). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Модданы ўзгартирган ҳар бир қонун ёки икки сана орасидаги сўзма-сўз ўзгариш. Lexifina ёзувидан (расмий нашриёт эмас). |
 | `report_bug(note?)` | Fontes ҳақида хатолик ҳисоботини тайёрлайди. Аввал сиз уни кўрасиз; у фақат тасдиқласангиз юборилади. Қаранг: [PRIVACY.md](PRIVACY.md). |

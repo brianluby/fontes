@@ -334,9 +334,9 @@ OFF = allika kasutustingimused nõuavad operaatori luba, seega on see vaikimisi 
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Kohtulahendite täistekstiotsing. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Üks lahend markdownina (nl: ECLI; gb: neutral citation või slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Seaduste / aktide / määruste otsimine. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Seaduse struktuur koos sätete tähistega. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Üks artikkel / paragrahv / määrus. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Täielik terviktekst, lehekülgedena. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Seaduse struktuur koos sätete tähistega. Parameetriga `date` õiguse ametlik sisu selle kuupäeva seisuga, seal kus `list_jurisdictions` näitab „Past dates“. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Üks artikkel / paragrahv / määrus. Parameetriga `date` (YYYY-MM-DD) selle kuupäeva seisuga jõus olev ametlik tekst, kus `list_jurisdictions` näitab „Past dates“. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Täielik terviktekst, lehekülgedena. Parameetriga `date` selle kuupäeva seisuga jõus olev ametlik tekst, kus `list_jurisdictions` näitab „Past dates“. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Sätte tekst, nagu see kehtis kuupäeval (ka minevikus), koos seadusega, mis seda viimati muutis. Võtab viite, nt „Art. 1 GG“, või tee. Lexifina registrist (mitte ametlik avaldaja). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Iga seadus, mis sätet muutis, või sõna-sõnaline muudatus kahe kuupäeva vahel. Lexifina registrist (mitte ametlik avaldaja). |
 | `report_bug(note?)` | Koostab Fontese veateate. Näete seda esmalt; see saadetakse ainult siis, kui kinnitate. Vt [PRIVACY.md](PRIVACY.md). |

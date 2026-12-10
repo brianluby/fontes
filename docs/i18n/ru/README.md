@@ -368,9 +368,9 @@ OFF = условия источника требуют разрешения оп
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Полнотекстовый поиск судебных решений. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Одно решение в формате markdown (nl: ECLI; gb: нейтральная ссылка или slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Поиск законов / актов / нормативных документов. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Структура закона с обозначениями положений. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Одна статья / раздел / норма. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Полный консолидированный текст, постранично. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Структура закона с обозначениями положений. С `date` — официальное содержание, действовавшее на эту дату, в тех юрисдикциях, где `list_jurisdictions` показывает «Past dates». |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Одна статья / раздел / норма. С `date` (YYYY-MM-DD) — официальный текст, действовавший на эту дату, в тех юрисдикциях, где `list_jurisdictions` показывает «Past dates». |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Полный консолидированный текст, постранично. С `date` — официальный текст, действовавший на эту дату, в тех юрисдикциях, где `list_jurisdictions` показывает «Past dates». |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Текст положения в той редакции, которая действовала на дату (в том числе прошлую), вместе с законом, который её последним изменил. Принимает ссылку вроде "Art. 1 GG" или путь. Из реестра Lexifina (не официального издателя). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Каждый закон, который менял положение, или пословное изменение между двумя датами. Из реестра Lexifina (не официального издателя). |
 | `report_bug(note?)` | Готовит отчёт об ошибке в Fontes. Сначала вы его видите; он отправляется, только если вы подтвердите. См. [PRIVACY.md](PRIVACY.md). |

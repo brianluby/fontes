@@ -373,9 +373,9 @@ OFF = ruhusa ya mchapishaji inahitajika kwa masharti ya chanzo, kwa hiyo kimezim
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Utafutaji wa maneno kamili wa maamuzi ya mahakama. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Uamuzi mmoja kama markdown (nl: ECLI; gb: manukuu ya upande wowote au slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Tafuta sheria / matendo / vyombo. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Muundo wa sheria, pamoja na lebo za vifungu. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Ibara / kifungu / kanuni moja. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Maandishi kamili yaliyounganishwa, yanayoweza kugawanywa kurasa. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Muundo wa sheria, pamoja na lebo za vifungu. Pamoja na `date`, maudhui rasmi yaliyokuwa yanatumika tarehe hiyo, mahali ambapo `list_jurisdictions` inaonyesha "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Ibara / kifungu / kanuni moja. Pamoja na `date` (YYYY-MM-DD), maandishi rasmi yaliyokuwa yanatumika tarehe hiyo, mahali ambapo `list_jurisdictions` inaonyesha "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Maandishi kamili yaliyounganishwa, yanayoweza kugawanywa kurasa. Pamoja na `date`, maandishi rasmi yaliyokuwa yanatumika tarehe hiyo, mahali ambapo `list_jurisdictions` inaonyesha "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?, max_chars=60000, offset=0)` | Maandishi ya kifungu kama yalivyokuwa yanatumika kwa tarehe (pia tarehe za zamani), pamoja na sheria iliyokibadilisha mara ya mwisho. Inachukua manukuu kama "Art. 1 GG" au njia. Kutoka rekodi ya Lexifina (si mchapishaji rasmi). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Kila sheria iliyobadilisha kifungu, au mabadiliko neno kwa neno kati ya tarehe mbili. Kutoka rekodi ya Lexifina (si mchapishaji rasmi). |
 | `report_bug(note?)` | Inaandaa ripoti ya hitilafu kuhusu Fontes. Unaiona kwanza; inatumwa tu ukithibitisha. Angalia [docs/PRIVACY.md](PRIVACY.md). |

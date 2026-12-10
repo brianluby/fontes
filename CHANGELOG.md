@@ -2,6 +2,32 @@
 
 Plain-language notes for each release. Newest first.
 
+## Unreleased
+
+**New**
+
+- Official text as at a date. `get_legislation_provision`, `get_legislation_text` and `get_legislation_toc` take an
+  optional `date` (YYYY-MM-DD). Where `list_jurisdictions` shows "Past dates", the answer is the official version in
+  force on that date, and the top says which version it is, when it was in force, the date you asked for, and a link to
+  that version on the official site. Without `date`, nothing changes. Where a jurisdiction has no dated text, the tool
+  says so and points to `get_law_on_date` (Lexifina's record, not the official publisher).
+- If the source holds no version for the date (before its first one, in a gap, or a future version not compiled yet),
+  the answer says so and names the nearest version it does hold; it never returns that text in its place.
+- Australia is the first: Commonwealth Acts and instruments as at a date, from the Federal Register of Legislation
+  (for example the NDIS Act 2013, s 34, on 2025-06-01 is Compilation No. 22). The dates are those of the whole
+  compilation, not of the one section.
+- Then Austria, Spain, Japan, France, the Netherlands, Slovakia and Brazil. Each follows its own source: Japan
+  from 2017-04-01 only, France and Spain per article, the Netherlands and Austria per whole law, Slovakia by the
+  version list, Brazil per article from the source's own history. Brazil's Penal Code, Code of Criminal Procedure,
+  Consumer Code, labour consolidation and Tax Code have no history in the source, so a date there gives Not found.
+- Also the United Kingdom, New Zealand, Costa Rica, Albania and Trinidad and Tobago. The UK gives the whole law's
+  point-in-time version, from 1991-02-01 for Acts that existed then (an earlier date gives Not found), with a note when
+  the editors have not applied all changes yet. New Zealand (with a key) gives the version in force on the date, from
+  its as-at date; the as-enacted text, which has no as-at date, is never given for a later date (a date in that gap
+  gives Not found). Costa Rica and Albania give the version whose single date is on or before the date, and say that
+  date may not be the day it came into force. Trinidad and Tobago gives the latest "as at" snapshot on or before the
+  date, flagged as a snapshot, with the 2015 unofficial update and pre-2004 scans marked.
+
 ## 0.1.8 (2026-12-03)
 
 **New**

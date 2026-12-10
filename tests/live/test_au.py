@@ -22,3 +22,15 @@ async def test_au_schedule_section_is_australian_consumer_law():
 async def test_au_toc_has_schedule_labels():
     out = await server.get_legislation_toc("au", "C2004A00109", keyword="Australian Consumer Law")
     assert 'provision "Sch 2"' in out
+
+
+async def test_au_dated_provision_ndis_s34_in_june_2025():
+    out = await server.get_legislation_provision("au", "C2013A00020", "s 34", date="2025-06-01")
+    assert "Compilation No. 22" in out and "C2025C00129" in out
+    assert "in force 2025-02-21 to 2025-10-31" in out
+    assert "https://www.legislation.gov.au/C2013A00020/2025-02-21/text" in out
+
+
+async def test_au_dated_before_first_compilation_is_not_found():
+    out = await server.get_legislation_provision("au", "C2013A00020", "s 34", date="2013-01-01")
+    assert out.startswith("Not found (au)") and "Compilation No. 0" in out and "2013-03-28" in out

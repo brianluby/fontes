@@ -358,9 +358,9 @@ OFF = sàrti cosaan bi laaj nañu sañ-sañu operatëer bi, kon dafa fey ci një
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Wut ci mbind mépp ci àtte yi. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Benn àtte ci markdown (nl: ECLI; gb: neutral citation walla slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Wut yoon yi / actes / textes réglementaires. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Tabaxinu benn yoon, ak turu xaaj yi. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Benn article / section / règlement. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Mbind mépp mu ñu yeesal (texte consolidé), xët-xët. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Tabaxinu benn yoon, ak turu xaaj yi. Ci `date`, mbind mu oficiel mi amoon ci bés boobu, fa `list_jurisdictions` won "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Benn article / section / règlement. Ci `date` (YYYY-MM-DD), mbind mu oficiel mi amoon ci bés boobu, fa `list_jurisdictions` won "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Mbind mépp mu ñu yeesal (texte consolidé), xët-xët. Ci `date`, mbind mu oficiel mi amoon ci bés boobu, fa `list_jurisdictions` won "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Benn provision bu mu nekk ci kàttanu bés bi (walla bés yu njëkk), ak yoon bi ko soppe jëkk. Mën na jël ab citation, misaal "Art. 1 GG", walla yoonu bi. Ci mbind mu Lexifina (du cosaan bu Nguur gi). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Yoon yépp yi soppe benn provision, walla soppiku mot ci mot ci diggante ñaari bés. Ci mbind mu Lexifina (du cosaan bu Nguur gi). |
 | `report_bug(note?)` | Dafay waajal yégle njuumte ci Fontes. Yaa koy jëkk a gis; dees koy yónne rekk su nga dëggalee. Xoolal [PRIVACY.md](PRIVACY.md). |

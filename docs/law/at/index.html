@@ -41,12 +41,11 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <li><a href="https://data.bka.gv.at/ris/api/v2.6/">RIS — Rechtsinformationssystem des Bundes (OGD API v2.6)</a>: case law and legislation</li>
 </ul>
 <h2>What it covers</h2>
-<p>Federal consolidated law (current version) and decisions of OGH/ordinary courts, VfGH, VwGH, BVwG, LVwG and DSB. Law id = Gesetzesnummer (ABGB 10001622). Party names are anonymised. Decision ids: RIS document number or ECLI.</p>
+<p>Federal consolidated law (current version, or the version in force on a past `date`) and decisions of OGH/ordinary courts, VfGH, VwGH, BVwG, LVwG and DSB. Law id = Gesetzesnummer (ABGB 10001622). Party names are anonymised. Decision ids: RIS document number or ECLI.</p>
 <h2>What it does not cover</h2>
 <ul>
 <li>State law (Landesrecht): in the RIS OGD API (LrKons); source exists but not built yet</li>
 <li>Whole-law text in one call: only on www.ris.bka.gv.at, which sits behind a bot check (per-paragraph text only)</li>
-<li>Historical versions of federal law: in the API (Fassung.FassungVom); not built yet, current version only. Past versions can be read from Lexifina&#x27;s record with get_law_on_date and get_law_history (not the official publisher; the record starts on a country-specific date).</li>
 <li>Municipal and district law (Gemeinden, Bezirke endpoints): source exists but not built yet</li>
 <li>Bundesfinanzgericht (BFG) decisions: not in the court filter</li>
 </ul>

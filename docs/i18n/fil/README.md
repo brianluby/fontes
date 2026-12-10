@@ -336,9 +336,9 @@ Ibinibigay ng `list_jurisdictions` ang eksaktong saklaw at mga kakulangan ng baw
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Full-text na paghahanap ng mga desisyon ng korte. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Isang desisyon bilang markdown (nl: ECLI; gb: neutral citation o slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Maghanap ng mga batas / act / instrumento. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Ang balangkas ng isang batas, kasama ang mga label ng probisyon. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Isang artikulo / seksyon / regulasyon. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Buong consolidated na teksto, nababasa nang pahina-pahina. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Ang balangkas ng isang batas, kasama ang mga label ng probisyon. Kapag may `date`, ang opisyal na nilalaman na may bisa sa petsang iyon, kung saan ipinapakita ng `list_jurisdictions` ang "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Isang artikulo / seksyon / regulasyon. Kapag may `date` (YYYY-MM-DD), ang opisyal na teksto na may bisa sa petsang iyon, kung saan ipinapakita ng `list_jurisdictions` ang "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Buong consolidated na teksto, nababasa nang pahina-pahina. Kapag may `date`, ang opisyal na teksto na may bisa sa petsang iyon, kung saan ipinapakita ng `list_jurisdictions` ang "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Teksto ng isang probisyon gaya ng pag-iral nito sa isang petsa (pati mga nakaraang petsa), kasama ang batas na huling nagbago rito. Tumatanggap ng sipi gaya ng "Art. 1 GG" o path. Mula sa record ng Lexifina (hindi ang opisyal na tagapaglathala). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Bawat batas na nagbago ng isang probisyon, o ang salita-por-salitang pagbabago sa pagitan ng dalawang petsa. Mula sa record ng Lexifina (hindi ang opisyal na tagapaglathala). |
 | `report_bug(note?)` | Naghahanda ng bug report tungkol sa Fontes. Makikita mo muna ito; ipinapadala lamang kung kumpirmahin mo. Tingnan ang [PRIVACY.md](PRIVACY.md). |

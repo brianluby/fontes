@@ -333,9 +333,9 @@ OFF = މަސްދަރުގެ ޝަރުޠުތަކުގެ ދަށުން އޮޕަރޭޓ�
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | ކޯޓު ޙުކުމްތަކުގެ ފުރިހަމަ ލިޔުމުގައި ސާޗްކުރުން. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | އެއް ޙުކުމް markdown ގެ ގޮތުގައި (nl: ECLI؛ gb: neutral citation ނުވަތަ slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | ޤާނޫނުތައް / އެކްޓްތައް / ޤަވާއިދުތައް ހޯދުން. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | ޤާނޫނެއްގެ ބިނާ، މާއްދާތަކުގެ ލޭބަލްތަކާއެކު. |
-| `get_legislation_provision(jurisdiction, id, provision)` | އެއް މާއްދާ / ސެކްޝަން / ޤަވާއިދު. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | consolidated ފުރިހަމަ ލިޔުން، ޞަފްޙާ ޞަފްޙާއަށް. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | ޤާނޫނެއްގެ ބިނާ، މާއްދާތަކުގެ ލޭބަލްތަކާއެކު. `date` ދިން ހާލަތުގައި، އެ ތާރީޚުގައި ބާވަތްތެރި އޮފިޝަލް މަޒްމޫނު، `list_jurisdictions` "Past dates" ދައްކާ ތަންތަނުގައި. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | އެއް މާއްދާ / ސެކްޝަން / ޤަވާއިދު. `date` (YYYY-MM-DD) ދިން ހާލަތުގައި، އެ ތާރީޚުގައި ބާވަތްތެރި އޮފިޝަލް ޓެކްސްޓް، `list_jurisdictions` "Past dates" ދައްކާ ތަންތަނުގައި. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | consolidated ފުރިހަމަ ލިޔުން، ޞަފްޙާ ޞަފްޙާއަށް. `date` ދިން ހާލަތުގައި، އެ ތާރީޚުގައި ބާވަތްތެރި އޮފިޝަލް ޓެކްސްޓް، `list_jurisdictions` "Past dates" ދައްކާ ތަންތަނުގައި. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | ތާރީޚަކަށް ޢަމަލުކުރާ މާއްދާގެ ލިޔުން (ފާއިތުވި ތާރީޚުތަކަށްވެސް)، އެ މާއްދާ އެންމެ ފަހުން ބަދަލުކުރި ޤާނޫނާއެކު. "Art. 1 GG" ފަދަ ޙަވާލާއެއް ނުވަތަ މަގެއް ނަގައެވެ. Lexifina ގެ ރެކޯޑުން (ރަސްމީ ޝާއިޢުކުރާ ފަރާތް ނޫން). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | މާއްދާއެއް ބަދަލުކުރި ހުރިހާ ޤާނޫނެއް، ނުވަތަ ދެ ތާރީޚާ ދެމެދު ބަސް ބަސްގެ ބަދަލު. Lexifina ގެ ރެކޯޑުން (ރަސްމީ ޝާއިޢުކުރާ ފަރާތް ނޫން). |
 | `report_bug(note?)` | Fontes ބަގް ރިޕޯޓެއް ތައްޔާރުކުރުން. ފުރަތަމަ ތިބާއަށް އެ ފެންނާނެ؛ ފޮނުވާނީ ތިބާ ޔަޤީންކޮށްފިނަމަ ހަމައެކަނި. [PRIVACY.md](PRIVACY.md) ބައްލަވާ. |

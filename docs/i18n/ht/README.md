@@ -344,9 +344,9 @@ OFF = kondisyon sous la mande pèmisyon operatè a, kidonk li etenn pa defo. Met
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Rechèch nan tout tèks desizyon tribinal yo. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Yon desizyon an markdown (nl: ECLI; gb: neutral citation oswa slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Jwenn lwa / akt / tèks reglemantè. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Estrikti yon lwa, ak etikèt dispozisyon yo. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Yon atik / seksyon / règleman. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Tout tèks konsolide a, paj pa paj. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Estrikti yon lwa, ak etikèt dispozisyon yo. Ak `date`, kontni ofisyèl ki te nan fòs nan dat sa a, kote `list_jurisdictions` montre "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Yon atik / seksyon / règleman. Ak `date` (YYYY-MM-DD), tèks ofisyèl ki te nan fòs nan dat sa a, kote `list_jurisdictions` montre "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Tout tèks konsolide a, paj pa paj. Ak `date`, tèks ofisyèl ki te nan fòs nan dat sa a, kote `list_jurisdictions` montre "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Tèks yon dispozisyon jan li te an vigè nan yon dat (dat pase yo tou), ak lwa ki te dènyèman chanje l. Pran yon sitasyon tankou "Art. 1 GG" oswa yon chemen. Soti nan dosye Lexifina a (se pa editè ofisyèl la). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Chak lwa ki chanje yon dispozisyon, oswa chanjman mo pa mo ant de dat. Soti nan dosye Lexifina a (se pa editè ofisyèl la). |
 | `report_bug(note?)` | Prepare yon rapò erè sou Fontes. Ou wè l anvan; li voye sèlman si ou konfime. Gade [PRIVACY.md](PRIVACY.md). |

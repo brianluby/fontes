@@ -357,9 +357,9 @@ OFF = kildens vilkår krever operatørens tillatelse, så den er slått av som s
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Fulltekstsøk i rettsavgjørelser. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Én avgjørelse som markdown (nl: ECLI; gb: neutral citation eller slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Finn lover / rettsakter / instrumenter. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | En lovs struktur, med bestemmelsenes betegnelser. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Én artikkel / paragraf / forskrift. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Full konsolidert tekst, i sider. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | En lovs struktur, med bestemmelsenes betegnelser. Med `date` det offisielle innholdet som gjaldt på den datoen, der `list_jurisdictions` viser "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Én artikkel / paragraf / forskrift. Med `date` (YYYY-MM-DD) den offisielle teksten som gjaldt på den datoen, der `list_jurisdictions` viser "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Full konsolidert tekst, i sider. Med `date` den offisielle teksten som gjaldt på den datoen, der `list_jurisdictions` viser "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | En bestemmelses tekst slik den gjaldt på en dato (også tidligere datoer), med loven som sist endret den. Tar en henvisning som "Art. 1 GG" eller en sti. Fra Lexifinas register (ikke den offisielle utgiveren). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Hver lov som endret en bestemmelse, eller endringen ord for ord mellom to datoer. Fra Lexifinas register (ikke den offisielle utgiveren). |
 | `report_bug(note?)` | Forbereder en feilrapport om Fontes. Du ser den først; den sendes bare hvis du bekrefter. Se [PRIVACY.md](PRIVACY.md). |

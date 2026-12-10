@@ -354,9 +354,9 @@ Manome ny fandrakofana marina sy ny banga misy amin'ny tsirairay ny `list_jurisd
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Fikarohana amin'ny lahatsoratra feno ao amin'ny didim-pitsarana. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Didim-pitsarana iray ho markdown (nl: ECLI; gb: neutral citation na slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Mitady lalàna / didy / lahatsoratra hafa. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Ny firafitry ny lalàna iray, miaraka amin'ny mari-panondroana ny andininy. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Andininy / fizarana / fitsipika iray. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Lahatsoratra natambatra feno, azo vakiana isaky ny pejy. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Ny firafitry ny lalàna iray, miaraka amin'ny mari-panondroana ny andininy. Miaraka amin'ny `date`, ny votoaty ofisialy izay mandeha amin'io daty io, any amin'ny faritra izay asehon'ny `list_jurisdictions` ny "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Andininy / fizarana / fitsipika iray. Miaraka amin'ny `date` (YYYY-MM-DD), ny lahatsoratra ofisialy izay mandeha amin'io daty io, any amin'ny faritra izay asehon'ny `list_jurisdictions` ny "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Lahatsoratra natambatra feno, azo vakiana isaky ny pejy. Miaraka amin'ny `date`, ny lahatsoratra ofisialy izay mandeha amin'io daty io, any amin'ny faritra izay asehon'ny `list_jurisdictions` ny "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Lahatsoratry ny andininy tahaka ny nanan-kery tamin'ny daty iray (ny daty lasa koa), miaraka amin'ny lalàna nanova azy farany. Maka fanondroana toy ny "Art. 1 GG" na lalana. Avy amin'ny tahiry an'i Lexifina (tsy ny mpamoaka ofisialy). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Lalàna rehetra nanova andininy, na ny fanovana teny an-teny eo anelanelan'ny daty roa. Avy amin'ny tahiry an'i Lexifina (tsy ny mpamoaka ofisialy). |
 | `report_bug(note?)` | Manomana tatitra momba ny olana ao amin'ny Fontes. Hitanao aloha izy; alefa ihany raha manamafy ianao. Jereo ny [PRIVACY.md](PRIVACY.md). |

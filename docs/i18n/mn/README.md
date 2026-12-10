@@ -338,9 +338,9 @@ OFF = эх сурвалжийн нөхцөлөөр операторын зөвш
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Шүүхийн шийдвэрээс бүтэн текстээр хайна. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Нэг шийдвэрийг markdown хэлбэрээр (nl: ECLI; gb: neutral citation эсвэл slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Хууль / акт / дүрмийг олно. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Хуулийн бүтэц, заалтуудын тэмдэглэгээтэй. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Нэг зүйл / хэсэг / журам. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Нэмэлт өөрчлөлтийг нэгтгэсэн бүтэн текст, хуудаслан. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Хуулийн бүтэц, заалтуудын тэмдэглэгээтэй. `date`-тай: тэр өдөр хүчинтэй албан ёсны агуулга, `list_jurisdictions` "Past dates" гэж харуулсан улсуудад. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Нэг зүйл / хэсэг / журам. `date` (YYYY-MM-DD)-тай: тэр өдөр хүчинтэй албан ёсны текст, `list_jurisdictions` "Past dates" гэж харуулсан улсуудад. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Нэмэлт өөрчлөлтийг нэгтгэсэн бүтэн текст, хуудаслан. `date`-тай: тэр өдөр хүчинтэй албан ёсны текст, `list_jurisdictions` "Past dates" гэж харуулсан улсуудад. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Заалтын текст тухайн огноонд хүчин төгөлдөр байсан хэлбэрээр (өнгөрсөн огноонд ч), түүнийг хамгийн сүүлд өөрчилсөн хуултай хамт. "Art. 1 GG" гэх мэт иш татлага эсвэл замыг хүлээн авна. Lexifina-ийн бүртгэлээс (албан ёсны нийтлэгчээс биш). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Заалтыг өөрчилсөн бүх хууль, эсвэл хоёр огнооны хооронд үг бүрээр өөрчлөлт. Lexifina-ийн бүртгэлээс (албан ёсны нийтлэгчээс биш). |
 | `report_bug(note?)` | Fontes-ийн алдааны тайлан бэлтгэнэ. Та эхлээд харж, баталгаажуулсан тохиолдолд л илгээгдэнэ. [PRIVACY.md](PRIVACY.md)-г үзнэ үү. |

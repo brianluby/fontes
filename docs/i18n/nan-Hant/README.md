@@ -323,9 +323,9 @@ OFF = 彼个來源的條款愛有營運者的許可，所以預設是關掉的�
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | 全文檢索法院裁判。 |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | 用 markdown 格式提一則裁判（nl：ECLI；gb：neutral citation 抑是 slug）。 |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | 揣法律 / 法令 / 法規命令。 |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | 法律的架構，有條文標號。 |
-| `get_legislation_provision(jurisdiction, id, provision)` | 某一條 / 節 / 規定。 |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | 完整的經過整合的現行條文，會當分頁。 |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | 法律的架構，有條文標號。 用 `date`，該日有效的官方內容，佢 `list_jurisdictions` 顯示「Past dates」的所在。 |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | 某一條 / 節 / 規定。 用 `date`（YYYY-MM-DD），該日有效的官方條文，佢 `list_jurisdictions` 顯示「Past dates」的所在。 |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | 完整的經過整合的現行條文，會當分頁。 用 `date`，該日有效的官方全文，佢 `list_jurisdictions` 顯示「Past dates」的所在。 |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | 一條條文佇某一个日期的文本（過去的日期嘛會當），連同最後改變伊的法律。會當用「Art. 1 GG」之類的引註抑是路徑。來自 Lexifina 的記錄（毋是官方發布者）。 |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | 逐部改變一條條文的法律，或是兩个日期之間逐字的改變。來自 Lexifina 的記錄（毋是官方發布者）。 |
 | `report_bug(note?)` | 準備一份有關 Fontes 的錯誤回報。你會先看著；干焦佇你確認了後才會送出去。請看 [PRIVACY.md](PRIVACY.md)。 |

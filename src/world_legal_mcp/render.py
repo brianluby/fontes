@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import re
+import time
 import unicodedata
 
 from . import lexifina
 from .base import Jurisdiction, permitted_codes
-from .models import Decision, DecisionHit, LawHit, LawText, Provision, Results, Toc
+from .models import Decision, DecisionHit, LawHit, LawText, Provision, Results, Toc, Version
 
 
 def _facts(pairs: list[tuple[str, str]]) -> list[str]:
@@ -28,6 +29,36 @@ def _warnings(j: Jurisdiction, kind: str) -> list[str]:
                        "before relying on it.")
         if s.warning:
             out.append(f"> ⚠ {s.name}: {s.warning}")
+    return out
+
+
+def _version(v: Version | None, asked: str, whole: bool = False) -> list[str]:
+    """The lines that say which official version a dated answer is. One wording for every country."""
+    if v is None:
+        return []
+    today = time.strftime("%Y-%m-%d")
+    who = f"{v.label} ({v.id})" if v.label else v.id
+    if v.kind == "snapshot":
+        line = (f"Version: {who}, a snapshot of the law as at {v.start}; amendments made after "
+                "that date and before the date asked for may be missing")
+    elif v.end:
+        line = f"Version: {who}, in force {v.start} to {v.end}"
+    elif v.current:
+        line = f"Version: {who}, in force from {v.start}, still current"
+    else:
+        line = f"Version: {who}, in force from {v.start}; the source gives no end date"
+    if v.scope == "instrument" and not whole:
+        line += " (dates of the whole law's version; this provision may not have changed)"
+    out = [f"- {line}"]
+    if asked:
+        out.append(f"- Asked for: {asked}")
+    if v.url:
+        out.append(f"- Version page: {v.url}")
+    notes = [v.note] if v.note else []
+    if v.kind == "scheduled":
+        notes.append(f"This version is scheduled and not yet in force today ({today}); "
+                     "a later law could still change it.")
+    out += [f"> ⚠ {n}" for n in notes]
     return out
 
 
@@ -146,7 +177,7 @@ def legislation_results(j: Jurisdiction, query: str, r: Results, *, limit: int, 
     return "\n".join(out)
 
 
-def toc(j: Jurisdiction, t: Toc, *, keyword: str | None, max_chars: int = 40000) -> str:
+def toc(j: Jurisdiction, t: Toc, *, keyword: str | None, max_chars: int = 40000, asked: str = "") -> str:
     entries = t.entries
     if keyword:
         # An entry matches on its own title/label, or when a heading above it matches.
@@ -175,7 +206,7 @@ def toc(j: Jurisdiction, t: Toc, *, keyword: str | None, max_chars: int = 40000)
                 break
         entries = kept
     out = [f"# Contents: {t.title}", *_warnings(j, "legislation"),
-           f"- Identifier: {t.id}", f"- Source: {t.url}"]
+           f"- Identifier: {t.id}", f"- Source: {t.url}", *_version(t.version, asked, whole=True)]
     if t.note:
         out.append(f"Note: {t.note}")
     if keyword:
@@ -217,16 +248,17 @@ def toc(j: Jurisdiction, t: Toc, *, keyword: str | None, max_chars: int = 40000)
     return text
 
 
-def provision(j: Jurisdiction, p: Provision) -> str:
+def provision(j: Jurisdiction, p: Provision, *, asked: str = "") -> str:
     head = [f"# {p.law_title}: {p.provision}"] + _warnings(j, "legislation")
     if p.note:
         head.append(f"> ⚠ {p.note}")
     head += _facts([("Jurisdiction", f"{j.name} ({j.code})"), ("Law", p.law_id),
                     ("Text as of", p.as_of), ("Source", p.url)])
+    head += _version(p.version, asked)
     return "\n".join(head) + "\n\n" + p.text
 
 
-def law_text(j: Jurisdiction, t: LawText, *, max_chars: int, offset: int) -> str:
+def law_text(j: Jurisdiction, t: LawText, *, max_chars: int, offset: int, asked: str = "") -> str:
     head = [f"# {t.title}"] + _warnings(j, "legislation")
     if t.note:
         head.append(f"> ⚠ {t.note}")
@@ -234,4 +266,5 @@ def law_text(j: Jurisdiction, t: LawText, *, max_chars: int, offset: int) -> str
                     ("Text as of", t.as_of)])
     head += _facts(list(t.metadata.items()))
     head.append(f"- Source: {t.url}")
+    head += _version(t.version, asked, whole=True)
     return _continued(j, "legislation", page("\n".join(head) + "\n\n" + t.text, offset, max_chars), offset)

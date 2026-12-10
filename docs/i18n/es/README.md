@@ -372,9 +372,9 @@ defecto. Defina `WLM_PERMITTED=<code>` solo cuando tenga ese permiso (véase la 
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Búsqueda de texto completo de resoluciones judiciales. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Una resolución en markdown (nl: ECLI; gb: cita neutral o slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Busca leyes / normas / instrumentos. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Estructura de una ley, con las etiquetas de sus disposiciones. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Un artículo / sección / disposición reglamentaria. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Texto consolidado completo, paginable. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Estructura de una ley, con las etiquetas de sus disposiciones. Con `date`, el contenido oficial vigente en esa fecha, donde `list_jurisdictions` muestra «Past dates». |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Un artículo / sección / disposición reglamentaria. Con `date` (YYYY-MM-DD), el texto oficial vigente en esa fecha, donde `list_jurisdictions` muestra «Past dates». |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Texto consolidado completo, paginable. Con `date`, el texto oficial vigente en esa fecha, donde `list_jurisdictions` muestra «Past dates». |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | El texto de una disposición tal como estaba en vigor en una fecha (también fechas pasadas), con la ley que la cambió por última vez. Acepta una cita como «Art. 1 GG» o una ruta. Del registro de Lexifina (no del editor oficial). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Cada ley que cambió una disposición, o el cambio palabra por palabra entre dos fechas. Del registro de Lexifina (no del editor oficial). |
 | `report_bug(note?)` | Prepara un informe de error sobre Fontes. Usted lo ve primero; solo se envía si lo confirma. Consulte [PRIVACY.md](PRIVACY.md). |

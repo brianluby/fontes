@@ -348,9 +348,9 @@ OFF = ypykue condicionkuéra oikotevẽ operador permiso, upévare oĩ mbogue ij
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Tribunal sentencia jeheka jehaipy opaitépe. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Peteĩ sentencia markdown-icha (nl: ECLI; gb: neutral citation térã slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Eheka léi / acta / instrumento. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Peteĩ léi estructura, disposición téra reheve. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Peteĩ artículo / sección / reglamento. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Jehaipy consolidado opaite, rogue rogue. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Peteĩ léi estructura, disposición téra reheve. Ko `date`-pe, upe ára oĩva jurídico oficial rehegua, `list_jurisdictions` ohechaukáva "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Peteĩ artículo / sección / reglamento. Ko `date` (YYYY-MM-DD)-pe, upe ára oĩva texto oficial, `list_jurisdictions` ohechaukáva "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Jehaipy consolidado opaite, rogue rogue. Ko `date`-pe, upe ára oĩva texto oficial, `list_jurisdictions` ohechaukáva "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Peteĩ provisión texto oiko peteĩ árape (ymaguarégui avei), ha upe léi oñemoambuevéva. Ombohovái citación térã ruta, techapyrãramo "Art. 1 GG". Lexifina rehegua registro-gui (ndaha'éi ypykue oficial). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Peteĩ provisión oñemoambue vaekue opaite léi, térã mokõi árape apytépe ñe'ẽ ñe'ẽ ñemoambue. Lexifina rehegua registro-gui (ndaha'éi ypykue oficial). |
 | `report_bug(note?)` | Ombosako'i peteĩ jejavy marandu Fontes rehegua. Rehecha raẽ; oñemondo remoneĩ ramo añoite. Ehecha [PRIVACY.md](PRIVACY.md). |

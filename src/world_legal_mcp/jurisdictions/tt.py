@@ -31,6 +31,12 @@ the PDF of the Act as passed (`?type=amendment`, the Gazette Legal Supplement Pa
 so Acts after the 2016 revision are reached too. Those ids are also "u<doc>". The search
 scans the 2017-now year lists (cached 6 h); filter `year` lists any one year. Short Acts
 have no Arrangement of Sections: sections are then cut on the running numbering 1., 2., ...
+Dated text (`date`): each version PDF on the Act's page is labelled "as at <date>" ("as at December
+31st 2016 2006 Revised Edition", month-only "as at December 1990 1980 Revised Edition", "as at
+January 1941", "as at December 31st 2015 *Unofficial Update"; the oldest row, "Original Ordinance/Act",
+has no date and is not picked). These are snapshots, not in-force periods. The newest snapshot dated
+on or before the day is read (a month-only label counts from the 1st). Pre-2004 PDFs are scans with
+machine-read text and are flagged. Ids "u<doc>" (unofficial updates, Acts as passed) have no versions.
 The Government Printery (printery.gov.tt/e-gazette/<year>/Acts/) serves the same Act PDFs
 as an Apache directory listing; not needed while the DLL lists them with titles.
 
@@ -50,10 +56,10 @@ from urllib.parse import urlencode, urlsplit
 from lxml import html as lhtml
 
 from .. import _http
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, no_version
 from . import gb
 from ..models import (Decision, DecisionHit, LawHit, LawText, Provision, Results, Toc,
-                      TocEntry)
+                      TocEntry, Version)
 
 WWW = "www.ttlawcourts.org"
 OPAC = "webopac.ttlawcourts.org"
@@ -391,6 +397,10 @@ class TT(Jurisdiction):
     legislation_filters = {
         "year": "list the Acts passed in one year (1838 to now), as passed; the query then narrows titles",
     }
+    dated_legislation = ("the newest snapshot of a revised Act dated on or before the date (the library's "
+                         "'as at' PDFs, from 2016 back to 1925 or 1941 for some Acts; a snapshot, so amendments "
+                         "between it and the date may be missing); Acts known only as an update or as passed, "
+                         "and dates before the oldest snapshot, give Not found")
     min_interval = {WWW: 1.0, OPAC: 1.0, DLL: 1.0, "caselaw.nationalarchives.gov.uk": 0.3}
     notes = ("Court of Appeal and High Court judgments published by the Judiciary (search by case name, "
              "suit number or delivery date; text from the official PDF). Privy Council (final court) "
@@ -636,16 +646,49 @@ class TT(Jurisdiction):
         return LawHit(id=f"u{x['doc']}", title=x["title"] or x["ref"], type="Act", number=x["ref"],
                       date="", status="as passed", url=f"{DLL_BASE}/download/{x['doc']}?type=amendment")
 
-    async def _law(self, id) -> dict:
+    @staticmethod
+    def _pick(versions: list, date: str) -> tuple[dict, str, Version]:
+        """The newest dated snapshot on or before `date`: (version row, its start day, Version)."""
+        snaps = []
+        for v in versions:
+            m = (re.search(r"as at (\w+) (\d{1,2})(?:st|nd|rd|th)? (\d{4})", v["label"])
+                 or re.search(r"as at (\w+) (\d{4})", v["label"]))
+            d = _http.en_date(f"{m[1]} {m.group(2) if m.lastindex == 3 else 1}, {m[m.lastindex]}") if m else ""
+            if d:
+                snaps.append((d, v, m.lastindex == 2))
+        snaps.sort(key=lambda x: x[0])
+        if not snaps:
+            no_version(date, "", "", "the Digital Legislative Library lists no dated version of this Act")
+        if date < snaps[0][0]:
+            no_version(date, "the oldest dated version", snaps[0][0],
+                       f"the library's dated versions of this Act start on {snaps[0][0]}")
+        start, v, month_only = [x for x in snaps if x[0] <= date][-1]
+        note = ("The library dates this version only by month; its first day is used for the date." if month_only
+                else "")
+        if "unofficial" in v["label"].lower():
+            note += " This snapshot is marked '*Unofficial Update' by the Law Revision Commission: it is not official text."
+        if start < "2004":
+            note += (" Versions before 2004 are scans with machine-read text: errors are likely and sections may not "
+                     "split; check the PDF.")
+        if date > _http.today() and v is snaps[-1][1]:
+            note += f" {date} is after today ({_http.today()}); this is the newest version the library has."
+        return v, start, Version(id=v["doc"], start=start, label=v["label"], note=note.strip(), kind="snapshot",
+                                 current=v is snaps[-1][1])
+
+    async def _law(self, id, date=None) -> dict:
         lid = (id or "").strip()
         m = re.fullmatch(r"(?i)(u)?(\d{1,7})", lid)
         if not m:
             raise BadRequest("Use a law id from search_legislation: a record number such as '524' "
                              "(Interpretation Act) or 'u119113' for an Act known only as an unofficial update.")
         lid = (m[1] or "").lower() + m[2]
-        if lid in _laws:
+        if date and m[1]:
+            no_version(date, "", "", "this record is an unofficial update or an Act as passed, a single text "
+                                     "with no dated versions")
+        if lid in _laws and not date:
             return _laws[lid]
         meta: dict[str, str] = {}
+        ver = None
         if m[1]:
             pdf_url = f"{DLL_BASE}/download/{m[2]}?type=amendment"
             page_url = pdf_url
@@ -678,8 +721,14 @@ class TT(Jurisdiction):
                 meta["Chapter"] = chapter
             if d["long_title"]:
                 meta["Long title"] = d["long_title"]
-            upd = next((x for x in await _recent_rows() if chapter and x["chapter"] == chapter), None)
-            if upd:
+            upd = None if date else next((x for x in await _recent_rows() if chapter and x["chapter"] == chapter), None)
+            if date:
+                v, as_of, ver = self._pick(d["versions"], date)
+                if f"{lid}@{v['doc']}" in _laws:
+                    return {**_laws[f"{lid}@{v['doc']}"], "version": ver}
+                pdf_url = f"{DLL_BASE}/download/{v['doc']}?type=act"
+                meta["Version"] = v["label"]
+            elif upd:
                 pdf_url = f"{DLL_BASE}/download/{upd['doc']}?type=amendment"
                 meta["Version"] = "Unofficial update (Recent Updates of Acts), newer than the 2016 revision"
                 as_of = ""
@@ -726,15 +775,18 @@ class TT(Jurisdiction):
             title = f"{title}, Chap. {chapter}"
         law = {"id": lid, "title": title, "url": page_url, "pdf": pdf_url, "toc": toc,
                "sections": sections, "text": full, "as_of": as_of, "meta": meta}
+        if date:
+            _http.lru_put(_laws, f"{lid}@{v['doc']}", law, 8)
+            return {**law, "version": ver}
         return _http.lru_put(_laws, lid, law, 8)
 
-    async def get_legislation_toc(self, id):
-        law = await self._law(id)
+    async def get_legislation_toc(self, id, *, date=None):
+        law = await self._law(id, date)
         entries = law["toc"] or [TocEntry(title="(no Arrangement of Sections found; use get_legislation_text)")]
-        return Toc(id=law["id"], title=law["title"], url=law["url"], entries=entries)
+        return Toc(id=law["id"], title=law["title"], url=law["url"], entries=entries, version=law.get("version"))
 
-    async def get_legislation_provision(self, id, provision):
-        law = await self._law(id)
+    async def get_legislation_provision(self, id, provision, *, date=None):
+        law = await self._law(id, date)
         label = _norm_prov(provision)
         if label not in law["sections"]:
             if not law["sections"]:
@@ -743,9 +795,10 @@ class TT(Jurisdiction):
             raise NotFound(f"{law['title']} has no section '{provision}'. "
                            f"Use get_legislation_toc for the labels.")
         return Provision(law_id=law["id"], law_title=law["title"], provision=label,
-                         text=law["sections"][label], url=law["pdf"], as_of=law["as_of"])
+                         text=law["sections"][label], url=law["pdf"], as_of=law["as_of"],
+                         version=law.get("version"))
 
-    async def get_legislation_text(self, id):
-        law = await self._law(id)
+    async def get_legislation_text(self, id, *, date=None):
+        law = await self._law(id, date)
         return LawText(id=law["id"], title=law["title"], text=law["text"], url=law["url"],
-                       as_of=law["as_of"], metadata=law["meta"])
+                       as_of=law["as_of"], metadata=law["meta"], version=law.get("version"))

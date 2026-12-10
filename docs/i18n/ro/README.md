@@ -341,9 +341,9 @@ OFF = condițiile sursei necesită permisiunea operatorului, deci este dezactiva
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Căutare în textul integral al hotărârilor judecătorești. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | O hotărâre în format markdown (nl: ECLI; gb: neutral citation sau slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Găsește legi / acte normative / acte de reglementare. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Structura unei legi, cu etichetele dispozițiilor. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Un articol / o secțiune / o dispoziție de reglementare. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Textul integral în formă consolidată, pe pagini. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Structura unei legi, cu etichetele dispozițiilor. Cu `date`, conținutul oficial în vigoare la acea dată, acolo unde `list_jurisdictions` afișează „Past dates”. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Un articol / o secțiune / o dispoziție de reglementare. Cu `date` (YYYY-MM-DD), textul oficial în vigoare la acea dată, acolo unde `list_jurisdictions` afișează „Past dates”. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Textul integral în formă consolidată, pe pagini. Cu `date`, textul oficial în vigoare la acea dată, acolo unde `list_jurisdictions` afișează „Past dates”. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | O dispoziție așa cum era în vigoare la o dată (și la date din trecut), cu legea care a modificat-o ultima dată. Primește o citare, cum ar fi „Art. 1 GG”, sau o cale. Din registrul Lexifina (nu de la editorul oficial). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Fiecare lege care a modificat o dispoziție sau modificarea cuvânt cu cuvânt între două date. Din registrul Lexifina (nu de la editorul oficial). |
 | `report_bug(note?)` | Pregătește un raport de eroare despre Fontes. Îl vedeți mai întâi; este trimis doar dacă confirmați. Vedeți [PRIVACY.md](PRIVACY.md). |

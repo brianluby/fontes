@@ -366,9 +366,9 @@ Postavite `WLM_PERMITTED=<code>` tek kada imate to dopuštenje (pogledajte tabli
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Pretraživanje punog teksta sudskih odluka. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Jedna odluka kao markdown (nl: ECLI; gb: neutralni citat ili slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Pronalaženje zakona / akata / instrumenata. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Struktura zakona, s oznakama odredaba. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Jedan članak / odjeljak / propis. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Puni pročišćeni tekst, po stranicama. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Struktura zakona, s oznakama odredaba. Uz `date`, službeni sadržaj na snazi na taj datum, tamo gdje `list_jurisdictions` prikazuje „Past dates”. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Jedan članak / odjeljak / propis. Uz `date` (YYYY-MM-DD), službeni tekst na snazi na taj datum, tamo gdje `list_jurisdictions` prikazuje „Past dates”. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Puni pročišćeni tekst, po stranicama. Uz `date`, službeni tekst na snazi na taj datum, tamo gdje `list_jurisdictions` prikazuje „Past dates”. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Tekst odredbe kakav je na snazi na datum (i prošli datumi), s propisom koji ju je posljednji izmijenio. Prima citat poput "Art. 1 GG" ili putanju. Iz Lexifinina zapisa (nije službeni izdavač). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Svaki zakon koji je izmijenio odredbu ili promjena riječ po riječ između dvaju datuma. Iz Lexifinina zapisa (nije službeni izdavač). |
 | `report_bug(note?)` | Priprema prijavu pogreške u programu Fontes. Najprije je vidite; šalje se samo ako je potvrdite. Pogledajte [PRIVACY.md](PRIVACY.md). |

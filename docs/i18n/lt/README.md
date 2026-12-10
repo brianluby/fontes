@@ -366,9 +366,9 @@ nustatymus išjungtas. Nustatykite `WLM_PERMITTED=<code>` tik tada, kai jau turi
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Teismų sprendimų paieška visame tekste. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Vienas sprendimas markdown formatu (nl: ECLI; gb: neutral citation arba slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Įstatymų / teisės aktų / aktų paieška. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Teisės akto struktūra su nuostatų žymenimis. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Vienas straipsnis / skirsnis / taisyklė. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Visas suvestinės redakcijos tekstas, skaidomas puslapiais. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Teisės akto struktūra su nuostatų žymenimis. Su `date` — oficialus turinys, galiojęs tą dieną, kur `list_jurisdictions` rodo „Past dates“. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Vienas straipsnis / skirsnis / taisyklė. Su `date` (YYYY-MM-DD) — oficialus tekstas, galiojęs tą dieną, kur `list_jurisdictions` rodo „Past dates“. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Visas suvestinės redakcijos tekstas, skaidomas puslapiais. Su `date` — oficialus tekstas, galiojęs tą dieną, kur `list_jurisdictions` rodo „Past dates“. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Nuostatos tekstas, galiojęs nurodytą dieną (ir praeityje), su įstatymu, kuris ją paskutinį kartą pakeitė. Priima citatą, pavyzdžiui, "Art. 1 GG", arba kelią. Iš Lexifina duomenų rinkinio (ne oficialaus leidėjo). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Kiekvienas įstatymas, pakeitęs nuostatą, arba žodis po žodžio pakeitimas tarp dviejų datų. Iš Lexifina duomenų rinkinio (ne oficialaus leidėjo). |
 | `report_bug(note?)` | Parengia Fontes klaidos ataskaitą. Pirmiausia ją pamatote jūs; ji išsiunčiama tik jums patvirtinus. Žr. [PRIVACY.md](PRIVACY.md). |

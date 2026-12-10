@@ -341,9 +341,9 @@ OFF = ketentuan sumber memerlukan izin operator, sehingga sumber tersebut nonakt
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Pencarian teks lengkap atas putusan pengadilan. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Satu putusan sebagai markdown (nl: ECLI; gb: sitasi netral atau slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Mencari undang-undang / peraturan / instrumen. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Struktur suatu peraturan, beserta label ketentuannya. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Satu pasal / bagian / ketentuan peraturan. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Teks konsolidasi lengkap, dapat dibaca per halaman. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Struktur suatu peraturan, beserta label ketentuannya. Dengan `date`, isi resmi yang berlaku pada tanggal tersebut, di yurisdiksi tempat `list_jurisdictions` menampilkan "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Satu pasal / bagian / ketentuan peraturan. Dengan `date` (YYYY-MM-DD), teks resmi yang berlaku pada tanggal tersebut, di yurisdiksi tempat `list_jurisdictions` menampilkan "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Teks konsolidasi lengkap, dapat dibaca per halaman. Dengan `date`, teks resmi yang berlaku pada tanggal tersebut, di yurisdiksi tempat `list_jurisdictions` menampilkan "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Teks sebuah ketentuan yang berlaku pada suatu tanggal (termasuk tanggal lampau), beserta undang-undang yang terakhir mengubahnya. Menerima kutipan seperti "Art. 1 GG" atau sebuah path. Dari catatan Lexifina (bukan penerbit resmi). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Setiap undang-undang yang mengubah sebuah ketentuan, atau perubahan kata demi kata di antara dua tanggal. Dari catatan Lexifina (bukan penerbit resmi). |
 | `report_bug(note?)` | Menyiapkan laporan bug tentang Fontes. Anda melihatnya terlebih dahulu; laporan hanya dikirim jika Anda mengonfirmasi. Lihat [PRIVACY.md](PRIVACY.md). |

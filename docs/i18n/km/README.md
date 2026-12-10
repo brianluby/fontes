@@ -335,9 +335,9 @@ OFF = លក្ខខណ្ឌរបស់ប្រភពតម្រូវឱ�
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | ស្វែងរកអត្ថបទពេញនៃសេចក្ដីសម្រេចរបស់តុលាការ។ |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | សេចក្ដីសម្រេចមួយជា markdown (nl: ECLI; gb: neutral citation ឬ slug)។ |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | ស្វែងរកច្បាប់ / ច្បាប់អនុម័ត / លិខិតុបករណ៍។ |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | រចនាសម្ព័ន្ធនៃច្បាប់មួយ ជាមួយស្លាកបទប្បញ្ញត្តិ។ |
-| `get_legislation_provision(jurisdiction, id, provision)` | មាត្រា / ផ្នែក / បទបញ្ញត្តិមួយ។ |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | អត្ថបទបង្រួបបង្រួមពេញលេញ អាចបែងចែកជាទំព័រ។ |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | រចនាសម្ព័ន្ធនៃច្បាប់មួយ ជាមួយស្លាកបទប្បញ្ញត្តិ។ ជាមួយ `date` ខ្លឹមសារផ្លូវការដែលមានអានុភាពនៅថ្ងៃនោះ កន្លែងដែល `list_jurisdictions` បង្ហាញ "Past dates"។ |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | មាត្រា / ផ្នែក / បទបញ្ញត្តិមួយ។ ជាមួយ `date` (YYYY-MM-DD) អត្ថបទផ្លូវការដែលមានអានុភាពនៅថ្ងៃនោះ កន្លែងដែល `list_jurisdictions` បង្ហាញ "Past dates"។ |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | អត្ថបទបង្រួបបង្រួមពេញលេញ អាចបែងចែកជាទំព័រ។ ជាមួយ `date` អត្ថបទផ្លូវការដែលមានអានុភាពនៅថ្ងៃនោះ កន្លែងដែល `list_jurisdictions` បង្ហាញ "Past dates"។ |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | អត្ថបទនៃបទបញ្ញត្តិមួយដូចដែលមានជាធរមាននៅកាលបរិច្ឆេទមួយ (ក៏កាលបរិច្ឆេទក្នុងអតីតកាលដែរ) ជាមួយច្បាប់ដែលបានផ្លាស់ប្ដូរវាចុងក្រោយ។ ទទួលយកការយោងដូចជា "Art. 1 GG" ឬផ្លូវ។ មកពីកំណត់ត្រារបស់ Lexifina (មិនមែនអ្នកបោះពុម្ពផ្សាយផ្លូវការ)។ |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | ច្បាប់ទាំងអស់ដែលបានផ្លាស់ប្ដូរបទបញ្ញត្តិមួយ ឬការផ្លាស់ប្ដូរតាមពាក្យទៅពាក្យរវាងកាលបរិច្ឆេទពីរ។ មកពីកំណត់ត្រារបស់ Lexifina (មិនមែនអ្នកបោះពុម្ពផ្សាយផ្លូវការ)។ |
 | `report_bug(note?)` | រៀបចំរបាយការណ៍កំហុសអំពី Fontes។ អ្នកមើលវាជាមុនសិន; វាត្រូវបានផ្ញើតែនៅពេលអ្នកបញ្ជាក់ប៉ុណ្ណោះ។ សូមមើល [PRIVACY.md](PRIVACY.md)។ |

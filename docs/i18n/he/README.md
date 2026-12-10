@@ -351,9 +351,9 @@ OFF = תנאי המקור מחייבים את רשותו של המפעיל, ול
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | חיפוש בטקסט מלא בפסקי דין. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | פסק דין אחד כ-markdown ‏(nl: ‏ECLI; ‏gb: מראה מקום ניטרלי (neutral citation) או slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | איתור חוקים / דברי חקיקה / תקנות. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | מבנה של חוק, עם תוויות ההוראות. |
-| `get_legislation_provision(jurisdiction, id, provision)` | סעיף / פרק / תקנה אחת. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | נוסח משולב מלא, בחלוקה לעמודים. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | מבנה של חוק, עם תוויות ההוראות. עם `date`, התוכן הרשמי שהיה בתוקף באותו תאריך, במקומות שבהם `list_jurisdictions` מציג "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | סעיף / פרק / תקנה אחת. עם `date` (YYYY-MM-DD), הנוסח הרשמי שהיה בתוקף באותו תאריך, במקומות שבהם `list_jurisdictions` מציג "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | נוסח משולב מלא, בחלוקה לעמודים. עם `date`, הנוסח הרשמי שהיה בתוקף באותו תאריך, במקומות שבהם `list_jurisdictions` מציג "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | הטקסט של הוראה כפי שעמדה בתוקף בתאריך (גם בתאריכים בעבר), עם החוק שתיקן אותה לאחרונה. מקבל ציטוט כמו "Art. 1 GG" או נתיב. מהרשומה של Lexifina (לא המפרסם הרשמי). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | כל חוק ששינה הוראה, או השינוי מילה במילה בין שני תאריכים. מהרשומה של Lexifina (לא המפרסם הרשמי). |
 | `report_bug(note?)` | מכין דיווח על באג ב-Fontes. אתם רואים אותו קודם; הוא נשלח רק אם אתם מאשרים. ראו [PRIVACY.md](PRIVACY.md). |

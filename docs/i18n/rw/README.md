@@ -335,9 +335,9 @@ Shyiraho `WLM_PERMITTED=<code>` gusa niba ufite urwo ruhushya (reba imbonerahamw
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Gushakisha mu nyandiko yose y'ibyemezo by'inkiko. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Icyemezo kimwe muri markdown (nl: ECLI; gb: neutral citation cyangwa slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Gushakisha amategeko / acts / statutory instruments. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Ishakiro ry'itegeko, hamwe n'imitwe y'ingingo. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Ingingo imwe / igice kimwe / regulation imwe. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Inyandiko yose ivuguruye, ku mapaji. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Ishakiro ry'itegeko, hamwe n'imitwe y'ingingo. Hamwe na `date`, ibirimo bya leta byemewe uwo munsi, aho `list_jurisdictions` yerekana "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Ingingo imwe / igice kimwe / regulation imwe. Hamwe na `date` (YYYY-MM-DD), inyandiko ya leta yemewe uwo munsi, aho `list_jurisdictions` yerekana "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Inyandiko yose ivuguruye, ku mapaji. Hamwe na `date`, inyandiko ya leta yemewe uwo munsi, aho `list_jurisdictions` yerekana "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Uko ingingo yari imeze ku itariki (n'iz'ibihe byashize), hamwe n'itegeko riheruka kuyihindura. Yemera ivugwa nka "Art. 1 GG" cyangwa inzira (path). Biva mu ibaruramakuru rya Lexifina (si utangaza wemewe). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Amategeko yose yahinduye ingingo, cyangwa impinduka y'ijambo ku rindi hagati y'amatariki abiri. Biva mu ibaruramakuru rya Lexifina (si utangaza wemewe). |
 | `report_bug(note?)` | Itegura raporo y'ikosa rya Fontes. Ni wowe uyibanza kuyibona; yoherezwa gusa iyo ubyemeje. Reba [PRIVACY.md](PRIVACY.md). |

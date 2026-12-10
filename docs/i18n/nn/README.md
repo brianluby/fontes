@@ -343,9 +343,9 @@ OFF = vilkåra til kjelda krev løyve frå operatøren, så ho er av som standar
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Fritekstsøk i rettsavgjerder. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Éi avgjerd som markdown (nl: ECLI; gb: nøytral sitering eller slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Finn lover / akter / rettsakter. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Strukturen i ei lov, med nemningar på føresegnene. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Éin artikkel / paragraf / forskrift. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Full konsolidert tekst, delt i sider. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Strukturen i ei lov, med nemningar på føresegnene. Med `date` det offisielle innhaldet som galdt på den datoen, der `list_jurisdictions` viser «Past dates». |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Éin artikkel / paragraf / forskrift. Med `date` (YYYY-MM-DD) den offisielle teksten som galdt på den datoen, der `list_jurisdictions` viser «Past dates». |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Full konsolidert tekst, delt i sider. Med `date` den offisielle teksten som galdt på den datoen, der `list_jurisdictions` viser «Past dates». |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Ei føresegn slik ho gjeld på ein dato (òg tidlegare datoar), med lova som sist endra ho. Tek ei tilvising som «Art. 1 GG» eller ein sti. Frå Lexifina sitt register (ikkje den offisielle utgjevaren). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Kvar lov som endra ei føresegn, eller endringa ord for ord mellom to datoar. Frå Lexifina sitt register (ikkje den offisielle utgjevaren). |
 | `report_bug(note?)` | Lagar ein feilrapport om Fontes. Du ser han først; han blir berre sendt om du stadfestar. Sjå [PRIVACY.md](PRIVACY.md). |

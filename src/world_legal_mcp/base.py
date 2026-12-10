@@ -18,6 +18,9 @@ Signatures (implement only the ones the source supports):
 `page` is 1-based; translate to the source's paging inside the adapter.
 `filters` is already checked against caselaw_filters / legislation_filters;
 validate the values yourself and raise BadRequest on a bad one.
+An adapter that can return the official text as in force on a past date sets
+`dated_legislation` and accepts a keyword-only `date: str | None = None` on the three
+get_legislation_* methods (see docs/ADAPTER_SPEC.md, "Dated text").
 Return full texts: the server pages, caches and keyword-filters TOCs.
 Raise NotFound / BadRequest / SourceError instead of returning error text.
 """
@@ -98,6 +101,9 @@ class Jurisdiction:
     # Known-good inputs for tests/live/test_conformance.py.
     # Keys: caselaw_query, decision_id, legislation_query, law_id, provision.
     samples: dict[str, str] = {}
+    # Non-empty: get_legislation_toc / _provision / _text take `date` and return the official
+    # version in force on it. The string is the coverage sentence list_jurisdictions shows.
+    dated_legislation: str = ""
 
     def supports(self, method: str) -> bool:
         return callable(getattr(self, method, None))
@@ -109,6 +115,14 @@ class Jurisdiction:
         """What the world map shows: case law and/or legislation available."""
         return {"caselaw": all(self.supports(m) for m in CASELAW),
                 "legislation": all(self.supports(m) for m in LEGISLATION)}
+
+
+def no_version(date: str, nearest_label: str, nearest_start: str, why: str):
+    """Raise the one "no version held on that date" answer every dated adapter uses."""
+    near = f" The nearest version the source does hold is {nearest_label}, from {nearest_start}." \
+        if nearest_label else ""
+    raise NotFound(f"The source holds no version of this law for {date}: {why}.{near} "
+                   "Nothing was returned in its place.")
 
 
 def permitted_codes() -> set[str]:

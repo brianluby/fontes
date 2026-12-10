@@ -48,3 +48,12 @@ async def test_es_tc_search_filters():
                                       filters={"type": "sentencia", "date_from": "2010-06-01",
                                                "date_to": "2010-06-30"})
     assert "STC 31/2010" in out and "ATC " not in out
+
+
+async def test_es_dated_constitucion_art_135_on_the_day_before_and_of_the_2011_reform():
+    old = await server.get_legislation_provision("es", "BOE-A-1978-31229", "Artículo 135", date="2011-09-26")
+    new = await server.get_legislation_provision("es", "BOE-A-1978-31229", "Artículo 135", date="2011-09-27")
+    assert "El Gobierno habrá de estar autorizado por ley" in old and "in force 1978-12-29 to 2011-09-26" in old
+    assert "Todas las Administraciones Públicas adecuarán" in new and "BOE-A-2011-15210" in new
+    before = await server.get_legislation_provision("es", "BOE-A-1978-31229", "Artículo 135", date="1978-12-28")
+    assert before.startswith("Not found (es)")

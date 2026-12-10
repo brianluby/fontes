@@ -380,9 +380,9 @@ OFF = աղբյուրի պայմանները պահանջում են օպերատ
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Դատական ակտերի ամբողջական տեքստային որոնում։ |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Մեկ որոշում markdown ձևաչափով (nl՝ ECLI, gb՝ neutral citation կամ slug)։ |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Օրենքների / ակտերի / ենթաօրենսդրական ակտերի որոնում։ |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Իրավական ակտի կառուցվածքը՝ դրույթների նշագրերով։ |
-| `get_legislation_provision(jurisdiction, id, provision)` | Մեկ հոդված / պարագրաֆ / դրույթ։ |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Ամբողջական համախմբված տեքստը՝ էջ առ էջ։ |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Իրավական ակտի կառուցվածքը՝ դրույթների նշագրերով։ `date`-ով՝ այդ օրը գործող պաշտոնական բովանդակությունը, այն իրավասություններում, որտեղ `list_jurisdictions`-ը ցույց է տալիս «Past dates»։ |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Մեկ հոդված / պարագրաֆ / դրույթ։ `date`-ով (YYYY-MM-DD)՝ այդ օրը գործող պաշտոնական տեքստը, այն իրավասություններում, որտեղ `list_jurisdictions`-ը ցույց է տալիս «Past dates»։ |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Ամբողջական համախմբված տեքստը՝ էջ առ էջ։ `date`-ով՝ այդ օրը գործող պաշտոնական տեքստը, այն իրավասություններում, որտեղ `list_jurisdictions`-ը ցույց է տալիս «Past dates»։ |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Դրույթի տեքստը՝ ինչպես որ ուժի մեջ էր ամսաթվին (նաև անցյալի ամսաթվերին), այն օրենքի հետ միասին, որը վերջին անգամ փոխել է այն։ Ընդունում է մեջբերում, օրինակ՝ "Art. 1 GG", կամ ուղի։ Lexifina-ի գրանցամատյանից (պաշտոնական հրապարակողը չէ)։ |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Յուրաքանչյուր օրենք, որը փոխել է դրույթը, կամ բառ առ բառ փոփոխությունը երկու ամսաթվերի միջև։ Lexifina-ի գրանցամատյանից (պաշտոնական հրապարակողը չէ)։ |
 | `report_bug(note?)` | Պատրաստում է Fontes-ի սխալի մասին հաշվետվություն։ Դուք այն նախ տեսնում եք. այն ուղարկվում է միայն ձեր հաստատմամբ։ Տե՛ս [PRIVACY.md](PRIVACY.md)։ |

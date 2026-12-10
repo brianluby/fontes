@@ -23,3 +23,12 @@ async def test_sk_provision_labels():
         assert out.startswith("# 40/1964 Zb. Občiansky zákonník: § 2"), (law, out[:120])
     out = await server.get_legislation_provision("sk", "460/1992 Zb.", "čl. 1")
     assert "zvrchovaný, demokratický a právny štát" in out
+
+
+async def test_sk_dated_obciansky_zakonnik_5_in_2000_and_in_2026_and_before_the_first_version():
+    old = await server.get_legislation_provision("sk", "40/1964 Zb.", "§ 5", date="2000-08-01")
+    new = await server.get_legislation_provision("sk", "40/1964 Zb.", "§ 5", date="2026-07-31")
+    assert "na príslušnom orgáne štátnej správy" in old and "20000801" in old
+    assert "domáhať ochrany na obci" in new and "20260731" in new
+    assert (await server.get_legislation_provision("sk", "40/1964 Zb.", "§ 5", date="1960-01-01")
+            ).startswith("Not found (sk)")

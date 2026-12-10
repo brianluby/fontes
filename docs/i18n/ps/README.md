@@ -331,9 +331,9 @@ OFF = د سرچینې شرطونه د چلوونکي (operator) اجازې ته 
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | د محکمو په فیصلو کې بشپړ متني لټون. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | یوه فیصله د markdown په بڼه (nl: ECLI؛ gb: neutral citation یا slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | قوانین / acts / instruments ومومئ. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | د یوه قانون جوړښت، د مادو له نښو سره. |
-| `get_legislation_provision(jurisdiction, id, provision)` | یوه ماده / برخه / مقرره. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | بشپړ تلفیقي متن، مخ په مخ. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | د یوه قانون جوړښت، د مادو له نښو سره. د `date` سره، هغه رسمي منځپانګه چې په هغه نیټه کې نافذه وه، هغه سیمو کې چې `list_jurisdictions` «Past dates» ښيي. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | یوه ماده / برخه / مقرره. د `date` (YYYY-MM-DD) سره، هغه رسمي متن چې په هغه نیټه کې نافذ و، هغه سیمو کې چې `list_jurisdictions` «Past dates» ښيي. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | بشپړ تلفیقي متن، مخ په مخ. د `date` سره، هغه رسمي متن چې په هغه نیټه کې نافذ و، هغه سیمو کې چې `list_jurisdictions` «Past dates» ښيي. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | د یوې ماده متن لکه څنګه چې د یوې نېټې پر مهال نافذ و (تېرې نېټې هم)، له هغه قانون سره چې وروستی ځل یې بدل کړ. حوالې لکه "Art. 1 GG" یا لاره اخلي. د Lexifina ریکارډ څخه (رسمي خپرونکی نه دی). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | هر هغه قانون چې یوه ماده یې بدله کړه، یا د دوو نېټو ترمنځ کلمه په کلمه بدلون. د Lexifina ریکارډ څخه (رسمي خپرونکی نه دی). |
 | `report_bug(note?)` | د Fontes په اړه د تېروتنې راپور چمتو کوي. تاسو یې لومړی وینئ؛ یوازې هغه وخت لېږل کېږي چې تایید یې کړئ. [PRIVACY.md](PRIVACY.md) وګورئ. |

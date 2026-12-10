@@ -332,9 +332,9 @@ OFF = འབྱུང་ཁུངས་ཀྱི་ཆ་རྐྱེན་ལ�
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | ཁྲིམས་ཁང་གི་ཁྲིམས་ཐག་ཚུ་ ཚིག་ཡིག་ཆ་ཚང་འཚོལ་ཞིབ། |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | ཁྲིམས་ཐག་གཅིག་ markdown སྦེ (nl: ECLI; gb: neutral citation ཡང་ན་ slug)། |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | ཁྲིམས་ / ཁྲིམས་གཞི / ཡིག་ཆ་ཚུ་ འཚོལ། |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | ཁྲིམས་གཅིག་གི་བཀོད་རིས་ དོན་ཚན་གྱི་ཁ་ཡིག་དང་གཅིག་ཁར། |
-| `get_legislation_provision(jurisdiction, id, provision)` | དོན་ཚན་ / ཡན་ལག་ / བཅའ་ཡིག་ གཅིག། |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | བསྐྱར་བཅོས་ཆ་མཉམ་བསྡོམས་པའི་ཚིག་ཡིག་ཆ་ཚང་ ཤོག་ངོས་བཏུབ། |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | ཁྲིམས་གཅིག་གི་བཀོད་རིས་ དོན་ཚན་གྱི་ཁ་ཡིག་དང་གཅིག་ཁར། `date` དང་བསྟུན་པ། ཆ་བྱད་ཀྱི་དུས་ཚོད་དེའི་ཚེ་ཡོད་པའི་གཞུང་ལུགས་ཀྱི་ནང་དོན། `list_jurisdictions` "Past dates" སྟོན་པའི་ས་ཁུལ་ནང་། |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | དོན་ཚན་ / ཡན་ལག་ / བཅའ་ཡིག་ གཅིག། `date` (YYYY-MM-DD) དང་བསྟུན་པ། ཆ་བྱད་ཀྱི་དུས་ཚོད་དེའི་ཚེ་ཡོད་པའི་གཞུང་ཡིག་ཐོག་ཚིག་ཡིག། `list_jurisdictions` "Past dates" སྟོན་པའི་ས་ཁུལ་ནང་། |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | བསྐྱར་བཅོས་ཆ་མཉམ་བསྡོམས་པའི་ཚིག་ཡིག་ཆ་ཚང་ ཤོག་ངོས་བཏུབ། `date` དང་བསྟུན་པ། ཆ་བྱད་ཀྱི་དུས་ཚོད་དེའི་ཚེ་ཡོད་པའི་གཞུང་ཡིག་ཐོག་ཚིག་ཡིག། `list_jurisdictions` "Past dates" སྟོན་པའི་ས་ཁུལ་ནང་། |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | ཚེས་གྲངས་ཅིག་ལུ་ ཁྲིམས་ཡིག་ཅིག་གི་ དོན་ཚན་ཚིག་ཡིག་ ག་དེ་སྦེ་ཡོད་པ་ (ལོ་རྒྱུས་ཀྱི་ཚེས་གྲངས་ཀྱང་ཨིན།) དང་ དེ་ལུ་ བཅོས་པའི་ ཁྲིམས་ཡིག་། "Art. 1 GG" ཡང་ན་ ལམ་ལྟ་བུ་ ཁ་ཡིག་ཐོགས་ཆོག། Lexifina གི་ཐོ་བཀོད་ལས་ཨིན། (གཞུང་འབྲེལ་དཔར་བསྐྲུནཔ་མེན།) |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | དོན་ཚན་ཅིག་ བཅོས་པའི་ ཁྲིམས་ཡིག་ག་ར་ ཡང་ན་ ཚེས་གྲངས་གཉིས་ཀྱི་ བར་ན་ ཚིག་ཡིག་ལུ་ ཚིག་རེ་རེའི་ བཅོས་ཚུལ། Lexifina གི་ཐོ་བཀོད་ལས་ཨིན། (གཞུང་འབྲེལ་དཔར་བསྐྲུནཔ་མེན།) |
 | `report_bug(note?)` | Fontes གི་སྐོར་ལས་ འཛོལ་བའི་སྙན་ཞུ་ཅིག་ གྲ་སྒྲིག་འབདཝ་ཨིན། ཁྱོད་ཀྱིས་ ཧེ་མ་ར་ མཐོངམ་ཨིན། ཁྱོད་ཀྱིས་ ངེས་གཏན་བཟོ་བ་ཅིན་རྐྱངམ་ཅིག་ གཏངམ་ཨིན། [PRIVACY.md](PRIVACY.md) ལུ་ བལྟ། |

@@ -1249,7 +1249,7 @@ _Court and legislation lists drafted 2026-11-07; references: https://www.pc.gov.
 
 - Federal Register of Legislation, Office of Parliamentary Counsel — https://www.legislation.gov.au (legislation) — CC BY 4.0 (attribute to the Federal Register of Legislation and link legislation.gov.au; Coat of Arms and third-party material excluded); commercial use allowed
 - Tools: search_legislation, get_legislation_toc, get_legislation_provision, get_legislation_text
-- Notes: Commonwealth legislation only (latest compilation). No case law: the High Court and Federal Court sites block non-browser clients, and AustLII is not official. Search matches title words only and cannot filter by date (no year_from/year_to). Ids are FRL title ids, e.g. C2004A00109 (Competition and Consumer Act 2010); schedule sections are 'Sch 2 s 18'.
+- Notes: Commonwealth legislation only: the latest compilation, or the compilation in force on a past `date` (the dates are those of the whole compilation). No case law: the High Court and Federal Court sites block non-browser clients, and AustLII is not official. Search matches title words only and cannot filter by date (no year_from/year_to). Ids are FRL title ids, e.g. C2004A00109 (Competition and Consumer Act 2010); schedule sections are 'Sch 2 s 18'.
 
 **Does not reach**
 
@@ -1366,13 +1366,12 @@ _Court and legislation lists drafted 2026-11-07; references: https://www.oesterr
 
 - RIS — Rechtsinformationssystem des Bundes (OGD API v2.6) — https://data.bka.gv.at/ris/api/v2.6/ (caselaw, legislation) — CC BY 4.0 (stated in the RIS OGD FAQ at data.bka.gv.at/ris/api/v2.6/); commercial use allowed
 - Tools: search_caselaw, get_decision, search_legislation, get_legislation_toc, get_legislation_provision
-- Notes: Federal consolidated law (current version) and decisions of OGH/ordinary courts, VfGH, VwGH, BVwG, LVwG and DSB. Law id = Gesetzesnummer (ABGB 10001622). Party names are anonymised. Decision ids: RIS document number or ECLI.
+- Notes: Federal consolidated law (current version, or the version in force on a past `date`) and decisions of OGH/ordinary courts, VfGH, VwGH, BVwG, LVwG and DSB. Law id = Gesetzesnummer (ABGB 10001622). Party names are anonymised. Decision ids: RIS document number or ECLI.
 
 **Does not reach**
 
 - State law (Landesrecht): in the RIS OGD API (LrKons); source exists but not built yet
 - Whole-law text in one call: only on www.ris.bka.gv.at, which sits behind a bot check (per-paragraph text only)
-- Historical versions of federal law: in the API (Fassung.FassungVom); not built yet, current version only. Past versions can be read from Lexifina's record with get_law_on_date and get_law_history (not the official publisher; the record starts on a country-specific date).
 - Municipal and district law (Gemeinden, Bezirke endpoints): source exists but not built yet
 - Bundesfinanzgericht (BFG) decisions: not in the court filter
 
@@ -3584,7 +3583,6 @@ _Court and legislation lists drafted 2026-11-07; references: https://pj.poder-ju
 **Does not reach**
 
 - Case law (all courts, incl. Sala Constitucional; Nexus PJ): terms ban databases built with 'herramientas robotizadas'
-- Earlier versions of a norm: SINALEVI serves them (version parameter); only the latest is built
 - Municipal regulations: not researched yet
 - Tribunal Supremo de Elecciones case law: not researched yet
 - La Gaceta (Diario Oficial): not researched yet
@@ -6671,7 +6669,7 @@ _Court and legislation lists drafted 2026-11-07; references: https://www.courts.
 - Case law: 裁判所 裁判例検索 (courts.go.jp), NOT wired in, search down since 2026-11-05 (e-Gov has no case law) — https://www.courts.go.jp/app/hanrei_jp/search1 (n/a) — not reviewed
 - e-Gov 法令検索 / 法令API Version 2 (Digital Agency) — https://laws.e-gov.go.jp (legislation) — Public Data License 1.0 (公共データ利用規約 第1.0版, CC BY 4.0-compatible; attribution required, mark edits) per e-Gov terms. Statutes are also outside copyright (Copyright Act art. 13); commercial use allowed
 - Tools: search_legislation, get_legislation_toc, get_legislation_provision, get_legislation_text
-- Notes: Legislation only, Japanese text (e-Gov 法令API). Official English translations for some laws: japaneselawtranslation.go.jp (not wired in). Case law (courts.go.jp) not available: search under maintenance 2026-11.
+- Notes: Legislation only, Japanese text (e-Gov 法令API; the current text, or the revision in force on a past `date`). Official English translations for some laws: japaneselawtranslation.go.jp (not wired in). Case law (courts.go.jp) not available: search under maintenance 2026-11.
 
 **Does not reach**
 
@@ -7826,7 +7824,7 @@ _Court and legislation lists drafted 2026-11-07; references: https://www.rechtsp
 - Case law: not covered
 - Bills and amendment papers: not read
 - Agency-published secondary legislation: listed with its links; read only when its XML is on legislation.govt.nz, with a warning (the PCO's pilot service; it may be inaccurate or incomplete)
-- Past versions: not built here; get_law_on_date and get_law_history read Lexifina's record (not the official publisher)
+- Past versions before the PCO's first dated version (about 2007) and in the gap after the as-enacted text: not held; get_law_on_date and get_law_history read Lexifina's record (not the official publisher)
 
 ## Nigeria (`ng`)
 
@@ -9571,7 +9569,7 @@ _Court and legislation lists drafted 2026-11-07; references: https://www.mjustic
 - BOE — Agencia Estatal Boletín Oficial del Estado, Datos abiertos: legislación consolidada — https://www.boe.es/datosabiertos/api/legislacion-consolidada (legislation) — BOE reuse conditions (licencia tipo, Resolución 27-06-2024, under Ley 37/2007): attribution with link to boe.es, consolidated texts must be marked as informative only with their last-update date; commercial use allowed
 - Tribunal Constitucional — Buscador de jurisprudencia constitucional (Sistema HJ) — https://hj.tribunalconstitucional.es/ (caselaw) — unknown: hj.tribunalconstitucional.es shows no aviso legal or reuse terms; the main site's aviso legal sits behind a JavaScript browser check and could not be read (2026-11-05). Court decisions are excluded from copyright (Ley de Propiedad Intelectual art. 13).
 - Tools: search_caselaw, get_decision, search_legislation, get_legislation_toc, get_legislation_provision, get_legislation_text
-- Notes: Consolidated state and autonomous-community law from the BOE (Spanish only). Law id = BOE identifier (Código Civil BOE-A-1889-4763). Case law covers the Constitutional Court only (id 'STC 31/2010' or its ECLI); ordinary courts (CENDOJ) are behind a CAPTCHA and restrict reuse to personal use.
+- Notes: Consolidated state and autonomous-community law from the BOE (Spanish only; the current text, or the version in force on a past `date`). Law id = BOE identifier (Código Civil BOE-A-1889-4763). Case law covers the Constitutional Court only (id 'STC 31/2010' or its ECLI); ordinary courts (CENDOJ) are behind a CAPTCHA and restrict reuse to personal use.
 
 **Does not reach**
 

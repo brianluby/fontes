@@ -49,3 +49,15 @@ async def test_gb_provision_inherited_annotations_trimmed():
     out = await server.get_legislation_provision("gb", "ukpga/1988/48", "9")
     assert "**F1** S. 9(2)(aa)(ab)" in out and "more annotations apply to the enclosing Part I" in out
     assert "S.I. 1989/988" not in out
+
+
+async def test_gb_dated_road_traffic_act_s6_before_and_after_the_2008_text_and_before_the_basedate():
+    old = await server.get_legislation_provision("gb", "ukpga/1988/52", "section/6", date="1991-02-01")
+    new = await server.get_legislation_provision("gb", "ukpga/1988/52", "section/6", date="2010-01-01")
+    assert "Where a constable in uniform has reasonable cause to suspect" in old and "- Asked for: 1991-02-01" in old
+    assert "If any of subsections (2) to (5) applies a constable may require" in new
+    assert "Version: Point-in-time version (ukpga/1988/52/2009-12-17), in force 2009-12-17 to 2010-01-11" in new
+    before = await server.get_legislation_provision("gb", "ukpga/1988/52", "section/6", date="1991-01-31")
+    assert before.startswith("Not found (gb)") and "from 1991-02-01" in before
+    si = await server.get_legislation_provision("gb", "uksi/1998/1833", "4", date="1999-01-01")
+    assert "Subject to regulation 5, a worker" in si

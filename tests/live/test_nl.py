@@ -39,3 +39,12 @@ async def test_nl_get_legislation_provision_bw_labels():
 async def test_nl_get_legislation_toc_keyword():
     out = await server.get_legislation_toc("nl", "BWBR0001840", keyword="1")
     assert '- Artikel 1 → provision "1"' in out and "Filtered by '1'" in out
+
+
+async def test_nl_dated_bw_6_2_on_the_last_day_of_one_version_and_the_first_of_the_next():
+    a = await server.get_legislation_provision("nl", "BWBR0005289", "6:2", date="2025-06-30")
+    b = await server.get_legislation_provision("nl", "BWBR0005289", "6:2", date="2025-07-01")
+    assert "2025-06-28_0" in a and "in force 2025-06-28 to 2025-06-30" in a
+    assert "2025-07-01_0" in b and "2025-07-01" in b
+    before = await server.get_legislation_provision("nl", "BWBR0005289", "6:2", date="2000-01-01")
+    assert before.startswith("Not found (nl)") and "2002-04-12" in before

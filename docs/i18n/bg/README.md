@@ -366,9 +366,9 @@ OFF = условията на източника изискват разреше
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Пълнотекстово търсене на съдебни решения. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Едно решение като markdown (nl: ECLI; gb: неутрален цитат или slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Търсене на закони / актове / нормативни актове. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Структура на акта с означенията на разпоредбите. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Един член / раздел / разпоредба. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Пълният консолидиран текст, по страници. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Структура на акта с означенията на разпоредбите. С `date` — официалното съдържание, действало на тази дата, там където `list_jurisdictions` показва „Past dates“. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Един член / раздел / разпоредба. С `date` (YYYY-MM-DD) — официалният текст, действал на тази дата, там където `list_jurisdictions` показва „Past dates“. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Пълният консолидиран текст, по страници. С `date` — официалният текст, действал на тази дата, там където `list_jurisdictions` показва „Past dates“. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Текстът на разпоредба, както е в сила на дадена дата (и на минали дати), заедно със закона, който я е изменил за последен път. Приема цитат като "Art. 1 GG" или път. От записа на Lexifina (не от официалния издател). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Всеки закон, който е изменил разпоредба, или промяната дума по дума между две дати. От записа на Lexifina (не от официалния издател). |
 | `report_bug(note?)` | Подготвя доклад за грешка във Fontes. Първо го виждате вие; изпраща се само ако потвърдите. Вижте [PRIVACY.md](PRIVACY.md). |

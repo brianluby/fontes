@@ -363,9 +363,9 @@ Vendosni `WLM_PERMITTED=<code>` vetëm pasi ta keni marrë atë leje (shihni tab
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Kërkim në tekstin e plotë të vendimeve gjyqësore. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Një vendim si markdown (nl: ECLI; gb: citim neutral ose slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Gjen ligje / akte / instrumente. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Struktura e një ligji, me etiketat e dispozitave. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Një nen / seksion / rregullore. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Teksti i plotë i konsoliduar, me faqe. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Struktura e një ligji, me etiketat e dispozitave. Me `date`, përmbajtja zyrtare në fuqi në atë datë, aty ku `list_jurisdictions` shfaq "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Një nen / seksion / rregullore. Me `date` (YYYY-MM-DD), teksti zyrtar në fuqi në atë datë, aty ku `list_jurisdictions` shfaq "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Teksti i plotë i konsoliduar, me faqe. Me `date`, teksti zyrtar në fuqi në atë datë, aty ku `list_jurisdictions` shfaq "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Teksti i një dispozite siç ishte në fuqi në një datë (edhe datat e kaluara), me ligjin që e ndryshoi së fundmi. Merr një citim si "Art. 1 GG" ose një shteg. Nga regjistri i Lexifina (jo botuesi zyrtar). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Çdo ligj që ka ndryshuar një dispozitë, ose ndryshimi fjalë për fjalë midis dy datave. Nga regjistri i Lexifina (jo botuesi zyrtar). |
 | `report_bug(note?)` | Përgatit një raport gabimi për Fontes. Ju e shihni së pari; dërgohet vetëm nëse e konfirmoni. Shihni [PRIVACY.md](PRIVACY.md). |

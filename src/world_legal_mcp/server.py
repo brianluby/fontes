@@ -125,6 +125,19 @@ def _did_you_mean(q: str) -> str:
     return (" Did you mean: " + ", ".join(f"{c} ({by_code[c]})" for c in found[:3]) + "?") if found else ""
 
 
+def _dated(j: Jurisdiction, date: str | None) -> tuple[dict, str | None]:
+    """(keyword arguments for the adapter, error text). No date, or "today": the current text, as before."""
+    if err := _date_arg("date", date):
+        return {}, err
+    if date is None or date == "today":
+        return {}, None
+    if not j.dated_legislation:
+        return {}, (f"Bad request ({j.code}): {j.name} gives only the current text from its official "
+                    "source. For a past date use get_law_on_date (Lexifina's record, not the official "
+                    "publisher).")
+    return {"date": date}, None
+
+
 def _resolve(code: str, method: str) -> Jurisdiction | str:
     j = registry.get(code)
     if j is None:
@@ -221,7 +234,7 @@ async def _fetch(j: Jurisdiction, method: str, *args, cache: bool = False, **kw)
                 f"the operator for permission (terms: {blocked[0].terms_url or blocked[0].url}). Only if "
                 f"you hold it, add {j.code} to WLM_PERMITTED; that unlocks just what the adapter reads "
                 f"(see list_jurisdictions for what {j.code} covers and does not cover), not more.")
-    key = (j.code, method, *args)
+    key = (j.code, method, *args, *(("date", kw["date"]) if kw.get("date") else ()))
     if cache and key in _cache and time.monotonic() - _cache[key][0] < CACHE_TTL:
         return _cache[key][1]
     secrets = (*args, *(kw.get("filters") or {}).values())   # cut out of any bug report
@@ -339,6 +352,9 @@ async def list_jurisdictions(query: str | None = None) -> str:
                                                     if gated[k] else "")
                                       for k, v in cov.items() if v) or "partial"))
         lines.append(f"- Tools: {', '.join(j.supported())}")
+        if j.dated_legislation:
+            lines.append("- Past dates: get_legislation_provision, get_legislation_text and "
+                         f"get_legislation_toc take `date` ({j.dated_legislation})")
         for label, filt in (("search_caselaw", j.caselaw_filters),
                             ("search_legislation", j.legislation_filters)):
             if filt and j.supports(label):
@@ -492,7 +508,8 @@ async def search_legislation(
 
 
 @mcp.tool()
-async def get_legislation_toc(jurisdiction: str, id: str, keyword: str | None = None) -> str:
+async def get_legislation_toc(jurisdiction: str, id: str, keyword: str | None = None,
+                              date: str | None = None) -> str:
     """Table of contents of a law (parts, chapters, articles/sections) with provision labels.
 
     Args:
@@ -502,18 +519,24 @@ async def get_legislation_toc(jurisdiction: str, id: str, keyword: str | None = 
         keyword: optional; only list provisions whose number/title starts a word with
             (else contains) this text, case-insensitive. It does NOT search the body text.
             Strongly recommended for big codes.
+        date: optional YYYY-MM-DD (or "today"): the official contents as in force on that
+            date, where list_jurisdictions shows "Past dates". Default: the current text.
 
     Use the provision labels it shows with get_legislation_provision.
     """
     j = _resolve(jurisdiction, "get_legislation_toc")
     if isinstance(j, str):
         return j
-    t = await _fetch(j, "get_legislation_toc", id.strip(), cache=True)
-    return t if isinstance(t, str) else render.toc(_scoped(j, "get_legislation_toc", (id,), t), t, keyword=keyword)
+    kw, err = _dated(j, date)
+    if err:
+        return err
+    t = await _fetch(j, "get_legislation_toc", id.strip(), cache=True, **kw)
+    return t if isinstance(t, str) else render.toc(_scoped(j, "get_legislation_toc", (id,), t), t, keyword=keyword,
+                                                   asked=kw.get("date", ""))
 
 
 @mcp.tool()
-async def get_legislation_provision(jurisdiction: str, id: str, provision: str) -> str:
+async def get_legislation_provision(jurisdiction: str, id: str, provision: str, date: str | None = None) -> str:
     """Text of one article / section / regulation / schedule paragraph.
 
     Usually the current consolidated text; some jurisdictions publish only the as-enacted
@@ -525,20 +548,27 @@ async def get_legislation_provision(jurisdiction: str, id: str, provision: str) 
         provision: nl: article number ("2", "6:2", "Artikel 7a"). gb: "172",
             "s.172", "section/172", "reg 3", "sch 1 para 2",
             "schedule/1/paragraph/2".
+        date: optional YYYY-MM-DD (or "today"): the official text as in force on that date,
+            where list_jurisdictions shows "Past dates". Default: the current text.
     """
     j = _resolve(jurisdiction, "get_legislation_provision")
     if isinstance(j, str):
         return j
+    kw, err = _dated(j, date)
+    if err:
+        return err
     asked = provision.strip()
     plain = re.sub(r"(?<![\d.,])0+(?=\d)", "", asked)   # "art. 009" -> "art. 9"
-    p = await _fetch(j, "get_legislation_provision", id.strip(), plain)
+    p = await _fetch(j, "get_legislation_provision", id.strip(), plain, **kw)
     if plain != asked and isinstance(p, str) and p.startswith("Not found"):
-        p = await _fetch(j, "get_legislation_provision", id.strip(), asked)
-    return p if isinstance(p, str) else render.provision(_scoped(j, "get_legislation_provision", (id,), p), p)
+        p = await _fetch(j, "get_legislation_provision", id.strip(), asked, **kw)
+    return p if isinstance(p, str) else render.provision(_scoped(j, "get_legislation_provision", (id,), p), p,
+                                                         asked=kw.get("date", ""))
 
 
 @mcp.tool(meta=_LONG_TEXT)
-async def get_legislation_text(jurisdiction: str, id: str, max_chars: int = 60000, offset: int = 0) -> str:
+async def get_legislation_text(jurisdiction: str, id: str, max_chars: int = 60000, offset: int = 0,
+                               date: str | None = None) -> str:
     """Full consolidated (current) text of a law as markdown, pageable.
 
     Args:
@@ -547,13 +577,19 @@ async def get_legislation_text(jurisdiction: str, id: str, max_chars: int = 6000
         max_chars: page size (default 60000). Big codes run to megabytes;
             prefer get_legislation_toc + get_legislation_provision.
         offset: character offset to continue from (from the truncation note).
+        date: optional YYYY-MM-DD (or "today"): the official text as in force on that date,
+            where list_jurisdictions shows "Past dates". Default: the current text.
     """
     j = _resolve(jurisdiction, "get_legislation_text")
     if isinstance(j, str):
         return j
+    kw, err = _dated(j, date)
+    if err:
+        return err
     max_chars, said = _chars(max_chars)
-    t = await _fetch(j, "get_legislation_text", id.strip(), cache=True)
-    return said + (t if isinstance(t, str) else render.law_text(_scoped(j, "get_legislation_text", (id,), t), t, max_chars=max_chars, offset=offset))
+    t = await _fetch(j, "get_legislation_text", id.strip(), cache=True, **kw)
+    return said + (t if isinstance(t, str) else render.law_text(_scoped(j, "get_legislation_text", (id,), t), t, max_chars=max_chars, offset=offset,
+                                                              asked=kw.get("date", "")))
 
 
 _RECORD_START = ("The record begins when Lexifina started following that country's law, so an earliest "
@@ -820,6 +856,9 @@ def _date_arg(name: str, v: str | None) -> str | None:
 async def get_law_on_date(provision: str, date: str = "today", jurisdiction: str | None = None,
                           max_chars: int = 60000, offset: int = 0) -> str:
     """A provision's text as in force on a date (also a past one), with the law that last changed it.
+
+    Where list_jurisdictions shows "Past dates", the official dated text is in
+    get_legislation_provision with `date`.
 
     From Lexifina's global law record: a record of about 200 countries' law that keeps every
     change. Lexifina is not the official publisher and may lag it; the answer links the official page and

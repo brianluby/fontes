@@ -53,3 +53,12 @@ async def test_tt_acts_as_passed_by_year():
     p = await server.get_legislation_provision("tt", "u126243", "section 3")
     assert "public-private partnership" in p, p[:800]
     assert "Bad request" in await server.search_legislation("tt", "", filters={"year": "1700"})
+
+
+async def test_tt_dated_income_tax_act_2009_and_2016_snapshots_and_before_the_oldest():
+    old = await server.get_legislation_provision("tt", "562", "section 3", date="2010-06-01")
+    new = await server.get_legislation_provision("tt", "562", "section 3", date="2017-01-01")
+    assert "Text as of: 2009-12-31" in old and "Text as of: 2016-12-31" in new and old != new
+    assert "a snapshot of the law as at" in old
+    early = await server.get_legislation_provision("tt", "562", "section 3", date="1900-01-01")
+    assert early.startswith("Not found (tt)") and "Nothing was returned" in early

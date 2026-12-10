@@ -330,9 +330,9 @@ OFF = kaynağın kullanım koşulları işletenin iznini gerektirdiğinden varsa
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Mahkeme kararlarında tam metin arama. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Tek bir karar, markdown olarak (nl: ECLI; gb: neutral citation veya slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Kanunları / yasama işlemlerini / düzenleyici işlemleri bulur. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Bir kanunun yapısı, hüküm etiketleriyle. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Tek bir madde / bölüm / düzenleme. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Konsolide tam metin, sayfa sayfa. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Bir kanunun yapısı, hüküm etiketleriyle. `date` ile, o tarihte yürürlükte olan resmî içerik, `list_jurisdictions` "Past dates" gösteren yargı alanlarında. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Tek bir madde / bölüm / düzenleme. `date` (YYYY-MM-DD) ile, o tarihte yürürlükte olan resmî metin, `list_jurisdictions` "Past dates" gösteren yargı alanlarında. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Konsolide tam metin, sayfa sayfa. `date` ile, o tarihte yürürlükte olan resmî metin, `list_jurisdictions` "Past dates" gösteren yargı alanlarında. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Bir hükmün verilen tarihte yürürlükteki metni (geçmiş tarihler dahil), onu en son değiştiren kanunla birlikte. "Art. 1 GG" gibi bir atıf ya da bir yol alır. Lexifina'nın kaydından (resmî yayıncı değil). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Bir hükmü değiştiren her kanun ya da iki tarih arasındaki kelime kelime değişiklik. Lexifina'nın kaydından (resmî yayıncı değil). |
 | `report_bug(note?)` | Fontes hakkında bir hata bildirimi hazırlar. Önce siz görürsünüz; yalnızca onaylarsanız gönderilir. Bkz. [PRIVACY.md](PRIVACY.md). |

@@ -380,9 +380,9 @@ OFF = οι όροι της πηγής απαιτούν την άδεια του 
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Αναζήτηση πλήρους κειμένου σε δικαστικές αποφάσεις. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Μία απόφαση σε markdown (nl: ECLI· gb: neutral citation ή slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Αναζήτηση νόμων / κανονιστικών πράξεων / πράξεων. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Η δομή ενός νομοθετήματος με τις ενδείξεις των διατάξεων. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Ένα άρθρο / τμήμα / διάταξη. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Το πλήρες ενοποιημένο κείμενο, σε σελίδες. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Η δομή ενός νομοθετήματος με τις ενδείξεις των διατάξεων. Με `date`, το επίσημο περιεχόμενο που ίσχυε κατά την ημερομηνία αυτή, όπου το `list_jurisdictions` εμφανίζει «Past dates». |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Ένα άρθρο / τμήμα / διάταξη. Με `date` (YYYY-MM-DD), το επίσημο κείμενο που ίσχυε κατά την ημερομηνία αυτή, όπου το `list_jurisdictions` εμφανίζει «Past dates». |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Το πλήρες ενοποιημένο κείμενο, σε σελίδες. Με `date`, το επίσημο κείμενο που ίσχυε κατά την ημερομηνία αυτή, όπου το `list_jurisdictions` εμφανίζει «Past dates». |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Το κείμενο μιας διάταξης όπως ίσχυε σε μια ημερομηνία (και σε παλιότερες), με τον νόμο που την τροποποίησε τελευταία. Δέχεται μια παραπομπή όπως «Art. 1 GG» ή μια διαδρομή. Από το αρχείο της Lexifina (όχι τον επίσημο εκδότη). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Κάθε νόμος που άλλαξε μια διάταξη, ή η αλλαγή λέξη προς λέξη ανάμεσα σε δύο ημερομηνίες. Από το αρχείο της Lexifina (όχι τον επίσημο εκδότη). |
 | `report_bug(note?)` | Προετοιμάζει αναφορά σφάλματος του Fontes. Τη βλέπετε πρώτα εσείς· αποστέλλεται μόνο αφού την επιβεβαιώσετε. Δείτε το [PRIVACY.md](PRIVACY.md). |

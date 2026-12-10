@@ -334,9 +334,9 @@ cədvəli).
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Məhkəmə qərarları üzrə tam mətn axtarışı. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Bir qərar, markdown formatında (nl: ECLI; gb: neutral citation və ya slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Qanunları / aktları / normativ hüquqi aktları tapır. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Qanunun strukturu, müddəa nişanları ilə. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Bir maddə / bölmə / qayda. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Konsolidə edilmiş tam mətn, səhifə-səhifə. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Qanunun strukturu, müddəa nişanları ilə. `date` ilə, həmin tarixdə qüvvədə olan rəsmi məzmun, `list_jurisdictions` "Past dates" göstərən yurisdiksiyalarda. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Bir maddə / bölmə / qayda. `date` (YYYY-MM-DD) ilə, həmin tarixdə qüvvədə olan rəsmi mətn, `list_jurisdictions` "Past dates" göstərən yurisdiksiyalarda. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Konsolidə edilmiş tam mətn, səhifə-səhifə. `date` ilə, həmin tarixdə qüvvədə olan rəsmi mətn, `list_jurisdictions` "Past dates" göstərən yurisdiksiyalarda. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Müddəanın tarixə görə qüvvədə olan mətni (keçmiş tarixlər də daxil), onu son dəyişdirən qanunla birlikdə. "Art. 1 GG" kimi sitat və ya yol qəbul edir. Lexifina-nın qeydindən (rəsmi naşir deyil). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Müddəanı dəyişdirən hər qanun, ya da iki tarix arasında sözbəsöz dəyişiklik. Lexifina-nın qeydindən (rəsmi naşir deyil). |
 | `report_bug(note?)` | Fontes barədə xəta hesabatı hazırlayır. Əvvəlcə siz görürsünüz; yalnız təsdiq etdikdə göndərilir. Bax [PRIVACY.md](PRIVACY.md). |

@@ -343,9 +343,9 @@ qhaway).
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Taripana wasikunap taripayninkunapi llapan qillqa maskay. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Huk taripay markdown hina (nl: ECLI; gb: neutral citation utaq slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Kamachiykunata / leykunata / instrumentokunata maskay. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Huk kamachiyp estructuran, disposicionkunap sutinkunawan. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Huk artículo / sección / reglamento. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Llapan consolidado qillqa, raphikunapi. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Huk kamachiyp estructuran, disposicionkunap sutinkunawan. `date` nispa, chay p'unchaypi kallpachasqa oficial qillqa, `list_jurisdictions` "Past dates" rikuchisqa llaqtakunapi. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Huk artículo / sección / reglamento. `date` (YYYY-MM-DD) nispa, chay p'unchaypi kallpachasqa oficial qillqa, `list_jurisdictions` "Past dates" rikuchisqa llaqtakunapi. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Llapan consolidado qillqa, raphikunapi. `date` nispa, chay p'unchaypi kallpachasqa oficial qillqa, `list_jurisdictions` "Past dates" rikuchisqa llaqtakunapi. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Huk kamachiypa textonmi, mayqin p'unchawpi kasqanman hina (pasaq p'unchawkunapipas), chaywanmi tikrachisqa kamachiypas. "Art. 1 GG" hina citación utaq ruta chaskin. Lexifinap recordninmanta (manam oficial publicadormanta). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Kamachiyta tikrachisqa llapan leykuna, utaq iskay p'unchawkunap chawpinpi palabra palabralla tikrakuy. Lexifinap recordninmanta (manam oficial publicadormanta). |
 | `report_bug(note?)` | Fontesmanta huk pantay willakuyta wakichin. Ñawpaqta qammi rikunki; ari nispaykillam kachakun. [PRIVACY.md](PRIVACY.md) qhaway. |

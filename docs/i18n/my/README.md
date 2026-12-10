@@ -330,9 +330,9 @@ OFF = ရင်းမြစ်၏ စည်းကမ်းချက်မျာ�
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | တရားရုံးစီရင်ချက်များကို စာသားအပြည့်ဖြင့် ရှာဖွေသည်။ |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | စီရင်ချက်တစ်ခုကို markdown အဖြစ် (nl: ECLI; gb: neutral citation သို့မဟုတ် slug)။ |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | ဥပဒေများ / အက်ဥပဒေများ / ဥပဒေစာတမ်းများကို ရှာသည်။ |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | ဥပဒေတစ်ခု၏ ဖွဲ့စည်းပုံ၊ ပြဋ္ဌာန်းချက် အမှတ်အသားများနှင့်အတူ။ |
-| `get_legislation_provision(jurisdiction, id, provision)` | ပုဒ်မ / အပိုင်း / နည်းဥပဒေ တစ်ခု။ |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | ပြင်ဆင်ချက်များ ပေါင်းစည်းထားသော စာသားအပြည့်အစုံ၊ စာမျက်နှာခွဲနိုင်သည်။ |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | ဥပဒေတစ်ခု၏ ဖွဲ့စည်းပုံ၊ ပြဋ္ဌာန်းချက် အမှတ်အသားများနှင့်အတူ။ `date` ဖြင့်၊ ထိုရက်တွင် အာဏာတည်ဆဲ တရားဝင် အကြောင်းအရာ၊ `list_jurisdictions` က "Past dates" ဟု ပြသသော နယ်ပယ်များတွင်။ |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | ပုဒ်မ / အပိုင်း / နည်းဥပဒေ တစ်ခု။ `date` (YYYY-MM-DD) ဖြင့်၊ ထိုရက်တွင် အာဏာတည်ဆဲ တရားဝင် စာသား၊ `list_jurisdictions` က "Past dates" ဟု ပြသသော နယ်ပယ်များတွင်။ |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | ပြင်ဆင်ချက်များ ပေါင်းစည်းထားသော စာသားအပြည့်အစုံ၊ စာမျက်နှာခွဲနိုင်သည်။ `date` ဖြင့်၊ ထိုရက်တွင် အာဏာတည်ဆဲ တရားဝင် စာသား၊ `list_jurisdictions` က "Past dates" ဟု ပြသသော နယ်ပယ်များတွင်။ |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | ပြဋ္ဌာန်းချက်၏ စာသားကို ရက်စွဲတစ်ခုတွင် အင်အားသက်ရောက်နေသည့်အတိုင်း (အတိတ်ရက်စွဲများလည်း ပါ)၊ ၎င်းကို နောက်ဆုံး ပြောင်းလဲခဲ့သော ဥပဒေနှင့်အတူ။ "Art. 1 GG" ကဲ့သို့ ကိုးကားချက် သို့မဟုတ် path ကို လက်ခံသည်။ Lexifina ၏ record မှ (တရားဝင်ထုတ်ဝေသူ မဟုတ်)။ |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | ပြဋ္ဌာန်းချက်ကို ပြောင်းလဲခဲ့သော ဥပဒေအားလုံး၊ သို့မဟုတ် ရက်စွဲ နှစ်ခုကြား စကားလုံးအလိုက် ပြောင်းလဲမှု။ Lexifina ၏ record မှ (တရားဝင်ထုတ်ဝေသူ မဟုတ်)။ |
 | `report_bug(note?)` | Fontes အကြောင်း ချို့ယွင်းချက်အစီရင်ခံစာကို ပြင်ဆင်သည်။ သင် ဦးစွာ မြင်ရပြီး သင်အတည်ပြုမှသာ ပေးပို့သည်။ [PRIVACY.md](PRIVACY.md) ကို ကြည့်ပါ။ |

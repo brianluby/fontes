@@ -23,9 +23,17 @@ Verified 2026-11-30 (a real key, about 30 requests):
     inaccurate (cl. 8), no copyright in legislation and free reproduction (cl. 10-12), 10,000
     requests per key per day and 2,000 per IP per 5 minutes (cl. 13-16).
   * robots.txt of www: Disallow /items/ and /*?. No www URL with a query string or under /items is requested.
+  * Dated text (`date`): /v0/works/{id}/versions/ (per_page <= 100, paged on `total`) lists every version as
+    {work}_en_{YYYY-MM-DD} (a second one the same day ends in a letter: the later letter is newer). The date
+    is the version's as-at date, its first day; there is no end date, so a version lasts until the day before
+    the next one. The newest version dated on or before the day is read from its own xml link. The list
+    has no marker for the as-enacted text: it is the version whose XML has no ISO date.as.at (Crimes Act
+    1961: 1961-11-01 as enacted, then nothing until 2007-09-03; regulations may carry "nulldate"). A day
+    that falls on such a version is never answered with it: Not found, naming the next version.
 """
 from __future__ import annotations
 
+import datetime
 import os
 import re
 import time
@@ -36,8 +44,8 @@ import httpx
 from lxml import etree
 
 from .. import _http, nz_cases
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
-from ..models import LawHit, LawText, Provision, Results, Toc, TocEntry
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, no_version
+from ..models import LawHit, LawText, Provision, Results, Toc, TocEntry, Version
 from ._lexifina_data import COUNTRIES
 from .lexifina_countries import _Lexifina, source_for
 
@@ -294,6 +302,11 @@ async def _doc(id: str):
         if not res:
             raise NotFound(f"no New Zealand legislation with id {wid}; use an id from search_legislation.")
         rec = res[0]
+    return await _read(wid, rec)
+
+
+async def _read(wid: str, rec: dict):
+    """Fetch and parse one version's XML; cached under `wid` (a work id, or a version id)."""
     work = rec.get("work_id") or wid
     xml = _fmt(rec, "xml")
     if _agency(work, rec) and urlsplit(xml).hostname != "www.legislation.govt.nz":
@@ -310,6 +323,62 @@ async def _doc(id: str):
     except etree.XMLSyntaxError:
         raise SourceError("New Zealand Legislation's XML could not be read", r.status_code) from None
     return _http.lru_put(_docs, wid, (time.monotonic(), (rec, root)), 3)[1]
+
+
+async def _versions(wid: str) -> list:
+    """Every version record of a work, newest first (a same-day second version, ending in a letter, first)."""
+    out, seen, page = [], set(), 1
+    while True:
+        j = await _api(f"/v0/works/{wid}/versions/", {"sort": "desc", "per_page": 100, "page": page})
+        res = j.get("results") or []
+        out += [r for r in res if r.get("version_id") not in seen and not seen.add(r.get("version_id"))]
+        if not res or len(out) >= (j.get("total") or 0):
+            break
+        page += 1
+    return sorted((r for r in out if _vdate(r.get("version_id", ""))),
+                  key=lambda r: (_vdate(r["version_id"]), r["version_id"]), reverse=True)
+
+
+def _day_before(d: str) -> str:
+    return (datetime.date.fromisoformat(d) - datetime.timedelta(days=1)).isoformat()
+
+
+async def _dated(id: str, date: str):
+    """(version record, XML root, Version) of the version in force on `date`, never an undated one."""
+    wid, is_ver = _id(id)
+    if is_ver:
+        raise BadRequest("with `date` give the work id (e.g. 'act_public_1961_43'), not a version id.")
+    vs = await _versions(wid)
+    if not vs:
+        raise NotFound(f"no New Zealand legislation with id {wid}; use an id from search_legislation.")
+    i = next((k for k, r in enumerate(vs) if _vdate(r["version_id"]) <= date), None)
+    if i is None:
+        old = _vdate(vs[-1]["version_id"])
+        no_version(date, "the oldest version", old, f"the source's versions of this law start on {old}")
+    rec = vs[i]
+    start = _vdate(rec["version_id"])
+    newer = [_vdate(r["version_id"]) for r in vs[:i] if _vdate(r["version_id"]) > start]
+    nxt = newer[-1] if newer else ""
+    rec_id = rec["version_id"]
+    hit = _docs.get(rec_id)
+    rec, root = hit[1] if hit and time.monotonic() - hit[0] < _DOC_TTL else await _read(rec_id, rec)
+    xd = root.get("date.as.at", "")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", xd):
+        no_version(date, "the next version" if nxt else "", nxt,
+                   f"the source holds the text from {start} with no as-at date (the as-enacted text, or an "
+                   "undated one), which it does not give for a later date"
+                   + (f"; its next version is from {nxt}, and nothing in between" if nxt else ""))
+    if xd > date:
+        no_version(date, "the oldest version", xd, "the version found carries a later as-at date")
+    today = _http.today()
+    note = "" if xd == start else f"The version id says {start} but the XML says 'as at {xd}'; {xd} is shown."
+    if date > today and not nxt:
+        note = (note + " " if note else "") + (f"{date} is after today ({today}); this is the text in "
+                                              "force today, and later amendments are not in it.")
+    v = Version(id=rec_id, start=xd, end=_day_before(nxt) if nxt else "", label=f"As at {xd}",
+                url=_fmt(rec, "html"), note=note, current=not nxt and xd <= today,
+                kind="scheduled" if xd > today else "in_force", scope="instrument")
+    return rec, root, v
 
 
 def _meta(rec: dict, root) -> tuple[str, str, str]:
@@ -381,8 +450,15 @@ class NewZealand(_Lexifina):
                 "Agency-published secondary legislation: listed with its links; read only when its XML is "
                 "on legislation.govt.nz, with a warning (the PCO's pilot service; it may be inaccurate "
                 "or incomplete)",
-                "Past versions: not built here; get_law_on_date and get_law_history read Lexifina's record "
+                "Past versions before the PCO's first dated version (about 2007) and in the gap after the "
+                "as-enacted text: not held; get_law_on_date and get_law_history read Lexifina's record "
                 "(not the official publisher)")
+
+    @property
+    def dated_legislation(self) -> str:
+        return ("every version the PCO lists, newest on or before the date, from its as-at date (about 2007 "
+                "for most Acts; the as-enacted text has no as-at date and is never given for a later "
+                "date); a date in a gap, or before the first version, gives Not found") if _key() else ""
 
     @property
     def samples(self):
@@ -470,22 +546,22 @@ class NewZealand(_Lexifina):
             note += " Nothing in the titles: try the filter search_in='content'."
         return Results(items=hits, total=total, note=note + (" " + _AGENCY if agency else ""))
 
-    async def get_legislation_toc(self, id):
+    async def get_legislation_toc(self, id, *, date=None):
         if not _key():
             return await super().get_legislation_toc(id)
-        rec, root = await _doc(id)
+        rec, root, ver = await _dated(id, date) if date else (*await _doc(id), None)
         title, at, note = _meta(rec, root)
         return Toc(id=rec.get("work_id") or _id(id)[0], title=title, url=_fmt(rec, "html"),
                    entries=[TocEntry(title=e["title"], level=e["level"], provision=e["key"]) for e in _entries(root)],
-                   note=f"As at {at}. " + note)
+                   note=f"As at {at}. " + note, version=ver)
 
-    async def get_legislation_provision(self, id, provision):
+    async def get_legislation_provision(self, id, provision, *, date=None):
         if not _key():
             return await super().get_legislation_provision(id, provision)
         p = _ws(provision or "")
         if not p:
             raise BadRequest("give a section number from get_legislation_toc, e.g. '13', '7A' or 'Schedule 1'.")
-        rec, root = await _doc(id)
+        rec, root, ver = await _dated(id, date) if date else (*await _doc(id), None)
         title, at, note = _meta(rec, root)
         p = re.sub(r"(?i)^(schedule|sch)\.?\s*(?=\S)", "Schedule ", p)
         p = re.sub(r"(?i)^(section|sec|s|regulation|reg|r|clause|cl|rule|article|art)\.?\s*(?=\d)", "", p)
@@ -508,12 +584,12 @@ class NewZealand(_Lexifina):
             lines = [f"### {hit['title']}"]
             _blocks(hit["el"], lines)
         return Provision(law_id=rec.get("work_id") or id, law_title=title, provision=hit["key"],
-                         text="\n\n".join(lines), url=_fmt(rec, "html"), as_of=at, note=_ws(note))
+                         text="\n\n".join(lines), url=_fmt(rec, "html"), as_of=at, note=_ws(note), version=ver)
 
-    async def get_legislation_text(self, id):
+    async def get_legislation_text(self, id, *, date=None):
         if not _key():
             return await super().get_legislation_text(id)
-        rec, root = await _doc(id)
+        rec, root, ver = await _dated(id, date) if date else (*await _doc(id), None)
         title, at, note = _meta(rec, root)
         lines: list = []
         if (front := root.find("front")) is not None:   # long title, preamble, enacting words
@@ -530,4 +606,5 @@ class NewZealand(_Lexifina):
                     _blocks(el, lines)
         return LawText(id=rec.get("work_id") or _id(id)[0], title=title, text="\n\n".join(lines),
                        url=_fmt(rec, "html"), as_of=at,
-                       note=_ws(note + " Amendment history notes are left out; the official page shows them."))
+                       note=_ws(note + " Amendment history notes are left out; the official page shows them."),
+                       version=ver)

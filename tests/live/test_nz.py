@@ -150,3 +150,14 @@ async def test_nz_full_text_misses_no_running_text(work):
     assert not missing, missing[:5]
     if work == "act_public_1975_114":
         assert "whereas" in out
+
+
+@keyed
+async def test_nz_dated_crimes_act_s322_before_and_after_the_2010_text_and_the_gap():
+    old = await server.get_legislation_provision("nz", CRIMES, "322", date="2009-12-08")
+    new = await server.get_legislation_provision("nz", CRIMES, "322", date="2010-06-01")
+    assert "Text as of: 2009-12-08" in old and "Chambers" in old
+    assert "Text as of: 2010-06-01" in new and "Chambers" not in new and "in chambers" in new
+    gap = await server.get_legislation_provision("nz", CRIMES, "322", date="1990-01-01")
+    assert gap.startswith("Not found") and "2007-09-03" in gap
+    assert os.environ[nz.ENV] not in old + new + gap

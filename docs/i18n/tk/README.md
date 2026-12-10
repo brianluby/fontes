@@ -366,9 +366,9 @@ OFF = çeşmäniň şertleri operatoryň rugsadyny talap edýär, şonuň üçin
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Kazyýet çözgütleriniň doly tekst boýunça gözlegi. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Bir kazyýet çözgüdi markdown görnüşinde (nl: ECLI; gb: neutral citation ýa-da slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Kanunlary / aktlary / resminamalary tapmak. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Kanunyň gurluşy, düzgünleriň bellikleri bilen. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Bir madda / bölüm / düzgün. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Ähli üýtgetmeler girizilen doly tekst, sahypalara bölünýär. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Kanunyň gurluşy, düzgünleriň bellikleri bilen. `date` bilen, şol senede güýjünde bolan resmi mazmun, `list_jurisdictions` “Past dates” görkezýän ýurisdiksiýalarda. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Bir madda / bölüm / düzgün. `date` (YYYY-MM-DD) bilen, şol senede güýjünde bolan resmi tekst, `list_jurisdictions` “Past dates” görkezýän ýurisdiksiýalarda. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Ähli üýtgetmeler girizilen doly tekst, sahypalara bölünýär. `date` bilen, şol senede güýjünde bolan resmi tekst, `list_jurisdictions` “Past dates” görkezýän ýurisdiksiýalarda. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Bir maddanyň bir güne görä güýjünde bolan teksti (geçmiş günler hem), ony iň soňky üýtgeden kanun bilen. Sitata ýaly berilýär, meselem "Art. 1 GG", ýa-da ýol bilen. Lexifina-nyň ýazgysyndan (resmi neşir edijisi däl). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Maddany üýtgeden her kanun, ýa-da iki gün aralygyndaky sözme-söz üýtgeme. Lexifina-nyň ýazgysyndan (resmi neşir edijisi däl). |
 | `report_bug(note?)` | Fontes barada ýalňyşlyk hasabatyny taýýarlaýar. Siz ony ilki görýärsiňiz; ol diňe siz tassyklasaňyz iberilýär. [PRIVACY.md](PRIVACY.md) serediň. |

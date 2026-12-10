@@ -349,9 +349,9 @@ OFF = uslovi izvora zahtevaju dozvolu operatera, pa je podrazumevano isključen.
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Pretraga punog teksta sudskih odluka. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Jedna odluka u formatu markdown (nl: ECLI; gb: neutralni citat ili slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Pretraga zakona / akata / propisa. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Struktura akta sa oznakama odredaba. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Jedan član / odeljak / odredba. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Pun prečišćeni tekst, po stranicama. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Struktura akta sa oznakama odredaba. Uz `date`, zvanični sadržaj na snazi na taj datum, tamo gde `list_jurisdictions` prikazuje „Past dates“. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Jedan član / odeljak / odredba. Uz `date` (YYYY-MM-DD), zvanični tekst na snazi na taj datum, tamo gde `list_jurisdictions` prikazuje „Past dates“. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Pun prečišćeni tekst, po stranicama. Uz `date`, zvanični tekst na snazi na taj datum, tamo gde `list_jurisdictions` prikazuje „Past dates“. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Tekst odredbe onakav kakav važi na datum (i na prošle datume), uz zakon koji ju je poslednji put menjao. Prima citat, na primer "Art. 1 GG", ili putanju. Iz Lexifinog zapisa (nije zvanični izdavač). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Svaki zakon koji je menjao odredbu, ili promena reč po reč između dva datuma. Iz Lexifinog zapisa (nije zvanični izdavač). |
 | `report_bug(note?)` | Priprema prijavu greške za Fontes. Prvo je vidite; šalje se samo ako potvrdite. Pogledajte [PRIVACY.md](PRIVACY.md). |

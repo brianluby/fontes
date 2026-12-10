@@ -358,9 +358,9 @@ A `list_jurisdictions` megadja mindegyik pontos lefedettségét és hiányait.
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Teljes szöveges keresés bírósági határozatokban. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Egy határozat markdownként (nl: ECLI; gb: neutral citation vagy slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Törvények / jogszabályok / jogi aktusok keresése. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Egy jogszabály szerkezete, a rendelkezések jelölésével. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Egy cikk / szakasz / rendelet. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | A teljes, egységes szerkezetbe foglalt szöveg, lapozható. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Egy jogszabály szerkezete, a rendelkezések jelölésével. A `date` megadásával az adott napon hatályos hivatalos tartalom, ahol a `list_jurisdictions` „Past dates” jelzést mutat. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Egy cikk / szakasz / rendelet. A `date` (YYYY-MM-DD) megadásával az adott napon hatályos hivatalos szöveg, ahol a `list_jurisdictions` „Past dates” jelzést mutat. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | A teljes, egységes szerkezetbe foglalt szöveg, lapozható. A `date` megadásával az adott napon hatályos hivatalos szöveg, ahol a `list_jurisdictions` „Past dates” jelzést mutat. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Egy rendelkezés szövege a megadott dátumon érvényes állapotában (múltbeli dátumokon is), a legutóbb módosító jogszabállyal együtt. Hivatkozást is elfogad, például „Art. 1 GG”, vagy elérési utat. A Lexifina nyilvántartásából (nem a hivatalos kiadótól). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Minden olyan jogszabály, amely egy rendelkezést módosított, vagy a két dátum közötti szó szerinti változás. A Lexifina nyilvántartásából (nem a hivatalos kiadótól). |
 | `report_bug(note?)` | Hibajelentést készít elő a Fontesről. Először Ön látja; csak akkor kerül elküldésre, ha megerősíti. Lásd [PRIVACY.md](PRIVACY.md). |

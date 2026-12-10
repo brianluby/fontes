@@ -365,9 +365,9 @@ uit. Stel `WLM_PERMITTED=<code>` pas in wanneer u die toestemming hebt (zie de b
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Zoeken in de volledige tekst van rechterlijke uitspraken. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Eén uitspraak als markdown (nl: ECLI; gb: neutral citation of slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Wetten / regelingen / instrumenten zoeken. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Structuur van een wet, met de aanduidingen van de bepalingen. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Eén artikel / afdeling / voorschrift. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Volledige geconsolideerde tekst, per pagina op te vragen. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Structuur van een wet, met de aanduidingen van de bepalingen. Met `date` de officiële inhoud die op die datum van kracht was, waar `list_jurisdictions` "Past dates" toont. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Eén artikel / afdeling / voorschrift. Met `date` (YYYY-MM-DD) de officiële tekst die op die datum van kracht was, waar `list_jurisdictions` "Past dates" toont. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Volledige geconsolideerde tekst, per pagina op te vragen. Met `date` de officiële tekst die op die datum van kracht was, waar `list_jurisdictions` "Past dates" toont. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | De tekst van een bepaling zoals die op een datum gold (ook eerdere datums), met de wet die haar het laatst wijzigde. Accepteert een citaat zoals "Art. 1 GG" of een pad. Uit de verzameling van Lexifina (niet de officiële uitgever). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Elke wet die een bepaling wijzigde, of de woord-voor-woord-wijziging tussen twee datums. Uit de verzameling van Lexifina (niet de officiële uitgever). |
 | `report_bug(note?)` | Stelt een foutrapport over Fontes op. U ziet het eerst; het wordt alleen verzonden als u bevestigt. Zie [PRIVACY.md](PRIVACY.md). |

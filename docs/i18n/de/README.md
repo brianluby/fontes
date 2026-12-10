@@ -374,9 +374,9 @@ Quellentabelle).
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Volltextsuche in Gerichtsentscheidungen. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Eine Entscheidung als Markdown (nl: ECLI; gb: neutral citation oder Slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Gesetze / Rechtsakte / Instrumente finden. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Gliederung eines Gesetzes mit den Bezeichnungen der Vorschriften. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Ein Artikel / Abschnitt / eine Verordnungsbestimmung. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Vollständige konsolidierte Fassung, seitenweise abrufbar. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Gliederung eines Gesetzes mit den Bezeichnungen der Vorschriften. Mit `date` der amtliche Inhalt, der an diesem Datum in Kraft war, dort wo `list_jurisdictions` „Past dates“ anzeigt. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Ein Artikel / Abschnitt / eine Verordnungsbestimmung. Mit `date` (YYYY-MM-DD) der amtliche Text, der an diesem Datum in Kraft war, dort wo `list_jurisdictions` „Past dates“ anzeigt. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Vollständige konsolidierte Fassung, seitenweise abrufbar. Mit `date` der amtliche Text, der an diesem Datum in Kraft war, dort wo `list_jurisdictions` „Past dates“ anzeigt. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Der Wortlaut einer Vorschrift, wie er an einem Datum galt (auch in der Vergangenheit), mit dem Gesetz, das sie zuletzt geändert hat. Nimmt eine Zitierung wie „Art. 1 GG“ oder einen Pfad entgegen. Aus Lexifinas Rechtsbestand (nicht dem amtlichen Herausgeber). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Jedes Gesetz, das eine Vorschrift geändert hat, oder die Wort-für-Wort-Änderung zwischen zwei Daten. Aus Lexifinas Rechtsbestand (nicht dem amtlichen Herausgeber). |
 | `report_bug(note?)` | Bereitet einen Fehlerbericht zu Fontes vor. Sie sehen ihn zuerst; er wird nur gesendet, wenn Sie bestätigen. Siehe [PRIVACY.md](PRIVACY.md). |

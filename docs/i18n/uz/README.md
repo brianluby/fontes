@@ -365,9 +365,9 @@ OFF = manba shartlari operatorning ruxsatini talab qiladi, shuning uchun u sukut
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Sud qarorlari boʻyicha toʻliq matnli qidiruv. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Bitta qaror markdown formatida (nl: ECLI, gb: neutral citation yoki slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Qonunlar / hujjatlar / qonunosti hujjatlarini qidirish. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Hujjat tuzilmasi, normalar belgilari bilan. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Bitta modda / paragraf / norma. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Toʻliq konsolidatsiyalangan matn, sahifalab. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Hujjat tuzilmasi, normalar belgilari bilan. `date` bilan, shu sanada amalda bo’lgan rasmiy mazmun, `list_jurisdictions` “Past dates” ko’rsatadigan yurisdiksiyalarda. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Bitta modda / paragraf / norma. `date` (YYYY-MM-DD) bilan, shu sanada amalda bo’lgan rasmiy matn, `list_jurisdictions` “Past dates” ko’rsatadigan yurisdiksiyalarda. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Toʻliq konsolidatsiyalangan matn, sahifalab. `date` bilan, shu sanada amalda bo’lgan rasmiy matn, `list_jurisdictions` “Past dates” ko’rsatadigan yurisdiksiyalarda. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Normaning sana boʻyicha kuchda boʻlgan matni (oʻtmishdagi sanalar ham), uni oxirgi marta oʻzgartirgan qonun bilan birga. `"Art. 1 GG"` kabi iqtibosni yoki yoʻlni qabul qiladi. Lexifina yozuvidan (rasmiy nashriyotchi emas). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Normani oʻzgartirgan har bir qonun yoki ikki sana orasidagi soʻzma-soʻz oʻzgarish. Lexifina yozuvidan (rasmiy nashriyotchi emas). |
 | `report_bug(note?)` | Fontes xatolik hisobotini tayyorlaydi. Avval uni siz koʻrasiz; u faqat siz tasdiqlasangiz yuboriladi. [PRIVACY.md](PRIVACY.md) ga qarang. |

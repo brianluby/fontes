@@ -367,9 +367,9 @@ fonts).
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Cerca de text complet en resolucions judicials. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Una resolució en markdown (nl: ECLI; gb: cita neutral o slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Cerca lleis / normes amb rang de llei / disposicions reglamentàries. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Estructura d'una llei, amb les etiquetes de les disposicions. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Un article / secció / disposició reglamentària. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Text consolidat complet, paginable. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Estructura d'una llei, amb les etiquetes de les disposicions. Amb `date`, el contingut oficial vigent en aquesta data, on `list_jurisdictions` mostra «Past dates». |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Un article / secció / disposició reglamentària. Amb `date` (YYYY-MM-DD), el text oficial vigent en aquesta data, on `list_jurisdictions` mostra «Past dates». |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Text consolidat complet, paginable. Amb `date`, el text oficial vigent en aquesta data, on `list_jurisdictions` mostra «Past dates». |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | El text d'una disposició tal com estava en vigor en una data (també en dates passades), amb la llei que la va canviar per darrera vegada. Accepta una citació com "Art. 1 GG" o una ruta. Del registre de Lexifina (no de l'editor oficial). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Cada llei que ha canviat una disposició, o el canvi paraula per paraula entre dues dates. Del registre de Lexifina (no de l'editor oficial). |
 | `report_bug(note?)` | Prepara un informe d'error sobre Fontes. El veieu primer; només s'envia si el confirmeu. Vegeu [PRIVACY.md](PRIVACY.md). |

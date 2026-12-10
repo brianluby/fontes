@@ -341,9 +341,9 @@ Yüce Karapazar
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Ҷустуҷӯи матни пурра дар қарорҳои судӣ. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Як қарор ба шакли markdown (nl: ECLI; gb: neutral citation ё slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Ёфтани қонунҳо / санадҳо / ҳуҷҷатҳо. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Сохтори қонун бо тамғаҳои муқаррарот. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Як модда / бахш / қоида. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Матни пурраи ҷамъбастшуда, саҳифа ба саҳифа. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Сохтори қонун бо тамғаҳои муқаррарот. Бо `date`, мундариҷаи расмии дар он сана амалкунанда, дар ҳавзаҳое, ки `list_jurisdictions` "Past dates" нишон медиҳад. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Як модда / бахш / қоида. Бо `date` (YYYY-MM-DD), матни расмии дар он сана амалкунанда, дар ҳавзаҳое, ки `list_jurisdictions` "Past dates" нишон медиҳад. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Матни пурраи ҷамъбастшуда, саҳифа ба саҳифа. Бо `date`, матни расмии дар он сана амалкунанда, дар ҳавзаҳое, ки `list_jurisdictions` "Past dates" нишон медиҳад. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Матни муқаррарот ҳамчун эътибордошта дар санае (санаҳои гузашта низ), бо қонуне, ки онро охирин тағйир додааст. Истинодеро, ба монанди "Art. 1 GG" ё роҳро қабул мекунад. Аз сабти Lexifina (на нашри расмӣ). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Ҳар қонуне, ки муқарраротро тағйир дод, ё тағйироти калима ба калима байни ду сана. Аз сабти Lexifina (на нашри расмӣ). |
 | `report_bug(note?)` | Гузориши хатои Fontes-ро омода мекунад. Шумо онро аввал мебинед; он танҳо агар шумо тасдиқ кунед, фиристода мешавад. [PRIVACY.md](PRIVACY.md)-ро бинед. |

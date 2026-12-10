@@ -365,9 +365,9 @@ tabela de fontes).
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Pesquisa de texto integral em decisões judiciais. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Uma decisão em markdown (nl: ECLI; gb: citação neutra ou slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Encontra leis / atos / instrumentos normativos. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Estrutura de uma lei, com a identificação das disposições. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Um artigo / secção / disposição regulamentar. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Texto consolidado completo, paginável. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Estrutura de uma lei, com a identificação das disposições. Com `date`, o conteúdo oficial em vigor nessa data, onde `list_jurisdictions` mostra "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Um artigo / secção / disposição regulamentar. Com `date` (YYYY-MM-DD), o texto oficial em vigor nessa data, onde `list_jurisdictions` mostra "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Texto consolidado completo, paginável. Com `date`, o texto oficial em vigor nessa data, onde `list_jurisdictions` mostra "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Texto de uma disposição tal como estava em vigor numa data (também datas passadas), com a lei que a alterou pela última vez. Aceita uma citação, como "Art. 1 GG", ou um caminho. Do registo da Lexifina (não do editor oficial). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Cada lei que alterou uma disposição, ou a alteração palavra a palavra entre duas datas. Do registo da Lexifina (não do editor oficial). |
 | `report_bug(note?)` | Prepara um relatório de erro sobre o Fontes. Vê-o primeiro; só é enviado se o confirmar. Consulte [PRIVACY.md](PRIVACY.md). |

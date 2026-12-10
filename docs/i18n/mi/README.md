@@ -400,9 +400,9 @@ Ka whakaatu `list_jurisdictions` i te whānuitanga me ngā ngaro o ia mafai.
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Rapu kupu katoa i ngā whakataunga kōti. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Tētahi whakataunga kōti hei markdown (nl: ECLI; gb: tohutoro whānui, slug rānei). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Rapua ngā ture / ngā whakatūnga / ngā tuhinga ā-ture. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Te hanga o tētahi ture, me ngā tapanga wāhanga. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Tētahi kupu / wāhanga / ture. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Te kuputuhi katoa kua whakakotahitia, ka taea te wāwahi. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Te hanga o tētahi ture, me ngā tapanga wāhanga. Me te `date`, ngā ihirangi ōkawa whai mana i taua rā, i ngā rohe e whakaatu ana te `list_jurisdictions` i "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Tētahi kupu / wāhanga / ture. Me te `date` (YYYY-MM-DD), te tuhinga ōkawa whai mana i taua rā, i ngā rohe e whakaatu ana te `list_jurisdictions` i "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Te kuputuhi katoa kua whakakotahitia, ka taea te wāwahi. Me te `date`, te tuhinga ōkawa whai mana i taua rā, i ngā rohe e whakaatu ana te `list_jurisdictions` i "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?, max_chars=60000, offset=0)` | Te kuputuhi o tētahi kupu e mana ana i tētahi rā (ngā rā o mua anō), me te ture i whakarerekē i a ia. Ka whai i tētahi tohutohu pēnei i "Art. 1 GG" me tētahi ara. Mai i te rekoata a Lexifina (ehara i te kaiwhakaputa taketake). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Ngā ture katoa i whakarerekē i tētahi kupu, te whakarerekētanga kupu ki kupu i waenga i ngā rā e rua. Mai i te rekoata a Lexifina (ehara i te kaiwhakaputa taketake). |
 | `report_bug(note?)` | Whakareri he pūrongo hapa mō Fontes. Ka kitea e koe i mua; ka tukuna anake ina whakaūngia. Tirohia [PRIVACY.md](PRIVACY.md). |

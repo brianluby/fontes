@@ -371,9 +371,9 @@ OFF = podmienky zdroja vyžadujú povolenie prevádzkovateľa, preto je predvole
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Fulltextové vyhľadávanie súdnych rozhodnutí. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Jedno rozhodnutie v markdowne (nl: ECLI; gb: neutrálna citácia alebo slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Vyhľadanie zákonov / aktov / predpisov. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Štruktúra zákona s označeniami ustanovení. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Jeden článok / paragraf / predpis. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Úplné konsolidované znenie, po stranách. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Štruktúra zákona s označeniami ustanovení. S `date` oficiálny obsah platný k tomuto dátumu, tam kde `list_jurisdictions` zobrazuje „Past dates“. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Jeden článok / paragraf / predpis. S `date` (YYYY-MM-DD) oficiálny text platný k tomuto dátumu, tam kde `list_jurisdictions` zobrazuje „Past dates“. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Úplné konsolidované znenie, po stranách. S `date` oficiálny text platný k tomuto dátumu, tam kde `list_jurisdictions` zobrazuje „Past dates“. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Znenie ustanovenia platné k danému dátumu (aj k minulým dátumom) spolu so zákonom, ktorý ho naposledy zmenil. Berie citáciu, napríklad „Art. 1 GG“, alebo cestu. Zo záznamu Lexifina (nie oficiálneho vydavateľa). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Každý zákon, ktorý zmenil ustanovenie, alebo zmena slovo po slove medzi dvoma dátumami. Zo záznamu Lexifina (nie oficiálneho vydavateľa). |
 | `report_bug(note?)` | Pripraví hlásenie chyby vo Fontes. Najprv ho uvidíte; odošle sa iba vtedy, ak ho potvrdíte. Pozri [PRIVACY.md](PRIVACY.md). |

@@ -28,3 +28,13 @@ async def test_at_rechtssatz_doc_type():
     out = await server.search_caselaw("at", "Mietzinsminderung", limit=3,
                                       filters={"doc_type": "rechtssatz", "court": "ogh"})
     assert "(Rechtssatz)" in out and 'get_decision("at", "JJR_' in out
+
+
+async def test_at_dated_abgb_21_on_2010_and_before_the_record():
+    old = await server.get_legislation_provision("at", "10001622", "21", date="2010-01-01")
+    assert "NOR40013297" in old and "in force 2001-07-01 to 2018-06-30" in old
+    assert "Asked for: 2010-01-01" in old
+    new = await server.get_legislation_provision("at", "10001622", "21", date="2018-07-01")
+    assert "NOR40192976" in new and "NOR40013297" not in new
+    none = await server.get_legislation_provision("at", "10001622", "879", date="1990-01-01")
+    assert none.startswith("Not found (at)") and "does not mean the provision did not exist" in none

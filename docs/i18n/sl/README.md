@@ -366,9 +366,9 @@ OFF = pogoji vira zahtevajo dovoljenje upravljavca, zato je privzeto izklopljen.
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Iskanje po celotnem besedilu sodnih odločb. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Ena odločba kot markdown (nl: ECLI; gb: nevtralni citat ali slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Iskanje zakonov / aktov / instrumentov. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Zgradba zakona z oznakami določb. |
-| `get_legislation_provision(jurisdiction, id, provision)` | En člen / razdelek / predpis. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Celotno prečiščeno besedilo, po straneh. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Zgradba zakona z oznakami določb. Z `date` uradna vsebina, veljavna na ta datum, tam kjer `list_jurisdictions` prikaže »Past dates«. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | En člen / razdelek / predpis. Z `date` (YYYY-MM-DD) uradno besedilo, veljavno na ta datum, tam kjer `list_jurisdictions` prikaže »Past dates«. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Celotno prečiščeno besedilo, po straneh. Z `date` uradno besedilo, veljavno na ta datum, tam kjer `list_jurisdictions` prikaže »Past dates«. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Besedilo določbe, kakor velja na datum (tudi na preteklih datumih), s predpisom, ki jo je nazadnje spremenil. Sprejme citat, npr. »Art. 1 GG«, ali pot. Iz zapisa Lexifine (ni uradni izdajatelj). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Vsak predpis, ki je spremenil določbo, ali besedna sprememba med dvema datumoma. Iz zapisa Lexifine (ni uradni izdajatelj). |
 | `report_bug(note?)` | Pripravi prijavo napake v orodju Fontes. Najprej jo vidite; pošlje se samo, če jo potrdite. Glejte [PRIVACY.md](PRIVACY.md). |

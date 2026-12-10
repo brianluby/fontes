@@ -26,3 +26,12 @@ async def test_cr_id_variants_and_unknown():
     assert "not found" in missing.lower()
     bad = await server.get_legislation_toc("cr", "Ley 7472")
     assert bad.startswith("Bad request (cr)")
+
+
+async def test_cr_dated_codigo_penal_art57_in_2010_differs_from_today_and_before_the_first_version():
+    old = await server.get_legislation_provision("cr", "5027", "57", date="2010-06-15")
+    now = await server.get_legislation_provision("cr", "5027", "57")
+    assert "Version 34 of" in old and "Text as of: 2010-05-12" in old and "Asked for: 2010-06-15" in old
+    assert "inhabilitación absoluta" in old.lower() and old.split("###", 1)[1] != now.split("###", 1)[1]
+    early = await server.get_legislation_provision("cr", "5027", "57", date="1960-01-01")
+    assert early.startswith("Not found (cr)") and "1970-05-04" in early

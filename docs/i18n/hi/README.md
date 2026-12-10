@@ -326,9 +326,9 @@ OFF = स्रोत की शर्तों के लिए ऑपरेट
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | न्यायालयों के निर्णयों की पूर्ण-पाठ खोज। |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | एक निर्णय markdown के रूप में (nl: ECLI; gb: neutral citation या slug)। |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | कानून / अधिनियम / लिखत खोजें। |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | किसी कानून की संरचना, उपबंधों के लेबल सहित। |
-| `get_legislation_provision(jurisdiction, id, provision)` | एक अनुच्छेद / धारा / विनियम। |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | पूर्ण समेकित पाठ, पृष्ठों में। |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | किसी कानून की संरचना, उपबंधों के लेबल सहित। `date` के साथ, उस तारीख़ पर लागू आधिकारिक सामग्री, जहाँ `list_jurisdictions` "Past dates" दिखाता है। |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | एक अनुच्छेद / धारा / विनियम। `date` (YYYY-MM-DD) के साथ, उस तारीख़ पर लागू आधिकारिक पाठ, जहाँ `list_jurisdictions` "Past dates" दिखाता है। |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | पूर्ण समेकित पाठ, पृष्ठों में। `date` के साथ, उस तारीख़ पर लागू आधिकारिक पाठ, जहाँ `list_jurisdictions` "Past dates" दिखाता है। |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | किसी प्रावधान का पाठ जैसा वह किसी तारीख को लागू था (बीती तारीखें भी), उस कानून के साथ जिसने उसे आखिरी बार बदला। "Art. 1 GG" जैसा उद्धरण या कोई पथ लेता है। Lexifina के रिकॉर्ड से (आधिकारिक प्रकाशक नहीं)। |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | हर वह कानून जिसने कोई प्रावधान बदला, या दो तारीखों के बीच शब्द-दर-शब्द बदलाव। Lexifina के रिकॉर्ड से (आधिकारिक प्रकाशक नहीं)। |
 | `report_bug(note?)` | Fontes के बारे में एक बग रिपोर्ट तैयार करता है। आप उसे पहले देखते हैं; वह केवल आपकी पुष्टि पर भेजी जाती है। देखें [PRIVACY.md](PRIVACY.md)। |

@@ -345,9 +345,9 @@ OFF = syarat penggunaan sumber memerlukan kebenaran pengendali, jadi ia dimatika
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Carian teks penuh keputusan mahkamah. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Satu keputusan sebagai markdown (nl: ECLI; gb: neutral citation atau slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Cari undang-undang / akta / instrumen. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Struktur sesuatu undang-undang, beserta label peruntukan. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Satu perkara / seksyen / peraturan. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Teks disatukan penuh, boleh dibaca mengikut halaman. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Struktur sesuatu undang-undang, beserta label peruntukan. Dengan `date`, kandungan rasmi yang berkuat kuasa pada tarikh itu, di bidang kuasa tempat `list_jurisdictions` memaparkan "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Satu perkara / seksyen / peraturan. Dengan `date` (YYYY-MM-DD), teks rasmi yang berkuat kuasa pada tarikh itu, di bidang kuasa tempat `list_jurisdictions` memaparkan "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Teks disatukan penuh, boleh dibaca mengikut halaman. Dengan `date`, teks rasmi yang berkuat kuasa pada tarikh itu, di bidang kuasa tempat `list_jurisdictions` memaparkan "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Teks peruntukan seperti yang berkuat kuasa pada tarikh (tarikh lepas juga), beserta undang-undang yang terakhir mengubahnya. Menerima petikan seperti "Art. 1 GG" atau laluan. Daripada rekod Lexifina (bukan penerbit rasmi). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Setiap undang-undang yang mengubah sesuatu peruntukan, atau perubahan perkata antara dua tarikh. Daripada rekod Lexifina (bukan penerbit rasmi). |
 | `report_bug(note?)` | Menyediakan laporan pepijat tentang Fontes. Anda melihatnya dahulu; ia dihantar hanya jika anda mengesahkannya. Lihat [PRIVACY.md](PRIVACY.md). |

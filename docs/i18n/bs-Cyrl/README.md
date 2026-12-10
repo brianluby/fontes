@@ -333,9 +333,9 @@ OFF = услови извора захтијевају дозволу опера
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Претрага пуног текста судских одлука. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Једна одлука као markdown (nl: ECLI; gb: неутрални цитат или slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Проналажење закона / аката / инструмената. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Структура закона, са ознакама одредаба. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Један члан / одјељак / пропис. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Пуни пречишћени текст, по страницама. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Структура закона, са ознакама одредаба. Уз `date`, званични садржај на снази на тај датум, тамо гдје `list_jurisdictions` приказује „Past dates“. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Један члан / одјељак / пропис. Уз `date` (YYYY-MM-DD), званични текст на снази на тај датум, тамо гдје `list_jurisdictions` приказује „Past dates“. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Пуни пречишћени текст, по страницама. Уз `date`, званични текст на снази на тај датум, тамо гдје `list_jurisdictions` приказује „Past dates“. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Текст одредбе онакав каквим је важио на датум (и прошли датуми), са законом који га је посљедњи измијенио. Прихвата цитат попут „Art. 1 GG“ или путању. Из записа Lexifina (није званични издавач). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Сваки закон који је измијенио одредбу или промјена ријеч по ријеч између два датума. Из записа Lexifina (није званични издавач). |
 | `report_bug(note?)` | Припрема пријаву грешке у алату Fontes. Прво је видите; шаље се само ако је потврдите. Погледајте [PRIVACY.md](PRIVACY.md). |

@@ -341,9 +341,9 @@ Yüce Karapazar
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Сот чечимдеринин толук тексти боюнча издөө. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Бир сот чечими markdown түрүндө (nl: ECLI; gb: neutral citation же slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Мыйзамдарды / актыларды / документтерди табуу. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Мыйзамдын түзүмү, жоболордун белгилери менен. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Бир берене / бөлүм / эреже. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Бардык өзгөртүүлөр киргизилген толук текст, барактарга бөлүнөт. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Мыйзамдын түзүмү, жоболордун белгилери менен. `date` менен, ошол күндө күчүндө болгон расмий мазмун, `list_jurisdictions` “Past dates” көрсөткөн юрисдикцияларда. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Бир берене / бөлүм / эреже. `date` (YYYY-MM-DD) менен, ошол күндө күчүндө болгон расмий текст, `list_jurisdictions` “Past dates” көрсөткөн юрисдикцияларда. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Бардык өзгөртүүлөр киргизилген толук текст, барактарга бөлүнөт. `date` менен, ошол күндө күчүндө болгон расмий текст, `list_jurisdictions` “Past dates” көрсөткөн юрисдикцияларда. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Берененин тексти берилген датада күчүндө болгондой (өткөн даталар да), аны акыркы өзгөрткөн мыйзам менен. Цитата (мисалы, "Art. 1 GG") же жол кабыл алат. Lexifina'нын жазуусунан (расмий басылма эмес). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Беренени өзгөрткөн ар бир мыйзам же эки дата ортосундагы сөзмө-сөз өзгөрүү. Lexifina'нын жазуусунан (расмий басылма эмес). |
 | `report_bug(note?)` | Fontes тууралуу ката отчетун даярдайт. Сиз аны адегенде көрөсүз; ал сиз ырастасаңыз гана жөнөтүлөт. [PRIVACY.md](PRIVACY.md) караңыз. |

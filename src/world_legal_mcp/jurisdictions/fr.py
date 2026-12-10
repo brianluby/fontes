@@ -39,9 +39,9 @@ import time
 import unicodedata
 
 from .. import _http
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, no_version
 from ..models import (Decision, DecisionHit, LawHit, LawText, Provision, Results, Toc,
-                      TocEntry)
+                      TocEntry, Version)
 
 ENV_ID = "WLM_FR_PISTE_CLIENT_ID"
 ENV_SECRET = "WLM_FR_PISTE_CLIENT_SECRET"
@@ -454,6 +454,23 @@ def _walk(node: dict, level: int):
             yield from _walk(x, level + 1)
 
 
+def _last_day(v) -> str:
+    """Légifrance's end date is exclusive (the next version starts that day): the inclusive last day."""
+    d = _ms_date(v)
+    return (datetime.date.fromisoformat(d) - datetime.timedelta(days=1)).isoformat() if d else ""
+
+
+def _version(vid: str, start, end, date: str, scope: str) -> Version:
+    """A Version from Légifrance's start (inclusive) and end (exclusive, 2999-01-01 = none)."""
+    start, last, today = _ms_date(start), _last_day(end), _http.today()
+    note = ""
+    if date > today and start and start <= today:
+        note = f"{date} is after today ({today}); this is the version in force today and a later law could still change it."
+    return Version(id=vid, start=start, end=last, note=note, scope=scope,
+                   current=not last and bool(start) and start <= today,
+                   kind="scheduled" if start > today else "in_force")
+
+
 def _article_label(a: dict) -> str:
     return f"Article {a.get('num')}" if a.get("num") else ""
 
@@ -500,6 +517,11 @@ class France(Jurisdiction):
         "fond": "code (codes, default), loda (lois, ordonnances, décrets, arrêtés, consolidated) or "
                 "jorf (Journal officiel: every published text as published, incl. nominations and avis)",
     }
+    dated_legislation = ("consolidated texts (codes, lois, décrets) as Légifrance consolidated them on the "
+                         "date, back to a text's first consolidated version (Code civil from 1804-03-21); "
+                         "the date's version of one article is read from the dated text (large codes "
+                         "are several MB); a date before the text, or a JORF-only text, gives Not found; "
+                         "a date after today shows scheduled changes marked as not yet in force")
     min_interval = {"api.piste.gouv.fr": 1.0, "sandbox-api.piste.gouv.fr": 1.0,
                     "oauth.piste.gouv.fr": 1.0, "sandbox-oauth.piste.gouv.fr": 1.0}
     gaps = ("Tribunaux administratifs: Légifrance holds only a small selection; the full set is on "
@@ -638,16 +660,22 @@ class France(Jurisdiction):
         hits = [h for h in (_law_hit(r, fond) for r in data.get("results") or []) if h]
         return Results(hits[:limit], total=data.get("totalResultNumber"))
 
-    async def _text(self, tid: str) -> dict:
-        """Consolidated version in force today; for a JORF-only text (legiPart answers 400),
-        the version published in the Journal officiel (marked with '_jorf')."""
-        if tid in _texts:
-            return _texts[tid]
+    async def _text(self, tid: str, date: str | None = None) -> dict:
+        """Consolidated version in force today (or on `date`); for a JORF-only text (legiPart
+        answers 400), the version published in the Journal officiel (marked with '_jorf'). A dated
+        call never falls back to the JORF: that text has no versions."""
+        key = f"{tid}@{date}" if date else tid
+        if key in _texts:
+            return _texts[key]
         r = await _call("POST", f"{LEGIFRANCE}/consult/legiPart", api="Légifrance",
-                        json={"textId": tid, "date": _epoch_ms(_http.today())})
+                        json={"textId": tid, "date": _epoch_ms(date or _http.today())})
         data = None
         if r.status_code not in (400, 404):
             data = _json(r, "Légifrance text")
+        if date and not _has_content(data):
+            # before the text existed Légifrance answers 400, or 200 with an empty skeleton
+            no_version(date, "", "", "Légifrance holds no consolidated version of this text on that date "
+                       "(it did not exist yet, or it has no consolidated versions)")
         if not _has_content(data) and tid.startswith("JORFTEXT"):
             r = await _call("POST", f"{LEGIFRANCE}/consult/jorf", api="Légifrance", json={"textCid": tid})
             if r.status_code not in (400, 404):
@@ -655,12 +683,16 @@ class France(Jurisdiction):
                 data["_jorf"] = True
         if not _has_content(data):
             raise NotFound(f"no Légifrance text {tid} with content (in force today or in the JORF)")
-        _http.lru_put(_texts, tid, data, 4)
+        _http.lru_put(_texts, key, data, 4)
         return data
 
-    async def get_legislation_toc(self, id):
+    def _text_version(self, data: dict, tid: str, date: str) -> Version:
+        return _version(data.get("id") or tid, data.get("dateDebutVersion"), data.get("dateFinVersion"),
+                        date, "instrument")
+
+    async def get_legislation_toc(self, id, *, date=None):
         tid = _text_id(id)
-        data = await self._text(tid)
+        data = await self._text(tid, date)
         title = _http.clean(data.get("title") or tid)
         entries = []
         for kind, level, x in _walk(data, 0):
@@ -668,11 +700,39 @@ class France(Jurisdiction):
                 entries.append(TocEntry(_http.clean(x.get("title")), level, ""))
             elif _article_label(x):
                 entries.append(TocEntry(_article_label(x), level, _article_label(x)))
-        return Toc(id=tid, title=title, url=_text_url(tid, title), entries=entries)
+        return Toc(id=tid, title=title, url=_text_url(tid, title), entries=entries,
+                   version=self._text_version(data, tid, date) if date else None)
 
-    async def get_legislation_provision(self, id, provision):
+    async def _dated_provision(self, tid: str, num: str, date: str) -> Provision:
+        """The article as the dated text tree holds it (the single-article call has no date)."""
+        data = await self._text(tid, date)
+        found = [x for kind, _, x in _walk(data, 0) if kind == "article"
+                 and str(x.get("num") or "").lower() == num.lower()]
+        if not found:
+            raise NotFound(f"no article {num} in {tid} on {date}: the text had no such article then, "
+                           "or the number is wrong (get_legislation_toc with the same date lists them)")
+        a = next((x for x in found if (_ms_date(x.get("dateDebut")) or "0") <= date
+                  and (not _ms_date(x.get("dateFin")) or date < _ms_date(x["dateFin"]))), None)
+        if a is None:
+            near = min(found, key=lambda x: abs(datetime.date.fromisoformat(_ms_date(x.get("dateDebut")) or "1970-01-01")
+                                                - datetime.date.fromisoformat(date)))
+            no_version(date, near.get("id") or "", _ms_date(near.get("dateDebut")) or "",
+                       f"Légifrance holds no version of article {num} covering that date")
+        body = _body_md(a.get("content") or "")
+        if not body:
+            raise NotFound(f"no article {num} in {tid} on {date}")
+        title = _http.clean(data.get("title") or tid)
+        label = f"Article {a.get('num') or num}"
+        v = _version(a.get("id") or "", a.get("dateDebut"), a.get("dateFin"), date, "provision")
+        return Provision(law_id=tid, law_title=title, provision=label, text=f"## {label}\n\n{body}",
+                         url=_article_url(a.get("id") or "") or _text_url(tid, title),
+                         as_of=v.start, version=v)
+
+    async def get_legislation_provision(self, id, provision, *, date=None):
         tid = _text_id(id)
         num = _norm_provision(provision)
+        if date:
+            return await self._dated_provision(tid, num, date)
         r = await _call("POST", f"{LEGIFRANCE}/consult/getArticleWithIdAndNum", api="Légifrance",
                         json={"id": tid, "num": num})
         if r.status_code == 404:
@@ -701,9 +761,9 @@ class France(Jurisdiction):
                          url=_article_url(a.get("id") or "") or _text_url(tid, law_title),
                          as_of=_ms_date(a.get("dateDebut")))
 
-    async def get_legislation_text(self, id):
+    async def get_legislation_text(self, id, *, date=None):
         tid = _text_id(id)
-        data = await self._text(tid)
+        data = await self._text(tid, date)
         title = _http.clean(data.get("title") or tid)
         out = []
         for kind, level, x in _walk(data, 0):
@@ -717,8 +777,10 @@ class France(Jurisdiction):
         if not text:
             raise NotFound(f"Légifrance text {tid} has no content")
         jorf = data.get("_jorf")
+        ver = self._text_version(data, tid, date) if date else None
         return LawText(id=tid, title=title, text=text, url=_text_url(tid, title),
-                       as_of=_ms_date(data.get("dateParution")) if jorf else _http.today(),
+                       as_of=ver.start if ver else _ms_date(data.get("dateParution")) if jorf else _http.today(),
+                       version=ver,
                        metadata={k: v for k, v in {"NOR": data.get("nor") or "",
                                                    "ELI": data.get("eli") or "",
                                                    "Journal officiel": data.get("jorfText") or "",

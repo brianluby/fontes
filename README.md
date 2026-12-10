@@ -451,9 +451,9 @@ OFF = the source's terms need the operator's permission, so it is off by default
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Full-text search of court decisions. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | One decision as markdown (nl: ECLI; gb: neutral citation or slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Find laws / acts / instruments. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Structure of a law, with provision labels. |
-| `get_legislation_provision(jurisdiction, id, provision)` | One article / section / regulation. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Full consolidated text, pageable. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Structure of a law, with provision labels. With `date`, the official contents in force on that date, where `list_jurisdictions` shows "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | One article / section / regulation. With `date` (YYYY-MM-DD), the official text in force on that date, where `list_jurisdictions` shows "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Full consolidated text, pageable. With `date`, the official text in force on that date, where `list_jurisdictions` shows "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?, max_chars=60000, offset=0)` | A provision's text as in force on a date (past dates too), with the law that last changed it. Takes a citation such as "Art. 1 GG" or a path. From Lexifina's record (not the official publisher). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Every law that changed a provision, or the word-by-word change between two dates. From Lexifina's record (not the official publisher). |
 | `report_bug(note?)` | Prepares a bug report about Fontes. You see it first; it is sent only if you confirm. See [docs/PRIVACY.md](docs/PRIVACY.md). |

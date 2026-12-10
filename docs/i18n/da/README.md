@@ -362,9 +362,9 @@ OFF = kildens vilkår kræver operatørens tilladelse, så den er slået fra som
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Fuldtekstsøgning i retsafgørelser. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Én afgørelse som markdown (nl: ECLI; gb: neutral citation eller slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Find love / retsakter / instrumenter. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | En lovs struktur med bestemmelsernes betegnelser. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Én artikel / paragraf / forskrift. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Fuld konsolideret tekst, i sider. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | En lovs struktur med bestemmelsernes betegnelser. Med `date` det officielle indhold, der var gældende på den dato, hvor `list_jurisdictions` viser "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Én artikel / paragraf / forskrift. Med `date` (YYYY-MM-DD) den officielle tekst, der var gældende på den dato, hvor `list_jurisdictions` viser "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Fuld konsolideret tekst, i sider. Med `date` den officielle tekst, der var gældende på den dato, hvor `list_jurisdictions` viser "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | En bestemmelses tekst, sådan den var gældende på en dato (også tidligere datoer), med den lov, der sidst ændrede den. Tager en henvisning såsom "Art. 1 GG" eller en sti. Fra Lexifinas register (ikke den officielle udgiver). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Hver lov, der ændrede en bestemmelse, eller den ordrette ændring mellem to datoer. Fra Lexifinas register (ikke den officielle udgiver). |
 | `report_bug(note?)` | Forbereder en fejlrapport om Fontes. Du ser den først; den sendes kun, hvis du bekræfter. Se [PRIVACY.md](PRIVACY.md). |

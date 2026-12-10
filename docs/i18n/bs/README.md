@@ -358,9 +358,9 @@ OFF = uslovi izvora zahtijevaju dozvolu operatera, pa je zadano isključen. Post
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Pretraga punog teksta sudskih odluka. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Jedna odluka kao markdown (nl: ECLI; gb: neutralni citat ili slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Pronalaženje zakona / akata / instrumenata. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Struktura zakona, sa oznakama odredaba. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Jedan član / odjeljak / propis. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Puni prečišćeni tekst, po stranicama. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Struktura zakona, sa oznakama odredaba. Uz `date`, zvanični sadržaj na snazi na taj datum, tamo gdje `list_jurisdictions` prikazuje „Past dates“. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Jedan član / odjeljak / propis. Uz `date` (YYYY-MM-DD), zvanični tekst na snazi na taj datum, tamo gdje `list_jurisdictions` prikazuje „Past dates“. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Puni prečišćeni tekst, po stranicama. Uz `date`, zvanični tekst na snazi na taj datum, tamo gdje `list_jurisdictions` prikazuje „Past dates“. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Tekst odredbe onakav kakav je važio na datum (i na prošle datume), uz zakon koji ju je posljednji izmijenio. Prima citat, na primjer "Art. 1 GG", ili putanju. Iz zapisa Lexifina (nije zvanični izdavač). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Svaki zakon koji je izmijenio odredbu, ili izmjena riječ po riječ između dva datuma. Iz zapisa Lexifina (nije zvanični izdavač). |
 | `report_bug(note?)` | Priprema prijavu greške u alatu Fontes. Prvo je vidite; šalje se samo ako je potvrdite. Pogledajte [PRIVACY.md](PRIVACY.md). |

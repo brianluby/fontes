@@ -335,9 +335,9 @@ OFF = ເງື່ອນໄຂຂອງແຫຼ່ງ ກຳນົດໃຫ້�
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | ຄົ້ນຫາແບບເຕັມຂໍ້ຄວາມໃນຄຳຕັດສິນຂອງສານ. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | ຄຳຕັດສິນໜຶ່ງສະບັບເປັນ markdown (nl: ECLI; gb: neutral citation ຫຼື slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | ຊອກຫາກົດໝາຍ / ລັດຖະບັນຍັດ / ນິຕິກຳ. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | ໂຄງສ້າງຂອງກົດໝາຍໜຶ່ງ ພ້ອມປ້າຍຊື່ຂອງບົດບັນຍັດ. |
-| `get_legislation_provision(jurisdiction, id, provision)` | ມາດຕາ / ພາກ / ຂໍ້ກຳນົດໜຶ່ງ. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | ເນື້ອໃນສະບັບລວມທັງໝົດ, ແບ່ງເປັນໜ້າໄດ້. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | ໂຄງສ້າງຂອງກົດໝາຍໜຶ່ງ ພ້ອມປ້າຍຊື່ຂອງບົດບັນຍັດ. ດ້ວຍ `date` ເນື້ອໃນທາງການທີ່ມີຜົນບັງຄັບໃຊ້ໃນວັນນັ້ນ, ບ່ອນທີ່ `list_jurisdictions` ສະແດງ "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | ມາດຕາ / ພາກ / ຂໍ້ກຳນົດໜຶ່ງ. ດ້ວຍ `date` (YYYY-MM-DD) ຂໍ້ຄວາມທາງການທີ່ມີຜົນບັງຄັບໃຊ້ໃນວັນນັ້ນ, ບ່ອນທີ່ `list_jurisdictions` ສະແດງ "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | ເນື້ອໃນສະບັບລວມທັງໝົດ, ແບ່ງເປັນໜ້າໄດ້. ດ້ວຍ `date` ຂໍ້ຄວາມທາງການທີ່ມີຜົນບັງຄັບໃຊ້ໃນວັນນັ້ນ, ບ່ອນທີ່ `list_jurisdictions` ສະແດງ "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | ຂໍ້ຄວາມຂອງບົດບັນຍັດໜຶ່ງທີ່ມີຜົນໃນວັນທີ (ວັນທີໃນອະດີດກໍໄດ້), ພ້ອມກົດໝາຍທີ່ປ່ຽນມັນຄັ້ງສຸດທ້າຍ. ຮັບການອ້າງອີງເຊັ່ນ "Art. 1 GG" ຫຼື ເສັ້ນທາງ. ມາຈາກບັນທຶກຂອງ Lexifina (ບໍ່ແມ່ນຜູ້ເຜີຍແຜ່ທາງການ). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | ທຸກກົດໝາຍທີ່ປ່ຽນບົດບັນຍັດໜຶ່ງ, ຫຼື ການປ່ຽນແປງຕໍ່ຄຳ ລະຫວ່າງສອງວັນທີ. ມາຈາກບັນທຶກຂອງ Lexifina (ບໍ່ແມ່ນຜູ້ເຜີຍແຜ່ທາງການ). |
 | `report_bug(note?)` | ກະກຽມລາຍງານຂໍ້ຜິດພາດກ່ຽວກັບ Fontes. ທ່ານເບິ່ງມັນກ່ອນ; ມັນຖືກສົ່ງພຽງແຕ່ເມື່ອທ່ານຢືນຢັນ. ເບິ່ງ [PRIVACY.md](PRIVACY.md). |

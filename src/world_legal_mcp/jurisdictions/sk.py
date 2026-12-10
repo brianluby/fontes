@@ -26,10 +26,10 @@ import re
 from lxml import html as lhtml
 
 from .. import _http
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, no_version
 from .._http import get_or_raise as _get
 from ..models import (Decision, DecisionHit, LawHit, LawText, Provision, Results, Toc,
-                      TocEntry)
+                      TocEntry, Version)
 
 NSUD = "https://www.nsud.sk"
 NSUD_API = f"{NSUD}/ws/opendata.php"
@@ -207,6 +207,13 @@ class _Law:
         v = self.doc["iri"].rsplit("/", 1)[-1]
         return f"{v[:4]}-{v[4:6]}-{v[6:]}" if re.fullmatch(r"\d{8}", v) else ""
 
+    def history(self) -> list[tuple[str, str, str]]:
+        """(iri, first day, last day) of every dated version in the page's version list; the
+        as-published text has no dates and is left out. The last day is inclusive."""
+        return [(tr.get("data-iri"), tr.get("data-ucinnostod"), tr.get("data-ucinnostdo") or "")
+                for tr in self.root.xpath('//tr[contains(@class, "effectivenessHistoryItem")]')
+                if tr.get("data-iri") and tr.get("data-ucinnostod")]
+
     def provisions(self) -> dict:
         if self._provs is None:
             self._provs = {}
@@ -224,15 +231,7 @@ class _Law:
 _laws: dict[str, _Law] = {}   # iri -> parsed version, small in-process cache
 
 
-async def _law(id: str) -> _Law:
-    year, num, version = _parse_law_id(id)
-    d = await _json(SL_API, "Slov-Lex lookup", params={"cislo": f"{num}/{year}", "rows": 10, "start": 0})
-    prefix = f"/SK/ZZ/{year}/{num}/"
-    doc = next((x for x in d.get("docs") or [] if (x.get("iri") or "").startswith(prefix)), None)
-    if doc is None:
-        raise NotFound(f"No law {num}/{year} in Slov-Lex")
-    if version:
-        doc = {**doc, "iri": prefix + version}
+async def _page(doc: dict) -> _Law:
     iri = doc["iri"]
     if iri not in _laws:
         r = await _get(f"{SL_STATIC}{iri}.html", "Slov-Lex text")
@@ -243,6 +242,51 @@ async def _law(id: str) -> _Law:
             raise SourceError("Slov-Lex text: no #predpis in page", r.status_code) from e
         _http.lru_put(_laws, iri, law, 4)
     return _laws[iri]
+
+
+def _day(v: str) -> str:
+    return f"{v[:4]}-{v[4:6]}-{v[6:]}" if re.fullmatch(r"\d{8}", v) else v
+
+
+async def _dated(doc: dict, date: str) -> tuple[_Law, Version]:
+    """The version in force on `date`. Slov-Lex serves a version only at its exact start date, so the
+    version list in today's page picks it. Versions that start after today are listed but not served."""
+    today = _http.today()
+    cur = await _page(doc)
+    rows = cur.history()
+    served = [r for r in rows if r[1] <= today]
+    hit = next((r for r in served if r[1] <= date and (not r[2] or date <= r[2])), None)
+    if hit is None:
+        before = [r for r in served if r[1] <= date]
+        near = (before[-1] if before else served[0]) if served else None
+        later = [r for r in rows if r[1] > today and r[1] <= date]
+        no_version(date, near[0].rsplit("/", 1)[-1] if near else "", near[1] if near else "",
+                   "Slov-Lex serves no version for that date" + (
+                       f"; a version starting {later[0][1]} is announced but not served" if later else
+                       " (its version list starts at the law's first dated version, and a version is "
+                       "served only once it has started)"))
+    iri, start, end = hit
+    law = cur if iri == doc["iri"] else await _page({**doc, "iri": iri})
+    note = (f"{date} is after today ({today}); this is the version in force today and a later law "
+            "could still change it.") if date > today else ""
+    return law, Version(id=iri, start=start, end=end, note=note, scope="instrument",
+                        url=f"{SL_STATIC}{iri}.html", current=not end and start <= today)
+
+
+async def _law(id: str, date: str | None = None) -> tuple[_Law, Version | None]:
+    year, num, version = _parse_law_id(id)
+    if date and version:
+        raise BadRequest("give either a version in the law id or `date`, not both.")
+    d = await _json(SL_API, "Slov-Lex lookup", params={"cislo": f"{num}/{year}", "rows": 10, "start": 0})
+    prefix = f"/SK/ZZ/{year}/{num}/"
+    doc = next((x for x in d.get("docs") or [] if (x.get("iri") or "").startswith(prefix)), None)
+    if doc is None:
+        raise NotFound(f"No law {num}/{year} in Slov-Lex")
+    if date:
+        return await _dated(doc, date)
+    if version:
+        doc = {**doc, "iri": prefix + version}
+    return await _page(doc), None
 
 
 class Slovakia(Jurisdiction):
@@ -285,6 +329,10 @@ class Slovakia(Jurisdiction):
         "year": "year of the collection (ročník), e.g. '2001'",
     }
     min_interval = {"www.nsud.sk": 1.0, "api-gateway.slov-lex.sk": 1.0, "static.slov-lex.sk": 1.0}
+    dated_legislation = ("every dated version in Slov-Lex's version list (the Civil Code 40/1964 from "
+                         "1964-04-01; the as-published text has no dates and is not offered); versions "
+                         "not yet started are listed but not served, so a date beyond the current "
+                         "version's end gives Not found; a date before the first version gives Not found")
     notes = ("Case law: Supreme Court (Najvyšší súd SR) only, anonymised; lower courts are on "
              "obcan.justice.sk, whose API robots.txt disallows (information, not applied; no adapter built yet). Laws: cite as '40/1964 Zb.' or "
              "'311/2001 Z. z.', provisions as '§ 2' (Constitution: 'Čl. 1').")
@@ -438,8 +486,8 @@ class Slovakia(Jurisdiction):
                                 url=f"{SLOVLEX}/ezbierky/pravne-predpisy/SK/ZZ/{y}/{n}/"))
         return Results(items=items, total=d.get("numFound"))
 
-    async def get_legislation_toc(self, id):
-        law = await _law(id)
+    async def get_legislation_toc(self, id, *, date=None):
+        law, v = await _law(id, date)
         entries: list[TocEntry] = []
 
         def walk(el, depth):
@@ -463,11 +511,11 @@ class Slovakia(Jurisdiction):
                     walk(c, depth)
 
         walk(law.predpis, 0)
-        return Toc(id=law.id, title=law.title, url=law.url, entries=entries)
+        return Toc(id=law.id, title=law.title, url=law.url, entries=entries, version=v)
 
-    async def get_legislation_provision(self, id, provision):
+    async def get_legislation_provision(self, id, provision, *, date=None):
         want = _norm_provision(provision)
-        law = await _law(id)
+        law, v = await _law(id, date)
         el = law.provisions().get(want)
         if el is None:
             raise NotFound(f"{want} not found in {law.id}")
@@ -475,10 +523,10 @@ class Slovakia(Jurisdiction):
         _render(el, out)
         return Provision(law_id=law.id, law_title=law.title, provision=want,
                          text="\n\n".join(out), url=f"{law.version_url}#{el.get('id')}",
-                         as_of=law.as_of)
+                         as_of=law.as_of, version=v)
 
-    async def get_legislation_text(self, id):
-        law = await _law(id)
+    async def get_legislation_text(self, id, *, date=None):
+        law, v = await _law(id, date)
         out: list[str] = []
         _render(law.predpis, out)
         for part, head in (("prilohy", "Prílohy"), ("poznamky", "Poznámky")):
@@ -492,4 +540,4 @@ class Slovakia(Jurisdiction):
         meta = {"Version": law.doc["iri"], "Type": law.doc.get("typPredp_value") or "",
                 "Published": (law.doc.get("vyhlaseny") or "")[:10]}
         return LawText(id=law.id, title=law.title, text="\n\n".join(out), url=law.url,
-                       as_of=law.as_of, metadata={k: v for k, v in meta.items() if v})
+                       as_of=law.as_of, metadata={k: x for k, x in meta.items() if x}, version=v)

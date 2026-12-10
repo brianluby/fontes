@@ -369,9 +369,9 @@ impostazione predefinita. Imposti `WLM_PERMITTED=<code>` solo dopo aver ottenuto
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Ricerca a testo pieno nelle decisioni giudiziarie. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Una decisione in markdown (nl: ECLI; gb: citazione neutrale o slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Cerca leggi / atti aventi forza di legge / disposizioni regolamentari. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Struttura di un atto, con le etichette delle disposizioni. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Un articolo / sezione / disposizione regolamentare. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Testo consolidato completo, paginabile. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Struttura di un atto, con le etichette delle disposizioni. Con `date`, il contenuto ufficiale in vigore a quella data, dove `list_jurisdictions` mostra «Past dates». |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Un articolo / sezione / disposizione regolamentare. Con `date` (YYYY-MM-DD), il testo ufficiale in vigore a quella data, dove `list_jurisdictions` mostra «Past dates». |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Testo consolidato completo, paginabile. Con `date`, il testo ufficiale in vigore a quella data, dove `list_jurisdictions` mostra «Past dates». |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Il testo di una disposizione come in vigore a una data (anche passata), con la legge che l'ha modificata per ultima. Accetta una citazione come "Art. 1 GG" o un percorso. Dalla raccolta di Lexifina (non l'editore ufficiale). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Ogni legge che ha modificato una disposizione, oppure la modifica parola per parola tra due date. Dalla raccolta di Lexifina (non l'editore ufficiale). |
 | `report_bug(note?)` | Prepara una segnalazione di errore su Fontes. La vede prima; viene inviata solo se la conferma. Veda [PRIVACY.md](PRIVACY.md). |

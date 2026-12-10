@@ -40,9 +40,9 @@ import html
 import re
 
 from .. import _http
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, no_version
 from ..models import (Decision, DecisionHit, LawHit, LawText, Provision, Results, Toc,
-                      TocEntry)
+                      TocEntry, Version)
 
 STF_API = "https://jurisprudencia.stf.jus.br/api/search/search"
 STF_PAGE = "https://jurisprudencia.stf.jus.br/pages/search/{id}/false"
@@ -186,12 +186,44 @@ def _versions(n: dict) -> list[dict]:
     return w if isinstance(w, list) else [w]
 
 
-def _current(n: dict) -> dict:
-    """The version in force today: the last one dated on or before today."""
+def _current(n: dict, date: str = "") -> dict | None:
+    """The version in force today: the last one dated on or before today. With `date`: the last
+    one dated on or before that day (court-decision annotations skipped), or None if the
+    node had no version yet."""
     vs = _versions(n)
+    if date:
+        now = [v for v in vs if v.get("legislationType") != "Court_Decision_Version"
+               and (v.get("legislationDate") or "") <= date]
+        return now[-1] if now else (None if vs else {})
     today = _http.today()
     now = [v for v in vs if (v.get("legislationDate") or "") <= today]
     return (now or vs or [{}])[-1]
+
+
+def _starts(n: dict) -> list[str]:
+    """Start dates of every real version in the subtree of n (court-decision annotations skipped)."""
+    out = [v["legislationDate"] for v in _versions(n)
+           if v.get("legislationType") != "Court_Decision_Version" and v.get("legislationDate")]
+    for c in _children(n):
+        out += _starts(c)
+    return out
+
+
+def _span(n: dict, date: str, urn: str) -> Version:
+    """The version of the subtree n on `date`: from the latest start on or before it to the day
+    before the next start after it."""
+    starts = sorted(set(_starts(n)))
+    start = max(x for x in starts if x <= date)
+    later = [x for x in starts if x > date]
+    end = (datetime.date.fromisoformat(later[0]) - datetime.timedelta(days=1)).isoformat() if later else ""
+    today = _http.today()
+    note = ""
+    if not later and date > today:
+        note = (f"{date} is after today ({today}); this is the version in force today and a later "
+                "law could still change it.")
+    return Version(id=f"{urn}@{start}", start=start, end=end, label="", note=note,
+                   url=f"{NORMA_PAGE.format(urn=urn)}@{start}", current=not later,
+                   kind="scheduled" if start > today else "in_force", scope="provision")
 
 
 def _name(n: dict) -> str:
@@ -234,36 +266,39 @@ def _in_force(n: dict) -> bool:
     return n.get("legislationLegalForce") != "NotInForce"
 
 
-def _render(n: dict, out: list[str]) -> None:
+def _render(n: dict, out: list[str], date: str = "") -> None:
     """One dispositivo (and its sub-dispositivos) as markdown lines."""
     k = _kind(n)
     if k in _SKIP:
         return
-    v = _current(n)
+    v = _current(n, date)
+    if v is None:
+        return
     name, text = _name(n), _txt(v.get("text"))
     if k == "artigo":
         head = f"**{name}**" if name else ""
         kids = _children(n)
         if kids and _kind(kids[0]) == "caput":
-            cap = _txt(_current(kids[0]).get("text"))
+            cv = _current(kids[0], date)
+            cap = _txt((cv or {}).get("text"))
             out.append(f"{head} {cap}".strip())
             for g in _children(kids[0]):
-                _render(g, out)
+                _render(g, out, date)
             kids = kids[1:]
         elif head or text:
             out.append(f"{head} {text}".strip())
         for c in kids:
-            _render(c, out)
+            _render(c, out, date)
         return
     if k in _HEADINGS:
         out.append("### " + " – ".join(x for x in (name, text) if x))
     elif name or text:
         out.append(" ".join(x for x in (name, text) if x))
     for c in _children(n):
-        _render(c, out)
+        _render(c, out, date)
 
 
-def _parse(urn: str, d: dict) -> dict:
+def _parse(urn: str, d: dict, date: str = "") -> dict:
     root = d.get("hasPart")
     if not root:
         sen = next((m[1] for a in d.get("sameAs") or []
@@ -278,11 +313,18 @@ def _parse(urn: str, d: dict) -> dict:
     keys: dict[str, str] = {}          # article key ('1358-a') -> plain label
     seen: dict[str, list[dict]] = {}   # article key -> nodes with that number
     order: list[tuple[TocEntry, dict]] = []
+    absent: dict[str, tuple[str, str]] = {}   # dated: article key -> (label, first start) of those not yet in
 
     def walk(n, depth):
         k = _kind(n)
+        if date and k in _HEADINGS | {"artigo"} and _current(n, date) is None:
+            if k == "artigo":
+                ss = sorted(set(_starts(n)))
+                if ss:
+                    absent.setdefault(_art_key(_name(n)) or _frag(n), (_art_label(_name(n)) or _frag(n), ss[0]))
+            return
         if k in _HEADINGS:
-            toc.append(TocEntry(" – ".join(x for x in (_name(n), _txt(_current(n).get("text"))) if x),
+            toc.append(TocEntry(" – ".join(x for x in (_name(n), _txt((_current(n, date) or {}).get("text"))) if x),
                                 level=depth))
             for c in _children(n):
                 walk(c, depth + 1)
@@ -311,14 +353,15 @@ def _parse(urn: str, d: dict) -> dict:
         e.provision = label_of[id(n)]
         e.title = e.provision + ("" if _in_force(n) else " (revogado)")
     lines: list[str] = []
-    _render(root, lines)
+    _render(root, lines, date)
     title = _http.clean(d.get("headline") or d.get("name")) or urn
     alt = [a for a in (d.get("alternateName") or []) if not re.match(r"^[A-Z.]+-\d", a)]
     if alt:
         title += f" ({alt[0]})"
     return {"urn": urn, "title": title, "toc": toc, "arts": arts, "keys": keys,
             "text": "\n\n".join(lines), "as_of": _http.iso_date(d.get("dateModified")) or "",
-            "abstract": _http.clean(d.get("abstract")), "date": _http.iso_date(d.get("legislationDate"))}
+            "abstract": _http.clean(d.get("abstract")), "date": _http.iso_date(d.get("legislationDate")),
+            "root": root, "absent": absent}
 
 
 _FLAT_HEAD = re.compile(r"^(parte|livro|t[íi]tulo|subt[íi]tulo|cap[íi]tulo|se[çc][ãa]o|subse[çc][ãa]o)\s+"
@@ -452,6 +495,11 @@ class Brazil(Jurisdiction):
         "year_to": "signature year to, e.g. 2024",
     }
     min_interval = {"jurisprudencia.stf.jus.br": 1.0, "legis.senado.leg.br": 1.0, "normas.leg.br": 1.0}
+    dated_legislation = ("the per-article history in normas.leg.br: each article is given as the last "
+                         "version dated on or before the day (the CPC from 2015-03-16); the STF "
+                         "constitutionality annotations are not versions; headings and structure are not "
+                         "versioned; cp, cpp, cdc, clt and ctn have no history, so a date gives Not found; "
+                         "a date before the law, or before an article existed, gives Not found")
     notes = ("Case law: STF only (acórdãos, monocratic decisions, súmulas). Legislation: federal "
              "norms consolidated per article from normas.leg.br; ids are LexML URNs "
              "(aliases cc, cf, cpc, cp, cpp, cdc, clt, ctn). For cp, cpp, cdc, clt and ctn normas.leg.br "
@@ -600,10 +648,11 @@ class Brazil(Jurisdiction):
         return Results(items=items, total=d.get("totalHits"),
                        note="Sorted by date, newest first (not relevance), except that a law whose number or name equals the query comes first. Words are AND-ed; a law number alone finds it.")
 
-    async def _law(self, id) -> dict:
+    async def _law(self, id, date=None) -> dict:
         urn = _urn(id)
-        if urn in _cache:
-            return _cache[urn]
+        key = f"{urn}@{date}" if date else urn
+        if key in _cache:
+            return _cache[key]
         r = await _http.get(NORMAS, params={"urn": urn, "tipo_documento": "maior-detalhe"},
                             headers={"Accept": "application/json"}, timeout=120.0)
         if r.status_code != 200:
@@ -616,8 +665,18 @@ class Brazil(Jurisdiction):
             d = d[0] if d else {}
         if set(d) <= {"urn"}:
             raise NotFound(f"normas.leg.br has no norm {urn}. Find the URN with search_legislation.")
+        if date and not d.get("hasPart"):
+            no_version(date, "", "", "normas.leg.br holds only metadata for this law and the text on offer "
+                       "is the current compilation with no version history, so it cannot be given as at a date")
         law = await self._flat_law(urn, d) if not d.get("hasPart") else None
-        return _http.lru_put(_cache, urn, law or _parse(urn, d), 4)
+        law = law or _parse(urn, d, date or "")
+        if date:
+            starts = sorted(set(_starts(law["root"])))
+            if not starts or date < starts[0]:
+                no_version(date, f"{urn}@{starts[0]}" if starts else "", starts[0] if starts else "",
+                           "the law's text has no version yet on that date")
+            law["version"] = _span(law["root"], date, urn)
+        return _http.lru_put(_cache, key, law, 4)
 
     async def _flat_law(self, urn: str, d: dict) -> dict:
         """Metadata-only norm: its current compilation as HTML from legis.senado.leg.br ({} if unavailable)."""
@@ -636,16 +695,21 @@ class Brazil(Jurisdiction):
             return {}
         return _parse_flat(urn, d, r.text, SENADO_NORMA.format(sen=sen)) if r.status_code == 200 else {}
 
-    async def get_legislation_toc(self, id):
-        law = await self._law(id)
+    async def get_legislation_toc(self, id, *, date=None):
+        law = await self._law(id, date)
+        v = law.get("version")
+        if v:
+            v.scope = "instrument"
         return Toc(id=law["urn"], title=law["title"], url=NORMA_PAGE.format(urn=law["urn"]),
-                   entries=law["toc"])
+                   entries=law["toc"], **({"version": v} if v else {}))
 
-    async def get_legislation_provision(self, id, provision):
-        law = await self._law(id)
+    async def get_legislation_provision(self, id, provision, *, date=None):
+        law = await self._law(id, date)
         p = _http.clean(provision)
         have = law["flat"] if "flat" in law else law["arts"]
         lab = p if p in have else law["keys"].get(_art_key(p))
+        if not lab and date and (a := law["absent"].get(_art_key(p))):
+            no_version(date, a[0], a[1], "that article had no version yet on that date")
         if not lab:
             raise NotFound(f"No article {provision!r} in {law['title']}. Use labels like 'Art. 186' "
                            "or '1.228'; get_legislation_toc lists them.")
@@ -654,15 +718,19 @@ class Brazil(Jurisdiction):
         else:
             n = law["arts"][lab]
             lines: list[str] = []
-            _render(n, lines)
+            _render(n, lines, date or "")
             text, link = "\n\n".join(lines), NORMA_PAGE.format(urn=n.get("legislationIdentifier") or law["urn"])
+        extra = {"version": _span(n, date, law["urn"])} if date else {}
         return Provision(law_id=law["urn"], law_title=law["title"], provision=lab,
                          text=text, url=link,
-                         as_of=law["as_of"])
+                         as_of=extra["version"].start if extra else law["as_of"], **extra)
 
-    async def get_legislation_text(self, id):
-        law = await self._law(id)
+    async def get_legislation_text(self, id, *, date=None):
+        law = await self._law(id, date)
+        v = law.get("version")
+        if v:
+            v.scope = "instrument"
         meta = {"Ementa": law["abstract"], "Data": law["date"]}
         return LawText(id=law["urn"], title=law["title"], text=law["text"],
-                       url=NORMA_PAGE.format(urn=law["urn"]), as_of=law["as_of"],
-                       metadata={k: v for k, v in meta.items() if v})
+                       url=NORMA_PAGE.format(urn=law["urn"]), as_of=v.start if v else law["as_of"],
+                       metadata={k: x for k, x in meta.items() if x}, **({"version": v} if v else {}))

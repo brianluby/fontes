@@ -14,14 +14,46 @@ TOCs by keyword. You only fetch, parse and clean.
 | `search_caselaw(query, *, limit, page, filters)` | `Results` of `DecisionHit` | `page` is 1-based. Respect `limit`. |
 | `get_decision(id)` | `Decision` | Full text, untruncated. |
 | `search_legislation(query, *, limit, page, filters)` | `Results` of `LawHit` | |
-| `get_legislation_toc(id)` | `Toc` | Every entry a reader could open has `provision` set. |
-| `get_legislation_provision(id, provision)` | `Provision` | Accept the labels your TOC shows, plus obvious variants ("Madde 5", "5", "art. 5"). |
-| `get_legislation_text(id)` | `LawText` | Full consolidated text. |
+| `get_legislation_toc(id, *, date=None)` | `Toc` | Every entry a reader could open has `provision` set. |
+| `get_legislation_provision(id, provision, *, date=None)` | `Provision` | Accept the labels your TOC shows, plus obvious variants ("Madde 5", "5", "art. 5"). |
+| `get_legislation_text(id, *, date=None)` | `LawText` | Full consolidated text. `date` only if `dated_legislation` is set (see Dated text). |
 
 Implement only what the source supports. A missing method = "not supported", and the
 server tells the user where to look instead. The world map counts a country as having
 **case law** when `search_caselaw` + `get_decision` exist, and **legislation** when
 `search_legislation` + `get_legislation_provision` exist.
+
+## Dated text ("as at a date")
+
+A source that can return the official text as in force on a past date sets
+`dated_legislation` on the class: one sentence on what it covers, shown by `list_jurisdictions`
+as "Past dates". Empty (the default) means "current text only"; the server then answers a call
+with `date` with a Bad request that points to `get_law_on_date`.
+
+A supporting adapter takes a keyword-only `date: str | None = None` on `get_legislation_toc`,
+`get_legislation_provision` and `get_legislation_text`. The server passes it only when the caller gave one (`YYYY-MM-DD`,
+already validated; "today" means no date), so an undated call stays as it was. Return the same
+records, with `version` set to a `Version`:
+
+| `Version` field | Meaning |
+|---|---|
+| `id`, `label`, `url` | The source's id for this version, a short label ("Compilation No. 22"), and its public page. Build the page URL; fetch it only if the adapter already fetches that host with its `min_interval`. |
+| `start` | First day in force, ISO. |
+| `end` | **Last** day in force, inclusive, ISO. `""` if still current or unknown. A source whose end date is exclusive (the next version's start) gives that date minus one day. |
+| `current` | True for the version in force now. |
+| `kind` | `"in_force"` (default), `"snapshot"` (the source dates a snapshot, not an in-force period) or `"scheduled"` (in the source but not yet in force today). `render.py` fixes the wording. |
+| `scope` | `"provision"` (default) or `"instrument"`: the dates belong to the whole law's version, not to this provision. |
+| `note` | One line: retrospective start, rectified, gap. |
+
+Rules:
+
+- A date after today is allowed. If the source holds a compiled or published version covering it,
+  return it (`kind="scheduled"` when it has not started yet). If the source lists a future version
+  that has no text yet, answer Not found; never present an unenforced version as in force.
+- No version held on that date (before the source's records, in a gap, not compiled yet): call
+  `base.no_version(date, nearest_label, nearest_start, why)`. It raises the one shared Not found
+  wording and names the nearest version the source does hold. Never return the nearest text silently.
+- Put the version's start in `as_of`. Cache parsed texts per version id, not per law.
 
 ## Field rules (the conformance test checks these)
 

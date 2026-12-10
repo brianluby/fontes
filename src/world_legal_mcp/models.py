@@ -56,6 +56,20 @@ class LawHit:
 
 
 @dataclass
+class Version:
+    """The official version of a law that a dated answer is, and when it was in force."""
+    id: str                      # the source's own id for this version (au: register id)
+    start: str                   # first day in force, ISO
+    end: str = ""                # LAST day in force, inclusive, ISO; "" if still current or unknown
+    label: str = ""              # e.g. "Compilation No. 22"
+    url: str = ""                # public page of this version on the official site (built, not fetched)
+    note: str = ""               # one line: retrospective start, rectified, gap ...
+    current: bool = False        # True: this is the version in force now (no end date)
+    kind: str = "in_force"       # "in_force" | "snapshot" | "scheduled" (wording fixed in render.py)
+    scope: str = "provision"     # "instrument": the dates belong to the whole law's version
+
+
+@dataclass
 class TocEntry:
     title: str                   # heading text, e.g. "Madde 1 - Sözleşmenin kurulması"
     level: int = 0               # 0 = top level
@@ -69,6 +83,7 @@ class Toc:
     url: str
     entries: list[TocEntry]
     note: str = ""               # always shown, never filtered by `keyword` (e.g. "no article split")
+    version: Version | None = None   # set only by a dated call (`date`)
 
 
 @dataclass
@@ -80,6 +95,7 @@ class Provision:
     url: str
     as_of: str = ""              # version date of the consolidated text, ISO, if known
     note: str = ""               # one line about THIS result (e.g. "PDF extraction broke some words")
+    version: Version | None = None   # set only by a dated call (`date`)
 
 
 @dataclass
@@ -91,6 +107,7 @@ class LawText:
     as_of: str = ""
     metadata: dict[str, str] = field(default_factory=dict)
     note: str = ""               # one line about THIS result, shown under the title
+    version: Version | None = None   # set only by a dated call (`date`)
 
 
 @dataclass

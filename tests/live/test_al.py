@@ -38,3 +38,12 @@ async def test_al_joint_colleges_and_archive():
     vols = await server.search_caselaw("al", "shkurt", filters={"archive_year": "1999"})
     assert "media/shkurt_1999_340_815c79f3e9.doc" in vols, vols[:800]
     assert (await server.get_decision("al", "media/not_listed.doc")).startswith("Not found (al)")
+
+
+async def test_al_dated_kodi_penal_first_and_latest_version_and_before_the_first():
+    old = await server.get_legislation_provision("al", "122686", "Neni 50", date="2019-07-18")
+    new = await server.get_legislation_provision("al", "122686", "Neni 50", date="2026-02-01")
+    assert "Text as of: 2019-07-18" in old and "Text as of: 2026-01-28" in new
+    assert "Consolidated version 1" in old and "Consolidated version 7" in new and old != new
+    early = await server.get_legislation_provision("al", "122686", "Neni 50", date="2019-07-17")
+    assert early.startswith("Not found (al)") and "2019-07-18" in early

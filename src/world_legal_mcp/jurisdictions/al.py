@@ -14,8 +14,14 @@ Gotchas this code encodes:
     original as published. Neither docx nor Word 97 .doc readers are installed,
     so small parsers for both live here.
   * Do not use /publications?type=kode: those are priced (priceLek) code editions.
-  * The 1990s base codes (Civil Code 7850/1994, Penal Code 7895/1995, Labour
-    Code 7961/1995) are not in the act archive; only their amending acts are.
+  * The 1990s base codes ARE in the act archive (checked 2026-12-10: Civil Code 7850/1994 id 122412,
+    Penal Code 7895/1995 id 122686, Labour Code 7961/1995 id 122665, Constitution 8417/1998 id 123442),
+    each with consolidated versions from 2019. The user-facing notes below that say otherwise are stale.
+  * Dated text (`date`): each version in GET /acts/<id>/versions has only "validFrom". The first
+    consolidated versions of the base codes are all dated Oct 2019, so it is the date QBZ built the
+    consolidation, not an entry-into-force date (nothing written says otherwise): kind "snapshot".
+    The newest version with validFrom on or before the day is read; before the first one, or for an
+    act with no versions (only the text as published), the answer is "no version".
   * Articles are "Neni 12" (also "Neni 12/1" for inserted ones) on their own
     line, then a heading line. Amending acts quote whole articles of the amended
     law; a label is only taken the first time it appears, so quoted articles stay
@@ -47,9 +53,9 @@ from urllib.parse import urlencode
 from lxml import etree
 
 from .. import _http
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, no_version
 from .._http import fold_ascii as _fold
-from ..models import Decision, DecisionHit, LawHit, LawText, Provision, Results, Toc, TocEntry
+from ..models import Decision, DecisionHit, LawHit, LawText, Provision, Results, Toc, TocEntry, Version
 
 QBZ = "https://qbz.gov.al"
 QBZ_API = f"{QBZ}/api/v1"
@@ -293,13 +299,37 @@ def _act_url(a: dict) -> str:
     return f"{QBZ}/akt/{a['id']}"
 
 
-async def _act_paragraphs(a: dict) -> tuple[list[str], str]:
-    """Paragraphs of the latest consolidated version (or the act as published), and its date."""
+def _pick(a: dict, date: str) -> tuple[dict, Version]:
+    """The consolidated version with the newest validFrom on or before `date`, never the act as published."""
+    vers = sorted((v for v in a.get("_versions") or [] if (v.get("word") or v.get("pdf")) and _iso(v.get("validFrom"))),
+                  key=lambda v: (_iso(v["validFrom"]), v.get("versionNo") or 0))
+    if not vers:
+        no_version(date, "", "", "QBZ holds no consolidated version of this act, only the text as published")
+    first = _iso(vers[0]["validFrom"])
+    if date < first:
+        no_version(date, "the first consolidated version", first,
+                   f"QBZ's consolidated versions of this act start on {first}")
+    i = max(k for k, v in enumerate(vers) if _iso(v["validFrom"]) <= date)
+    v, today = vers[i], _http.today()
+    nxt = i + 1 < len(vers)
+    note = ("QBZ gives one date per consolidated version (validFrom), which is when the consolidation was "
+            "made, not when the changes came into force.")
+    if not nxt and date > today:
+        note += f" {date} is after today ({today}); this is the text in force today."
+    return v, Version(id=str(v.get("id") or v.get("versionNo")), start=_iso(v["validFrom"]),
+                      label=f"Consolidated version {v.get('versionNo')}", url=_act_url(a), note=note,
+                      current=not nxt, kind="snapshot")
+
+
+async def _act_paragraphs(a: dict, picked: dict | None = None) -> tuple[list[str], str]:
+    """Paragraphs of the latest consolidated version (or the act as published), and its date;
+    `picked` is the version a dated call chose."""
     aid = str(a["id"])
-    if aid in _text_cache:
-        return _text_cache[aid]
+    key = f"{aid}@{picked.get('versionNo')}" if picked else aid
+    if key in _text_cache:
+        return _text_cache[key]
     vers = [v for v in a.get("_versions") or [] if (v.get("word") or v.get("pdf"))]
-    src = max(vers, key=lambda v: v.get("versionNo") or 0) if vers else a
+    src = picked or (max(vers, key=lambda v: v.get("versionNo") or 0) if vers else a)
     as_of = _iso(src.get("validFrom")) if vers else ""
     paras: list[str] = []
     word = (src.get("word") or {}).get("url")
@@ -313,7 +343,7 @@ async def _act_paragraphs(a: dict) -> tuple[list[str], str]:
         paras = [p for p in text.split("\n") if p]
     if not paras:
         raise SourceError(f"qbz.gov.al act {aid}: no readable text file", "no-text")
-    return _http.lru_put(_text_cache, aid, (paras, as_of), 20)
+    return _http.lru_put(_text_cache, key, (paras, as_of), 20)
 
 
 _NENI = re.compile(r"^Neni\s+(\d+(?:/\d+)?(?:\s*[a-zë])?)\b\.?\s*(?:[-–—.:]\s*)?(.*)$", re.S | re.I)
@@ -516,6 +546,9 @@ class Albania(Jurisdiction):
         "date_from": "Act date from (YYYY-MM-DD or YYYY)",
         "date_to": "Act date to (YYYY-MM-DD or YYYY)",
     }
+    dated_legislation = ("the newest consolidated version of an act dated on or before the date (QBZ's "
+                         "validFrom; from 2019 for the codes, later for most acts); acts with no "
+                         "consolidated version, and dates before the first, give Not found")
     min_interval = {"qbz.gov.al": 1.0, "be.gjykataelarte.gov.al": 1.5, "gjykataelarte.gov.al": 1.0,
                     "gjykata-media.s3.eu-central-1.amazonaws.com": 1.0,
                     "vendimet-perfundimtare.s3.eu-central-1.amazonaws.com": 1.0}
@@ -745,32 +778,36 @@ class Albania(Jurisdiction):
                              "ndryshime në ligjin nr. X' are amending acts, not law X itself; 1990s base laws "
                              "(Constitution 8417/1998, Civil Code 7850/1994, ...) are not in QBZ's archive."))
 
-    async def get_legislation_toc(self, id) -> Toc:
+    async def get_legislation_toc(self, id, *, date=None) -> Toc:
         a = await _act(id)
-        paras, _ = await _act_paragraphs(a)
+        picked, ver = _pick(a, date) if date else (None, None)
+        paras, _ = await _act_paragraphs(a, picked)
         return Toc(id=str(a["id"]), title=_act_title(a), url=_act_url(a),
-                   entries=[e for e, _, _ in _structure(paras)])
+                   entries=[e for e, _, _ in _structure(paras)], version=ver)
 
-    async def get_legislation_provision(self, id, provision) -> Provision:
+    async def get_legislation_provision(self, id, provision, *, date=None) -> Provision:
         label = _provision_label(provision)
         a = await _act(id)
-        paras, as_of = await _act_paragraphs(a)
+        picked, ver = _pick(a, date) if date else (None, None)
+        paras, as_of = await _act_paragraphs(a, picked)
         for e, s, t in _structure(paras):
             if e.provision.lower() == label.lower():
                 return Provision(law_id=str(a["id"]), law_title=_act_title(a), provision=e.provision,
-                                 text=_amending_warning(a) + _md(paras[s:t]), url=_act_url(a), as_of=as_of)
+                                 text=_amending_warning(a) + _md(paras[s:t]), url=_act_url(a), as_of=as_of,
+                                 version=ver)
         raise NotFound(f"{label} not found in act {a['id']}; see get_legislation_toc for the articles")
 
-    async def get_legislation_text(self, id) -> LawText:
+    async def get_legislation_text(self, id, *, date=None) -> LawText:
         a = await _act(id)
-        paras, as_of = await _act_paragraphs(a)
+        picked, ver = _pick(a, date) if date else (None, None)
+        paras, as_of = await _act_paragraphs(a, picked)
         g = a.get("gazette") or {}
         vers = a.get("_versions") or []
         meta = {"Lloji": _http.clean(a.get("type")), "Numri": _http.clean(a.get("number")),
                 "Data": _iso(a.get("date")), "Institucioni": _http.clean(a.get("institution")),
                 "Fletorja Zyrtare": f"nr. {g['number']}/{g.get('year')}" if g.get("number") else "",
                 "ELI": f"{QBZ}{a['eliPath']}" if a.get("eliPath") else "",
-                "Teksti": (f"version i konsoliduar nr. {max(v.get('versionNo') or 0 for v in vers)}"
+                "Teksti": (f"version i konsoliduar nr. {(picked or max(vers, key=lambda v: v.get('versionNo') or 0)).get('versionNo')}"
                            if vers else "teksti i botuar")}
         return LawText(id=str(a["id"]), title=_act_title(a), text=_amending_warning(a) + _md(paras), url=_act_url(a),
-                       as_of=as_of, metadata={k: v for k, v in meta.items() if v})
+                       as_of=as_of, metadata={k: v for k, v in meta.items() if v}, version=ver)

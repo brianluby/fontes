@@ -333,9 +333,9 @@ OFF = ⵜⵉⵙⵙⵓⵜⵔⴰ ⵏ ⵓⵙⴰⴳⵎ ⵔⴰⵏⵜ ⵜⵓⵔⴰⴳ�
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | ⴰⵔⵣⵣⵓ ⴳ ⵓⴹⵕⵉⵚ ⵎⴰⵔⵔⴰ ⵏ ⵜⵉⴳⵜⵜⴰⵡⵉⵏ ⵏ ⵜⵎⵃⴽⵎⵉⵏ. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | ⵢⴰⵜ ⵜⴳⵜⵜⴰ ⵙ markdown (nl: ECLI; gb: neutral citation ⵏⵖ slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | ⴰⴼ ⵉⵣⵔⴼⴰⵏ / ⵉⵙⵓⵖⵍⵏ / ⵉⵎⴰⵙⵙⵏ ⵉⵣⵔⴼⴰⵏⵏ. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | ⴰⵙⵖⵉⵡⵙ ⵏ ⵢⴰⵏ ⵓⵣⵔⴼ, ⵙ ⵉⵙⵎⴰⵡⵏ ⵏ ⵉⴼⵚⵍⵏ. |
-| `get_legislation_provision(jurisdiction, id, provision)` | ⵢⴰⵏ ⵓⴼⵚⵍ / ⵢⴰⵜ ⵜⵙⴳⴰ / ⵢⴰⵏ ⵓⵏⴰⴹ. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | ⴰⴹⵕⵉⵚ ⵉⵜⵜⵓⵙⵎⵓⵏⵏ ⵙ ⵜⵎⴰⵎⵜ, ⵙ ⵜⴰⵙⵏⵉⵡⵉⵏ. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | ⴰⵙⵖⵉⵡⵙ ⵏ ⵢⴰⵏ ⵓⵣⵔⴼ, ⵙ ⵉⵙⵎⴰⵡⵏ ⵏ ⵉⴼⵚⵍⵏ. s `date`, ⴰⴷⵕⵉⵚ ⵏ ⵜⵙⴳⴰ ⵉⵍⵍⵉⵏ ⴳ ⵡⴰⵙⵙ ⵏⵏⴰ, ⴳ ⵉⵙⵓⵍⵙⴰⵏ ⵉⵙⵙⴽⴰⵍ `list_jurisdictions` "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | ⵢⴰⵏ ⵓⴼⵚⵍ / ⵢⴰⵜ ⵜⵙⴳⴰ / ⵢⴰⵏ ⵓⵏⴰⴹ. s `date` (YYYY-MM-DD), ⴰⴷⵕⵉⵚ ⵏ ⵜⵙⴳⴰ ⵉⵍⵍⵉⵏ ⴳ ⵡⴰⵙⵙ ⵏⵏⴰ, ⴳ ⵉⵙⵓⵍⵙⴰⵏ ⵉⵙⵙⴽⴰⵍ `list_jurisdictions` "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | ⴰⴹⵕⵉⵚ ⵉⵜⵜⵓⵙⵎⵓⵏⵏ ⵙ ⵜⵎⴰⵎⵜ, ⵙ ⵜⴰⵙⵏⵉⵡⵉⵏ. s `date`, ⴰⴷⵕⵉⵚ ⵏ ⵜⵙⴳⴰ ⵉⵍⵍⵉⵏ ⴳ ⵡⴰⵙⵙ ⵏⵏⴰ, ⴳ ⵉⵙⵓⵍⵙⴰⵏ ⵉⵙⵙⴽⴰⵍ `list_jurisdictions` "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | ⵜⵉⵙⵙⵓⵜⵔⴰ ⵏ ⵢⴰⵏ ⵓⴼⵚⵍ ⴳ ⵡⴰⵡⴰⵔ ⵏ ⵡⴰⵡⴰⵔ (ⴷ ⵡⴰⵡⴰⵔ ⵓⵔⵏⴰⵏ), ⴷ ⵓⵙⵏⵙ ⵏⵏⴷ ⵉⵙⵏⵓⵜⵏ ⵓⴼⵚⵍ ⴳ ⵓⵙⵏⵙ. ⵉⵜⵜⵓⵙⵙⵓⵔⵔ ⵙ ⵜⵔⵜⴰⵔⵜ ⵙⴳ "Art. 1 GG" ⵏⵖ ⵜⵙⵏⴼⴰⵔⵜ. ⵙ ⵜⵓⵔⵏⴰ ⵏ Lexifina (ⵓⵔ ⴷ ⵓⵙⴰⴳⵎ ⵏ ⵜⵏⴱⴰⴹⵉⵏ ⵉⵏⵚⵉⴱⵏ). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | ⵎⴰⵏⵉ ⵓⵙⵏⵙ ⵉⵜⵜⵓⵙⵙⵏⵙⵏ ⵓⴼⵚⵍ, ⵏⵖ ⵓⵙⵏⵙ ⵓⵔⵏⴰⵏ ⴳ ⵓⵔⵣⵣⵓ ⴰⵙⴰⵢ ⵏ ⵓⵙⵏⵙ ⴳ ⵜⵙⵏⵓⵜ ⵙⵉⵏ ⵜⴰⵡⵉⵜⵉⵏ. ⵙ ⵜⵓⵔⵏⴰ ⵏ Lexifina (ⵓⵔ ⴷ ⵓⵙⴰⴳⵎ ⵏ ⵜⵏⴱⴰⴹⵉⵏ ⵉⵏⵚⵉⴱⵏ). |
 | `report_bug(note?)` | ⵉⵙⵙⵓⴵⵓⴷ ⵢⴰⵏ ⵓⵏⵇⵇⵉⵙ ⵏ ⵜⵣⴳⵍⴰ ⴼ Fontes. ⴰⴷ ⵜ ⵜⵥⵕⴷ ⵜⵉⵣⵡⵓⵔⵉ; ⵓⵔ ⵉⵜⵜⵓⵣⵏ ⵖⴰⵙ ⵎⴽ ⵜⵙⵏⵜⵎⴷ. ⵥⵕ [PRIVACY.md](PRIVACY.md). |

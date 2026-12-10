@@ -349,9 +349,9 @@ OFF = jalsun condicionanakapax operadoran permisop mayi, ukatwa nayratpach jiwt'
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Taripäwinakan taqpach qillqat thaqaña. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Mä taripäwi markdown ukhama (nl: ECLI; gb: neutral citation jan ukax slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Kamachinaka / leyenaka / instrumentonak thaqaña. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Mä kamachin estructurapa, disposición etiquetanakapampi. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Mä artículo / sección / reglamento. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Taqpach consolidado qillqata, laphinakar jaljata. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Mä kamachin estructurapa, disposición etiquetanakapampi. `date` mayisa, uka uru chiqapa jaqukipt'at uñacht'ayata, `list_jurisdictions` "Past dates" uñacht'ayki uka chiqanakanx. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Mä artículo / sección / reglamento. `date` (YYYY-MM-DD) mayisa, uka uru chiqapa jaqukipt'at qillqata, `list_jurisdictions` "Past dates" uñacht'ayki uka chiqanakanx. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Taqpach consolidado qillqata, laphinakar jaljata. `date` mayisa, uka uru chiqapa jaqukipt'at qillqata, `list_jurisdictions` "Past dates" uñacht'ayki uka chiqanakanx. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Mä provisión qillqat uruna (nayra urunakas sayt'at ukat), kuna kamachis mayjt'ayi ukampi. 'Art. 1 GG' ukham citación jan ukax ruta ukampi irnaqaspa. Lexifina ukan qillqatat (janiw oficial editorat). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Provisión mayjt'ayiri taqi kamachinak, jan ukax pä uru taypi palabra por palabra mayjt'äwi. Lexifina ukan qillqatat (janiw oficial editorat). |
 | `report_bug(note?)` | Fontes tuqit mä pantjat yatiyäw wakicht'i. Nayraqat uñjtaxa; chiqapar sätaxa ukhakiw apayasi. [PRIVACY.md](PRIVACY.md) uñjam. |

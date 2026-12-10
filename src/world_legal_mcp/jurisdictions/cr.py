@@ -16,6 +16,13 @@ Gotchas this code encodes (verified 2026-11-06 from a UK IP):
   * Search: GET /BusquedaSimple/_CambiarResultados returns a JSON array, newest first,
     paged in 50s (cantidadResultados=50, pagina=n). It does not return a total.
     selectedBuscarEn=F searches the record (title, number), T the text.
+  * Dated text (`date`): POST /ResultadosNormativa/_BuscarVersionNorma (idFichaNorma, numeroVersion n) gives
+    {html: that version's record card, idVersionNorma}; n beyond the last version answers idVersionNorma 0.
+    The card's "Versión de la Norma: n de M del DD/MM/YYYY" is the only date: one per version (not an end
+    date, and not always the day it came into force; several versions can share a day). The latest card
+    gives M; dates rise with n, so the version for a day is found by bisection (about 7 requests for
+    M=104), then _CargarTextoCompleto is called with that idVersionNorma. Old versions use a different
+    HTML layout; _split reads both. The card's "Fecha de vigencia desde" is the same on every version.
   * No robots.txt on sinalevi.go.cr or pgrweb.go.cr (404). Terms: none beyond the footer
     "© Procuraduría de la República. Todos los derechos reservados."
   * Case law is not offered: Nexus PJ (nexuspj.poder-judicial.go.cr) carries a legal
@@ -25,19 +32,21 @@ Gotchas this code encodes (verified 2026-11-06 from a UK IP):
 """
 from __future__ import annotations
 
+import datetime
 import html as _html
 import json
 import re
 import unicodedata
 
 from .. import _http
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
-from ..models import LawHit, LawText, Provision, Results, Toc, TocEntry
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, no_version
+from ..models import LawHit, LawText, Provision, Results, Toc, TocEntry, Version
 
 HOST = "https://sinalevi.go.cr"
 SEARCH = f"{HOST}/BusquedaSimple/_CambiarResultados"
 TEXT = f"{HOST}/ResultadosNormativa/_CargarTextoCompleto"
 FICHA = f"{HOST}/ResultadosNormativa/_CargarFicha"
+BUSCAR = f"{HOST}/ResultadosNormativa/_BuscarVersionNorma"
 PAGE = 50  # server page size
 TYPES = {  # IdTipoNorma, from the search form (2026-11-06)
     "C": (1, "Constitución Política"), "TI": (15, "Tratados Internacionales"),
@@ -169,12 +178,58 @@ def _split(h: str) -> list[tuple[str, str]]:
     return out
 
 
-async def _load(id: str) -> dict:
-    id = _norm_id(id)
-    if id in _cache:
-        return _cache[id]
+async def _nth(id: str, n: int, seen: dict) -> tuple[str, dict]:
+    """(idVersionNorma, card) of version number n, asked once per call."""
+    if n not in seen:
+        d = await _post(BUSCAR, {"idFichaNorma": id, "numeroVersion": n})
+        card = _ficha(d.get("html", ""))
+        if not d.get("idVersionNorma") or not card.get("as_of"):
+            raise SourceError(f"SINALEVI: no version {n} for norm {id}: {str(d)[:200]}", 200)
+        seen[n] = (str(d["idVersionNorma"]), card)
+    return seen[n]
+
+
+async def _dated(id: str, date: str) -> tuple[str, dict, Version]:
+    """(idVersionNorma, card, Version) of the newest version dated on or before `date`."""
     ver = await _version(id)
-    card = _ficha((await _post(FICHA, {"idFichaNorma": id, "version": ver})).get("html", ""))
+    latest = _ficha((await _post(FICHA, {"idFichaNorma": id, "version": ver})).get("html", ""))
+    m = re.fullmatch(r"(\d+) de (\d+)", latest.get("version", ""))
+    if not m:
+        raise SourceError(f"SINALEVI: no version count on the record card of norm {id}", 200)
+    last, seen = int(m[2]), {}
+    first = (await _nth(id, 1, seen))[1]["as_of"]
+    if date < first:
+        no_version(date, "the first version", first, f"the source's versions of this norm start on {first}")
+    lo, hi = 1, last
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if (await _nth(id, mid, seen))[1]["as_of"] <= date:
+            lo = mid
+        else:
+            hi = mid - 1
+    vid, card = await _nth(id, lo, seen)
+    nxt = (await _nth(id, lo + 1, seen))[1]["as_of"] if lo < last else ""
+    note = ("SINALEVI gives one date per version, which may not be the day it came into force; "
+            "the end is taken as the day before the next version.")
+    if not nxt and date > _http.today():
+        note += f" {date} is after today ({_http.today()}); this is the text in force today."
+    end = (datetime.date.fromisoformat(nxt) - datetime.timedelta(days=1)).isoformat() if nxt else ""
+    return vid, card, Version(id=vid, start=card["as_of"], end=end, label=f"Version {lo} of {last}",
+                              note=note, current=not nxt)
+
+
+async def _load(id: str, date: str | None = None) -> dict:
+    id = _norm_id(id)
+    key, ver_obj = id, None
+    if date:
+        ver, card, ver_obj = await _dated(id, date)
+        key = f"{id}@{ver}"
+        card.pop("in_force_from", None)
+    if key in _cache:
+        return {**_cache[key], "version": ver_obj} if date else _cache[key]
+    if not date:
+        ver = await _version(id)
+        card = _ficha((await _post(FICHA, {"idFichaNorma": id, "version": ver})).get("html", ""))
     d = await _post(TEXT, {"idFichaNorma": id, "version": ver, "busqueda": ""})
     h = d.get("html")
     if not h:
@@ -185,7 +240,8 @@ async def _load(id: str) -> dict:
     if card.get("number") and card.get("type") and card["number"] != "0":
         title = title if card["number"] in title else f"{card['type']} N° {card['number']}: {title}"
     law = {"id": id, "title": title, "card": card, "parts": parts, "url": _url(id)}
-    return _http.lru_put(_cache, id, law, 6)
+    _http.lru_put(_cache, key, law, 6)
+    return {**law, "version": ver_obj} if date else law
 
 
 # The source lists newest first, so a base code is buried under its amendments: (record id, year) by name.
@@ -250,12 +306,13 @@ class CostaRica(Jurisdiction):
         "year": "year of the norm, e.g. 1994",
         "in": "'record' (default: title, number) or 'text' (search the norm's text)",
     }
+    dated_legislation = ("every version SINALEVI keeps (the oldest is the norm's first text): the version dated "
+                         "on or before the date, whose single date may not be its in-force day; earlier dates give Not found")
     min_interval = {"sinalevi.go.cr": 1.0}
     notes = ("Consolidated laws, decrees and treaties from SINALEVI (PGR), updated daily; search is "
              "newest-first. No case law: the Poder Judicial's Nexus PJ forbids robotic/AI database building.")
     gaps = (
         "Case law (all courts, incl. Sala Constitucional; Nexus PJ): terms ban databases built with 'herramientas robotizadas'",
-        "Earlier versions of a norm: SINALEVI serves them (version parameter); only the latest is built",
         "Municipal regulations: not researched yet",
         "Tribunal Supremo de Elecciones case law: not researched yet",
         "La Gaceta (Diario Oficial): not researched yet",
@@ -328,8 +385,8 @@ class CostaRica(Jurisdiction):
                              "(title, number) unless filters in='text', which is also newest-first. "
                              "The id is SINALEVI's record number."))
 
-    async def get_legislation_toc(self, id):
-        law = await _load(id)
+    async def get_legislation_toc(self, id, *, date=None):
+        law = await _load(id, date)
         entries: list[TocEntry] = []
         for label, md in law["parts"]:
             if not label:
@@ -350,10 +407,10 @@ class CostaRica(Jurisdiction):
             entries.append(TocEntry(title=title, level=1,
                                     provision=label))
         return Toc(id=law["id"], title=law["title"], url=law["url"], entries=entries,
-                   note=_id_note(law["id"], law["title"]))
+                   note=_id_note(law["id"], law["title"]), version=law.get("version"))
 
-    async def get_legislation_provision(self, id, provision):
-        law = await _load(id)
+    async def get_legislation_provision(self, id, provision, *, date=None):
+        law = await _load(id, date)
         want = _key(provision)
         if not want or want == "t:":
             raise BadRequest("Give an article label, e.g. '1', '16 bis', 'art. 5' or 'Transitorio 1'.")
@@ -362,12 +419,12 @@ class CostaRica(Jurisdiction):
                 name = f"Artículo {label}" if not label.startswith("Transitorio") else label
                 return Provision(law_id=law["id"], law_title=law["title"], provision=label,
                                  text=f"### {name}\n\n{md}", url=law["url"],
-                                 as_of=law["card"].get("as_of", ""))
+                                 as_of=law["card"].get("as_of", ""), version=law.get("version"))
         raise NotFound(f"No article {provision!r} in SINALEVI norm {law['id']} ({law['title']}). "
                        "See get_legislation_toc for the labels.")
 
-    async def get_legislation_text(self, id):
-        law = await _load(id)
+    async def get_legislation_text(self, id, *, date=None):
+        law = await _load(id, date)
         text = "\n\n".join(md for _, md in law["parts"] if md)
         if not text:
             raise SourceError(f"SINALEVI: empty text for norm {law['id']}", 200)
@@ -376,4 +433,4 @@ class CostaRica(Jurisdiction):
                                          ("Ente emisor", "issuer"), ("Vigencia desde", "in_force_from"),
                                          ("Versión", "version")) if card.get(c)}
         return LawText(id=law["id"], title=law["title"], text=text, url=law["url"],
-                       as_of=card.get("as_of", ""), metadata=meta)
+                       as_of=card.get("as_of", ""), metadata=meta, version=law.get("version"))

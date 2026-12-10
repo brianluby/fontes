@@ -364,9 +364,9 @@ d'Quellentabell).
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Volltextsich a Geriichtsentscheedungen. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Eng Entscheedung als Markdown (nl: ECLI; gb: neutral citation oder Slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Gesetzer / Akten / Rechtsakte fannen. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Struktur vun engem Gesetz, mat de Bezeechnunge vun de Bestëmmungen. |
-| `get_legislation_provision(jurisdiction, id, provision)` | En Artikel / eng Sektioun / eng Reglementsbestëmmung. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Komplette konsolidéierten Text, a Säiten opgedeelt. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Struktur vun engem Gesetz, mat de Bezeechnunge vun de Bestëmmungen. Mat `date`, den offiziellen Inhalt, deeun deem Datum a Kraaft war, wou `list_jurisdictions` „Past dates“ weist. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | En Artikel / eng Sektioun / eng Reglementsbestëmmung. Mat `date` (YYYY-MM-DD), den offiziellen Text, deen un deem Datum a Kraaft war, wou `list_jurisdictions` „Past dates“ weist. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Komplette konsolidéierten Text, a Säiten opgedeelt. Mat `date`, den offiziellen Text, deen un deem Datum a Kraaft war, wou `list_jurisdictions` „Past dates“ weist. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Den Text vun enger Bestëmmung, wéi se op engem Datum a Kraaft war (och a vergaangenen Zäiten), mat dem Gesetz, dat hir zuletzt geännert huet. Nëmmt eng Zitatioun wéi "Art. 1 GG" oder e Pfad. Aus dem Record vu Lexifina (net vum offiziellen Editeur). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | All Gesetzer, déi eng Bestëmmung geännert hunn, oder d'Wuert-fir-Wuert-Ännerung tëscht zwee Datumer. Aus dem Record vu Lexifina (net vum offiziellen Editeur). |
 | `report_bug(note?)` | Preparéiert e Feelerbericht iwwer Fontes. Dir gesitt en als éischt; e gëtt just geschéckt, wann Dir bestätegt. Kuckt [PRIVACY.md](PRIVACY.md). |

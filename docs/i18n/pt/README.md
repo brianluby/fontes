@@ -333,9 +333,9 @@ Defina `WLM_PERMITTED=<code>` somente depois de obter essa permissão (veja a ta
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Pesquisa de texto completo em decisões judiciais. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Uma decisão em markdown (nl: ECLI; gb: citação neutra ou slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Encontra leis / atos / instrumentos normativos. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Estrutura de uma lei, com a identificação dos dispositivos. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Um artigo / seção / dispositivo regulamentar. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Texto compilado completo, paginável. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Estrutura de uma lei, com a identificação dos dispositivos. Com `date`, o conteúdo oficial vigente naquela data, onde `list_jurisdictions` mostra "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Um artigo / seção / dispositivo regulamentar. Com `date` (YYYY-MM-DD), o texto oficial vigente naquela data, onde `list_jurisdictions` mostra "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Texto compilado completo, paginável. Com `date`, o texto oficial vigente naquela data, onde `list_jurisdictions` mostra "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Texto de um dispositivo como estava em vigor numa data (também datas passadas), com a lei que o alterou por último. Aceita uma citação, como "Art. 1 GG", ou um caminho. Do registro da Lexifina (não o publicador oficial). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Cada lei que alterou um dispositivo, ou a mudança palavra por palavra entre duas datas. Do registro da Lexifina (não o publicador oficial). |
 | `report_bug(note?)` | Prepara um relatório de erro sobre o Fontes. Você o vê primeiro; ele só é enviado se você confirmar. Veja [PRIVACY.md](PRIVACY.md). |

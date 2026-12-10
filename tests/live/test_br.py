@@ -28,3 +28,13 @@ async def test_br_stf_sumulas_and_bad_input():
     assert "Súmula" in out
     bad = await server.search_caselaw("br", "x", filters={"base": "stj"})
     assert bad.startswith("Bad request (br)")
+
+
+async def test_br_dated_cpc_art_12_on_the_day_before_and_of_the_2016_change_and_before_the_law():
+    cpc = "urn:lex:br:federal:lei:2015-03-16;13105"
+    old = await server.get_legislation_provision("br", cpc, "Art. 12", date="2016-02-03")
+    assert "deverão obedecer" in old and "in force 2015-03-16 to 2016-02-03" in old
+    new = await server.get_legislation_provision("br", cpc, "Art. 12", date="2016-02-04")
+    assert "atenderão, preferencialmente" in new and "in force from 2016-02-04" in new
+    none = await server.get_legislation_provision("br", cpc, "Art. 12", date="2015-03-15")
+    assert none.startswith("Not found (br)")

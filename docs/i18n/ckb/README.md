@@ -343,9 +343,9 @@ OFF = مەرجەکانی سەرچاوەکە پێویستیان بە ڕێگەپێ
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | گەڕانی تەواوی دەق لە بڕیارەکانی دادگادا. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | یەک بڕیار وەک markdown (nl: ECLI؛ gb: neutral citation یان slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | دۆزینەوەی یاساکان / acts / instruments. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | پێکهاتەی یاسایەک، لەگەڵ نیشانەی ماددەکان. |
-| `get_legislation_provision(jurisdiction, id, provision)` | یەک ماددە / بەش / بڕگە. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | دەقی تەواوی یەکخراو، لاپەڕە بە لاپەڕە. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | پێکهاتەی یاسایەک، لەگەڵ نیشانەی ماددەکان. لەگەڵ `date`، ناوەرۆکی فەرمی کە لەو بەروارەدا جێبەجێیە، لەو شوێنانەی `list_jurisdictions` «Past dates» پیشان دەدات. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | یەک ماددە / بەش / بڕگە. لەگەڵ `date` (YYYY-MM-DD)، دەقی فەرمی کە لەو بەروارەدا جێبەجێیە، لەو شوێنانەی `list_jurisdictions` «Past dates» پیشان دەدات. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | دەقی تەواوی یەکخراو، لاپەڕە بە لاپەڕە. لەگەڵ `date`، دەقی فەرمی کە لەو بەروارەدا جێبەجێیە، لەو شوێنانەی `list_jurisdictions` «Past dates» پیشان دەدات. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | دەقی ماددەیەک وەک لە هێزدا بووە لە ڕێکەوتێکدا (ڕێکەوتی ڕابردووش)، لەگەڵ ئەو یاسایەی دوایین جار گۆڕیویەتی. وەک `"Art. 1 GG"` یان ڕێڕەوێک وەردەگرێت. لە تۆمارەکەی Lexifina (نەک بڵاوکەرەوەی فەرمی). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | هەموو ئەو یاسایانەی ماددەیەکیان گۆڕیوە، یان گۆڕانکاریی وشە بە وشە لە نێوان دوو ڕێکەوتدا. لە تۆمارەکەی Lexifina (نەک بڵاوکەرەوەی فەرمی). |
 | `report_bug(note?)` | ڕاپۆرتێکی هەڵەی Fontes ئامادە دەکات. سەرەتا خۆتان دەیبینن؛ تەنها ئەگەر پشتڕاستی بکەنەوە دەنێردرێت. سەیری [PRIVACY.md](PRIVACY.md) بکەن. |

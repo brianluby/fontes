@@ -344,9 +344,9 @@ OFF = källans villkor kräver operatörens tillstånd, så den är avstängd so
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Fritextsökning i domstolsavgöranden. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Ett avgörande som markdown (nl: ECLI; gb: neutral citation eller slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Hitta lagar / författningar / rättsakter. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | En lags struktur, med bestämmelsernas beteckningar. |
-| `get_legislation_provision(jurisdiction, id, provision)` | En artikel / paragraf / förordning. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Fullständig konsoliderad text, sidindelad. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | En lags struktur, med bestämmelsernas beteckningar. Med `date` det officiella innehållet som gällde det datumet, där `list_jurisdictions` visar ”Past dates”. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | En artikel / paragraf / förordning. Med `date` (YYYY-MM-DD) den officiella texten som gällde det datumet, där `list_jurisdictions` visar ”Past dates”. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Fullständig konsoliderad text, sidindelad. Med `date` den officiella texten som gällde det datumet, där `list_jurisdictions` visar ”Past dates”. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | En bestämmelses lydelse så som den gällde vid ett datum (även tidigare datum), med lagen som senast ändrade den. Tar en hänvisning, till exempel ”Art. 1 GG”, eller en sökväg. Från Lexifinas register (inte den officiella utgivaren). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Varje lag som ändrade en bestämmelse, eller den ordagranna ändringen mellan två datum. Från Lexifinas register (inte den officiella utgivaren). |
 | `report_bug(note?)` | Förbereder en felrapport om Fontes. Du ser den först; den skickas endast om du bekräftar. Se [PRIVACY.md](PRIVACY.md). |

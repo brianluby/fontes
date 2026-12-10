@@ -28,14 +28,16 @@ from __future__ import annotations
 
 import io
 import re
+import time
 import zipfile
+from datetime import date as date_cls, timedelta
 from urllib.parse import quote
 
 from lxml import etree, html as lxml_html
 
 from .._http import clean, get, html_to_md, lru_put
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
-from ..models import LawHit, LawText, Provision, Results, Toc, TocEntry
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, no_version
+from ..models import LawHit, LawText, Provision, Results, Toc, TocEntry, Version
 
 API = "https://api.prod.legislation.gov.au/v1"
 SITE = "https://www.legislation.gov.au"
@@ -51,7 +53,7 @@ _SKIP_CLASS = re.compile(r"^(TOC|SpecialTOC|Header$)")
 # Heading styles of the OPC Word templates (ActHead1-9) and the older one (HR = section /
 # regulation heading), used only when the EPUB's NCX lists no headings (old compilations).
 _HEAD_CLASS = {**{f"ActHead{n}": n - 1 for n in range(1, 10)}, "HR": 4}
-_DOCS: dict = {}   # title id -> parsed compilation (small in-process cache)
+_DOCS: dict = {}   # title id, or (register id, rectification) for a dated call -> parsed compilation
 
 
 def _law_url(law_id: str) -> str:
@@ -300,6 +302,110 @@ async def _doc(law_id: str) -> _Doc:
     return lru_put(_DOCS, law_id, _Doc(law_id, meta, version, r.content), 3)
 
 
+# --------------------------------------------------------------------------- #
+# Dated text: one compilation (EPUB) per version, picked from the versions list
+# --------------------------------------------------------------------------- #
+async def _versions(law_id: str) -> list[dict]:
+    """Every version row of a title, newest start first. The list is paged with $skip, since
+    the API refuses $top above 500 (checked 2026-12-10)."""
+    rows: list[dict] = []
+    while True:
+        data = (await _api("versions", {
+            "$filter": f"titleId eq '{law_id}'", "$orderby": "start desc", "$top": "500",
+            "$skip": str(len(rows)), "$count": "true"})).json()
+        page = data.get("value") or []
+        rows += page
+        if not page or len(rows) >= int(data.get("@odata.count") or 0):
+            break
+    return sorted(rows, key=lambda v: ((v.get("start") or "")[:10], int(v.get("compilationNumber") or 0)),
+                  reverse=True)
+
+
+def _label_of(row: dict) -> str:
+    n = row.get("compilationNumber")   # some versions, e.g. of F-id instruments, have none
+    return f"Compilation No. {n}" if n not in (None, "") else ""
+
+
+def _name(row: dict) -> str:
+    return _label_of(row) or row.get("registerId") or "the version"
+
+
+def _pick(law_id: str, rows: list[dict], date: str) -> dict:
+    """The version row in force on `date`, or NotFound naming the nearest version held."""
+    held = [r for r in rows if r.get("registerId")]
+    if not held:
+        no_version(date, "", "", "the source lists no compiled version of this title")
+    start = lambda r: (r.get("start") or "")[:10]
+    on_or_before = [r for r in rows if start(r) <= date]
+    if not on_or_before:
+        first = min(held, key=start)
+        no_version(date, _name(first), start(first),
+                   "that date is before its first compilation")
+    row = on_or_before[0]
+    end = (row.get("end") or "")[:10]
+    if end and date >= end:   # the end is exclusive: a version that ends here, and none starts here
+        nxt = min((r for r in held if start(r) > date), key=start, default=row)
+        no_version(date, _name(nxt), start(nxt), "no version is listed for that date (a gap)")
+    if not row.get("registerId"):
+        last = max((r for r in held if start(r) <= date), key=start, default=min(held, key=start))
+        st = row.get("status") or ""
+        if start(row) > date_cls.today().isoformat():
+            why = (f"{_name(row)} is listed from {start(row)} but is not compiled yet, so it has "
+                   "no text; the latest version that has text is the nearest one held")
+        elif st == "Repealed":
+            why = (f"the register lists the law as repealed from {start(row)}, so it holds no text "
+                   "for that date")
+        else:
+            why = (f"the register lists a version from {start(row)} with no text"
+                   + (f" (status {st})" if st else ""))
+        no_version(date, _name(last), start(last), why)
+    return row
+
+
+async def _dated_doc(law_id: str, date: str) -> tuple[_Doc, Version]:
+    law_id = _norm_id(law_id)
+    rows = await _versions(law_id)
+    row = _pick(law_id, rows, date)
+    rid = row["registerId"]
+    docs = (await _api("documents", {
+        "$filter": f"registerId eq '{rid}' and format eq 'Epub' and type eq 'Primary'"})).json()
+    rects = [int(d.get("rectificationVersionNumber") or 0) for d in docs.get("value") or []]
+    if not rects:
+        raise SourceError(f"No EPUB text for {law_id} {_name(row)} ({rid}) on the Federal "
+                          f"Register of Legislation; see {SITE}/{law_id}/{row['start'][:10]}/text", 404)
+    rect = max(rects)
+    key = (rid, rect)
+    if key not in _DOCS:
+        meta = (await _api(f"titles('{law_id}')")).json()
+        r = await get(f"{API}/documents/find(registerId='{rid}',type='Primary',format='Epub',"
+                      f"uniqueTypeNumber=0,volumeNumber=0,rectificationVersionNumber={rect})")
+        if r.status_code != 200 or not r.content.startswith(b"PK"):
+            raise SourceError(f"No EPUB text for {law_id} {_name(row)} ({rid}) on the Federal "
+                              f"Register of Legislation; see {SITE}/{law_id}/{row['start'][:10]}/text",
+                              r.status_code)
+        lru_put(_DOCS, key, _Doc(law_id, meta, row, r.content), 3)
+    d = _DOCS[key]
+    start = row["start"][:10]
+    end = ""
+    if row.get("end"):   # exclusive in the source ("until the next version starts"): make it the last day
+        end = (date_cls.fromisoformat(row["end"][:10]) - timedelta(days=1)).isoformat()
+    today = time.strftime("%Y-%m-%d")
+    notes = []
+    retro = (row.get("retrospectiveStart") or "")[:10]
+    if retro and retro != start:
+        notes.append(f"The register gives this version a retrospective start of {retro} "
+                     f"(compiled start {start}).")
+    if rect:
+        notes.append(f"This compilation was rectified (rectification {rect}); the text is the rectified one.")
+    if date > today and start <= today:
+        notes.append(f"{date} is after today ({today}); this is the version in force today and a "
+                     "later law could still change it.")
+    v = Version(id=rid, start=start, end=end, label=_label_of(row), url=f"{SITE}/{law_id}/{start}/text",
+                note=" ".join(notes), current=not row.get("end") and bool(row.get("isLatest", True)),
+                kind="scheduled" if start > today else "in_force", scope="instrument")
+    return d, v
+
+
 _PROV = re.compile(
     r"(?:(?:sch(?:edule)?\.?\s*(?P<sch>\d+[a-z]*)?)\s*,?\s*)?"
     r"(?:(?:s|ss|sec|sect|section|r|reg|regulation|rule|cl|clause|item)\.?\s*)?"
@@ -346,7 +452,11 @@ class Australia(Jurisdiction):
                       "AdministrativeArrangementsOrder, ContinuedLaw, Gazette, PrerogativeInstrument",
     }
     min_interval = {"api.prod.legislation.gov.au": 1.0}
-    notes = ("Commonwealth legislation only (latest compilation). No case law: the High Court and "
+    dated_legislation = ("every compilation the register holds for a title, back to when it was made (the NDIS Act 2013 from 2013-03-28); "
+                         "a date before the first compilation, in a gap, or in a version not yet "
+                         "compiled gives Not found")
+    notes = ("Commonwealth legislation only: the latest compilation, or the compilation in force on "
+             "a past `date` (the dates are those of the whole compilation). No case law: the High Court and "
              "Federal Court sites block non-browser clients, and AustLII is not official. "
              "Search matches title words only and cannot filter by date (no year_from/year_to). Ids are FRL title ids, e.g. C2004A00109 "
              "(Competition and Consumer Act 2010); schedule sections are 'Sch 2 s 18'.")
@@ -370,15 +480,15 @@ class Australia(Jurisdiction):
     async def search_legislation(self, query, *, limit, page, filters):
         return await _search(query, filters.get("collection"), limit, page)
 
-    async def get_legislation_toc(self, id):
-        d = await _doc(id)
-        return Toc(id=d.id, title=d.title, url=_law_url(d.id),
+    async def get_legislation_toc(self, id, *, date=None):
+        d, v = await _dated_doc(id, date) if date else (await _doc(id), None)
+        return Toc(id=d.id, title=d.title, url=v.url if v else _law_url(d.id),
                    entries=[TocEntry(title=e["title"], level=e["depth"],
                                      provision=e["label"] if d.labels.get(e["label"]) is e else "")
-                            for e in d.entries])
+                            for e in d.entries], version=v)
 
-    async def get_legislation_provision(self, id, provision):
-        d = await _doc(id)
+    async def get_legislation_provision(self, id, provision, *, date=None):
+        d, v = await _dated_doc(id, date) if date else (await _doc(id), None)
         label = provision.strip() if provision.strip() in d.labels else _norm_provision(provision)
         e = d.labels.get(label)
         if e is None:
@@ -386,10 +496,11 @@ class Australia(Jurisdiction):
             hint = f" Did you mean {', '.join(others[:5])}?" if others else ""
             raise NotFound(f"{label} not found in {d.title} ({d.id}).{hint}")
         return Provision(law_id=d.id, law_title=d.title, provision=label,
-                         text=d.render(e["start"], e["end"]), url=_law_url(d.id), as_of=d.as_of)
+                         text=d.render(e["start"], e["end"]), url=v.url if v else _law_url(d.id),
+                         as_of=d.as_of, version=v)
 
-    async def get_legislation_text(self, id):
-        d = await _doc(id)
+    async def get_legislation_text(self, id, *, date=None):
+        d, ver = await _dated_doc(id, date) if date else (await _doc(id), None)
         v = d.version
         meta = {k: str(val) for k, val in (
             ("Collection", d.meta.get("collection")),
@@ -397,4 +508,4 @@ class Australia(Jurisdiction):
             ("Compilation", v.get("compilationNumber")),
             ("Register id", v.get("registerId"))) if val}
         return LawText(id=d.id, title=d.title, text=d.render(0, len(d.blocks)),
-                       url=_law_url(d.id), as_of=d.as_of, metadata=meta)
+                       url=ver.url if ver else _law_url(d.id), as_of=d.as_of, metadata=meta, version=ver)

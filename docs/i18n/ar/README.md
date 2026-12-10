@@ -328,9 +328,9 @@ OFF = شروط المصدر تتطلب إذنًا للمشغّل، لذا فهو
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | بحث في النص الكامل للأحكام القضائية. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | حكم واحد بصيغة markdown (nl: ECLI؛ gb: الاستشهاد المحايد أو slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | البحث عن القوانين / التشريعات / الصكوك. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | بنية القانون، مع تسميات المواد. |
-| `get_legislation_provision(jurisdiction, id, provision)` | مادة / بند / لائحة واحدة. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | النص الموحَّد الكامل، مقسَّمًا إلى صفحات. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | بنية القانون، مع تسميات المواد. مع `date`، المحتوى الرسمي الساري في ذلك التاريخ، حيث يُظهر `list_jurisdictions` "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | مادة / بند / لائحة واحدة. مع `date` (YYYY-MM-DD)، النص الرسمي الساري في ذلك التاريخ، حيث يُظهر `list_jurisdictions` "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | النص الموحَّد الكامل، مقسَّمًا إلى صفحات. مع `date`، النص الرسمي الساري في ذلك التاريخ، حيث يُظهر `list_jurisdictions` "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | نص مادة كما كان ساريًا في تاريخ (تواريخ ماضية أيضًا)، مع القانون الذي غيّرها آخر مرة. يقبل استشهادًا مثل "Art. 1 GG" أو مسارًا. من سجل Lexifina (وليس الناشر الرسمي). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | كل قانون غيّر مادة، أو التغيير كلمةً بكلمة بين تاريخين. من سجل Lexifina (وليس الناشر الرسمي). |
 | `report_bug(note?)` | يُعِدّ بلاغ خطأ عن Fontes. تراه أولًا؛ ولا يُرسَل إلا إذا أكّدت. راجع [PRIVACY.md](PRIVACY.md). |

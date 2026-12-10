@@ -369,9 +369,9 @@ Tugann `list_jurisdictions` clúdach agus bearnaí cruinne gach ceann.
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Cuardach lántéacs ar bhreithiúnais chúirte. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Breithiúnas amháin mar markdown (nl: ECLI; gb: neutral citation nó slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Aimsigh dlíthe / achtanna / ionstraimí. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Struchtúr dlí, le lipéid na bhforálacha. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Airteagal / alt / rialachán amháin. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | An téacs comhdhlúite iomlán, ina leathanaigh. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Struchtúr dlí, le lipéid na bhforálacha. Le `date`, an t-ábhar oifigiúil a bhí i bhfeidhm ar an dáta sin, nuair a thaispeánann `list_jurisdictions` "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Airteagal / alt / rialachán amháin. Le `date` (YYYY-MM-DD), an téacs oifigiúil a bhí i bhfeidhm ar an dáta sin, nuair a thaispeánann `list_jurisdictions` "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | An téacs comhdhlúite iomlán, ina leathanaigh. Le `date`, an téacs oifigiúil a bhí i bhfeidhm ar an dáta sin, nuair a thaispeánann `list_jurisdictions` "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Téacs foráil mar a bhí i bhfeidhm ar dháta (dátaí san am atá caite freisin), leis an dlí a d'athraigh í go deireanach. Glacann sí le tagairtí mar "Art. 1 GG" nó le conair. Ó thaifead Lexifina (ní an foilsitheoir oifigiúil). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Gach dlí a d'athraigh foráil, nó an t-athrú focal ar fhocal idir dhá dháta. Ó thaifead Lexifina (ní an foilsitheoir oifigiúil). |
 | `report_bug(note?)` | Ullmhaíonn sí tuairisc ar fhabht in Fontes. Feiceann tú ar dtús í; ní sheoltar í ach má dheimhníonn tú. Féach [PRIVACY.md](PRIVACY.md). |

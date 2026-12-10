@@ -18,18 +18,29 @@ Ported from uk-legal-mcp. Gotchas this code encodes:
   * A provision's data.xml carries every annotation of its enclosing Part/Chapter too
     (CDPA s.9: 18 Part I extent orders); only the provision's own are listed in full.
   * Big Acts' /data.xml run to several MB, so parsed XML is cached in-process.
+  * A dated call (`date`) puts the day before /data.xml: {type}/{year}/{num}/section/6/2010-01-01/data.xml.
+    The root element's RestrictStartDate / RestrictEndDate is the range of the whole law's version
+    (the printed end is the next version's start, so the last day is one day earlier); a Body
+    or provision element can carry a different range, so those are not used. A date before the
+    law's first point-in-time version is not a 404: the site answers 307 to the first version
+    (1991-02-01 for Acts that existed then), so the final URL's date is compared with the date
+    asked and a difference is Not found. Some old instruments answer 404 for early dates. A
+    future date returns today's text. Every response lists ukm:UnappliedEffect (amendments the
+    editors have not applied yet): the count goes into the version note. The response's
+    dc:identifier ends in the date asked, not the version's.
 """
 from __future__ import annotations
 
 import calendar
+import datetime
 import re
 
 from lxml import etree
 
 from .._http import get, localname, text
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, no_version
 from ..models import (Decision, DecisionHit, LawHit, LawText, Provision, Results, Toc,
-                      TocEntry)
+                      TocEntry, Version)
 
 CASELAW = "https://caselaw.nationalarchives.gov.uk"
 LEGISLATION = "https://www.legislation.gov.uk"
@@ -50,6 +61,8 @@ _NCN_RE = re.compile(
 )
 
 _xml_cache: dict[str, bytes] = {}
+_dated_cache: dict[str, tuple[bytes, str]] = {}   # dated URL -> (body, date in the final URL)
+_DATED_URL = re.compile(r"/(\d{4}-\d{2}-\d{2})/data\.xml$")
 
 
 # =========================================================================== #
@@ -374,6 +387,57 @@ async def _fetch(path: str):
     return root
 
 
+async def _fetch_dated(path: str, date: str):
+    """GET {LEGISLATION}/{path}/{date}/data.xml -> (CLML root, the date the site really answered with).
+    The site redirects a date before the first point-in-time version to that version: the caller
+    compares the two dates. A 404 is Not found with `no_version` once the undated page exists."""
+    url = f"{LEGISLATION}/{path}/{date}/data.xml"
+    hit = _dated_cache.get(url)
+    if hit is None:
+        r = await get(url)
+        if r.status_code == 404:
+            await _fetch(path)    # no such law or provision at all: the usual Not found
+            no_version(date, "", "", "legislation.gov.uk has no text for this provision on that date: the "
+                       "law or the provision did not exist yet, or the site's record of this instrument "
+                       "starts later")
+        if r.status_code != 200 or not r.content.lstrip().startswith(b"<"):
+            raise SourceError(f"could not fetch '{path}' for {date} from legislation.gov.uk", r.status_code)
+        m = _DATED_URL.search(str(r.url))
+        if len(_dated_cache) > 8:
+            _dated_cache.clear()
+        hit = _dated_cache[url] = (r.content, m[1] if m else date)
+    root = etree.fromstring(hit[0])
+    if localname(root) != "Legislation":
+        raise SourceError(f"unexpected response for '{path}' (not CLML)")
+    return root, hit[1]
+
+
+def _version_of(root, answered: str, asked: str, doc_id: str, rel: str = "") -> Version:
+    """The version a dated answer is, from the root element's range (the whole law's version)."""
+    start = root.get("RestrictStartDate") or ""
+    if answered != asked or start > asked:
+        first = answered if answered != asked else start
+        no_version(asked, "the first point-in-time version", first,
+                   f"legislation.gov.uk's dated versions of this law start on {first} (an earlier date is "
+                   "answered with that version, which was not returned)")
+    if not start:
+        raise SourceError("legislation.gov.uk gave no version dates for this text")
+    end = root.get("RestrictEndDate") or ""
+    last = (datetime.date.fromisoformat(end) - datetime.timedelta(days=1)).isoformat() if end else ""
+    today = datetime.date.today().isoformat()
+    notes = []
+    if asked > today and not last:
+        notes.append(f"{asked} is after today ({today}); this is the text in force today, and "
+                     "amendments made after today are not in it.")
+    n = len(list(root.iter(f"{_UKM}UnappliedEffect")))
+    if n:
+        notes.append(f"legislation.gov.uk lists {n} change{'s' if n != 1 else ''} to this law that its "
+                     "editors have not applied to the text yet, so some changes may be missing here.")
+    page = f"{LEGISLATION}/{doc_id}/{rel + '/' if rel else ''}{start}"
+    return Version(id=f"{doc_id}/{start}", start=start, end=last, label="Point-in-time version",
+                   url=page, note=" ".join(notes), current=not last, scope="instrument")
+
+
 def _title(root, doc_id: str) -> str:
     md = root.find(f"{_UKM}Metadata")
     return (text(md.find(_DC + "title")) if md is not None else "") or doc_id
@@ -505,9 +569,13 @@ def _rel_path(uri: str, doc_id: str) -> str:
     return m.group(1) if m else ""
 
 
-async def _get_toc(doc_id: str) -> Toc:
+async def _get_toc(doc_id: str, date: str | None = None) -> Toc:
     doc_id = _norm_id(doc_id)
-    root = await _fetch(f"{doc_id}/contents")
+    if date:
+        root, answered = await _fetch_dated(f"{doc_id}/contents", date)
+        version = _version_of(root, answered, date, doc_id, "contents")
+    else:
+        root = await _fetch(f"{doc_id}/contents")
     entries: list[TocEntry] = []
     depth = 0
     contents = root.find(f".//{_LEG}Contents")
@@ -530,7 +598,7 @@ async def _get_toc(doc_id: str) -> Toc:
     if not entries:
         raise NotFound(f"'{doc_id}' has no contents table; try get_legislation_text.")
     return Toc(id=doc_id, title=_title(root, doc_id), url=f"{LEGISLATION}/{doc_id}/contents",
-               entries=entries)
+               entries=entries, version=version if date else None)
 
 
 # CLML body renderer (shared by provision + full text)
@@ -666,12 +734,18 @@ def _render_document(root, target=None, url: str = "") -> str:
     return "\n\n".join(out).strip()
 
 
-async def _get_provision(doc_id: str, provision: str) -> Provision:
+async def _get_provision(doc_id: str, provision: str, date: str | None = None) -> Provision:
     doc_id = _norm_id(doc_id)
     prov = _norm_provision(provision)
-    root = await _fetch(f"{doc_id}/{prov}")
+    if date:
+        root, answered = await _fetch_dated(f"{doc_id}/{prov}", date)
+    else:
+        root = await _fetch(f"{doc_id}/{prov}")
     ident = root.findtext(f"{_UKM}Metadata/{_DC}identifier") or ""
     resolved = _rel_path(ident, doc_id) or prov  # section/3 -> regulation/3 after redirect
+    if date:
+        resolved = re.sub(r"/\d{4}-\d{2}-\d{2}$", "", resolved)   # the identifier ends in the date asked
+        version = _version_of(root, answered, date, doc_id, resolved)
     asked = prov.split("/")[0]
     # "section"/bare numbers are generic (the site redirects section/3 to regulation/3 on an SI);
     # an explicit reg/article/rule must not silently become another kind.
@@ -689,16 +763,23 @@ async def _get_provision(doc_id: str, provision: str) -> Provision:
         law_title=_title(root, doc_id),
         provision=resolved,
         text=_render_document(root, target, url),
-        url=url,
-        as_of=_as_of(root),
+        url=f"{url}/{date}" if date else url,
+        as_of=version.start if date else _as_of(root),
+        version=version if date else None,
     )
 
 
-async def _get_text(doc_id: str) -> LawText:
+async def _get_text(doc_id: str, date: str | None = None) -> LawText:
     doc_id = _norm_id(doc_id)
-    root = await _fetch(doc_id)
+    if date:
+        root, answered = await _fetch_dated(doc_id, date)
+        version = _version_of(root, answered, date, doc_id)
+    else:
+        root = await _fetch(doc_id)
     return LawText(id=doc_id, title=_title(root, doc_id), text=_render_document(root),
-                   url=f"{LEGISLATION}/{doc_id}", as_of=_as_of(root), metadata=_meta(root))
+                   url=f"{LEGISLATION}/{doc_id}/{date}" if date else f"{LEGISLATION}/{doc_id}",
+                   as_of=version.start if date else _as_of(root), metadata=_meta(root),
+                   version=version if date else None)
 
 
 # =========================================================================== #
@@ -751,6 +832,10 @@ class UnitedKingdom(Jurisdiction):
         "caselaw.nationalarchives.gov.uk": 0.3,   # documented 1,000 / 5 min = 3.3/s
         "www.legislation.gov.uk": 0.3,            # documented 1,500 / 5 min = 5/s
     }
+    dated_legislation = ("point-in-time versions of Acts and instruments, from 1991-02-01 for Acts that existed "
+                         "then and from the first revised version for others (some old instruments start "
+                         "later); the dates are those of the whole law's version, and changes the editors "
+                         "have not applied yet are flagged; earlier dates give Not found")
     notes = ("Legislation: England & Wales, Scotland, NI and UK-wide. Case law: England & Wales and "
              "UK-wide courts only (Scottish and NI cases only via UKSC/UKPC), 2003 onward (older: BAILII, "
              "no API). search_caselaw requires ALL words to match; neutral citations are not "
@@ -787,11 +872,11 @@ class UnitedKingdom(Jurisdiction):
             year=str(year).strip() if year else None, limit=limit, page_no=page,
         )
 
-    async def get_legislation_toc(self, id):
-        return await _get_toc(id)
+    async def get_legislation_toc(self, id, *, date=None):
+        return await _get_toc(id, date)
 
-    async def get_legislation_provision(self, id, provision):
-        return await _get_provision(id, provision)
+    async def get_legislation_provision(self, id, provision, *, date=None):
+        return await _get_provision(id, provision, date)
 
-    async def get_legislation_text(self, id):
-        return await _get_text(id)
+    async def get_legislation_text(self, id, *, date=None):
+        return await _get_text(id, date)

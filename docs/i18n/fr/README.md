@@ -335,9 +335,9 @@ tableau des sources).
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Recherche en texte intégral dans les décisions de justice. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Une décision en markdown (nl : ECLI ; gb : référence neutre ou slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Recherche des lois / actes / textes. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Structure d'une loi, avec les libellés de ses dispositions. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Un article / une section / une disposition réglementaire. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Texte consolidé intégral, paginable. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Structure d'une loi, avec les libellés de ses dispositions. Avec `date`, le contenu officiel en vigueur à cette date, là où `list_jurisdictions` affiche «Past dates». |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Un article / une section / une disposition réglementaire. Avec `date` (YYYY-MM-DD), le texte officiel en vigueur à cette date, là où `list_jurisdictions` affiche «Past dates». |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Texte consolidé intégral, paginable. Avec `date`, le texte officiel en vigueur à cette date, là où `list_jurisdictions` affiche «Past dates». |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Le texte d'une disposition tel qu'il était en vigueur à une date (y compris dans le passé), avec la loi qui l'a modifiée en dernier. Accepte une citation comme « Art. 1 GG » ou un chemin. Issu du registre de Lexifina (et non de l'éditeur officiel). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Chaque loi ayant modifié une disposition, ou la modification mot à mot entre deux dates. Issu du registre de Lexifina (et non de l'éditeur officiel). |
 | `report_bug(note?)` | Prépare un rapport de bogue sur Fontes. Vous le voyez d'abord ; il n'est envoyé que si vous confirmez. Voir [PRIVACY.md](PRIVACY.md). |

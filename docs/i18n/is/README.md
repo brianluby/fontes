@@ -331,9 +331,9 @@ OFF = skilmálar heimildarinnar krefjast leyfis rekstraraðila, svo hún er sjá
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Textaleit í dómum. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Einn dómur sem markdown (nl: ECLI; gb: neutral citation eða slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Finna lög / lagasetningar / stjórnvaldsfyrirmæli. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Uppbygging laga, með auðkennum ákvæða. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Ein grein / málsgrein / reglugerð. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Fullur uppfærður texti, í síðum. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Uppbygging laga, með auðkennum ákvæða. Með `date`, opinbert efni sem var í gildi á þeim degi, þar sem `list_jurisdictions` sýnir „Past dates“. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Ein grein / málsgrein / reglugerð. Með `date` (YYYY-MM-DD), opinber texti sem var í gildi á þeim degi, þar sem `list_jurisdictions` sýnir „Past dates“. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Fullur uppfærður texti, í síðum. Með `date`, opinber texti sem var í gildi á þeim degi, þar sem `list_jurisdictions` sýnir „Past dates“. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Texti ákvæðis eins og það var í gildi á dagsetningu (líka á liðnum dögum), ásamt lögunum sem breyttu því síðast. Tekur við tilvitnun eins og „Art. 1 GG“ eða slóð. Úr skrá Lexifina (ekki opinber útgefandi). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Sérhver lög sem breyttu ákvæði, eða breytingin orð fyrir orð milli tveggja dagsetninga. Úr skrá Lexifina (ekki opinber útgefandi). |
 | `report_bug(note?)` | Undirbýr villuskýrslu um Fontes. Þú sérð hana fyrst; hún er aðeins send ef þú staðfestir. Sjá [PRIVACY.md](PRIVACY.md). |

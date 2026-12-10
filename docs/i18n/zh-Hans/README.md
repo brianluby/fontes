@@ -313,9 +313,9 @@ OFF = 该来源的条款要求取得运营者的许可，因此默认关闭。�
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | 全文检索裁判文书。 |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | 以 markdown 格式获取一份裁判文书（nl：ECLI；gb：neutral citation 或 slug）。 |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | 查找法律 / 法令 / 法规性文件。 |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | 法律的结构，含条文编号。 |
-| `get_legislation_provision(jurisdiction, id, provision)` | 某一条 / 节 / 规定。 |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | 完整的现行整合文本，可分页。 |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | 法律的结构，含条文编号。 使用 `date` 时，返回该日生效的官方内容，适用于 `list_jurisdictions` 显示“Past dates”的法域。 |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | 某一条 / 节 / 规定。 使用 `date`（YYYY-MM-DD）时，返回该日生效的官方文本，适用于 `list_jurisdictions` 显示“Past dates”的法域。 |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | 完整的现行整合文本，可分页。 使用 `date` 时，返回该日生效的官方文本，适用于 `list_jurisdictions` 显示“Past dates”的法域。 |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | 某一条文在某一日期（也包括过去的日期）有效的文本，以及最后修改它的法律。接受 "Art. 1 GG" 之类的引注或路径。来自 Lexifina 的记录（并非官方发布者）。 |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | 修改某一条文的每一部法律，或两个日期之间的逐字变更。来自 Lexifina 的记录（并非官方发布者）。 |
 | `report_bug(note?)` | 准备一份关于 Fontes 的错误报告。您会先看到它；只有在您确认后才会发送。参见 [PRIVACY.md](PRIVACY.md)。 |

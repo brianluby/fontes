@@ -332,9 +332,9 @@ OFF = điều khoản của nguồn yêu cầu bên vận hành phải được 
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | Tìm kiếm toàn văn bản án. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | Một bản án dưới dạng markdown (nl: ECLI; gb: neutral citation hoặc slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | Tìm luật / đạo luật / văn bản dưới luật. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | Cấu trúc của một văn bản luật, kèm số hiệu điều khoản. |
-| `get_legislation_provision(jurisdiction, id, provision)` | Một điều / mục / quy định. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Toàn văn văn bản hợp nhất, có phân trang. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | Cấu trúc của một văn bản luật, kèm số hiệu điều khoản. Với `date`, nội dung chính thức có hiệu lực vào ngày đó, tại các khu vực pháp lý mà `list_jurisdictions` hiển thị "Past dates". |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | Một điều / mục / quy định. Với `date` (YYYY-MM-DD), văn bản chính thức có hiệu lực vào ngày đó, tại các khu vực pháp lý mà `list_jurisdictions` hiển thị "Past dates". |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | Toàn văn văn bản hợp nhất, có phân trang. Với `date`, văn bản chính thức có hiệu lực vào ngày đó, tại các khu vực pháp lý mà `list_jurisdictions` hiển thị "Past dates". |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | Nội dung một điều khoản có hiệu lực vào một ngày (cả các ngày trong quá khứ), kèm đạo luật sửa đổi gần nhất. Nhận một trích dẫn như "Art. 1 GG" hoặc một đường dẫn. Từ hồ sơ của Lexifina (không phải bên công bố chính thức). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Mọi đạo luật đã sửa đổi một điều khoản, hoặc thay đổi từng từ giữa hai ngày. Từ hồ sơ của Lexifina (không phải bên công bố chính thức). |
 | `report_bug(note?)` | Chuẩn bị một báo cáo lỗi về Fontes. Bạn xem báo cáo trước; báo cáo chỉ được gửi nếu bạn xác nhận. Xem [PRIVACY.md](PRIVACY.md). |

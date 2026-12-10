@@ -11,7 +11,12 @@ Gotchas this code encodes:
     The whole consolidated text (`/texto`, ~3 MB for the Código Civil) is fetched once
     and kept in a small in-memory LRU; TOC, provision and full text all come from it.
   * Each block keeps every historical version; the current one is the last version whose
-    fecha_vigencia is not in the future.
+    fecha_vigencia is not in the future. A dated call (`date`) takes the last version with
+    fecha_vigencia on or before that day, from the same /texto (no extra request). There is
+    no end date: a version lasts until the next one starts. A block with no version yet on
+    that day did not exist then. A repealed block is not removed: its last version says so
+    in its text ("(Derogado)", "(Suprimido)", "(Sin contenido)"). One version of Código
+    Civil art. 56 has an empty fecha_vigencia: it is skipped for dating.
   * Old codes label disposiciones only "Primera." under a "DISPOSICIONES TRANSITORIAS"
     heading; the label is rebuilt as "Disposición transitoria primera".
   * Reuse terms (boe.es aviso legal, 2024 licence) require every reused consolidated text
@@ -49,9 +54,9 @@ import lxml.html
 from lxml import etree
 
 from .. import _http
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, no_version
 from ..models import (Decision, DecisionHit, LawHit, LawText, Provision, Results, Toc,
-                      TocEntry)
+                      TocEntry, Version)
 
 API = "https://www.boe.es/datosabiertos/api/legislacion-consolidada"
 _ID_RE = re.compile(r"^BOE-[A-Z]-\d{4}-\d+$")
@@ -66,10 +71,14 @@ _NOTICE_OUTDATED = ("_Texto consolidado de carácter meramente informativo; solo
                     "carácter oficial. Basado en datos de la Agencia Estatal Boletín Oficial del Estado "
                     "(https://www.boe.es); consolidado solo hasta {date}, sin las reformas posteriores._")
 
+_NOT_YET = "Left out: {n} of the provisions in the current text, which had no version yet on that date."
+
 _OUTDATED = ("the BOE flags this text as out of date: recent amendments are not yet merged, "
              "so check the BOE before relying on it")
 
 _laws: dict[str, dict] = {}
+_raws: dict[str, tuple] = {}     # dated calls: law id -> (metadata, /texto xml)
+_dlaws: dict[tuple, dict] = {}   # dated calls: (law id, YYYYMMDD) -> parsed law
 
 HJ = "https://hj.tribunalconstitucional.es/HJ/es"
 _TYPES = {"S": ("SENTENCIA", "STC"), "A": ("AUTO", "ATC"), "D": ("DECLARACION", "DTC")}
@@ -132,24 +141,33 @@ async def _get(url: str, accept: str, **kw):
 # --------------------------------------------------------------------------- #
 # Parsing the consolidated text
 # --------------------------------------------------------------------------- #
-def _current(bloque):
-    """The version in force today (last one not starting in the future), and a 'not yet' flag."""
+def _current(bloque, on=None):
+    """The version in force today (last one not starting in the future), and a 'not yet' flag.
+    With `on` (YYYYMMDD): the last version starting on or before that day; a version with an
+    empty fecha_vigencia cannot be placed in time and is skipped. The flag then means that no
+    version had started yet, and the version returned is the first one."""
     versions = bloque.findall("version")
     if not versions:
         return None, False
+    if on:
+        dated = [v for v in versions if v.get("fecha_vigencia")]
+        live = [v for v in dated if v.get("fecha_vigencia") <= on]
+        return (max(live, key=lambda v: v.get("fecha_vigencia")), False) if live \
+            else ((dated or versions)[0], True)
     live = [v for v in versions if v.get("fecha_vigencia", "") <= _today()]
     return (live[-1], False) if live else (versions[-1], True)
 
 
-def _visible(bq) -> bool:
+def _visible(bq, on=None) -> bool:
     """BOE hides some editorial notes after a date (caduca=, class noDesdeYYYYMMDD)."""
-    if bq.get("caduca") and bq.get("caduca") < _today():
+    day = on or _today()
+    if bq.get("caduca") and bq.get("caduca") < day:
         return False
     m = re.search(r"noDesde(\d{8})", bq.get("class") or "")
-    return not (m and _today() >= m[1])
+    return not (m and day >= m[1])
 
 
-def _paras(version) -> list[str]:
+def _paras(version, on=None) -> list[str]:
     out = []
     for el in version:
         tag = _http.localname(el)
@@ -158,7 +176,7 @@ def _paras(version) -> list[str]:
             if t:
                 out.append(f"**{t}**" if el.get("class") == "articulo" else t)
         elif tag == "blockquote":
-            if _visible(el):
+            if _visible(el, on):
                 out += [f"> {t}" for t in (_http.text(p) for p in el.iter("p")) if t]
         elif tag:
             out += _http.html_paragraphs(etree.tostring(el, encoding="unicode"))
@@ -189,19 +207,38 @@ def _label(head: str, attr: str, group: str) -> str:
     return lab
 
 
-def _parse(xml: bytes) -> list[dict]:
-    """Consolidated text -> ordered blocks: {id, kind, label, title, level, paras}."""
+def _span(b, v, on: str) -> dict:
+    """What a dated answer says about the version `v` of block `b` in force on `on`: who
+    amended it, from when, and the last day (the day before the next dated version)."""
+    dated = sorted(x.get("fecha_vigencia") for x in b.findall("version") if x.get("fecha_vigencia"))
+    later = [d for d in dated if d > v.get("fecha_vigencia")]
+    after = b.findall("version")
+    after = after[after.index(v) + 1] if after.index(v) + 1 < len(after) else None
+    # the next version in the file has no date: the real end of this one is unknown
+    unplaced = after is not None and not after.get("fecha_vigencia")
+    end = ""
+    if later and not unplaced:
+        end = (datetime.date.fromisoformat(_ymd(later[0])) - datetime.timedelta(days=1)).isoformat()
+    return {"id": v.get("id_norma") or "", "start": _ymd(v.get("fecha_vigencia")), "end": end,
+            "unplaced": (after.get("id_norma") or "a later amendment") if unplaced else ""}
+
+
+def _parse(xml: bytes, on=None) -> list[dict]:
+    """Consolidated text -> ordered blocks: {id, kind, label, title, level, paras}.
+    With `on` (YYYYMMDD) each block is the version in force that day; a block that had no
+    version yet is kept with `absent` = {id, start} of its first version and no text."""
     try:
         root = etree.fromstring(xml)
     except etree.XMLSyntaxError:
         raise SourceError("BOE returned a text that is not XML")
     blocks, level, group, seen = [], 0, "", set()
     for b in root.iter("bloque"):
-        v, future = _current(b)
+        v, future = _current(b, on)
         if v is None:
             continue
-        paras = _paras(v)
-        if future:
+        absent = _span(b, v, on) if on and future else None
+        paras = [] if absent else _paras(v, on)
+        if future and not on:
             paras.insert(0, f"_No vigente todavía: en vigor desde {_ymd(v.get('fecha_vigencia'))}._")
         tipo = b.get("tipo")
         art = v.find("p[@class='articulo']")
@@ -209,6 +246,10 @@ def _parse(xml: bytes) -> list[dict]:
         if tipo == "encabezado" or (tipo == "precepto" and art is None and hl is not None):
             title = " — ".join(_http.text(p) for p in v.findall("p")
                                if _http.text(p) and not (p.get("class") or "").startswith("parrafo"))
+            if absent:
+                blocks.append({"id": b.get("id"), "kind": "head", "label": "", "title": title,
+                               "level": 1, "paras": [], "absent": absent})
+                continue
             level = hl if hl is not None else 1
             group = title if _fold(title).startswith("disposicion") else ""
             if group:
@@ -222,6 +263,8 @@ def _parse(xml: bytes) -> list[dict]:
         elif tipo in ("preambulo", "parte_dispositiva") and paras:
             head, label = "Preámbulo", "Preámbulo"
         else:  # firma, parte_final, ...: in the full text, not in the TOC
+            if absent:
+                continue
             blocks.append({"id": b.get("id"), "kind": "other", "label": "", "title": "",
                            "level": level, "paras": paras})
             continue
@@ -229,41 +272,88 @@ def _parse(xml: bytes) -> list[dict]:
             label = f"{label} [{b.get('id')}]"
         seen.add(label)
         blocks.append({"id": b.get("id"), "kind": "prov", "label": label,
-                       "title": (head or label).rstrip(". "), "level": level + 1, "paras": paras})
+                       "title": (head or label).rstrip(". "), "level": level + 1, "paras": paras,
+                       **({"absent": absent} if absent else {"span": _span(b, v, on)} if on else {})})
     if not blocks:
         raise SourceError("BOE returned a consolidated text with no blocks")
     return blocks
 
 
-def _consolidated_to(xml: bytes) -> str:
-    """Latest amendment date merged into the text (YYYYMMDD), '' if none can be read."""
+def _consolidated_to(xml: bytes, on=None) -> str:
+    """Latest amendment date merged into the text (YYYYMMDD), '' if none can be read.
+    With `on`: the latest one on or before that day."""
     try:
         root = etree.fromstring(xml)
     except etree.XMLSyntaxError:
         return ""
     dates = [v.get("fecha_vigencia", "") for v in root.iter("version")]
-    return max((d for d in dates if d <= _today()), default="")
+    return max((d for d in dates if d <= (on or _today())), default="")
 
 
 def _notice(law: dict) -> str:
     return (_NOTICE_OUTDATED if law["outdated"] else _NOTICE).format(date=law["as_of"])
 
 
-async def _law(law_id: str) -> dict:
-    law_id = _check_id(law_id)
-    if law_id in _laws:
-        return _laws[law_id]
+async def _fetch(law_id: str) -> tuple[dict, bytes]:
     r = await _get(f"{API}/id/{law_id}/metadatos", "application/json")
     try:
         meta = r.json()["data"][0]
     except (ValueError, KeyError, IndexError, TypeError):
         raise SourceError("BOE metadata payload was not understood")
     r = await _get(f"{API}/id/{law_id}/texto", "application/xml")
+    return meta, r.content
+
+
+async def _dated_law(law_id: str, date: str) -> dict:
+    """The law as in force on `date` (ISO), parsed from the same /texto the current text uses."""
+    on = date.replace("-", "")
+    if (law_id, on) in _dlaws:
+        return _dlaws[(law_id, on)]
+    if law_id not in _raws:
+        _http.lru_put(_raws, law_id, await _fetch(law_id), 2)
+    meta, xml = _raws[law_id]
+    blocks = _parse(xml, on)
+    held = [b for b in blocks if not b.get("absent")]
+    if not held:
+        firsts = sorted((b["absent"] for b in blocks if b.get("absent")), key=lambda x: x["start"])
+        no_version(date, firsts[0]["id"] if firsts else "", firsts[0]["start"] if firsts else "",
+                   "the law's text has no version yet on that date")
+    starts = [_ymd(v.get("fecha_vigencia")) for v in etree.fromstring(xml).iter("version")
+              if v.get("fecha_vigencia")]
+    outdated = _http.clean((meta.get("estado_consolidacion") or {}).get("texto")) == "Desactualizado" \
+        and on >= _consolidated_to(xml)
+    as_of = _ymd(_consolidated_to(xml, on))
+    later = min((d for d in starts if d > as_of), default="")
+    law = {"id": law_id, "meta": meta, "blocks": held, "absent": [b for b in blocks if b.get("absent")],
+           "outdated": outdated, "title": _http.clean(meta.get("titulo")) or law_id,
+           "url": meta.get("url_html_consolidada") or f"https://www.boe.es/buscar/act.php?id={law_id}",
+           "n_absent": sum(b["kind"] == "prov" for b in blocks if b.get("absent")), "as_of": as_of,
+           "end": (datetime.date.fromisoformat(later) - datetime.timedelta(days=1)).isoformat() if later else ""}
+    return _http.lru_put(_dlaws, (law_id, on), law, 4)
+
+
+def _when(date: str, start: str, end: str, vid: str, scope: str, note: str = "",
+          known_end: bool = True) -> Version:
+    """The Version a dated answer is. `end` is the last day, '' if no later version is known."""
+    today = datetime.date.today().isoformat()
+    notes = [note] if note else []
+    if date > today and start <= today:
+        notes.append(f"{date} is after today ({today}); this is the version in force today and a "
+                     "later law could still change it.")
+    return Version(id=vid, start=start, end=end, note=" ".join(notes), scope=scope,
+                   current=not end and known_end and start <= today, kind="scheduled" if start > today else "in_force")
+
+
+async def _law(law_id: str) -> dict:
+    law_id = _check_id(law_id)
+    if law_id in _laws:
+        return _laws[law_id]
+    meta, content = await _fetch(law_id)
     outdated = _http.clean((meta.get("estado_consolidacion") or {}).get("texto")) == "Desactualizado"
     # For an out-of-date text fecha_actualizacion is just when the BOE last touched the record,
     # so show the date up to which amendments are actually merged instead.
-    as_of = (_ymd(_consolidated_to(r.content)) if outdated else "") or _ymd(meta.get("fecha_actualizacion"))
-    law = {"id": law_id, "meta": meta, "blocks": _parse(r.content), "outdated": outdated,
+    as_of = (_ymd(_consolidated_to(content)) if outdated else "") or _ymd(meta.get("fecha_actualizacion"))
+    law = {"id": law_id, "meta": meta, "blocks": _parse(content), "outdated": outdated,
            "title": _http.clean(meta.get("titulo")) or law_id,
            "url": meta.get("url_html_consolidada") or f"https://www.boe.es/buscar/act.php?id={law_id}",
            "as_of": as_of}
@@ -483,7 +573,12 @@ class Spain(Jurisdiction):
         "in_force": "yes, no, or all (default)",
     }
     min_interval = {"www.boe.es": 1.0, "hj.tribunalconstitucional.es": 1.0}
-    notes = ("Consolidated state and autonomous-community law from the BOE (Spanish only). "
+    dated_legislation = ("every version of each block of a consolidated text, back to the law's own date "
+                         "(Constitución art. 135 on 2011-09-26 is the 1978 text); BOE gives start dates only, "
+                         "so a version runs until the next one starts; a provision with no version yet "
+                         "on the date gives Not found")
+    notes = ("Consolidated state and autonomous-community law from the BOE (Spanish only; the "
+             "current text, or the version in force on a past `date`). "
              "Law id = BOE identifier (Código Civil BOE-A-1889-4763). Case law covers the "
              "Constitutional Court only (id 'STC 31/2010' or its ECLI); ordinary courts (CENDOJ) "
              "are behind a CAPTCHA and restrict reuse to personal use.")
@@ -613,18 +708,20 @@ class Spain(Jurisdiction):
         return Results([_law_hit(d) for d in data], total=None,
                        note="Consolidated texts are informative only; the BOE gives no hit count.")
 
-    async def get_legislation_toc(self, id):
-        law = await _law(id)
+    async def get_legislation_toc(self, id, *, date=None):
+        law = await _dated_law(_check_id(id), date) if date else await _law(id)
         entries = [TocEntry(title=b["title"], level=b["level"], provision=b["label"])
                    for b in law["blocks"] if b["kind"] in ("head", "prov") and b["title"]]
-        return Toc(id=law["id"], title=law["title"], url=law["url"], entries=entries)
+        return Toc(id=law["id"], title=law["title"], url=law["url"], entries=entries,
+                   note=_NOT_YET.format(n=law["n_absent"]) if date and law["n_absent"] else "",
+                   version=_when(date, law["as_of"], law["end"], law["id"], "instrument") if date else None)
 
-    async def get_legislation_provision(self, id, provision):
-        law = await _law(id)
+    async def get_legislation_provision(self, id, provision, *, date=None):
+        law = await _dated_law(_check_id(id), date) if date else await _law(id)
         want = (provision or "").strip()
         if not want:
             raise BadRequest("provision is empty. Use e.g. 'Artículo 1902', 'art. 1902' or '1902'.")
-        provs = [b for b in law["blocks"] if b["kind"] == "prov"]
+        provs = [b for b in law["blocks"] + law.get("absent", []) if b["kind"] == "prov"]
         hit = (next((b for b in provs if b["label"] == want), None)
                or next((b for b in provs if b["id"] == want), None)
                or next((b for b in provs if _key(b["label"]) == _key(want)), None))
@@ -633,15 +730,28 @@ class Spain(Jurisdiction):
             last = f" Its last numbered article is {arts[-1]!r}." if arts else ""
             raise NotFound(f"{want!r} not found in {law['id']}.{last} See get_legislation_toc for the labels "
                            "(e.g. 'Artículo 1902', 'Disposición adicional primera').")
+        if hit.get("absent"):
+            no_version(date, hit["absent"]["id"], hit["absent"]["start"],
+                       f"{hit['label']} had no version yet on that date, so the provision did not "
+                       "exist in this text then")
+        v = None
+        if date:
+            sp = hit["span"]
+            v = _when(date, sp["start"], sp["end"], sp["id"], "provision",
+                      f"The BOE gives no start date for the next version of this provision "
+                      f"({sp['unplaced']}), so the end of this one is not known and that version may "
+                      "be the one in force on the date asked for." if sp["unplaced"] else "",
+                      known_end=not sp["unplaced"])
         notes = [_notice(law)]
         if law["outdated"]:
             notes.insert(0, f"_Aviso: {_OUTDATED}._")
         text = "\n\n".join(hit["paras"] + notes)
         return Provision(law_id=law["id"], law_title=law["title"], provision=hit["label"], text=text,
-                         url=f"{law['url']}#{hit['id']}", as_of=law["as_of"])
+                         url=f"{law['url']}#{hit['id']}", as_of=v.start if v else law["as_of"],
+                         version=v)
 
-    async def get_legislation_text(self, id):
-        law = await _law(id)
+    async def get_legislation_text(self, id, *, date=None):
+        law = await _dated_law(_check_id(id), date) if date else await _law(id)
         parts = []
         for b in law["blocks"]:
             if b["kind"] == "head":
@@ -657,4 +767,7 @@ class Spain(Jurisdiction):
                 "Publicado": f"{_http.clean(m.get('diario'))} {_ymd(m.get('fecha_publicacion'))}".strip(),
                 "ELI": m.get("url_eli", "")}
         return LawText(id=law["id"], title=law["title"], text="\n\n".join(parts), url=law["url"],
-                       as_of=law["as_of"], metadata={k: v for k, v in meta.items() if v})
+                       as_of=law["as_of"], metadata={k: v for k, v in meta.items() if v},
+                       note=_NOT_YET.format(n=law["n_absent"]) if date and law["n_absent"] else "",
+                       version=_when(date, law["as_of"], law["end"], law["id"], "instrument")
+                       if date else None)

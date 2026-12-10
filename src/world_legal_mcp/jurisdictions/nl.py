@@ -31,9 +31,9 @@ from lxml import etree
 from markdownify import markdownify as _md
 
 from .. import _http
-from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError
+from ..base import BadRequest, Jurisdiction, NotFound, Source, SourceError, no_version
 from ..models import (Decision, DecisionHit, LawHit, LawText, Provision, Results, Toc,
-                      TocEntry)
+                      TocEntry, Version)
 
 ZOEK_URL = "https://uitspraken.rechtspraak.nl/api/zoek"
 DOC_URL = "https://uitspraken.rechtspraak.nl/api/document/"
@@ -526,6 +526,7 @@ class _Law:
         m = _BW_BOOK_RE.match(self.title)
         self.book = m[1] if m else ""
         self.url = WETTEN + bwb
+        self.version = None   # set by _fetch_toestand for a dated call
 
     def _nr(self, art) -> str:
         nr = (art.findtext("./kop/nr") or "").strip()
@@ -552,7 +553,36 @@ class _Law:
         return self.url
 
 
-async def _fetch_toestand(bwb_id: str) -> _Law:
+def _expression_for(manifest, bwb: str, date: str) -> tuple[str, Version]:
+    """The manifest expression whose start <= date <= end (einddatum is the last day, inclusive),
+    as (XML path inside the repository, Version). Several can start on one date (`_0`, `_1`):
+    the highest suffix wins. No expression covers the date: no_version, naming the nearest."""
+    exps = []
+    for e in manifest.findall("expression"):
+        start = e.findtext("metadata/datum_inwerkingtreding") or ""
+        end = e.findtext("metadata/einddatum") or ""
+        item = e.find("manifestation/item")
+        if start and item is not None:
+            exps.append((start, "" if end.startswith("9999") else end, e.get("label") or "", item.get("label")))
+    exps.sort(key=lambda x: (x[0], x[2]))
+    hit = [x for x in exps if x[0] <= date and (not x[1] or date <= x[1])]
+    if not hit:
+        after = [x for x in exps if x[0] > date]
+        near = after[0] if after else (exps[-1] if exps else None)
+        no_version(date, near[2] if near else "", near[0] if near else "",
+                   "the BWB repository holds no consolidated version of this law covering that date "
+                   "(it starts at different dates for different laws, and has gaps)")
+    start, end, label, item = hit[-1]
+    today = _http.today()
+    note = (f"{date} is after today ({today}); this is the version in force today and a later law "
+            "could still change it.") if date > today and start <= today else ""
+    return f"{label}/xml/{item}", Version(
+        id=label, start=start, end=end, note=note, scope="instrument",
+        url=f"{REPO}/{bwb}/{label}/xml/{item}", current=not end and start <= today,
+        kind="scheduled" if start > today else "in_force")
+
+
+async def _fetch_toestand(bwb_id: str, date: str | None = None) -> _Law:
     bwb = bwb_id.strip().upper()
     if not _BWBID_RE.match(bwb):
         raise BadRequest(f"invalid BWB-id {bwb_id!r}; expected e.g. BWBR0005289")
@@ -562,7 +592,11 @@ async def _fetch_toestand(bwb_id: str) -> _Law:
     if mr.status_code != 200:
         raise SourceError(f"BWB manifest for {bwb} unavailable", mr.status_code)
     manifest = etree.fromstring(mr.content)
-    latest = manifest.get("_latestItem")
+    version = None
+    if date:
+        latest, version = _expression_for(manifest, bwb, date)
+    else:
+        latest = manifest.get("_latestItem")
     if not latest:
         works = manifest.xpath("//*[@_latestItem]")
         latest = works[0].get("_latestItem") if works else None
@@ -578,7 +612,9 @@ async def _fetch_toestand(bwb_id: str) -> _Law:
         if len(_toestand_cache) > 12:
             _toestand_cache.clear()
         _toestand_cache[url] = data
-    return _Law(bwb, etree.fromstring(data))
+    law = _Law(bwb, etree.fromstring(data))
+    law.version = version
+    return law
 
 
 def _heading(el) -> str:
@@ -630,7 +666,7 @@ def _toc(law: _Law) -> Toc:
             entries.append(TocEntry(_heading(el), level=_depth(el)))
         elif el.tag == "artikel":
             entries.append(TocEntry(law.heading(el), level=_depth(el), provision=law.label(el)))
-    return Toc(id=law.id, title=law.title, url=law.url, entries=entries)
+    return Toc(id=law.id, title=law.title, url=law.url, entries=entries, version=law.version)
 
 
 def _norm_provision(s: str) -> str:
@@ -728,6 +764,10 @@ class Netherlands(Jurisdiction):
         "zoekservice.overheid.nl": 1.0,
         "repository.officiele-overheidspublicaties.nl": 1.0,
     }
+    dated_legislation = ("every consolidated version in the BWB repository, from each law's first "
+                         "digital consolidation (Boek 6 BW from 2002-04-12, though the law dates from "
+                         "1992); a date before that, in a gap, or after a law ended gives Not found; "
+                         "a version not yet in force is marked scheduled")
     notes = ("Decision ids are ECLIs (ECLI:NL:HR:2024:123). Law ids are BWB-ids "
              "(BWBR0005289 = Burgerlijk Wetboek Boek 6; BW articles are labelled '6:2'). "
              "Search in Dutch; search_legislation matches title words only and looks at "
@@ -761,17 +801,18 @@ class Netherlands(Jurisdiction):
         return await _search_wetten(query, current_only=_as_bool(filters.get("current_only", True)),
                                     limit=limit, page=page)
 
-    async def get_legislation_toc(self, id):
-        return _toc(await _fetch_toestand(id))
+    async def get_legislation_toc(self, id, *, date=None):
+        return _toc(await _fetch_toestand(id, date))
 
-    async def get_legislation_provision(self, id, provision):
-        law = await _fetch_toestand(id)
+    async def get_legislation_provision(self, id, provision, *, date=None):
+        law = await _fetch_toestand(id, date)
         art = _find_artikel(law, provision)
         return Provision(law_id=law.id, law_title=law.title, provision=law.label(art),
-                         text=_artikel_text(law, art), url=law.article_url(art), as_of=law.as_of)
+                         text=_artikel_text(law, art), url=law.article_url(art), as_of=law.as_of,
+                         version=law.version)
 
-    async def get_legislation_text(self, id):
-        law = await _fetch_toestand(id)
+    async def get_legislation_text(self, id, *, date=None):
+        law = await _fetch_toestand(id, date)
         n = sum(1 for _ in law.root.iter("artikel"))
         return LawText(id=law.id, title=law.title, text=_full_text(law), url=law.url,
-                       as_of=law.as_of, metadata={"Articles": str(n)})
+                       as_of=law.as_of, metadata={"Articles": str(n)}, version=law.version)

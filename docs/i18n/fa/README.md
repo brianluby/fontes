@@ -327,9 +327,9 @@ OFF = شرایط منبع به اجازه گرداننده نیاز دارد، �
 | `search_caselaw(jurisdiction, query, limit=10, page=1, filters={})` | جست‌وجوی تمام‌متن در آرای دادگاه‌ها. |
 | `get_decision(jurisdiction, id, max_chars=60000, offset=0)` | یک رأی به‌صورت markdown (nl: ECLI؛ gb: ارجاع خنثی (neutral citation) یا slug). |
 | `search_legislation(jurisdiction, query, limit=20, page=1, filters={})` | یافتن قوانین / مصوبات / اسناد. |
-| `get_legislation_toc(jurisdiction, id, keyword?)` | ساختار یک قانون، همراه با شماره مواد. |
-| `get_legislation_provision(jurisdiction, id, provision)` | یک ماده / بخش / آیین‌نامه. |
-| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | متن کامل تنقیح‌شده، صفحه‌به‌صفحه. |
+| `get_legislation_toc(jurisdiction, id, keyword?, date?)` | ساختار یک قانون، همراه با شماره مواد. با `date`، مندرجات رسمیِ معتبر در آن تاریخ، در حوزه‌هایی که `list_jurisdictions` «Past dates» را نشان می‌دهد. |
+| `get_legislation_provision(jurisdiction, id, provision, date?)` | یک ماده / بخش / آیین‌نامه. با `date` (YYYY-MM-DD)، متن رسمیِ معتبر در آن تاریخ، در حوزه‌هایی که `list_jurisdictions` «Past dates» را نشان می‌دهد. |
+| `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0, date?)` | متن کامل تنقیح‌شده، صفحه‌به‌صفحه. با `date`، متن رسمیِ معتبر در آن تاریخ، در حوزه‌هایی که `list_jurisdictions` «Past dates» را نشان می‌دهد. |
 | `get_law_on_date(provision, date="today", jurisdiction?)` | متن یک ماده چنان‌که در یک تاریخ معتبر بود (تاریخ‌های گذشته هم)، همراه با قانونی که آخرین بار آن را تغییر داده. یک استناد مانند "Art. 1 GG" یا یک مسیر می‌پذیرد. از مجموعه‌ی Lexifina (ناشر رسمی نیست). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | هر قانونی که یک ماده را تغییر داده، یا تغییر کلمه‌به‌کلمه میان دو تاریخ. از مجموعه‌ی Lexifina (ناشر رسمی نیست). |
 | `report_bug(note?)` | یک گزارش خطا درباره Fontes آماده می‌کند. نخست شما آن را می‌بینید؛ فقط اگر تأیید کنید ارسال می‌شود. [PRIVACY.md](PRIVACY.md) را ببینید. |
